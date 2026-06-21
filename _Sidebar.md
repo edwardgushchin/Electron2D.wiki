@@ -3,8 +3,23 @@
 # Electron2D
 
 - [Home](Home)
-- [API Reference](API-Reference)
+- [API by Category](API-by-Category)
+- [Complete API Index](API-Reference)
 - [API Compatibility](API-Compatibility)
+
+## API Areas
+
+- [Core](API-Core)
+- [Scene Tree](API-Scene-Tree)
+- [Resources](API-Resources)
+- [Math and Data](API-Math-and-Data)
+- [Input](API-Input)
+- [Display and Localization](API-Display-and-Localization)
+- [Rendering](API-Rendering)
+- [Animation and Tweening](API-Animation-and-Tweening)
+- [Physics](API-Physics)
+- [UI and Text](API-UI-and-Text)
+- [Scripting Metadata](API-Scripting-Metadata)
 
 ## Common API
 
