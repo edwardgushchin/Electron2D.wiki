@@ -24,6 +24,7 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [AnimationPlayer](AnimationPlayer) | class | Plays `Electron2D.Animation` resources against nodes in the scene tree. |
 | [Area2D](Area2D) | class | Provides an Electron2D 2D area node for overlap and influence queries. |
 | [AtlasTexture](AtlasTexture) | class | Provides an Electron2D texture that draws a region of another `Electron2D.Texture2D`. |
+| [AudioStream](AudioStream) | class | Provides the base resource for audio data that can be played by audio nodes. |
 | [Callable](Callable) | struct | Represents the callable value type. |
 | [CallbackTweener](CallbackTweener) | class | Calls a `Electron2D.Callable` when a tween sequence reaches this step. |
 | [Camera2D](Camera2D) | class | Provides the Electron2D 2D camera node for selecting the visible canvas region. |

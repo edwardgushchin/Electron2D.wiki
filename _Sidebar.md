@@ -17,6 +17,7 @@
 - [Display and Localization](API-Display-and-Localization)
 - [Rendering](API-Rendering)
 - [Animation and Tweening](API-Animation-and-Tweening)
+- [Audio](API-Audio)
 - [Physics](API-Physics)
 - [UI and Text](API-UI-and-Text)
 - [Scripting Metadata](API-Scripting-Metadata)
