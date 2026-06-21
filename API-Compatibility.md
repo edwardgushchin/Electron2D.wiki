@@ -1,3 +1,5 @@
+[Home](Home) | [API by Category](API-by-Category) | [Complete API Index](API-Reference) | [API Compatibility](API-Compatibility)
+
 Status: GitHub Wiki source for `Electron2D 0.1.0 Preview`.
 Updated: 2026-06-21.
 
