@@ -51,6 +51,7 @@ This API is available since Electron2D 0.1.0 Preview.
 | [`GetNodeOrNull(Electron2D.NodePath)`](#getnodeornull-electron2d-nodepath) | Method | Gets the node or null value. |
 | [`GetParent()`](#getparent) | Method | Gets the parent value. |
 | [`GetTree()`](#gettree) | Method | Gets the tree value. |
+| [`GetViewport()`](#getviewport) | Method | Gets the nearest viewport that contains this node. |
 | [`IsAncestorOf(Electron2D.Node)`](#isancestorof-electron2d-node) | Method | Checks whether ancestor of is true. |
 | [`IsInGroup(System.String)`](#isingroup-system-string) | Method | Checks whether in group is true. |
 | [`IsInsideTree()`](#isinsidetree) | Method | Checks whether inside tree is true. |
@@ -536,6 +537,47 @@ This API is available since Electron2D 0.1.0 Preview.
 #### See Also
 
 - `Electron2D.Node`
+
+### GetViewport()
+
+Kind: `Method`
+
+```csharp
+public Electron2D.Viewport GetViewport()()
+```
+
+#### Summary
+
+Gets the nearest viewport that contains this node.
+
+#### Remarks
+
+Use this method from input callbacks when user code needs viewport-local
+services, such as `Electron2D.Viewport.SetInputAsHandled`.
+
+The 0.1.0 Preview scene tree creates a `Electron2D.Viewport` as its
+root node. Future subviewport nodes can make the nearest ancestor rule
+observable for nested viewports.
+
+#### Returns
+
+The nearest ancestor `Electron2D.Viewport`, or the root viewport of the
+current `Electron2D.SceneTree` when this node is inside a tree without
+a nearer viewport; otherwise, `null`.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread that
+owns this node.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Viewport`
+- `Electron2D.Viewport.SetInputAsHandled`
 
 ### IsAncestorOf(Electron2D.Node)
 

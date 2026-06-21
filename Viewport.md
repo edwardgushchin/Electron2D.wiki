@@ -52,6 +52,7 @@ This type is available since Electron2D 0.1.0 Preview.
 | [`GetCamera2D()`](#getcamera2d) | Method | Gets the current active 2D camera. |
 | [`GetTexture()`](#gettexture) | Method | Gets the dynamic texture that represents this viewport. |
 | [`GetVisibleRect()`](#getvisiblerect) | Method | Gets the visible viewport rectangle. |
+| [`SetInputAsHandled()`](#setinputashandled) | Method | Marks the input event currently being dispatched by this viewport as handled. |
 
 ## Member Details
 
@@ -311,3 +312,39 @@ This method is available since Electron2D 0.1.0 Preview.
 #### See Also
 
 - `Electron2D.Viewport`
+
+### SetInputAsHandled()
+
+Kind: `Method`
+
+```csharp
+public System.Void SetInputAsHandled()()
+```
+
+#### Summary
+
+Marks the input event currently being dispatched by this viewport as handled.
+
+#### Remarks
+
+This method affects only the event that is currently moving through
+`Electron2D.SceneTree.DispatchInput(Electron2D.InputEvent)`. The process-wide
+`Electron2D.Input` state has already been updated before user callbacks
+can call this method, so action state is not rolled back.
+
+Calling this method when the viewport is not dispatching an input event
+has no effect.
+
+#### Thread Safety
+
+This method is not synchronized. Call it from the main scene thread
+while processing input for this viewport.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.AcceptEvent`
+- `Electron2D.Node.GetViewport`

@@ -51,6 +51,7 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [DisplayServer.VirtualKeyboardType](DisplayServer-VirtualKeyboardType) | enum | Identifies the requested virtual keyboard layout. |
 | [Error](Error) | enum | Identifies values used by the error API. |
 | [ExportAttribute](ExportAttribute) | class | Marks a script field or property as an exported value that can be serialized and shown by editor tooling. |
+| [FocusMode](FocusMode) | enum | Identifies how a `Electron2D.Control` can receive keyboard, gamepad or mouse focus. |
 | [Font](Font) | class | Provides the Electron2D base resource for text layout and drawing. |
 | [HorizontalAlignment](HorizontalAlignment) | enum | Defines horizontal text alignment values used by Electron2D text drawing APIs. |
 | [Input](Input) | class | Provides process-wide action input state. |
@@ -78,6 +79,7 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [Mathf](Mathf) | class | Represents the mathf type. |
 | [MouseButton](MouseButton) | enum | Identifies a mouse button or mouse wheel direction in the Electron2D input model. |
 | [MouseButtonMask](MouseButtonMask) | enum | Provides bit flags for mouse buttons held during a mouse event. |
+| [MouseFilter](MouseFilter) | enum | Identifies how a `Electron2D.Control` receives and consumes mouse input. |
 | [Node](Node) | class | Represents the node type. |
 | [Node2D](Node2D) | class | Provides the Electron2D 2D transform node used by sprites and future 2D nodes. |
 | [NodePath](NodePath) | struct | Represents the node path value type. |

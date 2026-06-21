@@ -5,7 +5,7 @@ Updated: 2026-06-22.
 
 Electron2D documents the agreed 2D runtime API subset here. This table is a release guard for public types included in the preview surface.
 
-The clean rewrite baseline currently exports the first object-model, resource UID, 2D math, random number generator, identity, Variant value-carrier, C# scripting marker attributes, keyboard/mouse/gamepad/touch input event baseline, action input baseline, display mobile state baseline, texture/viewport/shader, tile set and tile map layer runtime baseline, text/UI baseline, translation baseline, frame-based sprite animation, resource animation tracks, `AnimationPlayer`, `Tween`, `AudioStream` metadata baseline, `AudioServer` query boundary and bus routing, `AudioStreamPlayer` and `AudioStreamPlayer2D` playback nodes, rendering server boundary, physics server RID-boundary types, first 2D physics nodes, concrete 2D shape resources, physics material resource, `Area2D` overlap signals baseline, direct 2D physics query baseline, fixed physics tick, basic rigid body movement, `CharacterBody2D` kinematic movement baseline and debug collision shape hooks. Planned entries below describe the target public surface for future tasks, not implemented API.
+The clean rewrite baseline currently exports the first object-model, resource UID, 2D math, random number generator, identity, Variant value-carrier, C# scripting marker attributes, keyboard/mouse/gamepad/touch input event baseline, action input baseline, UI input dispatch/focus baseline, display mobile state baseline, texture/viewport/shader, tile set and tile map layer runtime baseline, text/UI baseline, translation baseline, frame-based sprite animation, resource animation tracks, `AnimationPlayer`, `Tween`, `AudioStream` metadata baseline, `AudioServer` query boundary and bus routing, `AudioStreamPlayer` and `AudioStreamPlayer2D` playback nodes, rendering server boundary, physics server RID-boundary types, first 2D physics nodes, concrete 2D shape resources, physics material resource, `Area2D` overlap signals baseline, direct 2D physics query baseline, fixed physics tick, basic rigid body movement, `CharacterBody2D` kinematic movement baseline and debug collision shape hooks. Planned entries below describe the target public surface for future tasks, not implemented API.
 
 ## Status Legend
 
@@ -51,13 +51,14 @@ The clean rewrite baseline currently exports the first object-model, resource UI
 | `Electron2D.Color` | `Color` | Partial | RGBA value type baseline with arithmetic, interpolation, clamp and HTML conversion. |
 | `Electron2D.ConcavePolygonShape2D` | `ConcavePolygonShape2D` | Partial | Concave segment-pair shape resource restricted to `StaticBody2D` through `CollisionShape2D`. |
 | `Electron2D.ConnectFlags` | `ConnectFlags` | Partial | Signal connection flag names are declared; advanced flag semantics are still planned. |
-| `Electron2D.Control` | `Control` | Partial | UI base node with position, size and minimal font theme overrides for text baseline. |
+| `Electron2D.Control` | `Control` | Partial | UI base node with position, size, theme font overrides, `_GuiInput`, `MouseFilter`, `FocusMode`, event acceptance and focus helpers. |
 | `Electron2D.ConvexPolygonShape2D` | `ConvexPolygonShape2D` | Partial | Convex polygon shape resource with finite point validation and AOT-safe array serialization. |
 | `Electron2D.DisplayServer` | `DisplayServer` | Partial | Display safe area, screen orientation and virtual keyboard request state without public native handles. |
 | `Electron2D.DisplayServer+ScreenOrientation` | `DisplayServer.ScreenOrientation` | Partial | Orientation request values for landscape, portrait, reverse and sensor-driven modes. |
 | `Electron2D.DisplayServer+VirtualKeyboardType` | `DisplayServer.VirtualKeyboardType` | Partial | Virtual keyboard layout request values for text, multiline, numeric, phone, email, password and URL input. |
 | `Electron2D.Error` | `Error` | Partial | Minimal signal/runtime error result values. |
 | `Electron2D.ExportAttribute` | `ExportAttribute` / `[Export]` | Partial | Marker attribute for script fields/properties included in explicit serialization and Inspector metadata. |
+| `Electron2D.FocusMode` | `Control.FocusMode` | Partial | Focus mode values for disabled, click-only and direct/all focus in the UI input baseline. |
 | `Electron2D.Font` | `Font` | Partial | Base font resource with string measurement, glyph availability, fallback layout and internal cache. |
 | `Electron2D.HorizontalAlignment` | `HorizontalAlignment` | Partial | Horizontal alignment values used by text drawing APIs. |
 | `Electron2D.Input` | `Input` | Partial | Process-wide action state queries for pressed, just-pressed, strength and four-action vectors. |
@@ -85,8 +86,9 @@ The clean rewrite baseline currently exports the first object-model, resource UI
 | `Electron2D.Mathf` | `Mathf` | Partial | Basic constants, approximate comparison, clamp, interpolation, angle conversion, modulo and snapping helpers. |
 | `Electron2D.MouseButton` | `MouseButton` | Partial | Left/right/middle, wheel and extra button constants for mouse events. |
 | `Electron2D.MouseButtonMask` | `MouseButtonMask` | Partial | Held mouse button bit flags converted from platform state. |
+| `Electron2D.MouseFilter` | `Control.MouseFilter` | Partial | Mouse filter values for stop, pass and ignore GUI input routing. |
 | `Electron2D.Object` | `Object` | Partial | Instance id, `Free()`, `CallDeferred()`, `IsQueuedForDeletion()` and `IsInstanceValid()` baseline. |
-| `Electron2D.Node` | `Node` | Partial | Lifecycle, hierarchy, `Owner`, groups, reparent/move and `QueueFree()` baseline. |
+| `Electron2D.Node` | `Node` | Partial | Lifecycle, hierarchy, `Owner`, groups, reparent/move, `QueueFree()` and `GetViewport()` baseline. |
 | `Electron2D.Node2D` | `Node2D` | Partial | Local/global 2D position, rotation, scale, transform conversion and transform-preserving reparent baseline. |
 | `Electron2D.NodePath` | `NodePath` | Partial | Relative/absolute node path parsing and `GetNode()`/`GetNodeOrNull()` resolution baseline. |
 | `Electron2D.PackedScene` | `PackedScene` | Partial | In-memory pack/instantiate baseline for owned node subtrees. |
@@ -147,7 +149,7 @@ The clean rewrite baseline currently exports the first object-model, resource UI
 | `Electron2D.Vector2` | `Vector2` | Partial | Floating-point 2D vector baseline with arithmetic, length, dot/cross, interpolation and formatting. |
 | `Electron2D.Vector2I` | `Vector2I` | Partial | Integer 2D vector baseline with arithmetic, length, aspect and conversions. |
 | `Electron2D.VerticalAlignment` | `VerticalAlignment` | Partial | Vertical alignment values used by text controls. |
-| `Electron2D.Viewport` | `Viewport` | Partial | Runtime 2D viewport subset with current camera, visible rect, canvas transform, pixel snapping and root instance baseline. |
+| `Electron2D.Viewport` | `Viewport` | Partial | Runtime 2D viewport subset with current camera, visible rect, canvas transform, pixel snapping, root instance and input handled-state baseline. |
 | `Electron2D.ViewportTexture` | `ViewportTexture` | Partial | Dynamic viewport texture returned by `Viewport.GetTexture()` with scene-local texture metadata. |
 | `Electron2D.World2D` | `World2D` | Partial | 2D world object exposing `DirectSpaceState` for direct physics queries without backend handles. |
 

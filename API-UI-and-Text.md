@@ -6,12 +6,14 @@
 
 UI controls, labels, fonts and text alignment values.
 
-This category currently contains `5` public types.
+This category currently contains `7` public types.
 
 | Type | Kind | Summary |
 | --- | --- | --- |
 | [Control](Control) | class | Provides the Electron2D base node for 2D user interface controls. |
+| [FocusMode](FocusMode) | enum | Identifies how a `Electron2D.Control` can receive keyboard, gamepad or mouse focus. |
 | [Font](Font) | class | Provides the Electron2D base resource for text layout and drawing. |
 | [HorizontalAlignment](HorizontalAlignment) | enum | Defines horizontal text alignment values used by Electron2D text drawing APIs. |
 | [Label](Label) | class | Provides the Electron2D control for drawing a single line of plain text. |
+| [MouseFilter](MouseFilter) | enum | Identifies how a `Electron2D.Control` receives and consumes mouse input. |
 | [VerticalAlignment](VerticalAlignment) | enum | Identifies the vertical alignment used by controls that draw text. |
