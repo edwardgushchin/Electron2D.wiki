@@ -6,8 +6,10 @@
 
 Audio resources, playback nodes and audio server state.
 
-This category currently contains `1` public types.
+This category currently contains `3` public types.
 
 | Type | Kind | Summary |
 | --- | --- | --- |
+| [AudioServer](AudioServer) | class | Provides process-wide audio device, bus and voice playback state. |
+| [AudioServer.SpeakerMode](AudioServer-SpeakerMode) | enum | Identifies the speaker layout used by the active audio output. |
 | [AudioStream](AudioStream) | class | Provides the base resource for audio data that can be played by audio nodes. |

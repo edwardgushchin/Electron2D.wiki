@@ -25,7 +25,7 @@ Electron2D provides a compact 2D runtime model: objects, nodes, resources, scene
 | [Display and Localization](API-Display-and-Localization) | Display state, orientation requests, virtual keyboard state and translations. | `5` |
 | [Rendering](API-Rendering) | 2D drawing nodes, textures, viewports, cameras, materials, shaders and rendering server state. | `15` |
 | [Animation and Tweening](API-Animation-and-Tweening) | Frame animation, animation resources, playback nodes and tween sequences. | `16` |
-| [Audio](API-Audio) | Audio resources, playback nodes and audio server state. | `1` |
+| [Audio](API-Audio) | Audio resources, playback nodes and audio server state. | `3` |
 | [Physics](API-Physics) | 2D physics bodies, areas, shapes, query parameters, collisions and physics server boundaries. | `30` |
 | [UI and Text](API-UI-and-Text) | UI controls, labels, fonts and text alignment values. | `5` |
 | [Scripting Metadata](API-Scripting-Metadata) | Attributes used by scripts, serialization metadata and editor-facing script annotations. | `3` |
@@ -34,7 +34,7 @@ Electron2D provides a compact 2D runtime model: objects, nodes, resources, scene
 
 | Item | Status |
 | --- | --- |
-| Runtime API | `121` public types generated from the current assembly |
+| Runtime API | `123` public types generated from the current assembly |
 | Documentation source | XML comments and compiled public surface |
 | Navigation | Category pages, complete index and focused common API sidebar |
 | Release line | `0.1.0 Preview` |
