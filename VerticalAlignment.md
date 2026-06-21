@@ -102,7 +102,9 @@ public const Electron2D.VerticalAlignment Fill
 
 #### Summary
 
-Uses fill alignment. Electron2D 0.1.0 Preview treats this like top alignment for single-line labels.
+Uses fill alignment.
+
+Electron2D 0.1.0 Preview treats this like top alignment for single-line labels.
 
 #### Remarks
 
