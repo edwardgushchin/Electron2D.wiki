@@ -115,9 +115,9 @@ Gets or sets the target audio bus name.
 
 #### Remarks
 
-Electron2D 0.1.0 Preview exposes only the `Master` bus. Other names
-are stored so scenes can keep their intent until user buses are added by
-a later audio task.
+`Electron2D.AudioServer` resolves this name when playback starts. If
+the name does not match an existing bus, the voice falls back to
+`Master`.
 
 Assigning an empty `Electron2D.StringName` restores `Master`.
 
@@ -136,6 +136,8 @@ This property is available since Electron2D 0.1.0 Preview.
 #### See Also
 
 - `Electron2D.AudioServer.GetBusName(System.Int32)`
+- `Electron2D.AudioServer.SetBusName(System.Int32,System.String)`
+- `Electron2D.AudioServer.SetBusSend(System.Int32,Electron2D.StringName)`
 
 ### MaxPolyphony
 

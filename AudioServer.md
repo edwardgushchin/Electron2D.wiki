@@ -26,10 +26,10 @@ public static class Electron2D.AudioServer
 `AudioServer` is the public boundary for querying audio output state.
 It keeps concrete platform backend handles internal to the runtime.
 
-Electron2D 0.1.0 Preview exposes a single default `Master` bus and
-internal voice lifecycle used by `Electron2D.AudioStreamPlayer` and
-`Electron2D.AudioStreamPlayer2D`. User buses, volume routing and audio
-effects are added by later audio tasks.
+Electron2D 0.1.0 Preview exposes the default `Master` bus,
+user-defined buses, simple volume routing, mute and solo state. Audio
+effects and editor-side bus layout editing are not part of this preview
+server surface.
 
 #### Thread Safety
 
@@ -51,16 +51,70 @@ This class is available since Electron2D 0.1.0 Preview.
 
 | Member | Kind | Summary |
 | --- | --- | --- |
+| [`AddBus(System.Int32)`](#addbus-system-int32) | Method | Adds a user audio bus. |
 | [`GetBusCount()`](#getbuscount) | Method | Gets the number of audio buses available to the server. |
 | [`GetBusIndex(System.String)`](#getbusindex-system-string) | Method | Gets the index of an audio bus by name. |
 | [`GetBusName(System.Int32)`](#getbusname-system-int32) | Method | Gets the name of an audio bus by index. |
+| [`GetBusSend(System.Int32)`](#getbussend-system-int32) | Method | Gets the target bus that receives a bus output. |
+| [`GetBusVolumeDb(System.Int32)`](#getbusvolumedb-system-int32) | Method | Gets a bus volume offset in decibels. |
+| [`GetBusVolumeLinear(System.Int32)`](#getbusvolumelinear-system-int32) | Method | Gets a bus volume as linear gain. |
 | [`GetMixRate()`](#getmixrate) | Method | Gets the audio mix rate in hertz. |
 | [`GetOutputLatency()`](#getoutputlatency) | Method | Gets the current audio output latency estimate. |
 | [`GetSpeakerMode()`](#getspeakermode) | Method | Gets the speaker layout reported by the active audio output. |
+| [`IsBusMute(System.Int32)`](#isbusmute-system-int32) | Method | Checks whether a bus is muted. |
+| [`IsBusSolo(System.Int32)`](#isbussolo-system-int32) | Method | Checks whether a bus is soloed. |
 | [`Lock()`](#lock) | Method | Locks the audio server for a group of audio changes. |
+| [`MoveBus(System.Int32, System.Int32)`](#movebus-system-int32--system-int32) | Method | Moves a user audio bus to a different index. |
+| [`RemoveBus(System.Int32)`](#removebus-system-int32) | Method | Removes a user audio bus. |
+| [`SetBusCount(System.Int32)`](#setbuscount-system-int32) | Method | Changes the number of audio buses. |
+| [`SetBusMute(System.Int32, System.Boolean)`](#setbusmute-system-int32--system-boolean) | Method | Enables or disables mute for a bus. |
+| [`SetBusName(System.Int32, System.String)`](#setbusname-system-int32--system-string) | Method | Changes the name of a user audio bus. |
+| [`SetBusSend(System.Int32, Electron2D.StringName)`](#setbussend-system-int32--electron2d-stringname) | Method | Changes the target bus that receives a user bus output. |
+| [`SetBusSolo(System.Int32, System.Boolean)`](#setbussolo-system-int32--system-boolean) | Method | Enables or disables solo for a bus. |
+| [`SetBusVolumeDb(System.Int32, System.Single)`](#setbusvolumedb-system-int32--system-single) | Method | Sets a bus volume offset in decibels. |
+| [`SetBusVolumeLinear(System.Int32, System.Single)`](#setbusvolumelinear-system-int32--system-single) | Method | Sets a bus volume as linear gain. |
 | [`Unlock()`](#unlock) | Method | Unlocks the audio server after a grouped audio change. |
 
 ## Member Details
+
+### AddBus(System.Int32)
+
+Kind: `Method`
+
+```csharp
+public static System.Void AddBus(System.Int32)(System.Int32 atPosition)
+```
+
+#### Summary
+
+Adds a user audio bus.
+
+#### Remarks
+
+`Master` is fixed at index `0`, so explicit insertion
+positions must be from `1` through `Electron2D.AudioServer.GetBusCount`.
+The new bus gets a unique default name and sends to `Master`.
+
+#### Parameters
+
+- `atPosition`: The insertion index, or `-1` to append the bus at the end.
+
+#### Exceptions
+
+- `System.ArgumentOutOfRangeException`: Thrown when `atPosition` is outside the valid range.
+
+#### Thread Safety
+
+This method is safe to call from any thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.AudioServer.SetBusName(System.Int32,System.String)`
+- `Electron2D.AudioServer.SetBusSend(System.Int32,Electron2D.StringName)`
 
 ### GetBusCount()
 
@@ -76,8 +130,9 @@ Gets the number of audio buses available to the server.
 
 #### Remarks
 
-Electron2D 0.1.0 Preview exposes only the default bus. User-defined
-buses and routing controls are added by the audio bus task.
+The bus count is always at least `1` because `Master` cannot
+be removed. User buses are stored in process-wide audio server state and
+are applied to voices started after a bus change.
 
 #### Returns
 
@@ -110,8 +165,8 @@ Gets the index of an audio bus by name.
 
 #### Remarks
 
-Bus lookup is case-sensitive. The preview server recognizes
-`Master` and returns `-1` for every other valid name.
+Bus lookup is case-sensitive. The method returns `-1` when no bus
+currently has `busName`.
 
 #### Parameters
 
@@ -152,7 +207,8 @@ Gets the name of an audio bus by index.
 
 #### Remarks
 
-The preview server contains only index `0`, named `Master`.
+Index `0` is always named `Master`. User buses occupy
+positive indices and may be reordered with `Electron2D.AudioServer.MoveBus(System.Int32,System.Int32)`.
 
 #### Parameters
 
@@ -178,6 +234,132 @@ This method is available since Electron2D 0.1.0 Preview.
 
 - `Electron2D.AudioServer.GetBusCount`
 - `Electron2D.AudioServer.GetBusIndex(System.String)`
+
+### GetBusSend(System.Int32)
+
+Kind: `Method`
+
+```csharp
+public static Electron2D.StringName GetBusSend(System.Int32)(System.Int32 busIdx)
+```
+
+#### Summary
+
+Gets the target bus that receives a bus output.
+
+#### Remarks
+
+User buses default to sending to `Master`. `Master` has no
+send target and returns an empty value.
+
+#### Parameters
+
+- `busIdx`: The bus index to query.
+
+#### Returns
+
+The target bus name, or an empty `Electron2D.StringName` for
+`Master`.
+
+#### Exceptions
+
+- `System.ArgumentOutOfRangeException`: Thrown when `busIdx` does not identify an existing bus.
+
+#### Thread Safety
+
+This method is safe to call from any thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.AudioServer.SetBusSend(System.Int32,Electron2D.StringName)`
+
+### GetBusVolumeDb(System.Int32)
+
+Kind: `Method`
+
+```csharp
+public static System.Single GetBusVolumeDb(System.Int32)(System.Int32 busIdx)
+```
+
+#### Summary
+
+Gets a bus volume offset in decibels.
+
+#### Remarks
+
+This value is stored on the bus itself. It does not include the volume of
+any other bus on the routing path.
+
+#### Parameters
+
+- `busIdx`: The bus index to query.
+
+#### Returns
+
+The bus decibel volume offset.
+
+#### Exceptions
+
+- `System.ArgumentOutOfRangeException`: Thrown when `busIdx` does not identify an existing bus.
+
+#### Thread Safety
+
+This method is safe to call from any thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.AudioServer.GetBusVolumeLinear(System.Int32)`
+- `Electron2D.AudioServer.SetBusVolumeDb(System.Int32,System.Single)`
+
+### GetBusVolumeLinear(System.Int32)
+
+Kind: `Method`
+
+```csharp
+public static System.Single GetBusVolumeLinear(System.Int32)(System.Int32 busIdx)
+```
+
+#### Summary
+
+Gets a bus volume as linear gain.
+
+#### Remarks
+
+The returned value is converted from the bus decibel volume only. It does
+not include any routed parent bus.
+
+#### Parameters
+
+- `busIdx`: The bus index to query.
+
+#### Returns
+
+The bus volume as linear gain.
+
+#### Exceptions
+
+- `System.ArgumentOutOfRangeException`: Thrown when `busIdx` does not identify an existing bus.
+
+#### Thread Safety
+
+This method is safe to call from any thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.AudioServer.GetBusVolumeDb(System.Int32)`
+- `Electron2D.AudioServer.SetBusVolumeLinear(System.Int32,System.Single)`
 
 ### GetMixRate()
 
@@ -280,6 +462,87 @@ This method is available since Electron2D 0.1.0 Preview.
 
 - `Electron2D.AudioServer.SpeakerMode`
 
+### IsBusMute(System.Int32)
+
+Kind: `Method`
+
+```csharp
+public static System.Boolean IsBusMute(System.Int32)(System.Int32 busIdx)
+```
+
+#### Summary
+
+Checks whether a bus is muted.
+
+#### Remarks
+
+The result describes the bus flag only. It does not inspect parent buses
+on the routing path.
+
+#### Parameters
+
+- `busIdx`: The bus index to query.
+
+#### Returns
+
+`true` when the bus is muted; otherwise `false`.
+
+#### Exceptions
+
+- `System.ArgumentOutOfRangeException`: Thrown when `busIdx` does not identify an existing bus.
+
+#### Thread Safety
+
+This method is safe to call from any thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.AudioServer.SetBusMute(System.Int32,System.Boolean)`
+
+### IsBusSolo(System.Int32)
+
+Kind: `Method`
+
+```csharp
+public static System.Boolean IsBusSolo(System.Int32)(System.Int32 busIdx)
+```
+
+#### Summary
+
+Checks whether a bus is soloed.
+
+#### Remarks
+
+The result describes the bus flag only. It does not inspect other buses.
+
+#### Parameters
+
+- `busIdx`: The bus index to query.
+
+#### Returns
+
+`true` when the bus is soloed; otherwise `false`.
+
+#### Exceptions
+
+- `System.ArgumentOutOfRangeException`: Thrown when `busIdx` does not identify an existing bus.
+
+#### Thread Safety
+
+This method is safe to call from any thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.AudioServer.SetBusSolo(System.Int32,System.Boolean)`
+
 ### Lock()
 
 Kind: `Method`
@@ -310,6 +573,376 @@ This method is available since Electron2D 0.1.0 Preview.
 #### See Also
 
 - `Electron2D.AudioServer.Unlock`
+
+### MoveBus(System.Int32, System.Int32)
+
+Kind: `Method`
+
+```csharp
+public static System.Void MoveBus(System.Int32, System.Int32)(System.Int32 index, System.Int32 toIndex)
+```
+
+#### Summary
+
+Moves a user audio bus to a different index.
+
+#### Remarks
+
+The `Master` bus remains fixed at index `0`. If moving a bus
+would leave any user bus sending to itself or to a bus on its right, that
+send target is reset to `Master`.
+
+#### Parameters
+
+- `index`: The current bus index.
+- `toIndex`: The target bus index.
+
+#### Exceptions
+
+- `System.ArgumentOutOfRangeException`: Thrown when either index is outside the valid bus range.
+- `System.InvalidOperationException`: Thrown when `index` or `toIndex` is
+`0`.
+
+#### Thread Safety
+
+This method is safe to call from any thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.AudioServer.GetBusName(System.Int32)`
+- `Electron2D.AudioServer.SetBusSend(System.Int32,Electron2D.StringName)`
+
+### RemoveBus(System.Int32)
+
+Kind: `Method`
+
+```csharp
+public static System.Void RemoveBus(System.Int32)(System.Int32 index)
+```
+
+#### Summary
+
+Removes a user audio bus.
+
+#### Remarks
+
+Removing a bus reroutes remaining buses that sent to it back to
+`Master`. The `Master` bus at index `0` cannot be
+removed.
+
+#### Parameters
+
+- `index`: The bus index to remove.
+
+#### Exceptions
+
+- `System.ArgumentOutOfRangeException`: Thrown when `index` does not identify an existing bus.
+- `System.InvalidOperationException`: Thrown when `index` is `0`.
+
+#### Thread Safety
+
+This method is safe to call from any thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.AudioServer.AddBus(System.Int32)`
+- `Electron2D.AudioServer.SetBusCount(System.Int32)`
+
+### SetBusCount(System.Int32)
+
+Kind: `Method`
+
+```csharp
+public static System.Void SetBusCount(System.Int32)(System.Int32 amount)
+```
+
+#### Summary
+
+Changes the number of audio buses.
+
+#### Remarks
+
+The value must be at least `1`. Increasing the count appends
+user buses routed to `Master`. Decreasing the count removes buses
+from the end and reroutes remaining buses whose send target was removed.
+
+The change applies to voices started after the bus layout update.
+Existing voices keep the playback snapshot created when they started.
+
+#### Parameters
+
+- `amount`: The requested bus count, including the `Master` bus.
+
+#### Exceptions
+
+- `System.ArgumentOutOfRangeException`: Thrown when `amount` is less than `1`.
+
+#### Thread Safety
+
+This method is safe to call from any thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.AudioServer.AddBus(System.Int32)`
+- `Electron2D.AudioServer.GetBusCount`
+- `Electron2D.AudioServer.RemoveBus(System.Int32)`
+
+### SetBusMute(System.Int32, System.Boolean)
+
+Kind: `Method`
+
+```csharp
+public static System.Void SetBusMute(System.Int32, System.Boolean)(System.Int32 busIdx, System.Boolean enable)
+```
+
+#### Summary
+
+Enables or disables mute for a bus.
+
+#### Remarks
+
+A muted bus silences voices whose routing path contains that bus. The
+change applies to voices started after the state change.
+
+#### Parameters
+
+- `busIdx`: The bus index to change.
+- `enable`: `true` to mute the bus; otherwise `false`.
+
+#### Exceptions
+
+- `System.ArgumentOutOfRangeException`: Thrown when `busIdx` does not identify an existing bus.
+
+#### Thread Safety
+
+This method is safe to call from any thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.AudioServer.IsBusMute(System.Int32)`
+- `Electron2D.AudioServer.SetBusSolo(System.Int32,System.Boolean)`
+
+### SetBusName(System.Int32, System.String)
+
+Kind: `Method`
+
+```csharp
+public static System.Void SetBusName(System.Int32, System.String)(System.Int32 busIdx, System.String name)
+```
+
+#### Summary
+
+Changes the name of a user audio bus.
+
+#### Remarks
+
+Bus names are case-sensitive and must be unique. Renaming a bus updates
+other bus send targets that referenced the old name.
+
+#### Parameters
+
+- `busIdx`: The bus index to rename.
+- `name`: The new bus name.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty, whitespace-only or already
+used by another bus.
+- `System.ArgumentNullException`: Thrown when `name` is `null`.
+- `System.ArgumentOutOfRangeException`: Thrown when `busIdx` does not identify an existing bus.
+- `System.InvalidOperationException`: Thrown when `busIdx` is `0`.
+
+#### Thread Safety
+
+This method is safe to call from any thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.AudioServer.GetBusName(System.Int32)`
+
+### SetBusSend(System.Int32, Electron2D.StringName)
+
+Kind: `Method`
+
+```csharp
+public static System.Void SetBusSend(System.Int32, Electron2D.StringName)(System.Int32 busIdx, Electron2D.StringName send)
+```
+
+#### Summary
+
+Changes the target bus that receives a user bus output.
+
+#### Remarks
+
+User buses may only send to an existing bus on their left. This keeps the
+routing graph acyclic. `Master` accepts only an empty send target.
+
+#### Parameters
+
+- `busIdx`: The bus index to route.
+- `send`: The target bus name, or an empty value to use `Master` for user
+buses.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `send` names no existing bus.
+- `System.ArgumentOutOfRangeException`: Thrown when `busIdx` does not identify an existing bus.
+- `System.InvalidOperationException`: Thrown when the requested route would point from `Master` to another
+bus, to the same bus, or to a bus on the right.
+
+#### Thread Safety
+
+This method is safe to call from any thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.AudioServer.GetBusSend(System.Int32)`
+
+### SetBusSolo(System.Int32, System.Boolean)
+
+Kind: `Method`
+
+```csharp
+public static System.Void SetBusSolo(System.Int32, System.Boolean)(System.Int32 busIdx, System.Boolean enable)
+```
+
+#### Summary
+
+Enables or disables solo for a bus.
+
+#### Remarks
+
+When any bus is solo, voices are audible only if their routing path
+contains at least one solo bus. The change applies to voices started
+after the state change.
+
+#### Parameters
+
+- `busIdx`: The bus index to change.
+- `enable`: `true` to solo the bus; otherwise `false`.
+
+#### Exceptions
+
+- `System.ArgumentOutOfRangeException`: Thrown when `busIdx` does not identify an existing bus.
+
+#### Thread Safety
+
+This method is safe to call from any thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.AudioServer.IsBusSolo(System.Int32)`
+- `Electron2D.AudioServer.SetBusMute(System.Int32,System.Boolean)`
+
+### SetBusVolumeDb(System.Int32, System.Single)
+
+Kind: `Method`
+
+```csharp
+public static System.Void SetBusVolumeDb(System.Int32, System.Single)(System.Int32 busIdx, System.Single volumeDb)
+```
+
+#### Summary
+
+Sets a bus volume offset in decibels.
+
+#### Remarks
+
+The value is added to the voice volume and to every other bus volume on
+the routing path. Setting volume on `Master` changes the global
+output level for future voices.
+
+#### Parameters
+
+- `busIdx`: The bus index to change.
+- `volumeDb`: The finite decibel offset.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `volumeDb` is not finite.
+- `System.ArgumentOutOfRangeException`: Thrown when `busIdx` does not identify an existing bus.
+
+#### Thread Safety
+
+This method is safe to call from any thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.AudioServer.GetBusVolumeDb(System.Int32)`
+- `Electron2D.AudioServer.SetBusVolumeLinear(System.Int32,System.Single)`
+
+### SetBusVolumeLinear(System.Int32, System.Single)
+
+Kind: `Method`
+
+```csharp
+public static System.Void SetBusVolumeLinear(System.Int32, System.Single)(System.Int32 busIdx, System.Single volumeLinear)
+```
+
+#### Summary
+
+Sets a bus volume as linear gain.
+
+#### Remarks
+
+A value of `1` maps to `0 dB`. A value of `0` maps to the
+preview quiet floor used for deterministic runtime tests.
+
+#### Parameters
+
+- `busIdx`: The bus index to change.
+- `volumeLinear`: A finite non-negative linear gain.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `volumeLinear` is not finite.
+- `System.ArgumentOutOfRangeException`: Thrown when `busIdx` does not identify an existing bus
+or when `volumeLinear` is negative.
+
+#### Thread Safety
+
+This method is safe to call from any thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.AudioServer.GetBusVolumeLinear(System.Int32)`
+- `Electron2D.AudioServer.SetBusVolumeDb(System.Int32,System.Single)`
 
 ### Unlock()
 
