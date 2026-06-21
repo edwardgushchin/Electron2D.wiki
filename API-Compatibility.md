@@ -1,9 +1,7 @@
-# API Compatibility
-
 Status: GitHub Wiki source for `Electron2D 0.1.0 Preview`.
 Updated: 2026-06-21.
 
-Electron2D documents the agreed 2D runtime API subset here. This table is a release guard for public types and intentionally excludes removed legacy component APIs.
+Electron2D documents the agreed 2D runtime API subset here. This table is a release guard for public types included in the preview surface.
 
 The clean rewrite baseline currently exports the first object-model, resource UID, 2D math, random number generator, identity, Variant value-carrier, C# scripting marker attributes, keyboard/mouse/gamepad/touch input event baseline, action input baseline, display mobile state baseline, texture/viewport/shader, text/UI baseline, translation baseline, frame-based sprite animation, resource animation tracks, `AnimationPlayer`, `Tween`, rendering server boundary, physics server RID-boundary types, first 2D physics nodes, concrete 2D shape resources, physics material resource, `Area2D` overlap signals baseline, direct 2D physics query baseline, fixed physics tick, basic rigid body movement, `CharacterBody2D` kinematic movement baseline and debug collision shape hooks. Planned entries below describe the target public surface for future tasks, not implemented API.
 
@@ -15,7 +13,6 @@ The clean rewrite baseline currently exports the first object-model, resource UI
 | Partial | Implemented only for the described subset |
 | Experimental | Implemented but allowed to change before stable release |
 | Planned | Required by `0.1.0 Preview`, not implemented yet |
-| Not planned | Intentionally excluded from the public API |
 
 ## Current Public Runtime Surface
 
@@ -147,18 +144,3 @@ The clean rewrite baseline currently exports the first object-model, resource UI
 | API | Reference | Status | Notes |
 | --- | --- | --- | --- |
 | `Electron2D.Timer` | `Timer` | Planned | Timer node. |
-
-## Explicitly Not Planned Legacy API
-
-| API | Reference | Status | Notes |
-| --- | --- | --- | --- |
-| `Electron2D.IComponent` | None | Not planned | Legacy component history is removed. |
-| `Electron2D.SpriteRenderer` | None | Not planned | Rendering must use dedicated scene nodes such as `Sprite2D`. |
-| `Electron2D.SpriteAnimator` | None | Not planned | Animation must use dedicated resources/nodes such as future `SpriteFrames` and `AnimatedSprite2D`. |
-| `Electron2D.AudioSource` | None | Not planned | Legacy audio component is excluded. |
-| `Electron2D.Rigidbody` | None | Not planned | Legacy component physics is excluded. |
-| `Electron2D.Collider` | None | Not planned | Legacy component physics is excluded. |
-| `Electron2D.BoxCollider` | None | Not planned | Collision API must use `CollisionShape2D` and shape resources. |
-| `Electron2D.CircleCollider` | None | Not planned | Collision API must use `CollisionShape2D` and shape resources. |
-| `Electron2D.PolygonCollider` | None | Not planned | Collision API must use the agreed shape subset. |
-| `Electron2D.PhysicsBodyType` | None | Not planned | Physics body selection must use concrete body node types. |
