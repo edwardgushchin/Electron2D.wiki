@@ -27,6 +27,8 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [AudioServer](AudioServer) | class | Provides process-wide audio device, bus and voice playback state. |
 | [AudioServer.SpeakerMode](AudioServer-SpeakerMode) | enum | Identifies the speaker layout used by the active audio output. |
 | [AudioStream](AudioStream) | class | Provides the base resource for audio data that can be played by audio nodes. |
+| [AudioStreamPlayer](AudioStreamPlayer) | class | Plays an `Electron2D.AudioStream` without positional attenuation. |
+| [AudioStreamPlayer2D](AudioStreamPlayer2D) | class | Plays an `Electron2D.AudioStream` as a sound source in 2D space. |
 | [Callable](Callable) | struct | Represents the callable value type. |
 | [CallbackTweener](CallbackTweener) | class | Calls a `Electron2D.Callable` when a tween sequence reaches this step. |
 | [Camera2D](Camera2D) | class | Provides the Electron2D 2D camera node for selecting the visible canvas region. |

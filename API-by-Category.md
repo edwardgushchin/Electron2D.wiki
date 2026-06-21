@@ -16,7 +16,7 @@ Browse the generated runtime API by domain. Use the complete index when you alre
 | [Display and Localization](API-Display-and-Localization) | Display state, orientation requests, virtual keyboard state and translations. | `5` |
 | [Rendering](API-Rendering) | 2D drawing nodes, textures, viewports, cameras, materials, shaders and rendering server state. | `15` |
 | [Animation and Tweening](API-Animation-and-Tweening) | Frame animation, animation resources, playback nodes and tween sequences. | `16` |
-| [Audio](API-Audio) | Audio resources, playback nodes and audio server state. | `3` |
+| [Audio](API-Audio) | Audio resources, playback nodes and audio server state. | `5` |
 | [Physics](API-Physics) | 2D physics bodies, areas, shapes, query parameters, collisions and physics server boundaries. | `30` |
 | [UI and Text](API-UI-and-Text) | UI controls, labels, fonts and text alignment values. | `5` |
 | [Scripting Metadata](API-Scripting-Metadata) | Attributes used by scripts, serialization metadata and editor-facing script annotations. | `3` |

@@ -25,11 +25,12 @@ public abstract class Electron2D.AudioStream : Electron2D.Resource
 
 `AudioStream` describes reusable sound or music data. Concrete stream
 instances are created by the resource import pipeline and are consumed by
-future audio playback nodes.
+audio playback nodes such as `Electron2D.AudioStreamPlayer` and
+`Electron2D.AudioStreamPlayer2D`.
 
 Electron2D 0.1.0 Preview exposes stream metadata queries only. Device
-playback, bus routing and stream playback handles are separate audio
-runtime tasks.
+lifecycle, user bus routing and public stream playback handle objects are
+separate audio runtime tasks.
 
 #### Thread Safety
 
@@ -44,6 +45,8 @@ This type is available since Electron2D 0.1.0 Preview.
 
 #### See Also
 
+- `Electron2D.AudioStreamPlayer`
+- `Electron2D.AudioStreamPlayer2D`
 - `Electron2D.Resource`
 
 ## Members

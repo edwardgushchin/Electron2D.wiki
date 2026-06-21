@@ -6,10 +6,12 @@
 
 Audio resources, playback nodes and audio server state.
 
-This category currently contains `3` public types.
+This category currently contains `5` public types.
 
 | Type | Kind | Summary |
 | --- | --- | --- |
 | [AudioServer](AudioServer) | class | Provides process-wide audio device, bus and voice playback state. |
 | [AudioServer.SpeakerMode](AudioServer-SpeakerMode) | enum | Identifies the speaker layout used by the active audio output. |
 | [AudioStream](AudioStream) | class | Provides the base resource for audio data that can be played by audio nodes. |
+| [AudioStreamPlayer](AudioStreamPlayer) | class | Plays an `Electron2D.AudioStream` without positional attenuation. |
+| [AudioStreamPlayer2D](AudioStreamPlayer2D) | class | Plays an `Electron2D.AudioStream` as a sound source in 2D space. |

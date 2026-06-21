@@ -27,8 +27,9 @@ public static class Electron2D.AudioServer
 It keeps concrete platform backend handles internal to the runtime.
 
 Electron2D 0.1.0 Preview exposes a single default `Master` bus and
-internal voice lifecycle used by future playback nodes. User buses, volume
-routing and audio effects are added by later audio tasks.
+internal voice lifecycle used by `Electron2D.AudioStreamPlayer` and
+`Electron2D.AudioStreamPlayer2D`. User buses, volume routing and audio
+effects are added by later audio tasks.
 
 #### Thread Safety
 
@@ -43,6 +44,8 @@ This class is available since Electron2D 0.1.0 Preview.
 #### See Also
 
 - `Electron2D.AudioStream`
+- `Electron2D.AudioStreamPlayer`
+- `Electron2D.AudioStreamPlayer2D`
 
 ## Members
 
