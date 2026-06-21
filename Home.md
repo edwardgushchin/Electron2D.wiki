@@ -23,7 +23,7 @@ Electron2D provides a compact 2D runtime model: objects, nodes, resources, scene
 | [Math and Data](API-Math-and-Data) | 2D math value types, color, random number generation, variants and collection values. | `12` |
 | [Input](API-Input) | Input state, input maps, keyboard, mouse, gamepad and touch event types. | `20` |
 | [Display and Localization](API-Display-and-Localization) | Display state, orientation requests, virtual keyboard state and translations. | `5` |
-| [Rendering](API-Rendering) | 2D drawing nodes, textures, viewports, cameras, materials, shaders and rendering server state. | `15` |
+| [Rendering](API-Rendering) | 2D drawing nodes, textures, tile maps, viewports, cameras, materials, shaders and rendering server state. | `20` |
 | [Animation and Tweening](API-Animation-and-Tweening) | Frame animation, animation resources, playback nodes and tween sequences. | `16` |
 | [Audio](API-Audio) | Audio resources, playback nodes and audio server state. | `5` |
 | [Physics](API-Physics) | 2D physics bodies, areas, shapes, query parameters, collisions and physics server boundaries. | `30` |
@@ -34,7 +34,7 @@ Electron2D provides a compact 2D runtime model: objects, nodes, resources, scene
 
 | Item | Status |
 | --- | --- |
-| Runtime API | `125` public types generated from the current assembly |
+| Runtime API | `130` public types generated from the current assembly |
 | Documentation source | XML comments and compiled public surface |
 | Navigation | Category pages, complete index and focused common API sidebar |
 | Release line | `0.1.0 Preview` |

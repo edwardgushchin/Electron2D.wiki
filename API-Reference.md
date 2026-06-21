@@ -122,6 +122,11 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [StaticBody2D](StaticBody2D) | class | Provides an Electron2D static 2D physics body. |
 | [StringName](StringName) | struct | Represents the string name value type. |
 | [Texture2D](Texture2D) | class | Provides the Electron2D base resource for 2D textures. |
+| [TileData](TileData) | class | Stores per-tile metadata consumed by `Electron2D.TileMapLayer`. |
+| [TileMapLayer](TileMapLayer) | class | Provides a single 2D tilemap layer. |
+| [TileSet](TileSet) | class | Stores tile sources and shared tilemap settings. |
+| [TileSetAtlasSource](TileSetAtlasSource) | class | Provides a tile set source backed by a texture atlas. |
+| [TileSetSource](TileSetSource) | class | Provides the base resource for entries stored inside a `Electron2D.TileSet`. |
 | [ToolAttribute](ToolAttribute) | class | Marks a C# script class as capable of explicit editor-time execution. |
 | [Transform2D](Transform2D) | struct | Represents the transform2 d value type. |
 | [Translation](Translation) | class | Stores translated messages for one locale. |

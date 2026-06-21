@@ -1,11 +1,11 @@
 [Home](Home) | [API by Category](API-by-Category) | [Complete API Index](API-Reference) | [API Compatibility](API-Compatibility)
 
 Status: GitHub Wiki source for `Electron2D 0.1.0 Preview`.
-Updated: 2026-06-21.
+Updated: 2026-06-22.
 
 Electron2D documents the agreed 2D runtime API subset here. This table is a release guard for public types included in the preview surface.
 
-The clean rewrite baseline currently exports the first object-model, resource UID, 2D math, random number generator, identity, Variant value-carrier, C# scripting marker attributes, keyboard/mouse/gamepad/touch input event baseline, action input baseline, display mobile state baseline, texture/viewport/shader, text/UI baseline, translation baseline, frame-based sprite animation, resource animation tracks, `AnimationPlayer`, `Tween`, `AudioStream` metadata baseline, `AudioServer` query boundary and bus routing, `AudioStreamPlayer` and `AudioStreamPlayer2D` playback nodes, rendering server boundary, physics server RID-boundary types, first 2D physics nodes, concrete 2D shape resources, physics material resource, `Area2D` overlap signals baseline, direct 2D physics query baseline, fixed physics tick, basic rigid body movement, `CharacterBody2D` kinematic movement baseline and debug collision shape hooks. Planned entries below describe the target public surface for future tasks, not implemented API.
+The clean rewrite baseline currently exports the first object-model, resource UID, 2D math, random number generator, identity, Variant value-carrier, C# scripting marker attributes, keyboard/mouse/gamepad/touch input event baseline, action input baseline, display mobile state baseline, texture/viewport/shader, tile set and tile map layer runtime baseline, text/UI baseline, translation baseline, frame-based sprite animation, resource animation tracks, `AnimationPlayer`, `Tween`, `AudioStream` metadata baseline, `AudioServer` query boundary and bus routing, `AudioStreamPlayer` and `AudioStreamPlayer2D` playback nodes, rendering server boundary, physics server RID-boundary types, first 2D physics nodes, concrete 2D shape resources, physics material resource, `Area2D` overlap signals baseline, direct 2D physics query baseline, fixed physics tick, basic rigid body movement, `CharacterBody2D` kinematic movement baseline and debug collision shape hooks. Planned entries below describe the target public surface for future tasks, not implemented API.
 
 ## Status Legend
 
@@ -129,6 +129,11 @@ The clean rewrite baseline currently exports the first object-model, resource UI
 | `Electron2D.StaticBody2D` | `StaticBody2D` | Partial | RID lifecycle, constant velocity storage and transform sync baseline. |
 | `Electron2D.StringName` | `StringName` | Partial | Immutable interned-name baseline with ordinal equality, hashing, empty/default semantics and string conversion. |
 | `Electron2D.Texture2D` | `Texture2D` | Partial | Abstract texture resource baseline for size, alpha, mipmaps and pixel opacity queries. |
+| `Electron2D.TileData` | `TileData` | Partial | Tile metadata resource with modulation, texture origin, z-index and per-layer collision polygon settings. |
+| `Electron2D.TileMapLayer` | `TileMapLayer` | Partial | Runtime tile map layer with cell storage, coordinate conversion, canvas submission, body RID queries and one-way tile collision shapes. |
+| `Electron2D.TileSet` | `TileSet` | Partial | Tile set resource with tile size, source id mapping, source lookup and deterministic source listing. |
+| `Electron2D.TileSetAtlasSource` | `TileSetAtlasSource` | Partial | Atlas-backed tile source with texture region size, tile registration, tile data lookup and source rectangle queries. |
+| `Electron2D.TileSetSource` | `TileSetSource` | Partial | Base resource type for tile sources stored in `TileSet`. |
 | `Electron2D.ToolAttribute` | `ToolAttribute` / `[Tool]` | Experimental | Marker attribute for editor-time script intent; current metadata marks it experimental and sandboxed. |
 | `Electron2D.Transform2D` | `Transform2D` | Partial | 2D basis/origin transform baseline with point transforms, composition and inverse. |
 | `Electron2D.Translation` | `Translation` | Partial | Locale-bound resource with source message keys, optional contexts and deterministic message listing. |

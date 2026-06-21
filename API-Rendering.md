@@ -4,9 +4,9 @@
 
 <!-- Page title: Rendering -->
 
-2D drawing nodes, textures, viewports, cameras, materials, shaders and rendering server state.
+2D drawing nodes, textures, tile maps, viewports, cameras, materials, shaders and rendering server state.
 
-This category currently contains `15` public types.
+This category currently contains `20` public types.
 
 | Type | Kind | Summary |
 | --- | --- | --- |
@@ -23,5 +23,10 @@ This category currently contains `15` public types.
 | [ShaderMaterial](ShaderMaterial) | class | Provides the Electron2D material resource backed by a custom `Electron2D.ShaderMaterial.Shader`. |
 | [Sprite2D](Sprite2D) | class | Provides a node that submits a 2D texture for drawing. |
 | [Texture2D](Texture2D) | class | Provides the Electron2D base resource for 2D textures. |
+| [TileData](TileData) | class | Stores per-tile metadata consumed by `Electron2D.TileMapLayer`. |
+| [TileMapLayer](TileMapLayer) | class | Provides a single 2D tilemap layer. |
+| [TileSet](TileSet) | class | Stores tile sources and shared tilemap settings. |
+| [TileSetAtlasSource](TileSetAtlasSource) | class | Provides a tile set source backed by a texture atlas. |
+| [TileSetSource](TileSetSource) | class | Provides the base resource for entries stored inside a `Electron2D.TileSet`. |
 | [Viewport](Viewport) | class | Provides the Electron2D viewport node for 2D camera selection and canvas transforms. |
 | [ViewportTexture](ViewportTexture) | class | Provides an Electron2D dynamic texture for the contents of a `Electron2D.Viewport`. |
