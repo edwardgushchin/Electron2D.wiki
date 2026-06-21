@@ -10,128 +10,128 @@ Generated public API reference for the Electron2D runtime assembly.
 
 | Type | Kind | Summary |
 | --- | --- | --- |
-| [Electron2D.AnimatedSprite2D](API-Electron2D-AnimatedSprite2D.md) | class | Displays and advances a texture-frame animation from a `Electron2D.AnimatedSprite2D.SpriteFrames` resource. |
-| [Electron2D.Animation](API-Electron2D-Animation.md) | class | Stores keyframed value and method-call tracks for `Electron2D.AnimationPlayer`. |
-| [Electron2D.Animation.InterpolationTypeEnum](API-Electron2D-Animation-InterpolationTypeEnum.md) | enum | Describes how value tracks produce values between neighboring keys. |
-| [Electron2D.Animation.LoopModeEnum](API-Electron2D-Animation-LoopModeEnum.md) | enum | Describes how playback behaves when it reaches the end of the resource. |
-| [Electron2D.Animation.TrackTypeEnum](API-Electron2D-Animation-TrackTypeEnum.md) | enum | Describes the supported animation track kinds. |
-| [Electron2D.AnimationLibrary](API-Electron2D-AnimationLibrary.md) | class | Stores named `Electron2D.Animation` resources for `Electron2D.AnimationPlayer`. |
-| [Electron2D.AnimationPlayer](API-Electron2D-AnimationPlayer.md) | class | Plays `Electron2D.Animation` resources against nodes in the scene tree. |
-| [Electron2D.Area2D](API-Electron2D-Area2D.md) | class | Provides an Electron2D 2D area node for overlap and influence queries. |
-| [Electron2D.AtlasTexture](API-Electron2D-AtlasTexture.md) | class | Provides an Electron2D texture that draws a region of another `Electron2D.Texture2D`. |
-| [Electron2D.Callable](API-Electron2D-Callable.md) | struct | Represents the callable value type. |
-| [Electron2D.CallbackTweener](API-Electron2D-CallbackTweener.md) | class | Calls a `Electron2D.Callable` when a tween sequence reaches this step. |
-| [Electron2D.Camera2D](API-Electron2D-Camera2D.md) | class | Provides the Electron2D 2D camera node for selecting the visible canvas region. |
-| [Electron2D.CanvasItem](API-Electron2D-CanvasItem.md) | class | Provides the Electron2D base node for items that can be drawn on a 2D canvas. |
-| [Electron2D.CanvasLayer](API-Electron2D-CanvasLayer.md) | class | Provides an Electron2D node that renders 2D descendants on an independent canvas layer. |
-| [Electron2D.CapsuleShape2D](API-Electron2D-CapsuleShape2D.md) | class | Provides a capsule-shaped 2D physics resource. |
-| [Electron2D.CharacterBody2D](API-Electron2D-CharacterBody2D.md) | class | Provides a 2D character body moved directly by user code. |
-| [Electron2D.CharacterBody2D.MotionModeEnum](API-Electron2D-CharacterBody2D-MotionModeEnum.md) | enum | Identifies how collisions are classified during slide movement. |
-| [Electron2D.CharacterBody2D.PlatformOnLeaveEnum](API-Electron2D-CharacterBody2D-PlatformOnLeaveEnum.md) | enum | Identifies how platform velocity should be applied when leaving a platform. |
-| [Electron2D.CircleShape2D](API-Electron2D-CircleShape2D.md) | class | Provides a circular 2D physics shape resource. |
-| [Electron2D.CollisionObject2D](API-Electron2D-CollisionObject2D.md) | class | Provides the Electron2D base node for 2D objects that own a physics server RID. |
-| [Electron2D.CollisionShape2D](API-Electron2D-CollisionShape2D.md) | class | Provides a node that attaches a `Electron2D.Shape2D` to a collision object. |
-| [Electron2D.Color](API-Electron2D-Color.md) | struct | Represents the color value type. |
-| [Electron2D.ConcavePolygonShape2D](API-Electron2D-ConcavePolygonShape2D.md) | class | Provides a concave polygon 2D physics shape resource backed by line segments. |
-| [Electron2D.ConnectFlags](API-Electron2D-ConnectFlags.md) | enum | Identifies values used by the connect flags API. |
-| [Electron2D.Control](API-Electron2D-Control.md) | class | Provides the Electron2D base node for 2D user interface controls. |
-| [Electron2D.ConvexPolygonShape2D](API-Electron2D-ConvexPolygonShape2D.md) | class | Provides a convex polygon 2D physics shape resource. |
-| [Electron2D.DisplayServer](API-Electron2D-DisplayServer.md) | class | Provides display, orientation and virtual keyboard state. |
-| [Electron2D.DisplayServer.ScreenOrientation](API-Electron2D-DisplayServer-ScreenOrientation.md) | enum | Identifies a requested screen orientation. |
-| [Electron2D.DisplayServer.VirtualKeyboardType](API-Electron2D-DisplayServer-VirtualKeyboardType.md) | enum | Identifies the requested virtual keyboard layout. |
-| [Electron2D.Error](API-Electron2D-Error.md) | enum | Identifies values used by the error API. |
-| [Electron2D.ExportAttribute](API-Electron2D-ExportAttribute.md) | class | Marks a script field or property as an exported value that can be serialized and shown by editor tooling. |
-| [Electron2D.Font](API-Electron2D-Font.md) | class | Provides the Electron2D base resource for text layout and drawing. |
-| [Electron2D.HorizontalAlignment](API-Electron2D-HorizontalAlignment.md) | enum | Defines horizontal text alignment values used by Electron2D text drawing APIs. |
-| [Electron2D.Input](API-Electron2D-Input.md) | class | Provides process-wide action input state. |
-| [Electron2D.InputEvent](API-Electron2D-InputEvent.md) | class | Base class for Electron2D input events delivered to `Electron2D.Node._Input(Electron2D.InputEvent)`. |
-| [Electron2D.InputEventAction](API-Electron2D-InputEventAction.md) | class | Represents a direct action input event. |
-| [Electron2D.InputEventFromWindow](API-Electron2D-InputEventFromWindow.md) | class | Base class for input events that originate from a platform window. |
-| [Electron2D.InputEventJoypadButton](API-Electron2D-InputEventJoypadButton.md) | class | Represents a gamepad button press or release. |
-| [Electron2D.InputEventJoypadMotion](API-Electron2D-InputEventJoypadMotion.md) | class | Represents a gamepad axis motion event. |
-| [Electron2D.InputEventKey](API-Electron2D-InputEventKey.md) | class | Represents a keyboard key press, release, echo, or text input scalar value. |
-| [Electron2D.InputEventMouse](API-Electron2D-InputEventMouse.md) | class | Base class for mouse input events. |
-| [Electron2D.InputEventMouseButton](API-Electron2D-InputEventMouseButton.md) | class | Represents a mouse button press, release, or wheel step. |
-| [Electron2D.InputEventMouseMotion](API-Electron2D-InputEventMouseMotion.md) | class | Represents a mouse movement event. |
-| [Electron2D.InputEventScreenDrag](API-Electron2D-InputEventScreenDrag.md) | class | Represents a screen touch drag event. |
-| [Electron2D.InputEventScreenTouch](API-Electron2D-InputEventScreenTouch.md) | class | Represents a screen touch press, release or cancel event. |
-| [Electron2D.InputEventWithModifiers](API-Electron2D-InputEventWithModifiers.md) | class | Base class for input events that carry keyboard modifier state. |
-| [Electron2D.InputMap](API-Electron2D-InputMap.md) | class | Stores input actions and their input event bindings. |
-| [Electron2D.IntervalTweener](API-Electron2D-IntervalTweener.md) | class | Consumes time inside a tween sequence without changing objects. |
-| [Electron2D.JoyAxis](API-Electron2D-JoyAxis.md) | enum | Identifies a normalized gamepad axis. |
-| [Electron2D.JoyButton](API-Electron2D-JoyButton.md) | enum | Identifies a standardized gamepad button. |
-| [Electron2D.Key](API-Electron2D-Key.md) | enum | Identifies a keyboard key in the Electron2D input event model. |
-| [Electron2D.KeyLocation](API-Electron2D-KeyLocation.md) | enum | Identifies the left or right location of a keyboard key. |
-| [Electron2D.KinematicCollision2D](API-Electron2D-KinematicCollision2D.md) | class | Holds collision data returned by 2D body movement methods. |
-| [Electron2D.Label](API-Electron2D-Label.md) | class | Provides the Electron2D control for drawing a single line of plain text. |
-| [Electron2D.Material](API-Electron2D-Material.md) | class | Provides the Electron2D base resource for visual materials. |
-| [Electron2D.Mathf](API-Electron2D-Mathf.md) | class | Represents the mathf type. |
-| [Electron2D.MouseButton](API-Electron2D-MouseButton.md) | enum | Identifies a mouse button or mouse wheel direction in the Electron2D input model. |
-| [Electron2D.MouseButtonMask](API-Electron2D-MouseButtonMask.md) | enum | Provides bit flags for mouse buttons held during a mouse event. |
-| [Electron2D.Node](API-Electron2D-Node.md) | class | Represents the node type. |
-| [Electron2D.Node2D](API-Electron2D-Node2D.md) | class | Provides the Electron2D 2D transform node used by sprites and future 2D nodes. |
-| [Electron2D.NodePath](API-Electron2D-NodePath.md) | struct | Represents the node path value type. |
-| [Electron2D.Object](API-Electron2D-Object.md) | class | Represents the object type. |
-| [Electron2D.PackedScene](API-Electron2D-PackedScene.md) | class | Represents the packed scene type. |
-| [Electron2D.PhysicsBody2D](API-Electron2D-PhysicsBody2D.md) | class | Provides the base node for physical 2D bodies that participate in collision queries. |
-| [Electron2D.PhysicsDirectSpaceState2D](API-Electron2D-PhysicsDirectSpaceState2D.md) | class | Provides direct 2D physics queries for a `Electron2D.World2D`. |
-| [Electron2D.PhysicsMaterial](API-Electron2D-PhysicsMaterial.md) | class | Provides an Electron2D physics material resource for 2D body collision behavior. |
-| [Electron2D.PhysicsPointQueryParameters2D](API-Electron2D-PhysicsPointQueryParameters2D.md) | class | Stores parameters for `Electron2D.PhysicsDirectSpaceState2D.IntersectPoint(Electron2D.PhysicsPointQueryParameters2D,System.Int32)`. |
-| [Electron2D.PhysicsRayQueryParameters2D](API-Electron2D-PhysicsRayQueryParameters2D.md) | class | Stores parameters for `Electron2D.PhysicsDirectSpaceState2D.IntersectRay(Electron2D.PhysicsRayQueryParameters2D)`. |
-| [Electron2D.PhysicsServer2D](API-Electron2D-PhysicsServer2D.md) | class | Provides the Electron2D server boundary for low-level 2D physics objects. |
-| [Electron2D.PhysicsServer2D.ProcessInfo](API-Electron2D-PhysicsServer2D-ProcessInfo.md) | enum | Identifies a physics process statistic that can be queried from the server. |
-| [Electron2D.PhysicsServer2D.ShapeType](API-Electron2D-PhysicsServer2D-ShapeType.md) | enum | Identifies the shape resource kind stored by the physics server. |
-| [Electron2D.PhysicsServer2D.SpaceParameter](API-Electron2D-PhysicsServer2D-SpaceParameter.md) | enum | Identifies a configurable parameter of a physics space. |
-| [Electron2D.PhysicsShapeQueryParameters2D](API-Electron2D-PhysicsShapeQueryParameters2D.md) | class | Stores parameters for `Electron2D.PhysicsDirectSpaceState2D.IntersectShape(Electron2D.PhysicsShapeQueryParameters2D,System.Int32)`. |
-| [Electron2D.PropertyTweener](API-Electron2D-PropertyTweener.md) | class | Tweens a public property or field on an object. |
-| [Electron2D.RandomNumberGenerator](API-Electron2D-RandomNumberGenerator.md) | class | Represents the random number generator type. |
-| [Electron2D.RayCast2D](API-Electron2D-RayCast2D.md) | class | Provides an Electron2D 2D raycast node. |
-| [Electron2D.Rect2](API-Electron2D-Rect2.md) | struct | Represents the rect2 value type. |
-| [Electron2D.Rect2I](API-Electron2D-Rect2I.md) | struct | Represents the rect2 i value type. |
-| [Electron2D.RectangleShape2D](API-Electron2D-RectangleShape2D.md) | class | Provides a rectangular 2D physics shape resource. |
-| [Electron2D.RefCounted](API-Electron2D-RefCounted.md) | class | Represents the ref counted type. |
-| [Electron2D.RenderingServer](API-Electron2D-RenderingServer.md) | class | Provides the Electron2D server boundary for rendering capabilities. |
-| [Electron2D.RenderingServer.RenderingFeature](API-Electron2D-RenderingServer-RenderingFeature.md) | enum | Identifies a renderer feature that can be queried at runtime. |
-| [Electron2D.RenderingServer.RenderingProfile](API-Electron2D-RenderingServer-RenderingProfile.md) | enum | Identifies the active renderer profile. |
-| [Electron2D.Resource](API-Electron2D-Resource.md) | class | Represents the resource type. |
-| [Electron2D.ResourceUid](API-Electron2D-ResourceUid.md) | class | Manages stable unique identifiers for resource paths in an Electron2D project. |
-| [Electron2D.Rid](API-Electron2D-Rid.md) | struct | Represents the rid value type. |
-| [Electron2D.RigidBody2D](API-Electron2D-RigidBody2D.md) | class | Provides an Electron2D rigid 2D physics body. |
-| [Electron2D.RigidBody2D.CenterOfMassModeEnum](API-Electron2D-RigidBody2D-CenterOfMassModeEnum.md) | enum | Identifies how the body's center of mass should be selected. |
-| [Electron2D.RigidBody2D.FreezeModeEnum](API-Electron2D-RigidBody2D-FreezeModeEnum.md) | enum | Identifies how a frozen rigid body should interact with the simulation. |
-| [Electron2D.SceneTree](API-Electron2D-SceneTree.md) | class | Represents the scene tree type. |
-| [Electron2D.SegmentShape2D](API-Electron2D-SegmentShape2D.md) | class | Provides a finite line segment 2D physics shape resource. |
-| [Electron2D.Shader](API-Electron2D-Shader.md) | class | Provides the Electron2D resource for a canvas shader source. |
-| [Electron2D.Shader.Mode](API-Electron2D-Shader-Mode.md) | enum | Identifies the shader mode. |
-| [Electron2D.ShaderMaterial](API-Electron2D-ShaderMaterial.md) | class | Provides the Electron2D material resource backed by a custom `Electron2D.ShaderMaterial.Shader`. |
-| [Electron2D.Shape2D](API-Electron2D-Shape2D.md) | class | Provides the Electron2D base resource for 2D physics shapes. |
-| [Electron2D.SignalAttribute](API-Electron2D-SignalAttribute.md) | class | Marks a script delegate declaration as a signal that can be registered on an Electron2D object and emitted through `Electron2D.Object.EmitSignal(System.String,System.Object[])`. |
-| [Electron2D.Sprite2D](API-Electron2D-Sprite2D.md) | class | Provides a node that submits a 2D texture for drawing. |
-| [Electron2D.SpriteFrames](API-Electron2D-SpriteFrames.md) | class | Stores named texture-frame animations for `Electron2D.AnimatedSprite2D`. |
-| [Electron2D.SpriteFrames.LoopModeEnum](API-Electron2D-SpriteFrames-LoopModeEnum.md) | enum | Describes how an animation loops at its boundaries. |
-| [Electron2D.StaticBody2D](API-Electron2D-StaticBody2D.md) | class | Provides an Electron2D static 2D physics body. |
-| [Electron2D.StringName](API-Electron2D-StringName.md) | struct | Represents the string name value type. |
-| [Electron2D.Texture2D](API-Electron2D-Texture2D.md) | class | Provides the Electron2D base resource for 2D textures. |
-| [Electron2D.ToolAttribute](API-Electron2D-ToolAttribute.md) | class | Marks a C# script class as capable of explicit editor-time execution. |
-| [Electron2D.Transform2D](API-Electron2D-Transform2D.md) | struct | Represents the transform2 d value type. |
-| [Electron2D.Translation](API-Electron2D-Translation.md) | class | Stores translated messages for one locale. |
-| [Electron2D.TranslationServer](API-Electron2D-TranslationServer.md) | class | Provides process-wide translation lookup and locale selection. |
-| [Electron2D.Tween](API-Electron2D-Tween.md) | class | Runs sequential property, interval and callback animation steps. |
-| [Electron2D.Tween.EaseType](API-Electron2D-Tween-EaseType.md) | enum | Lists how a transition curve is applied to normalized time. |
-| [Electron2D.Tween.TransitionType](API-Electron2D-Tween-TransitionType.md) | enum | Lists transition curves available to tween interpolation. |
-| [Electron2D.Tweener](API-Electron2D-Tweener.md) | class | Represents one step in a `Electron2D.Tween` sequence. |
-| [Electron2D.Variant](API-Electron2D-Variant.md) | struct | Stores one value from the closed Electron2D 0.1.0 Preview Variant type set. |
-| [Electron2D.Variant.Type](API-Electron2D-Variant-Type.md) | enum | Identifies the type currently stored in a `Electron2D.Variant`. |
-| [Electron2D.Vector2](API-Electron2D-Vector2.md) | struct | Represents the vector2 value type. |
-| [Electron2D.Vector2I](API-Electron2D-Vector2I.md) | struct | Represents the vector2 i value type. |
-| [Electron2D.VerticalAlignment](API-Electron2D-VerticalAlignment.md) | enum | Identifies the vertical alignment used by controls that draw text. |
-| [Electron2D.Viewport](API-Electron2D-Viewport.md) | class | Provides the Electron2D viewport node for 2D camera selection and canvas transforms. |
-| [Electron2D.ViewportTexture](API-Electron2D-ViewportTexture.md) | class | Provides an Electron2D dynamic texture for the contents of a `Electron2D.Viewport`. |
-| [Electron2D.World2D](API-Electron2D-World2D.md) | class | Provides access to the 2D world associated with a canvas item. |
+| [AnimatedSprite2D](AnimatedSprite2D.md) | class | Displays and advances a texture-frame animation from a `Electron2D.AnimatedSprite2D.SpriteFrames` resource. |
+| [Animation](Animation.md) | class | Stores keyframed value and method-call tracks for `Electron2D.AnimationPlayer`. |
+| [Animation.InterpolationTypeEnum](Animation-InterpolationTypeEnum.md) | enum | Describes how value tracks produce values between neighboring keys. |
+| [Animation.LoopModeEnum](Animation-LoopModeEnum.md) | enum | Describes how playback behaves when it reaches the end of the resource. |
+| [Animation.TrackTypeEnum](Animation-TrackTypeEnum.md) | enum | Describes the supported animation track kinds. |
+| [AnimationLibrary](AnimationLibrary.md) | class | Stores named `Electron2D.Animation` resources for `Electron2D.AnimationPlayer`. |
+| [AnimationPlayer](AnimationPlayer.md) | class | Plays `Electron2D.Animation` resources against nodes in the scene tree. |
+| [Area2D](Area2D.md) | class | Provides an Electron2D 2D area node for overlap and influence queries. |
+| [AtlasTexture](AtlasTexture.md) | class | Provides an Electron2D texture that draws a region of another `Electron2D.Texture2D`. |
+| [Callable](Callable.md) | struct | Represents the callable value type. |
+| [CallbackTweener](CallbackTweener.md) | class | Calls a `Electron2D.Callable` when a tween sequence reaches this step. |
+| [Camera2D](Camera2D.md) | class | Provides the Electron2D 2D camera node for selecting the visible canvas region. |
+| [CanvasItem](CanvasItem.md) | class | Provides the Electron2D base node for items that can be drawn on a 2D canvas. |
+| [CanvasLayer](CanvasLayer.md) | class | Provides an Electron2D node that renders 2D descendants on an independent canvas layer. |
+| [CapsuleShape2D](CapsuleShape2D.md) | class | Provides a capsule-shaped 2D physics resource. |
+| [CharacterBody2D](CharacterBody2D.md) | class | Provides a 2D character body moved directly by user code. |
+| [CharacterBody2D.MotionModeEnum](CharacterBody2D-MotionModeEnum.md) | enum | Identifies how collisions are classified during slide movement. |
+| [CharacterBody2D.PlatformOnLeaveEnum](CharacterBody2D-PlatformOnLeaveEnum.md) | enum | Identifies how platform velocity should be applied when leaving a platform. |
+| [CircleShape2D](CircleShape2D.md) | class | Provides a circular 2D physics shape resource. |
+| [CollisionObject2D](CollisionObject2D.md) | class | Provides the Electron2D base node for 2D objects that own a physics server RID. |
+| [CollisionShape2D](CollisionShape2D.md) | class | Provides a node that attaches a `Electron2D.Shape2D` to a collision object. |
+| [Color](Color.md) | struct | Represents the color value type. |
+| [ConcavePolygonShape2D](ConcavePolygonShape2D.md) | class | Provides a concave polygon 2D physics shape resource backed by line segments. |
+| [ConnectFlags](ConnectFlags.md) | enum | Identifies values used by the connect flags API. |
+| [Control](Control.md) | class | Provides the Electron2D base node for 2D user interface controls. |
+| [ConvexPolygonShape2D](ConvexPolygonShape2D.md) | class | Provides a convex polygon 2D physics shape resource. |
+| [DisplayServer](DisplayServer.md) | class | Provides display, orientation and virtual keyboard state. |
+| [DisplayServer.ScreenOrientation](DisplayServer-ScreenOrientation.md) | enum | Identifies a requested screen orientation. |
+| [DisplayServer.VirtualKeyboardType](DisplayServer-VirtualKeyboardType.md) | enum | Identifies the requested virtual keyboard layout. |
+| [Error](Error.md) | enum | Identifies values used by the error API. |
+| [ExportAttribute](ExportAttribute.md) | class | Marks a script field or property as an exported value that can be serialized and shown by editor tooling. |
+| [Font](Font.md) | class | Provides the Electron2D base resource for text layout and drawing. |
+| [HorizontalAlignment](HorizontalAlignment.md) | enum | Defines horizontal text alignment values used by Electron2D text drawing APIs. |
+| [Input](Input.md) | class | Provides process-wide action input state. |
+| [InputEvent](InputEvent.md) | class | Base class for Electron2D input events delivered to `Electron2D.Node._Input(Electron2D.InputEvent)`. |
+| [InputEventAction](InputEventAction.md) | class | Represents a direct action input event. |
+| [InputEventFromWindow](InputEventFromWindow.md) | class | Base class for input events that originate from a platform window. |
+| [InputEventJoypadButton](InputEventJoypadButton.md) | class | Represents a gamepad button press or release. |
+| [InputEventJoypadMotion](InputEventJoypadMotion.md) | class | Represents a gamepad axis motion event. |
+| [InputEventKey](InputEventKey.md) | class | Represents a keyboard key press, release, echo, or text input scalar value. |
+| [InputEventMouse](InputEventMouse.md) | class | Base class for mouse input events. |
+| [InputEventMouseButton](InputEventMouseButton.md) | class | Represents a mouse button press, release, or wheel step. |
+| [InputEventMouseMotion](InputEventMouseMotion.md) | class | Represents a mouse movement event. |
+| [InputEventScreenDrag](InputEventScreenDrag.md) | class | Represents a screen touch drag event. |
+| [InputEventScreenTouch](InputEventScreenTouch.md) | class | Represents a screen touch press, release or cancel event. |
+| [InputEventWithModifiers](InputEventWithModifiers.md) | class | Base class for input events that carry keyboard modifier state. |
+| [InputMap](InputMap.md) | class | Stores input actions and their input event bindings. |
+| [IntervalTweener](IntervalTweener.md) | class | Consumes time inside a tween sequence without changing objects. |
+| [JoyAxis](JoyAxis.md) | enum | Identifies a normalized gamepad axis. |
+| [JoyButton](JoyButton.md) | enum | Identifies a standardized gamepad button. |
+| [Key](Key.md) | enum | Identifies a keyboard key in the Electron2D input event model. |
+| [KeyLocation](KeyLocation.md) | enum | Identifies the left or right location of a keyboard key. |
+| [KinematicCollision2D](KinematicCollision2D.md) | class | Holds collision data returned by 2D body movement methods. |
+| [Label](Label.md) | class | Provides the Electron2D control for drawing a single line of plain text. |
+| [Material](Material.md) | class | Provides the Electron2D base resource for visual materials. |
+| [Mathf](Mathf.md) | class | Represents the mathf type. |
+| [MouseButton](MouseButton.md) | enum | Identifies a mouse button or mouse wheel direction in the Electron2D input model. |
+| [MouseButtonMask](MouseButtonMask.md) | enum | Provides bit flags for mouse buttons held during a mouse event. |
+| [Node](Node.md) | class | Represents the node type. |
+| [Node2D](Node2D.md) | class | Provides the Electron2D 2D transform node used by sprites and future 2D nodes. |
+| [NodePath](NodePath.md) | struct | Represents the node path value type. |
+| [Object](Object.md) | class | Represents the object type. |
+| [PackedScene](PackedScene.md) | class | Represents the packed scene type. |
+| [PhysicsBody2D](PhysicsBody2D.md) | class | Provides the base node for physical 2D bodies that participate in collision queries. |
+| [PhysicsDirectSpaceState2D](PhysicsDirectSpaceState2D.md) | class | Provides direct 2D physics queries for a `Electron2D.World2D`. |
+| [PhysicsMaterial](PhysicsMaterial.md) | class | Provides an Electron2D physics material resource for 2D body collision behavior. |
+| [PhysicsPointQueryParameters2D](PhysicsPointQueryParameters2D.md) | class | Stores parameters for `Electron2D.PhysicsDirectSpaceState2D.IntersectPoint(Electron2D.PhysicsPointQueryParameters2D,System.Int32)`. |
+| [PhysicsRayQueryParameters2D](PhysicsRayQueryParameters2D.md) | class | Stores parameters for `Electron2D.PhysicsDirectSpaceState2D.IntersectRay(Electron2D.PhysicsRayQueryParameters2D)`. |
+| [PhysicsServer2D](PhysicsServer2D.md) | class | Provides the Electron2D server boundary for low-level 2D physics objects. |
+| [PhysicsServer2D.ProcessInfo](PhysicsServer2D-ProcessInfo.md) | enum | Identifies a physics process statistic that can be queried from the server. |
+| [PhysicsServer2D.ShapeType](PhysicsServer2D-ShapeType.md) | enum | Identifies the shape resource kind stored by the physics server. |
+| [PhysicsServer2D.SpaceParameter](PhysicsServer2D-SpaceParameter.md) | enum | Identifies a configurable parameter of a physics space. |
+| [PhysicsShapeQueryParameters2D](PhysicsShapeQueryParameters2D.md) | class | Stores parameters for `Electron2D.PhysicsDirectSpaceState2D.IntersectShape(Electron2D.PhysicsShapeQueryParameters2D,System.Int32)`. |
+| [PropertyTweener](PropertyTweener.md) | class | Tweens a public property or field on an object. |
+| [RandomNumberGenerator](RandomNumberGenerator.md) | class | Represents the random number generator type. |
+| [RayCast2D](RayCast2D.md) | class | Provides an Electron2D 2D raycast node. |
+| [Rect2](Rect2.md) | struct | Represents the rect2 value type. |
+| [Rect2I](Rect2I.md) | struct | Represents the rect2 i value type. |
+| [RectangleShape2D](RectangleShape2D.md) | class | Provides a rectangular 2D physics shape resource. |
+| [RefCounted](RefCounted.md) | class | Represents the ref counted type. |
+| [RenderingServer](RenderingServer.md) | class | Provides the Electron2D server boundary for rendering capabilities. |
+| [RenderingServer.RenderingFeature](RenderingServer-RenderingFeature.md) | enum | Identifies a renderer feature that can be queried at runtime. |
+| [RenderingServer.RenderingProfile](RenderingServer-RenderingProfile.md) | enum | Identifies the active renderer profile. |
+| [Resource](Resource.md) | class | Represents the resource type. |
+| [ResourceUid](ResourceUid.md) | class | Manages stable unique identifiers for resource paths in an Electron2D project. |
+| [Rid](Rid.md) | struct | Represents the rid value type. |
+| [RigidBody2D](RigidBody2D.md) | class | Provides an Electron2D rigid 2D physics body. |
+| [RigidBody2D.CenterOfMassModeEnum](RigidBody2D-CenterOfMassModeEnum.md) | enum | Identifies how the body's center of mass should be selected. |
+| [RigidBody2D.FreezeModeEnum](RigidBody2D-FreezeModeEnum.md) | enum | Identifies how a frozen rigid body should interact with the simulation. |
+| [SceneTree](SceneTree.md) | class | Represents the scene tree type. |
+| [SegmentShape2D](SegmentShape2D.md) | class | Provides a finite line segment 2D physics shape resource. |
+| [Shader](Shader.md) | class | Provides the Electron2D resource for a canvas shader source. |
+| [Shader.Mode](Shader-Mode.md) | enum | Identifies the shader mode. |
+| [ShaderMaterial](ShaderMaterial.md) | class | Provides the Electron2D material resource backed by a custom `Electron2D.ShaderMaterial.Shader`. |
+| [Shape2D](Shape2D.md) | class | Provides the Electron2D base resource for 2D physics shapes. |
+| [SignalAttribute](SignalAttribute.md) | class | Marks a script delegate declaration as a signal that can be registered on an Electron2D object and emitted through `Electron2D.Object.EmitSignal(System.String,System.Object[])`. |
+| [Sprite2D](Sprite2D.md) | class | Provides a node that submits a 2D texture for drawing. |
+| [SpriteFrames](SpriteFrames.md) | class | Stores named texture-frame animations for `Electron2D.AnimatedSprite2D`. |
+| [SpriteFrames.LoopModeEnum](SpriteFrames-LoopModeEnum.md) | enum | Describes how an animation loops at its boundaries. |
+| [StaticBody2D](StaticBody2D.md) | class | Provides an Electron2D static 2D physics body. |
+| [StringName](StringName.md) | struct | Represents the string name value type. |
+| [Texture2D](Texture2D.md) | class | Provides the Electron2D base resource for 2D textures. |
+| [ToolAttribute](ToolAttribute.md) | class | Marks a C# script class as capable of explicit editor-time execution. |
+| [Transform2D](Transform2D.md) | struct | Represents the transform2 d value type. |
+| [Translation](Translation.md) | class | Stores translated messages for one locale. |
+| [TranslationServer](TranslationServer.md) | class | Provides process-wide translation lookup and locale selection. |
+| [Tween](Tween.md) | class | Runs sequential property, interval and callback animation steps. |
+| [Tween.EaseType](Tween-EaseType.md) | enum | Lists how a transition curve is applied to normalized time. |
+| [Tween.TransitionType](Tween-TransitionType.md) | enum | Lists transition curves available to tween interpolation. |
+| [Tweener](Tweener.md) | class | Represents one step in a `Electron2D.Tween` sequence. |
+| [Variant](Variant.md) | struct | Stores one value from the closed Electron2D 0.1.0 Preview Variant type set. |
+| [Variant.Type](Variant-Type.md) | enum | Identifies the type currently stored in a `Electron2D.Variant`. |
+| [Vector2](Vector2.md) | struct | Represents the vector2 value type. |
+| [Vector2I](Vector2I.md) | struct | Represents the vector2 i value type. |
+| [VerticalAlignment](VerticalAlignment.md) | enum | Identifies the vertical alignment used by controls that draw text. |
+| [Viewport](Viewport.md) | class | Provides the Electron2D viewport node for 2D camera selection and canvas transforms. |
+| [ViewportTexture](ViewportTexture.md) | class | Provides an Electron2D dynamic texture for the contents of a `Electron2D.Viewport`. |
+| [World2D](World2D.md) | class | Provides access to the 2D world associated with a canvas item. |
 
 ### `Electron2D.Collections`
 
 | Type | Kind | Summary |
 | --- | --- | --- |
-| [Electron2D.Collections.Array](API-Electron2D-Collections-Array.md) | class | Stores an ordered mutable list of `Electron2D.Variant` values. |
-| [Electron2D.Collections.Dictionary](API-Electron2D-Collections-Dictionary.md) | class | Stores mutable key/value pairs where both keys and values are `Electron2D.Variant`. |
+| [Collections.Array](Collections-Array.md) | class | Stores an ordered mutable list of `Electron2D.Variant` values. |
+| [Collections.Dictionary](Collections-Dictionary.md) | class | Stores mutable key/value pairs where both keys and values are `Electron2D.Variant`. |
