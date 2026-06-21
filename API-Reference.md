@@ -53,6 +53,7 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [ExportAttribute](ExportAttribute) | class | Marks a script field or property as an exported value that can be serialized and shown by editor tooling. |
 | [FocusMode](FocusMode) | enum | Identifies how a `Electron2D.Control` can receive keyboard, gamepad or mouse focus. |
 | [Font](Font) | class | Provides the Electron2D base resource for text layout and drawing. |
+| [GrowDirection](GrowDirection) | enum | Describes which side of a `Electron2D.Control` moves when the control must grow to satisfy its minimum size. |
 | [HorizontalAlignment](HorizontalAlignment) | enum | Defines horizontal text alignment values used by Electron2D text drawing APIs. |
 | [Input](Input) | class | Provides process-wide action input state. |
 | [InputEvent](InputEvent) | class | Base class for Electron2D input events delivered to `Electron2D.Node._Input(Electron2D.InputEvent)`. |

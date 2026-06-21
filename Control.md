@@ -27,9 +27,9 @@ public class Electron2D.Control : Electron2D.CanvasItem
 UI area, theme font overrides, GUI input callbacks, mouse filtering and
 focus ownership used by Electron2D UI nodes.
 
-Anchors, containers, keyboard navigation graphs and full widgets are later
-UI tasks, but the baseline input pipeline can already route mouse and
-focused keyboard events to controls.
+Anchors, offsets, minimum-size clamping, focus navigation and the baseline
+input pipeline are available in this preview. Containers and full widgets
+are implemented by later UI tasks.
 
 #### Thread Safety
 
@@ -49,22 +49,260 @@ This type is available since Electron2D 0.1.0 Preview.
 
 | Member | Kind | Summary |
 | --- | --- | --- |
+| [`AnchorBottom`](#anchorbottom) | Property | Gets or sets the bottom anchor of this control. |
+| [`AnchorLeft`](#anchorleft) | Property | Gets or sets the left anchor of this control. |
+| [`AnchorRight`](#anchorright) | Property | Gets or sets the right anchor of this control. |
+| [`AnchorTop`](#anchortop) | Property | Gets or sets the top anchor of this control. |
+| [`ClipContents`](#clipcontents) | Property | Gets or sets whether this control clips GUI hit-testing for its descendants. |
+| [`CustomMinimumSize`](#customminimumsize) | Property | Gets or sets the custom minimum size of this control. |
 | [`FocusMode`](#focusmode) | Property | Gets or sets how this control can receive focus. |
+| [`FocusNeighborBottom`](#focusneighborbottom) | Property | Gets or sets the explicit focus target used for bottom-direction navigation. |
+| [`FocusNeighborLeft`](#focusneighborleft) | Property | Gets or sets the explicit focus target used for left-direction navigation. |
+| [`FocusNeighborRight`](#focusneighborright) | Property | Gets or sets the explicit focus target used for right-direction navigation. |
+| [`FocusNeighborTop`](#focusneighbortop) | Property | Gets or sets the explicit focus target used for top-direction navigation. |
+| [`FocusNext`](#focusnext) | Property | Gets or sets the explicit focus target used when navigating to the next control. |
+| [`FocusPrevious`](#focusprevious) | Property | Gets or sets the explicit focus target used when navigating to the previous control. |
+| [`GrowHorizontal`](#growhorizontal) | Property | Gets or sets the horizontal grow direction used when minimum size expands this control. |
+| [`GrowVertical`](#growvertical) | Property | Gets or sets the vertical grow direction used when minimum size expands this control. |
 | [`MouseFilter`](#mousefilter) | Property | Gets or sets how this control receives and consumes mouse input. |
+| [`OffsetBottom`](#offsetbottom) | Property | Gets or sets the bottom offset of this control. |
+| [`OffsetLeft`](#offsetleft) | Property | Gets or sets the left offset of this control. |
+| [`OffsetRight`](#offsetright) | Property | Gets or sets the right offset of this control. |
+| [`OffsetTop`](#offsettop) | Property | Gets or sets the top offset of this control. |
 | [`Position`](#position) | Property | Gets or sets the local position of this control. |
 | [`Size`](#size) | Property | Gets or sets the local size of this control. |
 | [`Electron2D.Control()`](#electron2d-control) | Constructor | Initializes a new instance of the Control type. |
 | [`AcceptEvent()`](#acceptevent) | Method | Marks the current GUI input event as handled. |
 | [`AddThemeFontOverride(System.String, Electron2D.Font)`](#addthemefontoverride-system-string--electron2d-font) | Method | Adds or replaces a font theme override for this control. |
 | [`AddThemeFontSizeOverride(System.String, System.Int32)`](#addthemefontsizeoverride-system-string--system-int32) | Method | Adds or replaces a font size theme override for this control. |
+| [`FindNextValidFocus()`](#findnextvalidfocus) | Method | Finds the next focusable control in this viewport. |
+| [`FindPrevValidFocus()`](#findprevvalidfocus) | Method | Finds the previous focusable control in this viewport. |
+| [`GetCombinedMinimumSize()`](#getcombinedminimumsize) | Method | Gets the minimum size used by layout calculations. |
+| [`GetGlobalRect()`](#getglobalrect) | Method | Gets the rectangle occupied by this control in root viewport coordinates. |
+| [`GetMinimumSize()`](#getminimumsize) | Method | Gets the minimum size requested by this control. |
+| [`GetRect()`](#getrect) | Method | Gets the local rectangle occupied by this control. |
 | [`GetThemeFont(System.String)`](#getthemefont-system-string) | Method | Gets a font theme override by name. |
 | [`GetThemeFontSize(System.String)`](#getthemefontsize-system-string) | Method | Gets a font size theme override by name. |
 | [`GrabFocus()`](#grabfocus) | Method | Gives keyboard and gamepad focus to this control. |
 | [`HasFocus()`](#hasfocus) | Method | Checks whether this control currently owns focus in its viewport. |
 | [`ReleaseFocus()`](#releasefocus) | Method | Releases focus from this control when it currently owns it. |
+| [`ResetSize()`](#resetsize) | Method | Resets this control size to its combined minimum size. |
+| [`SetSize(Electron2D.Vector2)`](#setsize-electron2d-vector2) | Method | Sets the computed size of this control. |
+| [`_GetMinimumSize()`](#getminimumsize) | Method | Called to compute the control-specific minimum size. |
 | [`_GuiInput(Electron2D.InputEvent)`](#guiinput-electron2d-inputevent) | Method | Called when a GUI input event is delivered to this control. |
 
 ## Member Details
+
+### AnchorBottom
+
+Kind: `Property`
+
+```csharp
+public System.Single AnchorBottom { get; set; }
+```
+
+#### Summary
+
+Gets or sets the bottom anchor of this control.
+
+#### Remarks
+
+The final bottom edge is calculated as the parent layout height
+multiplied by this value, plus `Electron2D.Control.OffsetBottom`.
+
+#### Value
+
+The bottom anchor as a fraction of the parent layout size.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.AnchorTop`
+- `Electron2D.Control.OffsetBottom`
+
+### AnchorLeft
+
+Kind: `Property`
+
+```csharp
+public System.Single AnchorLeft { get; set; }
+```
+
+#### Summary
+
+Gets or sets the left anchor of this control.
+
+#### Remarks
+
+The final left edge is calculated as the parent layout width multiplied
+by this value, plus `Electron2D.Control.OffsetLeft`.
+
+#### Value
+
+The left anchor as a fraction of the parent layout size.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.AnchorRight`
+- `Electron2D.Control.OffsetLeft`
+
+### AnchorRight
+
+Kind: `Property`
+
+```csharp
+public System.Single AnchorRight { get; set; }
+```
+
+#### Summary
+
+Gets or sets the right anchor of this control.
+
+#### Remarks
+
+The final right edge is calculated as the parent layout width multiplied
+by this value, plus `Electron2D.Control.OffsetRight`.
+
+#### Value
+
+The right anchor as a fraction of the parent layout size.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.AnchorLeft`
+- `Electron2D.Control.OffsetRight`
+
+### AnchorTop
+
+Kind: `Property`
+
+```csharp
+public System.Single AnchorTop { get; set; }
+```
+
+#### Summary
+
+Gets or sets the top anchor of this control.
+
+#### Remarks
+
+The final top edge is calculated as the parent layout height multiplied
+by this value, plus `Electron2D.Control.OffsetTop`.
+
+#### Value
+
+The top anchor as a fraction of the parent layout size.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.AnchorBottom`
+- `Electron2D.Control.OffsetTop`
+
+### ClipContents
+
+Kind: `Property`
+
+```csharp
+public System.Boolean ClipContents { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether this control clips GUI hit-testing for its descendants.
+
+#### Remarks
+
+The 0.1.0 Preview baseline applies this flag to mouse and touch
+dispatch. Renderer scissor integration is handled by later rendering
+backend work.
+
+#### Value
+
+`true` to prevent descendants from receiving pointer input outside
+this control's global rectangle; otherwise, `false`.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.GetGlobalRect`
+- `Electron2D.Control.MouseFilter`
+
+### CustomMinimumSize
+
+Kind: `Property`
+
+```csharp
+public Electron2D.Vector2 CustomMinimumSize { get; set; }
+```
+
+#### Summary
+
+Gets or sets the custom minimum size of this control.
+
+#### Remarks
+
+This value is combined with `Electron2D.Control._GetMinimumSize` by
+`Electron2D.Control.GetMinimumSize`.
+
+#### Value
+
+The user-defined minimum size. Components must be finite and
+non-negative.
+
+#### Exceptions
+
+- `System.ArgumentOutOfRangeException`: Thrown when a component is negative or not finite.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.GetCombinedMinimumSize`
+- `Electron2D.Control._GetMinimumSize`
 
 ### FocusMode
 
@@ -107,6 +345,284 @@ This property is available since Electron2D 0.1.0 Preview.
 - `Electron2D.Control.GrabFocus`
 - `Electron2D.Control.HasFocus`
 
+### FocusNeighborBottom
+
+Kind: `Property`
+
+```csharp
+public Electron2D.NodePath FocusNeighborBottom { get; set; }
+```
+
+#### Summary
+
+Gets or sets the explicit focus target used for bottom-direction navigation.
+
+#### Remarks
+
+Directional focus paths are used by the viewport keyboard navigation
+baseline when arrow-key navigation is requested.
+
+#### Value
+
+A `Electron2D.NodePath` resolved from this control. The default value is
+an empty path.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.FocusNeighborTop`
+
+### FocusNeighborLeft
+
+Kind: `Property`
+
+```csharp
+public Electron2D.NodePath FocusNeighborLeft { get; set; }
+```
+
+#### Summary
+
+Gets or sets the explicit focus target used for left-direction navigation.
+
+#### Remarks
+
+Directional focus paths are used by the viewport keyboard navigation
+baseline when arrow-key navigation is requested.
+
+#### Value
+
+A `Electron2D.NodePath` resolved from this control. The default value is
+an empty path.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.FocusNeighborRight`
+
+### FocusNeighborRight
+
+Kind: `Property`
+
+```csharp
+public Electron2D.NodePath FocusNeighborRight { get; set; }
+```
+
+#### Summary
+
+Gets or sets the explicit focus target used for right-direction navigation.
+
+#### Remarks
+
+Directional focus paths are used by the viewport keyboard navigation
+baseline when arrow-key navigation is requested.
+
+#### Value
+
+A `Electron2D.NodePath` resolved from this control. The default value is
+an empty path.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.FocusNeighborLeft`
+
+### FocusNeighborTop
+
+Kind: `Property`
+
+```csharp
+public Electron2D.NodePath FocusNeighborTop { get; set; }
+```
+
+#### Summary
+
+Gets or sets the explicit focus target used for top-direction navigation.
+
+#### Remarks
+
+Directional focus paths are used by the viewport keyboard navigation
+baseline when arrow-key navigation is requested.
+
+#### Value
+
+A `Electron2D.NodePath` resolved from this control. The default value is
+an empty path.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.FocusNeighborBottom`
+
+### FocusNext
+
+Kind: `Property`
+
+```csharp
+public Electron2D.NodePath FocusNext { get; set; }
+```
+
+#### Summary
+
+Gets or sets the explicit focus target used when navigating to the next control.
+
+#### Remarks
+
+`Electron2D.Control.FindNextValidFocus` uses this path before falling back to
+viewport tree order.
+
+#### Value
+
+A `Electron2D.NodePath` resolved from this control. The default value is
+an empty path.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.FindNextValidFocus`
+- `Electron2D.Control.FocusPrevious`
+
+### FocusPrevious
+
+Kind: `Property`
+
+```csharp
+public Electron2D.NodePath FocusPrevious { get; set; }
+```
+
+#### Summary
+
+Gets or sets the explicit focus target used when navigating to the previous control.
+
+#### Remarks
+
+`Electron2D.Control.FindPrevValidFocus` uses this path before falling back to
+viewport tree order.
+
+#### Value
+
+A `Electron2D.NodePath` resolved from this control. The default value is
+an empty path.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.FindPrevValidFocus`
+- `Electron2D.Control.FocusNext`
+
+### GrowHorizontal
+
+Kind: `Property`
+
+```csharp
+public Electron2D.GrowDirection GrowHorizontal { get; set; }
+```
+
+#### Summary
+
+Gets or sets the horizontal grow direction used when minimum size expands this control.
+
+#### Remarks
+
+This value is used by `Electron2D.Control.SetSize(Electron2D.Vector2)` and
+`Electron2D.Control.ResetSize` when the requested width is smaller than the
+minimum width.
+
+#### Value
+
+The horizontal `Electron2D.GrowDirection`. The default is
+`Electron2D.GrowDirection.End`.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.GrowVertical`
+- `Electron2D.GrowDirection`
+
+### GrowVertical
+
+Kind: `Property`
+
+```csharp
+public Electron2D.GrowDirection GrowVertical { get; set; }
+```
+
+#### Summary
+
+Gets or sets the vertical grow direction used when minimum size expands this control.
+
+#### Remarks
+
+This value is used by `Electron2D.Control.SetSize(Electron2D.Vector2)` and
+`Electron2D.Control.ResetSize` when the requested height is smaller than the
+minimum height.
+
+#### Value
+
+The vertical `Electron2D.GrowDirection`. The default is
+`Electron2D.GrowDirection.End`.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.GrowHorizontal`
+- `Electron2D.GrowDirection`
+
 ### MouseFilter
 
 Kind: `Property`
@@ -147,6 +663,142 @@ This property is available since Electron2D 0.1.0 Preview.
 - `Electron2D.Control.MouseFilter`
 - `Electron2D.Control._GuiInput(Electron2D.InputEvent)`
 
+### OffsetBottom
+
+Kind: `Property`
+
+```csharp
+public System.Single OffsetBottom { get; set; }
+```
+
+#### Summary
+
+Gets or sets the bottom offset of this control.
+
+#### Remarks
+
+The bottom offset can be negative when the bottom edge should stay inset
+from the parent layout rectangle.
+
+#### Value
+
+The pixel offset applied to `Electron2D.Control.AnchorBottom`.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.AnchorBottom`
+- `Electron2D.Control.OffsetTop`
+
+### OffsetLeft
+
+Kind: `Property`
+
+```csharp
+public System.Single OffsetLeft { get; set; }
+```
+
+#### Summary
+
+Gets or sets the left offset of this control.
+
+#### Remarks
+
+Offsets are expressed in the local coordinate space of the parent layout
+rectangle.
+
+#### Value
+
+The pixel offset applied to `Electron2D.Control.AnchorLeft`.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.AnchorLeft`
+- `Electron2D.Control.OffsetRight`
+
+### OffsetRight
+
+Kind: `Property`
+
+```csharp
+public System.Single OffsetRight { get; set; }
+```
+
+#### Summary
+
+Gets or sets the right offset of this control.
+
+#### Remarks
+
+The right offset can be negative when the right edge should stay inset
+from the parent layout rectangle.
+
+#### Value
+
+The pixel offset applied to `Electron2D.Control.AnchorRight`.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.AnchorRight`
+- `Electron2D.Control.OffsetLeft`
+
+### OffsetTop
+
+Kind: `Property`
+
+```csharp
+public System.Single OffsetTop { get; set; }
+```
+
+#### Summary
+
+Gets or sets the top offset of this control.
+
+#### Remarks
+
+Offsets are expressed in the local coordinate space of the parent layout
+rectangle.
+
+#### Value
+
+The pixel offset applied to `Electron2D.Control.AnchorTop`.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.AnchorTop`
+- `Electron2D.Control.OffsetBottom`
+
 ### Position
 
 Kind: `Property`
@@ -161,11 +813,12 @@ Gets or sets the local position of this control.
 
 #### Remarks
 
-This property follows the validation and lifetime rules of its declaring type.
+Setting this property updates offsets while preserving anchors and the
+current computed `Electron2D.Control.Size`.
 
 #### Value
 
-The current position value.
+The top-left corner of the computed local rectangle.
 
 #### Thread Safety
 
@@ -177,7 +830,8 @@ This property is available since Electron2D 0.1.0 Preview.
 
 #### See Also
 
-- `Electron2D.Control`
+- `Electron2D.Control.GetGlobalRect`
+- `Electron2D.Control.GetRect`
 
 ### Size
 
@@ -193,11 +847,12 @@ Gets or sets the local size of this control.
 
 #### Remarks
 
-This property follows the validation and lifetime rules of its declaring type.
+Setting this property is equivalent to calling
+`Electron2D.Control.SetSize(Electron2D.Vector2)`.
 
 #### Value
 
-The current size value.
+The computed local rectangle size.
 
 #### Thread Safety
 
@@ -209,7 +864,8 @@ This property is available since Electron2D 0.1.0 Preview.
 
 #### See Also
 
-- `Electron2D.Control`
+- `Electron2D.Control.GetCombinedMinimumSize`
+- `Electron2D.Control.SetSize(Electron2D.Vector2)`
 
 ### Electron2D.Control()
 
@@ -346,6 +1002,221 @@ This method is available since Electron2D 0.1.0 Preview.
 #### See Also
 
 - `Electron2D.Control`
+
+### FindNextValidFocus()
+
+Kind: `Method`
+
+```csharp
+public Electron2D.Control FindNextValidFocus()()
+```
+
+#### Summary
+
+Finds the next focusable control in this viewport.
+
+#### Remarks
+
+Controls are valid focus targets only when they are inside the same
+`Electron2D.Viewport`, visible in tree and have `Electron2D.Control.FocusMode`
+set to a value other than `Electron2D.FocusMode.None`.
+
+#### Returns
+
+The explicit `Electron2D.Control.FocusNext` target when it is valid; otherwise,
+the next focusable control in viewport tree order, or `null` when no
+valid control exists.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.FindPrevValidFocus`
+- `Electron2D.Control.FocusNext`
+
+### FindPrevValidFocus()
+
+Kind: `Method`
+
+```csharp
+public Electron2D.Control FindPrevValidFocus()()
+```
+
+#### Summary
+
+Finds the previous focusable control in this viewport.
+
+#### Remarks
+
+Controls are valid focus targets only when they are inside the same
+`Electron2D.Viewport`, visible in tree and have `Electron2D.Control.FocusMode`
+set to a value other than `Electron2D.FocusMode.None`.
+
+#### Returns
+
+The explicit `Electron2D.Control.FocusPrevious` target when it is valid;
+otherwise, the previous focusable control in viewport tree order, or
+`null` when no valid control exists.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.FindNextValidFocus`
+- `Electron2D.Control.FocusPrevious`
+
+### GetCombinedMinimumSize()
+
+Kind: `Method`
+
+```csharp
+public Electron2D.Vector2 GetCombinedMinimumSize()()
+```
+
+#### Summary
+
+Gets the minimum size used by layout calculations.
+
+#### Remarks
+
+In the 0.1.0 Preview layout baseline this is the same value as
+`Electron2D.Control.GetMinimumSize`. Future container and theme work can add
+style contributions without changing the public call site.
+
+#### Returns
+
+The combined minimum size for this control.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.GetMinimumSize`
+- `Electron2D.Control.SetSize(Electron2D.Vector2)`
+
+### GetGlobalRect()
+
+Kind: `Method`
+
+```csharp
+public Electron2D.Rect2 GetGlobalRect()()
+```
+
+#### Summary
+
+Gets the rectangle occupied by this control in root viewport coordinates.
+
+#### Remarks
+
+Parent `Electron2D.Control` positions are accumulated. A
+`Electron2D.Node2D` parent applies its global transform to the local
+position baseline.
+
+#### Returns
+
+A `Electron2D.Rect2` containing the global position and computed
+`Electron2D.Control.Size`.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.GetRect`
+- `Electron2D.Control.Position`
+
+### GetMinimumSize()
+
+Kind: `Method`
+
+```csharp
+public Electron2D.Vector2 GetMinimumSize()()
+```
+
+#### Summary
+
+Gets the minimum size requested by this control.
+
+#### Remarks
+
+This method is the minimum-size baseline used before container and theme
+contributions are introduced.
+
+#### Returns
+
+The component-wise maximum of `Electron2D.Control.CustomMinimumSize` and
+`Electron2D.Control._GetMinimumSize`.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.GetCombinedMinimumSize`
+- `Electron2D.Control._GetMinimumSize`
+
+### GetRect()
+
+Kind: `Method`
+
+```csharp
+public Electron2D.Rect2 GetRect()()
+```
+
+#### Summary
+
+Gets the local rectangle occupied by this control.
+
+#### Remarks
+
+The rectangle is computed from anchors and offsets against the current
+parent layout size.
+
+#### Returns
+
+A `Electron2D.Rect2` containing `Electron2D.Control.Position` and
+`Electron2D.Control.Size`.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.AnchorLeft`
+- `Electron2D.Control.GetGlobalRect`
 
 ### GetThemeFont(System.String)
 
@@ -525,6 +1396,118 @@ This method is available since Electron2D 0.1.0 Preview.
 
 - `Electron2D.Control.GrabFocus`
 - `Electron2D.Control.HasFocus`
+
+### ResetSize()
+
+Kind: `Method`
+
+```csharp
+public System.Void ResetSize()()
+```
+
+#### Summary
+
+Resets this control size to its combined minimum size.
+
+#### Remarks
+
+The current `Electron2D.Control.GrowHorizontal` and `Electron2D.Control.GrowVertical`
+values decide whether the beginning side, ending side or both sides move
+while the rectangle changes.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.GetCombinedMinimumSize`
+- `Electron2D.Control.SetSize(Electron2D.Vector2)`
+
+### SetSize(Electron2D.Vector2)
+
+Kind: `Method`
+
+```csharp
+public System.Void SetSize(Electron2D.Vector2)(Electron2D.Vector2 size)
+```
+
+#### Summary
+
+Sets the computed size of this control.
+
+#### Remarks
+
+If `size` is smaller than
+`Electron2D.Control.GetCombinedMinimumSize`, this method grows the final
+rectangle according to `Electron2D.Control.GrowHorizontal` and
+`Electron2D.Control.GrowVertical`.
+
+#### Parameters
+
+- `size`: The requested size in local coordinates.
+
+#### Exceptions
+
+- `System.ArgumentOutOfRangeException`: Thrown when a component of `size` is negative or not
+finite.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.ResetSize`
+- `Electron2D.Control.Size`
+
+### _GetMinimumSize()
+
+Kind: `Method`
+
+```csharp
+public Electron2D.Vector2 _GetMinimumSize()()
+```
+
+#### Summary
+
+Called to compute the control-specific minimum size.
+
+#### Remarks
+
+Derived controls can override this method to reserve space for text,
+textures or other content. Negative or non-finite components returned
+by an override are treated as `0`.
+
+User code should normally call `Electron2D.Control.GetMinimumSize` or
+`Electron2D.Control.GetCombinedMinimumSize` instead of calling this method
+directly.
+
+#### Returns
+
+The minimum size requested by this control implementation.
+
+#### Thread Safety
+
+This method is not synchronized. It is called on the main scene thread
+during layout calculations.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.CustomMinimumSize`
+- `Electron2D.Control.GetMinimumSize`
 
 ### _GuiInput(Electron2D.InputEvent)
 

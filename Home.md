@@ -27,14 +27,14 @@ Electron2D provides a compact 2D runtime model: objects, nodes, resources, scene
 | [Animation and Tweening](API-Animation-and-Tweening) | Frame animation, animation resources, playback nodes and tween sequences. | `16` |
 | [Audio](API-Audio) | Audio resources, playback nodes and audio server state. | `5` |
 | [Physics](API-Physics) | 2D physics bodies, areas, shapes, query parameters, collisions and physics server boundaries. | `30` |
-| [UI and Text](API-UI-and-Text) | UI controls, labels, fonts and text alignment values. | `7` |
+| [UI and Text](API-UI-and-Text) | UI controls, labels, fonts and text alignment values. | `8` |
 | [Scripting Metadata](API-Scripting-Metadata) | Attributes used by scripts, serialization metadata and editor-facing script annotations. | `3` |
 
 ## Preview status
 
 | Item | Status |
 | --- | --- |
-| Runtime API | `132` public types generated from the current assembly |
+| Runtime API | `133` public types generated from the current assembly |
 | Documentation source | XML comments and compiled public surface |
 | Navigation | Category pages, complete index and focused common API sidebar |
 | Release line | `0.1.0 Preview` |
