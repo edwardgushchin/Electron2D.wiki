@@ -80,6 +80,8 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [InputEventWithModifiers](InputEventWithModifiers) | class | Base class for input events that carry keyboard modifier state. |
 | [InputMap](InputMap) | class | Stores input actions and their input event bindings. |
 | [IntervalTweener](IntervalTweener) | class | Consumes time inside a tween sequence without changing objects. |
+| [ItemList](ItemList) | class | Displays a selectable flat list of text and optional icon items. |
+| [ItemList.SelectModeEnum](ItemList-SelectModeEnum) | enum | Identifies how many items can be selected at the same time. |
 | [JoyAxis](JoyAxis) | enum | Identifies a normalized gamepad axis. |
 | [JoyButton](JoyButton) | enum | Identifies a standardized gamepad button. |
 | [Key](Key) | enum | Identifies a keyboard key in the Electron2D input event model. |
@@ -111,6 +113,7 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [PhysicsServer2D.ShapeType](PhysicsServer2D-ShapeType) | enum | Identifies the shape resource kind stored by the physics server. |
 | [PhysicsServer2D.SpaceParameter](PhysicsServer2D-SpaceParameter) | enum | Identifies a configurable parameter of a physics space. |
 | [PhysicsShapeQueryParameters2D](PhysicsShapeQueryParameters2D) | class | Stores parameters for `Electron2D.PhysicsDirectSpaceState2D.IntersectShape(Electron2D.PhysicsShapeQueryParameters2D,System.Int32)`. |
+| [PopupMenu](PopupMenu) | class | Displays a temporary menu of command items. |
 | [ProgressBar](ProgressBar) | class | Provides a read-only visual progress indicator. |
 | [PropertyTweener](PropertyTweener) | class | Tweens a public property or field on an object. |
 | [RandomNumberGenerator](RandomNumberGenerator) | class | Represents the random number generator type. |
@@ -148,6 +151,9 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [StringName](StringName) | struct | Represents the string name value type. |
 | [StyleBox](StyleBox) | class | Provides the base resource for drawing themed UI boxes. |
 | [StyleBoxFlat](StyleBoxFlat) | class | Provides a rectangle style box with a fill color and optional borders. |
+| [TabContainer](TabContainer) | class | Displays direct child controls as selectable tab pages. |
+| [TabContainer.AlignmentModeEnum](TabContainer-AlignmentModeEnum) | enum | Identifies how tabs are aligned inside the tab header. |
+| [TabContainer.TabPositionEnum](TabContainer-TabPositionEnum) | enum | Identifies where the tab header is placed. |
 | [Texture2D](Texture2D) | class | Provides the Electron2D base resource for 2D textures. |
 | [TextureButton](TextureButton) | class | Provides a button that draws textures for its visual states. |
 | [TextureButton.StretchModeEnum](TextureButton-StretchModeEnum) | enum | Identifies how a texture button scales its selected texture. |
@@ -164,6 +170,9 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [Transform2D](Transform2D) | struct | Represents the transform2 d value type. |
 | [Translation](Translation) | class | Stores translated messages for one locale. |
 | [TranslationServer](TranslationServer) | class | Provides process-wide translation lookup and locale selection. |
+| [Tree](Tree) | class | Displays selectable `Electron2D.TreeItem` objects in a hierarchy. |
+| [Tree.SelectModeEnum](Tree-SelectModeEnum) | enum | Identifies how tree item selection is interpreted. |
+| [TreeItem](TreeItem) | class | Stores one row of data inside a `Electron2D.Tree` control. |
 | [Tween](Tween) | class | Runs sequential property, interval and callback animation steps. |
 | [Tween.EaseType](Tween-EaseType) | enum | Lists how a transition curve is applied to normalized time. |
 | [Tween.TransitionType](Tween-TransitionType) | enum | Lists transition curves available to tween interpolation. |

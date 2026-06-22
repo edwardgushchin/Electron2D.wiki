@@ -5,7 +5,7 @@ Updated: 2026-06-22.
 
 Electron2D documents the agreed 2D runtime API subset here. This table is a release guard for public types included in the preview surface.
 
-The clean rewrite baseline currently exports the first object-model, resource UID, 2D math, random number generator, identity, Variant value-carrier, C# scripting marker attributes, keyboard/mouse/gamepad/touch input event baseline, action input baseline, UI input dispatch/focus/layout baseline, UI theme resources, theme overrides, high-DPI scaling helpers, tooltip hooks, UI containers, basic UI controls, display mobile state baseline, texture/viewport/shader, tile set and tile map layer runtime baseline, text/UI baseline, translation baseline, frame-based sprite animation, resource animation tracks, `AnimationPlayer`, `Tween`, `AudioStream` metadata baseline, `AudioServer` query boundary and bus routing, `AudioStreamPlayer` and `AudioStreamPlayer2D` playback nodes, rendering server boundary, physics server RID-boundary types, first 2D physics nodes, concrete 2D shape resources, physics material resource, `Area2D` overlap signals baseline, direct 2D physics query baseline, fixed physics tick, basic rigid body movement, `CharacterBody2D` kinematic movement baseline and debug collision shape hooks. Planned entries below describe the target public surface for future tasks, not implemented API.
+The clean rewrite baseline currently exports the first object-model, resource UID, 2D math, random number generator, identity, Variant value-carrier, C# scripting marker attributes, keyboard/mouse/gamepad/touch input event baseline, action input baseline, UI input dispatch/focus/layout baseline, UI theme resources, theme overrides, high-DPI scaling helpers, tooltip hooks, UI containers, basic UI controls, structured UI controls, display mobile state baseline, texture/viewport/shader, tile set and tile map layer runtime baseline, text/UI baseline, translation baseline, frame-based sprite animation, resource animation tracks, `AnimationPlayer`, `Tween`, `AudioStream` metadata baseline, `AudioServer` query boundary and bus routing, `AudioStreamPlayer` and `AudioStreamPlayer2D` playback nodes, rendering server boundary, physics server RID-boundary types, first 2D physics nodes, concrete 2D shape resources, physics material resource, `Area2D` overlap signals baseline, direct 2D physics query baseline, fixed physics tick, basic rigid body movement, `CharacterBody2D` kinematic movement baseline and debug collision shape hooks. Planned entries below describe the target public surface for future tasks, not implemented API.
 
 ## Status Legend
 
@@ -87,6 +87,8 @@ The clean rewrite baseline currently exports the first object-model, resource UI
 | `Electron2D.InputEventWithModifiers` | `InputEventWithModifiers` | Partial | Modifier state layer for keyboard and future mouse input events. |
 | `Electron2D.InputMap` | `InputMap` | Partial | Process-wide action registry with deadzones, keyboard/mouse/gamepad bindings, direct action matching and internal settings serialization. |
 | `Electron2D.IntervalTweener` | `IntervalTweener` | Partial | Tween step that consumes sequence time without writing properties or calling user callbacks. |
+| `Electron2D.ItemList` | `ItemList` | Supported | Flat selectable UI list with item text, optional icons, disabled/selectable flags, single/multi selection, pointer activation and selection signals. |
+| `Electron2D.ItemList+SelectModeEnum` | `ItemList.SelectMode` | Supported | Single and multi-selection modes for `ItemList`. |
 | `Electron2D.JoyAxis` | `JoyAxis` | Partial | Standardized gamepad axis values for motion events, action bindings and `Input.GetJoyAxis()`. |
 | `Electron2D.JoyButton` | `JoyButton` | Partial | Standardized gamepad button values for button events, action bindings and `Input.IsJoyButtonPressed()`. |
 | `Electron2D.Key` | `Key` | Partial | Printable ASCII, core special key constants and mobile back/menu navigation keys used by keyboard mapping. |
@@ -118,6 +120,7 @@ The clean rewrite baseline currently exports the first object-model, resource UI
 | `Electron2D.PhysicsServer2D+ShapeType` | `PhysicsServer2D.ShapeType` | Partial | Shape type enum for physics server shape RID creation. |
 | `Electron2D.PhysicsServer2D+SpaceParameter` | `PhysicsServer2D.SpaceParameter` | Partial | Space parameter enum with value round-trip through the server boundary. |
 | `Electron2D.PhysicsShapeQueryParameters2D` | `PhysicsShapeQueryParameters2D` | Partial | Shape query parameters for direct 2D physics queries, including shape resource, transform, motion, margin, mask and excluded RIDs. |
+| `Electron2D.PopupMenu` | `PopupMenu` | Supported | Runtime command menu with text, icon, checkable and separator items, disabled state, popup rectangle, index/id activation signals and hide-after-activation behavior. |
 | `Electron2D.ProgressBar` | `ProgressBar` | Supported | Read-only `Range` visual with progress fill, percentage label option and indeterminate state flag. |
 | `Electron2D.PropertyTweener` | `PropertyTweener` | Partial | Tween step that captures a public property or field value and writes eased values until completion. |
 | `Electron2D.RandomNumberGenerator` | `RandomNumberGenerator` | Partial | RNG baseline with seed/state replay, integer/float ranges and PCG32 sequence policy for 0.1. |
@@ -155,6 +158,9 @@ The clean rewrite baseline currently exports the first object-model, resource UI
 | `Electron2D.StringName` | `StringName` | Partial | Immutable interned-name baseline with ordinal equality, hashing, empty/default semantics and string conversion. |
 | `Electron2D.StyleBox` | `StyleBox` | Supported | Base UI style-box resource with minimum-size margins and draw hooks for themed controls. |
 | `Electron2D.StyleBoxFlat` | `StyleBoxFlat` | Supported | Flat style-box resource with background color, border color and border-width drawing. |
+| `Electron2D.TabContainer` | `TabContainer` | Supported | Runtime tab container that treats direct child controls as tab pages, stores titles/icons/disabled/hidden state, switches by pointer input and emits `tab_changed`. |
+| `Electron2D.TabContainer+AlignmentModeEnum` | `TabContainer.AlignmentMode` | Supported | Left, center and right tab header alignment values. |
+| `Electron2D.TabContainer+TabPositionEnum` | `TabContainer.TabPosition` | Supported | Top and bottom tab header placement values. |
 | `Electron2D.Texture2D` | `Texture2D` | Partial | Abstract texture resource baseline for size, alpha, mipmaps and pixel opacity queries. |
 | `Electron2D.TextureButton` | `TextureButton` | Supported | Texture-state button with normal, pressed, hover, disabled, focused and click-mask texture properties plus stretch mode. |
 | `Electron2D.TextureButton+StretchModeEnum` | `TextureButton.StretchMode` | Supported | Scale, tile, keep, centered and aspect-preserving draw modes for `TextureButton`. |
@@ -171,6 +177,9 @@ The clean rewrite baseline currently exports the first object-model, resource UI
 | `Electron2D.Transform2D` | `Transform2D` | Partial | 2D basis/origin transform baseline with point transforms, composition and inverse. |
 | `Electron2D.Translation` | `Translation` | Partial | Locale-bound resource with source message keys, optional contexts and deterministic message listing. |
 | `Electron2D.TranslationServer` | `TranslationServer` | Partial | Process-wide locale selection, translation registry, exact/base/fallback lookup and key fallback. |
+| `Electron2D.Tree` | `Tree` | Supported | Hierarchical UI control with root item, hidden-root mode, columns, titles, visible-item hit testing, selection state, collapsed descendants and selection/collapse signals. |
+| `Electron2D.Tree+SelectModeEnum` | `Tree.SelectMode` | Supported | Single, row and multi-selection mode values for `Tree`. |
+| `Electron2D.TreeItem` | `TreeItem` | Supported | Tree row object with parent/child navigation, per-column text/icon/selectable/selected state and collapsed visible traversal support. |
 | `Electron2D.Tween` | `Tween` | Partial | Sequential runtime tween with property, interval and callback steps, easing, pause/play/stop, kill, manual stepping and completion signals. |
 | `Electron2D.Tween+EaseType` | `Tween.EaseType` | Partial | Ease mode enum for in, out, in-out and out-in interpolation. |
 | `Electron2D.Tween+TransitionType` | `Tween.TransitionType` | Partial | Transition curve enum for linear and deterministic curved interpolation modes. |

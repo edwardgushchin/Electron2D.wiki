@@ -6,7 +6,7 @@
 
 UI controls, labels, fonts and text alignment values.
 
-This category currently contains `39` public types.
+This category currently contains `48` public types.
 
 | Type | Kind | Summary |
 | --- | --- | --- |
@@ -25,6 +25,8 @@ This category currently contains `39` public types.
 | [GrowDirection](GrowDirection) | enum | Describes which side of a `Electron2D.Control` moves when the control must grow to satisfy its minimum size. |
 | [HBoxContainer](HBoxContainer) | class | Arranges direct child controls horizontally. |
 | [HorizontalAlignment](HorizontalAlignment) | enum | Defines horizontal text alignment values used by Electron2D text drawing APIs. |
+| [ItemList](ItemList) | class | Displays a selectable flat list of text and optional icon items. |
+| [ItemList.SelectModeEnum](ItemList-SelectModeEnum) | enum | Identifies how many items can be selected at the same time. |
 | [Label](Label) | class | Provides the Electron2D control for drawing a single line of plain text. |
 | [LineEdit](LineEdit) | class | Provides a single-line text editing control. |
 | [MarginContainer](MarginContainer) | class | Places direct child controls inside theme-defined margins. |
@@ -32,6 +34,7 @@ This category currently contains `39` public types.
 | [NinePatchRect](NinePatchRect) | class | Provides a texture-backed UI rectangle with nine-patch margins. |
 | [NinePatchRect.AxisStretchModeEnum](NinePatchRect-AxisStretchModeEnum) | enum | Identifies how the center segment of a nine-patch axis is expanded. |
 | [Panel](Panel) | class | Provides a rectangular UI control used as a simple visual panel. |
+| [PopupMenu](PopupMenu) | class | Displays a temporary menu of command items. |
 | [ProgressBar](ProgressBar) | class | Provides a read-only visual progress indicator. |
 | [Range](Range) | class | Provides a numeric value with minimum, maximum, step and ratio state. |
 | [ScrollContainer](ScrollContainer) | class | Clips and scrolls direct child controls inside a viewport-sized rectangle. |
@@ -41,11 +44,17 @@ This category currently contains `39` public types.
 | [Slider](Slider) | class | Provides an editable horizontal slider control. |
 | [StyleBox](StyleBox) | class | Provides the base resource for drawing themed UI boxes. |
 | [StyleBoxFlat](StyleBoxFlat) | class | Provides a rectangle style box with a fill color and optional borders. |
+| [TabContainer](TabContainer) | class | Displays direct child controls as selectable tab pages. |
+| [TabContainer.AlignmentModeEnum](TabContainer-AlignmentModeEnum) | enum | Identifies how tabs are aligned inside the tab header. |
+| [TabContainer.TabPositionEnum](TabContainer-TabPositionEnum) | enum | Identifies where the tab header is placed. |
 | [TextureButton](TextureButton) | class | Provides a button that draws textures for its visual states. |
 | [TextureButton.StretchModeEnum](TextureButton-StretchModeEnum) | enum | Identifies how a texture button scales its selected texture. |
 | [TextureRect](TextureRect) | class | Provides a control that draws a texture inside its rectangle. |
 | [TextureRect.ExpandModeEnum](TextureRect-ExpandModeEnum) | enum | Identifies how texture size contributes to minimum size. |
 | [TextureRect.StretchModeEnum](TextureRect-StretchModeEnum) | enum | Identifies how a texture is drawn inside the control rectangle. |
 | [Theme](Theme) | class | Provides a reusable resource for styling UI controls. |
+| [Tree](Tree) | class | Displays selectable `Electron2D.TreeItem` objects in a hierarchy. |
+| [Tree.SelectModeEnum](Tree-SelectModeEnum) | enum | Identifies how tree item selection is interpreted. |
+| [TreeItem](TreeItem) | class | Stores one row of data inside a `Electron2D.Tree` control. |
 | [VBoxContainer](VBoxContainer) | class | Arranges direct child controls vertically. |
 | [VerticalAlignment](VerticalAlignment) | enum | Identifies the vertical alignment used by controls that draw text. |
