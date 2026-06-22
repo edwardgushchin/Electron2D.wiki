@@ -5,7 +5,7 @@ Updated: 2026-06-22.
 
 Electron2D documents the agreed 2D runtime API subset here. This table is a release guard for public types included in the preview surface.
 
-The clean rewrite baseline currently exports the first object-model, resource UID, 2D math, random number generator, identity, Variant value-carrier, C# scripting marker attributes, keyboard/mouse/gamepad/touch input event baseline, action input baseline, UI input dispatch/focus/layout baseline, UI containers, display mobile state baseline, texture/viewport/shader, tile set and tile map layer runtime baseline, text/UI baseline, translation baseline, frame-based sprite animation, resource animation tracks, `AnimationPlayer`, `Tween`, `AudioStream` metadata baseline, `AudioServer` query boundary and bus routing, `AudioStreamPlayer` and `AudioStreamPlayer2D` playback nodes, rendering server boundary, physics server RID-boundary types, first 2D physics nodes, concrete 2D shape resources, physics material resource, `Area2D` overlap signals baseline, direct 2D physics query baseline, fixed physics tick, basic rigid body movement, `CharacterBody2D` kinematic movement baseline and debug collision shape hooks. Planned entries below describe the target public surface for future tasks, not implemented API.
+The clean rewrite baseline currently exports the first object-model, resource UID, 2D math, random number generator, identity, Variant value-carrier, C# scripting marker attributes, keyboard/mouse/gamepad/touch input event baseline, action input baseline, UI input dispatch/focus/layout baseline, UI containers, basic UI controls, display mobile state baseline, texture/viewport/shader, tile set and tile map layer runtime baseline, text/UI baseline, translation baseline, frame-based sprite animation, resource animation tracks, `AnimationPlayer`, `Tween`, `AudioStream` metadata baseline, `AudioServer` query boundary and bus routing, `AudioStreamPlayer` and `AudioStreamPlayer2D` playback nodes, rendering server boundary, physics server RID-boundary types, first 2D physics nodes, concrete 2D shape resources, physics material resource, `Area2D` overlap signals baseline, direct 2D physics query baseline, fixed physics tick, basic rigid body movement, `CharacterBody2D` kinematic movement baseline and debug collision shape hooks. Planned entries below describe the target public surface for future tasks, not implemented API.
 
 ## Status Legend
 
@@ -34,8 +34,11 @@ The clean rewrite baseline currently exports the first object-model, resource UI
 | `Electron2D.AudioStream` | `AudioStream` | Partial | Base audio stream resource with length, monophonic, meta-stream and sample eligibility metadata queries. |
 | `Electron2D.AudioStreamPlayer` | `AudioStreamPlayer` | Partial | Scene node for non-positional playback with play/stop/pause/resume, seek, autoplay, loop metadata, bus selection, volume, pitch and polyphony. |
 | `Electron2D.AudioStreamPlayer2D` | `AudioStreamPlayer2D` | Partial | 2D playback node with the shared playback API plus bus selection, distance attenuation and left/right panning. |
+| `Electron2D.BaseButton` | `BaseButton` | Supported | Shared button input, focus, disabled state, toggle state, action mode and `button_down`/`button_up`/`pressed`/`toggled` signals. |
+| `Electron2D.BaseButton+ActionModeEnum` | `BaseButton.ActionMode` | Supported | Press and release activation modes for button controls. |
 | `Electron2D.BoxContainer` | `BoxContainer` | Partial | Single-axis UI container with separation, alignment, expand/fill size flags and spacer creation. |
 | `Electron2D.BoxContainerAlignmentMode` | `BoxContainer.AlignmentMode` | Partial | Begin, center and end alignment values for unexpanded space in a box container. |
+| `Electron2D.Button` | `Button` | Supported | Text button control backed by `BaseButton` input, signals, minimum size and basic text drawing. |
 | `Electron2D.Callable` | `Callable` | Partial | Target-method and C# action callable baseline for synchronous signal emission and deferred calls. |
 | `Electron2D.CallbackTweener` | `CallbackTweener` | Partial | Tween step that invokes a `Callable` once when the sequence reaches it. |
 | `Electron2D.Camera2D` | `Camera2D` | Partial | Current 2D camera selection, target/center/rotation queries, offset, zoom and documented smoothing no-op baseline. |
@@ -46,6 +49,7 @@ The clean rewrite baseline currently exports the first object-model, resource UI
 | `Electron2D.CharacterBody2D` | `CharacterBody2D` | Partial | Kinematic character body with `Velocity`, `MoveAndSlide()`, floor/wall/ceiling state, floor snap and platform velocity baseline. |
 | `Electron2D.CharacterBody2D+MotionModeEnum` | `CharacterBody2D.MotionMode` | Partial | Grounded and floating collision classification modes. |
 | `Electron2D.CharacterBody2D+PlatformOnLeaveEnum` | `CharacterBody2D.PlatformOnLeave` | Partial | Platform leave policy values reserved for the kinematic movement API. |
+| `Electron2D.CheckBox` | `CheckBox` | Supported | Toggle text button with check indicator, inherited button signals and default toggle behavior. |
 | `Electron2D.CircleShape2D` | `CircleShape2D` | Partial | Circle shape resource with radius validation, RID creation and AOT-safe serialization metadata. |
 | `Electron2D.Collections.Array` | `Array` | Partial | Mutable reference-like Variant list for the 0.1 closed Variant type set. |
 | `Electron2D.Collections.Dictionary` | `Dictionary` | Partial | Mutable reference-like Variant key/value map for the 0.1 closed Variant type set. |
@@ -89,17 +93,21 @@ The clean rewrite baseline currently exports the first object-model, resource UI
 | `Electron2D.KeyLocation` | `KeyLocation` | Partial | Left/right modifier key location baseline. |
 | `Electron2D.KinematicCollision2D` | `KinematicCollision2D` | Partial | Collision result object returned by body movement methods, with collider, normal, travel, remainder and velocity data. |
 | `Electron2D.Label` | `Label` | Partial | Single-line plain text control backed by theme font overrides and `CanvasItem.DrawString`. |
+| `Electron2D.LineEdit` | `LineEdit` | Supported | Single-line text input with caret, max length, placeholder, secret drawing, editing keys and text changed/submitted/rejected signals. |
 | `Electron2D.MarginContainer` | `MarginContainer` | Partial | UI container that insets direct child controls using theme margin constants. |
 | `Electron2D.Material` | `Material` | Partial | Base visual material resource with `NextPass` and `RenderPriority` storage for future renderer ordering. |
 | `Electron2D.Mathf` | `Mathf` | Partial | Basic constants, approximate comparison, clamp, interpolation, angle conversion, modulo and snapping helpers. |
 | `Electron2D.MouseButton` | `MouseButton` | Partial | Left/right/middle, wheel and extra button constants for mouse events. |
 | `Electron2D.MouseButtonMask` | `MouseButtonMask` | Partial | Held mouse button bit flags converted from platform state. |
 | `Electron2D.MouseFilter` | `Control.MouseFilter` | Partial | Mouse filter values for stop, pass and ignore GUI input routing. |
+| `Electron2D.NinePatchRect` | `NinePatchRect` | Supported | Texture-backed nine-patch control with source region, margins, optional center drawing and stretch/tile/tile-fit center axes. |
+| `Electron2D.NinePatchRect+AxisStretchModeEnum` | `NinePatchRect.AxisStretchMode` | Supported | Stretch, tile and tile-fit center-axis expansion modes for `NinePatchRect`. |
 | `Electron2D.Object` | `Object` | Partial | Instance id, `Free()`, `CallDeferred()`, `IsQueuedForDeletion()` and `IsInstanceValid()` baseline. |
 | `Electron2D.Node` | `Node` | Partial | Lifecycle, hierarchy, `Owner`, groups, reparent/move, `QueueFree()` and `GetViewport()` baseline. |
 | `Electron2D.Node2D` | `Node2D` | Partial | Local/global 2D position, rotation, scale, transform conversion and transform-preserving reparent baseline. |
 | `Electron2D.NodePath` | `NodePath` | Partial | Relative/absolute node path parsing and `GetNode()`/`GetNodeOrNull()` resolution baseline. |
 | `Electron2D.PackedScene` | `PackedScene` | Partial | In-memory pack/instantiate baseline for owned node subtrees. |
+| `Electron2D.Panel` | `Panel` | Supported | Rectangular UI panel control with basic canvas drawing and inherited layout/input state. |
 | `Electron2D.PhysicsBody2D` | `PhysicsBody2D` | Partial | Base class for body nodes with shared `PhysicsMaterialOverride` and `MoveAndCollide()` kinematic movement helper. |
 | `Electron2D.PhysicsDirectSpaceState2D` | `PhysicsDirectSpaceState2D` | Partial | Managed AABB baseline for `IntersectRay`, `IntersectPoint` and `IntersectShape` over active `CollisionShape2D` nodes. |
 | `Electron2D.PhysicsMaterial` | `PhysicsMaterial` | Partial | Body material resource with `Friction`, `Bounce`, `Rough`, `Absorbent`, validation and AOT-safe serialization metadata. |
@@ -110,8 +118,10 @@ The clean rewrite baseline currently exports the first object-model, resource UI
 | `Electron2D.PhysicsServer2D+ShapeType` | `PhysicsServer2D.ShapeType` | Partial | Shape type enum for physics server shape RID creation. |
 | `Electron2D.PhysicsServer2D+SpaceParameter` | `PhysicsServer2D.SpaceParameter` | Partial | Space parameter enum with value round-trip through the server boundary. |
 | `Electron2D.PhysicsShapeQueryParameters2D` | `PhysicsShapeQueryParameters2D` | Partial | Shape query parameters for direct 2D physics queries, including shape resource, transform, motion, margin, mask and excluded RIDs. |
+| `Electron2D.ProgressBar` | `ProgressBar` | Supported | Read-only `Range` visual with progress fill, percentage label option and indeterminate state flag. |
 | `Electron2D.PropertyTweener` | `PropertyTweener` | Partial | Tween step that captures a public property or field value and writes eased values until completion. |
 | `Electron2D.RandomNumberGenerator` | `RandomNumberGenerator` | Partial | RNG baseline with seed/state replay, integer/float ranges and PCG32 sequence policy for 0.1. |
+| `Electron2D.Range` | `Range` | Supported | Numeric range base with min/max, step, page, value, ratio, rounding, allow-limits flags and `value_changed` signal. |
 | `Electron2D.RayCast2D` | `RayCast2D` | Partial | Ray query settings, forced update and cached AABB hit result through `PhysicsDirectSpaceState2D`. |
 | `Electron2D.Rect2` | `Rect2` | Partial | Floating-point axis-aligned rectangle baseline with intersection, merge, grow and normalization helpers. |
 | `Electron2D.Rect2I` | `Rect2I` | Partial | Integer axis-aligned rectangle baseline with intersection, merge, grow and normalization helpers. |
@@ -137,12 +147,18 @@ The clean rewrite baseline currently exports the first object-model, resource UI
 | `Electron2D.Shape2D` | `Shape2D` | Partial | Base shape resource for `CollisionShape2D` with lazy physics RID creation and cleanup. |
 | `Electron2D.SignalAttribute` | `SignalAttribute` / `[Signal]` | Partial | Marker attribute for script delegates backed by explicit signal metadata and the existing `Connect()`/`EmitSignal()` API. |
 | `Electron2D.SizeFlags` | `Control.SizeFlags` | Partial | Layout flags used by containers for shrink, fill, expand, expand-fill and centered/end placement. |
+| `Electron2D.Slider` | `Slider` | Supported | Editable horizontal `Range` control with pointer, touch, keyboard and gamepad value input. |
 | `Electron2D.Sprite2D` | `Sprite2D` | Partial | Texture, centered/offset drawing rect, region rect, flip flags, pixel opacity and internal submission baseline. |
 | `Electron2D.SpriteFrames` | `SpriteFrames` | Partial | Resource for named texture-frame animations, frame durations, speed and loop modes consumed by `AnimatedSprite2D`. |
 | `Electron2D.SpriteFrames+LoopModeEnum` | `SpriteFrames.LoopMode` | Partial | Loop mode values for none, linear and pingpong playback. |
 | `Electron2D.StaticBody2D` | `StaticBody2D` | Partial | RID lifecycle, constant velocity storage and transform sync baseline. |
 | `Electron2D.StringName` | `StringName` | Partial | Immutable interned-name baseline with ordinal equality, hashing, empty/default semantics and string conversion. |
 | `Electron2D.Texture2D` | `Texture2D` | Partial | Abstract texture resource baseline for size, alpha, mipmaps and pixel opacity queries. |
+| `Electron2D.TextureButton` | `TextureButton` | Supported | Texture-state button with normal, pressed, hover, disabled, focused and click-mask texture properties plus stretch mode. |
+| `Electron2D.TextureButton+StretchModeEnum` | `TextureButton.StretchMode` | Supported | Scale, tile, keep, centered and aspect-preserving draw modes for `TextureButton`. |
+| `Electron2D.TextureRect` | `TextureRect` | Supported | Texture display control with expand mode, stretch mode, horizontal/vertical flip and minimum-size behavior. |
+| `Electron2D.TextureRect+ExpandModeEnum` | `TextureRect.ExpandMode` | Supported | Keep-size, ignore-size and fit width/height modes for texture minimum-size behavior. |
+| `Electron2D.TextureRect+StretchModeEnum` | `TextureRect.StretchMode` | Supported | Scale, tile, keep, centered and aspect-preserving draw modes for `TextureRect`. |
 | `Electron2D.TileData` | `TileData` | Partial | Tile metadata resource with modulation, texture origin, z-index and per-layer collision polygon settings. |
 | `Electron2D.TileMapLayer` | `TileMapLayer` | Partial | Runtime tile map layer with cell storage, coordinate conversion, canvas submission, body RID queries and one-way tile collision shapes. |
 | `Electron2D.TileSet` | `TileSet` | Partial | Tile set resource with tile size, source id mapping, source lookup and deterministic source listing. |

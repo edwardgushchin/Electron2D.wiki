@@ -29,8 +29,11 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [AudioStream](AudioStream) | class | Provides the base resource for audio data that can be played by audio nodes. |
 | [AudioStreamPlayer](AudioStreamPlayer) | class | Plays an `Electron2D.AudioStream` without positional attenuation. |
 | [AudioStreamPlayer2D](AudioStreamPlayer2D) | class | Plays an `Electron2D.AudioStream` as a sound source in 2D space. |
+| [BaseButton](BaseButton) | class | Provides shared input, focus and signal behavior for button controls. |
+| [BaseButton.ActionModeEnum](BaseButton-ActionModeEnum) | enum | Identifies when a button emits its activation signal. |
 | [BoxContainer](BoxContainer) | class | Arranges direct child controls in a single horizontal or vertical line. |
 | [BoxContainerAlignmentMode](BoxContainerAlignmentMode) | enum | Describes how a `Electron2D.BoxContainer` positions children when free space remains. |
+| [Button](Button) | class | Provides a text button control. |
 | [Callable](Callable) | struct | Represents the callable value type. |
 | [CallbackTweener](CallbackTweener) | class | Calls a `Electron2D.Callable` when a tween sequence reaches this step. |
 | [Camera2D](Camera2D) | class | Provides the Electron2D 2D camera node for selecting the visible canvas region. |
@@ -41,6 +44,7 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [CharacterBody2D](CharacterBody2D) | class | Provides a 2D character body moved directly by user code. |
 | [CharacterBody2D.MotionModeEnum](CharacterBody2D-MotionModeEnum) | enum | Identifies how collisions are classified during slide movement. |
 | [CharacterBody2D.PlatformOnLeaveEnum](CharacterBody2D-PlatformOnLeaveEnum) | enum | Identifies how platform velocity should be applied when leaving a platform. |
+| [CheckBox](CheckBox) | class | Provides a toggle button with a check indicator and text. |
 | [CircleShape2D](CircleShape2D) | class | Provides a circular 2D physics shape resource. |
 | [CollisionObject2D](CollisionObject2D) | class | Provides the Electron2D base node for 2D objects that own a physics server RID. |
 | [CollisionShape2D](CollisionShape2D) | class | Provides a node that attaches a `Electron2D.Shape2D` to a collision object. |
@@ -82,17 +86,21 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [KeyLocation](KeyLocation) | enum | Identifies the left or right location of a keyboard key. |
 | [KinematicCollision2D](KinematicCollision2D) | class | Holds collision data returned by 2D body movement methods. |
 | [Label](Label) | class | Provides the Electron2D control for drawing a single line of plain text. |
+| [LineEdit](LineEdit) | class | Provides a single-line text editing control. |
 | [MarginContainer](MarginContainer) | class | Places direct child controls inside theme-defined margins. |
 | [Material](Material) | class | Provides the Electron2D base resource for visual materials. |
 | [Mathf](Mathf) | class | Represents the mathf type. |
 | [MouseButton](MouseButton) | enum | Identifies a mouse button or mouse wheel direction in the Electron2D input model. |
 | [MouseButtonMask](MouseButtonMask) | enum | Provides bit flags for mouse buttons held during a mouse event. |
 | [MouseFilter](MouseFilter) | enum | Identifies how a `Electron2D.Control` receives and consumes mouse input. |
+| [NinePatchRect](NinePatchRect) | class | Provides a texture-backed UI rectangle with nine-patch margins. |
+| [NinePatchRect.AxisStretchModeEnum](NinePatchRect-AxisStretchModeEnum) | enum | Identifies how the center segment of a nine-patch axis is expanded. |
 | [Node](Node) | class | Represents the node type. |
 | [Node2D](Node2D) | class | Provides the Electron2D 2D transform node used by sprites and future 2D nodes. |
 | [NodePath](NodePath) | struct | Represents the node path value type. |
 | [Object](Object) | class | Represents the object type. |
 | [PackedScene](PackedScene) | class | Represents the packed scene type. |
+| [Panel](Panel) | class | Provides a rectangular UI control used as a simple visual panel. |
 | [PhysicsBody2D](PhysicsBody2D) | class | Provides the base node for physical 2D bodies that participate in collision queries. |
 | [PhysicsDirectSpaceState2D](PhysicsDirectSpaceState2D) | class | Provides direct 2D physics queries for a `Electron2D.World2D`. |
 | [PhysicsMaterial](PhysicsMaterial) | class | Provides an Electron2D physics material resource for 2D body collision behavior. |
@@ -103,8 +111,10 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [PhysicsServer2D.ShapeType](PhysicsServer2D-ShapeType) | enum | Identifies the shape resource kind stored by the physics server. |
 | [PhysicsServer2D.SpaceParameter](PhysicsServer2D-SpaceParameter) | enum | Identifies a configurable parameter of a physics space. |
 | [PhysicsShapeQueryParameters2D](PhysicsShapeQueryParameters2D) | class | Stores parameters for `Electron2D.PhysicsDirectSpaceState2D.IntersectShape(Electron2D.PhysicsShapeQueryParameters2D,System.Int32)`. |
+| [ProgressBar](ProgressBar) | class | Provides a read-only visual progress indicator. |
 | [PropertyTweener](PropertyTweener) | class | Tweens a public property or field on an object. |
 | [RandomNumberGenerator](RandomNumberGenerator) | class | Represents the random number generator type. |
+| [Range](Range) | class | Provides a numeric value with minimum, maximum, step and ratio state. |
 | [RayCast2D](RayCast2D) | class | Provides an Electron2D 2D raycast node. |
 | [Rect2](Rect2) | struct | Represents the rect2 value type. |
 | [Rect2I](Rect2I) | struct | Represents the rect2 i value type. |
@@ -130,12 +140,18 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [Shape2D](Shape2D) | class | Provides the Electron2D base resource for 2D physics shapes. |
 | [SignalAttribute](SignalAttribute) | class | Marks a script delegate declaration as a signal that can be registered on an Electron2D object and emitted through `Electron2D.Object.EmitSignal(System.String,System.Object[])`. |
 | [SizeFlags](SizeFlags) | enum | Describes how a `Electron2D.Control` uses space allocated by a parent `Electron2D.Container`. |
+| [Slider](Slider) | class | Provides an editable horizontal slider control. |
 | [Sprite2D](Sprite2D) | class | Provides a node that submits a 2D texture for drawing. |
 | [SpriteFrames](SpriteFrames) | class | Stores named texture-frame animations for `Electron2D.AnimatedSprite2D`. |
 | [SpriteFrames.LoopModeEnum](SpriteFrames-LoopModeEnum) | enum | Describes how an animation loops at its boundaries. |
 | [StaticBody2D](StaticBody2D) | class | Provides an Electron2D static 2D physics body. |
 | [StringName](StringName) | struct | Represents the string name value type. |
 | [Texture2D](Texture2D) | class | Provides the Electron2D base resource for 2D textures. |
+| [TextureButton](TextureButton) | class | Provides a button that draws textures for its visual states. |
+| [TextureButton.StretchModeEnum](TextureButton-StretchModeEnum) | enum | Identifies how a texture button scales its selected texture. |
+| [TextureRect](TextureRect) | class | Provides a control that draws a texture inside its rectangle. |
+| [TextureRect.ExpandModeEnum](TextureRect-ExpandModeEnum) | enum | Identifies how texture size contributes to minimum size. |
+| [TextureRect.StretchModeEnum](TextureRect-StretchModeEnum) | enum | Identifies how a texture is drawn inside the control rectangle. |
 | [TileData](TileData) | class | Stores per-tile metadata consumed by `Electron2D.TileMapLayer`. |
 | [TileMapLayer](TileMapLayer) | class | Provides a single 2D tilemap layer. |
 | [TileSet](TileSet) | class | Stores tile sources and shared tilemap settings. |

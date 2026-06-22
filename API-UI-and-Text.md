@@ -6,13 +6,17 @@
 
 UI controls, labels, fonts and text alignment values.
 
-This category currently contains `20` public types.
+This category currently contains `36` public types.
 
 | Type | Kind | Summary |
 | --- | --- | --- |
+| [BaseButton](BaseButton) | class | Provides shared input, focus and signal behavior for button controls. |
+| [BaseButton.ActionModeEnum](BaseButton-ActionModeEnum) | enum | Identifies when a button emits its activation signal. |
 | [BoxContainer](BoxContainer) | class | Arranges direct child controls in a single horizontal or vertical line. |
 | [BoxContainerAlignmentMode](BoxContainerAlignmentMode) | enum | Describes how a `Electron2D.BoxContainer` positions children when free space remains. |
+| [Button](Button) | class | Provides a text button control. |
 | [CenterContainer](CenterContainer) | class | Places direct child controls around the center of this container. |
+| [CheckBox](CheckBox) | class | Provides a toggle button with a check indicator and text. |
 | [Container](Container) | class | Provides the base control for nodes that arrange direct child controls. |
 | [Control](Control) | class | Provides the Electron2D base node for 2D user interface controls. |
 | [FocusMode](FocusMode) | enum | Identifies how a `Electron2D.Control` can receive keyboard, gamepad or mouse focus. |
@@ -22,11 +26,23 @@ This category currently contains `20` public types.
 | [HBoxContainer](HBoxContainer) | class | Arranges direct child controls horizontally. |
 | [HorizontalAlignment](HorizontalAlignment) | enum | Defines horizontal text alignment values used by Electron2D text drawing APIs. |
 | [Label](Label) | class | Provides the Electron2D control for drawing a single line of plain text. |
+| [LineEdit](LineEdit) | class | Provides a single-line text editing control. |
 | [MarginContainer](MarginContainer) | class | Places direct child controls inside theme-defined margins. |
 | [MouseFilter](MouseFilter) | enum | Identifies how a `Electron2D.Control` receives and consumes mouse input. |
+| [NinePatchRect](NinePatchRect) | class | Provides a texture-backed UI rectangle with nine-patch margins. |
+| [NinePatchRect.AxisStretchModeEnum](NinePatchRect-AxisStretchModeEnum) | enum | Identifies how the center segment of a nine-patch axis is expanded. |
+| [Panel](Panel) | class | Provides a rectangular UI control used as a simple visual panel. |
+| [ProgressBar](ProgressBar) | class | Provides a read-only visual progress indicator. |
+| [Range](Range) | class | Provides a numeric value with minimum, maximum, step and ratio state. |
 | [ScrollContainer](ScrollContainer) | class | Clips and scrolls direct child controls inside a viewport-sized rectangle. |
 | [ScrollHintMode](ScrollHintMode) | enum | Describes which scroll hint edges a `Electron2D.ScrollContainer` may expose. |
 | [ScrollMode](ScrollMode) | enum | Describes how a `Electron2D.ScrollContainer` exposes scrolling on one axis. |
 | [SizeFlags](SizeFlags) | enum | Describes how a `Electron2D.Control` uses space allocated by a parent `Electron2D.Container`. |
+| [Slider](Slider) | class | Provides an editable horizontal slider control. |
+| [TextureButton](TextureButton) | class | Provides a button that draws textures for its visual states. |
+| [TextureButton.StretchModeEnum](TextureButton-StretchModeEnum) | enum | Identifies how a texture button scales its selected texture. |
+| [TextureRect](TextureRect) | class | Provides a control that draws a texture inside its rectangle. |
+| [TextureRect.ExpandModeEnum](TextureRect-ExpandModeEnum) | enum | Identifies how texture size contributes to minimum size. |
+| [TextureRect.StretchModeEnum](TextureRect-StretchModeEnum) | enum | Identifies how a texture is drawn inside the control rectangle. |
 | [VBoxContainer](VBoxContainer) | class | Arranges direct child controls vertically. |
 | [VerticalAlignment](VerticalAlignment) | enum | Identifies the vertical alignment used by controls that draw text. |
