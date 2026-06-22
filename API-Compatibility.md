@@ -5,7 +5,7 @@ Updated: 2026-06-22.
 
 Electron2D documents the agreed 2D runtime API subset here. This table is a release guard for public types included in the preview surface.
 
-The clean rewrite baseline currently exports the first object-model, resource UID, 2D math, random number generator, identity, Variant value-carrier, C# scripting marker attributes, keyboard/mouse/gamepad/touch input event baseline, action input baseline, UI input dispatch/focus/layout baseline, UI containers, basic UI controls, display mobile state baseline, texture/viewport/shader, tile set and tile map layer runtime baseline, text/UI baseline, translation baseline, frame-based sprite animation, resource animation tracks, `AnimationPlayer`, `Tween`, `AudioStream` metadata baseline, `AudioServer` query boundary and bus routing, `AudioStreamPlayer` and `AudioStreamPlayer2D` playback nodes, rendering server boundary, physics server RID-boundary types, first 2D physics nodes, concrete 2D shape resources, physics material resource, `Area2D` overlap signals baseline, direct 2D physics query baseline, fixed physics tick, basic rigid body movement, `CharacterBody2D` kinematic movement baseline and debug collision shape hooks. Planned entries below describe the target public surface for future tasks, not implemented API.
+The clean rewrite baseline currently exports the first object-model, resource UID, 2D math, random number generator, identity, Variant value-carrier, C# scripting marker attributes, keyboard/mouse/gamepad/touch input event baseline, action input baseline, UI input dispatch/focus/layout baseline, UI theme resources, theme overrides, high-DPI scaling helpers, tooltip hooks, UI containers, basic UI controls, display mobile state baseline, texture/viewport/shader, tile set and tile map layer runtime baseline, text/UI baseline, translation baseline, frame-based sprite animation, resource animation tracks, `AnimationPlayer`, `Tween`, `AudioStream` metadata baseline, `AudioServer` query boundary and bus routing, `AudioStreamPlayer` and `AudioStreamPlayer2D` playback nodes, rendering server boundary, physics server RID-boundary types, first 2D physics nodes, concrete 2D shape resources, physics material resource, `Area2D` overlap signals baseline, direct 2D physics query baseline, fixed physics tick, basic rigid body movement, `CharacterBody2D` kinematic movement baseline and debug collision shape hooks. Planned entries below describe the target public surface for future tasks, not implemented API.
 
 ## Status Legend
 
@@ -59,7 +59,7 @@ The clean rewrite baseline currently exports the first object-model, resource UI
 | `Electron2D.ConcavePolygonShape2D` | `ConcavePolygonShape2D` | Partial | Concave segment-pair shape resource restricted to `StaticBody2D` through `CollisionShape2D`. |
 | `Electron2D.ConnectFlags` | `ConnectFlags` | Partial | Signal connection flag names are declared; advanced flag semantics are still planned. |
 | `Electron2D.Container` | `Container` | Partial | Base UI layout container with direct child control placement and queued sort baseline. |
-| `Electron2D.Control` | `Control` | Partial | UI base node with anchors, offsets, computed rect, minimum size, size flags, grow direction, clipping hit-test, theme font/constants overrides, `_GuiInput`, `MouseFilter`, `FocusMode`, event acceptance and focus helpers. |
+| `Electron2D.Control` | `Control` | Partial | UI base node with anchors, offsets, computed rect, minimum size, size flags, grow direction, clipping hit-test, theme inheritance, local theme overrides, high-DPI scaling, tooltip hooks, `_GuiInput`, `MouseFilter`, `FocusMode`, event acceptance and focus helpers. |
 | `Electron2D.ConvexPolygonShape2D` | `ConvexPolygonShape2D` | Partial | Convex polygon shape resource with finite point validation and AOT-safe array serialization. |
 | `Electron2D.DisplayServer` | `DisplayServer` | Partial | Display safe area, screen orientation and virtual keyboard request state without public native handles. |
 | `Electron2D.DisplayServer+ScreenOrientation` | `DisplayServer.ScreenOrientation` | Partial | Orientation request values for landscape, portrait, reverse and sensor-driven modes. |
@@ -153,12 +153,15 @@ The clean rewrite baseline currently exports the first object-model, resource UI
 | `Electron2D.SpriteFrames+LoopModeEnum` | `SpriteFrames.LoopMode` | Partial | Loop mode values for none, linear and pingpong playback. |
 | `Electron2D.StaticBody2D` | `StaticBody2D` | Partial | RID lifecycle, constant velocity storage and transform sync baseline. |
 | `Electron2D.StringName` | `StringName` | Partial | Immutable interned-name baseline with ordinal equality, hashing, empty/default semantics and string conversion. |
+| `Electron2D.StyleBox` | `StyleBox` | Supported | Base UI style-box resource with minimum-size margins and draw hooks for themed controls. |
+| `Electron2D.StyleBoxFlat` | `StyleBoxFlat` | Supported | Flat style-box resource with background color, border color and border-width drawing. |
 | `Electron2D.Texture2D` | `Texture2D` | Partial | Abstract texture resource baseline for size, alpha, mipmaps and pixel opacity queries. |
 | `Electron2D.TextureButton` | `TextureButton` | Supported | Texture-state button with normal, pressed, hover, disabled, focused and click-mask texture properties plus stretch mode. |
 | `Electron2D.TextureButton+StretchModeEnum` | `TextureButton.StretchMode` | Supported | Scale, tile, keep, centered and aspect-preserving draw modes for `TextureButton`. |
 | `Electron2D.TextureRect` | `TextureRect` | Supported | Texture display control with expand mode, stretch mode, horizontal/vertical flip and minimum-size behavior. |
 | `Electron2D.TextureRect+ExpandModeEnum` | `TextureRect.ExpandMode` | Supported | Keep-size, ignore-size and fit width/height modes for texture minimum-size behavior. |
 | `Electron2D.TextureRect+StretchModeEnum` | `TextureRect.StretchMode` | Supported | Scale, tile, keep, centered and aspect-preserving draw modes for `TextureRect`. |
+| `Electron2D.Theme` | `Theme` | Supported | UI theme resource with colors, constants, fonts, font sizes, icons, style boxes, defaults, AOT-safe value serialization and branch lookup through `Control`. |
 | `Electron2D.TileData` | `TileData` | Partial | Tile metadata resource with modulation, texture origin, z-index and per-layer collision polygon settings. |
 | `Electron2D.TileMapLayer` | `TileMapLayer` | Partial | Runtime tile map layer with cell storage, coordinate conversion, canvas submission, body RID queries and one-way tile collision shapes. |
 | `Electron2D.TileSet` | `TileSet` | Partial | Tile set resource with tile size, source id mapping, source lookup and deterministic source listing. |

@@ -74,28 +74,58 @@ This type is available since Electron2D 0.1.0 Preview.
 | [`SizeFlagsHorizontal`](#sizeflagshorizontal) | Property | Gets or sets the horizontal size flags used by a parent `Electron2D.Container`. |
 | [`SizeFlagsStretchRatio`](#sizeflagsstretchratio) | Property | Gets or sets the expansion weight used by a parent `Electron2D.Container`. |
 | [`SizeFlagsVertical`](#sizeflagsvertical) | Property | Gets or sets the vertical size flags used by a parent `Electron2D.Container`. |
+| [`Theme`](#theme) | Property | Gets or sets the theme resource applied to this control branch. |
+| [`ThemeTypeVariation`](#themetypevariation) | Property | Gets or sets the theme type variation used before this control type. |
+| [`TooltipText`](#tooltiptext) | Property | Gets or sets the default tooltip text for this control. |
 | [`Electron2D.Control()`](#electron2d-control) | Constructor | Initializes a new instance of the Control type. |
 | [`AcceptEvent()`](#acceptevent) | Method | Marks the current GUI input event as handled. |
+| [`AddThemeColorOverride(System.String, Electron2D.Color)`](#addthemecoloroverride-system-string--electron2d-color) | Method | Adds or replaces a color theme override for this control. |
 | [`AddThemeConstantOverride(System.String, System.Int32)`](#addthemeconstantoverride-system-string--system-int32) | Method | Adds or replaces an integer theme constant override for this control. |
 | [`AddThemeFontOverride(System.String, Electron2D.Font)`](#addthemefontoverride-system-string--electron2d-font) | Method | Adds or replaces a font theme override for this control. |
 | [`AddThemeFontSizeOverride(System.String, System.Int32)`](#addthemefontsizeoverride-system-string--system-int32) | Method | Adds or replaces a font size theme override for this control. |
+| [`AddThemeIconOverride(System.String, Electron2D.Texture2D)`](#addthemeiconoverride-system-string--electron2d-texture2d) | Method | Adds or replaces an icon theme override for this control. |
+| [`AddThemeStyleBoxOverride(System.String, Electron2D.StyleBox)`](#addthemestyleboxoverride-system-string--electron2d-stylebox) | Method | Adds or replaces a style box theme override for this control. |
 | [`FindNextValidFocus()`](#findnextvalidfocus) | Method | Finds the next focusable control in this viewport. |
 | [`FindPrevValidFocus()`](#findprevvalidfocus) | Method | Finds the previous focusable control in this viewport. |
 | [`GetCombinedMinimumSize()`](#getcombinedminimumsize) | Method | Gets the minimum size used by layout calculations. |
 | [`GetGlobalRect()`](#getglobalrect) | Method | Gets the rectangle occupied by this control in root viewport coordinates. |
 | [`GetMinimumSize()`](#getminimumsize) | Method | Gets the minimum size requested by this control. |
 | [`GetRect()`](#getrect) | Method | Gets the local rectangle occupied by this control. |
-| [`GetThemeConstant(System.String)`](#getthemeconstant-system-string) | Method | Gets an integer theme constant override by name. |
-| [`GetThemeFont(System.String)`](#getthemefont-system-string) | Method | Gets a font theme override by name. |
-| [`GetThemeFontSize(System.String)`](#getthemefontsize-system-string) | Method | Gets a font size theme override by name. |
+| [`GetThemeColor(System.String, System.String)`](#getthemecolor-system-string--system-string) | Method | Gets a color from local overrides or inherited themes. |
+| [`GetThemeConstant(System.String, System.String)`](#getthemeconstant-system-string--system-string) | Method | Gets an integer theme constant override by name. |
+| [`GetThemeDefaultBaseScale()`](#getthemedefaultbasescale) | Method | Gets the resolved theme base scale. |
+| [`GetThemeDefaultFont()`](#getthemedefaultfont) | Method | Gets the resolved default theme font. |
+| [`GetThemeDefaultFontSize()`](#getthemedefaultfontsize) | Method | Gets the resolved default theme font size. |
+| [`GetThemeFont(System.String, System.String)`](#getthemefont-system-string--system-string) | Method | Gets a font from local overrides, inherited themes or the default theme font. |
+| [`GetThemeFontSize(System.String, System.String)`](#getthemefontsize-system-string--system-string) | Method | Gets a scaled font size from local overrides, inherited themes or fallback values. |
+| [`GetThemeIcon(System.String, System.String)`](#getthemeicon-system-string--system-string) | Method | Gets an icon from local overrides or inherited themes. |
+| [`GetThemeStyleBox(System.String, System.String)`](#getthemestylebox-system-string--system-string) | Method | Gets a style box from local overrides or inherited themes. |
+| [`GetTooltip(Electron2D.Vector2)`](#gettooltip-electron2d-vector2) | Method | Gets tooltip text for a local pointer position. |
 | [`GrabFocus()`](#grabfocus) | Method | Gives keyboard and gamepad focus to this control. |
 | [`HasFocus()`](#hasfocus) | Method | Checks whether this control currently owns focus in its viewport. |
+| [`HasThemeColor(System.String, System.String)`](#hasthemecolor-system-string--system-string) | Method | Reports whether a color can be resolved. |
+| [`HasThemeColorOverride(System.String)`](#hasthemecoloroverride-system-string) | Method | Reports whether this control has a local color override. |
+| [`HasThemeConstant(System.String, System.String)`](#hasthemeconstant-system-string--system-string) | Method | Reports whether a constant can be resolved. |
 | [`HasThemeConstantOverride(System.String)`](#hasthemeconstantoverride-system-string) | Method | Reports whether this control has a theme constant override by name. |
+| [`HasThemeFontOverride(System.String)`](#hasthemefontoverride-system-string) | Method | Reports whether this control has a local font override. |
+| [`HasThemeFontSizeOverride(System.String)`](#hasthemefontsizeoverride-system-string) | Method | Reports whether this control has a local font size override. |
+| [`HasThemeIcon(System.String, System.String)`](#hasthemeicon-system-string--system-string) | Method | Reports whether an icon can be resolved. |
+| [`HasThemeIconOverride(System.String)`](#hasthemeiconoverride-system-string) | Method | Reports whether this control has a local icon override. |
+| [`HasThemeStyleBox(System.String, System.String)`](#hasthemestylebox-system-string--system-string) | Method | Reports whether a style box can be resolved. |
+| [`HasThemeStyleBoxOverride(System.String)`](#hasthemestyleboxoverride-system-string) | Method | Reports whether this control has a local style box override. |
 | [`ReleaseFocus()`](#releasefocus) | Method | Releases focus from this control when it currently owns it. |
+| [`RemoveThemeColorOverride(System.String)`](#removethemecoloroverride-system-string) | Method | Removes a color theme override from this control. |
+| [`RemoveThemeConstantOverride(System.String)`](#removethemeconstantoverride-system-string) | Method | Removes a constant theme override from this control. |
+| [`RemoveThemeFontOverride(System.String)`](#removethemefontoverride-system-string) | Method | Removes a font theme override from this control. |
+| [`RemoveThemeFontSizeOverride(System.String)`](#removethemefontsizeoverride-system-string) | Method | Removes a font size theme override from this control. |
+| [`RemoveThemeIconOverride(System.String)`](#removethemeiconoverride-system-string) | Method | Removes an icon theme override from this control. |
+| [`RemoveThemeStyleBoxOverride(System.String)`](#removethemestyleboxoverride-system-string) | Method | Removes a style box theme override from this control. |
 | [`ResetSize()`](#resetsize) | Method | Resets this control size to its combined minimum size. |
 | [`SetSize(Electron2D.Vector2)`](#setsize-electron2d-vector2) | Method | Sets the computed size of this control. |
 | [`_GetMinimumSize()`](#getminimumsize) | Method | Called to compute the control-specific minimum size. |
+| [`_GetTooltip(Electron2D.Vector2)`](#gettooltip-electron2d-vector2) | Method | Called to resolve tooltip text for a local pointer position. |
 | [`_GuiInput(Electron2D.InputEvent)`](#guiinput-electron2d-inputevent) | Method | Called when a GUI input event is delivered to this control. |
+| [`_MakeCustomTooltip(System.String)`](#makecustomtooltip-system-string) | Method | Called to create a custom tooltip control for resolved text. |
 
 ## Member Details
 
@@ -984,6 +1014,108 @@ This property is available since Electron2D 0.1.0 Preview.
 - `Electron2D.Control.SizeFlagsHorizontal`
 - `Electron2D.Control.SizeFlagsStretchRatio`
 
+### Theme
+
+Kind: `Property`
+
+```csharp
+public Electron2D.Theme Theme { get; set; }
+```
+
+#### Summary
+
+Gets or sets the theme resource applied to this control branch.
+
+#### Remarks
+
+A theme assigned to a control is used by that control and by descendant
+controls while the parent chain remains made of controls.
+
+#### Value
+
+The theme resource assigned to this control, or `null` when this
+control should inherit a theme from its parent controls.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.GetThemeColor(System.String,System.String)`
+- `Electron2D.Control.Theme`
+
+### ThemeTypeVariation
+
+Kind: `Property`
+
+```csharp
+public System.String ThemeTypeVariation { get; set; }
+```
+
+#### Summary
+
+Gets or sets the theme type variation used before this control type.
+
+#### Remarks
+
+A non-empty value gives a theme a way to style one control differently
+from other controls of the same runtime type.
+
+#### Value
+
+The variation name, or an empty string when no variation is used.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.Theme`
+
+### TooltipText
+
+Kind: `Property`
+
+```csharp
+public System.String TooltipText { get; set; }
+```
+
+#### Summary
+
+Gets or sets the default tooltip text for this control.
+
+#### Remarks
+
+Override `Electron2D.Control._GetTooltip(Electron2D.Vector2)` when the text depends on
+the pointer position.
+
+#### Value
+
+The tooltip text. A `null` assignment is normalized to an empty
+string.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.GetTooltip(Electron2D.Vector2)`
+
 ### Electron2D.Control()
 
 Kind: `Constructor`
@@ -1044,6 +1176,43 @@ This method is available since Electron2D 0.1.0 Preview.
 - `Electron2D.Control._GuiInput(Electron2D.InputEvent)`
 - `Electron2D.Viewport.SetInputAsHandled`
 
+### AddThemeColorOverride(System.String, Electron2D.Color)
+
+Kind: `Method`
+
+```csharp
+public System.Void AddThemeColorOverride(System.String, Electron2D.Color)(System.String name, Electron2D.Color color)
+```
+
+#### Summary
+
+Adds or replaces a color theme override for this control.
+
+#### Remarks
+
+Local overrides have priority over assigned theme resources.
+
+#### Parameters
+
+- `name`: The theme color name.
+- `color`: The color value to use.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.GetThemeColor(System.String,System.String)`
+
 ### AddThemeConstantOverride(System.String, System.Int32)
 
 Kind: `Method`
@@ -1083,7 +1252,7 @@ This method is available since Electron2D 0.1.0 Preview.
 #### See Also
 
 - `Electron2D.Container`
-- `Electron2D.Control.GetThemeConstant(System.String)`
+- `Electron2D.Control.GetThemeConstant(System.String,System.String)`
 - `Electron2D.Control.HasThemeConstantOverride(System.String)`
 
 ### AddThemeFontOverride(System.String, Electron2D.Font)
@@ -1161,6 +1330,82 @@ This method is available since Electron2D 0.1.0 Preview.
 #### See Also
 
 - `Electron2D.Control`
+
+### AddThemeIconOverride(System.String, Electron2D.Texture2D)
+
+Kind: `Method`
+
+```csharp
+public System.Void AddThemeIconOverride(System.String, Electron2D.Texture2D)(System.String name, Electron2D.Texture2D icon)
+```
+
+#### Summary
+
+Adds or replaces an icon theme override for this control.
+
+#### Remarks
+
+Local overrides have priority over assigned theme resources.
+
+#### Parameters
+
+- `name`: The theme icon name.
+- `icon`: The texture resource to use.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+- `System.ArgumentNullException`: Thrown when `icon` is `null`.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.GetThemeIcon(System.String,System.String)`
+
+### AddThemeStyleBoxOverride(System.String, Electron2D.StyleBox)
+
+Kind: `Method`
+
+```csharp
+public System.Void AddThemeStyleBoxOverride(System.String, Electron2D.StyleBox)(System.String name, Electron2D.StyleBox styleBox)
+```
+
+#### Summary
+
+Adds or replaces a style box theme override for this control.
+
+#### Remarks
+
+Local overrides have priority over assigned theme resources.
+
+#### Parameters
+
+- `name`: The theme style box name.
+- `styleBox`: The style box resource to use.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+- `System.ArgumentNullException`: Thrown when `styleBox` is `null`.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.GetThemeStyleBox(System.String,System.String)`
 
 ### FindNextValidFocus()
 
@@ -1377,12 +1622,53 @@ This method is available since Electron2D 0.1.0 Preview.
 - `Electron2D.Control.AnchorLeft`
 - `Electron2D.Control.GetGlobalRect`
 
-### GetThemeConstant(System.String)
+### GetThemeColor(System.String, System.String)
 
 Kind: `Method`
 
 ```csharp
-public System.Int32 GetThemeConstant(System.String)(System.String name)
+public Electron2D.Color GetThemeColor(System.String, System.String)(System.String name, System.String themeType)
+```
+
+#### Summary
+
+Gets a color from local overrides or inherited themes.
+
+#### Remarks
+
+Use `Electron2D.Control.HasThemeColor(System.String,System.String)` to distinguish a missing value from an explicit white value.
+
+#### Parameters
+
+- `name`: The theme color name.
+- `themeType`: The optional theme type to query before this control's type chain.
+
+#### Returns
+
+The resolved color, or opaque white when no value exists.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.Theme`
+
+### GetThemeConstant(System.String, System.String)
+
+Kind: `Method`
+
+```csharp
+public System.Int32 GetThemeConstant(System.String, System.String)(System.String name, System.String themeType)
 ```
 
 #### Summary
@@ -1391,16 +1677,20 @@ Gets an integer theme constant override by name.
 
 #### Remarks
 
-Containers use this method for spacing and margin values. Missing values
-deliberately resolve to zero so a caller can supply its own default.
+Containers and controls use this method for spacing and margin values.
+Local overrides have priority over inherited themes. Missing values
+deliberately resolve to `0` so a caller can supply its own default.
 
 #### Parameters
 
 - `name`: The theme constant name.
+- `themeType`: The optional theme type to query before this control's variation and
+runtime type chain.
 
 #### Returns
 
-The overridden constant value, or `0` when no override exists.
+The resolved constant after applying the resolved theme base scale, or
+`0` when no value exists.
 
 #### Exceptions
 
@@ -1417,31 +1707,133 @@ This method is available since Electron2D 0.1.0 Preview.
 #### See Also
 
 - `Electron2D.Control.AddThemeConstantOverride(System.String,System.Int32)`
-- `Electron2D.Control.HasThemeConstantOverride(System.String)`
+- `Electron2D.Control.GetThemeDefaultBaseScale`
+- `Electron2D.Control.HasThemeConstant(System.String,System.String)`
 
-### GetThemeFont(System.String)
+### GetThemeDefaultBaseScale()
 
 Kind: `Method`
 
 ```csharp
-public Electron2D.Font GetThemeFont(System.String)(System.String name)
+public System.Single GetThemeDefaultBaseScale()()
 ```
 
 #### Summary
 
-Gets a font theme override by name.
+Gets the resolved theme base scale.
 
 #### Remarks
 
-This method follows the validation and lifetime rules of its declaring type.
-
-#### Parameters
-
-- `name`: The theme font name.
+This value is used to scale font sizes and constants resolved by this control.
 
 #### Returns
 
-The overridden font, or `null` when no override exists.
+The nearest valid theme base scale, or `1` when no theme supplies one.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Theme.DefaultBaseScale`
+
+### GetThemeDefaultFont()
+
+Kind: `Method`
+
+```csharp
+public Electron2D.Font GetThemeDefaultFont()()
+```
+
+#### Summary
+
+Gets the resolved default theme font.
+
+#### Remarks
+
+This value is used as fallback by `Electron2D.Control.GetThemeFont(System.String,System.String)`.
+
+#### Returns
+
+The nearest default font, or `null` when no theme supplies one.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Theme.DefaultFont`
+
+### GetThemeDefaultFontSize()
+
+Kind: `Method`
+
+```csharp
+public System.Int32 GetThemeDefaultFontSize()()
+```
+
+#### Summary
+
+Gets the resolved default theme font size.
+
+#### Remarks
+
+This value is used as fallback by `Electron2D.Control.GetThemeFontSize(System.String,System.String)`.
+
+#### Returns
+
+The scaled nearest default font size, or `16` when no theme supplies one.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Theme.DefaultFontSize`
+
+### GetThemeFont(System.String, System.String)
+
+Kind: `Method`
+
+```csharp
+public Electron2D.Font GetThemeFont(System.String, System.String)(System.String name, System.String themeType)
+```
+
+#### Summary
+
+Gets a font from local overrides, inherited themes or the default theme font.
+
+#### Remarks
+
+Local overrides have priority. If no local override exists, the lookup
+walks this control and its control parents until it finds a matching
+theme item or default theme font.
+
+#### Parameters
+
+- `name`: The theme font item name.
+- `themeType`: The optional theme type to query before this control's variation and
+runtime type chain.
+
+#### Returns
+
+The resolved font resource, or `null` when no matching item and no
+default theme font exist.
 
 #### Exceptions
 
@@ -1457,31 +1849,39 @@ This method is available since Electron2D 0.1.0 Preview.
 
 #### See Also
 
-- `Electron2D.Control`
+- `Electron2D.Control.AddThemeFontOverride(System.String,Electron2D.Font)`
+- `Electron2D.Control.GetThemeDefaultFont`
+- `Electron2D.Theme.SetFont(System.String,System.String,Electron2D.Font)`
 
-### GetThemeFontSize(System.String)
+### GetThemeFontSize(System.String, System.String)
 
 Kind: `Method`
 
 ```csharp
-public System.Int32 GetThemeFontSize(System.String)(System.String name)
+public System.Int32 GetThemeFontSize(System.String, System.String)(System.String name, System.String themeType)
 ```
 
 #### Summary
 
-Gets a font size theme override by name.
+Gets a scaled font size from local overrides, inherited themes or fallback values.
 
 #### Remarks
 
-This method follows the validation and lifetime rules of its declaring type.
+Local overrides and theme values are stored as logical UI units.
+`GetThemeFontSize` multiplies the value by
+`Electron2D.Control.GetThemeDefaultBaseScale` and rounds it to at least
+`1`.
 
 #### Parameters
 
-- `name`: The theme font size name.
+- `name`: The theme font size item name.
+- `themeType`: The optional theme type to query before this control's variation and
+runtime type chain.
 
 #### Returns
 
-The overridden font size in pixels, or `16` when no override exists.
+The resolved font size after applying the resolved theme base scale.
+The fallback value is `16` before scaling.
 
 #### Exceptions
 
@@ -1497,7 +1897,129 @@ This method is available since Electron2D 0.1.0 Preview.
 
 #### See Also
 
-- `Electron2D.Control`
+- `Electron2D.Control.AddThemeFontSizeOverride(System.String,System.Int32)`
+- `Electron2D.Control.GetThemeDefaultBaseScale`
+- `Electron2D.Theme.SetFontSize(System.String,System.String,System.Int32)`
+
+### GetThemeIcon(System.String, System.String)
+
+Kind: `Method`
+
+```csharp
+public Electron2D.Texture2D GetThemeIcon(System.String, System.String)(System.String name, System.String themeType)
+```
+
+#### Summary
+
+Gets an icon from local overrides or inherited themes.
+
+#### Remarks
+
+Icon lookup follows the same branch theme rules as colors and fonts.
+
+#### Parameters
+
+- `name`: The theme icon name.
+- `themeType`: The optional theme type to query before this control's type chain.
+
+#### Returns
+
+The resolved icon, or `null` when no value exists.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Theme.SetIcon(System.String,System.String,Electron2D.Texture2D)`
+
+### GetThemeStyleBox(System.String, System.String)
+
+Kind: `Method`
+
+```csharp
+public Electron2D.StyleBox GetThemeStyleBox(System.String, System.String)(System.String name, System.String themeType)
+```
+
+#### Summary
+
+Gets a style box from local overrides or inherited themes.
+
+#### Remarks
+
+Style boxes are used by controls that draw themed backgrounds and borders.
+
+#### Parameters
+
+- `name`: The theme style box name.
+- `themeType`: The optional theme type to query before this control's type chain.
+
+#### Returns
+
+The resolved style box, or `null` when no value exists.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.StyleBox`
+
+### GetTooltip(Electron2D.Vector2)
+
+Kind: `Method`
+
+```csharp
+public System.String GetTooltip(Electron2D.Vector2)(Electron2D.Vector2 atPosition)
+```
+
+#### Summary
+
+Gets tooltip text for a local pointer position.
+
+#### Remarks
+
+This method wraps `Electron2D.Control._GetTooltip(Electron2D.Vector2)` and normalizes a
+`null` result to an empty string.
+
+#### Parameters
+
+- `atPosition`: The pointer position in this control's local coordinate space.
+
+#### Returns
+
+The tooltip text, or an empty string when no tooltip is available.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.TooltipText`
+- `Electron2D.Control._MakeCustomTooltip(System.String)`
 
 ### GrabFocus()
 
@@ -1568,6 +2090,128 @@ This method is available since Electron2D 0.1.0 Preview.
 - `Electron2D.Control.GrabFocus`
 - `Electron2D.Control.ReleaseFocus`
 
+### HasThemeColor(System.String, System.String)
+
+Kind: `Method`
+
+```csharp
+public System.Boolean HasThemeColor(System.String, System.String)(System.String name, System.String themeType)
+```
+
+#### Summary
+
+Reports whether a color can be resolved.
+
+#### Remarks
+
+This method checks local overrides and inherited themes.
+
+#### Parameters
+
+- `name`: The theme color name.
+- `themeType`: The optional theme type to query before this control's type chain.
+
+#### Returns
+
+`true` when a local or theme color exists; otherwise, `false`.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.GetThemeColor(System.String,System.String)`
+
+### HasThemeColorOverride(System.String)
+
+Kind: `Method`
+
+```csharp
+public System.Boolean HasThemeColorOverride(System.String)(System.String name)
+```
+
+#### Summary
+
+Reports whether this control has a local color override.
+
+#### Remarks
+
+This method does not inspect assigned theme resources.
+
+#### Parameters
+
+- `name`: The theme color name.
+
+#### Returns
+
+`true` when an override exists; otherwise, `false`.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.AddThemeColorOverride(System.String,Electron2D.Color)`
+
+### HasThemeConstant(System.String, System.String)
+
+Kind: `Method`
+
+```csharp
+public System.Boolean HasThemeConstant(System.String, System.String)(System.String name, System.String themeType)
+```
+
+#### Summary
+
+Reports whether a constant can be resolved.
+
+#### Remarks
+
+This method checks local overrides and inherited themes.
+
+#### Parameters
+
+- `name`: The theme constant name.
+- `themeType`: The optional theme type to query before this control's type chain.
+
+#### Returns
+
+`true` when a local or theme constant exists; otherwise, `false`.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.GetThemeConstant(System.String,System.String)`
+
 ### HasThemeConstantOverride(System.String)
 
 Kind: `Method`
@@ -1608,7 +2252,249 @@ This method is available since Electron2D 0.1.0 Preview.
 #### See Also
 
 - `Electron2D.Control.AddThemeConstantOverride(System.String,System.Int32)`
-- `Electron2D.Control.GetThemeConstant(System.String)`
+- `Electron2D.Control.GetThemeConstant(System.String,System.String)`
+
+### HasThemeFontOverride(System.String)
+
+Kind: `Method`
+
+```csharp
+public System.Boolean HasThemeFontOverride(System.String)(System.String name)
+```
+
+#### Summary
+
+Reports whether this control has a local font override.
+
+#### Remarks
+
+This method does not inspect assigned theme resources.
+
+#### Parameters
+
+- `name`: The theme font name.
+
+#### Returns
+
+`true` when an override exists; otherwise, `false`.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.AddThemeFontOverride(System.String,Electron2D.Font)`
+
+### HasThemeFontSizeOverride(System.String)
+
+Kind: `Method`
+
+```csharp
+public System.Boolean HasThemeFontSizeOverride(System.String)(System.String name)
+```
+
+#### Summary
+
+Reports whether this control has a local font size override.
+
+#### Remarks
+
+This method does not inspect assigned theme resources.
+
+#### Parameters
+
+- `name`: The theme font size name.
+
+#### Returns
+
+`true` when an override exists; otherwise, `false`.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.AddThemeFontSizeOverride(System.String,System.Int32)`
+
+### HasThemeIcon(System.String, System.String)
+
+Kind: `Method`
+
+```csharp
+public System.Boolean HasThemeIcon(System.String, System.String)(System.String name, System.String themeType)
+```
+
+#### Summary
+
+Reports whether an icon can be resolved.
+
+#### Remarks
+
+This method checks local overrides and inherited themes.
+
+#### Parameters
+
+- `name`: The theme icon name.
+- `themeType`: The optional theme type to query before this control's type chain.
+
+#### Returns
+
+`true` when a local or theme icon exists; otherwise, `false`.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.GetThemeIcon(System.String,System.String)`
+
+### HasThemeIconOverride(System.String)
+
+Kind: `Method`
+
+```csharp
+public System.Boolean HasThemeIconOverride(System.String)(System.String name)
+```
+
+#### Summary
+
+Reports whether this control has a local icon override.
+
+#### Remarks
+
+This method does not inspect assigned theme resources.
+
+#### Parameters
+
+- `name`: The theme icon name.
+
+#### Returns
+
+`true` when an override exists; otherwise, `false`.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.AddThemeIconOverride(System.String,Electron2D.Texture2D)`
+
+### HasThemeStyleBox(System.String, System.String)
+
+Kind: `Method`
+
+```csharp
+public System.Boolean HasThemeStyleBox(System.String, System.String)(System.String name, System.String themeType)
+```
+
+#### Summary
+
+Reports whether a style box can be resolved.
+
+#### Remarks
+
+This method checks local overrides and inherited themes.
+
+#### Parameters
+
+- `name`: The theme style box name.
+- `themeType`: The optional theme type to query before this control's type chain.
+
+#### Returns
+
+`true` when a local or theme style box exists; otherwise, `false`.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.GetThemeStyleBox(System.String,System.String)`
+
+### HasThemeStyleBoxOverride(System.String)
+
+Kind: `Method`
+
+```csharp
+public System.Boolean HasThemeStyleBoxOverride(System.String)(System.String name)
+```
+
+#### Summary
+
+Reports whether this control has a local style box override.
+
+#### Remarks
+
+This method does not inspect assigned theme resources.
+
+#### Parameters
+
+- `name`: The theme style box name.
+
+#### Returns
+
+`true` when an override exists; otherwise, `false`.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.AddThemeStyleBoxOverride(System.String,Electron2D.StyleBox)`
 
 ### ReleaseFocus()
 
@@ -1639,6 +2525,222 @@ This method is available since Electron2D 0.1.0 Preview.
 
 - `Electron2D.Control.GrabFocus`
 - `Electron2D.Control.HasFocus`
+
+### RemoveThemeColorOverride(System.String)
+
+Kind: `Method`
+
+```csharp
+public System.Void RemoveThemeColorOverride(System.String)(System.String name)
+```
+
+#### Summary
+
+Removes a color theme override from this control.
+
+#### Remarks
+
+Removing a missing override is a no-op.
+
+#### Parameters
+
+- `name`: The theme color name.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.HasThemeColorOverride(System.String)`
+
+### RemoveThemeConstantOverride(System.String)
+
+Kind: `Method`
+
+```csharp
+public System.Void RemoveThemeConstantOverride(System.String)(System.String name)
+```
+
+#### Summary
+
+Removes a constant theme override from this control.
+
+#### Remarks
+
+Removing a missing override is a no-op.
+
+#### Parameters
+
+- `name`: The theme constant name.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.HasThemeConstantOverride(System.String)`
+
+### RemoveThemeFontOverride(System.String)
+
+Kind: `Method`
+
+```csharp
+public System.Void RemoveThemeFontOverride(System.String)(System.String name)
+```
+
+#### Summary
+
+Removes a font theme override from this control.
+
+#### Remarks
+
+Removing a missing override is a no-op.
+
+#### Parameters
+
+- `name`: The theme font name.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.HasThemeFontOverride(System.String)`
+
+### RemoveThemeFontSizeOverride(System.String)
+
+Kind: `Method`
+
+```csharp
+public System.Void RemoveThemeFontSizeOverride(System.String)(System.String name)
+```
+
+#### Summary
+
+Removes a font size theme override from this control.
+
+#### Remarks
+
+Removing a missing override is a no-op.
+
+#### Parameters
+
+- `name`: The theme font size name.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.HasThemeFontSizeOverride(System.String)`
+
+### RemoveThemeIconOverride(System.String)
+
+Kind: `Method`
+
+```csharp
+public System.Void RemoveThemeIconOverride(System.String)(System.String name)
+```
+
+#### Summary
+
+Removes an icon theme override from this control.
+
+#### Remarks
+
+Removing a missing override is a no-op.
+
+#### Parameters
+
+- `name`: The theme icon name.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.HasThemeIconOverride(System.String)`
+
+### RemoveThemeStyleBoxOverride(System.String)
+
+Kind: `Method`
+
+```csharp
+public System.Void RemoveThemeStyleBoxOverride(System.String)(System.String name)
+```
+
+#### Summary
+
+Removes a style box theme override from this control.
+
+#### Remarks
+
+Removing a missing override is a no-op.
+
+#### Parameters
+
+- `name`: The theme style box name.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is empty.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.HasThemeStyleBoxOverride(System.String)`
 
 ### ResetSize()
 
@@ -1752,6 +2854,45 @@ This method is available since Electron2D 0.1.0 Preview.
 - `Electron2D.Control.CustomMinimumSize`
 - `Electron2D.Control.GetMinimumSize`
 
+### _GetTooltip(Electron2D.Vector2)
+
+Kind: `Method`
+
+```csharp
+public System.String _GetTooltip(Electron2D.Vector2)(Electron2D.Vector2 atPosition)
+```
+
+#### Summary
+
+Called to resolve tooltip text for a local pointer position.
+
+#### Remarks
+
+The base implementation returns `Electron2D.Control.TooltipText`. Derived
+controls can return different text for different subregions.
+
+#### Parameters
+
+- `atPosition`: The pointer position in this control's local coordinate space.
+
+#### Returns
+
+The tooltip text for the position, or an empty string when no tooltip
+should be shown.
+
+#### Thread Safety
+
+This method is not synchronized. It is called on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.GetTooltip(Electron2D.Vector2)`
+- `Electron2D.Control._MakeCustomTooltip(System.String)`
+
 ### _GuiInput(Electron2D.InputEvent)
 
 Kind: `Method`
@@ -1792,3 +2933,41 @@ This method is available since Electron2D 0.1.0 Preview.
 - `Electron2D.Control.AcceptEvent`
 - `Electron2D.Control.FocusMode`
 - `Electron2D.Control.MouseFilter`
+
+### _MakeCustomTooltip(System.String)
+
+Kind: `Method`
+
+```csharp
+public Electron2D.Control _MakeCustomTooltip(System.String)(System.String forText)
+```
+
+#### Summary
+
+Called to create a custom tooltip control for resolved text.
+
+#### Remarks
+
+The base implementation returns `null`. Callers that show tooltip
+visuals own the returned control's lifetime.
+
+#### Parameters
+
+- `forText`: The tooltip text returned by `Electron2D.Control.GetTooltip(Electron2D.Vector2)`.
+
+#### Returns
+
+A control used as a custom tooltip, or `null` to use the default
+tooltip presentation.
+
+#### Thread Safety
+
+This method is not synchronized. It is called on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.GetTooltip(Electron2D.Vector2)`

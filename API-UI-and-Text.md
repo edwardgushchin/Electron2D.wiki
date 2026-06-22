@@ -6,7 +6,7 @@
 
 UI controls, labels, fonts and text alignment values.
 
-This category currently contains `36` public types.
+This category currently contains `39` public types.
 
 | Type | Kind | Summary |
 | --- | --- | --- |
@@ -39,10 +39,13 @@ This category currently contains `36` public types.
 | [ScrollMode](ScrollMode) | enum | Describes how a `Electron2D.ScrollContainer` exposes scrolling on one axis. |
 | [SizeFlags](SizeFlags) | enum | Describes how a `Electron2D.Control` uses space allocated by a parent `Electron2D.Container`. |
 | [Slider](Slider) | class | Provides an editable horizontal slider control. |
+| [StyleBox](StyleBox) | class | Provides the base resource for drawing themed UI boxes. |
+| [StyleBoxFlat](StyleBoxFlat) | class | Provides a rectangle style box with a fill color and optional borders. |
 | [TextureButton](TextureButton) | class | Provides a button that draws textures for its visual states. |
 | [TextureButton.StretchModeEnum](TextureButton-StretchModeEnum) | enum | Identifies how a texture button scales its selected texture. |
 | [TextureRect](TextureRect) | class | Provides a control that draws a texture inside its rectangle. |
 | [TextureRect.ExpandModeEnum](TextureRect-ExpandModeEnum) | enum | Identifies how texture size contributes to minimum size. |
 | [TextureRect.StretchModeEnum](TextureRect-StretchModeEnum) | enum | Identifies how a texture is drawn inside the control rectangle. |
+| [Theme](Theme) | class | Provides a reusable resource for styling UI controls. |
 | [VBoxContainer](VBoxContainer) | class | Arranges direct child controls vertically. |
 | [VerticalAlignment](VerticalAlignment) | enum | Identifies the vertical alignment used by controls that draw text. |

@@ -52,6 +52,7 @@ This type is available since Electron2D 0.1.0 Preview.
 | [`GetCamera2D()`](#getcamera2d) | Method | Gets the current active 2D camera. |
 | [`GetTexture()`](#gettexture) | Method | Gets the dynamic texture that represents this viewport. |
 | [`GetVisibleRect()`](#getvisiblerect) | Method | Gets the visible viewport rectangle. |
+| [`GuiGetHoveredControl()`](#guigethoveredcontrol) | Method | Gets the control currently under the GUI pointer. |
 | [`SetInputAsHandled()`](#setinputashandled) | Method | Marks the input event currently being dispatched by this viewport as handled. |
 
 ## Member Details
@@ -312,6 +313,40 @@ This method is available since Electron2D 0.1.0 Preview.
 #### See Also
 
 - `Electron2D.Viewport`
+
+### GuiGetHoveredControl()
+
+Kind: `Method`
+
+```csharp
+public Electron2D.Control GuiGetHoveredControl()()
+```
+
+#### Summary
+
+Gets the control currently under the GUI pointer.
+
+#### Remarks
+
+The value is updated during `Electron2D.SceneTree.DispatchInput(Electron2D.InputEvent)`
+when the dispatched event carries a pointer position.
+
+#### Returns
+
+The last visible control hit by mouse or touch input, or `null`
+when no control is currently hovered.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.GetTooltip(Electron2D.Vector2)`
 
 ### SetInputAsHandled()
 
