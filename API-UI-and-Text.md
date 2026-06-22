@@ -6,15 +6,27 @@
 
 UI controls, labels, fonts and text alignment values.
 
-This category currently contains `8` public types.
+This category currently contains `20` public types.
 
 | Type | Kind | Summary |
 | --- | --- | --- |
+| [BoxContainer](BoxContainer) | class | Arranges direct child controls in a single horizontal or vertical line. |
+| [BoxContainerAlignmentMode](BoxContainerAlignmentMode) | enum | Describes how a `Electron2D.BoxContainer` positions children when free space remains. |
+| [CenterContainer](CenterContainer) | class | Places direct child controls around the center of this container. |
+| [Container](Container) | class | Provides the base control for nodes that arrange direct child controls. |
 | [Control](Control) | class | Provides the Electron2D base node for 2D user interface controls. |
 | [FocusMode](FocusMode) | enum | Identifies how a `Electron2D.Control` can receive keyboard, gamepad or mouse focus. |
 | [Font](Font) | class | Provides the Electron2D base resource for text layout and drawing. |
+| [GridContainer](GridContainer) | class | Arranges direct child controls into rows and columns. |
 | [GrowDirection](GrowDirection) | enum | Describes which side of a `Electron2D.Control` moves when the control must grow to satisfy its minimum size. |
+| [HBoxContainer](HBoxContainer) | class | Arranges direct child controls horizontally. |
 | [HorizontalAlignment](HorizontalAlignment) | enum | Defines horizontal text alignment values used by Electron2D text drawing APIs. |
 | [Label](Label) | class | Provides the Electron2D control for drawing a single line of plain text. |
+| [MarginContainer](MarginContainer) | class | Places direct child controls inside theme-defined margins. |
 | [MouseFilter](MouseFilter) | enum | Identifies how a `Electron2D.Control` receives and consumes mouse input. |
+| [ScrollContainer](ScrollContainer) | class | Clips and scrolls direct child controls inside a viewport-sized rectangle. |
+| [ScrollHintMode](ScrollHintMode) | enum | Describes which scroll hint edges a `Electron2D.ScrollContainer` may expose. |
+| [ScrollMode](ScrollMode) | enum | Describes how a `Electron2D.ScrollContainer` exposes scrolling on one axis. |
+| [SizeFlags](SizeFlags) | enum | Describes how a `Electron2D.Control` uses space allocated by a parent `Electron2D.Container`. |
+| [VBoxContainer](VBoxContainer) | class | Arranges direct child controls vertically. |
 | [VerticalAlignment](VerticalAlignment) | enum | Identifies the vertical alignment used by controls that draw text. |

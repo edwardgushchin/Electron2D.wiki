@@ -71,8 +71,12 @@ This type is available since Electron2D 0.1.0 Preview.
 | [`OffsetTop`](#offsettop) | Property | Gets or sets the top offset of this control. |
 | [`Position`](#position) | Property | Gets or sets the local position of this control. |
 | [`Size`](#size) | Property | Gets or sets the local size of this control. |
+| [`SizeFlagsHorizontal`](#sizeflagshorizontal) | Property | Gets or sets the horizontal size flags used by a parent `Electron2D.Container`. |
+| [`SizeFlagsStretchRatio`](#sizeflagsstretchratio) | Property | Gets or sets the expansion weight used by a parent `Electron2D.Container`. |
+| [`SizeFlagsVertical`](#sizeflagsvertical) | Property | Gets or sets the vertical size flags used by a parent `Electron2D.Container`. |
 | [`Electron2D.Control()`](#electron2d-control) | Constructor | Initializes a new instance of the Control type. |
 | [`AcceptEvent()`](#acceptevent) | Method | Marks the current GUI input event as handled. |
+| [`AddThemeConstantOverride(System.String, System.Int32)`](#addthemeconstantoverride-system-string--system-int32) | Method | Adds or replaces an integer theme constant override for this control. |
 | [`AddThemeFontOverride(System.String, Electron2D.Font)`](#addthemefontoverride-system-string--electron2d-font) | Method | Adds or replaces a font theme override for this control. |
 | [`AddThemeFontSizeOverride(System.String, System.Int32)`](#addthemefontsizeoverride-system-string--system-int32) | Method | Adds or replaces a font size theme override for this control. |
 | [`FindNextValidFocus()`](#findnextvalidfocus) | Method | Finds the next focusable control in this viewport. |
@@ -81,10 +85,12 @@ This type is available since Electron2D 0.1.0 Preview.
 | [`GetGlobalRect()`](#getglobalrect) | Method | Gets the rectangle occupied by this control in root viewport coordinates. |
 | [`GetMinimumSize()`](#getminimumsize) | Method | Gets the minimum size requested by this control. |
 | [`GetRect()`](#getrect) | Method | Gets the local rectangle occupied by this control. |
+| [`GetThemeConstant(System.String)`](#getthemeconstant-system-string) | Method | Gets an integer theme constant override by name. |
 | [`GetThemeFont(System.String)`](#getthemefont-system-string) | Method | Gets a font theme override by name. |
 | [`GetThemeFontSize(System.String)`](#getthemefontsize-system-string) | Method | Gets a font size theme override by name. |
 | [`GrabFocus()`](#grabfocus) | Method | Gives keyboard and gamepad focus to this control. |
 | [`HasFocus()`](#hasfocus) | Method | Checks whether this control currently owns focus in its viewport. |
+| [`HasThemeConstantOverride(System.String)`](#hasthemeconstantoverride-system-string) | Method | Reports whether this control has a theme constant override by name. |
 | [`ReleaseFocus()`](#releasefocus) | Method | Releases focus from this control when it currently owns it. |
 | [`ResetSize()`](#resetsize) | Method | Resets this control size to its combined minimum size. |
 | [`SetSize(Electron2D.Vector2)`](#setsize-electron2d-vector2) | Method | Sets the computed size of this control. |
@@ -867,6 +873,117 @@ This property is available since Electron2D 0.1.0 Preview.
 - `Electron2D.Control.GetCombinedMinimumSize`
 - `Electron2D.Control.SetSize(Electron2D.Vector2)`
 
+### SizeFlagsHorizontal
+
+Kind: `Property`
+
+```csharp
+public Electron2D.SizeFlags SizeFlagsHorizontal { get; set; }
+```
+
+#### Summary
+
+Gets or sets the horizontal size flags used by a parent `Electron2D.Container`.
+
+#### Remarks
+
+This property is read by layout containers only. It does not change this
+control's rectangle until a parent container performs layout.
+
+#### Value
+
+A `Electron2D.SizeFlags` value that describes how this control should
+use horizontal space allocated by a container.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Container`
+- `Electron2D.Control.SizeFlagsStretchRatio`
+- `Electron2D.Control.SizeFlagsVertical`
+
+### SizeFlagsStretchRatio
+
+Kind: `Property`
+
+```csharp
+public System.Single SizeFlagsStretchRatio { get; set; }
+```
+
+#### Summary
+
+Gets or sets the expansion weight used by a parent `Electron2D.Container`.
+
+#### Remarks
+
+The value is considered only when the relevant size flag contains
+`Electron2D.SizeFlags.Expand` or `Electron2D.SizeFlags.ExpandFill`.
+
+#### Value
+
+The positive finite ratio used when a container distributes free space
+between expanding children.
+
+#### Exceptions
+
+- `System.ArgumentOutOfRangeException`: Thrown when the value is not finite or is less than or equal to zero.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.SizeFlagsHorizontal`
+- `Electron2D.Control.SizeFlagsVertical`
+
+### SizeFlagsVertical
+
+Kind: `Property`
+
+```csharp
+public Electron2D.SizeFlags SizeFlagsVertical { get; set; }
+```
+
+#### Summary
+
+Gets or sets the vertical size flags used by a parent `Electron2D.Container`.
+
+#### Remarks
+
+This property is read by layout containers only. It does not change this
+control's rectangle until a parent container performs layout.
+
+#### Value
+
+A `Electron2D.SizeFlags` value that describes how this control should
+use vertical space allocated by a container.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Container`
+- `Electron2D.Control.SizeFlagsHorizontal`
+- `Electron2D.Control.SizeFlagsStretchRatio`
+
 ### Electron2D.Control()
 
 Kind: `Constructor`
@@ -926,6 +1043,48 @@ This method is available since Electron2D 0.1.0 Preview.
 
 - `Electron2D.Control._GuiInput(Electron2D.InputEvent)`
 - `Electron2D.Viewport.SetInputAsHandled`
+
+### AddThemeConstantOverride(System.String, System.Int32)
+
+Kind: `Method`
+
+```csharp
+public System.Void AddThemeConstantOverride(System.String, System.Int32)(System.String name, System.Int32 constant)
+```
+
+#### Summary
+
+Adds or replaces an integer theme constant override for this control.
+
+#### Remarks
+
+The 0.1.0 Preview UI containers use this baseline for spacing and
+margins before full theme resources are introduced.
+
+#### Parameters
+
+- `name`: The theme constant name, for example `separation` or
+`margin_left`.
+- `constant`: The non-negative constant value in pixels.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is `null`, empty or whitespace.
+- `System.ArgumentOutOfRangeException`: Thrown when `constant` is less than zero.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Container`
+- `Electron2D.Control.GetThemeConstant(System.String)`
+- `Electron2D.Control.HasThemeConstantOverride(System.String)`
 
 ### AddThemeFontOverride(System.String, Electron2D.Font)
 
@@ -1218,6 +1377,48 @@ This method is available since Electron2D 0.1.0 Preview.
 - `Electron2D.Control.AnchorLeft`
 - `Electron2D.Control.GetGlobalRect`
 
+### GetThemeConstant(System.String)
+
+Kind: `Method`
+
+```csharp
+public System.Int32 GetThemeConstant(System.String)(System.String name)
+```
+
+#### Summary
+
+Gets an integer theme constant override by name.
+
+#### Remarks
+
+Containers use this method for spacing and margin values. Missing values
+deliberately resolve to zero so a caller can supply its own default.
+
+#### Parameters
+
+- `name`: The theme constant name.
+
+#### Returns
+
+The overridden constant value, or `0` when no override exists.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is `null`, empty or whitespace.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.AddThemeConstantOverride(System.String,System.Int32)`
+- `Electron2D.Control.HasThemeConstantOverride(System.String)`
+
 ### GetThemeFont(System.String)
 
 Kind: `Method`
@@ -1366,6 +1567,48 @@ This method is available since Electron2D 0.1.0 Preview.
 
 - `Electron2D.Control.GrabFocus`
 - `Electron2D.Control.ReleaseFocus`
+
+### HasThemeConstantOverride(System.String)
+
+Kind: `Method`
+
+```csharp
+public System.Boolean HasThemeConstantOverride(System.String)(System.String name)
+```
+
+#### Summary
+
+Reports whether this control has a theme constant override by name.
+
+#### Remarks
+
+This method lets container code distinguish a missing value from an
+explicit zero value.
+
+#### Parameters
+
+- `name`: The theme constant name.
+
+#### Returns
+
+`true` when an override exists; otherwise, `false`.
+
+#### Exceptions
+
+- `System.ArgumentException`: Thrown when `name` is `null`, empty or whitespace.
+
+#### Thread Safety
+
+This method is not synchronized. Call it on the main scene thread.
+
+#### Since
+
+This method is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Control.AddThemeConstantOverride(System.String,System.Int32)`
+- `Electron2D.Control.GetThemeConstant(System.String)`
 
 ### ReleaseFocus()
 

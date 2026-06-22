@@ -29,12 +29,15 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [AudioStream](AudioStream) | class | Provides the base resource for audio data that can be played by audio nodes. |
 | [AudioStreamPlayer](AudioStreamPlayer) | class | Plays an `Electron2D.AudioStream` without positional attenuation. |
 | [AudioStreamPlayer2D](AudioStreamPlayer2D) | class | Plays an `Electron2D.AudioStream` as a sound source in 2D space. |
+| [BoxContainer](BoxContainer) | class | Arranges direct child controls in a single horizontal or vertical line. |
+| [BoxContainerAlignmentMode](BoxContainerAlignmentMode) | enum | Describes how a `Electron2D.BoxContainer` positions children when free space remains. |
 | [Callable](Callable) | struct | Represents the callable value type. |
 | [CallbackTweener](CallbackTweener) | class | Calls a `Electron2D.Callable` when a tween sequence reaches this step. |
 | [Camera2D](Camera2D) | class | Provides the Electron2D 2D camera node for selecting the visible canvas region. |
 | [CanvasItem](CanvasItem) | class | Provides the Electron2D base node for items that can be drawn on a 2D canvas. |
 | [CanvasLayer](CanvasLayer) | class | Provides an Electron2D node that renders 2D descendants on an independent canvas layer. |
 | [CapsuleShape2D](CapsuleShape2D) | class | Provides a capsule-shaped 2D physics resource. |
+| [CenterContainer](CenterContainer) | class | Places direct child controls around the center of this container. |
 | [CharacterBody2D](CharacterBody2D) | class | Provides a 2D character body moved directly by user code. |
 | [CharacterBody2D.MotionModeEnum](CharacterBody2D-MotionModeEnum) | enum | Identifies how collisions are classified during slide movement. |
 | [CharacterBody2D.PlatformOnLeaveEnum](CharacterBody2D-PlatformOnLeaveEnum) | enum | Identifies how platform velocity should be applied when leaving a platform. |
@@ -44,6 +47,7 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [Color](Color) | struct | Represents the color value type. |
 | [ConcavePolygonShape2D](ConcavePolygonShape2D) | class | Provides a concave polygon 2D physics shape resource backed by line segments. |
 | [ConnectFlags](ConnectFlags) | enum | Identifies values used by the connect flags API. |
+| [Container](Container) | class | Provides the base control for nodes that arrange direct child controls. |
 | [Control](Control) | class | Provides the Electron2D base node for 2D user interface controls. |
 | [ConvexPolygonShape2D](ConvexPolygonShape2D) | class | Provides a convex polygon 2D physics shape resource. |
 | [DisplayServer](DisplayServer) | class | Provides display, orientation and virtual keyboard state. |
@@ -53,7 +57,9 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [ExportAttribute](ExportAttribute) | class | Marks a script field or property as an exported value that can be serialized and shown by editor tooling. |
 | [FocusMode](FocusMode) | enum | Identifies how a `Electron2D.Control` can receive keyboard, gamepad or mouse focus. |
 | [Font](Font) | class | Provides the Electron2D base resource for text layout and drawing. |
+| [GridContainer](GridContainer) | class | Arranges direct child controls into rows and columns. |
 | [GrowDirection](GrowDirection) | enum | Describes which side of a `Electron2D.Control` moves when the control must grow to satisfy its minimum size. |
+| [HBoxContainer](HBoxContainer) | class | Arranges direct child controls horizontally. |
 | [HorizontalAlignment](HorizontalAlignment) | enum | Defines horizontal text alignment values used by Electron2D text drawing APIs. |
 | [Input](Input) | class | Provides process-wide action input state. |
 | [InputEvent](InputEvent) | class | Base class for Electron2D input events delivered to `Electron2D.Node._Input(Electron2D.InputEvent)`. |
@@ -76,6 +82,7 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [KeyLocation](KeyLocation) | enum | Identifies the left or right location of a keyboard key. |
 | [KinematicCollision2D](KinematicCollision2D) | class | Holds collision data returned by 2D body movement methods. |
 | [Label](Label) | class | Provides the Electron2D control for drawing a single line of plain text. |
+| [MarginContainer](MarginContainer) | class | Places direct child controls inside theme-defined margins. |
 | [Material](Material) | class | Provides the Electron2D base resource for visual materials. |
 | [Mathf](Mathf) | class | Represents the mathf type. |
 | [MouseButton](MouseButton) | enum | Identifies a mouse button or mouse wheel direction in the Electron2D input model. |
@@ -113,12 +120,16 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [RigidBody2D.CenterOfMassModeEnum](RigidBody2D-CenterOfMassModeEnum) | enum | Identifies how the body's center of mass should be selected. |
 | [RigidBody2D.FreezeModeEnum](RigidBody2D-FreezeModeEnum) | enum | Identifies how a frozen rigid body should interact with the simulation. |
 | [SceneTree](SceneTree) | class | Represents the scene tree type. |
+| [ScrollContainer](ScrollContainer) | class | Clips and scrolls direct child controls inside a viewport-sized rectangle. |
+| [ScrollHintMode](ScrollHintMode) | enum | Describes which scroll hint edges a `Electron2D.ScrollContainer` may expose. |
+| [ScrollMode](ScrollMode) | enum | Describes how a `Electron2D.ScrollContainer` exposes scrolling on one axis. |
 | [SegmentShape2D](SegmentShape2D) | class | Provides a finite line segment 2D physics shape resource. |
 | [Shader](Shader) | class | Provides the Electron2D resource for a canvas shader source. |
 | [Shader.Mode](Shader-Mode) | enum | Identifies the shader mode. |
 | [ShaderMaterial](ShaderMaterial) | class | Provides the Electron2D material resource backed by a custom `Electron2D.ShaderMaterial.Shader`. |
 | [Shape2D](Shape2D) | class | Provides the Electron2D base resource for 2D physics shapes. |
 | [SignalAttribute](SignalAttribute) | class | Marks a script delegate declaration as a signal that can be registered on an Electron2D object and emitted through `Electron2D.Object.EmitSignal(System.String,System.Object[])`. |
+| [SizeFlags](SizeFlags) | enum | Describes how a `Electron2D.Control` uses space allocated by a parent `Electron2D.Container`. |
 | [Sprite2D](Sprite2D) | class | Provides a node that submits a 2D texture for drawing. |
 | [SpriteFrames](SpriteFrames) | class | Stores named texture-frame animations for `Electron2D.AnimatedSprite2D`. |
 | [SpriteFrames.LoopModeEnum](SpriteFrames-LoopModeEnum) | enum | Describes how an animation loops at its boundaries. |
@@ -138,6 +149,7 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [Tween.EaseType](Tween-EaseType) | enum | Lists how a transition curve is applied to normalized time. |
 | [Tween.TransitionType](Tween-TransitionType) | enum | Lists transition curves available to tween interpolation. |
 | [Tweener](Tweener) | class | Represents one step in a `Electron2D.Tween` sequence. |
+| [VBoxContainer](VBoxContainer) | class | Arranges direct child controls vertically. |
 | [Variant](Variant) | struct | Stores one value from the closed Electron2D 0.1.0 Preview Variant type set. |
 | [Variant.Type](Variant-Type) | enum | Identifies the type currently stored in a `Electron2D.Variant`. |
 | [Vector2](Vector2) | struct | Represents the vector2 value type. |
