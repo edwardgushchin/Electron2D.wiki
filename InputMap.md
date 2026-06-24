@@ -21,6 +21,17 @@ Stores input actions and their input event bindings.
 public static class Electron2D.InputMap
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: InputMap
+```
+
+Process-wide action registry with deadzones, keyboard/mouse/gamepad bindings, direct action matching and internal settings serialization.
+
 #### Remarks
 
 An input action is a named command such as `jump` or

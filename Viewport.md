@@ -21,6 +21,17 @@ Provides the Electron2D viewport node for 2D camera selection and canvas transfo
 public class Electron2D.Viewport : Electron2D.Node
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Viewport
+```
+
+Runtime 2D viewport subset with current camera, visible rect, canvas transform, pixel snapping, root instance and input handled-state baseline.
+
 #### Remarks
 
 Electron2D 0.1.0 Preview uses `Viewport` as the concrete root node created

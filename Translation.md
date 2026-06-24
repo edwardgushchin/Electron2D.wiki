@@ -21,6 +21,17 @@ Stores translated messages for one locale.
 public sealed class Electron2D.Translation : Electron2D.Resource
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Translation
+```
+
+Locale-bound resource with source message keys, optional contexts and deterministic message listing.
+
 #### Remarks
 
 A translation resource maps a source message key and optional context to a

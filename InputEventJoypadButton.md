@@ -21,6 +21,17 @@ Represents a gamepad button press or release.
 public class Electron2D.InputEventJoypadButton : Electron2D.InputEvent
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: InputEventJoypadButton
+```
+
+Gamepad button press/release event with button index, pressed state, pressure and action binding support.
+
 #### Remarks
 
 The event is delivered through `Electron2D.Node._Input(Electron2D.InputEvent)` and is

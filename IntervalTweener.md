@@ -21,6 +21,17 @@ Consumes time inside a tween sequence without changing objects.
 public sealed class Electron2D.IntervalTweener : Electron2D.Tweener
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: IntervalTweener
+```
+
+Tween step that consumes sequence time without writing properties or calling user callbacks.
+
 #### Remarks
 
 Interval tweeners are created with `Electron2D.Tween.TweenInterval(System.Double)` and

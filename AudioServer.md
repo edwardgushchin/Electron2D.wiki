@@ -21,6 +21,17 @@ Provides process-wide audio device, bus and voice playback state.
 public static class Electron2D.AudioServer
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: AudioServer
+```
+
+Process-wide audio query boundary with mix rate, output latency, speaker mode, Master, user buses, routing path, bus volume, mute, solo and lock/unlock. Internal voice handles are not public API.
+
 #### Remarks
 
 `AudioServer` is the public boundary for querying audio output state.

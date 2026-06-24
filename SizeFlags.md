@@ -21,6 +21,17 @@ Describes how a `Electron2D.Control` uses space allocated by a parent `Electron2
 public enum Electron2D.SizeFlags : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: Control.SizeFlags
+```
+
+Layout flags used by containers for shrink, fill, expand, expand-fill and centered/end placement.
+
 #### Remarks
 
 The expansion and fill values can be combined. Containers use them to decide

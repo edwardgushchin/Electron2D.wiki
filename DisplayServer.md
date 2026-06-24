@@ -21,6 +21,17 @@ Provides display, orientation and virtual keyboard state.
 public static class Electron2D.DisplayServer
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: DisplayServer
+```
+
+Display safe area, screen orientation and virtual keyboard request state without public native handles.
+
 #### Remarks
 
 The 0.1.0 Preview implementation stores a compact process-wide state used by

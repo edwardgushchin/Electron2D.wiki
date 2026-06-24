@@ -21,6 +21,17 @@ Stores mutable key/value pairs where both keys and values are `Electron2D.Varian
 public sealed class Electron2D.Collections.Dictionary : System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<Electron2D.Variant, Electron2D.Variant>>, System.Collections.IEnumerable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Dictionary
+```
+
+Mutable reference-like Variant key/value map for the 0.1 closed Variant type set.
+
 #### Remarks
 
 This type is intentionally limited to `Electron2D.Variant` keys and

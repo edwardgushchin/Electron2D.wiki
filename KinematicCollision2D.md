@@ -21,6 +21,17 @@ Holds collision data returned by 2D body movement methods.
 public class Electron2D.KinematicCollision2D : Electron2D.RefCounted
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: KinematicCollision2D
+```
+
+Collision result object returned by body movement methods, with collider, normal, travel, remainder and velocity data.
+
 #### Remarks
 
 The 0.1.0 Preview baseline stores collision information produced by the

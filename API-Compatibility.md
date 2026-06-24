@@ -29,6 +29,7 @@ The clean rewrite baseline currently exports the first object-model, resource UI
 | `Electron2D.AnimationPlayer` | `AnimationPlayer` | Partial | Node that plays animation libraries, applies value tracks through `NodePath`, calls method tracks, queues animations and emits `animation_finished`. |
 | `Electron2D.Area2D` | `Area2D` | Partial | RID lifecycle, monitoring flags, priority, transform sync, AABB overlap snapshots, `body_entered`/`body_exited` and `area_entered`/`area_exited` signals. |
 | `Electron2D.AtlasTexture` | `AtlasTexture` | Partial | Atlas region resource with atlas, region, margin, filter clip and transparency delegation. |
+| `Electron2D.ImageTexture` | `ImageTexture` | Partial | Image-backed texture resource loaded from PNG files or mounted `res://` project resources. |
 | `Electron2D.AudioServer` | `AudioServer` | Partial | Process-wide audio query boundary with mix rate, output latency, speaker mode, `Master`, user buses, routing path, bus volume, mute, solo and lock/unlock. Internal voice handles are not public API. |
 | `Electron2D.AudioServer+SpeakerMode` | `AudioServer.SpeakerMode` | Partial | Speaker layout values for stereo and surround output queries. |
 | `Electron2D.AudioStream` | `AudioStream` | Partial | Base audio stream resource with length, monophonic, meta-stream and sample eligibility metadata queries. |
@@ -109,6 +110,7 @@ The clean rewrite baseline currently exports the first object-model, resource UI
 | `Electron2D.Node2D` | `Node2D` | Partial | Local/global 2D position, rotation, scale, transform conversion and transform-preserving reparent baseline. |
 | `Electron2D.NodePath` | `NodePath` | Partial | Relative/absolute node path parsing and `GetNode()`/`GetNodeOrNull()` resolution baseline. |
 | `Electron2D.PackedScene` | `PackedScene` | Partial | In-memory pack/instantiate baseline for owned node subtrees. |
+| `Electron2D.ProcessMode` | `Node.ProcessMode` | Partial | Node processing mode values for paused and unpaused scene tree callbacks. |
 | `Electron2D.Panel` | `Panel` | Supported | Rectangular UI panel control with basic canvas drawing and inherited layout/input state. |
 | `Electron2D.PhysicsBody2D` | `PhysicsBody2D` | Partial | Base class for body nodes with shared `PhysicsMaterialOverride` and `MoveAndCollide()` kinematic movement helper. |
 | `Electron2D.PhysicsDirectSpaceState2D` | `PhysicsDirectSpaceState2D` | Partial | Managed AABB baseline for `IntersectRay`, `IntersectPoint` and `IntersectShape` over active `CollisionShape2D` nodes. |

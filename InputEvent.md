@@ -21,6 +21,17 @@ Base class for Electron2D input events delivered to `Electron2D.Node._Input(Elec
 public class Electron2D.InputEvent : Electron2D.Resource
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: InputEvent
+```
+
+Base input event resource with device id for lifecycle dispatch.
+
 #### Remarks
 
 This class is an event resource and does not represent a concrete device

@@ -21,6 +21,17 @@ Provides an Electron2D physics material resource for 2D body collision behavior.
 public sealed class Electron2D.PhysicsMaterial : Electron2D.Resource
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: PhysicsMaterial
+```
+
+Body material resource with Friction, Bounce, Rough, Absorbent, validation and AOT-safe serialization metadata.
+
 #### Remarks
 
 `Bounce` is the Electron2D public name for restitution. The 0.1.0 Preview

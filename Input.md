@@ -21,6 +21,17 @@ Provides process-wide action input state.
 public static class Electron2D.Input
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Input
+```
+
+Process-wide action state queries for pressed, just-pressed, strength and four-action vectors.
+
 #### Remarks
 
 The input state is fed by `Electron2D.SceneTree.DispatchInput(Electron2D.InputEvent)`

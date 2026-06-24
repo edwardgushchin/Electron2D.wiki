@@ -21,6 +21,17 @@ Manages stable unique identifiers for resource paths in an Electron2D project.
 public static class Electron2D.ResourceUid
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: ResourceUID / ResourceUid
+```
+
+Stable uid:// conversion and in-memory UID-to-path mapping for resource references.
+
 #### Remarks
 
 Resource UIDs let scene and resource files keep a stable `uid://`

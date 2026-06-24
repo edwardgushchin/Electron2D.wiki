@@ -21,6 +21,17 @@ Lists how a transition curve is applied to normalized time.
 public enum Electron2D.Tween.EaseType : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Tween.EaseType
+```
+
+Ease mode enum for in, out, in-out and out-in interpolation.
+
 #### Remarks
 
 Easing controls which part of the interpolation receives the selected

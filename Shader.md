@@ -21,6 +21,17 @@ Provides the Electron2D resource for a canvas shader source.
 public sealed class Electron2D.Shader : Electron2D.Resource
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Shader
+```
+
+Canvas item shader resource storing source code for import-time compilation.
+
 #### Remarks
 
 `Shader` stores source code that is imported by Electron2D tooling into

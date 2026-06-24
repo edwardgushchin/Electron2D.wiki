@@ -21,6 +21,17 @@ Provides process-wide translation lookup and locale selection.
 public static class Electron2D.TranslationServer
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: TranslationServer
+```
+
+Process-wide locale selection, translation registry, exact/base/fallback lookup and key fallback.
+
 #### Remarks
 
 The translation server stores in-memory `Electron2D.Translation` resources

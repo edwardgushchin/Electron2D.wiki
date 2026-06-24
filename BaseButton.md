@@ -21,6 +21,17 @@ Provides shared input, focus and signal behavior for button controls.
 public class Electron2D.BaseButton : Electron2D.Control
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: BaseButton
+```
+
+Shared button input, focus, disabled state, toggle state, action mode and button_down/button_up/pressed/toggled signals.
+
 #### Remarks
 
 `BaseButton` handles pointer, touch, keyboard and gamepad activation.

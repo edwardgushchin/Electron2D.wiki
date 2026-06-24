@@ -21,6 +21,17 @@ Stores named texture-frame animations for `Electron2D.AnimatedSprite2D`.
 public sealed class Electron2D.SpriteFrames : Electron2D.Resource
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: SpriteFrames
+```
+
+Resource for named texture-frame animations, frame durations, speed and loop modes consumed by AnimatedSprite2D.
+
 #### Remarks
 
 A `Electron2D.SpriteFrames` resource owns animation names, frame textures,

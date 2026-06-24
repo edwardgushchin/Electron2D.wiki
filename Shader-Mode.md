@@ -21,6 +21,17 @@ Identifies the shader mode.
 public enum Electron2D.Shader.Mode : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Shader.Mode
+```
+
+0.1 canvas item shader mode subset.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

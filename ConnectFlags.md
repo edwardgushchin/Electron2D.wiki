@@ -21,6 +21,17 @@ Identifies values used by the connect flags API.
 public enum Electron2D.ConnectFlags : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: ConnectFlags
+```
+
+Signal connection flag names are declared; advanced flag semantics are still planned.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

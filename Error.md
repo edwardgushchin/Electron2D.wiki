@@ -21,6 +21,17 @@ Identifies values used by the error API.
 public enum Electron2D.Error : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Error
+```
+
+Minimal signal/runtime error result values.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

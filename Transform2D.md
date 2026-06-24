@@ -21,6 +21,17 @@ Represents the transform2 d value type.
 public struct Electron2D.Transform2D : System.IEquatable<Electron2D.Transform2D>
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Transform2D
+```
+
+2D basis/origin transform baseline with point transforms, composition and inverse.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

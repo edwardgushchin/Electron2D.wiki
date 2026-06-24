@@ -21,6 +21,17 @@ Provides a tile set source backed by a texture atlas.
 public sealed class Electron2D.TileSetAtlasSource : Electron2D.TileSetSource
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: TileSetAtlasSource
+```
+
+Atlas-backed tile source with texture region size, tile registration, tile data lookup and source rectangle queries.
+
 #### Remarks
 
 `TileSetAtlasSource` maps atlas coordinates to `Electron2D.TileData` and

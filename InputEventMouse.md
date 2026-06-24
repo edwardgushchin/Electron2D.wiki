@@ -21,6 +21,17 @@ Base class for mouse input events.
 public class Electron2D.InputEventMouse : Electron2D.InputEventWithModifiers
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: InputEventMouse
+```
+
+Shared mouse position and button mask baseline.
+
 #### Remarks
 
 Mouse events carry viewport-local and global positions. In the 0.1.0 Preview

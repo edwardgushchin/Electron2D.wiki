@@ -21,6 +21,17 @@ Tweens a public property or field on an object.
 public sealed class Electron2D.PropertyTweener : Electron2D.Tweener
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: PropertyTweener
+```
+
+Tween step that captures a public property or field value and writes eased values until completion.
+
 #### Remarks
 
 A property tweener captures the initial value when it first starts, computes

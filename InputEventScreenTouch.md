@@ -21,6 +21,17 @@ Represents a screen touch press, release or cancel event.
 public class Electron2D.InputEventScreenTouch : Electron2D.InputEventFromWindow
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: InputEventScreenTouch
+```
+
+Multitouch press/release/cancel event with index, position, pressed, double-tap and canceled fields.
+
 #### Remarks
 
 This event stores one pointer in a multitouch sequence. The

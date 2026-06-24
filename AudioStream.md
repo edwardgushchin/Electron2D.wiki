@@ -21,6 +21,17 @@ Provides the base resource for audio data that can be played by audio nodes.
 public abstract class Electron2D.AudioStream : Electron2D.Resource
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: AudioStream
+```
+
+Base audio stream resource with length, monophonic, meta-stream and sample eligibility metadata queries.
+
 #### Remarks
 
 `AudioStream` describes reusable sound or music data. Concrete stream

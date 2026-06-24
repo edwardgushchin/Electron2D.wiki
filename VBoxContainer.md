@@ -21,6 +21,17 @@ Arranges direct child controls vertically.
 public class Electron2D.VBoxContainer : Electron2D.BoxContainer
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: VBoxContainer
+```
+
+Vertical specialization of BoxContainer.
+
 #### Remarks
 
 `VBoxContainer` is a `Electron2D.BoxContainer` with

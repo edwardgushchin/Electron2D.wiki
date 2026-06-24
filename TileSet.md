@@ -21,6 +21,17 @@ Stores tile sources and shared tilemap settings.
 public sealed class Electron2D.TileSet : Electron2D.Resource
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: TileSet
+```
+
+Tile set resource with tile size, source id mapping, source lookup and deterministic source listing.
+
 #### Remarks
 
 `TileSet` is a resource assigned to `Electron2D.TileMapLayer`. The 0.1.0

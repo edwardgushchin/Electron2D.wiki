@@ -6,7 +6,7 @@
 
 2D drawing nodes, textures, tile maps, viewports, cameras, materials, shaders and rendering server state.
 
-This category currently contains `20` public types.
+This category currently contains `21` public types.
 
 | Type | Kind | Summary |
 | --- | --- | --- |
@@ -14,6 +14,7 @@ This category currently contains `20` public types.
 | [Camera2D](Camera2D) | class | Provides the Electron2D 2D camera node for selecting the visible canvas region. |
 | [CanvasItem](CanvasItem) | class | Provides the Electron2D base node for items that can be drawn on a 2D canvas. |
 | [CanvasLayer](CanvasLayer) | class | Provides an Electron2D node that renders 2D descendants on an independent canvas layer. |
+| [ImageTexture](ImageTexture) | class | Provides an immutable image-backed 2D texture loaded from a PNG file. |
 | [Material](Material) | class | Provides the Electron2D base resource for visual materials. |
 | [RenderingServer](RenderingServer) | class | Provides the Electron2D server boundary for rendering capabilities. |
 | [RenderingServer.RenderingFeature](RenderingServer-RenderingFeature) | enum | Identifies a renderer feature that can be queried at runtime. |

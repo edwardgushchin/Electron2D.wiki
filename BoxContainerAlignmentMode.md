@@ -21,6 +21,17 @@ Describes how a `Electron2D.BoxContainer` positions children when free space rem
 public enum Electron2D.BoxContainerAlignmentMode : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: BoxContainer.AlignmentMode
+```
+
+Begin, center and end alignment values for unexpanded space in a box container.
+
 #### Remarks
 
 Alignment is applied only after non-expanded children, separation and

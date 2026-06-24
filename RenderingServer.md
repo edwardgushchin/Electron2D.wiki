@@ -21,6 +21,17 @@ Provides the Electron2D server boundary for rendering capabilities.
 public static class Electron2D.RenderingServer
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: RenderingServer
+```
+
+Singleton-style facade for active renderer profile and feature flags; concrete backends remain internal.
+
 #### Remarks
 
 `RenderingServer` is a singleton-style facade. It exposes the active renderer

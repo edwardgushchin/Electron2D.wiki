@@ -21,6 +21,17 @@ Provides the Electron2D 2D transform node used by sprites and future 2D nodes.
 public class Electron2D.Node2D : Electron2D.CanvasItem
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Node2D
+```
+
+Local/global 2D position, rotation, scale, transform conversion and transform-preserving reparent baseline.
+
 #### Remarks
 
 `Node2D` combines position, rotation and scale into a local

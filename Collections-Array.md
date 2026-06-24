@@ -21,6 +21,17 @@ Stores an ordered mutable list of `Electron2D.Variant` values.
 public sealed class Electron2D.Collections.Array : System.Collections.Generic.IEnumerable<Electron2D.Variant>, System.Collections.IEnumerable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Array
+```
+
+Mutable reference-like Variant list for the 0.1 closed Variant type set.
+
 #### Remarks
 
 This type stores only values that can be represented by `Electron2D.Variant`

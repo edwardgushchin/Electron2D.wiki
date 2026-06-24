@@ -21,6 +21,17 @@ Provides the Electron2D base resource for text layout and drawing.
 public abstract class Electron2D.Font : Electron2D.Resource
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: Font
+```
+
+Base font resource with string measurement, glyph availability, fallback layout and internal cache.
+
 #### Remarks
 
 `Font` supplies the text metrics used by `Electron2D.CanvasItem.DrawString(Electron2D.Font,Electron2D.Vector2,System.String,Electron2D.HorizontalAlignment,System.Single,System.Int32,System.Nullable{Electron2D.Color})`

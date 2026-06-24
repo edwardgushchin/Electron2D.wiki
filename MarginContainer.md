@@ -21,6 +21,17 @@ Places direct child controls inside theme-defined margins.
 public class Electron2D.MarginContainer : Electron2D.Container
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: MarginContainer
+```
+
+UI container that insets direct child controls using theme margin constants.
+
 #### Remarks
 
 Margins are read from `margin_left`, `margin_top`,

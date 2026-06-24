@@ -21,6 +21,17 @@ Places direct child controls around the center of this container.
 public class Electron2D.CenterContainer : Electron2D.Container
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: CenterContainer
+```
+
+UI container that keeps direct child controls at minimum size and positions them around the center.
+
 #### Remarks
 
 `CenterContainer` keeps child controls at their combined minimum size.

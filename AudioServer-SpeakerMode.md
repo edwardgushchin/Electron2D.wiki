@@ -21,6 +21,17 @@ Identifies the speaker layout used by the active audio output.
 public enum Electron2D.AudioServer.SpeakerMode : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: AudioServer.SpeakerMode
+```
+
+Speaker layout values for stereo and surround output queries.
+
 #### Remarks
 
 The active platform backend reports the closest layout it can guarantee.

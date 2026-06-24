@@ -21,6 +21,17 @@ Represents the ref counted type.
 public class Electron2D.RefCounted : Electron2D.Object
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: RefCounted
+```
+
+Manual reference count baseline with Reference(), Unreference() and GetReferenceCount().
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

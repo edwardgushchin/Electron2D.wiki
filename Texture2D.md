@@ -21,6 +21,17 @@ Provides the Electron2D base resource for 2D textures.
 public abstract class Electron2D.Texture2D : Electron2D.Resource
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Texture2D
+```
+
+Abstract texture resource baseline for size, alpha, mipmaps and pixel opacity queries.
+
 #### Remarks
 
 `Texture2D` describes texture metadata and transparency queries. Concrete

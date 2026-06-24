@@ -21,6 +21,17 @@ Displays selectable `Electron2D.TreeItem` objects in a hierarchy.
 public class Electron2D.Tree : Electron2D.Control
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: Tree
+```
+
+Hierarchical UI control with root item, hidden-root mode, columns, titles, visible-item hit testing, selection state, collapsed descendants and selection/collapse signals.
+
 #### Remarks
 
 `Tree` stores one root item and any number of descendant items. It can

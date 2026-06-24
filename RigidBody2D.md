@@ -21,6 +21,17 @@ Provides an Electron2D rigid 2D physics body.
 public class Electron2D.RigidBody2D : Electron2D.PhysicsBody2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: RigidBody2D
+```
+
+RID lifecycle, stored rigid body properties, transform sync, fixed-step velocity movement and AABB sweep against static bodies.
+
 #### Remarks
 
 The 0.1.0 Preview baseline stores body properties and synchronizes the node

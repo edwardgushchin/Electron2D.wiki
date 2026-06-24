@@ -21,6 +21,17 @@ Identifies how tabs are aligned inside the tab header.
 public enum Electron2D.TabContainer.AlignmentModeEnum : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: TabContainer.AlignmentMode
+```
+
+Left, center and right tab header alignment values.
+
 #### Remarks
 
 The preview stores this value and uses it when calculating tab header

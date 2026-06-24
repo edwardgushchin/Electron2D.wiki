@@ -21,6 +21,17 @@ Provides a single-line text editing control.
 public class Electron2D.LineEdit : Electron2D.Control
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: LineEdit
+```
+
+Single-line text input with caret, max length, placeholder, secret drawing, editing keys and text changed/submitted/rejected signals.
+
 #### Remarks
 
 `LineEdit` accepts focused keyboard text input, basic caret movement,

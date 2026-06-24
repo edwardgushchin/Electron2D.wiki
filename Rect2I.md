@@ -21,6 +21,17 @@ Represents the rect2 i value type.
 public struct Electron2D.Rect2I : System.IEquatable<Electron2D.Rect2I>
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Rect2I
+```
+
+Integer axis-aligned rectangle baseline with intersection, merge, grow and normalization helpers.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

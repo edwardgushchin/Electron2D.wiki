@@ -21,6 +21,17 @@ Stores parameters for `Electron2D.PhysicsDirectSpaceState2D.IntersectPoint(Elect
 public sealed class Electron2D.PhysicsPointQueryParameters2D : Electron2D.RefCounted
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: PhysicsPointQueryParameters2D
+```
+
+Point query parameters for direct 2D physics queries, including mask, body/area flags and excluded RIDs.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

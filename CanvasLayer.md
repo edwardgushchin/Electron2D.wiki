@@ -21,6 +21,17 @@ Provides an Electron2D node that renders 2D descendants on an independent canvas
 public class Electron2D.CanvasLayer : Electron2D.Node
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: CanvasLayer
+```
+
+Layer, visibility and transform baseline for independent 2D canvas ordering.
+
 #### Remarks
 
 Descendant `Electron2D.CanvasItem` nodes are submitted with this layer's

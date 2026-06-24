@@ -21,6 +21,17 @@ Identifies how the center segment of a nine-patch axis is expanded.
 public enum Electron2D.NinePatchRect.AxisStretchModeEnum : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: NinePatchRect.AxisStretchMode
+```
+
+Stretch, tile and tile-fit center-axis expansion modes for NinePatchRect.
+
 #### Remarks
 
 The mode applies only to the middle column or row. Corners keep their

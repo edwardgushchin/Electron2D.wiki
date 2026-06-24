@@ -21,6 +21,17 @@ Represents a direct action input event.
 public class Electron2D.InputEventAction : Electron2D.InputEvent
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: InputEventAction
+```
+
+Direct action input event with action name, pressed state and strength for tests, tooling and automation.
+
 #### Remarks
 
 Direct action events are useful for tests, tools and future automation

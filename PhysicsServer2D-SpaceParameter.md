@@ -21,6 +21,17 @@ Identifies a configurable parameter of a physics space.
 public enum Electron2D.PhysicsServer2D.SpaceParameter : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: PhysicsServer2D.SpaceParameter
+```
+
+Space parameter enum with value round-trip through the server boundary.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

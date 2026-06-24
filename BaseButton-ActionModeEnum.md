@@ -21,6 +21,17 @@ Identifies when a button emits its activation signal.
 public enum Electron2D.BaseButton.ActionModeEnum : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: BaseButton.ActionMode
+```
+
+Press and release activation modes for button controls.
+
 #### Remarks
 
 The action mode applies to pointer, touch, keyboard and gamepad input.

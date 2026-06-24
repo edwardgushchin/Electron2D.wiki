@@ -21,6 +21,17 @@ Provides the base node for physical 2D bodies that participate in collision quer
 public abstract class Electron2D.PhysicsBody2D : Electron2D.CollisionObject2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: PhysicsBody2D
+```
+
+Base class for body nodes with shared PhysicsMaterialOverride and MoveAndCollide() kinematic movement helper.
+
 #### Remarks
 
 `Electron2D.PhysicsBody2D` is the shared base for `Electron2D.StaticBody2D`,

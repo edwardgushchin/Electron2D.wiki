@@ -21,6 +21,17 @@ Identifies a mouse button or mouse wheel direction in the Electron2D input model
 public enum Electron2D.MouseButton : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: MouseButton
+```
+
+Left/right/middle, wheel and extra button constants for mouse events.
+
 #### Remarks
 
 Wheel steps are represented as button constants, matching Electron2D's

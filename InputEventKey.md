@@ -21,6 +21,17 @@ Represents a keyboard key press, release, echo, or text input scalar value.
 public class Electron2D.InputEventKey : Electron2D.InputEventWithModifiers
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: InputEventKey
+```
+
+Keyboard key down/up, echo and native text input Unicode scalar baseline.
+
 #### Remarks
 
 Platform key down/up events fill `Electron2D.InputEventKey.Keycode`, `Electron2D.InputEventKey.PhysicalKeycode`,

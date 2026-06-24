@@ -21,6 +21,17 @@ Marks a C# script class as capable of explicit editor-time execution.
 public sealed class Electron2D.ToolAttribute : System.Attribute
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Experimental / Not verified
+Out of profile: yes
+Godot reference: ToolAttribute / [Tool]
+```
+
+Marker attribute for editor-time script intent; current metadata marks it experimental and sandboxed.
+
 #### Remarks
 
 Apply this attribute to a script class that inherits from `Electron2D.Node`

@@ -21,6 +21,17 @@ Arranges direct child controls horizontally.
 public class Electron2D.HBoxContainer : Electron2D.BoxContainer
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: HBoxContainer
+```
+
+Horizontal specialization of BoxContainer.
+
 #### Remarks
 
 `HBoxContainer` is a `Electron2D.BoxContainer` with

@@ -21,6 +21,17 @@ Provides direct 2D physics queries for a `Electron2D.World2D`.
 public sealed class Electron2D.PhysicsDirectSpaceState2D : Electron2D.Object
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: PhysicsDirectSpaceState2D
+```
+
+Managed AABB baseline for IntersectRay, IntersectPoint and IntersectShape over active CollisionShape2D nodes.
+
 #### Remarks
 
 Electron2D 0.1.0 Preview implements a managed AABB query baseline over

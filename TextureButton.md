@@ -21,6 +21,17 @@ Provides a button that draws textures for its visual states.
 public class Electron2D.TextureButton : Electron2D.BaseButton
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: TextureButton
+```
+
+Texture-state button with normal, pressed, hover, disabled, focused and click-mask texture properties plus stretch mode.
+
 #### Remarks
 
 `TextureButton` uses `Electron2D.BaseButton` input and signals, then

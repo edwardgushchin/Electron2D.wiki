@@ -21,6 +21,17 @@ Stores one value from the closed Electron2D 0.1.0 Preview Variant type set.
 public struct Electron2D.Variant : System.IEquatable<Electron2D.Variant>
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Variant
+```
+
+Closed 0.1 value carrier for nil, primitives, enum-as-int, 2D math, identity handles, Object-derived values, Callable and Electron2D collections.
+
 #### Remarks
 
 `Electron2D.Variant` is the Electron2D dynamic value carrier used by

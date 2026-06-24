@@ -21,6 +21,17 @@ Provides an Electron2D 2D area node for overlap and influence queries.
 public class Electron2D.Area2D : Electron2D.CollisionObject2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Area2D
+```
+
+RID lifecycle, monitoring flags, priority, transform sync, AABB overlap snapshots, body_entered/body_exited and area_entered/area_exited signals.
+
 #### Remarks
 
 The 0.1.0 Preview baseline creates and frees an area RID, stores area

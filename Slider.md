@@ -21,6 +21,17 @@ Provides an editable horizontal slider control.
 public class Electron2D.Slider : Electron2D.Range
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: Slider
+```
+
+Editable horizontal Range control with pointer, touch, keyboard and gamepad value input.
+
 #### Remarks
 
 `Slider` changes `Electron2D.Range.Value` from pointer, touch,

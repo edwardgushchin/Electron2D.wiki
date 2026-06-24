@@ -22,6 +22,17 @@ Electron2D object and emitted through `Electron2D.Object.EmitSignal(System.Strin
 public sealed class Electron2D.SignalAttribute : System.Attribute
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: SignalAttribute / [Signal]
+```
+
+Marker attribute for script delegates backed by explicit signal metadata and the existing Connect()/EmitSignal() API.
+
 #### Remarks
 
 Use this attribute on delegate declarations inside C# script classes. The

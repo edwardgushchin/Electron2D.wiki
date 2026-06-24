@@ -21,6 +21,17 @@ Base class for input events that carry keyboard modifier state.
 public class Electron2D.InputEventWithModifiers : Electron2D.InputEventFromWindow
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: InputEventWithModifiers
+```
+
+Modifier state layer for keyboard and future mouse input events.
+
 #### Remarks
 
 The internal platform mapper fills these booleans from the platform key

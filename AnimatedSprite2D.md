@@ -22,6 +22,17 @@ Displays and advances a texture-frame animation from a
 public class Electron2D.AnimatedSprite2D : Electron2D.Node2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: AnimatedSprite2D
+```
+
+Frame-based 2D animation node with SpriteFrames, autoplay, play/pause/stop, frame progress, loop handling and canvas submission of the current frame.
+
 #### Remarks
 
 `Electron2D.AnimatedSprite2D` is a 2D canvas node for simple frame-based

@@ -21,6 +21,17 @@ Represents one step in a `Electron2D.Tween` sequence.
 public abstract class Electron2D.Tweener : Electron2D.RefCounted
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Tweener
+```
+
+Public base type for concrete tween sequence steps.
+
 #### Remarks
 
 This is the public base type returned through concrete tweener classes.

@@ -21,6 +21,17 @@ Describes how an animation loops at its boundaries.
 public enum Electron2D.SpriteFrames.LoopModeEnum : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: SpriteFrames.LoopMode
+```
+
+Loop mode values for none, linear and pingpong playback.
+
 #### Remarks
 
 The values are used by `Electron2D.AnimatedSprite2D` when playback

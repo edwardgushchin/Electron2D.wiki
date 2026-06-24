@@ -21,6 +21,17 @@ Runs sequential property, interval and callback animation steps.
 public class Electron2D.Tween : Electron2D.RefCounted
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Tween
+```
+
+Sequential runtime tween with property, interval and callback steps, easing, pause/play/stop, kill, manual stepping and completion signals.
+
 #### Remarks
 
 Create runtime tweens with `Electron2D.SceneTree.CreateTween` or

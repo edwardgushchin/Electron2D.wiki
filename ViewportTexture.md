@@ -21,6 +21,17 @@ Provides an Electron2D dynamic texture for the contents of a `Electron2D.Viewpor
 public sealed class Electron2D.ViewportTexture : Electron2D.Texture2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: ViewportTexture
+```
+
+Dynamic viewport texture returned by Viewport.GetTexture() with scene-local texture metadata.
+
 #### Remarks
 
 A viewport texture is created by `Electron2D.Viewport.GetTexture` and is

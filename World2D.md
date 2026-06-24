@@ -21,6 +21,17 @@ Provides access to the 2D world associated with a canvas item.
 public sealed class Electron2D.World2D : Electron2D.Resource
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: World2D
+```
+
+2D world object exposing DirectSpaceState for direct physics queries without backend handles.
+
 #### Remarks
 
 The preview world object exposes a direct physics space state for queries.

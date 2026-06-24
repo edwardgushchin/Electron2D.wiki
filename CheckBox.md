@@ -21,6 +21,17 @@ Provides a toggle button with a check indicator and text.
 public class Electron2D.CheckBox : Electron2D.Button
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: CheckBox
+```
+
+Toggle text button with check indicator, inherited button signals and default toggle behavior.
+
 #### Remarks
 
 `CheckBox` is a `Electron2D.Button` with `Electron2D.BaseButton.ToggleMode`

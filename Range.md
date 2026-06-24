@@ -21,6 +21,17 @@ Provides a numeric value with minimum, maximum, step and ratio state.
 public class Electron2D.Range : Electron2D.Control
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: Range
+```
+
+Numeric range base with min/max, step, page, value, ratio, rounding, allow-limits flags and value_changed signal.
+
 #### Remarks
 
 `Range` is the shared base for controls such as `Electron2D.Slider`

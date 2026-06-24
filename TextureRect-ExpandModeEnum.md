@@ -21,6 +21,17 @@ Identifies how texture size contributes to minimum size.
 public enum Electron2D.TextureRect.ExpandModeEnum : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: TextureRect.ExpandMode
+```
+
+Keep-size, ignore-size and fit width/height modes for texture minimum-size behavior.
+
 #### Remarks
 
 Expand mode affects `Electron2D.TextureRect._GetMinimumSize`. Drawing is controlled

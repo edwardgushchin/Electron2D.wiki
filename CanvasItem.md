@@ -21,6 +21,17 @@ Provides the Electron2D base node for items that can be drawn on a 2D canvas.
 public class Electron2D.CanvasItem : Electron2D.Node
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: CanvasItem
+```
+
+Visibility, inherited modulate, self-modulate, z-index, y-sort flag, show/hide and GetWorld2D() baseline.
+
 #### Remarks
 
 `CanvasItem` owns visibility, color modulation and draw-order properties for

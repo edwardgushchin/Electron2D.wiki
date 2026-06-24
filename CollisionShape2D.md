@@ -21,6 +21,17 @@ Provides a node that attaches a `Electron2D.Shape2D` to a collision object.
 public class Electron2D.CollisionShape2D : Electron2D.Node2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: CollisionShape2D
+```
+
+Shape reference, disabled/one-way flags, debug visualization color and concave-shape static-body validation.
+
 #### Remarks
 
 This node stores a shape resource reference and validates shape placement

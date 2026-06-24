@@ -21,6 +21,17 @@ Represents the vector2 value type.
 public struct Electron2D.Vector2 : System.IEquatable<Electron2D.Vector2>
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Vector2
+```
+
+Floating-point 2D vector baseline with arithmetic, length, dot/cross, interpolation and formatting.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

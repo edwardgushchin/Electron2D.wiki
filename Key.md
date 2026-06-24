@@ -21,6 +21,17 @@ Identifies a keyboard key in the Electron2D input event model.
 public enum Electron2D.Key : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Key
+```
+
+Printable ASCII, core special key constants and mobile back/menu navigation keys used by keyboard mapping.
+
 #### Remarks
 
 The 0.1.0 Preview enum contains the printable ASCII keys and the non-printable

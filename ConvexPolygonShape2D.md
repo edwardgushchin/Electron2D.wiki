@@ -21,6 +21,17 @@ Provides a convex polygon 2D physics shape resource.
 public sealed class Electron2D.ConvexPolygonShape2D : Electron2D.Shape2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: ConvexPolygonShape2D
+```
+
+Convex polygon shape resource with finite point validation and AOT-safe array serialization.
+
 #### Remarks
 
 Points are stored in local shape coordinates. The resource copies arrays on

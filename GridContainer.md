@@ -21,6 +21,17 @@ Arranges direct child controls into rows and columns.
 public class Electron2D.GridContainer : Electron2D.Container
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: GridContainer
+```
+
+Row-major UI grid container with column count and theme separation constants.
+
 #### Remarks
 
 `GridContainer` measures visible direct child controls in row-major

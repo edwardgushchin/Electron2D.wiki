@@ -21,6 +21,17 @@ Provides the Electron2D base resource for visual materials.
 public abstract class Electron2D.Material : Electron2D.Resource
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Material
+```
+
+Base visual material resource with NextPass and RenderPriority storage for future renderer ordering.
+
 #### Remarks
 
 `Material` is the common base for resources that describe how geometry is

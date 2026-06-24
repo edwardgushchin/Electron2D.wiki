@@ -21,6 +21,17 @@ Stores named `Electron2D.Animation` resources for `Electron2D.AnimationPlayer`.
 public sealed class Electron2D.AnimationLibrary : Electron2D.Resource
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: AnimationLibrary
+```
+
+Named animation resource collection with deterministic name listing and add/remove/rename operations.
+
 #### Remarks
 
 An `Electron2D.AnimationLibrary` groups animations under stable names. The

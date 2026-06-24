@@ -21,6 +21,17 @@ Provides an Electron2D texture that draws a region of another `Electron2D.Textur
 public sealed class Electron2D.AtlasTexture : Electron2D.Texture2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: AtlasTexture
+```
+
+Atlas region resource with atlas, region, margin, filter clip and transparency delegation.
+
 #### Remarks
 
 Multiple atlas textures can reference the same atlas resource. This is useful

@@ -21,6 +21,17 @@ Provides the Electron2D material resource backed by a custom `Electron2D.ShaderM
 public sealed class Electron2D.ShaderMaterial : Electron2D.Material
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: ShaderMaterial
+```
+
+Material resource with Shader, supported uniform values, Texture2D samplers and fail-closed reserved built-in validation.
+
 #### Remarks
 
 `ShaderMaterial` stores a shader resource and a case-sensitive map of shader

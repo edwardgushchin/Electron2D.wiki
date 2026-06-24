@@ -21,6 +21,17 @@ Represents a gamepad axis motion event.
 public class Electron2D.InputEventJoypadMotion : Electron2D.InputEvent
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: InputEventJoypadMotion
+```
+
+Gamepad axis motion event with normalized axis value and signed action binding support.
+
 #### Remarks
 
 Axis motion is delivered through `Electron2D.Node._Input(Electron2D.InputEvent)` and

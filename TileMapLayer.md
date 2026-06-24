@@ -21,6 +21,17 @@ Provides a single 2D tilemap layer.
 public class Electron2D.TileMapLayer : Electron2D.Node2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: TileMapLayer
+```
+
+Runtime tile map layer with cell storage, coordinate conversion, canvas submission, body RID queries and one-way tile collision shapes.
+
 #### Remarks
 
 `TileMapLayer` stores cell identifiers, submits visible atlas tiles to the

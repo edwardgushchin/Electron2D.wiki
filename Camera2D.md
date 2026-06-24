@@ -21,6 +21,17 @@ Provides the Electron2D 2D camera node for selecting the visible canvas region.
 public class Electron2D.Camera2D : Electron2D.Node2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Camera2D
+```
+
+Current 2D camera selection, target/center/rotation queries, offset, zoom and documented smoothing no-op baseline.
+
 #### Remarks
 
 `Camera2D` can become current on the nearest ancestor `Electron2D.Viewport`.

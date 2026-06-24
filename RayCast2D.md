@@ -21,6 +21,17 @@ Provides an Electron2D 2D raycast node.
 public class Electron2D.RayCast2D : Electron2D.Node2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: RayCast2D
+```
+
+Ray query settings, forced update and cached AABB hit result through PhysicsDirectSpaceState2D.
+
 #### Remarks
 
 The 0.1.0 Preview baseline stores raycast query settings. Real physics

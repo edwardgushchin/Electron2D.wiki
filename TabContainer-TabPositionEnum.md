@@ -21,6 +21,17 @@ Identifies where the tab header is placed.
 public enum Electron2D.TabContainer.TabPositionEnum : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: TabContainer.TabPosition
+```
+
+Top and bottom tab header placement values.
+
 #### Remarks
 
 The header can be above or below the selected page. Page layout is

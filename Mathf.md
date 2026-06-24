@@ -21,6 +21,17 @@ Represents the mathf type.
 public static class Electron2D.Mathf
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Mathf
+```
+
+Basic constants, approximate comparison, clamp, interpolation, angle conversion, modulo and snapping helpers.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

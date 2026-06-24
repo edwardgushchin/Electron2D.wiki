@@ -21,6 +21,17 @@ Provides a 2D character body moved directly by user code.
 public class Electron2D.CharacterBody2D : Electron2D.PhysicsBody2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: CharacterBody2D
+```
+
+Kinematic character body with Velocity, MoveAndSlide(), floor/wall/ceiling state, floor snap and platform velocity baseline.
+
 #### Remarks
 
 `Electron2D.CharacterBody2D` is not moved by forces in the 0.1.0 Preview

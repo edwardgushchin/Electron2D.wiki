@@ -65,6 +65,7 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [GrowDirection](GrowDirection) | enum | Describes which side of a `Electron2D.Control` moves when the control must grow to satisfy its minimum size. |
 | [HBoxContainer](HBoxContainer) | class | Arranges direct child controls horizontally. |
 | [HorizontalAlignment](HorizontalAlignment) | enum | Defines horizontal text alignment values used by Electron2D text drawing APIs. |
+| [ImageTexture](ImageTexture) | class | Provides an immutable image-backed 2D texture loaded from a PNG file. |
 | [Input](Input) | class | Provides process-wide action input state. |
 | [InputEvent](InputEvent) | class | Base class for Electron2D input events delivered to `Electron2D.Node._Input(Electron2D.InputEvent)`. |
 | [InputEventAction](InputEventAction) | class | Represents a direct action input event. |
@@ -114,6 +115,7 @@ Complete generated public type index for the Electron2D runtime assembly.
 | [PhysicsServer2D.SpaceParameter](PhysicsServer2D-SpaceParameter) | enum | Identifies a configurable parameter of a physics space. |
 | [PhysicsShapeQueryParameters2D](PhysicsShapeQueryParameters2D) | class | Stores parameters for `Electron2D.PhysicsDirectSpaceState2D.IntersectShape(Electron2D.PhysicsShapeQueryParameters2D,System.Int32)`. |
 | [PopupMenu](PopupMenu) | class | Displays a temporary menu of command items. |
+| [ProcessMode](ProcessMode) | enum | Identifies how a `Electron2D.Node` participates in scene-tree callbacks while its `Electron2D.SceneTree` is paused. |
 | [ProgressBar](ProgressBar) | class | Provides a read-only visual progress indicator. |
 | [PropertyTweener](PropertyTweener) | class | Tweens a public property or field on an object. |
 | [RandomNumberGenerator](RandomNumberGenerator) | class | Represents the random number generator type. |

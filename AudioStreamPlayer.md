@@ -21,6 +21,17 @@ Plays an `Electron2D.AudioStream` without positional attenuation.
 public class Electron2D.AudioStreamPlayer : Electron2D.Node
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: AudioStreamPlayer
+```
+
+Scene node for non-positional playback with play/stop/pause/resume, seek, autoplay, loop metadata, bus selection, volume, pitch and polyphony.
+
 #### Remarks
 
 `Electron2D.AudioStreamPlayer` is a scene node for user-interface sounds,

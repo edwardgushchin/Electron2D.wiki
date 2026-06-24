@@ -21,6 +21,17 @@ Base class for input events that originate from a platform window.
 public class Electron2D.InputEventFromWindow : Electron2D.InputEvent
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: InputEventFromWindow
+```
+
+Window id layer for platform-backed keyboard and mouse events.
+
 #### Remarks
 
 This mirrors Electron2D's window-scoped input layer and stores the window

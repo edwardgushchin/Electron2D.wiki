@@ -21,6 +21,17 @@ Provides the base resource for entries stored inside a `Electron2D.TileSet`.
 public abstract class Electron2D.TileSetSource : Electron2D.Resource
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: TileSetSource
+```
+
+Base resource type for tile sources stored in TileSet.
+
 #### Remarks
 
 `TileSetSource` is the common base for source resources that can provide

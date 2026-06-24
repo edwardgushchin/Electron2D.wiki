@@ -21,6 +21,17 @@ Stores per-tile metadata consumed by `Electron2D.TileMapLayer`.
 public sealed class Electron2D.TileData : Electron2D.Object
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: TileData
+```
+
+Tile metadata resource with modulation, texture origin, z-index and per-layer collision polygon settings.
+
 #### Remarks
 
 `TileData` contains the rendering modulation and collision polygon metadata

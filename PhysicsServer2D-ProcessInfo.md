@@ -21,6 +21,17 @@ Identifies a physics process statistic that can be queried from the server.
 public enum Electron2D.PhysicsServer2D.ProcessInfo : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: PhysicsServer2D.ProcessInfo
+```
+
+Process statistic enum; values currently report 0 until real simulation is implemented.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

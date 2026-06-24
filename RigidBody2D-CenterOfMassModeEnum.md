@@ -21,6 +21,17 @@ Identifies how the body's center of mass should be selected.
 public enum Electron2D.RigidBody2D.CenterOfMassModeEnum : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: RigidBody2D.CenterOfMassMode
+```
+
+Center-of-mass mode values for RigidBody2D.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

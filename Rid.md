@@ -21,6 +21,17 @@ Represents the rid value type.
 public struct Electron2D.Rid : System.IComparable<Electron2D.Rid>, System.IEquatable<Electron2D.Rid>
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: RID
+```
+
+Opaque resource identifier baseline with invalid ID 0, equality, hashing and ordering.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

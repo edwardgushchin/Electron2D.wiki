@@ -21,6 +21,17 @@ Identifies a renderer feature that can be queried at runtime.
 public enum Electron2D.RenderingServer.RenderingFeature : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: RenderingServer feature enum
+```
+
+0.1 feature flags for compatibility and standard renderer profiles.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

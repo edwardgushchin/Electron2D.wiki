@@ -21,6 +21,17 @@ Stores keyframed value and method-call tracks for `Electron2D.AnimationPlayer`.
 public sealed class Electron2D.Animation : Electron2D.Resource
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Animation
+```
+
+Resource for value tracks and method call tracks with deterministic key ordering and interpolation for the supported Variant subset.
+
 #### Remarks
 
 An `Electron2D.Animation` is a passive resource. It stores ordered tracks,

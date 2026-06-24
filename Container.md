@@ -21,6 +21,17 @@ Provides the base control for nodes that arrange direct child controls.
 public class Electron2D.Container : Electron2D.Control
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: Container
+```
+
+Base UI layout container with direct child control placement and queued sort baseline.
+
 #### Remarks
 
 `Container` is the common base for layout controls in the 0.1.0 Preview

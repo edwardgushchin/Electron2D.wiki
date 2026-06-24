@@ -21,6 +21,17 @@ Provides a texture-backed UI rectangle with nine-patch margins.
 public class Electron2D.NinePatchRect : Electron2D.Control
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: NinePatchRect
+```
+
+Texture-backed nine-patch control with source region, margins, optional center drawing and stretch/tile/tile-fit center axes.
+
 #### Remarks
 
 `NinePatchRect` splits a source texture region into corner, edge and

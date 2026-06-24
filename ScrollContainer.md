@@ -21,6 +21,17 @@ Clips and scrolls direct child controls inside a viewport-sized rectangle.
 public class Electron2D.ScrollContainer : Electron2D.Container
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: ScrollContainer
+```
+
+Scrollable clipped UI container with programmatic offsets, axis modes and descendant reveal helper.
+
 #### Remarks
 
 `ScrollContainer` stores programmatic scroll offsets and offsets visible

@@ -21,6 +21,17 @@ Provides an Electron2D static 2D physics body.
 public class Electron2D.StaticBody2D : Electron2D.PhysicsBody2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: StaticBody2D
+```
+
+RID lifecycle, constant velocity storage and transform sync baseline.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

@@ -21,6 +21,17 @@ Plays `Electron2D.Animation` resources against nodes in the scene tree.
 public sealed class Electron2D.AnimationPlayer : Electron2D.Node
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: AnimationPlayer
+```
+
+Node that plays animation libraries, applies value tracks through NodePath, calls method tracks, queues animations and emits animation_finished.
+
 #### Remarks
 
 `Electron2D.AnimationPlayer` mounts one or more

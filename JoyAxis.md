@@ -21,6 +21,17 @@ Identifies a normalized gamepad axis.
 public enum Electron2D.JoyAxis : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: JoyAxis
+```
+
+Standardized gamepad axis values for motion events, action bindings and Input.GetJoyAxis().
+
 #### Remarks
 
 Axis values are reported through `Electron2D.InputEventJoypadMotion` and

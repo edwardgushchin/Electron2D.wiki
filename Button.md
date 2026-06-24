@@ -21,6 +21,17 @@ Provides a text button control.
 public class Electron2D.Button : Electron2D.BaseButton
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: Button
+```
+
+Text button control backed by BaseButton input, signals, minimum size and basic text drawing.
+
 #### Remarks
 
 `Button` builds on `Electron2D.BaseButton` and draws a simple text

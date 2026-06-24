@@ -21,6 +21,17 @@ Represents a screen touch drag event.
 public class Electron2D.InputEventScreenDrag : Electron2D.InputEventFromWindow
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: InputEventScreenDrag
+```
+
+Multitouch drag event with index, position, relative motion, pressure, tilt and pen inversion fields.
+
 #### Remarks
 
 Drag events carry the current pointer position, motion delta and pressure.

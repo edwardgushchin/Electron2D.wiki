@@ -21,6 +21,17 @@ Identifies how platform velocity should be applied when leaving a platform.
 public enum Electron2D.CharacterBody2D.PlatformOnLeaveEnum : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: CharacterBody2D.PlatformOnLeave
+```
+
+Platform leave policy values reserved for the kinematic movement API.
+
 #### Remarks
 
 The 0.1.0 Preview baseline exposes this policy as part of the public

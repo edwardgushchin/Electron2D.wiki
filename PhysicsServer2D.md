@@ -21,6 +21,17 @@ Provides the Electron2D server boundary for low-level 2D physics objects.
 public static class Electron2D.PhysicsServer2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: PhysicsServer2D
+```
+
+Low-level 2D physics server facade for RID allocation, spaces, shape kinds and internal backend swapping; no real simulation yet.
+
 #### Remarks
 
 `PhysicsServer2D` creates and manipulates physics resources through opaque

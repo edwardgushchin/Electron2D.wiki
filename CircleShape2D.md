@@ -21,6 +21,17 @@ Provides a circular 2D physics shape resource.
 public sealed class Electron2D.CircleShape2D : Electron2D.Shape2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: CircleShape2D
+```
+
+Circle shape resource with radius validation, RID creation and AOT-safe serialization metadata.
+
 #### Remarks
 
 The circle is centered on the owning `Electron2D.CollisionShape2D`.

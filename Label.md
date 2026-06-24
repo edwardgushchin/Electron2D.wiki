@@ -21,6 +21,17 @@ Provides the Electron2D control for drawing a single line of plain text.
 public class Electron2D.Label : Electron2D.Control
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: Label
+```
+
+Single-line plain text control backed by theme font overrides and CanvasItem.DrawString.
+
 #### Remarks
 
 `Label` uses the `font` and `font_size` theme overrides from

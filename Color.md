@@ -21,6 +21,17 @@ Represents the color value type.
 public struct Electron2D.Color : System.IEquatable<Electron2D.Color>
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Color
+```
+
+RGBA value type baseline with arithmetic, interpolation, clamp and HTML conversion.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

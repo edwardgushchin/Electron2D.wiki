@@ -21,6 +21,17 @@ Provides a read-only visual progress indicator.
 public class Electron2D.ProgressBar : Electron2D.Range
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: ProgressBar
+```
+
+Read-only Range visual with progress fill, percentage label option and indeterminate state flag.
+
 #### Remarks
 
 `ProgressBar` draws the current `Electron2D.Range.Ratio` and does not

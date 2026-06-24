@@ -21,6 +21,17 @@ Represents the packed scene type.
 public class Electron2D.PackedScene : Electron2D.Resource
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: PackedScene
+```
+
+In-memory pack/instantiate baseline for owned node subtrees.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

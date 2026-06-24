@@ -21,6 +21,17 @@ Represents the resource type.
 public class Electron2D.Resource : Electron2D.RefCounted
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Resource
+```
+
+ResourceName, ResourcePath, ResourceLocalToScene, ResourceSceneUniqueId and TakeOverPath().
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

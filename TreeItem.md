@@ -21,6 +21,17 @@ Stores one row of data inside a `Electron2D.Tree` control.
 public class Electron2D.TreeItem : Electron2D.Object
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: TreeItem
+```
+
+Tree row object with parent/child navigation, per-column text/icon/selectable/selected state and collapsed visible traversal support.
+
 #### Remarks
 
 `TreeItem` owns per-column text, icon, selection and selectable state.

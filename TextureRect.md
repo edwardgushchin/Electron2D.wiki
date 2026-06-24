@@ -21,6 +21,17 @@ Provides a control that draws a texture inside its rectangle.
 public class Electron2D.TextureRect : Electron2D.Control
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: TextureRect
+```
+
+Texture display control with expand mode, stretch mode, horizontal/vertical flip and minimum-size behavior.
+
 #### Remarks
 
 `TextureRect` stores a `Electron2D.Texture2D` and submits texture draw

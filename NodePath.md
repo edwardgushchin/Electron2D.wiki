@@ -21,6 +21,17 @@ Represents the node path value type.
 public struct Electron2D.NodePath : System.IEquatable<Electron2D.NodePath>
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: NodePath
+```
+
+Relative/absolute node path parsing and GetNode()/GetNodeOrNull() resolution baseline.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

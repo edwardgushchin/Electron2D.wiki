@@ -21,6 +21,17 @@ Represents the scene tree type.
 public class Electron2D.SceneTree : Electron2D.Object
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: SceneTree
+```
+
+Initial root node, current scene, deterministic tree traversal for tests and future editor/runtime tools, debug collision hint, scene change, group queries/calls, deferred queue flush and queued deletion flush.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.
@@ -39,6 +50,7 @@ This API is available since Electron2D 0.1.0 Preview.
 | --- | --- | --- |
 | [`CurrentScene`](#currentscene) | Property | Gets or sets the current scene value. |
 | [`DebugCollisionsHint`](#debugcollisionshint) | Property | Gets or sets whether collision shapes should be exposed to debug visualization. |
+| [`Paused`](#paused) | Property | Gets or sets whether ordinary scene processing is paused. |
 | [`Root`](#root) | Property | Gets the root value. |
 | [`Electron2D.SceneTree()`](#electron2d-scenetree) | Constructor | Initializes a new instance of the SceneTree type. |
 | [`CallGroup(System.String, System.String, System.Object[])`](#callgroup-system-string--system-string--system-object) | Method | Executes the call group operation. |
@@ -119,6 +131,43 @@ This property is available since Electron2D 0.1.0 Preview.
 #### See Also
 
 - `Electron2D.CollisionShape2D.DebugColor`
+
+### Paused
+
+Kind: `Property`
+
+```csharp
+public System.Boolean Paused { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether ordinary scene processing is paused.
+
+#### Remarks
+
+This property affects `Electron2D.Node._Process(System.Double)`,
+`Electron2D.Node._PhysicsProcess(System.Double)` and
+`Electron2D.Node._Input(Electron2D.InputEvent)` according to
+`Electron2D.Node.ProcessMode`. Drawing is still performed so paused
+UI can remain visible.
+
+#### Value
+
+`true` when pausable nodes are skipped and paused-mode nodes are
+allowed to process; otherwise, `false`.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.Node.ProcessMode`
 
 ### Root
 

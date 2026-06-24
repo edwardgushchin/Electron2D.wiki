@@ -21,6 +21,17 @@ Represents the node type.
 public class Electron2D.Node : Electron2D.Object
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Node
+```
+
+Lifecycle, hierarchy, Owner, groups, reparent/move, QueueFree() and GetViewport() baseline.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.
@@ -39,6 +50,7 @@ This API is available since Electron2D 0.1.0 Preview.
 | --- | --- | --- |
 | [`Name`](#name) | Property | Gets or sets the name value. |
 | [`Owner`](#owner) | Property | Gets or sets the owner value. |
+| [`ProcessMode`](#processmode) | Property | Gets or sets how this node participates in process, physics-process and input callbacks while its scene tree is paused. |
 | [`Electron2D.Node()`](#electron2d-node) | Constructor | Initializes a new instance of the Node type. |
 | [`AddChild(Electron2D.Node)`](#addchild-electron2d-node) | Method | Adds the child value. |
 | [`AddToGroup(System.String, System.Boolean)`](#addtogroup-system-string--system-boolean) | Method | Adds the to group value. |
@@ -132,6 +144,42 @@ This API is available since Electron2D 0.1.0 Preview.
 #### See Also
 
 - `Electron2D.Node`
+
+### ProcessMode
+
+Kind: `Property`
+
+```csharp
+public Electron2D.ProcessMode ProcessMode { get; set; }
+```
+
+#### Summary
+
+Gets or sets how this node participates in process, physics-process and
+input callbacks while its scene tree is paused.
+
+#### Remarks
+
+`Electron2D.ProcessMode.Inherit` follows the effective mode
+of the nearest ancestor. A root node without a concrete ancestor falls
+back to `Electron2D.ProcessMode.Pausable`.
+
+#### Value
+
+The process mode for this node. The default value is
+`Electron2D.ProcessMode.Inherit`.
+
+#### Thread Safety
+
+This property is not synchronized. Mutate it on the main scene thread.
+
+#### Since
+
+This property is available since Electron2D 0.1.0 Preview.
+
+#### See Also
+
+- `Electron2D.SceneTree.Paused`
 
 ### Electron2D.Node()
 

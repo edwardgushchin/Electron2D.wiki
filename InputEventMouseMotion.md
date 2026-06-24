@@ -21,6 +21,17 @@ Represents a mouse movement event.
 public class Electron2D.InputEventMouseMotion : Electron2D.InputEventMouse
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: InputEventMouseMotion
+```
+
+Mouse position, relative motion and button mask baseline.
+
 #### Remarks
 
 Platform relative motion fills `Electron2D.InputEventMouseMotion.Relative` and `Electron2D.InputEventMouseMotion.ScreenRelative`.

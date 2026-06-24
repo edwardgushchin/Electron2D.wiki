@@ -21,6 +21,17 @@ Provides bit flags for mouse buttons held during a mouse event.
 public enum Electron2D.MouseButtonMask : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: MouseButtonMask
+```
+
+Held mouse button bit flags converted from platform state.
+
 #### Remarks
 
 The flag values match Electron2D mouse button masks. Platform button flags

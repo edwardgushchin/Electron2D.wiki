@@ -21,6 +21,17 @@ Provides a concave polygon 2D physics shape resource backed by line segments.
 public sealed class Electron2D.ConcavePolygonShape2D : Electron2D.Shape2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: ConcavePolygonShape2D
+```
+
+Concave segment-pair shape resource restricted to StaticBody2D through CollisionShape2D.
+
 #### Remarks
 
 Concave polygon shapes are allowed only under `Electron2D.StaticBody2D` in

@@ -21,6 +21,17 @@ Displays a temporary menu of command items.
 public class Electron2D.PopupMenu : Electron2D.Control
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: PopupMenu
+```
+
+Runtime command menu with text, icon, checkable and separator items, disabled state, popup rectangle, index/id activation signals and hide-after-activation behavior.
+
 #### Remarks
 
 `PopupMenu` stores labeled items, separators and checkable commands.

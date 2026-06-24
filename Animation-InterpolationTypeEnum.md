@@ -21,6 +21,17 @@ Describes how value tracks produce values between neighboring keys.
 public enum Electron2D.Animation.InterpolationTypeEnum : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Animation.InterpolationType
+```
+
+Nearest and linear interpolation modes for value tracks.
+
 #### Remarks
 
 Method tracks ignore this value because their keys represent discrete

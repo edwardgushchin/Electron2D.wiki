@@ -21,6 +21,17 @@ Identifies a requested screen orientation.
 public enum Electron2D.DisplayServer.ScreenOrientation : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: DisplayServer.ScreenOrientation
+```
+
+Orientation request values for landscape, portrait, reverse and sensor-driven modes.
+
 #### Remarks
 
 Sensor-based values are accepted and stored even when the current platform

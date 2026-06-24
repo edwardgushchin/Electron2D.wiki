@@ -21,6 +21,17 @@ Plays an `Electron2D.AudioStream` as a sound source in 2D space.
 public class Electron2D.AudioStreamPlayer2D : Electron2D.Node2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: AudioStreamPlayer2D
+```
+
+2D playback node with the shared playback API plus bus selection, distance attenuation and left/right panning.
+
 #### Remarks
 
 `Electron2D.AudioStreamPlayer2D` uses the node's `Electron2D.Node2D.GlobalPosition`

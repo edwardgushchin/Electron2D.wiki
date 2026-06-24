@@ -21,6 +21,17 @@ Identifies how collisions are classified during slide movement.
 public enum Electron2D.CharacterBody2D.MotionModeEnum : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: CharacterBody2D.MotionMode
+```
+
+Grounded and floating collision classification modes.
+
 #### Remarks
 
 The mode changes how `Electron2D.CharacterBody2D.MoveAndSlide` interprets collision

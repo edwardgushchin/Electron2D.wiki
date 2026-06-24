@@ -21,6 +21,17 @@ Represents the random number generator type.
 public class Electron2D.RandomNumberGenerator : Electron2D.RefCounted
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: RandomNumberGenerator
+```
+
+RNG baseline with seed/state replay, integer/float ranges and PCG32 sequence policy for 0.1.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

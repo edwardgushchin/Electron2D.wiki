@@ -21,6 +21,17 @@ Describes which scroll hint edges a `Electron2D.ScrollContainer` may expose.
 public enum Electron2D.ScrollHintMode : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: ScrollContainer.ScrollHintMode
+```
+
+Stored scroll hint policy values accepted by the preview scroll API.
+
 #### Remarks
 
 The 0.1.0 Preview stores the value for UI policy. Rendering of hint

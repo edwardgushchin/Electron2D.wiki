@@ -21,6 +21,17 @@ Represents the callable value type.
 public struct Electron2D.Callable : System.IEquatable<Electron2D.Callable>
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Callable
+```
+
+Target-method and C# action callable baseline for synchronous signal emission and deferred calls.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

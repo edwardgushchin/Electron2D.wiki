@@ -21,6 +21,17 @@ Arranges direct child controls in a single horizontal or vertical line.
 public class Electron2D.BoxContainer : Electron2D.Container
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: BoxContainer
+```
+
+Single-axis UI container with separation, alignment, expand/fill size flags and spacer creation.
+
 #### Remarks
 
 `BoxContainer` is the shared implementation behind

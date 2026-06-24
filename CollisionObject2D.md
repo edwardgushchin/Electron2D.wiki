@@ -21,6 +21,17 @@ Provides the Electron2D base node for 2D objects that own a physics server RID.
 public abstract class Electron2D.CollisionObject2D : Electron2D.Node2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: CollisionObject2D
+```
+
+Base collision object with GetRid(), collision layer/mask storage, RID lifecycle and transform sync.
+
 #### Remarks
 
 `CollisionObject2D` creates its RID when it enters a `Electron2D.SceneTree`

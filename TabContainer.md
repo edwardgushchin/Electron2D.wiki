@@ -21,6 +21,17 @@ Displays direct child controls as selectable tab pages.
 public class Electron2D.TabContainer : Electron2D.Container
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: TabContainer
+```
+
+Runtime tab container that treats direct child controls as tab pages, stores titles/icons/disabled/hidden state, switches by pointer input and emits tab_changed.
+
 #### Remarks
 
 `TabContainer` is a runtime UI container. Each direct child

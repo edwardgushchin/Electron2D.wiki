@@ -21,6 +21,17 @@ Calls a `Electron2D.Callable` when a tween sequence reaches this step.
 public sealed class Electron2D.CallbackTweener : Electron2D.Tweener
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: CallbackTweener
+```
+
+Tween step that invokes a Callable once when the sequence reaches it.
+
 #### Remarks
 
 The callback is invoked once per tween run. Calling `Electron2D.Tween.Stop`

@@ -21,6 +21,17 @@ Provides a rectangular UI control used as a simple visual panel.
 public class Electron2D.Panel : Electron2D.Control
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: Panel
+```
+
+Rectangular UI panel control with basic canvas drawing and inherited layout/input state.
+
 #### Remarks
 
 `Panel` submits one filled rectangle that matches `Electron2D.Control.Size`.

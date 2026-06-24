@@ -21,6 +21,17 @@ Describes how playback behaves when it reaches the end of the resource.
 public enum Electron2D.Animation.LoopModeEnum : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Animation.LoopMode
+```
+
+None and linear loop modes for resource animation playback.
+
 #### Remarks
 
 The loop mode is consumed by `Electron2D.AnimationPlayer`; the resource

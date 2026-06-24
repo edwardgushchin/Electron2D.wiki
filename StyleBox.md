@@ -21,6 +21,17 @@ Provides the base resource for drawing themed UI boxes.
 public class Electron2D.StyleBox : Electron2D.Resource
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: StyleBox
+```
+
+Base UI style-box resource with minimum-size margins and draw hooks for themed controls.
+
 #### Remarks
 
 `StyleBox` stores content margins and exposes a drawing hook used by

@@ -21,6 +21,17 @@ Describes which side of a `Electron2D.Control` moves when the control must grow 
 public enum Electron2D.GrowDirection : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: Control.GrowDirection
+```
+
+Grow direction values used when Control minimum size expands the requested rectangle.
+
 #### Remarks
 
 `Electron2D.Control.SetSize(Electron2D.Vector2)` and `Electron2D.Control.ResetSize` use this value when the requested size is smaller than `Electron2D.Control.GetCombinedMinimumSize`.

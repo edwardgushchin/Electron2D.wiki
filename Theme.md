@@ -21,6 +21,17 @@ Provides a reusable resource for styling UI controls.
 public class Electron2D.Theme : Electron2D.Resource
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: Theme
+```
+
+UI theme resource with colors, constants, fonts, font sizes, icons, style boxes, defaults, AOT-safe value serialization and branch lookup through Control.
+
 #### Remarks
 
 `Theme` stores typed UI items by item name and theme type. Controls

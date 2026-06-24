@@ -6,7 +6,7 @@
 
 Nodes, node paths, scene packing and scene traversal.
 
-This category currently contains `5` public types.
+This category currently contains `6` public types.
 
 | Type | Kind | Summary |
 | --- | --- | --- |
@@ -14,4 +14,5 @@ This category currently contains `5` public types.
 | [Node2D](Node2D) | class | Provides the Electron2D 2D transform node used by sprites and future 2D nodes. |
 | [NodePath](NodePath) | struct | Represents the node path value type. |
 | [PackedScene](PackedScene) | class | Represents the packed scene type. |
+| [ProcessMode](ProcessMode) | enum | Identifies how a `Electron2D.Node` participates in scene-tree callbacks while its `Electron2D.SceneTree` is paused. |
 | [SceneTree](SceneTree) | class | Represents the scene tree type. |

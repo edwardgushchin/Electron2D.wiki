@@ -22,6 +22,17 @@ and shown by editor tooling.
 public sealed class Electron2D.ExportAttribute : System.Attribute
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: ExportAttribute / [Export]
+```
+
+Marker attribute for script fields/properties included in explicit serialization and Inspector metadata.
+
 #### Remarks
 
 Use this attribute on ordinary C# script classes that inherit from

@@ -21,6 +21,17 @@ Identifies how tree item selection is interpreted.
 public enum Electron2D.Tree.SelectModeEnum : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: Tree.SelectMode
+```
+
+Single, row and multi-selection mode values for Tree.
+
 #### Remarks
 
 The preview stores all values and treats `Electron2D.Tree.SelectModeEnum.Row` like

@@ -21,6 +21,17 @@ Lists transition curves available to tween interpolation.
 public enum Electron2D.Tween.TransitionType : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Tween.TransitionType
+```
+
+Transition curve enum for linear and deterministic curved interpolation modes.
+
 #### Remarks
 
 A transition curve shapes normalized time before it is applied to the

@@ -21,6 +21,17 @@ Identifies the vertical alignment used by controls that draw text.
 public enum Electron2D.VerticalAlignment : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: VerticalAlignment
+```
+
+Vertical alignment values used by text controls.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

@@ -21,6 +21,17 @@ Displays a selectable flat list of text and optional icon items.
 public class Electron2D.ItemList : Electron2D.Control
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: ItemList
+```
+
+Flat selectable UI list with item text, optional icons, disabled/selectable flags, single/multi selection, pointer activation and selection signals.
+
 #### Remarks
 
 `ItemList` is a runtime UI control for menus, inspectors and debug

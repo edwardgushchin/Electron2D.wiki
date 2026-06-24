@@ -21,6 +21,17 @@ Provides a rectangle style box with a fill color and optional borders.
 public class Electron2D.StyleBoxFlat : Electron2D.StyleBox
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: StyleBoxFlat
+```
+
+Flat style-box resource with background color, border color and border-width drawing.
+
 #### Remarks
 
 `StyleBoxFlat` is the lightweight style resource used by the preview UI

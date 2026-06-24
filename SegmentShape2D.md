@@ -21,6 +21,17 @@ Provides a finite line segment 2D physics shape resource.
 public sealed class Electron2D.SegmentShape2D : Electron2D.Shape2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: SegmentShape2D
+```
+
+Segment shape resource with endpoint validation, RID creation and AOT-safe serialization metadata.
+
 #### Remarks
 
 Segment shapes are useful for simple static boundaries. A segment must use

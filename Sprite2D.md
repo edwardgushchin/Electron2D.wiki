@@ -21,6 +21,17 @@ Provides a node that submits a 2D texture for drawing.
 public class Electron2D.Sprite2D : Electron2D.Node2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Sprite2D
+```
+
+Texture, centered/offset drawing rect, region rect, flip flags, pixel opacity and internal submission baseline.
+
 #### Remarks
 
 `Electron2D.Sprite2D` displays the assigned `Electron2D.Texture2D` or a

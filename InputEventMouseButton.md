@@ -21,6 +21,17 @@ Represents a mouse button press, release, or wheel step.
 public class Electron2D.InputEventMouseButton : Electron2D.InputEventMouse
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: InputEventMouseButton
+```
+
+Mouse button down/up and wheel-as-button baseline.
+
 #### Remarks
 
 Wheel events use `Electron2D.InputEventMouseButton.ButtonIndex` values such as

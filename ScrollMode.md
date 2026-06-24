@@ -21,6 +21,17 @@ Describes how a `Electron2D.ScrollContainer` exposes scrolling on one axis.
 public enum Electron2D.ScrollMode : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: ScrollContainer.ScrollMode
+```
+
+Axis scroll policy values for disabled, auto and scrollbar presentation modes.
+
 #### Remarks
 
 The 0.1.0 Preview runtime uses these values for scroll offset policy. Visual

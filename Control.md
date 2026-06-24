@@ -21,6 +21,17 @@ Provides the Electron2D base node for 2D user interface controls.
 public class Electron2D.Control : Electron2D.CanvasItem
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: Control
+```
+
+UI base node with anchors, offsets, computed rect, minimum size, size flags, grow direction, clipping hit-test, theme inheritance, local theme overrides, high-DPI scaling, tooltip hooks, _GuiInput, MouseFilter, FocusMode, event acceptance and focus helpers.
+
 #### Remarks
 
 `Control` inherits from `Electron2D.CanvasItem` and adds a rectangular

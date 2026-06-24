@@ -21,6 +21,17 @@ Provides a capsule-shaped 2D physics resource.
 public sealed class Electron2D.CapsuleShape2D : Electron2D.Shape2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: CapsuleShape2D
+```
+
+Capsule shape resource with radius/height validation, RID creation and AOT-safe serialization metadata.
+
 #### Remarks
 
 The capsule is centered on the owning `Electron2D.CollisionShape2D`. Its

@@ -21,6 +21,17 @@ Provides a rectangular 2D physics shape resource.
 public sealed class Electron2D.RectangleShape2D : Electron2D.Shape2D
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: RectangleShape2D
+```
+
+Rectangle shape resource with size validation, RID creation and AOT-safe serialization metadata.
+
 #### Remarks
 
 The rectangle is centered on the owning `Electron2D.CollisionShape2D` and

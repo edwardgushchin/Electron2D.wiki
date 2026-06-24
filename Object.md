@@ -21,6 +21,17 @@ Represents the object type.
 public class Electron2D.Object
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Object
+```
+
+Instance id, Free(), CallDeferred(), IsQueuedForDeletion() and IsInstanceValid() baseline.
+
 #### Remarks
 
 This type is part of the Electron2D 0.1.0 Preview public API.

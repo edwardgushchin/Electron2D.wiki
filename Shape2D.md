@@ -21,6 +21,17 @@ Provides the Electron2D base resource for 2D physics shapes.
 public abstract class Electron2D.Shape2D : Electron2D.Resource
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Shape2D
+```
+
+Base shape resource for CollisionShape2D with lazy physics RID creation and cleanup.
+
 #### Remarks
 
 `Shape2D` owns an opaque physics server `Electron2D.Rid` lazily created

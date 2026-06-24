@@ -21,6 +21,17 @@ Describes the supported animation track kinds.
 public enum Electron2D.Animation.TrackTypeEnum : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Animation.TrackType
+```
+
+Value and method track kinds for the 0.1 animation baseline.
+
 #### Remarks
 
 The 0.1.0 Preview runtime intentionally keeps only the track kinds that

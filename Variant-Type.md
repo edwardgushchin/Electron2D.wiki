@@ -21,6 +21,17 @@ Identifies the type currently stored in a `Electron2D.Variant`.
 public enum Electron2D.Variant.Type : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: Variant.Type
+```
+
+Closed 0.1 Variant type enum; 3D, Signal and packed arrays are intentionally excluded for now.
+
 #### Remarks
 
 The list is closed for Electron2D 0.1.0 Preview. Values not listed here

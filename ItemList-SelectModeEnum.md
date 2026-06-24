@@ -21,6 +21,17 @@ Identifies how many items can be selected at the same time.
 public enum Electron2D.ItemList.SelectModeEnum : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Supported / Parity verified
+Out of profile: no
+Godot reference: ItemList.SelectMode
+```
+
+Single and multi-selection modes for ItemList.
+
 #### Remarks
 
 The value is read by user input and by `Electron2D.ItemList.Select(System.Int32,System.Boolean)`

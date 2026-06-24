@@ -21,6 +21,17 @@ Identifies the requested virtual keyboard layout.
 public enum Electron2D.DisplayServer.VirtualKeyboardType : System.IComparable, System.IConvertible, System.IFormattable, System.ISpanFormattable
 ```
 
+## Godot 4.7 C# profile compatibility
+
+```text
+Profile: Electron2D 0.1.0 2D
+Status: Partial / Not verified
+Out of profile: yes
+Godot reference: DisplayServer.VirtualKeyboardType
+```
+
+Virtual keyboard layout request values for text, multiline, numeric, phone, email, password and URL input.
+
 #### Remarks
 
 The platform backend may fall back to `Electron2D.DisplayServer.VirtualKeyboardType.Default` when a more
