@@ -34,7 +34,7 @@ public enum Electron2D.CollisionDisableMode
 ## Member Details
 
 <a id="member-37fa341ad882"></a>
-### KeepActive
+### `KeepActive`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.CollisionDisableMode KeepActive = 2
 Keep normal physics participation while process callbacks remain disabled.
 
 <a id="member-48122fecc56d"></a>
-### MakeStatic
+### `MakeStatic`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.CollisionDisableMode MakeStatic = 1
 Temporarily make bodies static; areas retain normal sensor participation.
 
 <a id="member-3af46b651c91"></a>
-### Remove
+### `Remove`
 
 Kind: `enumValue`
 

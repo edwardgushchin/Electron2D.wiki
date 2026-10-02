@@ -34,7 +34,7 @@ public enum Electron2D.KeyLocation
 ## Member Details
 
 <a id="member-52a2599ea5ba"></a>
-### Left
+### `Left`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.KeyLocation Left = 1
 The key is on the left side.
 
 <a id="member-1574fc091005"></a>
-### Right
+### `Right`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.KeyLocation Right = 2
 The key is on the right side.
 
 <a id="member-6dd37b8d9370"></a>
-### Unspecified
+### `Unspecified`
 
 Kind: `enumValue`
 

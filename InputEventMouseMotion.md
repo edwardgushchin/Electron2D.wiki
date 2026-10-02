@@ -47,7 +47,7 @@ public sealed class Electron2D.InputEventMouseMotion
 ## Member Details
 
 <a id="member-a5438b32f6cd"></a>
-### .ctor
+### `InputEventMouseMotion()`
 
 Kind: `constructor`
 
@@ -56,7 +56,7 @@ public InputEventMouseMotion()
 ```
 
 <a id="member-3508028d3167"></a>
-### Accumulate
+### `Accumulate(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -69,7 +69,7 @@ public override System.Boolean Accumulate(Electron2D.InputEvent withEvent)
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the complete accumulated state is assigned.
 
 <a id="member-782e86acf216"></a>
-### AsText
+### `AsText()`
 
 Kind: `method`
 
@@ -94,7 +94,7 @@ The source-format motion sentence with invariant position and velocity values.
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-516f9fa48a84"></a>
-### CopyEventStateTo
+### `CopyEventStateTo(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -103,7 +103,7 @@ protected override System.Void CopyEventStateTo(Electron2D.InputEvent target)
 ```
 
 <a id="member-3416c8193cdd"></a>
-### CreateEventInstance
+### `CreateEventInstance()`
 
 Kind: `method`
 
@@ -112,7 +112,7 @@ protected override Electron2D.InputEvent CreateEventInstance()
 ```
 
 <a id="member-57afec8e215c"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -121,7 +121,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-4bceb5d43e34"></a>
-### XformedBy
+### `XformedBy(Electron2D.Transform, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -134,7 +134,7 @@ public override Electron2D.InputEvent XformedBy(Electron2D.Transform transform, 
 - `T:System.ArgumentOutOfRangeException`: transform or localOffset is nonfinite, or transformed coordinates overflow; rejected before copying.
 
 <a id="member-26ee8fc7ccd9"></a>
-### PenInverted
+### `PenInverted`
 
 Kind: `property`
 
@@ -148,7 +148,7 @@ Gets or sets whether the eraser end of a stylus generated the event.
 
 #### Value
 
-by default.
+false by default.
 
 #### Exceptions
 
@@ -156,7 +156,7 @@ by default.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-deb11c13bb89"></a>
-### Pressure
+### `Pressure`
 
 Kind: `property`
 
@@ -178,7 +178,7 @@ The source pressure, normally from zero through one; arbitrary values are retain
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-5b73e5436a51"></a>
-### Relative
+### `Relative`
 
 Kind: `property`
 
@@ -200,7 +200,7 @@ The source content-scaled delta in pixels.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-c7abb449b09a"></a>
-### ScreenRelative
+### `ScreenRelative`
 
 Kind: `property`
 
@@ -222,7 +222,7 @@ The source delta in screen pixels that is not changed by Electron2D.InputEvent.X
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-f18d5e106844"></a>
-### ScreenVelocity
+### `ScreenVelocity`
 
 Kind: `property`
 
@@ -244,7 +244,7 @@ The source velocity in screen pixels per second that is not transformed.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-a84161f27978"></a>
-### Tilt
+### `Tilt`
 
 Kind: `property`
 
@@ -266,7 +266,7 @@ The source tilt components, normally from minus one through one; arbitrary value
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-cfd258ea6c0f"></a>
-### Velocity
+### `Velocity`
 
 Kind: `property`
 

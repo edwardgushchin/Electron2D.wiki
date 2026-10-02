@@ -91,7 +91,7 @@ A platform host submits events through Electron2D.Input.ParseInputEvent(Electron
 ## Member Details
 
 <a id="member-fbb6412137c4"></a>
-### JoyConnectionChanged
+### `JoyConnectionChanged`
 
 Kind: `event`
 
@@ -108,7 +108,7 @@ Occurs after a native controller connects or disconnects and its state is commit
 Raised synchronously on the display owner thread during event delivery.
 
 <a id="member-6c9e370a2795"></a>
-### ActionPress
+### `ActionPress(System.String, System.Single)`
 
 Kind: `method`
 
@@ -132,12 +132,12 @@ A zero-strength source is still pressed but contributes zero analog strength. Ca
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 - `T:System.ArgumentOutOfRangeException`: strength is NaN or infinite.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 
 <a id="member-019c2a017926"></a>
-### ActionRelease
+### `ActionRelease(System.String)`
 
 Kind: `method`
 
@@ -156,11 +156,11 @@ Releases the synthetic source of a registered action without producing an input 
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 
 <a id="member-a240cb305560"></a>
-### AddJoyMapping
+### `AddJoyMapping(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -188,7 +188,7 @@ The process-wide overlay applies through the native host; a false update flag le
 - `T:System.InvalidOperationException`: A live display is accessed off its owner thread.
 
 <a id="member-5f4c06d09334"></a>
-### FlushBufferedEvents
+### `FlushBufferedEvents()`
 
 Kind: `method`
 
@@ -205,7 +205,7 @@ Delivers any native pointer motion currently held by the display adapter.
 This is a no-op when no native host is active or its event batch has no pending motion.
 
 <a id="member-c69543f4f4ef"></a>
-### GetActionRawStrength
+### `GetActionRawStrength(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -229,11 +229,11 @@ The greatest matching raw strength from zero through one.
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 
 <a id="member-ec23da104c59"></a>
-### GetActionStrength
+### `GetActionStrength(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -257,11 +257,11 @@ The greatest matching strength from zero through one.
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 
 <a id="member-ce2d09f07e22"></a>
-### GetAxis
+### `GetAxis(System.String, System.String)`
 
 Kind: `method`
 
@@ -285,11 +285,11 @@ Positive strength minus negative strength, from minus one through one.
 #### Exceptions
 
 - `T:System.ArgumentException`: An action name is empty or whitespace.
-- `T:System.ArgumentNullException`: An action name is .
+- `T:System.ArgumentNullException`: An action name is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: An action is not registered.
 
 <a id="member-8d8da27cc462"></a>
-### GetConnectedJoypads
+### `GetConnectedJoypads()`
 
 Kind: `method`
 
@@ -306,7 +306,7 @@ Gets a sorted snapshot of connected native controller IDs.
 Caller-owned IDs, or an empty array when no native controller is connected.
 
 <a id="member-ff7154066422"></a>
-### GetCurrentCursorShape
+### `GetCurrentCursorShape()`
 
 Kind: `method`
 
@@ -327,7 +327,7 @@ The currently selected shape, including one selected directly through DisplaySer
 - `T:System.InvalidOperationException`: There is no active display.
 
 <a id="member-0d054c7c8a1b"></a>
-### GetJoyAxis
+### `GetJoyAxis(Electron2D.JoyAxis, System.Int32)`
 
 Kind: `method`
 
@@ -353,7 +353,7 @@ The last stored source value, or zero before the first event.
 - `T:System.ArgumentOutOfRangeException`: device is negative.
 
 <a id="member-b9a420b852e6"></a>
-### GetJoyGUID
+### `GetJoyGUID(System.Int32)`
 
 Kind: `method`
 
@@ -378,7 +378,7 @@ The hexadecimal GUID, or an empty string for an absent device.
 - `T:System.ArgumentOutOfRangeException`: The device ID is negative.
 
 <a id="member-ace59023965e"></a>
-### GetJoyInfo
+### `GetJoyInfo(System.Int32)`
 
 Kind: `method`
 
@@ -407,7 +407,7 @@ Information for the device, or null when absent.
 - `T:System.ArgumentOutOfRangeException`: The device ID is negative.
 
 <a id="member-b3bc5d314b39"></a>
-### GetJoyName
+### `GetJoyName(System.Int32)`
 
 Kind: `method`
 
@@ -432,7 +432,7 @@ The name, or an empty string for an absent device.
 - `T:System.ArgumentOutOfRangeException`: The device ID is negative.
 
 <a id="member-287614178c9e"></a>
-### GetJoyVibrationDuration
+### `GetJoyVibrationDuration(System.Int32)`
 
 Kind: `method`
 
@@ -457,7 +457,7 @@ The retained duration, or zero when none was made.
 - `T:System.ArgumentOutOfRangeException`: The device ID is negative.
 
 <a id="member-d9c9a8f56cac"></a>
-### GetJoyVibrationRemainingDuration
+### `GetJoyVibrationRemainingDuration(System.Int32)`
 
 Kind: `method`
 
@@ -482,7 +482,7 @@ Zero when the controller is absent, unsupported, stopped or expired.
 - `T:System.ArgumentOutOfRangeException`: The device ID is negative.
 
 <a id="member-6d9503f6ae06"></a>
-### GetJoyVibrationStrength
+### `GetJoyVibrationStrength(System.Int32)`
 
 Kind: `method`
 
@@ -507,7 +507,7 @@ The retained request, or zero when none was made.
 - `T:System.ArgumentOutOfRangeException`: The device ID is negative.
 
 <a id="member-035ee2ed72e1"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -520,7 +520,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 Appends read-only current-state descriptors.
 
 <a id="member-9db3273c0e9d"></a>
-### GetVector
+### `GetVector(System.String, System.String, System.String, System.String, System.Single)`
 
 Kind: `method`
 
@@ -547,12 +547,12 @@ A vector whose length does not exceed one.
 #### Exceptions
 
 - `T:System.ArgumentException`: An action name is empty or whitespace.
-- `T:System.ArgumentNullException`: An action name is .
+- `T:System.ArgumentNullException`: An action name is null.
 - `T:System.ArgumentOutOfRangeException`: deadzone is not minus one or a finite value from zero through one.
 - `T:System.Collections.Generic.KeyNotFoundException`: An action is not registered.
 
 <a id="member-a2afb77bd29b"></a>
-### HasJoyLight
+### `HasJoyLight(System.Int32)`
 
 Kind: `method`
 
@@ -577,7 +577,7 @@ True when the native backend reports LED support.
 - `T:System.ArgumentOutOfRangeException`: The device ID is negative.
 
 <a id="member-62cff3bc70bb"></a>
-### HasJoyVibration
+### `HasJoyVibration(System.Int32)`
 
 Kind: `method`
 
@@ -602,7 +602,7 @@ True when the native backend reports rumble support.
 - `T:System.ArgumentOutOfRangeException`: The device ID is negative.
 
 <a id="member-f5b935f16013"></a>
-### IsActionJustPressed
+### `IsActionJustPressed(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -616,7 +616,7 @@ Gets whether an action transitioned from released to pressed since the current c
 
 #### Returns
 
-during the current process and physics transition windows.
+true during the current process and physics transition windows.
 
 #### Parameters
 
@@ -626,11 +626,11 @@ during the current process and physics transition windows.
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 
 <a id="member-6dec3af2af91"></a>
-### IsActionJustPressedByEvent
+### `IsActionJustPressedByEvent(System.String, Electron2D.InputEvent, System.Boolean)`
 
 Kind: `method`
 
@@ -644,7 +644,7 @@ Gets whether a specific event caused the action's current just-pressed transitio
 
 #### Returns
 
-when the current transition was caused by event.
+true when the current transition was caused by event.
 
 #### Parameters
 
@@ -655,12 +655,12 @@ when the current transition was caused by event.
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action or event is .
+- `T:System.ArgumentNullException`: action or event is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 - `T:System.ObjectDisposedException`: event is disposing or disposed.
 
 <a id="member-7d27007ee4d0"></a>
-### IsActionJustReleased
+### `IsActionJustReleased(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -674,7 +674,7 @@ Gets whether an action transitioned from pressed to released since the current c
 
 #### Returns
 
-during the current process and physics transition windows.
+true during the current process and physics transition windows.
 
 #### Parameters
 
@@ -684,11 +684,11 @@ during the current process and physics transition windows.
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 
 <a id="member-38c995381206"></a>
-### IsActionJustReleasedByEvent
+### `IsActionJustReleasedByEvent(System.String, Electron2D.InputEvent, System.Boolean)`
 
 Kind: `method`
 
@@ -702,7 +702,7 @@ Gets whether a specific event caused the action's current just-released transiti
 
 #### Returns
 
-when the current transition was caused by event.
+true when the current transition was caused by event.
 
 #### Parameters
 
@@ -713,12 +713,12 @@ when the current transition was caused by event.
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action or event is .
+- `T:System.ArgumentNullException`: action or event is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 - `T:System.ObjectDisposedException`: event is disposing or disposed.
 
 <a id="member-3f595d166fcf"></a>
-### IsActionPressed
+### `IsActionPressed(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -732,7 +732,7 @@ Gets whether an action is currently pressed.
 
 #### Returns
 
-when at least one matching source is pressed.
+true when at least one matching source is pressed.
 
 #### Parameters
 
@@ -742,11 +742,11 @@ when at least one matching source is pressed.
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 
 <a id="member-93362137f74d"></a>
-### IsAnythingPressed
+### `IsAnythingPressed()`
 
 Kind: `method`
 
@@ -760,10 +760,10 @@ Gets whether any key, mouse button, controller button, or action is currently pr
 
 #### Returns
 
-when at least one tracked input is pressed.
+true when at least one tracked input is pressed.
 
 <a id="member-722ffcbc2b40"></a>
-### IsJoyButtonPressed
+### `IsJoyButtonPressed(Electron2D.JoyButton, System.Int32)`
 
 Kind: `method`
 
@@ -777,7 +777,7 @@ Gets whether a controller button is currently held.
 
 #### Returns
 
-when held.
+true when held.
 
 #### Parameters
 
@@ -789,7 +789,7 @@ when held.
 - `T:System.ArgumentOutOfRangeException`: device is negative.
 
 <a id="member-34318f8cc05c"></a>
-### IsJoyKnown
+### `IsJoyKnown(System.Int32)`
 
 Kind: `method`
 
@@ -814,7 +814,7 @@ True for a mapped native controller.
 - `T:System.ArgumentOutOfRangeException`: The device ID is negative.
 
 <a id="member-195cf8ce980a"></a>
-### IsJoyVibrating
+### `IsJoyVibrating(System.Int32)`
 
 Kind: `method`
 
@@ -839,7 +839,7 @@ True while a supported device's effect is active.
 - `T:System.ArgumentOutOfRangeException`: The device ID is negative.
 
 <a id="member-1e9f44bb759d"></a>
-### IsKeyLabelPressed
+### `IsKeyLabelPressed(Electron2D.Key)`
 
 Kind: `method`
 
@@ -853,14 +853,14 @@ Gets whether a localized key label is currently held.
 
 #### Returns
 
-when held.
+true when held.
 
 #### Parameters
 
 - `keycode`: A non-modifier key label.
 
 <a id="member-cf6cc504b686"></a>
-### IsKeyPressed
+### `IsKeyPressed(Electron2D.Key)`
 
 Kind: `method`
 
@@ -874,14 +874,14 @@ Gets whether a logical key is currently held.
 
 #### Returns
 
-when held.
+true when held.
 
 #### Parameters
 
 - `keycode`: A non-modifier logical key code.
 
 <a id="member-2d540327a7ab"></a>
-### IsMouseButtonPressed
+### `IsMouseButtonPressed(Electron2D.MouseButton)`
 
 Kind: `method`
 
@@ -895,11 +895,11 @@ Gets whether a non-wheel mouse button is currently held.
 
 #### Remarks
 
-Wheel directions are transient events and always return .
+Wheel directions are transient events and always return false.
 
 #### Returns
 
-when the button is held.
+true when the button is held.
 
 #### Parameters
 
@@ -910,7 +910,7 @@ when the button is held.
 - `T:System.ArgumentOutOfRangeException`: button is not defined.
 
 <a id="member-77d02e21b03d"></a>
-### IsPhysicalKeyPressed
+### `IsPhysicalKeyPressed(Electron2D.Key)`
 
 Kind: `method`
 
@@ -924,14 +924,14 @@ Gets whether a physical key position is currently held.
 
 #### Returns
 
-when held.
+true when held.
 
 #### Parameters
 
 - `keycode`: A non-modifier physical key code.
 
 <a id="member-93a961b25a7c"></a>
-### ParseInputEvent
+### `ParseInputEvent(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -953,14 +953,14 @@ Mapping and state changes are committed before callbacks. Optional pointer emula
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: event is .
+- `T:System.ArgumentNullException`: event is null.
 - `T:System.InvalidOperationException`: Parsing is re-entered, an active loop is called off its owner thread or during another callback, or a direct action event cannot obtain a valid source index.
 - `T:System.Collections.Generic.KeyNotFoundException`: An Electron2D.InputEventAction names an unregistered action.
 - `T:System.ObjectDisposedException`: event or a matched binding is disposing or disposed.
 - `T:System.AggregateException`: One or more scene input callbacks throw after state is committed.
 
 <a id="member-ecf90d860fac"></a>
-### ReleasePressedEvents
+### `ReleasePressedEvents()`
 
 Kind: `method`
 
@@ -977,7 +977,7 @@ Releases every tracked key, mouse button, controller button, axis, and action so
 Actions that were pressed receive a just-released transition in both callback lanes. This method does not emit events or route callbacks and does not alter Electron2D.InputMap.
 
 <a id="member-e85902e2692e"></a>
-### RemoveJoyMapping
+### `RemoveJoyMapping(System.String)`
 
 Kind: `method`
 
@@ -1003,7 +1003,7 @@ Removal also suppresses the built-in mapping for this GUID in the current proces
 - `T:System.InvalidOperationException`: A live display is accessed off its owner thread.
 
 <a id="member-18a803688f47"></a>
-### SetCustomMouseCursor
+### `SetCustomMouseCursor(Electron2D.Resource, Electron2D.Input.CursorShape, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1026,7 +1026,7 @@ The display copies the pixels before return. A later edit of the source requires
 - `hotspot`: The active pixel position in the source image.
 
 <a id="member-5ab08709a3eb"></a>
-### SetDefaultCursorShape
+### `SetDefaultCursorShape(Electron2D.Input.CursorShape)`
 
 Kind: `method`
 
@@ -1052,7 +1052,7 @@ A hovered Control can override this default. The active scene's cursor is refres
 - `T:System.InvalidOperationException`: There is no active display or the native change fails.
 
 <a id="member-238e747b41b6"></a>
-### SetJoyLight
+### `SetJoyLight(System.Int32, Electron2D.Color)`
 
 Kind: `method`
 
@@ -1076,7 +1076,7 @@ Sets a connected controller's LED when its hardware supports it.
 - `T:System.InvalidOperationException`: A live display is accessed off its owner thread.
 
 <a id="member-4e204f3c569d"></a>
-### ShouldIgnoreDevice
+### `ShouldIgnoreDevice(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -1098,7 +1098,7 @@ True for a pair in SDL_GAMECONTROLLER_IGNORE_DEVICES at input initialization.
 - `productID`: USB product identifier.
 
 <a id="member-1b100f63c30d"></a>
-### StartJoyVibration
+### `StartJoyVibration(System.Int32, System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -1123,7 +1123,7 @@ Starts a controller rumble effect with independent weak and strong motors.
 - `T:System.InvalidOperationException`: A live display is accessed off its owner thread.
 
 <a id="member-12055c05e60f"></a>
-### StopJoyVibration
+### `StopJoyVibration(System.Int32)`
 
 Kind: `method`
 
@@ -1145,7 +1145,7 @@ Stops the controller's current rumble effect.
 - `T:System.InvalidOperationException`: A live display is accessed off its owner thread.
 
 <a id="member-3749003bfffd"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 
@@ -1162,7 +1162,7 @@ The process-wide input service cannot be disposed.
 - `T:System.InvalidOperationException`: Always thrown because the singleton has process lifetime.
 
 <a id="member-00e1226d09c0"></a>
-### WarpMouse
+### `WarpMouse(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1185,7 +1185,7 @@ Requests pointer movement to a client-area position on backends that support war
 - `T:System.NotSupportedException`: The display backend does not support pointer warping.
 
 <a id="member-7cf9dc0c430f"></a>
-### EmulateMouseFromTouch
+### `EmulateMouseFromTouch`
 
 Kind: `property`
 
@@ -1203,10 +1203,10 @@ Generated mouse events use Electron2D.InputEvent.DeviceIdEmulation and update mo
 
 #### Value
 
-by default.
+true by default.
 
 <a id="member-a95471f94f61"></a>
-### EmulateTouchFromMouse
+### `EmulateTouchFromMouse`
 
 Kind: `property`
 
@@ -1224,10 +1224,10 @@ Generated touch events use index zero and Electron2D.InputEvent.DeviceIdEmulatio
 
 #### Value
 
-by default.
+false by default.
 
 <a id="member-be4009a5613b"></a>
-### IgnoreJoypadOnUnfocusedApplication
+### `IgnoreJoypadOnUnfocusedApplication`
 
 Kind: `property`
 
@@ -1252,7 +1252,7 @@ False by default.
 - `T:System.InvalidOperationException`: The active display policy is changed off its owner thread.
 
 <a id="member-84113cdc48c1"></a>
-### Instance
+### `Instance`
 
 Kind: `property`
 
@@ -1269,7 +1269,7 @@ Gets the process-wide input service.
 The same non-disposable instance for the lifetime of the process.
 
 <a id="member-ab4a2eac00e1"></a>
-### LastMouseScreenVelocity
+### `LastMouseScreenVelocity`
 
 Kind: `property`
 
@@ -1286,7 +1286,7 @@ Gets the most recently submitted screen-space mouse velocity.
 A thread-safe snapshot in unscaled screen pixels per second.
 
 <a id="member-670d536265ab"></a>
-### LastMouseVelocity
+### `LastMouseVelocity`
 
 Kind: `property`
 
@@ -1303,7 +1303,7 @@ Gets the most recently submitted local mouse velocity.
 A thread-safe snapshot in content-scaled pixels per second.
 
 <a id="member-f8358030d4a5"></a>
-### MouseButtonMask
+### `MouseButtonMask`
 
 Kind: `property`
 
@@ -1320,7 +1320,7 @@ Gets the non-wheel mouse buttons currently held.
 A thread-safe snapshot of the current button mask.
 
 <a id="member-36b87fda50cf"></a>
-### MouseMode
+### `MouseMode`
 
 Kind: `property`
 
@@ -1341,7 +1341,7 @@ The setter applies immediately to the active display and retains the previous mo
 - `T:System.InvalidOperationException`: There is no active display or the native change fails.
 
 <a id="member-51bcc31d23ff"></a>
-### UseAccumulatedInput
+### `UseAccumulatedInput`
 
 Kind: `property`
 
@@ -1359,4 +1359,4 @@ Changes take effect on the next native event. Keyboard, button, and touch events
 
 #### Value
 
-by default; the setting has no effect without a native host.
+true by default; the setting has no effect without a native host.

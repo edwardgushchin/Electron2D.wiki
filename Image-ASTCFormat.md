@@ -33,7 +33,7 @@ public enum Electron2D.Image.ASTCFormat
 ## Member Details
 
 <a id="member-003d86b38a2d"></a>
-### Format4X4
+### `Format4X4`
 
 Kind: `enumValue`
 
@@ -46,7 +46,7 @@ public const Electron2D.Image.ASTCFormat Format4X4 = 0
 Uses 4-by-4 pixel blocks for higher quality and larger storage.
 
 <a id="member-9523458522ca"></a>
-### Format8X8
+### `Format8X8`
 
 Kind: `enumValue`
 

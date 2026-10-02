@@ -43,7 +43,7 @@ public struct Electron2D.ImageMetrics
 ## Member Details
 
 <a id="member-75c65a8aacf6"></a>
-### .ctor
+### `ImageMetrics(System.Double, System.Double, System.Double, System.Double, System.Double)`
 
 Kind: `constructor`
 
@@ -64,7 +64,7 @@ Initializes a complete image-metrics value.
 - `peakSignalToNoiseRatio`: The peak signal-to-noise ratio in decibels, capped at 500.
 
 <a id="member-c6fc094459c0"></a>
-### Equals
+### `Equals(Electron2D.ImageMetrics)`
 
 Kind: `method`
 
@@ -73,7 +73,7 @@ public virtual System.Boolean Equals(Electron2D.ImageMetrics other)
 ```
 
 <a id="member-264758a39795"></a>
-### Equals
+### `Equals(System.Object)`
 
 Kind: `method`
 
@@ -82,7 +82,7 @@ public override System.Boolean Equals(System.Object obj)
 ```
 
 <a id="member-40f5b7e41e25"></a>
-### GetHashCode
+### `GetHashCode()`
 
 Kind: `method`
 
@@ -91,7 +91,7 @@ public override System.Int32 GetHashCode()
 ```
 
 <a id="member-72d6905a3fea"></a>
-### ToString
+### `ToString()`
 
 Kind: `method`
 
@@ -100,7 +100,7 @@ public override System.String ToString()
 ```
 
 <a id="member-cd11e889331f"></a>
-### op_Equality
+### `op_Equality(Electron2D.ImageMetrics, Electron2D.ImageMetrics)`
 
 Kind: `operator`
 
@@ -109,7 +109,7 @@ public static System.Boolean op_Equality(Electron2D.ImageMetrics left, Electron2
 ```
 
 <a id="member-edd3f71bfb2e"></a>
-### op_Inequality
+### `op_Inequality(Electron2D.ImageMetrics, Electron2D.ImageMetrics)`
 
 Kind: `operator`
 
@@ -118,7 +118,7 @@ public static System.Boolean op_Inequality(Electron2D.ImageMetrics left, Electro
 ```
 
 <a id="member-54e68058ce91"></a>
-### Maximum
+### `Maximum`
 
 Kind: `property`
 
@@ -135,7 +135,7 @@ Gets the largest observed absolute 8-bit component error.
 A value from zero through 255.
 
 <a id="member-350100044231"></a>
-### Mean
+### `Mean`
 
 Kind: `property`
 
@@ -152,7 +152,7 @@ Gets the mean absolute 8-bit component error.
 A value from zero through 255.
 
 <a id="member-4eaba3a4ca54"></a>
-### MeanSquared
+### `MeanSquared`
 
 Kind: `property`
 
@@ -169,7 +169,7 @@ Gets the mean squared 8-bit component error.
 A value from zero through 65025.
 
 <a id="member-bfab3e81ac35"></a>
-### PeakSignalToNoiseRatio
+### `PeakSignalToNoiseRatio`
 
 Kind: `property`
 
@@ -186,7 +186,7 @@ Gets the peak signal-to-noise ratio in decibels.
 A value from zero through 500; identical images report 500.
 
 <a id="member-4340a2948a79"></a>
-### RootMeanSquared
+### `RootMeanSquared`
 
 Kind: `property`
 

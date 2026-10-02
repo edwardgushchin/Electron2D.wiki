@@ -41,7 +41,7 @@ public sealed class Electron2D.PhysicsTestMotionParameters2D
 ## Member Details
 
 <a id="member-416604bcdd36"></a>
-### .ctor
+### `PhysicsTestMotionParameters2D()`
 
 Kind: `constructor`
 
@@ -54,7 +54,7 @@ public PhysicsTestMotionParameters2D()
 Creates identity-pose, zero-motion parameters with a 0.08-unit recovery margin.
 
 <a id="member-19b85f3b0c52"></a>
-### CollideSeparationRay
+### `CollideSeparationRay`
 
 Kind: `property`
 
@@ -71,7 +71,7 @@ Gets or sets whether non-sliding separation rays can stop the requested motion.
 False by default; ray recovery always remains enabled.
 
 <a id="member-7322794fed07"></a>
-### ExcludeBodies
+### `ExcludeBodies`
 
 Kind: `property`
 
@@ -88,7 +88,7 @@ Gets or sets copied body RID exclusions.
 Empty by default.
 
 <a id="member-58e13ac4c469"></a>
-### ExcludeObjects
+### `ExcludeObjects`
 
 Kind: `property`
 
@@ -105,7 +105,7 @@ Gets or sets copied scene object instance-ID exclusions.
 Empty by default. Server-only bodies have no instance ID.
 
 <a id="member-ef7072ad80c0"></a>
-### From
+### `From`
 
 Kind: `property`
 
@@ -122,7 +122,7 @@ Gets or sets the finite unit-scale global pose at which testing begins.
 Identity by default.
 
 <a id="member-cbd37b973165"></a>
-### Margin
+### `Margin`
 
 Kind: `property`
 
@@ -139,7 +139,7 @@ Gets or sets the nonnegative finite recovery margin in scene units.
 0.08 by default.
 
 <a id="member-324fff21c837"></a>
-### Motion
+### `Motion`
 
 Kind: `property`
 
@@ -156,7 +156,7 @@ Gets or sets the finite global displacement to test.
 Zero by default.
 
 <a id="member-75aaaaf330d2"></a>
-### RecoveryAsCollision
+### `RecoveryAsCollision`
 
 Kind: `property`
 

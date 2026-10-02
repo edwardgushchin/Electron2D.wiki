@@ -37,7 +37,7 @@ Reuse one instance for each logical setting. Names are case-sensitive paths such
 ## Member Details
 
 <a id="member-1eb5cc53f425"></a>
-### .ctor
+### `ProjectSetting<T>(System.String, T, Func<T, System.Boolean>)`
 
 Kind: `constructor`
 
@@ -46,7 +46,7 @@ public ProjectSetting`1(System.String name, T defaultValue, Func<T, System.Boole
 ```
 
 <a id="member-b5023acaf9f0"></a>
-### DefaultValue
+### `DefaultValue`
 
 Kind: `property`
 
@@ -63,7 +63,7 @@ Gets an independent copy of the default value.
 The value supplied during construction, deserialized as a new snapshot.
 
 <a id="member-b0a91ffe6cce"></a>
-### Name
+### `Name`
 
 Kind: `property`
 
@@ -80,7 +80,7 @@ Gets the full setting path.
 A case-sensitive category path containing at least one slash.
 
 <a id="member-00a6a6d9b608"></a>
-### ValueType
+### `ValueType`
 
 Kind: `property`
 
@@ -94,4 +94,4 @@ Gets the declared value type.
 
 #### Value
 
-.
+T.

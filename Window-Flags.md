@@ -49,7 +49,7 @@ Only ResizeDisabled, Borderless, AlwaysOnTop and NoFocus have executable integra
 ## Member Details
 
 <a id="member-7f8da325eb12"></a>
-### AlwaysOnTop
+### `AlwaysOnTop`
 
 Kind: `enumValue`
 
@@ -62,7 +62,7 @@ public const Electron2D.Window.Flags AlwaysOnTop = 2
 Requests placement above ordinary windows; unavailable for a Wayland top-level.
 
 <a id="member-86bb5051db9b"></a>
-### Borderless
+### `Borderless`
 
 Kind: `enumValue`
 
@@ -75,7 +75,7 @@ public const Electron2D.Window.Flags Borderless = 1
 Removes native borders and the title bar.
 
 <a id="member-ae8b2892b91d"></a>
-### ExcludeFromCapture
+### `ExcludeFromCapture`
 
 Kind: `enumValue`
 
@@ -88,7 +88,7 @@ public const Electron2D.Window.Flags ExcludeFromCapture = 9
 Requires native capture-policy integration.
 
 <a id="member-1c941d5e004d"></a>
-### ExtendToTitle
+### `ExtendToTitle`
 
 Kind: `enumValue`
 
@@ -101,7 +101,7 @@ public const Electron2D.Window.Flags ExtendToTitle = 6
 Requires drawing under an integrated native title bar.
 
 <a id="member-fc1e3676f623"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -114,7 +114,7 @@ public const Electron2D.Window.Flags Max = 13
 The number of defined policy identifiers; not a selectable flag.
 
 <a id="member-18beba48b45c"></a>
-### MaximizeDisabled
+### `MaximizeDisabled`
 
 Kind: `enumValue`
 
@@ -127,7 +127,7 @@ public const Electron2D.Window.Flags MaximizeDisabled = 12
 Requires native maximization-control integration.
 
 <a id="member-2af88dd48e28"></a>
-### MinimizeDisabled
+### `MinimizeDisabled`
 
 Kind: `enumValue`
 
@@ -140,7 +140,7 @@ public const Electron2D.Window.Flags MinimizeDisabled = 11
 Requires native minimization-control integration.
 
 <a id="member-d75b0448ed0a"></a>
-### MousePassthrough
+### `MousePassthrough`
 
 Kind: `enumValue`
 
@@ -153,7 +153,7 @@ public const Electron2D.Window.Flags MousePassthrough = 7
 Requires native pointer hit-test integration.
 
 <a id="member-e49b27653986"></a>
-### NoFocus
+### `NoFocus`
 
 Kind: `enumValue`
 
@@ -166,7 +166,7 @@ public const Electron2D.Window.Flags NoFocus = 4
 Prevents keyboard focus; unavailable for a Wayland top-level.
 
 <a id="member-c563a0c6f220"></a>
-### Popup
+### `Popup`
 
 Kind: `enumValue`
 
@@ -179,7 +179,7 @@ public const Electron2D.Window.Flags Popup = 5
 Requires transient popup ownership.
 
 <a id="member-593f87a58743"></a>
-### PopupWmHint
+### `PopupWmHint`
 
 Kind: `enumValue`
 
@@ -192,7 +192,7 @@ public const Electron2D.Window.Flags PopupWmHint = 10
 Requires native popup window-manager hints.
 
 <a id="member-284cbf9e718c"></a>
-### ResizeDisabled
+### `ResizeDisabled`
 
 Kind: `enumValue`
 
@@ -205,7 +205,7 @@ public const Electron2D.Window.Flags ResizeDisabled = 0
 Prevents resizing by dragging native borders.
 
 <a id="member-68c4a35c61a6"></a>
-### SharpCorners
+### `SharpCorners`
 
 Kind: `enumValue`
 
@@ -218,7 +218,7 @@ public const Electron2D.Window.Flags SharpCorners = 8
 Requires native corner-style integration.
 
 <a id="member-3a8dc99cfe78"></a>
-### Transparent
+### `Transparent`
 
 Kind: `enumValue`
 

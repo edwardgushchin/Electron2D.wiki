@@ -66,7 +66,7 @@ Call Electron2D.AStarGrid.Update after changing grid geometry. Calls are not syn
 ## Member Details
 
 <a id="member-5a32d5b66727"></a>
-### .ctor
+### `AStarGrid()`
 
 Kind: `constructor`
 
@@ -79,7 +79,7 @@ public AStarGrid()
 Creates an empty grid with unit square cells.
 
 <a id="member-3587e5ffeab4"></a>
-### Clear
+### `Clear()`
 
 Kind: `method`
 
@@ -92,7 +92,7 @@ public System.Void Clear()
 Clears grid points and resets the region to zero; the current dirty flag remains.
 
 <a id="member-76a2bf75952d"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -101,7 +101,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-4c599296abf5"></a>
-### FillSolidRegion
+### `FillSolidRegion(Electron2D.Rect2i, System.Boolean)`
 
 Kind: `method`
 
@@ -114,7 +114,7 @@ public System.Void FillSolidRegion(Electron2D.Rect2i region, System.Boolean soli
 Fills the intersection of an integer region and the grid with one solid flag.
 
 <a id="member-69219c46df36"></a>
-### FillWeightScaleRegion
+### `FillWeightScaleRegion(Electron2D.Rect2i, System.Single)`
 
 Kind: `method`
 
@@ -127,7 +127,7 @@ public System.Void FillWeightScaleRegion(Electron2D.Rect2i region, System.Single
 Fills the intersection of an integer region and the grid with one entry weight.
 
 <a id="member-7053d4db6c26"></a>
-### GetIDPath
+### `GetIDPath(Electron2D.Vector2i, Electron2D.Vector2i, System.Boolean)`
 
 Kind: `method`
 
@@ -140,7 +140,7 @@ public Electron2D.Vector2i[] GetIDPath(Electron2D.Vector2i fromID, Electron2D.Ve
 Gets the full or closest-reached partial path of cell IDs.
 
 <a id="member-491ca7fe3972"></a>
-### GetPointDataInRegion
+### `GetPointDataInRegion(Electron2D.Rect2i)`
 
 Kind: `method`
 
@@ -153,7 +153,7 @@ public System.ValueTuple<Electron2D.Vector2i, Electron2D.Vector2, System.Boolean
 Gets caller-owned typed snapshots for cells in an intersecting region, in row-major order.
 
 <a id="member-baaa2f0f425b"></a>
-### GetPointPath
+### `GetPointPath(Electron2D.Vector2i, Electron2D.Vector2i, System.Boolean)`
 
 Kind: `method`
 
@@ -166,7 +166,7 @@ public Electron2D.Vector2[] GetPointPath(Electron2D.Vector2i fromID, Electron2D.
 Gets the full or closest-reached partial path of current cell positions.
 
 <a id="member-2321d3b38ef5"></a>
-### GetPointPosition
+### `GetPointPosition(Electron2D.Vector2i)`
 
 Kind: `method`
 
@@ -179,7 +179,7 @@ public Electron2D.Vector2 GetPointPosition(Electron2D.Vector2i id)
 Gets the world position of an initialized cell.
 
 <a id="member-6a6ea5d8241e"></a>
-### GetPointWeightScale
+### `GetPointWeightScale(Electron2D.Vector2i)`
 
 Kind: `method`
 
@@ -192,7 +192,7 @@ public System.Single GetPointWeightScale(Electron2D.Vector2i id)
 Gets a cell's entry-cost multiplier.
 
 <a id="member-5fc52b2ebda0"></a>
-### IsDirty
+### `IsDirty()`
 
 Kind: `method`
 
@@ -205,7 +205,7 @@ public System.Boolean IsDirty()
 Reports whether changed geometry requires Electron2D.AStarGrid.Update.
 
 <a id="member-9e8370d3ce6f"></a>
-### IsInBounds
+### `IsInBounds(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -218,7 +218,7 @@ public System.Boolean IsInBounds(System.Int32 x, System.Int32 y)
 Tests whether integer coordinates belong to Electron2D.AStarGrid.Region.
 
 <a id="member-6b3fa74e26fc"></a>
-### IsInBoundsV
+### `IsInBoundsV(Electron2D.Vector2i)`
 
 Kind: `method`
 
@@ -231,7 +231,7 @@ public System.Boolean IsInBoundsV(Electron2D.Vector2i id)
 Tests whether a point ID belongs to Electron2D.AStarGrid.Region.
 
 <a id="member-d9474cf12391"></a>
-### IsPointSolid
+### `IsPointSolid(Electron2D.Vector2i)`
 
 Kind: `method`
 
@@ -244,7 +244,7 @@ public System.Boolean IsPointSolid(Electron2D.Vector2i id)
 Reports whether an initialized cell is disabled for pathfinding.
 
 <a id="member-c516e20900fb"></a>
-### OnComputeCost
+### `OnComputeCost(Electron2D.Vector2i, Electron2D.Vector2i)`
 
 Kind: `method`
 
@@ -257,7 +257,7 @@ protected virtual System.Single OnComputeCost(Electron2D.Vector2i fromID, Electr
 Computes the unweighted cost between a current point and a neighbor or jump point.
 
 <a id="member-36515446d1d5"></a>
-### OnEstimateCost
+### `OnEstimateCost(Electron2D.Vector2i, Electron2D.Vector2i)`
 
 Kind: `method`
 
@@ -270,7 +270,7 @@ protected virtual System.Single OnEstimateCost(Electron2D.Vector2i fromID, Elect
 Estimates the remaining cost between a current point and the requested target.
 
 <a id="member-b6655cfd530f"></a>
-### SetPointSolid
+### `SetPointSolid(Electron2D.Vector2i, System.Boolean)`
 
 Kind: `method`
 
@@ -283,7 +283,7 @@ public System.Void SetPointSolid(Electron2D.Vector2i id, System.Boolean solid = 
 Disables or enables an initialized cell for pathfinding.
 
 <a id="member-77e5b4b03ba2"></a>
-### SetPointWeightScale
+### `SetPointWeightScale(Electron2D.Vector2i, System.Single)`
 
 Kind: `method`
 
@@ -296,7 +296,7 @@ public System.Void SetPointWeightScale(Electron2D.Vector2i id, System.Single wei
 Sets a finite nonnegative cost multiplier paid when entering a cell.
 
 <a id="member-824e12bfeb30"></a>
-### Update
+### `Update()`
 
 Kind: `method`
 
@@ -309,7 +309,7 @@ public System.Void Update()
 Rebuilds the grid from its current geometry and resets all point flags and weights.
 
 <a id="member-743c5224905d"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 
@@ -318,7 +318,7 @@ protected override System.Void ValidateDisposal()
 ```
 
 <a id="member-068f53712845"></a>
-### CellSize
+### `CellSize`
 
 Kind: `property`
 
@@ -331,7 +331,7 @@ public Electron2D.Vector2 CellSize { get; set; }
 Gets or sets finite cell dimensions. A change needs Electron2D.AStarGrid.Update.
 
 <a id="member-c401770f6b60"></a>
-### DefaultComputeHeuristic
+### `DefaultComputeHeuristic`
 
 Kind: `property`
 
@@ -344,7 +344,7 @@ public Electron2D.AStarGrid.Heuristic DefaultComputeHeuristic { get; set; }
 Gets or sets the default edge-cost heuristic.
 
 <a id="member-2930f125cfb0"></a>
-### DefaultEstimateHeuristic
+### `DefaultEstimateHeuristic`
 
 Kind: `property`
 
@@ -357,7 +357,7 @@ public Electron2D.AStarGrid.Heuristic DefaultEstimateHeuristic { get; set; }
 Gets or sets the default remaining-cost heuristic.
 
 <a id="member-fe50ba594e59"></a>
-### Diagonals
+### `Diagonals`
 
 Kind: `property`
 
@@ -370,7 +370,7 @@ public Electron2D.AStarGrid.DiagonalMode Diagonals { get; set; }
 Gets or sets diagonal-neighbor eligibility.
 
 <a id="member-4a43dee05d02"></a>
-### JumpingEnabled
+### `JumpingEnabled`
 
 Kind: `property`
 
@@ -387,7 +387,7 @@ Gets or sets whether jump-point search skips intermediate cells.
 Jumping ignores per-cell weights, matching its source search contract.
 
 <a id="member-868c4aa352fb"></a>
-### Offset
+### `Offset`
 
 Kind: `property`
 
@@ -400,7 +400,7 @@ public Electron2D.Vector2 Offset { get; set; }
 Gets or sets the finite world-space offset. A change needs Electron2D.AStarGrid.Update.
 
 <a id="member-c15ce67153c0"></a>
-### Region
+### `Region`
 
 Kind: `property`
 
@@ -413,7 +413,7 @@ public Electron2D.Rect2i Region { get; set; }
 Gets or sets the integer grid bounds. Geometry changes need Electron2D.AStarGrid.Update.
 
 <a id="member-d26cf2247caa"></a>
-### Shape
+### `Shape`
 
 Kind: `property`
 
@@ -426,7 +426,7 @@ public Electron2D.AStarGrid.CellShape Shape { get; set; }
 Gets or sets the layout used to map cell IDs into world positions.
 
 <a id="member-3a2cdcfb0d86"></a>
-### Size
+### `Size`
 
 Kind: `property`
 

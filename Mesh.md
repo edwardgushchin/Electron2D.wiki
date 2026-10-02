@@ -57,7 +57,7 @@ Surfaces use typed copied arrays. Materials and textures are borrowed. Implement
 ## Member Details
 
 <a id="member-ddb0f8fbe487"></a>
-### .ctor
+### `Mesh()`
 
 Kind: `constructor`
 
@@ -70,7 +70,7 @@ protected Mesh()
 Initializes the reusable mesh resource contract.
 
 <a id="member-8ee9945bd45e"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -79,7 +79,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-d1218502c564"></a>
-### GetFaces
+### `GetFaces()`
 
 Kind: `method`
 
@@ -105,7 +105,7 @@ Three vertices per face; point and line surfaces contribute no vertices.
 - `T:System.ArgumentException`: Custom surface arrays are malformed.
 
 <a id="member-4f78dc348f66"></a>
-### GetRID
+### `GetRID()`
 
 Kind: `method`
 
@@ -126,7 +126,7 @@ A renderer-independent logical identity valid until resource disposal.
 - `T:System.ObjectDisposedException`: The mesh is disposed.
 
 <a id="member-40d6103fdc10"></a>
-### GetSurfaceCount
+### `GetSurfaceCount()`
 
 Kind: `method`
 
@@ -147,7 +147,7 @@ The nonnegative surface count.
 - `T:System.ObjectDisposedException`: The mesh is disposed.
 
 <a id="member-e81ef945ae16"></a>
-### OnGetSurfaceCount
+### `OnGetSurfaceCount()`
 
 Kind: `method`
 
@@ -164,7 +164,7 @@ Supplies the authored surface count.
 A nonnegative count.
 
 <a id="member-7f7de72a8cc1"></a>
-### OnSurfaceGetArrayIndexLen
+### `OnSurfaceGetArrayIndexLen(System.Int32)`
 
 Kind: `method`
 
@@ -185,7 +185,7 @@ The index count.
 - `surfaceIndex`: Existing zero-based index.
 
 <a id="member-01558c2ca5b9"></a>
-### OnSurfaceGetArrayLen
+### `OnSurfaceGetArrayLen(System.Int32)`
 
 Kind: `method`
 
@@ -206,7 +206,7 @@ The vertex count.
 - `surfaceIndex`: Existing zero-based index.
 
 <a id="member-0ce0848f90a8"></a>
-### OnSurfaceGetArrays
+### `OnSurfaceGetArrays(System.Int32)`
 
 Kind: `method`
 
@@ -227,7 +227,7 @@ Independent channel arrays.
 - `surfaceIndex`: Existing zero-based index.
 
 <a id="member-0360ba3648d9"></a>
-### OnSurfaceGetFormat
+### `OnSurfaceGetFormat(System.Int32)`
 
 Kind: `method`
 
@@ -248,7 +248,7 @@ The format mask.
 - `surfaceIndex`: Existing zero-based index.
 
 <a id="member-5c03525f8203"></a>
-### OnSurfaceGetMaterial
+### `OnSurfaceGetMaterial(System.Int32)`
 
 Kind: `method`
 
@@ -269,7 +269,7 @@ The borrowed material or null.
 - `surfaceIndex`: Existing zero-based index.
 
 <a id="member-ecf7d7406963"></a>
-### OnSurfaceGetPrimitiveType
+### `OnSurfaceGetPrimitiveType(System.Int32)`
 
 Kind: `method`
 
@@ -290,7 +290,7 @@ The topology.
 - `surfaceIndex`: Existing zero-based index.
 
 <a id="member-60f6fa298acd"></a>
-### OnSurfaceSetMaterial
+### `OnSurfaceSetMaterial(System.Int32, Electron2D.Material)`
 
 Kind: `method`
 
@@ -308,7 +308,7 @@ Commits a borrowed surface material and reports its change.
 - `material`: Borrowed live material or null.
 
 <a id="member-63f4f97cf6f3"></a>
-### SurfaceGetArrayIndexLen
+### `SurfaceGetArrayIndexLen(System.Int32)`
 
 Kind: `method`
 
@@ -329,7 +329,7 @@ Zero for sequential vertices; otherwise the index count.
 - `surfaceIndex`: Existing zero-based surface index.
 
 <a id="member-631dfd4db616"></a>
-### SurfaceGetArrayLen
+### `SurfaceGetArrayLen(System.Int32)`
 
 Kind: `method`
 
@@ -350,7 +350,7 @@ The number of vertex positions.
 - `surfaceIndex`: Existing zero-based surface index.
 
 <a id="member-4b81ab0ee003"></a>
-### SurfaceGetArrays
+### `SurfaceGetArrays(System.Int32)`
 
 Kind: `method`
 
@@ -376,7 +376,7 @@ Caller-owned copies of the surface channels.
 - `T:System.ObjectDisposedException`: The mesh is disposed.
 
 <a id="member-46854fafab45"></a>
-### SurfaceGetFormat
+### `SurfaceGetFormat(System.Int32)`
 
 Kind: `method`
 
@@ -397,7 +397,7 @@ The format mask.
 - `surfaceIndex`: Existing zero-based surface index.
 
 <a id="member-6530ea072b26"></a>
-### SurfaceGetMaterial
+### `SurfaceGetMaterial(System.Int32)`
 
 Kind: `method`
 
@@ -418,7 +418,7 @@ The material or null for the drawing item's material.
 - `surfaceIndex`: Existing zero-based surface index.
 
 <a id="member-dab115d3be51"></a>
-### SurfaceGetPrimitiveType
+### `SurfaceGetPrimitiveType(System.Int32)`
 
 Kind: `method`
 
@@ -439,7 +439,7 @@ The primitive ordering policy.
 - `surfaceIndex`: Existing zero-based surface index.
 
 <a id="member-e84568f16bd6"></a>
-### SurfaceSetMaterial
+### `SurfaceSetMaterial(System.Int32, Electron2D.Material)`
 
 Kind: `method`
 

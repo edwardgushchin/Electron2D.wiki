@@ -41,7 +41,7 @@ The active native host assigns Electron2D.DisplayServer.MainWindowId to events f
 ## Member Details
 
 <a id="member-a224bdd4e65d"></a>
-### .ctor
+### `InputEventFromWindow()`
 
 Kind: `constructor`
 
@@ -50,7 +50,7 @@ protected InputEventFromWindow()
 ```
 
 <a id="member-77f8326c1299"></a>
-### CopyEventStateTo
+### `CopyEventStateTo(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -59,7 +59,7 @@ protected override System.Void CopyEventStateTo(Electron2D.InputEvent target)
 ```
 
 <a id="member-bac240f5753a"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -68,7 +68,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-e414952189f9"></a>
-### WindowID
+### `WindowID`
 
 Kind: `property`
 

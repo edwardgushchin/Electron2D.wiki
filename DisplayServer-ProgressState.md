@@ -36,7 +36,7 @@ public enum Electron2D.DisplayServer.ProgressState
 ## Member Details
 
 <a id="member-532f1f42ae9b"></a>
-### Error
+### `Error`
 
 Kind: `enumValue`
 
@@ -49,7 +49,7 @@ public const Electron2D.DisplayServer.ProgressState Error = 3
 Shows an error state.
 
 <a id="member-e90d4ad85bb3"></a>
-### Indeterminate
+### `Indeterminate`
 
 Kind: `enumValue`
 
@@ -62,7 +62,7 @@ public const Electron2D.DisplayServer.ProgressState Indeterminate = 1
 Shows activity without a numerical fraction.
 
 <a id="member-0578b4a010d0"></a>
-### None
+### `None`
 
 Kind: `enumValue`
 
@@ -75,7 +75,7 @@ public const Electron2D.DisplayServer.ProgressState None = 0
 Removes taskbar progress.
 
 <a id="member-6ec38521bca9"></a>
-### Normal
+### `Normal`
 
 Kind: `enumValue`
 
@@ -88,7 +88,7 @@ public const Electron2D.DisplayServer.ProgressState Normal = 2
 Shows normal progress.
 
 <a id="member-c85593c59f31"></a>
-### Paused
+### `Paused`
 
 Kind: `enumValue`
 

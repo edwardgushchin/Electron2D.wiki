@@ -38,7 +38,7 @@ public enum Electron2D.TextureButtonStretchMode
 ## Member Details
 
 <a id="member-5c6bfbaeeb3b"></a>
-### Keep
+### `Keep`
 
 Kind: `enumValue`
 
@@ -51,7 +51,7 @@ public const Electron2D.TextureButtonStretchMode Keep = 2
 Keeps the natural size at the top-left corner.
 
 <a id="member-b625ddd8faec"></a>
-### KeepAspect
+### `KeepAspect`
 
 Kind: `enumValue`
 
@@ -64,7 +64,7 @@ public const Electron2D.TextureButtonStretchMode KeepAspect = 4
 Fits the image while preserving its aspect ratio.
 
 <a id="member-1a50caab721d"></a>
-### KeepAspectCentered
+### `KeepAspectCentered`
 
 Kind: `enumValue`
 
@@ -77,7 +77,7 @@ public const Electron2D.TextureButtonStretchMode KeepAspectCentered = 5
 Centers an aspect-preserving fitted image.
 
 <a id="member-89bc44a1c3d1"></a>
-### KeepAspectCovered
+### `KeepAspectCovered`
 
 Kind: `enumValue`
 
@@ -90,7 +90,7 @@ public const Electron2D.TextureButtonStretchMode KeepAspectCovered = 6
 Covers the rectangle with a centered crop preserving the aspect ratio.
 
 <a id="member-e1667f2ffe89"></a>
-### KeepCentered
+### `KeepCentered`
 
 Kind: `enumValue`
 
@@ -103,7 +103,7 @@ public const Electron2D.TextureButtonStretchMode KeepCentered = 3
 Centers the image at its natural size.
 
 <a id="member-66c7ac43f356"></a>
-### Scale
+### `Scale`
 
 Kind: `enumValue`
 
@@ -116,7 +116,7 @@ public const Electron2D.TextureButtonStretchMode Scale = 0
 Stretches the image to the control rectangle.
 
 <a id="member-1e7c225eb412"></a>
-### Tile
+### `Tile`
 
 Kind: `enumValue`
 

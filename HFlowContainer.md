@@ -35,7 +35,7 @@ public class Electron2D.HFlowContainer
 ## Member Details
 
 <a id="member-67862588ddbf"></a>
-### .ctor
+### `HFlowContainer()`
 
 Kind: `constructor`
 
@@ -48,7 +48,7 @@ public HFlowContainer()
 Creates a fixed horizontal wrapping flow.
 
 <a id="member-428da6c04fe8"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 

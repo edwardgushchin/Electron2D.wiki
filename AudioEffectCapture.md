@@ -51,7 +51,7 @@ The resource owns one ring shared by its instances. First Instantiate fixes its 
 ## Member Details
 
 <a id="member-58d53d87b623"></a>
-### .ctor
+### `AudioEffectCapture()`
 
 Kind: `constructor`
 
@@ -64,7 +64,7 @@ public AudioEffectCapture()
 Creates an uninitialized capture resource.
 
 <a id="member-ba78d2af17aa"></a>
-### CanGetBuffer
+### `CanGetBuffer(System.Int32)`
 
 Kind: `method`
 
@@ -89,7 +89,7 @@ True for zero or enough queued frames.
 - `T:System.ArgumentOutOfRangeException`: The count is negative.
 
 <a id="member-ed6e59cbed76"></a>
-### ClearBuffer
+### `ClearBuffer()`
 
 Kind: `method`
 
@@ -102,7 +102,7 @@ public System.Void ClearBuffer()
 Discards queued frames without resetting capacity or cumulative counters.
 
 <a id="member-e9254ede9e5e"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -111,7 +111,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-b25c6d25c52c"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -120,7 +120,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-1109f5c95625"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -129,7 +129,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-34d33b560abe"></a>
-### GetBuffer
+### `GetBuffer(System.Int32)`
 
 Kind: `method`
 
@@ -154,7 +154,7 @@ A caller-owned array, or empty for zero/insufficient frames without consumption.
 - `T:System.ArgumentOutOfRangeException`: The count is negative.
 
 <a id="member-839122cb1296"></a>
-### GetBufferLengthFrames
+### `GetBufferLengthFrames()`
 
 Kind: `method`
 
@@ -171,7 +171,7 @@ Gets total ring storage, including the reserved slot.
 Zero before first instantiation; otherwise the prepared power-of-two size.
 
 <a id="member-78071ca77352"></a>
-### GetDiscardedFrames
+### `GetDiscardedFrames()`
 
 Kind: `method`
 
@@ -188,7 +188,7 @@ Gets the cumulative number of frames rejected due to insufficient free space.
 A nonnegative 64-bit count; failed blocks leave previously queued data intact.
 
 <a id="member-c978ab8713b4"></a>
-### GetFramesAvailable
+### `GetFramesAvailable()`
 
 Kind: `method`
 
@@ -205,7 +205,7 @@ Gets the current readable stereo frame count.
 Zero before initialization or while empty.
 
 <a id="member-9e2234d8d9a5"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -214,7 +214,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-446a5f58a607"></a>
-### GetPushedFrames
+### `GetPushedFrames()`
 
 Kind: `method`
 
@@ -231,7 +231,7 @@ Gets the cumulative number of successfully copied stereo frames.
 A nonnegative 64-bit count, retained across clearing and instantiation.
 
 <a id="member-1429f66ebb41"></a>
-### OnInstantiate
+### `OnInstantiate()`
 
 Kind: `method`
 
@@ -244,7 +244,7 @@ protected override Electron2D.AudioEffectInstance OnInstantiate()
 - `T:System.ArgumentOutOfRangeException`: Initial storage would exceed 2^27 frames (1 GiB).
 
 <a id="member-e47c8e2ba33d"></a>
-### BufferLength
+### `BufferLength`
 
 Kind: `property`
 

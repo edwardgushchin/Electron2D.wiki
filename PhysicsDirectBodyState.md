@@ -80,7 +80,7 @@ The server creates and caches this view. It owns no body or world. Detachment, r
 ## Member Details
 
 <a id="member-7abbc5983f7f"></a>
-### AddConstantCentralForce
+### `AddConstantCentralForce(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -97,7 +97,7 @@ Adds a persistent central force without adding torque.
 - `force`: Finite force in scene units times kilograms per squared second, zero by default.
 
 <a id="member-327d9258f31c"></a>
-### AddConstantForce
+### `AddConstantForce(Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -115,7 +115,7 @@ Adds a persistent positioned force and its moment.
 - `position`: Finite global-axis offset from the body origin, zero by default.
 
 <a id="member-60cdbd70e047"></a>
-### AddConstantTorque
+### `AddConstantTorque(System.Single)`
 
 Kind: `method`
 
@@ -132,7 +132,7 @@ Adds persistent rotational force.
 - `torque`: Finite torque in kilograms times squared scene units per squared second.
 
 <a id="member-a3a00503fb8d"></a>
-### ApplyCentralForce
+### `ApplyCentralForce(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -149,7 +149,7 @@ Applies a force accumulator for the next solver step without adding torque.
 - `force`: Finite global force in scene units times kilograms per squared second, zero by default.
 
 <a id="member-5a5ab398e4f8"></a>
-### ApplyCentralImpulse
+### `ApplyCentralImpulse(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -166,7 +166,7 @@ Applies an instantaneous central impulse.
 - `impulse`: Finite global impulse in scene units times kilograms per second.
 
 <a id="member-a8d4ce251cf3"></a>
-### ApplyForce
+### `ApplyForce(Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -184,7 +184,7 @@ Applies a positioned force accumulator for the next solver step.
 - `position`: Finite global-axis offset from the body origin, zero by default.
 
 <a id="member-06c229a645e3"></a>
-### ApplyImpulse
+### `ApplyImpulse(Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -206,7 +206,7 @@ Applies an instantaneous positioned impulse.
 - `T:System.ArgumentOutOfRangeException`: An input or resulting velocity is nonfinite.
 
 <a id="member-70596aec8a5a"></a>
-### ApplyTorque
+### `ApplyTorque(System.Single)`
 
 Kind: `method`
 
@@ -223,7 +223,7 @@ Applies torque accumulated for the next solver step.
 - `torque`: Finite torque in kilograms times squared scene units per squared second.
 
 <a id="member-299870ed0be3"></a>
-### ApplyTorqueImpulse
+### `ApplyTorqueImpulse(System.Single)`
 
 Kind: `method`
 
@@ -240,7 +240,7 @@ Applies an instantaneous torque impulse.
 - `impulse`: Finite angular impulse in kilograms times squared scene units per second.
 
 <a id="member-fe9f92ab9485"></a>
-### GetConstantForce
+### `GetConstantForce()`
 
 Kind: `method`
 
@@ -257,7 +257,7 @@ Gets the persistent global force in scene units times kilograms per squared seco
 Gets the persistent global force in scene units times kilograms per squared second.
 
 <a id="member-cefe7869dc98"></a>
-### GetConstantTorque
+### `GetConstantTorque()`
 
 Kind: `method`
 
@@ -274,7 +274,7 @@ Gets persistent torque in kilograms times squared scene units per squared second
 Gets persistent torque in kilograms times squared scene units per squared second.
 
 <a id="member-30a2f319f3b3"></a>
-### GetContactCollider
+### `GetContactCollider(System.Int32)`
 
 Kind: `method`
 
@@ -299,7 +299,7 @@ Gets the contact collider RID.
 - `T:System.ArgumentOutOfRangeException`: The index is outside the retained snapshot.
 
 <a id="member-e516f13c72c0"></a>
-### GetContactColliderID
+### `GetContactColliderID(System.Int32)`
 
 Kind: `method`
 
@@ -324,7 +324,7 @@ Gets the collider instance ID, or zero for a server-only collider.
 - `T:System.ArgumentOutOfRangeException`: The index is outside the retained snapshot.
 
 <a id="member-b1d8ce0c6140"></a>
-### GetContactColliderObject
+### `GetContactColliderObject(System.Int32)`
 
 Kind: `method`
 
@@ -349,7 +349,7 @@ Gets a live scene collider, or null for a server-only or released object.
 - `T:System.ArgumentOutOfRangeException`: The index is outside the retained snapshot.
 
 <a id="member-68ce8c16a3ee"></a>
-### GetContactColliderPosition
+### `GetContactColliderPosition(System.Int32)`
 
 Kind: `method`
 
@@ -374,7 +374,7 @@ Gets the collider contact position in global scene coordinates.
 - `T:System.ArgumentOutOfRangeException`: The index is outside the retained snapshot.
 
 <a id="member-e60b5fee4a65"></a>
-### GetContactColliderShape
+### `GetContactColliderShape(System.Int32)`
 
 Kind: `method`
 
@@ -399,7 +399,7 @@ Gets the collider shape index.
 - `T:System.ArgumentOutOfRangeException`: The index is outside the retained snapshot.
 
 <a id="member-6a39e1a6b28e"></a>
-### GetContactColliderVelocityAtPosition
+### `GetContactColliderVelocityAtPosition(System.Int32)`
 
 Kind: `method`
 
@@ -424,7 +424,7 @@ Gets the collider global-axis velocity at its contact point.
 - `T:System.ArgumentOutOfRangeException`: The index is outside the retained snapshot.
 
 <a id="member-6baf62d8dc26"></a>
-### GetContactCount
+### `GetContactCount()`
 
 Kind: `method`
 
@@ -441,7 +441,7 @@ Gets the last solved contact-point count, capped by the body contact limit.
 Gets the last solved contact-point count, capped by the body contact limit.
 
 <a id="member-807e1be21eca"></a>
-### GetContactImpulse
+### `GetContactImpulse(System.Int32)`
 
 Kind: `method`
 
@@ -470,7 +470,7 @@ Gets the contact impulse applied to this body in scene units times kilograms per
 - `T:System.ArgumentOutOfRangeException`: The index is outside the retained snapshot.
 
 <a id="member-dd55d96ad53a"></a>
-### GetContactLocalNormal
+### `GetContactLocalNormal(System.Int32)`
 
 Kind: `method`
 
@@ -495,7 +495,7 @@ Gets the global contact normal pointing away from the collider.
 - `T:System.ArgumentOutOfRangeException`: The index is outside the retained snapshot.
 
 <a id="member-5df87e1cae40"></a>
-### GetContactLocalPosition
+### `GetContactLocalPosition(System.Int32)`
 
 Kind: `method`
 
@@ -520,7 +520,7 @@ Gets this body contact position in global scene coordinates.
 - `T:System.ArgumentOutOfRangeException`: The index is outside the retained snapshot.
 
 <a id="member-1d7f4b5aef24"></a>
-### GetContactLocalShape
+### `GetContactLocalShape(System.Int32)`
 
 Kind: `method`
 
@@ -545,7 +545,7 @@ Gets this body shape index.
 - `T:System.ArgumentOutOfRangeException`: The index is outside the retained snapshot.
 
 <a id="member-db6205e2e392"></a>
-### GetContactLocalVelocityAtPosition
+### `GetContactLocalVelocityAtPosition(System.Int32)`
 
 Kind: `method`
 
@@ -570,7 +570,7 @@ Gets this body global-axis velocity at its contact point.
 - `T:System.ArgumentOutOfRangeException`: The index is outside the retained snapshot.
 
 <a id="member-931710b64b76"></a>
-### GetSpaceState
+### `GetSpaceState()`
 
 Kind: `method`
 
@@ -587,7 +587,7 @@ Gets the live direct-query view of this body space.
 Gets the live direct-query view of this body space.
 
 <a id="member-08858bb868af"></a>
-### GetVelocityAtLocalPosition
+### `GetVelocityAtLocalPosition(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -608,7 +608,7 @@ Gets point velocity at a global-axis offset from the body origin, in scene units
 - `localPosition`: Finite global-axis offset from the body origin in scene units.
 
 <a id="member-ec576bd2df6f"></a>
-### IntegrateForces
+### `IntegrateForces()`
 
 Kind: `method`
 
@@ -625,7 +625,7 @@ Applies one tick of resolved gravity followed by linear and angular damping to v
 Each call applies another tick. Accumulated and constant forces are not included. This operation is useful with custom integration; it wakes a dynamic body and preserves solver contact response.
 
 <a id="member-707105c936ac"></a>
-### SetConstantForce
+### `SetConstantForce(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -642,7 +642,7 @@ Sets the persistent global force, replacing the previous value.
 - `force`: Finite force in scene units times kilograms per squared second.
 
 <a id="member-25f7e5f41d49"></a>
-### SetConstantTorque
+### `SetConstantTorque(System.Single)`
 
 Kind: `method`
 
@@ -659,7 +659,7 @@ Sets persistent torque, replacing the previous value.
 - `torque`: Finite torque in kilograms times squared scene units per squared second.
 
 <a id="member-62caddec0d00"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 
@@ -668,7 +668,7 @@ protected override System.Void ValidateDisposal()
 ```
 
 <a id="member-069a199cf68e"></a>
-### AngularVelocity
+### `AngularVelocity`
 
 Kind: `property`
 
@@ -685,7 +685,7 @@ Gets or sets angular velocity in radians per second; assignment wakes a dynamic 
 Angular velocity in radians per second; assignment wakes a dynamic body.
 
 <a id="member-86fc30abbf4f"></a>
-### CenterOfMass
+### `CenterOfMass`
 
 Kind: `property`
 
@@ -702,7 +702,7 @@ Gets center-of-mass offset from the body origin along global axes, in scene unit
 Center-of-mass offset from the body origin along global axes, in scene units.
 
 <a id="member-7e3a220cafea"></a>
-### CenterOfMassLocal
+### `CenterOfMassLocal`
 
 Kind: `property`
 
@@ -719,7 +719,7 @@ Gets center-of-mass offset in the body local coordinates, in scene units.
 Center-of-mass offset in the body local coordinates, in scene units.
 
 <a id="member-09a8fde960d1"></a>
-### CollisionLayer
+### `CollisionLayer`
 
 Kind: `property`
 
@@ -736,7 +736,7 @@ Gets or sets the 32 body collision-category bits.
 The 32 body collision-category bits.
 
 <a id="member-aa45c7d742c9"></a>
-### CollisionMask
+### `CollisionMask`
 
 Kind: `property`
 
@@ -753,7 +753,7 @@ Gets or sets the 32 accepted body collision-category bits.
 The 32 accepted body collision-category bits.
 
 <a id="member-1379839b3e37"></a>
-### InverseInertia
+### `InverseInertia`
 
 Kind: `property`
 
@@ -770,7 +770,7 @@ Gets inverse rotational inertia in reciprocal kilograms times squared scene unit
 Inverse rotational inertia in reciprocal kilograms times squared scene units; zero when rotation is locked.
 
 <a id="member-f27724cd3868"></a>
-### InverseMass
+### `InverseMass`
 
 Kind: `property`
 
@@ -787,7 +787,7 @@ Gets inverse dynamic mass in reciprocal kilograms; zero for static or kinematic 
 Inverse dynamic mass in reciprocal kilograms; zero for static or kinematic bodies.
 
 <a id="member-100366594659"></a>
-### LinearVelocity
+### `LinearVelocity`
 
 Kind: `property`
 
@@ -804,7 +804,7 @@ Gets or sets global-axis velocity in scene units per second; assignment wakes a 
 Global-axis velocity in scene units per second; assignment wakes a dynamic body.
 
 <a id="member-d46ce2c3ae82"></a>
-### Sleeping
+### `Sleeping`
 
 Kind: `property`
 
@@ -821,7 +821,7 @@ Gets or sets whether the body is asleep; setting false wakes it.
 Whether the body is asleep; setting false wakes it.
 
 <a id="member-a05c8b9979c3"></a>
-### Step
+### `Step`
 
 Kind: `property`
 
@@ -838,7 +838,7 @@ Gets the last nonzero physics step in seconds; zero before the first step.
 The last nonzero physics step in seconds; zero before the first step.
 
 <a id="member-aba544519ce8"></a>
-### TotalAngularDamp
+### `TotalAngularDamp`
 
 Kind: `property`
 
@@ -855,7 +855,7 @@ Gets last resolved angular damping per second.
 Last resolved angular damping per second.
 
 <a id="member-741bac4a64e9"></a>
-### TotalGravity
+### `TotalGravity`
 
 Kind: `property`
 
@@ -872,7 +872,7 @@ Gets last resolved gravity including body gravity scale, in scene units per squa
 Last resolved gravity including body gravity scale, in scene units per squared second.
 
 <a id="member-463bb4f0d2ba"></a>
-### TotalLinearDamp
+### `TotalLinearDamp`
 
 Kind: `property`
 
@@ -889,7 +889,7 @@ Gets last resolved linear damping per second.
 Last resolved linear damping per second.
 
 <a id="member-f6e5e9f51874"></a>
-### Transform
+### `Transform`
 
 Kind: `property`
 

@@ -34,7 +34,7 @@ public enum Electron2D.CharacterPlatformOnLeave
 ## Member Details
 
 <a id="member-15dcd60db154"></a>
-### AddUpwardVelocity
+### `AddUpwardVelocity`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.CharacterPlatformOnLeave AddUpwardVelocity = 1
 Adds platform velocity except a downward component.
 
 <a id="member-2242b8d1eacd"></a>
-### AddVelocity
+### `AddVelocity`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.CharacterPlatformOnLeave AddVelocity = 0
 Adds the last platform point velocity.
 
 <a id="member-9825569a0f00"></a>
-### DoNothing
+### `DoNothing`
 
 Kind: `enumValue`
 

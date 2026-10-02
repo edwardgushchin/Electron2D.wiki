@@ -48,7 +48,7 @@ This event is useful for deterministic simulation and remapping. Parsing it upda
 ## Member Details
 
 <a id="member-c0bc34d470d4"></a>
-### .ctor
+### `InputEventAction()`
 
 Kind: `constructor`
 
@@ -57,7 +57,7 @@ public InputEventAction()
 ```
 
 <a id="member-60c92675d996"></a>
-### AsText
+### `AsText()`
 
 Kind: `method`
 
@@ -82,7 +82,7 @@ The first non-action binding's text, the action name, or an empty string when un
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-7c0749d97aae"></a>
-### CopyEventStateTo
+### `CopyEventStateTo(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -91,7 +91,7 @@ protected override System.Void CopyEventStateTo(Electron2D.InputEvent target)
 ```
 
 <a id="member-8bc3b91ef84d"></a>
-### CreateEventInstance
+### `CreateEventInstance()`
 
 Kind: `method`
 
@@ -100,7 +100,7 @@ protected override Electron2D.InputEvent CreateEventInstance()
 ```
 
 <a id="member-6eb10a901387"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -109,7 +109,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-82f9eb9c703c"></a>
-### IsAction
+### `IsAction(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -127,7 +127,7 @@ The name does not need to be registered in Electron2D.InputMap for this comparis
 
 #### Returns
 
-when action equals Electron2D.InputEventAction.Action.
+true when action equals Electron2D.InputEventAction.Action.
 
 #### Parameters
 
@@ -137,11 +137,11 @@ when action equals Electron2D.InputEventAction.Action.
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-5f649a13cb81"></a>
-### IsMatch
+### `IsMatch(Electron2D.InputEvent, System.Boolean)`
 
 Kind: `method`
 
@@ -150,7 +150,7 @@ public override System.Boolean IsMatch(Electron2D.InputEvent event, System.Boole
 ```
 
 <a id="member-5844642f0466"></a>
-### Action
+### `Action`
 
 Kind: `property`
 
@@ -172,12 +172,12 @@ A case-sensitive name; the default is empty until configured.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: The assigned value is .
+- `T:System.ArgumentNullException`: The assigned value is null.
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-d978a23b1752"></a>
-### EventIndex
+### `EventIndex`
 
 Kind: `property`
 
@@ -203,7 +203,7 @@ The signed index; negative values select the slot after configured bindings. The
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-ecad96dff3c8"></a>
-### Pressed
+### `Pressed`
 
 Kind: `property`
 
@@ -217,7 +217,7 @@ Gets or sets whether the action is pressed.
 
 #### Value
 
-for a release; for a press.
+false for a release; true for a press.
 
 #### Exceptions
 
@@ -225,7 +225,7 @@ for a release; for a press.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-9ba0e64144cb"></a>
-### Strength
+### `Strength`
 
 Kind: `property`
 

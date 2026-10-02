@@ -45,7 +45,7 @@ Rows and columns expand uniformly when any member requests expansion. Child rati
 ## Member Details
 
 <a id="member-860c3a167d67"></a>
-### .ctor
+### `GridContainer()`
 
 Kind: `constructor`
 
@@ -58,7 +58,7 @@ public GridContainer()
 Creates a one-column grid with four-pixel horizontal and vertical separation.
 
 <a id="member-76419ca55875"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -67,7 +67,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-6d57cbf294f7"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -76,7 +76,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-57b435bcb918"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -85,7 +85,7 @@ protected override Electron2D.Vector2 OnGetMinimumSize()
 ```
 
 <a id="member-cb3f07be0705"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -94,7 +94,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-0d0f013729e9"></a>
-### Columns
+### `Columns`
 
 Kind: `property`
 
@@ -117,7 +117,7 @@ One initially. Empty trailing columns participate in expansion without increasin
 - `T:System.ObjectDisposedException`: The grid is disposed.
 
 <a id="member-9e6c4dcceda6"></a>
-### HSeparation
+### `HSeparation`
 
 Kind: `property`
 
@@ -139,7 +139,7 @@ Four initially; assignments create a local horizontal theme-constant override.
 - `T:System.ObjectDisposedException`: The grid is disposed.
 
 <a id="member-80110bd80f5d"></a>
-### VSeparation
+### `VSeparation`
 
 Kind: `property`
 

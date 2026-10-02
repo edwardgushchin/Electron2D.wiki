@@ -33,7 +33,7 @@ public enum Electron2D.CharacterMotionMode
 ## Member Details
 
 <a id="member-9f4ad2b6d9c4"></a>
-### Floating
+### `Floating`
 
 Kind: `enumValue`
 
@@ -46,7 +46,7 @@ public const Electron2D.CharacterMotionMode Floating = 1
 Treats every contact as a wall for omnidirectional motion.
 
 <a id="member-146a4035add1"></a>
-### Grounded
+### `Grounded`
 
 Kind: `enumValue`
 

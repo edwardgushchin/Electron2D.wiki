@@ -35,7 +35,7 @@ public class Electron2D.VSplitContainer
 ## Member Details
 
 <a id="member-ae8707507ec3"></a>
-### .ctor
+### `VSplitContainer()`
 
 Kind: `constructor`
 
@@ -48,7 +48,7 @@ public VSplitContainer()
 Creates a fixed vertical split.
 
 <a id="member-e76575da2876"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 

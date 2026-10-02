@@ -65,7 +65,7 @@ Resource lifetime uses the managed runtime together with Electron2D.ElectronObje
 ## Member Details
 
 <a id="member-2a9d6ea58332"></a>
-### .ctor
+### `Resource()`
 
 Kind: `constructor`
 
@@ -74,7 +74,7 @@ public Resource()
 ```
 
 <a id="member-64418a0a3535"></a>
-### Changed
+### `Changed`
 
 Kind: `event`
 
@@ -91,7 +91,7 @@ Occurs when this resource reports a meaningful content change.
 Delivery is synchronous on the calling thread. Custom resource setters should call Electron2D.Resource.EmitChanged after committing a meaningful change. A throwing handler stops later handlers and propagates to the caller.
 
 <a id="member-0ecb529f9833"></a>
-### SetupLocalToSceneRequested
+### `SetupLocalToSceneRequested`
 
 Kind: `event`
 
@@ -108,7 +108,7 @@ Occurs immediately before Electron2D.Resource.OnSetupLocalToScene is invoked.
 Packed-scene instantiation raises this after assigning the local scene; overrides are preferred.
 
 <a id="member-8ec88a119d72"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -129,7 +129,7 @@ The base implementation supports only an exact Electron2D.Resource instance. Der
 - `target`: A live resource with the exact same runtime type.
 - `deep`: Whether typed collection containers should be cloned recursively.
 - `subresourceMode`: The nested-resource policy for this copy.
-- `duplicateSubresource`: A graph-preserving function that returns the correct shared or duplicated instance for a nested resource. Pass every nested resource through this function when deep is .
+- `duplicateSubresource`: A graph-preserving function that returns the correct shared or duplicated instance for a nested resource. Pass every nested resource through this function when deep is true.
 - `forceDuplicateSubresource`: A graph-preserving function that duplicates a nested resource even when the current policy would share it. Use it for typed properties whose contract requires duplication; assign the original reference directly for properties whose contract forbids duplication.
 
 #### Exceptions
@@ -137,7 +137,7 @@ The base implementation supports only an exact Electron2D.Resource instance. Der
 - `T:System.NotSupportedException`: A derived resource has not explicitly implemented custom-state copying.
 
 <a id="member-e94ddc7e7256"></a>
-### CopyFromResource
+### `CopyFromResource(Electron2D.Resource)`
 
 Kind: `method`
 
@@ -160,12 +160,12 @@ Copying is shallow: nested resources and collection instances remain shared unle
 #### Exceptions
 
 - `T:System.ArgumentException`: source has a different runtime type.
-- `T:System.ArgumentNullException`: source is .
+- `T:System.ArgumentNullException`: source is null.
 - `T:System.ObjectDisposedException`: Either resource is disposing or disposed.
 - `T:System.Exception`: A reset, copy, setter, or final change handler fails.
 
 <a id="member-477bd7650669"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -190,7 +190,7 @@ A live resource of the exact same runtime type with empty path and scene ID.
 - `T:System.NotSupportedException`: The runtime type derives from Electron2D.Resource and has not overridden this method.
 
 <a id="member-d8650477c14c"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -203,7 +203,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 Unregisters the cache path and clears resource event subscribers before base cleanup.
 
 <a id="member-573ef01eb747"></a>
-### Duplicate
+### `Duplicate(System.Boolean)`
 
 Kind: `method`
 
@@ -221,7 +221,7 @@ A new live resource of the exact same runtime type with an empty path and scene 
 
 #### Parameters
 
-- `deep`: to share collection containers and nested resources; to let derived resources clone containers and duplicate built-in nested resources.
+- `deep`: false to share collection containers and nested resources; true to let derived resources clone containers and duplicate built-in nested resources.
 
 #### Exceptions
 
@@ -231,7 +231,7 @@ A new live resource of the exact same runtime type with an empty path and scene 
 - `T:System.Exception`: Construction, copying, or cleanup of a failed duplicate throws.
 
 <a id="member-add025491971"></a>
-### DuplicateDeep
+### `DuplicateDeep(Electron2D.DeepDuplicateMode)`
 
 Kind: `method`
 
@@ -264,7 +264,7 @@ A new live resource of the exact same runtime type with an empty path and scene 
 - `T:System.Exception`: Construction, copying, or cleanup of a failed duplicate throws.
 
 <a id="member-c42d4f9d0b7a"></a>
-### EmitChanged
+### `EmitChanged()`
 
 Kind: `method`
 
@@ -286,7 +286,7 @@ Calls made inside a copy batch are coalesced into one event when the outermost b
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws.
 
 <a id="member-5264807ba8e3"></a>
-### GenerateSceneUniqueID
+### `GenerateSceneUniqueID()`
 
 Kind: `method`
 
@@ -307,7 +307,7 @@ The result is probabilistically unique; a future scene saver must still detect a
 A five-character string composed of lowercase letters `a` through `y` and digits `0` through `8`.
 
 <a id="member-a2418077fe58"></a>
-### GetLocalScene
+### `GetLocalScene()`
 
 Kind: `method`
 
@@ -325,14 +325,14 @@ The association is assigned before Electron2D.Resource.OnSetupLocalToScene runs.
 
 #### Returns
 
-The owning scene root after scene instantiation, or for other resources.
+The owning scene root after scene instantiation, or null for other resources.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The resource is disposing on another thread or has finished disposing.
 
 <a id="member-4a9511dfda46"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -345,7 +345,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 Appends resource identity and scene-instancing configuration descriptors.
 
 <a id="member-50bf188854f2"></a>
-### GetRID
+### `GetRID()`
 
 Kind: `method`
 
@@ -370,7 +370,7 @@ Empty for base managed resources; Shape overrides return stable physics shape id
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-05e12e7a50fc"></a>
-### OnPathCacheSet
+### `OnPathCacheSet(System.String)`
 
 Kind: `method`
 
@@ -387,7 +387,7 @@ Handles a raw path-cache assignment after the new path has been committed.
 - `path`: The newly committed path.
 
 <a id="member-50865d6151c8"></a>
-### OnResetState
+### `OnResetState()`
 
 Kind: `method`
 
@@ -400,7 +400,7 @@ protected virtual System.Void OnResetState()
 Clears non-stored state when Electron2D.Resource.ResetState or Electron2D.Resource.CopyFromResource(Electron2D.Resource) requests it.
 
 <a id="member-cf25cad1c048"></a>
-### OnResourcePathChanged
+### `OnResourcePathChanged(System.String)`
 
 Kind: `method`
 
@@ -421,7 +421,7 @@ The path has already changed when this callback runs.
 - `path`: The newly committed path, or an empty string after displacement.
 
 <a id="member-ef6f6c06f10c"></a>
-### OnSetupLocalToScene
+### `OnSetupLocalToScene()`
 
 Kind: `method`
 
@@ -438,7 +438,7 @@ Customizes a newly duplicated scene-local resource.
 The owning scene is available through Electron2D.Resource.GetLocalScene while this callback runs.
 
 <a id="member-dba0fd8adeb3"></a>
-### ResetState
+### `ResetState()`
 
 Kind: `method`
 
@@ -460,7 +460,7 @@ The base implementation does not change stored properties and does not raise Ele
 - `T:System.Exception`: Electron2D.Resource.OnResetState throws.
 
 <a id="member-023e2035a1bb"></a>
-### SetPathCache
+### `SetPathCache(System.String)`
 
 Kind: `method`
 
@@ -482,12 +482,12 @@ This loader-oriented operation may produce the same visible path on multiple res
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ObjectDisposedException`: The resource is disposing on another thread or has finished disposing.
 - `T:System.Exception`: Electron2D.Resource.OnPathCacheSet(System.String) throws after the path has been committed.
 
 <a id="member-6413d50c6093"></a>
-### SetupLocalToScene
+### `SetupLocalToScene()`
 
 Kind: `method`
 
@@ -510,7 +510,7 @@ Packed-scene instantiation invokes this automatically for each duplicated scene-
 - `T:System.Exception`: The compatibility event or virtual callback fails.
 
 <a id="member-3d2819d3a927"></a>
-### TakeOverPath
+### `TakeOverPath(System.String)`
 
 Kind: `method`
 
@@ -532,11 +532,11 @@ A displaced live resource atomically receives an empty path.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ObjectDisposedException`: The resource is disposing on another thread or has finished disposing.
 
 <a id="member-609b2b08956e"></a>
-### ToString
+### `ToString()`
 
 Kind: `method`
 
@@ -553,7 +553,7 @@ Returns a diagnostic string containing the optional resource name, path, runtime
 A stable diagnostic representation of this resource's current base state.
 
 <a id="member-a8f2ba8ae261"></a>
-### IsBuiltIn
+### `IsBuiltIn`
 
 Kind: `property`
 
@@ -567,14 +567,14 @@ Gets whether this resource is embedded rather than represented by a standalone e
 
 #### Value
 
-when the path is empty, contains an embedded-resource separator, or starts with the local-resource prefix; otherwise .
+true when the path is empty, contains an embedded-resource separator, or starts with the local-resource prefix; otherwise false.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The resource is disposing on another thread or has finished disposing.
 
 <a id="member-d99faca16571"></a>
-### ResourceLocalToScene
+### `ResourceLocalToScene`
 
 Kind: `property`
 
@@ -592,14 +592,14 @@ Changing this value does not retroactively affect existing instances. Electron2D
 
 #### Value
 
-by default; requests per-instance duplication.
+false by default; true requests per-instance duplication.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The resource is disposing on another thread or has finished disposing.
 
 <a id="member-2e36f2968c2c"></a>
-### ResourceName
+### `ResourceName`
 
 Kind: `property`
 
@@ -621,12 +621,12 @@ An arbitrary non-null string; the default is empty.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: The assigned value is .
+- `T:System.ArgumentNullException`: The assigned value is null.
 - `T:System.ObjectDisposedException`: The resource is disposing on another thread or has finished disposing.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value has been assigned.
 
 <a id="member-9f3fc7930c12"></a>
-### ResourcePath
+### `ResourcePath`
 
 Kind: `property`
 
@@ -648,12 +648,12 @@ An opaque, case-sensitive path, or an empty string when the resource has no regi
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: The assigned value is .
+- `T:System.ArgumentNullException`: The assigned value is null.
 - `T:System.InvalidOperationException`: Another live resource owns the assigned nonempty path.
 - `T:System.ObjectDisposedException`: The resource is disposing on another thread or has finished disposing.
 
 <a id="member-c83fba4f2691"></a>
-### ResourceSceneUniqueID
+### `ResourceSceneUniqueID`
 
 Kind: `property`
 
@@ -676,5 +676,5 @@ An empty string, or an identifier containing only ASCII letters, digits, and und
 #### Exceptions
 
 - `T:System.ArgumentException`: The assigned value contains a character outside ASCII letters, digits, and underscores.
-- `T:System.ArgumentNullException`: The assigned value is .
+- `T:System.ArgumentNullException`: The assigned value is null.
 - `T:System.ObjectDisposedException`: The resource is disposing on another thread or has finished disposing.

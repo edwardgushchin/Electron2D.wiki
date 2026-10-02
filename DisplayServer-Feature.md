@@ -66,7 +66,7 @@ public enum Electron2D.DisplayServer.Feature
 ## Member Details
 
 <a id="member-6afb9480a7ef"></a>
-### AccessibilityScreenReader
+### `AccessibilityScreenReader`
 
 Kind: `enumValue`
 
@@ -79,7 +79,7 @@ public const Electron2D.DisplayServer.Feature AccessibilityScreenReader = 34
 Screen-reader accessibility integration.
 
 <a id="member-6fb4d0e11abd"></a>
-### Clipboard
+### `Clipboard`
 
 Kind: `enumValue`
 
@@ -92,7 +92,7 @@ public const Electron2D.DisplayServer.Feature Clipboard = 5
 Text clipboard access.
 
 <a id="member-7dd9baf71846"></a>
-### ClipboardPrimary
+### `ClipboardPrimary`
 
 Kind: `enumValue`
 
@@ -105,7 +105,7 @@ public const Electron2D.DisplayServer.Feature ClipboardPrimary = 18
 A separate primary-selection clipboard.
 
 <a id="member-4cfcce1fd9e1"></a>
-### CursorShape
+### `CursorShape`
 
 Kind: `enumValue`
 
@@ -118,7 +118,7 @@ public const Electron2D.DisplayServer.Feature CursorShape = 7
 System cursor shapes.
 
 <a id="member-cc767b3db36b"></a>
-### CustomCursorShape
+### `CustomCursorShape`
 
 Kind: `enumValue`
 
@@ -131,7 +131,7 @@ public const Electron2D.DisplayServer.Feature CustomCursorShape = 8
 Image-backed custom cursors.
 
 <a id="member-6b2f0d995383"></a>
-### EmojiAndSymbolPicker
+### `EmojiAndSymbolPicker`
 
 Kind: `enumValue`
 
@@ -144,7 +144,7 @@ public const Electron2D.DisplayServer.Feature EmojiAndSymbolPicker = 31
 A system emoji and symbol picker.
 
 <a id="member-8616b8a89788"></a>
-### ExtendToTitle
+### `ExtendToTitle`
 
 Kind: `enumValue`
 
@@ -157,7 +157,7 @@ public const Electron2D.DisplayServer.Feature ExtendToTitle = 20
 Content drawn under native title controls.
 
 <a id="member-9d53876b5c48"></a>
-### HdrOutput
+### `HdrOutput`
 
 Kind: `enumValue`
 
@@ -170,7 +170,7 @@ public const Electron2D.DisplayServer.Feature HdrOutput = 35
 High-dynamic-range presentation.
 
 <a id="member-7327b158600c"></a>
-### Hidpi
+### `Hidpi`
 
 Kind: `enumValue`
 
@@ -183,7 +183,7 @@ public const Electron2D.DisplayServer.Feature Hidpi = 12
 Display content-scale queries.
 
 <a id="member-2ce7211b3c19"></a>
-### Icon
+### `Icon`
 
 Kind: `enumValue`
 
@@ -196,7 +196,7 @@ public const Electron2D.DisplayServer.Feature Icon = 13
 Window icon changes.
 
 <a id="member-e1cfcfbaab00"></a>
-### Ime
+### `Ime`
 
 Kind: `enumValue`
 
@@ -209,7 +209,7 @@ public const Electron2D.DisplayServer.Feature Ime = 10
 Input-method composition.
 
 <a id="member-8d46e81d5b38"></a>
-### Mouse
+### `Mouse`
 
 Kind: `enumValue`
 
@@ -222,7 +222,7 @@ public const Electron2D.DisplayServer.Feature Mouse = 3
 Mouse input.
 
 <a id="member-2209dde79c35"></a>
-### MouseWarp
+### `MouseWarp`
 
 Kind: `enumValue`
 
@@ -235,7 +235,7 @@ public const Electron2D.DisplayServer.Feature MouseWarp = 4
 Pointer warping.
 
 <a id="member-120a18100e6d"></a>
-### NativeColorPicker
+### `NativeColorPicker`
 
 Kind: `enumValue`
 
@@ -248,7 +248,7 @@ public const Electron2D.DisplayServer.Feature NativeColorPicker = 32
 A native color picker.
 
 <a id="member-a28133b12daf"></a>
-### NativeDialog
+### `NativeDialog`
 
 Kind: `enumValue`
 
@@ -261,7 +261,7 @@ public const Electron2D.DisplayServer.Feature NativeDialog = 9
 Native message dialogs.
 
 <a id="member-fb81ee15d524"></a>
-### NativeDialogFile
+### `NativeDialogFile`
 
 Kind: `enumValue`
 
@@ -274,7 +274,7 @@ public const Electron2D.DisplayServer.Feature NativeDialogFile = 25
 Native file-selection dialogs.
 
 <a id="member-4ebc3dd19564"></a>
-### NativeDialogFileExtra
+### `NativeDialogFileExtra`
 
 Kind: `enumValue`
 
@@ -287,7 +287,7 @@ public const Electron2D.DisplayServer.Feature NativeDialogFileExtra = 26
 Native file dialogs with additional options and virtual paths.
 
 <a id="member-973a3d8d3202"></a>
-### NativeDialogFileMime
+### `NativeDialogFileMime`
 
 Kind: `enumValue`
 
@@ -300,7 +300,7 @@ public const Electron2D.DisplayServer.Feature NativeDialogFileMime = 30
 MIME-based native file-dialog filters.
 
 <a id="member-d2824ea06ecd"></a>
-### NativeDialogInput
+### `NativeDialogInput`
 
 Kind: `enumValue`
 
@@ -313,7 +313,7 @@ public const Electron2D.DisplayServer.Feature NativeDialogInput = 24
 Native text-input dialogs.
 
 <a id="member-bec10043d2a8"></a>
-### NativeHelp
+### `NativeHelp`
 
 Kind: `enumValue`
 
@@ -326,7 +326,7 @@ public const Electron2D.DisplayServer.Feature NativeHelp = 23
 Native help-search integration.
 
 <a id="member-086b4aecda5e"></a>
-### NativeIcon
+### `NativeIcon`
 
 Kind: `enumValue`
 
@@ -339,7 +339,7 @@ public const Electron2D.DisplayServer.Feature NativeIcon = 14
 Platform-native icon resources.
 
 <a id="member-f408d74500c1"></a>
-### Orientation
+### `Orientation`
 
 Kind: `enumValue`
 
@@ -352,7 +352,7 @@ public const Electron2D.DisplayServer.Feature Orientation = 15
 Device orientation control.
 
 <a id="member-4cb42bb40e43"></a>
-### PipMode
+### `PipMode`
 
 Kind: `enumValue`
 
@@ -365,7 +365,7 @@ public const Electron2D.DisplayServer.Feature PipMode = 36
 Picture-in-picture presentation.
 
 <a id="member-1e1fabbaa78c"></a>
-### ScreenCapture
+### `ScreenCapture`
 
 Kind: `enumValue`
 
@@ -378,7 +378,7 @@ public const Electron2D.DisplayServer.Feature ScreenCapture = 21
 Desktop screen capture.
 
 <a id="member-017b5671b6c0"></a>
-### ScreenExcludeFromCapture
+### `ScreenExcludeFromCapture`
 
 Kind: `enumValue`
 
@@ -391,7 +391,7 @@ public const Electron2D.DisplayServer.Feature ScreenExcludeFromCapture = 28
 Window exclusion from ordinary screen capture.
 
 <a id="member-ed5a8137ad81"></a>
-### SelfFittingWindows
+### `SelfFittingWindows`
 
 Kind: `enumValue`
 
@@ -404,7 +404,7 @@ public const Electron2D.DisplayServer.Feature SelfFittingWindows = 33
 Automatic popup fitting to display bounds.
 
 <a id="member-6ea0bf1e1f71"></a>
-### StatusIndicator
+### `StatusIndicator`
 
 Kind: `enumValue`
 
@@ -417,7 +417,7 @@ public const Electron2D.DisplayServer.Feature StatusIndicator = 22
 System status indicators.
 
 <a id="member-63b554296f72"></a>
-### Subwindows
+### `Subwindows`
 
 Kind: `enumValue`
 
@@ -430,7 +430,7 @@ public const Electron2D.DisplayServer.Feature Subwindows = 1
 Independent native child windows.
 
 <a id="member-eb1a934c5cc1"></a>
-### SwapBuffers
+### `SwapBuffers`
 
 Kind: `enumValue`
 
@@ -443,7 +443,7 @@ public const Electron2D.DisplayServer.Feature SwapBuffers = 16
 Presentation swap-interval control.
 
 <a id="member-3cd32afbcae9"></a>
-### TextToSpeech
+### `TextToSpeech`
 
 Kind: `enumValue`
 
@@ -456,7 +456,7 @@ public const Electron2D.DisplayServer.Feature TextToSpeech = 19
 Text-to-speech output.
 
 <a id="member-172e541dc423"></a>
-### Touchscreen
+### `Touchscreen`
 
 Kind: `enumValue`
 
@@ -469,7 +469,7 @@ public const Electron2D.DisplayServer.Feature Touchscreen = 2
 Touchscreen input.
 
 <a id="member-7ac631d06359"></a>
-### VirtualKeyboard
+### `VirtualKeyboard`
 
 Kind: `enumValue`
 
@@ -482,7 +482,7 @@ public const Electron2D.DisplayServer.Feature VirtualKeyboard = 6
 An on-screen keyboard.
 
 <a id="member-b219835a19a0"></a>
-### WindowDrag
+### `WindowDrag`
 
 Kind: `enumValue`
 
@@ -495,7 +495,7 @@ public const Electron2D.DisplayServer.Feature WindowDrag = 27
 Interactive native window dragging and resizing.
 
 <a id="member-e78ec5fca7f2"></a>
-### WindowEmbedding
+### `WindowEmbedding`
 
 Kind: `enumValue`
 
@@ -508,7 +508,7 @@ public const Electron2D.DisplayServer.Feature WindowEmbedding = 29
 Embedding of external native windows.
 
 <a id="member-f26e7a6a1d75"></a>
-### WindowTransparency
+### `WindowTransparency`
 
 Kind: `enumValue`
 

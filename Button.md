@@ -57,7 +57,7 @@ Text is translated through the node's domain. Fonts, icons and styles remain bor
 ## Member Details
 
 <a id="member-22313c534aa1"></a>
-### .ctor
+### `Button()`
 
 Kind: `constructor`
 
@@ -70,7 +70,7 @@ public Button()
 Creates an empty button with centered text and pointer input enabled.
 
 <a id="member-005cb9f78d36"></a>
-### .ctor
+### `Button(System.String)`
 
 Kind: `constructor`
 
@@ -91,7 +91,7 @@ Creates a button with untranslated source text.
 - `T:System.ArgumentNullException`: The text is null.
 
 <a id="member-163a1be28508"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -100,7 +100,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-c121afa9dfc9"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -109,7 +109,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-83b0a0701c2c"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -118,7 +118,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-3819aaa5e604"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -131,7 +131,7 @@ protected override Electron2D.Vector2 OnGetMinimumSize()
 - `T:System.Exception`: A borrowed resource or text-layout operation fails.
 
 <a id="member-830ff581775d"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -144,7 +144,7 @@ protected override System.Void OnNotification(System.Int32 what)
 - `T:System.Exception`: A resource, layout, drawing or inherited notification callback fails.
 
 <a id="member-1dffbebe0287"></a>
-### Alignment
+### `Alignment`
 
 Kind: `property`
 
@@ -166,7 +166,7 @@ Center initially. Raw numeric values are retained; Fill uses the paragraph's jus
 - `T:System.ObjectDisposedException`: The button is disposed.
 
 <a id="member-90824dcd2f91"></a>
-### AutowrapMode
+### `AutowrapMode`
 
 Kind: `property`
 
@@ -188,7 +188,7 @@ Off initially. Raw numeric values are retained.
 - `T:System.ObjectDisposedException`: The button is disposed.
 
 <a id="member-d6b3a4f3efba"></a>
-### AutowrapTrimFlags
+### `AutowrapTrimFlags`
 
 Kind: `property`
 
@@ -210,7 +210,7 @@ TrimEndEdgeSpaces initially. Only TrimIndent, TrimStartEdgeSpaces and TrimEndEdg
 - `T:System.ObjectDisposedException`: The button is disposed.
 
 <a id="member-38439a394d8c"></a>
-### ClipText
+### `ClipText`
 
 Kind: `property`
 
@@ -232,7 +232,7 @@ False initially. Drawing clips whole glyph advances to the available paragraph w
 - `T:System.ObjectDisposedException`: The button is disposed.
 
 <a id="member-5ec785f64d49"></a>
-### ExpandIcon
+### `ExpandIcon`
 
 Kind: `property`
 
@@ -254,7 +254,7 @@ False initially. Expanded icons do not contribute their intrinsic size to minimu
 - `T:System.ObjectDisposedException`: The button is disposed.
 
 <a id="member-627af31e89e2"></a>
-### Flat
+### `Flat`
 
 Kind: `property`
 
@@ -276,7 +276,7 @@ False initially. Focus decoration and minimum-size margins remain active.
 - `T:System.ObjectDisposedException`: The button is disposed.
 
 <a id="member-af21d1e2fbbd"></a>
-### Icon
+### `Icon`
 
 Kind: `property`
 
@@ -298,7 +298,7 @@ Null initially, using the optional theme icon. Equal identities are silent.
 - `T:System.InvalidOperationException`: An attached mutation is off its owner thread or occurs during capture.
 
 <a id="member-ccf79e0a9b06"></a>
-### IconAlignment
+### `IconAlignment`
 
 Kind: `property`
 
@@ -320,7 +320,7 @@ Left initially; left and right swap under RTL layout. Center permits text and ic
 - `T:System.ObjectDisposedException`: The button is disposed.
 
 <a id="member-3a7624031ca7"></a>
-### Language
+### `Language`
 
 Kind: `property`
 
@@ -344,7 +344,7 @@ Empty initially; uses the translation-domain locale, current culture, then tool 
 - `T:System.ObjectDisposedException`: The button is disposed.
 
 <a id="member-6085059a58cd"></a>
-### Text
+### `Text`
 
 Kind: `property`
 
@@ -367,7 +367,7 @@ Empty initially. Equal writes refresh a changed translation but otherwise remain
 - `T:System.ObjectDisposedException`: The button is disposed.
 
 <a id="member-9d1a93a3d709"></a>
-### TextDirection
+### `TextDirection`
 
 Kind: `property`
 
@@ -390,7 +390,7 @@ Auto initially. Inherited follows the control's layout direction; legacy negativ
 - `T:System.ObjectDisposedException`: The button is disposed.
 
 <a id="member-c48bd6c4d318"></a>
-### TextOverrunBehavior
+### `TextOverrunBehavior`
 
 Kind: `property`
 
@@ -412,7 +412,7 @@ NoTrimming initially. Unknown numeric values are retained without selecting an e
 - `T:System.ObjectDisposedException`: The button is disposed.
 
 <a id="member-91fb9606ccc8"></a>
-### VerticalIconAlignment
+### `VerticalIconAlignment`
 
 Kind: `property`
 

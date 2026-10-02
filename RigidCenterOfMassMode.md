@@ -33,7 +33,7 @@ public enum Electron2D.RigidCenterOfMassMode
 ## Member Details
 
 <a id="member-b49281360ce5"></a>
-### Auto
+### `Auto`
 
 Kind: `enumValue`
 
@@ -46,7 +46,7 @@ public const Electron2D.RigidCenterOfMassMode Auto = 0
 Derive the center from active collision geometry.
 
 <a id="member-2323a802c278"></a>
-### Custom
+### `Custom`
 
 Kind: `enumValue`
 

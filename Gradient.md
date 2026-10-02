@@ -55,7 +55,7 @@ Points are sorted lazily by indexed color/offset operations, Reverse and Sample.
 ## Member Details
 
 <a id="member-1c9f6ff1329a"></a>
-### .ctor
+### `Gradient()`
 
 Kind: `constructor`
 
@@ -68,7 +68,7 @@ public Gradient()
 Creates the default black-to-white transition at offsets zero and one.
 
 <a id="member-382b7cd290e2"></a>
-### AddPoint
+### `AddPoint(System.Single, Electron2D.Color)`
 
 Kind: `method`
 
@@ -91,7 +91,7 @@ Appends a color point and marks its storage for lazy sorting.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-c67f048f8170"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -100,7 +100,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-d9b96515ba0b"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -109,7 +109,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-e69159bcf35b"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -118,7 +118,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-4434b45ff664"></a>
-### GetColor
+### `GetColor(System.Int32)`
 
 Kind: `method`
 
@@ -144,7 +144,7 @@ The stored nonlinear color.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-aa804e5ab45c"></a>
-### GetOffset
+### `GetOffset(System.Int32)`
 
 Kind: `method`
 
@@ -170,7 +170,7 @@ The finite, unclamped offset.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-7808ebfd1e2c"></a>
-### GetPointCount
+### `GetPointCount()`
 
 Kind: `method`
 
@@ -191,7 +191,7 @@ The count, possibly zero.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-f9e0a05e95e0"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -200,7 +200,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-68bb74a1b7d6"></a>
-### RemovePoint
+### `RemovePoint(System.Int32)`
 
 Kind: `method`
 
@@ -223,7 +223,7 @@ Removes a point by its current storage index without sorting first.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-a62be3f0645b"></a>
-### Reverse
+### `Reverse()`
 
 Kind: `method`
 
@@ -240,7 +240,7 @@ Mirrors offsets around 0.5, sorts and emits Changed, including for an empty grad
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-288fbc70cfac"></a>
-### Sample
+### `Sample(System.Single)`
 
 Kind: `method`
 
@@ -270,7 +270,7 @@ Opaque black when empty, otherwise the interpolated color in nonlinear sRGB.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-8a00012abde5"></a>
-### SetColor
+### `SetColor(System.Int32, Electron2D.Color)`
 
 Kind: `method`
 
@@ -294,7 +294,7 @@ Sorts the points and replaces one color, then emits Changed even for an equal va
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-c02df532f98d"></a>
-### SetOffset
+### `SetOffset(System.Int32, System.Single)`
 
 Kind: `method`
 
@@ -322,7 +322,7 @@ Emits Changed even for an equal value.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-a4c347f6e889"></a>
-### Colors
+### `Colors`
 
 Kind: `property`
 
@@ -349,7 +349,7 @@ Initially opaque black and white. Finite HDR and signed channels are allowed.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-54ee46549066"></a>
-### InterpolationColorSpace
+### `InterpolationColorSpace`
 
 Kind: `property`
 
@@ -375,7 +375,7 @@ SRGB initially; Constant interpolation ignores the setting.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-ff24f76f8467"></a>
-### InterpolationMode
+### `InterpolationMode`
 
 Kind: `property`
 
@@ -401,7 +401,7 @@ Linear initially.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-f3bab1d86d94"></a>
-### Offsets
+### `Offsets`
 
 Kind: `property`
 

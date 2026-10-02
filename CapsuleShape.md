@@ -44,7 +44,7 @@ A direct Electron2D.CollisionShape borrows this resource. Center segments within
 ## Member Details
 
 <a id="member-3be2d84cbce2"></a>
-### .ctor
+### `CapsuleShape()`
 
 Kind: `constructor`
 
@@ -57,7 +57,7 @@ public CapsuleShape()
 Creates a capsule with ten-unit radius and thirty-unit full height.
 
 <a id="member-a6210b9e2fb4"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -66,7 +66,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-47a5cbdf65bb"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -75,7 +75,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-0ba0a3bb124c"></a>
-### GetRect
+### `GetRect()`
 
 Kind: `method`
 
@@ -84,7 +84,7 @@ public override Electron2D.Rect2 GetRect()
 ```
 
 <a id="member-f21c32171473"></a>
-### Height
+### `Height`
 
 Kind: `property`
 
@@ -105,7 +105,7 @@ Thirty by default; decreasing it below twice the radius also decreases the radiu
 - `T:System.ArgumentOutOfRangeException`: The height is negative or nonfinite.
 
 <a id="member-e7a54c3865ee"></a>
-### MidHeight
+### `MidHeight`
 
 Kind: `property`
 
@@ -126,7 +126,7 @@ Ten by default; this is Electron2D.CapsuleShape.Height minus twice Electron2D.Ca
 - `T:System.ArgumentOutOfRangeException`: The height is negative, nonfinite, or makes the full height overflow.
 
 <a id="member-45cac75d662d"></a>
-### Radius
+### `Radius`
 
 Kind: `property`
 

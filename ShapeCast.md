@@ -71,7 +71,7 @@ An enabled node samples in the internal fixed physics lane. Electron2D.ShapeCast
 ## Member Details
 
 <a id="member-db2128ca9a64"></a>
-### .ctor
+### `ShapeCast()`
 
 Kind: `constructor`
 
@@ -84,7 +84,7 @@ public ShapeCast()
 Creates a detached, enabled shape cast with a fifty-unit local target.
 
 <a id="member-5c09a16a5670"></a>
-### AddException
+### `AddException(Electron2D.CollisionObject)`
 
 Kind: `method`
 
@@ -105,7 +105,7 @@ Adds a scene collider RID to the exception set.
 - `T:System.ArgumentNullException`: The node is null.
 
 <a id="member-988e7ba7a0a8"></a>
-### AddExceptionRID
+### `AddExceptionRID(Electron2D.RID)`
 
 Kind: `method`
 
@@ -122,7 +122,7 @@ Adds a collider RID to the exception set.
 - `rid`: The collider identity; duplicate additions do nothing.
 
 <a id="member-1357b420fa21"></a>
-### ClearExceptions
+### `ClearExceptions()`
 
 Kind: `method`
 
@@ -135,7 +135,7 @@ public System.Void ClearExceptions()
 Clears all current exceptions, including an active parent exception.
 
 <a id="member-676e4382d627"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -144,7 +144,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-df9b069a3712"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -153,7 +153,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-5f5ca2fe57dc"></a>
-### ForceShapecastUpdate
+### `ForceShapecastUpdate()`
 
 Kind: `method`
 
@@ -170,7 +170,7 @@ Samples the current space immediately, including while disabled or before the fi
 - `T:System.InvalidOperationException`: The node is detached, off-owner, stepping, or has no live Shape.
 
 <a id="member-08e9f3c45de8"></a>
-### GetClosestCollisionSafeFraction
+### `GetClosestCollisionSafeFraction()`
 
 Kind: `method`
 
@@ -187,7 +187,7 @@ Returns the last safe fraction of the local target displacement.
 Zero before a moving sample; one on a moving sample without a new collision.
 
 <a id="member-5a1b574c3e08"></a>
-### GetClosestCollisionUnsafeFraction
+### `GetClosestCollisionUnsafeFraction()`
 
 Kind: `method`
 
@@ -204,7 +204,7 @@ Returns the last unsafe fraction of the local target displacement.
 Zero before a moving sample; one on a moving sample without a new collision.
 
 <a id="member-4cbe1887fc77"></a>
-### GetCollider
+### `GetCollider(System.Int32)`
 
 Kind: `method`
 
@@ -229,7 +229,7 @@ A scene object, or null for a server-only or disposed collider.
 - `T:System.ArgumentOutOfRangeException`: The index is not present in the last snapshot.
 
 <a id="member-abd7116e83d2"></a>
-### GetColliderRID
+### `GetColliderRID(System.Int32)`
 
 Kind: `method`
 
@@ -254,7 +254,7 @@ The collider identity at the last sample.
 - `T:System.ArgumentOutOfRangeException`: The index is not present in the last snapshot.
 
 <a id="member-9526f6f34062"></a>
-### GetColliderShape
+### `GetColliderShape(System.Int32)`
 
 Kind: `method`
 
@@ -279,7 +279,7 @@ The direct shape-owner index.
 - `T:System.ArgumentOutOfRangeException`: The index is not present in the last snapshot.
 
 <a id="member-c2e8a1b026a9"></a>
-### GetCollisionCount
+### `GetCollisionCount()`
 
 Kind: `method`
 
@@ -296,7 +296,7 @@ Returns the number of cached contacts.
 Zero before a successful hit or after a miss.
 
 <a id="member-718de1b9a607"></a>
-### GetCollisionMaskValue
+### `GetCollisionMaskValue(System.Int32)`
 
 Kind: `method`
 
@@ -321,7 +321,7 @@ Whether the bit is set.
 - `T:System.ArgumentOutOfRangeException`: The layer number is outside one through 32.
 
 <a id="member-84226a11de82"></a>
-### GetCollisionNormal
+### `GetCollisionNormal(System.Int32)`
 
 Kind: `method`
 
@@ -346,7 +346,7 @@ The global contact normal.
 - `T:System.ArgumentOutOfRangeException`: The index is not present in the last snapshot.
 
 <a id="member-9925ac157701"></a>
-### GetCollisionPoint
+### `GetCollisionPoint(System.Int32)`
 
 Kind: `method`
 
@@ -371,7 +371,7 @@ The contact point.
 - `T:System.ArgumentOutOfRangeException`: The index is not present in the last snapshot.
 
 <a id="member-c115fcd099d6"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -380,7 +380,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-8b54b313072e"></a>
-### IsColliding
+### `IsColliding()`
 
 Kind: `method`
 
@@ -397,7 +397,7 @@ Returns whether the last sample detected any collider.
 False before a hit, after a miss, or immediately after disabling.
 
 <a id="member-2c4b83fe929a"></a>
-### OnEnterTree
+### `OnEnterTree()`
 
 Kind: `method`
 
@@ -406,7 +406,7 @@ protected override System.Void OnEnterTree()
 ```
 
 <a id="member-27486675a42f"></a>
-### OnExitTree
+### `OnExitTree()`
 
 Kind: `method`
 
@@ -415,7 +415,7 @@ protected override System.Void OnExitTree()
 ```
 
 <a id="member-3f959ccb83d0"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -424,7 +424,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-7bf25984dbb3"></a>
-### RemoveException
+### `RemoveException(Electron2D.CollisionObject)`
 
 Kind: `method`
 
@@ -445,7 +445,7 @@ Removes a scene collider RID from the exception set.
 - `T:System.ArgumentNullException`: The node is null.
 
 <a id="member-ba6322720ec8"></a>
-### RemoveExceptionRID
+### `RemoveExceptionRID(Electron2D.RID)`
 
 Kind: `method`
 
@@ -462,7 +462,7 @@ Removes a collider RID from the exception set.
 - `rid`: The identity to include again.
 
 <a id="member-e995866d60cf"></a>
-### SetCollisionMaskValue
+### `SetCollisionMaskValue(System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -484,7 +484,7 @@ Changes a one-based collision-layer bit.
 - `T:System.ArgumentOutOfRangeException`: The layer number is outside one through 32.
 
 <a id="member-032f7f7efda2"></a>
-### CollideWithAreas
+### `CollideWithAreas`
 
 Kind: `property`
 
@@ -501,7 +501,7 @@ Gets or sets whether Area sensors can be reported.
 False by default.
 
 <a id="member-9884d59af2e8"></a>
-### CollideWithBodies
+### `CollideWithBodies`
 
 Kind: `property`
 
@@ -518,7 +518,7 @@ Gets or sets whether physics bodies can be reported.
 True by default.
 
 <a id="member-57df7713135b"></a>
-### CollisionMask
+### `CollisionMask`
 
 Kind: `property`
 
@@ -535,7 +535,7 @@ Gets or sets eligible collider-layer bits.
 Layer one by default.
 
 <a id="member-51022415bd24"></a>
-### CollisionResult
+### `CollisionResult`
 
 Kind: `property`
 
@@ -552,7 +552,7 @@ Returns a caller-owned copy of every cached typed contact.
 An empty array before a hit or after a miss; scene references resolve at read time.
 
 <a id="member-b99e9db532b5"></a>
-### Enabled
+### `Enabled`
 
 Kind: `property`
 
@@ -569,7 +569,7 @@ Gets or sets automatic fixed-frame sampling.
 True by default. Disabling clears only the collision flag.
 
 <a id="member-2218c4f1714a"></a>
-### ExcludeParent
+### `ExcludeParent`
 
 Kind: `property`
 
@@ -586,7 +586,7 @@ Gets or sets whether a direct CollisionObject parent is excluded.
 True by default.
 
 <a id="member-ede6d99afbe1"></a>
-### Margin
+### `Margin`
 
 Kind: `property`
 
@@ -607,7 +607,7 @@ Zero by default.
 - `T:System.ArgumentOutOfRangeException`: The value is negative or nonfinite.
 
 <a id="member-41c2f5033768"></a>
-### MaxResults
+### `MaxResults`
 
 Kind: `property`
 
@@ -624,7 +624,7 @@ Gets or sets the maximum number of different collider RIDs returned per sample.
 32 by default; zero or a negative value returns no contacts.
 
 <a id="member-be53f4f4efd1"></a>
-### Shape
+### `Shape`
 
 Kind: `property`
 
@@ -645,7 +645,7 @@ Null by default; a null shape cannot be sampled.
 - `T:System.ObjectDisposedException`: The assigned shape was disposed.
 
 <a id="member-c2c1383ce356"></a>
-### TargetPosition
+### `TargetPosition`
 
 Kind: `property`
 

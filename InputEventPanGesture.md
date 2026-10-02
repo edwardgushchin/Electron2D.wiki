@@ -40,7 +40,7 @@ public sealed class Electron2D.InputEventPanGesture
 ## Member Details
 
 <a id="member-b9f1eb81fb57"></a>
-### .ctor
+### `InputEventPanGesture()`
 
 Kind: `constructor`
 
@@ -49,7 +49,7 @@ public InputEventPanGesture()
 ```
 
 <a id="member-cfad5f675c64"></a>
-### AsText
+### `AsText()`
 
 Kind: `method`
 
@@ -70,7 +70,7 @@ The local position and unscaled source delta.
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-8d1aff38b66c"></a>
-### CopyEventStateTo
+### `CopyEventStateTo(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -79,7 +79,7 @@ protected override System.Void CopyEventStateTo(Electron2D.InputEvent target)
 ```
 
 <a id="member-076e7e06a7ec"></a>
-### CreateEventInstance
+### `CreateEventInstance()`
 
 Kind: `method`
 
@@ -88,7 +88,7 @@ protected override Electron2D.InputEvent CreateEventInstance()
 ```
 
 <a id="member-e552238eb623"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -97,7 +97,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-98cf3f5207e2"></a>
-### XformedBy
+### `XformedBy(Electron2D.Transform, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -110,7 +110,7 @@ public override Electron2D.InputEvent XformedBy(Electron2D.Transform transform, 
 - `T:System.ArgumentOutOfRangeException`: transform or localOffset is nonfinite, or transformed coordinates overflow; rejected before copying.
 
 <a id="member-877893addab9"></a>
-### Delta
+### `Delta`
 
 Kind: `property`
 

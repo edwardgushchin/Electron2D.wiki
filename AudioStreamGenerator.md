@@ -46,7 +46,7 @@ Playback borrows this resource. BufferLength determines queue capacity only at p
 ## Member Details
 
 <a id="member-c8250ad859fc"></a>
-### .ctor
+### `AudioStreamGenerator()`
 
 Kind: `constructor`
 
@@ -59,7 +59,7 @@ public AudioStreamGenerator()
 Creates a custom-rate 44100 Hz generator with a half-second requested buffer.
 
 <a id="member-89e7a3709f2d"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -68,7 +68,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-7e027754191d"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -77,7 +77,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-2769a517be51"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -86,7 +86,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-0583c171fdc1"></a>
-### OnGetStreamName
+### `OnGetStreamName()`
 
 Kind: `method`
 
@@ -95,7 +95,7 @@ protected override System.String OnGetStreamName()
 ```
 
 <a id="member-bb3e4528ff2f"></a>
-### OnInstantiatePlayback
+### `OnInstantiatePlayback()`
 
 Kind: `method`
 
@@ -104,7 +104,7 @@ protected override Electron2D.AudioStreamPlayback OnInstantiatePlayback()
 ```
 
 <a id="member-6357252ea7d5"></a>
-### BufferLength
+### `BufferLength`
 
 Kind: `property`
 
@@ -130,7 +130,7 @@ Playback creation truncates rate times duration to source frames, rounds storage
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-713f34a00b2c"></a>
-### MixRate
+### `MixRate`
 
 Kind: `property`
 
@@ -152,7 +152,7 @@ Gets or sets the positive finite custom sampling frequency in Hz.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-0cb66030bd90"></a>
-### MixRateMode
+### `MixRateMode`
 
 Kind: `property`
 

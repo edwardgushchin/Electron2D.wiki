@@ -68,7 +68,7 @@ Text positions specify the baseline. Fonts borrow fallback resources and forward
 ## Member Details
 
 <a id="member-6a6ac1411a61"></a>
-### .ctor
+### `Font()`
 
 Kind: `constructor`
 
@@ -81,7 +81,7 @@ protected Font()
 Initializes empty fallback lists and caches for sixty-four lines and sixteen paragraphs.
 
 <a id="member-d923b7fed5be"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -90,7 +90,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-228f6f37c51a"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -99,7 +99,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-1699865eab8a"></a>
-### DrawChar
+### `DrawChar(Electron2D.CanvasItem, Electron2D.Vector2, System.Int32, System.Int32, System.Nullable<Electron2D.Color>, System.Single)`
 
 Kind: `method`
 
@@ -133,7 +133,7 @@ The character advance, or zero when missing.
 - `T:System.ObjectDisposedException`: A required resource or canvas item is disposed.
 
 <a id="member-671130eebabd"></a>
-### DrawCharOutline
+### `DrawCharOutline(Electron2D.CanvasItem, Electron2D.Vector2, System.Int32, System.Int32, System.Int32, System.Nullable<Electron2D.Color>, System.Single)`
 
 Kind: `method`
 
@@ -168,7 +168,7 @@ The character advance.
 - `T:System.ObjectDisposedException`: A required resource or canvas item is disposed.
 
 <a id="member-bfbf06c91386"></a>
-### DrawMultilineString
+### `DrawMultilineString(Electron2D.CanvasItem, Electron2D.Vector2, System.String, Electron2D.HorizontalAlignment, System.Single, System.Int32, System.Int32, System.Nullable<Electron2D.Color>, Electron2D.TextLineBreakFlags, Electron2D.TextJustificationFlags, Electron2D.TextDirection, Electron2D.TextOrientation, System.Single)`
 
 Kind: `method`
 
@@ -205,7 +205,7 @@ Draws a Unicode-wrapped paragraph with the first line at the supplied baseline.
 - `T:System.ObjectDisposedException`: A required resource or canvas item is disposed.
 
 <a id="member-58dbf311c109"></a>
-### DrawMultilineStringOutline
+### `DrawMultilineStringOutline(Electron2D.CanvasItem, Electron2D.Vector2, System.String, Electron2D.HorizontalAlignment, System.Single, System.Int32, System.Int32, System.Int32, System.Nullable<Electron2D.Color>, Electron2D.TextLineBreakFlags, Electron2D.TextJustificationFlags, Electron2D.TextDirection, Electron2D.TextOrientation, System.Single)`
 
 Kind: `method`
 
@@ -243,7 +243,7 @@ Draws the outline of a Unicode-wrapped paragraph with its first line at the supp
 - `T:System.ObjectDisposedException`: A required resource or canvas item is disposed.
 
 <a id="member-9754f746f89e"></a>
-### DrawString
+### `DrawString(Electron2D.CanvasItem, Electron2D.Vector2, System.String, Electron2D.HorizontalAlignment, System.Single, System.Int32, System.Nullable<Electron2D.Color>, Electron2D.TextJustificationFlags, Electron2D.TextDirection, Electron2D.TextOrientation, System.Single)`
 
 Kind: `method`
 
@@ -278,7 +278,7 @@ Draws a shaped single line at a baseline position.
 - `T:System.ObjectDisposedException`: A required resource or canvas item is disposed.
 
 <a id="member-ff9c1080b61a"></a>
-### DrawStringOutline
+### `DrawStringOutline(Electron2D.CanvasItem, Electron2D.Vector2, System.String, Electron2D.HorizontalAlignment, System.Single, System.Int32, System.Int32, System.Nullable<Electron2D.Color>, Electron2D.TextJustificationFlags, Electron2D.TextDirection, Electron2D.TextOrientation, System.Single)`
 
 Kind: `method`
 
@@ -314,7 +314,7 @@ Draws the outline of a shaped single line at a baseline position.
 - `T:System.ObjectDisposedException`: A required resource or canvas item is disposed.
 
 <a id="member-81fbbe91036e"></a>
-### GetAscent
+### `GetAscent(System.Int32)`
 
 Kind: `method`
 
@@ -340,7 +340,7 @@ Pixels above the baseline, including top spacing.
 - `T:System.ObjectDisposedException`: The font or a required fallback is disposed.
 
 <a id="member-739b1828354e"></a>
-### GetCharSize
+### `GetCharSize(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -367,7 +367,7 @@ Its advance and the font height, or zero when no face contains it.
 - `T:System.ObjectDisposedException`: The font or a required fallback is disposed.
 
 <a id="member-57eb99f90d74"></a>
-### GetDescent
+### `GetDescent(System.Int32)`
 
 Kind: `method`
 
@@ -393,7 +393,7 @@ Pixels below the baseline, including bottom spacing.
 - `T:System.ObjectDisposedException`: The font or a required fallback is disposed.
 
 <a id="member-53fd74db0a19"></a>
-### GetFaceCount
+### `GetFaceCount()`
 
 Kind: `method`
 
@@ -414,7 +414,7 @@ The collection face count, or zero without data.
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-8c9270135309"></a>
-### GetFontName
+### `GetFontName()`
 
 Kind: `method`
 
@@ -435,7 +435,7 @@ The family name.
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-b1c91f708f74"></a>
-### GetFontStretch
+### `GetFontStretch()`
 
 Kind: `method`
 
@@ -456,7 +456,7 @@ The stretch percentage.
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-379a18fe1db3"></a>
-### GetFontStyle
+### `GetFontStyle()`
 
 Kind: `method`
 
@@ -477,7 +477,7 @@ The style flags.
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-51120c18805e"></a>
-### GetFontStyleName
+### `GetFontStyleName()`
 
 Kind: `method`
 
@@ -498,7 +498,7 @@ The style name, or an empty name without data.
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-0c656da5abeb"></a>
-### GetFontWeight
+### `GetFontWeight()`
 
 Kind: `method`
 
@@ -519,7 +519,7 @@ The weight, with four hundred representing normal weight.
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-113417d4ce09"></a>
-### GetHeight
+### `GetHeight(System.Int32)`
 
 Kind: `method`
 
@@ -545,7 +545,7 @@ The line height in logical pixels.
 - `T:System.ObjectDisposedException`: The font or a required fallback is disposed.
 
 <a id="member-3f09c112df95"></a>
-### GetMultilineStringSize
+### `GetMultilineStringSize(System.String, Electron2D.HorizontalAlignment, System.Single, System.Int32, System.Int32, Electron2D.TextLineBreakFlags, Electron2D.TextJustificationFlags, Electron2D.TextDirection, Electron2D.TextOrientation)`
 
 Kind: `method`
 
@@ -580,7 +580,7 @@ The visible paragraph size.
 - `T:System.ObjectDisposedException`: The font or a required fallback is disposed.
 
 <a id="member-ffab2c807c96"></a>
-### GetOpenTypeFeatures
+### `GetOpenTypeFeatures()`
 
 Kind: `method`
 
@@ -601,7 +601,7 @@ An independent empty dictionary for a scalable font; file-level feature defaults
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-14c57a953f8b"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -610,7 +610,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-d45d2f595729"></a>
-### GetSpacing
+### `GetSpacing(Electron2D.TextSpacingType)`
 
 Kind: `method`
 
@@ -636,7 +636,7 @@ Zero for an unmodified font.
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-1d80955bc4e1"></a>
-### GetStringSize
+### `GetStringSize(System.String, Electron2D.HorizontalAlignment, System.Single, System.Int32, Electron2D.TextJustificationFlags, Electron2D.TextDirection, Electron2D.TextOrientation)`
 
 Kind: `method`
 
@@ -669,7 +669,7 @@ The shaped line size in logical pixels.
 - `T:System.ObjectDisposedException`: The font or a required fallback is disposed.
 
 <a id="member-c6feb6e44f1e"></a>
-### GetSupportedChars
+### `GetSupportedChars()`
 
 Kind: `method`
 
@@ -690,7 +690,7 @@ A string containing the distinct supported scalars.
 - `T:System.ObjectDisposedException`: The font or a required fallback is disposed.
 
 <a id="member-64ef60cda6cf"></a>
-### GetUnderlinePosition
+### `GetUnderlinePosition(System.Int32)`
 
 Kind: `method`
 
@@ -716,7 +716,7 @@ Underline offset in pixels.
 - `T:System.ObjectDisposedException`: The font or a required fallback is disposed.
 
 <a id="member-477a9b0d0f35"></a>
-### GetUnderlineThickness
+### `GetUnderlineThickness(System.Int32)`
 
 Kind: `method`
 
@@ -742,7 +742,7 @@ Underline thickness in pixels.
 - `T:System.ObjectDisposedException`: The font or a required fallback is disposed.
 
 <a id="member-c0b7fac53d5f"></a>
-### HasChar
+### `HasChar(System.Int32)`
 
 Kind: `method`
 
@@ -768,7 +768,7 @@ Whether a glyph is available.
 - `T:System.ObjectDisposedException`: The font or a required fallback is disposed.
 
 <a id="member-ad3055701a43"></a>
-### OnResetState
+### `OnResetState()`
 
 Kind: `method`
 
@@ -777,7 +777,7 @@ protected override System.Void OnResetState()
 ```
 
 <a id="member-903815035c45"></a>
-### SetCacheCapacity
+### `SetCacheCapacity(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -800,7 +800,7 @@ Sets the bounded least-recently-used layout cache capacities.
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-09d1d669cc61"></a>
-### Fallbacks
+### `Fallbacks`
 
 Kind: `property`
 

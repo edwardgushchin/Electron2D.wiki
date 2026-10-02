@@ -35,7 +35,7 @@ public enum Electron2D.LayoutPresetMode
 ## Member Details
 
 <a id="member-3153b35043d6"></a>
-### KeepHeight
+### `KeepHeight`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.LayoutPresetMode KeepHeight = 2
 Use intrinsic minimum width and keep the current height.
 
 <a id="member-cd0684f78ed7"></a>
-### KeepSize
+### `KeepSize`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.LayoutPresetMode KeepSize = 3
 Keep the current width and height.
 
 <a id="member-65b1326b02e9"></a>
-### KeepWidth
+### `KeepWidth`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.LayoutPresetMode KeepWidth = 1
 Keep the current width and use intrinsic minimum height.
 
 <a id="member-75f3156c211e"></a>
-### MinSize
+### `MinSize`
 
 Kind: `enumValue`
 

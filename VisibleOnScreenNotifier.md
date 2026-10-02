@@ -45,7 +45,7 @@ Detection uses conservative transformed bounds, visibility and viewport culling;
 ## Member Details
 
 <a id="member-a746664426bb"></a>
-### .ctor
+### `VisibleOnScreenNotifier()`
 
 Kind: `constructor`
 
@@ -58,7 +58,7 @@ public VisibleOnScreenNotifier()
 Creates an initially off-screen notifier with a centered 20 by 20 rectangle.
 
 <a id="member-e05b3baffe5d"></a>
-### ScreenEntered
+### `ScreenEntered`
 
 Kind: `event`
 
@@ -75,7 +75,7 @@ Occurs after this rectangle first participates in a submitted canvas frame.
 State is committed before delivery. Runs on the scene owner thread before FramePostDraw; later queued notifiers are attempted after a handler fails.
 
 <a id="member-0cf27406d1f8"></a>
-### ScreenExited
+### `ScreenExited`
 
 Kind: `event`
 
@@ -92,7 +92,7 @@ Occurs when a rendered frame no longer contains any visible part of this rectang
 Tree exit clears state without this event. Hidden or stopped render loops retain the last sample.
 
 <a id="member-f5fba0eb21bc"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -101,7 +101,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-596ee2c96c55"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -110,7 +110,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-f2a05fa70c61"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -119,7 +119,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-e0b82e476cd0"></a>
-### IsOnScreen
+### `IsOnScreen()`
 
 Kind: `method`
 
@@ -141,7 +141,7 @@ False before the first frame or while detached; otherwise the sampled screen sta
 - `T:System.ObjectDisposedException`: The notifier is disposed.
 
 <a id="member-0d2555dc410b"></a>
-### Rect
+### `Rect`
 
 Kind: `property`
 

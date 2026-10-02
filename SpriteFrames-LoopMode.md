@@ -34,7 +34,7 @@ public enum Electron2D.SpriteFrames.LoopMode
 ## Member Details
 
 <a id="member-25b0f60d74dc"></a>
-### Linear
+### `Linear`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.SpriteFrames.LoopMode Linear = 1
 Wrap to the opposite endpoint.
 
 <a id="member-8c21f3243de2"></a>
-### None
+### `None`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.SpriteFrames.LoopMode None = 0
 Play once and pause at the endpoint.
 
 <a id="member-dd3d317e8614"></a>
-### PingPong
+### `PingPong`
 
 Kind: `enumValue`
 

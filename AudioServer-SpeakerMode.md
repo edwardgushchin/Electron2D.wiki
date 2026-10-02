@@ -35,7 +35,7 @@ public enum Electron2D.AudioServer.SpeakerMode
 ## Member Details
 
 <a id="member-58fa8f2875ca"></a>
-### Stereo
+### `Stereo`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.AudioServer.SpeakerMode Stereo = 0
 Left and right output.
 
 <a id="member-914155b94836"></a>
-### Surround31
+### `Surround31`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.AudioServer.SpeakerMode Surround31 = 1
 Three full-range channels and low frequency.
 
 <a id="member-aa867e5c3eb3"></a>
-### Surround51
+### `Surround51`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.AudioServer.SpeakerMode Surround51 = 2
 Five full-range channels and low frequency.
 
 <a id="member-5f06d3b754e6"></a>
-### Surround71
+### `Surround71`
 
 Kind: `enumValue`
 

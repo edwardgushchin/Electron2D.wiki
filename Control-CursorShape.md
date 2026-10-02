@@ -48,7 +48,7 @@ public enum Electron2D.Control.CursorShape
 ## Member Details
 
 <a id="member-ef6aa0b4a2f5"></a>
-### Arrow
+### `Arrow`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.Control.CursorShape Arrow = 0
 Arrow pointer.
 
 <a id="member-6728633a39d8"></a>
-### BDiagSize
+### `BDiagSize`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.Control.CursorShape BDiagSize = 11
 Northeast-southwest diagonal resize.
 
 <a id="member-18547e4a326b"></a>
-### Busy
+### `Busy`
 
 Kind: `enumValue`
 
@@ -87,7 +87,7 @@ public const Electron2D.Control.CursorShape Busy = 5
 Blocking wait.
 
 <a id="member-5afa46d59541"></a>
-### CanDrop
+### `CanDrop`
 
 Kind: `enumValue`
 
@@ -100,7 +100,7 @@ public const Electron2D.Control.CursorShape CanDrop = 7
 Drop allowed.
 
 <a id="member-fb8d0bb6fa52"></a>
-### Cross
+### `Cross`
 
 Kind: `enumValue`
 
@@ -113,7 +113,7 @@ public const Electron2D.Control.CursorShape Cross = 3
 Crosshair.
 
 <a id="member-252a7a41fa52"></a>
-### Drag
+### `Drag`
 
 Kind: `enumValue`
 
@@ -126,7 +126,7 @@ public const Electron2D.Control.CursorShape Drag = 6
 Drag.
 
 <a id="member-b1138b45198f"></a>
-### FDiagSize
+### `FDiagSize`
 
 Kind: `enumValue`
 
@@ -139,7 +139,7 @@ public const Electron2D.Control.CursorShape FDiagSize = 12
 Northwest-southeast diagonal resize.
 
 <a id="member-4d8ee825f8f2"></a>
-### Forbidden
+### `Forbidden`
 
 Kind: `enumValue`
 
@@ -152,7 +152,7 @@ public const Electron2D.Control.CursorShape Forbidden = 8
 Drop forbidden.
 
 <a id="member-f427eb148584"></a>
-### HSize
+### `HSize`
 
 Kind: `enumValue`
 
@@ -165,7 +165,7 @@ public const Electron2D.Control.CursorShape HSize = 10
 Horizontal resize.
 
 <a id="member-869fa4ab742d"></a>
-### HSplit
+### `HSplit`
 
 Kind: `enumValue`
 
@@ -178,7 +178,7 @@ public const Electron2D.Control.CursorShape HSplit = 15
 Horizontal split resize.
 
 <a id="member-e64ea8cdf7cb"></a>
-### Help
+### `Help`
 
 Kind: `enumValue`
 
@@ -191,7 +191,7 @@ public const Electron2D.Control.CursorShape Help = 16
 Help.
 
 <a id="member-df3724fee6e7"></a>
-### IBeam
+### `IBeam`
 
 Kind: `enumValue`
 
@@ -204,7 +204,7 @@ public const Electron2D.Control.CursorShape IBeam = 1
 Text selection.
 
 <a id="member-54b168b90e7b"></a>
-### Move
+### `Move`
 
 Kind: `enumValue`
 
@@ -217,7 +217,7 @@ public const Electron2D.Control.CursorShape Move = 13
 Move in any direction.
 
 <a id="member-971c9e537133"></a>
-### PointingHand
+### `PointingHand`
 
 Kind: `enumValue`
 
@@ -230,7 +230,7 @@ public const Electron2D.Control.CursorShape PointingHand = 2
 Clickable link.
 
 <a id="member-5da5033ec62c"></a>
-### VSize
+### `VSize`
 
 Kind: `enumValue`
 
@@ -243,7 +243,7 @@ public const Electron2D.Control.CursorShape VSize = 9
 Vertical resize.
 
 <a id="member-f6f885ac0deb"></a>
-### VSplit
+### `VSplit`
 
 Kind: `enumValue`
 
@@ -256,7 +256,7 @@ public const Electron2D.Control.CursorShape VSplit = 14
 Vertical split resize.
 
 <a id="member-b8679cc7c84b"></a>
-### Wait
+### `Wait`
 
 Kind: `enumValue`
 

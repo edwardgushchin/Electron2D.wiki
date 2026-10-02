@@ -64,7 +64,7 @@ Sampling uses an internal managed algorithm. Coordinate changes and copying requ
 ## Member Details
 
 <a id="member-df012b7a0a0d"></a>
-### .ctor
+### `FastNoiseLite()`
 
 Kind: `constructor`
 
@@ -77,7 +77,7 @@ public FastNoiseLite()
 Creates a generator with the documented default noise and warp settings.
 
 <a id="member-85472a0d3c10"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -86,7 +86,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-bddf283bc980"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -95,7 +95,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-0a50df99616a"></a>
-### GetNoise1D
+### `GetNoise1D(System.Single)`
 
 Kind: `method`
 
@@ -104,7 +104,7 @@ public override System.Single GetNoise1D(System.Single x)
 ```
 
 <a id="member-cd5383e50d77"></a>
-### GetNoise2D
+### `GetNoise2D(System.Single, System.Single)`
 
 Kind: `method`
 
@@ -113,7 +113,7 @@ public override System.Single GetNoise2D(System.Single x, System.Single y)
 ```
 
 <a id="member-5ce1578f6ed4"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -122,7 +122,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-2e5e8dcf2a59"></a>
-### CellularDistanceFunction
+### `CellularDistanceFunction`
 
 Kind: `property`
 
@@ -139,7 +139,7 @@ Gets or sets the cellular distance function.
 CellularDistanceFunction.Euclidean by default.
 
 <a id="member-a129f190b987"></a>
-### CellularJitter
+### `CellularJitter`
 
 Kind: `property`
 
@@ -156,7 +156,7 @@ Gets or sets cellular jitter.
 1f by default.
 
 <a id="member-5e5b9f6ac9af"></a>
-### CellularReturnType
+### `CellularReturnType`
 
 Kind: `property`
 
@@ -173,7 +173,7 @@ Gets or sets the cellular return mode.
 CellularReturnType.Distance by default.
 
 <a id="member-be42d9210d16"></a>
-### DomainWarpAmplitude
+### `DomainWarpAmplitude`
 
 Kind: `property`
 
@@ -190,7 +190,7 @@ Gets or sets domain warp amplitude.
 30f by default.
 
 <a id="member-bf86c08ad7b4"></a>
-### DomainWarpEnabled
+### `DomainWarpEnabled`
 
 Kind: `property`
 
@@ -207,7 +207,7 @@ Gets or sets domain warp enabled.
 false by default.
 
 <a id="member-1caff9e29285"></a>
-### DomainWarpFractalGain
+### `DomainWarpFractalGain`
 
 Kind: `property`
 
@@ -224,7 +224,7 @@ Gets or sets domain warp fractal gain.
 0.5f by default.
 
 <a id="member-1d70b9476cf9"></a>
-### DomainWarpFractalLacunarity
+### `DomainWarpFractalLacunarity`
 
 Kind: `property`
 
@@ -241,7 +241,7 @@ Gets or sets domain warp fractal lacunarity.
 6f by default.
 
 <a id="member-14a0db1e011e"></a>
-### DomainWarpFractalOctaves
+### `DomainWarpFractalOctaves`
 
 Kind: `property`
 
@@ -258,7 +258,7 @@ Gets or sets domain warp fractal octaves.
 5 by default.
 
 <a id="member-c011aa8c0309"></a>
-### DomainWarpFractalType
+### `DomainWarpFractalType`
 
 Kind: `property`
 
@@ -275,7 +275,7 @@ Gets or sets domain warp fractal type.
 DomainWarpFractalType.Progressive by default.
 
 <a id="member-57be0c611b12"></a>
-### DomainWarpFrequency
+### `DomainWarpFrequency`
 
 Kind: `property`
 
@@ -292,7 +292,7 @@ Gets or sets domain warp frequency.
 0.05f by default.
 
 <a id="member-01c80e2d96bc"></a>
-### DomainWarpType
+### `DomainWarpType`
 
 Kind: `property`
 
@@ -309,7 +309,7 @@ Gets or sets domain warp type.
 DomainWarpType.Simplex by default.
 
 <a id="member-2a2d849bc3c7"></a>
-### FractalGain
+### `FractalGain`
 
 Kind: `property`
 
@@ -326,7 +326,7 @@ Gets or sets fractal gain.
 0.5f by default.
 
 <a id="member-d6bbbeb52399"></a>
-### FractalLacunarity
+### `FractalLacunarity`
 
 Kind: `property`
 
@@ -343,7 +343,7 @@ Gets or sets fractal lacunarity.
 2f by default.
 
 <a id="member-60703f7aa4b7"></a>
-### FractalOctaves
+### `FractalOctaves`
 
 Kind: `property`
 
@@ -360,7 +360,7 @@ Gets or sets fractal octaves.
 5 by default.
 
 <a id="member-646bd1b4f278"></a>
-### FractalPingPongStrength
+### `FractalPingPongStrength`
 
 Kind: `property`
 
@@ -377,7 +377,7 @@ Gets or sets fractal ping-pong strength.
 2f by default.
 
 <a id="member-7460cd2a30c0"></a>
-### FractalType
+### `FractalType`
 
 Kind: `property`
 
@@ -394,7 +394,7 @@ Gets or sets fractal type.
 FractalType.FBM by default.
 
 <a id="member-527bcb00f344"></a>
-### FractalWeightedStrength
+### `FractalWeightedStrength`
 
 Kind: `property`
 
@@ -411,7 +411,7 @@ Gets or sets fractal weighted strength.
 0f by default.
 
 <a id="member-7f7fe075c0a8"></a>
-### Frequency
+### `Frequency`
 
 Kind: `property`
 
@@ -428,7 +428,7 @@ Gets or sets frequency.
 0.01f by default.
 
 <a id="member-d434ed47be51"></a>
-### NoiseType
+### `NoiseType`
 
 Kind: `property`
 
@@ -445,7 +445,7 @@ Gets or sets the noise algorithm.
 NoiseType.SimplexSmooth by default.
 
 <a id="member-ed06ac3e0aca"></a>
-### Offset
+### `Offset`
 
 Kind: `property`
 
@@ -462,7 +462,7 @@ Gets or sets offset.
 Vector2.Zero by default.
 
 <a id="member-4824446e4696"></a>
-### Seed
+### `Seed`
 
 Kind: `property`
 

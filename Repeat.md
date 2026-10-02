@@ -34,7 +34,7 @@ public enum Electron2D.Repeat
 ## Member Details
 
 <a id="member-1a266f925161"></a>
-### Mirror
+### `Mirror`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.Repeat Mirror = 2
 Reflect alternating unit intervals.
 
 <a id="member-1ebafd2d226c"></a>
-### None
+### `None`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.Repeat None = 0
 Clamp to the endpoint colors.
 
 <a id="member-d8b5b96975a1"></a>
-### Repeat
+### `Repeat`
 
 Kind: `enumValue`
 

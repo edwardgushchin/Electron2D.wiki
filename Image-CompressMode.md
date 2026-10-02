@@ -37,7 +37,7 @@ public enum Electron2D.Image.CompressMode
 ## Member Details
 
 <a id="member-b532d6c67744"></a>
-### Astc
+### `Astc`
 
 Kind: `enumValue`
 
@@ -50,7 +50,7 @@ public const Electron2D.Image.CompressMode Astc = 4
 Selects the ASTC family.
 
 <a id="member-841206498ba3"></a>
-### Bptc
+### `Bptc`
 
 Kind: `enumValue`
 
@@ -63,7 +63,7 @@ public const Electron2D.Image.CompressMode Bptc = 3
 Selects the BPTC/BC6-BC7 family.
 
 <a id="member-ece600baab94"></a>
-### Etc
+### `Etc`
 
 Kind: `enumValue`
 
@@ -76,7 +76,7 @@ public const Electron2D.Image.CompressMode Etc = 1
 Selects the ETC1 family.
 
 <a id="member-00c1a08356e8"></a>
-### Etc2
+### `Etc2`
 
 Kind: `enumValue`
 
@@ -89,7 +89,7 @@ public const Electron2D.Image.CompressMode Etc2 = 2
 Selects the ETC2/EAC family.
 
 <a id="member-98b19f877680"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -102,7 +102,7 @@ public const Electron2D.Image.CompressMode Max = 5
 Marks the number of compression families and is not a valid mode.
 
 <a id="member-4c559209625c"></a>
-### S3tc
+### `S3tc`
 
 Kind: `enumValue`
 

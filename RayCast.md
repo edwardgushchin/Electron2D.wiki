@@ -64,7 +64,7 @@ An enabled node updates in the internal fixed physics lane. Call Electron2D.RayC
 ## Member Details
 
 <a id="member-73fa93bc77b7"></a>
-### .ctor
+### `RayCast()`
 
 Kind: `constructor`
 
@@ -77,7 +77,7 @@ public RayCast()
 Creates a detached enabled ray fifty scene units downward.
 
 <a id="member-bdc05216bf4d"></a>
-### AddException
+### `AddException(Electron2D.CollisionObject)`
 
 Kind: `method`
 
@@ -98,7 +98,7 @@ Adds a live scene collision object to the RID exception set.
 - `T:System.ArgumentNullException`: The node is null.
 
 <a id="member-8a832a0c0c64"></a>
-### AddExceptionRID
+### `AddExceptionRID(Electron2D.RID)`
 
 Kind: `method`
 
@@ -115,7 +115,7 @@ Adds a collider RID to the exception set.
 - `rid`: The identity to exclude; duplicates are ignored.
 
 <a id="member-16f92c3a153a"></a>
-### ClearExceptions
+### `ClearExceptions()`
 
 Kind: `method`
 
@@ -128,7 +128,7 @@ public System.Void ClearExceptions()
 Clears explicit exceptions, retaining an enabled direct-parent exception.
 
 <a id="member-d47091e1c78a"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -137,7 +137,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-bb85e7760037"></a>
-### ForceRaycastUpdate
+### `ForceRaycastUpdate()`
 
 Kind: `method`
 
@@ -155,7 +155,7 @@ Samples the current physics space immediately, regardless of Enabled.
 - `T:System.ObjectDisposedException`: The ray node has been disposed.
 
 <a id="member-83419c1e442a"></a>
-### GetCollider
+### `GetCollider()`
 
 Kind: `method`
 
@@ -172,7 +172,7 @@ Returns the last sampled scene collider when it is still alive.
 A scene object, or null for a miss, server-only collider, or disposed scene object.
 
 <a id="member-d780a7883da7"></a>
-### GetColliderRID
+### `GetColliderRID()`
 
 Kind: `method`
 
@@ -189,7 +189,7 @@ Returns the RID retained from the most recent hit.
 The collider identity, or an empty RID after a miss or before first sampling.
 
 <a id="member-6e2339380b0c"></a>
-### GetColliderShape
+### `GetColliderShape()`
 
 Kind: `method`
 
@@ -206,7 +206,7 @@ Returns the last hit's shape-owner index.
 Zero before a hit or after a miss.
 
 <a id="member-2369711a6b14"></a>
-### GetCollisionMaskValue
+### `GetCollisionMaskValue(System.Int32)`
 
 Kind: `method`
 
@@ -231,7 +231,7 @@ Whether the bit is set.
 - `T:System.ArgumentOutOfRangeException`: The layer number is outside one through 32.
 
 <a id="member-c58ad68a2303"></a>
-### GetCollisionNormal
+### `GetCollisionNormal()`
 
 Kind: `method`
 
@@ -248,7 +248,7 @@ Returns the last hit normal in global coordinates.
 Zero before any hit; the last normal remains available after a miss or disable.
 
 <a id="member-6d900a90290c"></a>
-### GetCollisionPoint
+### `GetCollisionPoint()`
 
 Kind: `method`
 
@@ -265,7 +265,7 @@ Returns the last hit point in global scene coordinates.
 Zero before any hit; the last point remains available after a miss or disable.
 
 <a id="member-cac468459554"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -274,7 +274,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-62953e183fb0"></a>
-### IsColliding
+### `IsColliding()`
 
 Kind: `method`
 
@@ -291,7 +291,7 @@ Returns whether the most recent automatic or forced sample hit a collider.
 False before the first sample, after a miss, or immediately after disabling.
 
 <a id="member-a03d9bd33b74"></a>
-### OnEnterTree
+### `OnEnterTree()`
 
 Kind: `method`
 
@@ -300,7 +300,7 @@ protected override System.Void OnEnterTree()
 ```
 
 <a id="member-2e4dd0581098"></a>
-### OnExitTree
+### `OnExitTree()`
 
 Kind: `method`
 
@@ -309,7 +309,7 @@ protected override System.Void OnExitTree()
 ```
 
 <a id="member-9e1daf4bcd0a"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -318,7 +318,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-955e812490c5"></a>
-### RemoveException
+### `RemoveException(Electron2D.CollisionObject)`
 
 Kind: `method`
 
@@ -339,7 +339,7 @@ Removes a scene collision object from the RID exception set.
 - `T:System.ArgumentNullException`: The node is null.
 
 <a id="member-e49be00339d2"></a>
-### RemoveExceptionRID
+### `RemoveExceptionRID(Electron2D.RID)`
 
 Kind: `method`
 
@@ -356,7 +356,7 @@ Removes one collider RID from the exception set.
 - `rid`: The identity to include again.
 
 <a id="member-eb0f31a348a0"></a>
-### SetCollisionMaskValue
+### `SetCollisionMaskValue(System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -378,7 +378,7 @@ Changes a one-based collision-layer bit.
 - `T:System.ArgumentOutOfRangeException`: The layer number is outside one through 32.
 
 <a id="member-e0d67be1c512"></a>
-### CollideWithAreas
+### `CollideWithAreas`
 
 Kind: `property`
 
@@ -395,7 +395,7 @@ Gets or sets whether Area sensors are eligible.
 False by default.
 
 <a id="member-f13cfebc06b6"></a>
-### CollideWithBodies
+### `CollideWithBodies`
 
 Kind: `property`
 
@@ -412,7 +412,7 @@ Gets or sets whether physics bodies are eligible.
 True by default.
 
 <a id="member-31540392fab1"></a>
-### CollisionMask
+### `CollisionMask`
 
 Kind: `property`
 
@@ -429,7 +429,7 @@ Gets or sets the 32-bit collision layers accepted by this ray.
 Layer one by default.
 
 <a id="member-4ab8c9084641"></a>
-### Enabled
+### `Enabled`
 
 Kind: `property`
 
@@ -446,7 +446,7 @@ Gets or sets automatic sampling in each eligible fixed physics frame.
 True by default. Disabling clears only Electron2D.RayCast.IsColliding.
 
 <a id="member-6de104aad60e"></a>
-### ExcludeParent
+### `ExcludeParent`
 
 Kind: `property`
 
@@ -463,7 +463,7 @@ Gets or sets whether a direct CollisionObject parent is excluded.
 True by default.
 
 <a id="member-d4caa6be57a3"></a>
-### HitFromInside
+### `HitFromInside`
 
 Kind: `property`
 
@@ -480,7 +480,7 @@ Gets or sets whether a filled shape containing the origin can be hit.
 False by default. Such a hit has the origin as its point and zero normal.
 
 <a id="member-15b3d1dd7c4e"></a>
-### TargetPosition
+### `TargetPosition`
 
 Kind: `property`
 

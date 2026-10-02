@@ -35,7 +35,7 @@ public enum Electron2D.AudioStreamGenerator.AudioStreamGeneratorMixRate
 ## Member Details
 
 <a id="member-28ce8e952393"></a>
-### Custom
+### `Custom`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.AudioStreamGenerator.AudioStreamGeneratorMixRate Custom 
 Uses this resource's MixRate.
 
 <a id="member-296736b50404"></a>
-### Input
+### `Input`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.AudioStreamGenerator.AudioStreamGeneratorMixRate Input =
 Uses the prepared recording-device frequency.
 
 <a id="member-97bf34b12385"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.AudioStreamGenerator.AudioStreamGeneratorMixRate Max = 3
 Exclusive selector bound, never a usable mode.
 
 <a id="member-ab60f7546b0c"></a>
-### Output
+### `Output`
 
 Kind: `enumValue`
 

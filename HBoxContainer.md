@@ -35,7 +35,7 @@ public class Electron2D.HBoxContainer
 ## Member Details
 
 <a id="member-de33c41a42b4"></a>
-### .ctor
+### `HBoxContainer()`
 
 Kind: `constructor`
 
@@ -48,7 +48,7 @@ public HBoxContainer()
 Creates a fixed horizontal box.
 
 <a id="member-44bd84c68c60"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 

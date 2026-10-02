@@ -35,7 +35,7 @@ public enum Electron2D.AspectRatioContainer.StretchMode
 ## Member Details
 
 <a id="member-840c132e822d"></a>
-### Cover
+### `Cover`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.AspectRatioContainer.StretchMode Cover = 3
 Covers both axes and permits overflow.
 
 <a id="member-8a9d375729db"></a>
-### Fit
+### `Fit`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.AspectRatioContainer.StretchMode Fit = 2
 Fits the complete aspect rectangle inside both axes.
 
 <a id="member-1871663273cb"></a>
-### HeightControlsWidth
+### `HeightControlsWidth`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.AspectRatioContainer.StretchMode HeightControlsWidth = 1
 Uses all available height to determine width.
 
 <a id="member-d99a830abf8d"></a>
-### WidthControlsHeight
+### `WidthControlsHeight`
 
 Kind: `enumValue`
 

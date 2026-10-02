@@ -37,7 +37,7 @@ public enum Electron2D.StructuredTextParser
 ## Member Details
 
 <a id="member-4f817a0ef642"></a>
-### Custom
+### `Custom`
 
 Kind: `enumValue`
 
@@ -50,7 +50,7 @@ public const Electron2D.StructuredTextParser Custom = 6
 Invokes the control's typed custom parser.
 
 <a id="member-ff38e4339aa5"></a>
-### Default
+### `Default`
 
 Kind: `enumValue`
 
@@ -63,7 +63,7 @@ public const Electron2D.StructuredTextParser Default = 0
 Uses one inherited paragraph context.
 
 <a id="member-055c0457ebd3"></a>
-### Email
+### `Email`
 
 Kind: `enumValue`
 
@@ -76,7 +76,7 @@ public const Electron2D.StructuredTextParser Email = 3
 Separates the address local part and dotted domain components.
 
 <a id="member-5df4dd5fca1f"></a>
-### File
+### `File`
 
 Kind: `enumValue`
 
@@ -89,7 +89,7 @@ public const Electron2D.StructuredTextParser File = 2
 Separates file-path components.
 
 <a id="member-51ec9cb1c39d"></a>
-### List
+### `List`
 
 Kind: `enumValue`
 
@@ -102,7 +102,7 @@ public const Electron2D.StructuredTextParser List = 4
 Separates list fields using one supplied string delimiter.
 
 <a id="member-56ba5ff6b136"></a>
-### URI
+### `URI`
 
 Kind: `enumValue`
 

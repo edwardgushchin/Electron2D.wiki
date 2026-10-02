@@ -23,7 +23,7 @@ public abstract class Electron2D.MainLoop
 
 ### Remarks
 
-The creating thread is the owner thread. A host initializes the loop once, supplies non-negative finite frame deltas, and finalizes it once. Returning from a frame callback asks the host to stop the application. The class does not create a thread, clock, window, renderer, input pump, or physics scheduler.
+The creating thread is the owner thread. A host initializes the loop once, supplies non-negative finite frame deltas, and finalizes it once. Returning true from a frame callback asks the host to stop the application. The class does not create a thread, clock, window, renderer, input pump, or physics scheduler.
 
 **Inherits:** [ElectronObject](ElectronObject)
 
@@ -63,7 +63,7 @@ The creating thread is the owner thread. A host initializes the loop once, suppl
 ## Member Details
 
 <a id="member-e60f130a2c37"></a>
-### NotificationApplicationFocusIn
+### `NotificationApplicationFocusIn`
 
 Kind: `constant`
 
@@ -76,7 +76,7 @@ public const System.Int32 NotificationApplicationFocusIn = 2016
 Identifies that the application received keyboard focus.
 
 <a id="member-4cf96cd8ce34"></a>
-### NotificationApplicationFocusOut
+### `NotificationApplicationFocusOut`
 
 Kind: `constant`
 
@@ -89,7 +89,7 @@ public const System.Int32 NotificationApplicationFocusOut = 2017
 Identifies that the application lost keyboard focus.
 
 <a id="member-7a67924baad4"></a>
-### NotificationApplicationPaused
+### `NotificationApplicationPaused`
 
 Kind: `constant`
 
@@ -102,7 +102,7 @@ public const System.Int32 NotificationApplicationPaused = 2015
 Identifies that the application is about to be suspended.
 
 <a id="member-ed8a3c20e923"></a>
-### NotificationApplicationPipModeEntered
+### `NotificationApplicationPipModeEntered`
 
 Kind: `constant`
 
@@ -115,7 +115,7 @@ public const System.Int32 NotificationApplicationPipModeEntered = 2019
 Identifies that the application entered picture-in-picture mode.
 
 <a id="member-64c91df231f4"></a>
-### NotificationApplicationPipModeExited
+### `NotificationApplicationPipModeExited`
 
 Kind: `constant`
 
@@ -128,7 +128,7 @@ public const System.Int32 NotificationApplicationPipModeExited = 2020
 Identifies that the application exited picture-in-picture mode.
 
 <a id="member-c5afb32ab9f9"></a>
-### NotificationApplicationResumed
+### `NotificationApplicationResumed`
 
 Kind: `constant`
 
@@ -141,7 +141,7 @@ public const System.Int32 NotificationApplicationResumed = 2014
 Identifies that the application resumed after suspension.
 
 <a id="member-e2bb8e073373"></a>
-### NotificationCrash
+### `NotificationCrash`
 
 Kind: `constant`
 
@@ -158,7 +158,7 @@ Identifies a notification delivered immediately before an unrecoverable crash.
 Time-consuming work and allocation should be avoided while handling this notification.
 
 <a id="member-ae9bc43497dd"></a>
-### NotificationOsImeUpdate
+### `NotificationOsImeUpdate`
 
 Kind: `constant`
 
@@ -171,7 +171,7 @@ public const System.Int32 NotificationOsImeUpdate = 2013
 Identifies an input-method composition update supplied by the operating system.
 
 <a id="member-326d35ce6dc7"></a>
-### NotificationOsMemoryWarning
+### `NotificationOsMemoryWarning`
 
 Kind: `constant`
 
@@ -184,7 +184,7 @@ public const System.Int32 NotificationOsMemoryWarning = 2009
 Identifies an operating-system low-memory warning.
 
 <a id="member-b107d8bec48f"></a>
-### NotificationTextServerChanged
+### `NotificationTextServerChanged`
 
 Kind: `constant`
 
@@ -197,7 +197,7 @@ public const System.Int32 NotificationTextServerChanged = 2018
 Identifies that the active text service changed.
 
 <a id="member-d274e933fbb5"></a>
-### NotificationTranslationChanged
+### `NotificationTranslationChanged`
 
 Kind: `constant`
 
@@ -210,7 +210,7 @@ public const System.Int32 NotificationTranslationChanged = 2010
 Identifies a notification that translated messages may have changed.
 
 <a id="member-265a7ce7540f"></a>
-### NotificationWmAbout
+### `NotificationWmAbout`
 
 Kind: `constant`
 
@@ -223,7 +223,7 @@ public const System.Int32 NotificationWmAbout = 2011
 Identifies an operating-system request to show application information.
 
 <a id="member-7e86a09f6acb"></a>
-### .ctor
+### `MainLoop()`
 
 Kind: `constructor`
 
@@ -232,7 +232,7 @@ protected MainLoop()
 ```
 
 <a id="member-b405fb69679c"></a>
-### OnRequestPermissionsResult
+### `OnRequestPermissionsResult`
 
 Kind: `event`
 
@@ -249,7 +249,7 @@ Occurs when a previously requested operating-system permission receives a result
 The first argument is this loop, the second is the platform permission name, and the third indicates whether it was granted. Delivery is synchronous on the owner thread. A throwing subscriber stops later subscribers and propagates its exception to the platform integration that published the result.
 
 <a id="member-30977011c2c6"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -262,7 +262,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 Finalizes a running loop, clears loop event subscribers, and then releases inherited state.
 
 <a id="member-b21dd5ca84bb"></a>
-### FinalizeLoop
+### `FinalizeLoop()`
 
 Kind: `method`
 
@@ -285,7 +285,7 @@ The loop becomes terminal even if the callback throws. Calling Electron2D.Electr
 - `T:System.Exception`: Electron2D.MainLoop.OnFinalize throws.
 
 <a id="member-6e1d9f42e697"></a>
-### Initialize
+### `Initialize()`
 
 Kind: `method`
 
@@ -308,7 +308,7 @@ Successful return moves the loop to its running state. If the callback fails, in
 - `T:System.Exception`: Electron2D.MainLoop.OnInitialize throws.
 
 <a id="member-92e3f0e67e01"></a>
-### NotifyRequestPermissionsResult
+### `NotifyRequestPermissionsResult(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -323,17 +323,17 @@ Synchronously publishes an operating-system permission result.
 #### Parameters
 
 - `permission`: The non-null platform permission name.
-- `granted`: when permission was granted.
+- `granted`: true when permission was granted.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: permission is .
+- `T:System.ArgumentNullException`: permission is null.
 - `T:System.InvalidOperationException`: The caller is not the owner thread or the loop is not running.
 - `T:System.ObjectDisposedException`: Disposal has started or finished.
 - `T:System.Exception`: An event handler throws.
 
 <a id="member-597971412c66"></a>
-### OnFinalize
+### `OnFinalize()`
 
 Kind: `method`
 
@@ -350,7 +350,7 @@ Releases resources acquired by a successfully initialized loop.
 The callback runs once on the owner thread after the last frame and before object disposal completes.
 
 <a id="member-d9cf0a35b88f"></a>
-### OnInitialize
+### `OnInitialize()`
 
 Kind: `method`
 
@@ -367,7 +367,7 @@ Performs loop-specific initialization.
 The callback runs once on the owner thread before any frame callback. An override that throws must release any resources it acquired because Electron2D.MainLoop.OnFinalize is not called after failed initialization.
 
 <a id="member-affc544dbace"></a>
-### OnPhysicsProcess
+### `OnPhysicsProcess(System.Double)`
 
 Kind: `method`
 
@@ -381,18 +381,18 @@ Performs one fixed-step physics frame.
 
 #### Remarks
 
-The default implementation does no work and returns .
+The default implementation does no work and returns false.
 
 #### Returns
 
-to ask the host to stop; otherwise .
+true to ask the host to stop; otherwise false.
 
 #### Parameters
 
 - `delta`: Elapsed fixed-step time in seconds.
 
 <a id="member-c3af28cd55ba"></a>
-### OnProcess
+### `OnProcess(System.Double)`
 
 Kind: `method`
 
@@ -406,18 +406,18 @@ Performs one variable-step frame.
 
 #### Remarks
 
-The default implementation does no work and returns .
+The default implementation does no work and returns false.
 
 #### Returns
 
-to ask the host to stop; otherwise .
+true to ask the host to stop; otherwise false.
 
 #### Parameters
 
 - `delta`: Elapsed frame time in seconds.
 
 <a id="member-5cc7727eaf4d"></a>
-### PhysicsProcess
+### `PhysicsProcess(System.Double)`
 
 Kind: `method`
 
@@ -435,7 +435,7 @@ This callback defines scheduling only; it does not perform collision or rigid-bo
 
 #### Returns
 
-when the host should stop the application; otherwise .
+true when the host should stop the application; otherwise false.
 
 #### Parameters
 
@@ -449,7 +449,7 @@ when the host should stop the application; otherwise .
 - `T:System.Exception`: Electron2D.MainLoop.OnPhysicsProcess(System.Double) throws.
 
 <a id="member-58c5a50e01a6"></a>
-### Process
+### `Process(System.Double)`
 
 Kind: `method`
 
@@ -463,7 +463,7 @@ Runs one variable-step frame.
 
 #### Returns
 
-when the host should stop the application; otherwise .
+true when the host should stop the application; otherwise false.
 
 #### Parameters
 
@@ -477,7 +477,7 @@ when the host should stop the application; otherwise .
 - `T:System.Exception`: Electron2D.MainLoop.OnProcess(System.Double) throws.
 
 <a id="member-460b7aeb6495"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 
@@ -494,7 +494,7 @@ Requires the owner thread and rejects disposal from initialization, frame, or fi
 - `T:System.InvalidOperationException`: The caller is not the owner thread or a lifecycle callback is executing.
 
 <a id="member-7370ed061eed"></a>
-### ValidateFinalization
+### `ValidateFinalization()`
 
 Kind: `method`
 

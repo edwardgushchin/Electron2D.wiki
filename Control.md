@@ -216,7 +216,7 @@ Anchors and offsets resolve against the direct canvas parent's rectangle or the 
 ## Member Details
 
 <a id="member-6c1c5ba3348d"></a>
-### NotificationFocusEnter
+### `NotificationFocusEnter`
 
 Kind: `constant`
 
@@ -229,7 +229,7 @@ public const System.Int32 NotificationFocusEnter = 43
 This control gained keyboard focus, before Electron2D.Control.FocusEntered.
 
 <a id="member-ca5ec133fc96"></a>
-### NotificationFocusExit
+### `NotificationFocusExit`
 
 Kind: `constant`
 
@@ -242,7 +242,7 @@ public const System.Int32 NotificationFocusExit = 44
 This control lost keyboard focus, before Electron2D.Control.FocusExited.
 
 <a id="member-1cd81d64cd50"></a>
-### NotificationLayoutDirectionChanged
+### `NotificationLayoutDirectionChanged`
 
 Kind: `constant`
 
@@ -255,7 +255,7 @@ public const System.Int32 NotificationLayoutDirectionChanged = 49
 Identifies a layout-direction change propagated through the scene subtree.
 
 <a id="member-413f498a9c05"></a>
-### NotificationMouseEnter
+### `NotificationMouseEnter`
 
 Kind: `constant`
 
@@ -268,7 +268,7 @@ public const System.Int32 NotificationMouseEnter = 41
 Pointer entered this control or a reachable child control.
 
 <a id="member-5c9e56056ed0"></a>
-### NotificationMouseEnterSelf
+### `NotificationMouseEnterSelf`
 
 Kind: `constant`
 
@@ -281,7 +281,7 @@ public const System.Int32 NotificationMouseEnterSelf = 60
 This control became the directly hovered control.
 
 <a id="member-30e7cf8b08fe"></a>
-### NotificationMouseExit
+### `NotificationMouseExit`
 
 Kind: `constant`
 
@@ -294,7 +294,7 @@ public const System.Int32 NotificationMouseExit = 42
 Pointer exited this control and all reachable child controls.
 
 <a id="member-e94d5b567c58"></a>
-### NotificationMouseExitSelf
+### `NotificationMouseExitSelf`
 
 Kind: `constant`
 
@@ -307,7 +307,7 @@ public const System.Int32 NotificationMouseExitSelf = 61
 This control stopped being the directly hovered control.
 
 <a id="member-70bfd41e8af7"></a>
-### NotificationResized
+### `NotificationResized`
 
 Kind: `constant`
 
@@ -320,7 +320,7 @@ public const System.Int32 NotificationResized = 40
 Identifies a size change delivered after the new rectangle and transform are committed.
 
 <a id="member-54b8d7130e03"></a>
-### NotificationScrollBegin
+### `NotificationScrollBegin`
 
 Kind: `constant`
 
@@ -333,7 +333,7 @@ public const System.Int32 NotificationScrollBegin = 47
 A touch-scroll gesture crossed its deadzone in an ancestor scroll container.
 
 <a id="member-b2557ad5f762"></a>
-### NotificationScrollEnd
+### `NotificationScrollEnd`
 
 Kind: `constant`
 
@@ -346,7 +346,7 @@ public const System.Int32 NotificationScrollEnd = 48
 A touch-scroll gesture or its inertial continuation ended in an ancestor scroll container.
 
 <a id="member-66a78447d0ec"></a>
-### NotificationThemeChanged
+### `NotificationThemeChanged`
 
 Kind: `constant`
 
@@ -359,7 +359,7 @@ public const System.Int32 NotificationThemeChanged = 45
 Identifies a theme refresh before cached values are invalidated and dependent state is updated.
 
 <a id="member-562dae4c90c7"></a>
-### .ctor
+### `Control()`
 
 Kind: `constructor`
 
@@ -372,7 +372,7 @@ public Control()
 Creates a detached control with zero size, zero anchors and identity transform.
 
 <a id="member-dde4d2c90be4"></a>
-### FocusEntered
+### `FocusEntered`
 
 Kind: `event`
 
@@ -385,7 +385,7 @@ public event System.Action FocusEntered
 Occurs after Electron2D.Control.NotificationFocusEnter when this control becomes the keyboard input target.
 
 <a id="member-4126a06e11f7"></a>
-### FocusExited
+### `FocusExited`
 
 Kind: `event`
 
@@ -398,7 +398,7 @@ public event System.Action FocusExited
 Occurs after Electron2D.Control.NotificationFocusExit when this control loses keyboard focus.
 
 <a id="member-54e2a9338b26"></a>
-### GUIInput
+### `GUIInput`
 
 Kind: `event`
 
@@ -415,7 +415,7 @@ Receives a temporary control-local input event after Electron2D.Control.OnGUIInp
 The event is borrowed for the duration of the callback. Pointer input targets one hit control, then may bubble to parent controls; keyboard input targets only the focused control.
 
 <a id="member-d4d6659a5e8b"></a>
-### IMECompositionChanged
+### `IMECompositionChanged`
 
 Kind: `event`
 
@@ -432,7 +432,7 @@ Occurs when the focused control's uncommitted IME composition changes.
 The selection uses Unicode-codepoint start and length, matching the current DisplayServer state.
 
 <a id="member-249da2b977a9"></a>
-### MaximumSizeChanged
+### `MaximumSizeChanged`
 
 Kind: `event`
 
@@ -445,7 +445,7 @@ public event System.Action MaximumSizeChanged
 Occurs after a changed maximum size has been applied in the scene tree.
 
 <a id="member-ec1d522c9a60"></a>
-### MinimumSizeChanged
+### `MinimumSizeChanged`
 
 Kind: `event`
 
@@ -458,7 +458,7 @@ public event System.Action MinimumSizeChanged
 Occurs after a changed minimum size has been applied in the scene tree.
 
 <a id="member-54ee439e3d4e"></a>
-### MouseEntered
+### `MouseEntered`
 
 Kind: `event`
 
@@ -475,7 +475,7 @@ Occurs when the pointer enters this control or its reachable child area.
 Raised after Electron2D.Control.NotificationMouseEnter on the scene owner thread. Ancestors enter before descendants.
 
 <a id="member-ca6094daae61"></a>
-### MouseExited
+### `MouseExited`
 
 Kind: `event`
 
@@ -492,7 +492,7 @@ Occurs when the pointer leaves this control and its reachable child area.
 Raised after Electron2D.Control.NotificationMouseExit on the scene owner thread. Descendants exit before ancestors.
 
 <a id="member-3cb0ce9c1c50"></a>
-### Resized
+### `Resized`
 
 Kind: `event`
 
@@ -505,7 +505,7 @@ public event System.Action Resized
 Occurs after a size change while attached to the scene tree.
 
 <a id="member-b6c584e2def0"></a>
-### SizeFlagsChanged
+### `SizeFlagsChanged`
 
 Kind: `event`
 
@@ -522,7 +522,7 @@ Occurs after an actual size flag or stretch ratio change.
 Container listeners coalesce the next layout pass. State is committed when a subscriber throws.
 
 <a id="member-7e094f87e389"></a>
-### TextInput
+### `TextInput`
 
 Kind: `event`
 
@@ -539,7 +539,7 @@ Occurs when the native input method commits one complete text string to this foc
 A commit may contain multiple Unicode scalars. It is not attributed to a key press.
 
 <a id="member-8cbef13a97ad"></a>
-### ThemeChanged
+### `ThemeChanged`
 
 Kind: `event`
 
@@ -556,7 +556,7 @@ Occurs during a theme refresh, before the previous lookup cache is cleared.
 Resource changes are deferred to the scene owner. Local overrides refresh synchronously unless bulk editing is active. Required invalidation continues after a subscriber fails.
 
 <a id="member-62dd5461bb58"></a>
-### AcceptEvent
+### `AcceptEvent()`
 
 Kind: `method`
 
@@ -573,7 +573,7 @@ Marks the current GUI event handled, preventing further delivery.
 - `T:System.InvalidOperationException`: No scene input is currently being delivered.
 
 <a id="member-daee6901e90a"></a>
-### AddThemeColorOverride
+### `AddThemeColorOverride(System.String, Electron2D.Color)`
 
 Kind: `method`
 
@@ -601,7 +601,7 @@ Equal assignments still refresh. Overrides apply only to implicit, own-class or 
 - `T:System.ObjectDisposedException`: The node or assigned resource is disposed.
 
 <a id="member-4fd27eb517a1"></a>
-### AddThemeConstantOverride
+### `AddThemeConstantOverride(System.String, System.Int32)`
 
 Kind: `method`
 
@@ -629,7 +629,7 @@ Equal assignments still refresh. Overrides apply only to implicit, own-class or 
 - `T:System.ObjectDisposedException`: The node or assigned resource is disposed.
 
 <a id="member-576a9a9a4533"></a>
-### AddThemeFontOverride
+### `AddThemeFontOverride(System.String, Electron2D.Font)`
 
 Kind: `method`
 
@@ -657,7 +657,7 @@ Equal assignments still refresh. Overrides apply only to implicit, own-class or 
 - `T:System.ObjectDisposedException`: The node or assigned resource is disposed.
 
 <a id="member-84411916a208"></a>
-### AddThemeFontSizeOverride
+### `AddThemeFontSizeOverride(System.String, System.Int32)`
 
 Kind: `method`
 
@@ -685,7 +685,7 @@ Equal assignments still refresh. Overrides apply only to implicit, own-class or 
 - `T:System.ObjectDisposedException`: The node or assigned resource is disposed.
 
 <a id="member-b5730f72e1f2"></a>
-### AddThemeIconOverride
+### `AddThemeIconOverride(System.String, Electron2D.Texture)`
 
 Kind: `method`
 
@@ -713,7 +713,7 @@ Equal assignments still refresh. Overrides apply only to implicit, own-class or 
 - `T:System.ObjectDisposedException`: The node or assigned resource is disposed.
 
 <a id="member-c2aada492785"></a>
-### AddThemeStyleBoxOverride
+### `AddThemeStyleBoxOverride(System.String, Electron2D.StyleBox)`
 
 Kind: `method`
 
@@ -741,7 +741,7 @@ Equal assignments still refresh. Overrides apply only to implicit, own-class or 
 - `T:System.ObjectDisposedException`: The node or assigned resource is disposed.
 
 <a id="member-05b6912efd58"></a>
-### BeginBulkThemeOverride
+### `BeginBulkThemeOverride()`
 
 Kind: `method`
 
@@ -754,7 +754,7 @@ public System.Void BeginBulkThemeOverride()
 Suppresses local override notifications until EndBulkThemeOverride. Repeated begins do not nest.
 
 <a id="member-357ef64c4ccd"></a>
-### CanDropData
+### `CanDropData(Electron2D.Vector2, Electron2D.DragPayload)`
 
 Kind: `method`
 
@@ -776,7 +776,7 @@ Whether this control accepts the payload.
 - `payload`: The live borrowed drag payload.
 
 <a id="member-914037a28ae1"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -785,7 +785,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-12e0d064dd33"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -794,7 +794,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-aa73cf78e1a6"></a>
-### DropData
+### `DropData(Electron2D.Vector2, Electron2D.DragPayload)`
 
 Kind: `method`
 
@@ -812,7 +812,7 @@ Delivers an accepted payload to this control.
 - `payload`: The live borrowed drag payload.
 
 <a id="member-578725ba2fb4"></a>
-### EndBulkThemeOverride
+### `EndBulkThemeOverride()`
 
 Kind: `method`
 
@@ -829,7 +829,7 @@ Ends local override batching and emits one refresh while attached, even when no 
 - `T:System.InvalidOperationException`: No batch is active, or mutation is off-owner/capture-owned.
 
 <a id="member-85fd0e7dff3b"></a>
-### FindNextValidFocus
+### `FindNextValidFocus()`
 
 Kind: `method`
 
@@ -846,7 +846,7 @@ Finds the next visible keyboard-navigable control, wrapping within the viewport.
 The next focus target, or null when none exists.
 
 <a id="member-2a288507270e"></a>
-### FindPrevValidFocus
+### `FindPrevValidFocus()`
 
 Kind: `method`
 
@@ -863,7 +863,7 @@ Finds the previous visible keyboard-navigable control, wrapping within the viewp
 The previous focus target, or null when none exists.
 
 <a id="member-a32fca1769d8"></a>
-### FindValidFocusNeighbor
+### `FindValidFocusNeighbor(Electron2D.Side)`
 
 Kind: `method`
 
@@ -884,7 +884,7 @@ The nearest eligible control, or null when none exists.
 - `side`: The search direction.
 
 <a id="member-90a674d15676"></a>
-### ForceDrag
+### `ForceDrag(Electron2D.DragPayload, Electron2D.Control)`
 
 Kind: `method`
 
@@ -902,7 +902,7 @@ Starts a drag immediately, optionally using a detached preview control.
 - `preview`: A live parentless control transferred to the scene tree and disposed at drag end.
 
 <a id="member-4469b869b233"></a>
-### GetAnchor
+### `GetAnchor(Electron2D.Side)`
 
 Kind: `method`
 
@@ -923,7 +923,7 @@ The fraction of the parent area's corresponding axis.
 - `side`: The side to query.
 
 <a id="member-5b4617dd183d"></a>
-### GetBegin
+### `GetBegin()`
 
 Kind: `method`
 
@@ -936,7 +936,7 @@ public Electron2D.Vector2 GetBegin()
 Gets the left and top offsets as a pair.
 
 <a id="member-ff3e91bbe78a"></a>
-### GetBoundMinimumSize
+### `GetBoundMinimumSize()`
 
 Kind: `method`
 
@@ -949,7 +949,7 @@ public Electron2D.Vector2 GetBoundMinimumSize()
 Gets the combined minimum capped by each enabled maximum component.
 
 <a id="member-1cfef6c63bb2"></a>
-### GetCombinedMaximumSize
+### `GetCombinedMaximumSize()`
 
 Kind: `method`
 
@@ -962,7 +962,7 @@ public Electron2D.Vector2 GetCombinedMaximumSize()
 Gets the effective maximum from intrinsic, custom and propagated bounds.
 
 <a id="member-0ec5b7cceed1"></a>
-### GetCombinedMinimumSize
+### `GetCombinedMinimumSize()`
 
 Kind: `method`
 
@@ -975,7 +975,7 @@ public Electron2D.Vector2 GetCombinedMinimumSize()
 Gets the componentwise maximum of the intrinsic minimum, custom minimum, and zero.
 
 <a id="member-d2cc8ba9d050"></a>
-### GetCombinedPivotOffset
+### `GetCombinedPivotOffset()`
 
 Kind: `method`
 
@@ -988,7 +988,7 @@ public Electron2D.Vector2 GetCombinedPivotOffset()
 Gets the absolute pivot plus its current size-relative component.
 
 <a id="member-5d70e91a12ca"></a>
-### GetCursorShape
+### `GetCursorShape(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1015,7 +1015,7 @@ The virtual override's shape, or Electron2D.Control.MouseDefaultCursorShape.
 - `T:System.ObjectDisposedException`: This control is disposed.
 
 <a id="member-af88d7522352"></a>
-### GetDragData
+### `GetDragData(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1036,7 +1036,7 @@ A borrowed payload, or null when no drag can begin.
 - `atPosition`: Finite local pointer coordinates.
 
 <a id="member-4e76d113e3b1"></a>
-### GetEnd
+### `GetEnd()`
 
 Kind: `method`
 
@@ -1049,7 +1049,7 @@ public Electron2D.Vector2 GetEnd()
 Gets the right and bottom offsets as a pair.
 
 <a id="member-16890f3d9db0"></a>
-### GetFocusModeWithOverride
+### `GetFocusModeWithOverride()`
 
 Kind: `method`
 
@@ -1066,7 +1066,7 @@ Returns the focus mode after applying the inherited recursive policy.
 Electron2D.FocusMode.None when this control's focus behavior is disabled; otherwise Electron2D.Control.FocusMode.
 
 <a id="member-37115e0be46b"></a>
-### GetFocusNeighbor
+### `GetFocusNeighbor(Electron2D.Side)`
 
 Kind: `method`
 
@@ -1087,7 +1087,7 @@ The configured path, or an empty string.
 - `side`: The side to query.
 
 <a id="member-94218153e23d"></a>
-### GetGlobalRect
+### `GetGlobalRect()`
 
 Kind: `method`
 
@@ -1104,7 +1104,7 @@ Returns the unrotated global rectangle after pivot and scale.
 The global transformed origin and scaled size.
 
 <a id="member-12574a60fb97"></a>
-### GetMaximumSize
+### `GetMaximumSize()`
 
 Kind: `method`
 
@@ -1117,7 +1117,7 @@ public Electron2D.Vector2 GetMaximumSize()
 Gets the intrinsic maximum size, with negative components meaning unbounded.
 
 <a id="member-c0b818d14902"></a>
-### GetMinimumSize
+### `GetMinimumSize()`
 
 Kind: `method`
 
@@ -1130,7 +1130,7 @@ public Electron2D.Vector2 GetMinimumSize()
 Gets the intrinsic minimum size supplied by this control type.
 
 <a id="member-e395c108b253"></a>
-### GetMouseFilterWithOverride
+### `GetMouseFilterWithOverride()`
 
 Kind: `method`
 
@@ -1147,7 +1147,7 @@ Returns the pointer filter after applying the inherited recursive policy.
 Electron2D.MouseFilter.Ignore when this control's pointer behavior is disabled; otherwise Electron2D.Control.MouseFilter.
 
 <a id="member-55fa8e9c5f60"></a>
-### GetOffset
+### `GetOffset(Electron2D.Side)`
 
 Kind: `method`
 
@@ -1168,7 +1168,7 @@ The offset in local canvas units.
 - `side`: The side to query.
 
 <a id="member-5bae33c716b5"></a>
-### GetParentAreaSize
+### `GetParentAreaSize()`
 
 Kind: `method`
 
@@ -1185,7 +1185,7 @@ Returns the size used to resolve anchors, or zero while detached.
 The direct parent control's size or the viewport's visible size.
 
 <a id="member-eb29422225a3"></a>
-### GetParentControl
+### `GetParentControl()`
 
 Kind: `method`
 
@@ -1202,7 +1202,7 @@ Returns the direct parent when it is a Control.
 The parent control or null.
 
 <a id="member-3ea8f1dc19e6"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -1211,7 +1211,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-c5220f687079"></a>
-### GetRect
+### `GetRect()`
 
 Kind: `method`
 
@@ -1228,7 +1228,7 @@ Returns the unrotated local rectangle after pivot and scale.
 The transformed origin and scaled size.
 
 <a id="member-67cdb380f853"></a>
-### GetThemeColor
+### `GetThemeColor(System.String, System.String)`
 
 Kind: `method`
 
@@ -1256,7 +1256,7 @@ The resolved value; resources are borrowed.
 - `T:System.ObjectDisposedException`: The node or queried service is disposed.
 
 <a id="member-d45e73fd2053"></a>
-### GetThemeConstant
+### `GetThemeConstant(System.String, System.String)`
 
 Kind: `method`
 
@@ -1284,7 +1284,7 @@ The resolved value; resources are borrowed.
 - `T:System.ObjectDisposedException`: The node or queried service is disposed.
 
 <a id="member-543887746d0c"></a>
-### GetThemeDefaultBaseScale
+### `GetThemeDefaultBaseScale()`
 
 Kind: `method`
 
@@ -1301,7 +1301,7 @@ Gets the first positive branch/default theme scale, or the universal scale fallb
 The resolved scale.
 
 <a id="member-d0b2804017a8"></a>
-### GetThemeDefaultFont
+### `GetThemeDefaultFont()`
 
 Kind: `method`
 
@@ -1318,7 +1318,7 @@ Gets the first nonnull branch/default theme font, or the universal font fallback
 The borrowed font, which may be null when no fallback exists.
 
 <a id="member-80a9cd17c270"></a>
-### GetThemeDefaultFontSize
+### `GetThemeDefaultFontSize()`
 
 Kind: `method`
 
@@ -1335,7 +1335,7 @@ Gets the first positive branch/default font-size value, or the universal integer
 The resolved font size.
 
 <a id="member-b78bb48e50d9"></a>
-### GetThemeFont
+### `GetThemeFont(System.String, System.String)`
 
 Kind: `method`
 
@@ -1363,7 +1363,7 @@ The resolved value; resources are borrowed.
 - `T:System.ObjectDisposedException`: The node or queried service is disposed.
 
 <a id="member-1cddbc0cebee"></a>
-### GetThemeFontSize
+### `GetThemeFontSize(System.String, System.String)`
 
 Kind: `method`
 
@@ -1391,7 +1391,7 @@ The resolved value; resources are borrowed.
 - `T:System.ObjectDisposedException`: The node or queried service is disposed.
 
 <a id="member-4a29adddddbd"></a>
-### GetThemeIcon
+### `GetThemeIcon(System.String, System.String)`
 
 Kind: `method`
 
@@ -1419,7 +1419,7 @@ The resolved value; resources are borrowed.
 - `T:System.ObjectDisposedException`: The node or queried service is disposed.
 
 <a id="member-c82236ab7edf"></a>
-### GetThemeStyleBox
+### `GetThemeStyleBox(System.String, System.String)`
 
 Kind: `method`
 
@@ -1447,7 +1447,7 @@ The resolved value; resources are borrowed.
 - `T:System.ObjectDisposedException`: The node or queried service is disposed.
 
 <a id="member-fb5acbaeafcf"></a>
-### GetTooltip
+### `GetTooltip(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1474,7 +1474,7 @@ The tooltip text, or an empty string to allow eligible parent lookup.
 - `T:System.ObjectDisposedException`: This control is disposed.
 
 <a id="member-a39ea9ca57c8"></a>
-### GetTransform
+### `GetTransform()`
 
 Kind: `method`
 
@@ -1483,7 +1483,7 @@ public override Electron2D.Transform GetTransform()
 ```
 
 <a id="member-416c3901a788"></a>
-### GrabFocus
+### `GrabFocus(System.Boolean)`
 
 Kind: `method`
 
@@ -1500,7 +1500,7 @@ Requests keyboard focus for this visible control in a root viewport.
 - `hideFocus`: Whether Electron2D.Control.HasFocus(System.Boolean) should ignore this focus when requested.
 
 <a id="member-4d586960ce8a"></a>
-### HasFocus
+### `HasFocus(System.Boolean)`
 
 Kind: `method`
 
@@ -1521,7 +1521,7 @@ True if this is the current keyboard input target.
 - `ignoreHiddenFocus`: Treat focus hidden by a pointer request as absent.
 
 <a id="member-873ed729d9b6"></a>
-### HasPoint
+### `HasPoint(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1542,7 +1542,7 @@ True for points inside the half-open rectangle from zero to Electron2D.Control.S
 - `point`: Point in control-local coordinates.
 
 <a id="member-e6b6b802d269"></a>
-### HasThemeColor
+### `HasThemeColor(System.String, System.String)`
 
 Kind: `method`
 
@@ -1564,7 +1564,7 @@ True when lookup finds a defined value.
 - `themeType`: An explicit type, or empty for this node and its variation.
 
 <a id="member-d6854e4ca027"></a>
-### HasThemeColorOverride
+### `HasThemeColorOverride(System.String)`
 
 Kind: `method`
 
@@ -1585,7 +1585,7 @@ True when an override slot exists.
 - `name`: The item key.
 
 <a id="member-9ac9c2f8d930"></a>
-### HasThemeConstant
+### `HasThemeConstant(System.String, System.String)`
 
 Kind: `method`
 
@@ -1607,7 +1607,7 @@ True when lookup finds a defined value.
 - `themeType`: An explicit type, or empty for this node and its variation.
 
 <a id="member-40dfc2ec243d"></a>
-### HasThemeConstantOverride
+### `HasThemeConstantOverride(System.String)`
 
 Kind: `method`
 
@@ -1628,7 +1628,7 @@ True when an override slot exists.
 - `name`: The item key.
 
 <a id="member-6435ff72d4aa"></a>
-### HasThemeFont
+### `HasThemeFont(System.String, System.String)`
 
 Kind: `method`
 
@@ -1650,7 +1650,7 @@ True when lookup finds a defined value.
 - `themeType`: An explicit type, or empty for this node and its variation.
 
 <a id="member-ebb6ea49a886"></a>
-### HasThemeFontOverride
+### `HasThemeFontOverride(System.String)`
 
 Kind: `method`
 
@@ -1671,7 +1671,7 @@ True when an override slot exists.
 - `name`: The item key.
 
 <a id="member-abd7eb065e2d"></a>
-### HasThemeFontSize
+### `HasThemeFontSize(System.String, System.String)`
 
 Kind: `method`
 
@@ -1693,7 +1693,7 @@ True when lookup finds a defined value.
 - `themeType`: An explicit type, or empty for this node and its variation.
 
 <a id="member-111db1c18dca"></a>
-### HasThemeFontSizeOverride
+### `HasThemeFontSizeOverride(System.String)`
 
 Kind: `method`
 
@@ -1714,7 +1714,7 @@ True when an override slot exists.
 - `name`: The item key.
 
 <a id="member-e462bdd88e97"></a>
-### HasThemeIcon
+### `HasThemeIcon(System.String, System.String)`
 
 Kind: `method`
 
@@ -1736,7 +1736,7 @@ True when lookup finds a defined value.
 - `themeType`: An explicit type, or empty for this node and its variation.
 
 <a id="member-cfc77741926c"></a>
-### HasThemeIconOverride
+### `HasThemeIconOverride(System.String)`
 
 Kind: `method`
 
@@ -1757,7 +1757,7 @@ True when an override slot exists.
 - `name`: The item key.
 
 <a id="member-f58f17c413e4"></a>
-### HasThemeStyleBox
+### `HasThemeStyleBox(System.String, System.String)`
 
 Kind: `method`
 
@@ -1779,7 +1779,7 @@ True when lookup finds a defined value.
 - `themeType`: An explicit type, or empty for this node and its variation.
 
 <a id="member-95872a876313"></a>
-### HasThemeStyleBoxOverride
+### `HasThemeStyleBoxOverride(System.String)`
 
 Kind: `method`
 
@@ -1800,7 +1800,7 @@ True when an override slot exists.
 - `name`: The item key.
 
 <a id="member-b9a40672d953"></a>
-### IsDragSuccessful
+### `IsDragSuccessful()`
 
 Kind: `method`
 
@@ -1817,7 +1817,7 @@ Reports the result of the most recently completed GUI drag in this viewport.
 True when an accepted target received the most recent drop.
 
 <a id="member-466267d658bc"></a>
-### IsLayoutRTL
+### `IsLayoutRTL()`
 
 Kind: `method`
 
@@ -1830,7 +1830,7 @@ public System.Boolean IsLayoutRTL()
 Reports whether this control currently resolves its layout from right to left.
 
 <a id="member-7dd9f53459eb"></a>
-### OnCanDropData
+### `OnCanDropData(Electron2D.Vector2, Electron2D.DragPayload)`
 
 Kind: `method`
 
@@ -1852,7 +1852,7 @@ Whether the target accepts the payload.
 - `payload`: The borrowed typed payload.
 
 <a id="member-75c6ff04afba"></a>
-### OnDropData
+### `OnDropData(Electron2D.Vector2, Electron2D.DragPayload)`
 
 Kind: `method`
 
@@ -1870,7 +1870,7 @@ Consumes an accepted drop after the target test succeeds.
 - `payload`: The borrowed typed payload.
 
 <a id="member-d61f1300ebef"></a>
-### OnGUIInput
+### `OnGUIInput(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -1887,7 +1887,7 @@ Processes a temporary control-local event before Electron2D.Control.GUIInput sub
 - `inputEvent`: Borrowed event valid only during synchronous dispatch.
 
 <a id="member-30e565baea49"></a>
-### OnGetCursorShape
+### `OnGetCursorShape(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1908,7 +1908,7 @@ The shape selected for the given position.
 - `atPosition`: Finite coordinates local to this control.
 
 <a id="member-3b43a92a54f7"></a>
-### OnGetDragData
+### `OnGetDragData(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1929,7 +1929,7 @@ A typed payload, or null.
 - `atPosition`: The original left-press position in local coordinates.
 
 <a id="member-b059c80a6c1d"></a>
-### OnGetMaximumSize
+### `OnGetMaximumSize()`
 
 Kind: `method`
 
@@ -1942,7 +1942,7 @@ protected virtual Electron2D.Vector2 OnGetMaximumSize()
 Supplies the intrinsic maximum size; the base control is unbounded.
 
 <a id="member-ead17c928154"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -1955,7 +1955,7 @@ protected virtual Electron2D.Vector2 OnGetMinimumSize()
 Supplies the intrinsic minimum size; the base control has none.
 
 <a id="member-e13dacbeb3d2"></a>
-### OnGetTooltip
+### `OnGetTooltip(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1976,7 +1976,7 @@ TooltipText by default; an empty string permits eligible parent lookup.
 - `atPosition`: The finite local cursor position.
 
 <a id="member-61336afd4dc2"></a>
-### OnGetTooltipAutoTranslateModeAt
+### `OnGetTooltipAutoTranslateModeAt(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1997,7 +1997,7 @@ TooltipAutoTranslateMode by default.
 - `atPosition`: The finite local cursor position.
 
 <a id="member-00b3bc183812"></a>
-### OnIMECompositionChanged
+### `OnIMECompositionChanged(System.String, Electron2D.Vector2i)`
 
 Kind: `method`
 
@@ -2015,7 +2015,7 @@ Receives an uncommitted composition update before Electron2D.Control.IMEComposit
 - `selection`: Unicode-codepoint selection start and length.
 
 <a id="member-b6b39cd4adb4"></a>
-### OnMakeCustomTooltip
+### `OnMakeCustomTooltip(System.String)`
 
 Kind: `method`
 
@@ -2040,7 +2040,7 @@ A newly owned detached control, or null to use the default label. A hidden retur
 - `forText`: The trimmed untranslated tooltip text, which may be empty.
 
 <a id="member-4879a2a95fa4"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -2049,7 +2049,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-d4914b99c226"></a>
-### OnStructuredTextParser
+### `OnStructuredTextParser(System.Collections.Generic.IReadOnlyList<System.String>, System.String)`
 
 Kind: `method`
 
@@ -2075,7 +2075,7 @@ Logical scalar ranges in display order. Empty output retains the ordinary paragr
 - `text`: The text being parsed.
 
 <a id="member-9666b5936571"></a>
-### OnTextInput
+### `OnTextInput(System.String)`
 
 Kind: `method`
 
@@ -2092,7 +2092,7 @@ Receives one committed text string before Electron2D.Control.TextInput subscribe
 - `text`: The complete committed text, including multiple Unicode scalars when supplied.
 
 <a id="member-0b674183502c"></a>
-### ReleaseFocus
+### `ReleaseFocus()`
 
 Kind: `method`
 
@@ -2105,7 +2105,7 @@ public System.Void ReleaseFocus()
 Releases keyboard focus if held by this control.
 
 <a id="member-7e82c891facb"></a>
-### RemoveThemeColorOverride
+### `RemoveThemeColorOverride(System.String)`
 
 Kind: `method`
 
@@ -2126,7 +2126,7 @@ Removes a local color override and refreshes even when the key was absent.
 - `T:System.InvalidOperationException`: Mutation is off-owner or capture-owned.
 
 <a id="member-fd06c2668b18"></a>
-### RemoveThemeConstantOverride
+### `RemoveThemeConstantOverride(System.String)`
 
 Kind: `method`
 
@@ -2147,7 +2147,7 @@ Removes a local constant override and refreshes even when the key was absent.
 - `T:System.InvalidOperationException`: Mutation is off-owner or capture-owned.
 
 <a id="member-3f12c6fb4212"></a>
-### RemoveThemeFontOverride
+### `RemoveThemeFontOverride(System.String)`
 
 Kind: `method`
 
@@ -2168,7 +2168,7 @@ Removes a local font override and refreshes even when the key was absent.
 - `T:System.InvalidOperationException`: Mutation is off-owner or capture-owned.
 
 <a id="member-dc469f144073"></a>
-### RemoveThemeFontSizeOverride
+### `RemoveThemeFontSizeOverride(System.String)`
 
 Kind: `method`
 
@@ -2189,7 +2189,7 @@ Removes a local font size override and refreshes even when the key was absent.
 - `T:System.InvalidOperationException`: Mutation is off-owner or capture-owned.
 
 <a id="member-5ee8fbce04a9"></a>
-### RemoveThemeIconOverride
+### `RemoveThemeIconOverride(System.String)`
 
 Kind: `method`
 
@@ -2210,7 +2210,7 @@ Removes a local icon override and refreshes even when the key was absent.
 - `T:System.InvalidOperationException`: Mutation is off-owner or capture-owned.
 
 <a id="member-ae8459c47706"></a>
-### RemoveThemeStyleBoxOverride
+### `RemoveThemeStyleBoxOverride(System.String)`
 
 Kind: `method`
 
@@ -2231,7 +2231,7 @@ Removes a local style box override and refreshes even when the key was absent.
 - `T:System.InvalidOperationException`: Mutation is off-owner or capture-owned.
 
 <a id="member-df131515ece0"></a>
-### Reparent
+### `Reparent(Electron2D.Node, System.Boolean)`
 
 Kind: `method`
 
@@ -2253,7 +2253,7 @@ Validates the destination canvas inverse before changing the hierarchy. Size and
 - `keepGlobalTransform`: Preserve the transformed origin in global canvas coordinates.
 
 <a id="member-cafe597c0cd2"></a>
-### ResetSize
+### `ResetSize()`
 
 Kind: `method`
 
@@ -2266,7 +2266,7 @@ public System.Void ResetSize()
 Resets size to its effective minimum, capped by any maximum.
 
 <a id="member-8aa81d1024e6"></a>
-### SetAnchor
+### `SetAnchor(Electron2D.Side, System.Single, System.Boolean, System.Boolean)`
 
 Kind: `method`
 
@@ -2286,7 +2286,7 @@ Sets an anchor, optionally preserving its offset and moving the opposite anchor.
 - `pushOppositeAnchor`: Move the opposite anchor when the anchors cross.
 
 <a id="member-1e89b0243782"></a>
-### SetAnchorAndOffset
+### `SetAnchorAndOffset(Electron2D.Side, System.Single, System.Single, System.Boolean)`
 
 Kind: `method`
 
@@ -2306,7 +2306,7 @@ Sets one anchor and its local offset in sequence.
 - `pushOppositeAnchor`: Move the opposite anchor when they cross.
 
 <a id="member-b4e9c2b16248"></a>
-### SetAnchorsAndOffsetsPreset
+### `SetAnchorsAndOffsetsPreset(Electron2D.LayoutPreset, Electron2D.LayoutPresetMode, System.Int32)`
 
 Kind: `method`
 
@@ -2329,7 +2329,7 @@ The anchor step is retained if the following offset step rejects an invalid resi
 - `margin`: The signed gap from edges used by the preset.
 
 <a id="member-e058e0e79c84"></a>
-### SetAnchorsPreset
+### `SetAnchorsPreset(Electron2D.LayoutPreset, System.Boolean)`
 
 Kind: `method`
 
@@ -2355,7 +2355,7 @@ Applies left, top, right, then bottom through Electron2D.Control.SetAnchor(Elect
 - `T:System.ArgumentOutOfRangeException`: The preset is not defined.
 
 <a id="member-93ad35da61ed"></a>
-### SetBegin
+### `SetBegin(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -2368,7 +2368,7 @@ public System.Void SetBegin(Electron2D.Vector2 position)
 Sets the left and top offsets together and resolves the rectangle once.
 
 <a id="member-cc20f64ec4ef"></a>
-### SetDragForwarding
+### `SetDragForwarding(System.Func<Electron2D.Vector2, Electron2D.DragPayload>, System.Func<Electron2D.Vector2, Electron2D.DragPayload, System.Boolean>, System.Action<Electron2D.Vector2, Electron2D.DragPayload>)`
 
 Kind: `method`
 
@@ -2391,7 +2391,7 @@ Delegates are borrowed and cleared on disposal. A supplied delegate returning nu
 - `drop`: Consumes an accepted payload, or null to use the virtual hook.
 
 <a id="member-4a0c5c9e5461"></a>
-### SetDragPreview
+### `SetDragPreview(Electron2D.Control)`
 
 Kind: `method`
 
@@ -2408,7 +2408,7 @@ Replaces the visual preview of the active or preparing drag.
 - `preview`: A live parentless control transferred to the tree and disposed at drag end.
 
 <a id="member-36e50d022a17"></a>
-### SetEnd
+### `SetEnd(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -2421,7 +2421,7 @@ public System.Void SetEnd(Electron2D.Vector2 position)
 Sets the right and bottom offsets together and resolves the rectangle once.
 
 <a id="member-eea293e99030"></a>
-### SetFocusNeighbor
+### `SetFocusNeighbor(Electron2D.Side, System.String)`
 
 Kind: `method`
 
@@ -2439,7 +2439,7 @@ Sets the relative path for a directional focus neighbor.
 - `neighbor`: A relative node path, or empty for automatic search.
 
 <a id="member-1c6a3384a952"></a>
-### SetGlobalPosition
+### `SetGlobalPosition(Electron2D.Vector2, System.Boolean)`
 
 Kind: `method`
 
@@ -2457,7 +2457,7 @@ Sets physical global position while keeping the local pivot transform.
 - `keepOffsets`: Keep offsets and recompute anchors; requires a nonzero parent area.
 
 <a id="member-ca4ef4590bf8"></a>
-### SetOffset
+### `SetOffset(Electron2D.Side, System.Single)`
 
 Kind: `method`
 
@@ -2475,7 +2475,7 @@ Sets the offset for a rectangle side and resolves the rectangle.
 - `offset`: A finite local offset.
 
 <a id="member-f79c83382b1a"></a>
-### SetOffsetsPreset
+### `SetOffsetsPreset(Electron2D.LayoutPreset, Electron2D.LayoutPresetMode, System.Int32)`
 
 Kind: `method`
 
@@ -2498,7 +2498,7 @@ All four offsets are committed before one rectangle reflow. Wide presets span th
 - `margin`: The signed gap from edges used by the preset.
 
 <a id="member-2a88e26281ea"></a>
-### SetPosition
+### `SetPosition(Electron2D.Vector2, System.Boolean)`
 
 Kind: `method`
 
@@ -2516,7 +2516,7 @@ Sets physical local position by changing offsets or, when requested, anchors.
 - `keepOffsets`: Keep offsets and recompute anchors; requires a nonzero parent area.
 
 <a id="member-2cf49d77b4cf"></a>
-### SetSize
+### `SetSize(Electron2D.Vector2, System.Boolean)`
 
 Kind: `method`
 
@@ -2534,7 +2534,7 @@ Sets size within its minimum and maximum bounds, changing offsets or anchors.
 - `keepOffsets`: Keep offsets and recompute anchors; requires a nonzero parent area.
 
 <a id="member-8c026f39ff02"></a>
-### UpdateMaximumSize
+### `UpdateMaximumSize()`
 
 Kind: `method`
 
@@ -2547,7 +2547,7 @@ public System.Void UpdateMaximumSize()
 Requests a coalesced maximum-size update, invalidates child allocation caches and refreshes child bounds.
 
 <a id="member-be08d2e3d4be"></a>
-### UpdateMinimumSize
+### `UpdateMinimumSize()`
 
 Kind: `method`
 
@@ -2560,7 +2560,7 @@ public System.Void UpdateMinimumSize()
 Requests a coalesced minimum-size update after an intrinsic minimum changes.
 
 <a id="member-cc0f88ee34a7"></a>
-### AnchorBottom
+### `AnchorBottom`
 
 Kind: `property`
 
@@ -2573,7 +2573,7 @@ public System.Single AnchorBottom { get; set; }
 Gets or sets the bottom anchor fraction.
 
 <a id="member-3290d2460d75"></a>
-### AnchorLeft
+### `AnchorLeft`
 
 Kind: `property`
 
@@ -2586,7 +2586,7 @@ public System.Single AnchorLeft { get; set; }
 Gets or sets the left anchor fraction.
 
 <a id="member-3e7e254e41d1"></a>
-### AnchorRight
+### `AnchorRight`
 
 Kind: `property`
 
@@ -2599,7 +2599,7 @@ public System.Single AnchorRight { get; set; }
 Gets or sets the right anchor fraction.
 
 <a id="member-bc642f68fbe2"></a>
-### AnchorTop
+### `AnchorTop`
 
 Kind: `property`
 
@@ -2612,7 +2612,7 @@ public System.Single AnchorTop { get; set; }
 Gets or sets the top anchor fraction.
 
 <a id="member-5ed79a971c44"></a>
-### ClipContents
+### `ClipContents`
 
 Kind: `property`
 
@@ -2638,7 +2638,7 @@ False by default. The control's own drawing is not clipped while its clip has vi
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-e98342539942"></a>
-### CustomMaximumSize
+### `CustomMaximumSize`
 
 Kind: `property`
 
@@ -2651,7 +2651,7 @@ public Electron2D.Vector2 CustomMaximumSize { get; set; }
 Gets or sets the finite caller-supplied maximum size; a negative component disables its bound.
 
 <a id="member-f4b98fa96b34"></a>
-### CustomMinimumSize
+### `CustomMinimumSize`
 
 Kind: `property`
 
@@ -2668,7 +2668,7 @@ Gets or sets the caller-supplied lower bound for layout size.
 Each component is combined with the intrinsic minimum and zero. Updates in a scene tree are coalesced for deferred delivery.
 
 <a id="member-dc0ce3514606"></a>
-### FocusBehaviorRecursive
+### `FocusBehaviorRecursive`
 
 Kind: `property`
 
@@ -2685,7 +2685,7 @@ Gets or sets the inherited keyboard focus policy for this control and its descen
 Electron2D.FocusBehaviorRecursive.Inherited by default. An enabled descendant overrides a disabled ancestor.
 
 <a id="member-7a99294369fd"></a>
-### FocusMode
+### `FocusMode`
 
 Kind: `property`
 
@@ -2702,7 +2702,7 @@ Gets or sets whether this control can become the keyboard input target.
 Electron2D.FocusMode.None by default.
 
 <a id="member-0815e7d10ad2"></a>
-### FocusNeighborBottom
+### `FocusNeighborBottom`
 
 Kind: `property`
 
@@ -2719,7 +2719,7 @@ Gets or sets the relative path used before automatic downward focus search.
 An empty path by default.
 
 <a id="member-9b7c82e1a6b3"></a>
-### FocusNeighborLeft
+### `FocusNeighborLeft`
 
 Kind: `property`
 
@@ -2736,7 +2736,7 @@ Gets or sets the relative path used before automatic leftward focus search.
 An empty path by default.
 
 <a id="member-10757b2c6110"></a>
-### FocusNeighborRight
+### `FocusNeighborRight`
 
 Kind: `property`
 
@@ -2753,7 +2753,7 @@ Gets or sets the relative path used before automatic rightward focus search.
 An empty path by default.
 
 <a id="member-7c7a139ec09e"></a>
-### FocusNeighborTop
+### `FocusNeighborTop`
 
 Kind: `property`
 
@@ -2770,7 +2770,7 @@ Gets or sets the relative path used before automatic upward focus search.
 An empty path by default.
 
 <a id="member-f3eb500a990d"></a>
-### FocusNext
+### `FocusNext`
 
 Kind: `property`
 
@@ -2787,7 +2787,7 @@ Gets or sets the relative path used before automatic forward focus traversal.
 An empty path by default.
 
 <a id="member-f00677861321"></a>
-### FocusPrevious
+### `FocusPrevious`
 
 Kind: `property`
 
@@ -2804,7 +2804,7 @@ Gets or sets the relative path used before automatic backward focus traversal.
 An empty path by default.
 
 <a id="member-e57726c4555f"></a>
-### GlobalPosition
+### `GlobalPosition`
 
 Kind: `property`
 
@@ -2817,7 +2817,7 @@ public Electron2D.Vector2 GlobalPosition { get; set; }
 Gets or sets the transformed origin in global canvas coordinates.
 
 <a id="member-2379c4297a1a"></a>
-### GrowHorizontal
+### `GrowHorizontal`
 
 Kind: `property`
 
@@ -2830,7 +2830,7 @@ public Electron2D.GrowDirection GrowHorizontal { get; set; }
 Gets or sets which horizontal edge stays fixed when the minimum width grows.
 
 <a id="member-9df5d5758db6"></a>
-### GrowVertical
+### `GrowVertical`
 
 Kind: `property`
 
@@ -2843,7 +2843,7 @@ public Electron2D.GrowDirection GrowVertical { get; set; }
 Gets or sets which vertical edge stays fixed when the minimum height grows.
 
 <a id="member-6acee0ddb08d"></a>
-### LayoutDirection
+### `LayoutDirection`
 
 Kind: `property`
 
@@ -2860,7 +2860,7 @@ Gets or sets the horizontal layout direction policy.
 Changes notify the subtree before the resulting rectangles are observed by callers.
 
 <a id="member-5742c1406044"></a>
-### MouseBehaviorRecursive
+### `MouseBehaviorRecursive`
 
 Kind: `property`
 
@@ -2877,7 +2877,7 @@ Gets or sets the inherited pointer input policy for this control and its descend
 Electron2D.MouseBehaviorRecursive.Inherited by default. An enabled descendant overrides a disabled ancestor.
 
 <a id="member-3f2ac3fe70ff"></a>
-### MouseDefaultCursorShape
+### `MouseDefaultCursorShape`
 
 Kind: `property`
 
@@ -2899,7 +2899,7 @@ Arrow by default. A change on a hovered control refreshes the native cursor imme
 - `T:System.ObjectDisposedException`: This control is disposed.
 
 <a id="member-6ebd840865ba"></a>
-### MouseFilter
+### `MouseFilter`
 
 Kind: `property`
 
@@ -2916,7 +2916,7 @@ Gets or sets how pointer input reaches this control.
 Electron2D.MouseFilter.Stop by default.
 
 <a id="member-ca437563fa97"></a>
-### MouseForcePassScrollEvents
+### `MouseForcePassScrollEvents`
 
 Kind: `property`
 
@@ -2933,7 +2933,7 @@ Lets wheel input continue to the parent even when Electron2D.Control.MouseFilter
 True by default.
 
 <a id="member-70a66d9c1143"></a>
-### OffsetBottom
+### `OffsetBottom`
 
 Kind: `property`
 
@@ -2946,7 +2946,7 @@ public System.Single OffsetBottom { get; set; }
 Gets or sets the bottom offset.
 
 <a id="member-da3019355ee4"></a>
-### OffsetLeft
+### `OffsetLeft`
 
 Kind: `property`
 
@@ -2959,7 +2959,7 @@ public System.Single OffsetLeft { get; set; }
 Gets or sets the left offset.
 
 <a id="member-c07afeb5a866"></a>
-### OffsetRight
+### `OffsetRight`
 
 Kind: `property`
 
@@ -2972,7 +2972,7 @@ public System.Single OffsetRight { get; set; }
 Gets or sets the right offset.
 
 <a id="member-6e1ebc7a6d0d"></a>
-### OffsetTop
+### `OffsetTop`
 
 Kind: `property`
 
@@ -2985,7 +2985,7 @@ public System.Single OffsetTop { get; set; }
 Gets or sets the top offset.
 
 <a id="member-f87774d4114a"></a>
-### OffsetTransformEnabled
+### `OffsetTransformEnabled`
 
 Kind: `property`
 
@@ -2998,7 +2998,7 @@ public System.Boolean OffsetTransformEnabled { get; set; }
 Gets or sets whether the additional transform affects this control.
 
 <a id="member-853e8b0e5765"></a>
-### OffsetTransformPivot
+### `OffsetTransformPivot`
 
 Kind: `property`
 
@@ -3011,7 +3011,7 @@ public Electron2D.Vector2 OffsetTransformPivot { get; set; }
 Gets or sets the absolute pivot of the additional transform.
 
 <a id="member-efc1bf6be86e"></a>
-### OffsetTransformPivotRatio
+### `OffsetTransformPivotRatio`
 
 Kind: `property`
 
@@ -3024,7 +3024,7 @@ public Electron2D.Vector2 OffsetTransformPivotRatio { get; set; }
 Gets or sets the size-relative pivot of the additional transform.
 
 <a id="member-5a8e1c530730"></a>
-### OffsetTransformPosition
+### `OffsetTransformPosition`
 
 Kind: `property`
 
@@ -3037,7 +3037,7 @@ public Electron2D.Vector2 OffsetTransformPosition { get; set; }
 Gets or sets the absolute translation of the additional transform.
 
 <a id="member-62925dfe2833"></a>
-### OffsetTransformPositionRatio
+### `OffsetTransformPositionRatio`
 
 Kind: `property`
 
@@ -3050,7 +3050,7 @@ public Electron2D.Vector2 OffsetTransformPositionRatio { get; set; }
 Gets or sets the size-relative translation of the additional transform.
 
 <a id="member-4819ede60099"></a>
-### OffsetTransformRotation
+### `OffsetTransformRotation`
 
 Kind: `property`
 
@@ -3063,7 +3063,7 @@ public System.Single OffsetTransformRotation { get; set; }
 Gets or sets the rotation in radians of the additional transform.
 
 <a id="member-e09321826334"></a>
-### OffsetTransformScale
+### `OffsetTransformScale`
 
 Kind: `property`
 
@@ -3076,7 +3076,7 @@ public Electron2D.Vector2 OffsetTransformScale { get; set; }
 Gets or sets the componentwise scale of the additional transform.
 
 <a id="member-11eb40c35e58"></a>
-### OffsetTransformVisualOnly
+### `OffsetTransformVisualOnly`
 
 Kind: `property`
 
@@ -3089,7 +3089,7 @@ public System.Boolean OffsetTransformVisualOnly { get; set; }
 Gets or sets whether the additional transform affects drawing only.
 
 <a id="member-1c4efa02f4b5"></a>
-### PivotOffset
+### `PivotOffset`
 
 Kind: `property`
 
@@ -3102,7 +3102,7 @@ public Electron2D.Vector2 PivotOffset { get; set; }
 Gets or sets the point around which local rotation and scale are applied.
 
 <a id="member-3a31ff2ceeaa"></a>
-### PivotOffsetRatio
+### `PivotOffsetRatio`
 
 Kind: `property`
 
@@ -3115,7 +3115,7 @@ public Electron2D.Vector2 PivotOffsetRatio { get; set; }
 Gets or sets the portion of the current size added to PivotOffset.
 
 <a id="member-b12cd637e154"></a>
-### Position
+### `Position`
 
 Kind: `property`
 
@@ -3132,7 +3132,7 @@ Gets or sets the local rectangle's upper-left point.
 The position before pivot, rotation and scale.
 
 <a id="member-3ae6cbfa5f12"></a>
-### PropagateMaximumSize
+### `PropagateMaximumSize`
 
 Kind: `property`
 
@@ -3145,7 +3145,7 @@ public System.Boolean PropagateMaximumSize { get; set; }
 Gets or sets whether this control's maximum size constrains direct child controls.
 
 <a id="member-63b3017eb978"></a>
-### Rotation
+### `Rotation`
 
 Kind: `property`
 
@@ -3158,7 +3158,7 @@ public System.Single Rotation { get; set; }
 Gets or sets the local rotation in radians around PivotOffset.
 
 <a id="member-ba6b84fe7244"></a>
-### RotationDegrees
+### `RotationDegrees`
 
 Kind: `property`
 
@@ -3171,7 +3171,7 @@ public System.Single RotationDegrees { get; set; }
 Gets or sets the local rotation in degrees.
 
 <a id="member-61231332397d"></a>
-### Scale
+### `Scale`
 
 Kind: `property`
 
@@ -3188,7 +3188,7 @@ Gets or sets the local scale around PivotOffset.
 Zero components are replaced by a small positive epsilon to keep the transform invertible.
 
 <a id="member-6bc06e2c0f36"></a>
-### ShortcutContext
+### `ShortcutContext`
 
 Kind: `property`
 
@@ -3214,7 +3214,7 @@ Null initially, meaning global shortcuts. A context permits only focus on itself
 - `T:System.InvalidOperationException`: Access violates the scene owner thread or capture boundary.
 
 <a id="member-2ef0d0b3c353"></a>
-### Size
+### `Size`
 
 Kind: `property`
 
@@ -3231,7 +3231,7 @@ Gets or sets the local rectangle's size before rotation and scale.
 A finite requested size clamped to the effective minimum and maximum.
 
 <a id="member-88da03ccfe25"></a>
-### SizeFlagsHorizontal
+### `SizeFlagsHorizontal`
 
 Kind: `property`
 
@@ -3253,7 +3253,7 @@ Fill initially; unknown bits are retained and ignored by current consumers.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-9c1ecc2d643c"></a>
-### SizeFlagsStretchRatio
+### `SizeFlagsStretchRatio`
 
 Kind: `property`
 
@@ -3276,7 +3276,7 @@ One initially. Zero/negative ratios are retained; positive total weights govern 
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-c152f15ceecf"></a>
-### SizeFlagsVertical
+### `SizeFlagsVertical`
 
 Kind: `property`
 
@@ -3298,7 +3298,7 @@ Fill initially; Range supplies ShrinkBegin, texture progress supplies Fill.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-8ee09611076f"></a>
-### Theme
+### `Theme`
 
 Kind: `property`
 
@@ -3320,7 +3320,7 @@ Null initially; lookup continues through consecutive Control/Window ancestors an
 - `T:System.InvalidOperationException`: Mutation is capture-owned or access is off the scene owner.
 
 <a id="member-bdc040aba34a"></a>
-### ThemeTypeVariation
+### `ThemeTypeVariation`
 
 Kind: `property`
 
@@ -3343,7 +3343,7 @@ Empty initially. The nearest theme defining its base supplies the variation chai
 - `T:System.InvalidOperationException`: Mutation is capture-owned or access is off the scene owner.
 
 <a id="member-506cb39204f6"></a>
-### TooltipAutoTranslateMode
+### `TooltipAutoTranslateMode`
 
 Kind: `property`
 
@@ -3369,7 +3369,7 @@ Inherit initially. Always enables translation and Disabled suppresses it.
 - `T:System.ObjectDisposedException`: This control is disposed.
 
 <a id="member-d160be36e641"></a>
-### TooltipText
+### `TooltipText`
 
 Kind: `property`
 

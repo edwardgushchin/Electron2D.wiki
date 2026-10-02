@@ -36,7 +36,7 @@ public enum Electron2D.TextSpacingType
 ## Member Details
 
 <a id="member-aad1dedeff2f"></a>
-### Bottom
+### `Bottom`
 
 Kind: `enumValue`
 
@@ -49,7 +49,7 @@ public const Electron2D.TextSpacingType Bottom = 3
 Spacing below the baseline's descent.
 
 <a id="member-4268504aa95a"></a>
-### Glyph
+### `Glyph`
 
 Kind: `enumValue`
 
@@ -62,7 +62,7 @@ public const Electron2D.TextSpacingType Glyph = 0
 Spacing after ordinary glyphs.
 
 <a id="member-f95d31cf0be6"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -75,7 +75,7 @@ public const Electron2D.TextSpacingType Max = 4
 Number of spacing categories.
 
 <a id="member-232c3b8a3096"></a>
-### Space
+### `Space`
 
 Kind: `enumValue`
 
@@ -88,7 +88,7 @@ public const Electron2D.TextSpacingType Space = 1
 Spacing after word spaces.
 
 <a id="member-9776d423f9ab"></a>
-### Top
+### `Top`
 
 Kind: `enumValue`
 

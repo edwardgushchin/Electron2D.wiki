@@ -83,7 +83,7 @@ The creating thread becomes the owner thread for scene mutation, frame execution
 ## Member Details
 
 <a id="member-b8721abac885"></a>
-### .ctor
+### `SceneTree(Electron2D.Node)`
 
 Kind: `constructor`
 
@@ -105,14 +105,14 @@ Construction enters the hierarchy parent-first, dispatches post-enter notificati
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: root is .
+- `T:System.ArgumentNullException`: root is null.
 - `T:System.ArgumentException`: root has a parent, belongs to a tree, or is queued for deletion.
 - `T:System.InvalidOperationException`: Construction is attempted from a scene factory, the root is being captured or instantiated, or an inactive Window is supplied.
 - `T:System.ObjectDisposedException`: Disposal of root has started.
 - `T:System.AggregateException`: Activation or rollback callbacks fail.
 
 <a id="member-7e011a1417a3"></a>
-### NodeAdded
+### `NodeAdded`
 
 Kind: `event`
 
@@ -129,7 +129,7 @@ Occurs after a node enters this tree.
 The first argument is this tree and the second is the entering node. Delivery is synchronous after the node's own enter event and before descendant entry. A throwing subscriber stops later subscribers of this event invocation, but the failure is aggregated after remaining lifecycle work.
 
 <a id="member-994d67b0f90a"></a>
-### NodeConfigurationWarningChanged
+### `NodeConfigurationWarningChanged`
 
 Kind: `event`
 
@@ -146,7 +146,7 @@ Occurs when a node in EditedSceneRoot's subtree requests a configuration-warning
 Arguments are this tree and the requesting node. Delivery is synchronous on the owner thread, without automatic warning evaluation or deduplication. A throwing subscriber stops later subscribers. A consumer queries Node.GetConfigurationWarnings; no scene dock or editor UI is created.
 
 <a id="member-acf5f603e201"></a>
-### NodeRemoved
+### `NodeRemoved`
 
 Kind: `event`
 
@@ -160,10 +160,10 @@ Occurs after a node exits this tree.
 
 #### Remarks
 
-The node's Electron2D.Node.Tree is already when handlers run. Delivery is child-first; a throwing subscriber stops later subscribers of this event invocation, but the failure is aggregated after remaining exit work.
+The node's Electron2D.Node.Tree is already null when handlers run. Delivery is child-first; a throwing subscriber stops later subscribers of this event invocation, but the failure is aggregated after remaining exit work.
 
 <a id="member-dbd0d7e35373"></a>
-### NodeRenamed
+### `NodeRenamed`
 
 Kind: `event`
 
@@ -180,7 +180,7 @@ Occurs after an active node is renamed.
 Path-change notifications and the node's own renamed event run first. Electron2D.SceneTree.TreeChanged is still attempted when this event invocation fails, and both failures are aggregated. A throwing subscriber prevents later subscribers of this event invocation from running.
 
 <a id="member-b1f24638b67d"></a>
-### PhysicsFrameStarted
+### `PhysicsFrameStarted`
 
 Kind: `event`
 
@@ -197,7 +197,7 @@ Occurs after pending transform delivery and before eligible node physics-process
 A throwing subscriber stops later subscribers of this invocation; node callbacks, timers, tweens, and the deferred safe point are still attempted.
 
 <a id="member-1d04a32d276a"></a>
-### ProcessFrameStarted
+### `ProcessFrameStarted`
 
 Kind: `event`
 
@@ -214,7 +214,7 @@ Occurs before the idle transform-delivery phase and eligible node process callba
 A throwing subscriber stops later subscribers of this invocation; node callbacks, timers, tweens, and the deferred safe point are still attempted.
 
 <a id="member-d98b9b1716df"></a>
-### SceneChanged
+### `SceneChanged`
 
 Kind: `event`
 
@@ -231,7 +231,7 @@ Occurs after a pending scene has entered the tree successfully.
 The argument is this tree. The selected scene is available through Electron2D.SceneTree.CurrentScene.
 
 <a id="member-f3bcaf597a17"></a>
-### TreeChanged
+### `TreeChanged`
 
 Kind: `event`
 
@@ -248,7 +248,7 @@ Occurs after the active hierarchy is structurally changed or an active node is r
 Delivery is synchronous after the corresponding state change. A throwing subscriber prevents later subscribers of that invocation; the state change is not rolled back.
 
 <a id="member-af5559a03e18"></a>
-### CallGroup
+### `CallGroup(System.String, System.Action<Electron2D.Node>, Electron2D.GroupCallFlags)`
 
 Kind: `method`
 
@@ -273,13 +273,13 @@ Immediate operations require the owner thread. Deferred operations may be reques
 #### Exceptions
 
 - `T:System.ArgumentException`: group is blank or flags is invalid.
-- `T:System.ArgumentNullException`: group or action is .
+- `T:System.ArgumentNullException`: group or action is null.
 - `T:System.InvalidOperationException`: An immediate operation is called off the owner thread.
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
 - `T:System.AggregateException`: One or more node callbacks fail during execution.
 
 <a id="member-6d3cb34cdf18"></a>
-### ChangeSceneToNode
+### `ChangeSceneToNode(Electron2D.Node)`
 
 Kind: `method`
 
@@ -307,7 +307,7 @@ The old scene exits immediately and is disposed before the new scene enters. A l
 - `T:System.Exception`: A callback during old-scene removal fails after the replacement is accepted.
 
 <a id="member-dd32c7557169"></a>
-### ChangeSceneToPacked
+### `ChangeSceneToPacked(Electron2D.PackedScene)`
 
 Kind: `method`
 
@@ -333,7 +333,7 @@ Instantiation completes before the old scene is removed. An empty or failing tem
 - `T:System.Exception`: Instantiation or the subsequent scene change fails.
 
 <a id="member-dcb7e3301e32"></a>
-### CreateTimer
+### `CreateTimer(System.Double, System.Boolean, System.Boolean, System.Boolean)`
 
 Kind: `method`
 
@@ -367,7 +367,7 @@ The live timer. It is automatically disposed after timeout delivery or when this
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
 
 <a id="member-d38e385c8ab7"></a>
-### CreateTween
+### `CreateTween()`
 
 Kind: `method`
 
@@ -393,7 +393,7 @@ A running empty tween that starts on the next matching frame after tweeners are 
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
 
 <a id="member-b4ee766c9330"></a>
-### Defer
+### `Defer(System.Action)`
 
 Kind: `method`
 
@@ -415,11 +415,11 @@ An action queued during a captured flush batch waits for a later flush. Queue ac
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
 
 <a id="member-5a5794cd1aad"></a>
-### FlushDeferred
+### `FlushDeferred()`
 
 Kind: `method`
 
@@ -442,7 +442,7 @@ Every captured entry is attempted. Deferred actions queued after action capture 
 - `T:System.AggregateException`: One or more actions or deletions fail.
 
 <a id="member-29a2ab55350e"></a>
-### GetFirstNodeInGroup
+### `GetFirstNodeInGroup(System.String)`
 
 Kind: `method`
 
@@ -456,7 +456,7 @@ Returns the first current node in a group using depth-first pre-order.
 
 #### Returns
 
-The first matching node, or when the group has no current member.
+The first matching node, or null when the group has no current member.
 
 #### Parameters
 
@@ -465,12 +465,12 @@ The first matching node, or when the group has no current member.
 #### Exceptions
 
 - `T:System.ArgumentException`: group is empty or consists only of whitespace.
-- `T:System.ArgumentNullException`: group is .
+- `T:System.ArgumentNullException`: group is null.
 - `T:System.InvalidOperationException`: The method is called from a thread other than the owner thread.
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
 
 <a id="member-08183b084bc5"></a>
-### GetNodeCountInGroup
+### `GetNodeCountInGroup(System.String)`
 
 Kind: `method`
 
@@ -493,12 +493,12 @@ The current number of matching nodes.
 #### Exceptions
 
 - `T:System.ArgumentException`: group is empty or consists only of whitespace.
-- `T:System.ArgumentNullException`: group is .
+- `T:System.ArgumentNullException`: group is null.
 - `T:System.InvalidOperationException`: The method is called from a thread other than the owner thread.
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
 
 <a id="member-10c0a58b34e9"></a>
-### GetNodesInGroup
+### `GetNodesInGroup(System.String)`
 
 Kind: `method`
 
@@ -521,12 +521,12 @@ A read-only snapshot of matching nodes.
 #### Exceptions
 
 - `T:System.ArgumentException`: group is empty or consists only of whitespace.
-- `T:System.ArgumentNullException`: group is .
+- `T:System.ArgumentNullException`: group is null.
 - `T:System.InvalidOperationException`: The method is called from a thread other than the owner thread.
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
 
 <a id="member-a60638bc6ffb"></a>
-### GetProcessedTweens
+### `GetProcessedTweens()`
 
 Kind: `method`
 
@@ -548,7 +548,7 @@ A read-only snapshot in creation order, including paused, stopped, just-finished
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
 
 <a id="member-ca28a65ff67e"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -561,7 +561,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 Appends this class's typed ownership, current scene, frame, queue, count, and pause descriptors.
 
 <a id="member-f03aa531b44c"></a>
-### HasGroup
+### `HasGroup(System.String)`
 
 Kind: `method`
 
@@ -575,7 +575,7 @@ Determines whether this tree currently contains a node in a group.
 
 #### Returns
 
-when at least one current node belongs to the group.
+true when at least one current node belongs to the group.
 
 #### Parameters
 
@@ -584,12 +584,12 @@ when at least one current node belongs to the group.
 #### Exceptions
 
 - `T:System.ArgumentException`: group is empty or consists only of whitespace.
-- `T:System.ArgumentNullException`: group is .
+- `T:System.ArgumentNullException`: group is null.
 - `T:System.InvalidOperationException`: The method is called from a thread other than the owner thread.
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
 
 <a id="member-9f92919c87d4"></a>
-### IsInputHandled
+### `IsInputHandled()`
 
 Kind: `method`
 
@@ -603,7 +603,7 @@ Gets whether the input event currently being dispatched has been handled.
 
 #### Returns
 
-only after Electron2D.SceneTree.SetInputAsHandled during active dispatch.
+true only after Electron2D.SceneTree.SetInputAsHandled during active dispatch.
 
 #### Exceptions
 
@@ -611,7 +611,7 @@ only after Electron2D.SceneTree.SetInputAsHandled during active dispatch.
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
 
 <a id="member-e8dd486f125d"></a>
-### NotifyGroup
+### `NotifyGroup(System.String, System.Int32, Electron2D.GroupCallFlags)`
 
 Kind: `method`
 
@@ -636,13 +636,13 @@ Immediate execution requires the owner thread. Deferred execution may be request
 #### Exceptions
 
 - `T:System.ArgumentException`: group is blank or flags is invalid.
-- `T:System.ArgumentNullException`: group is .
+- `T:System.ArgumentNullException`: group is null.
 - `T:System.InvalidOperationException`: An immediate operation is called off the owner thread.
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
 - `T:System.AggregateException`: One or more notification callbacks fail during execution.
 
 <a id="member-489fc47a0325"></a>
-### OnFinalize
+### `OnFinalize()`
 
 Kind: `method`
 
@@ -655,7 +655,7 @@ protected override System.Void OnFinalize()
 Atomically closes the work queues, exits and recursively disposes the root and any pending scene, disposes active timers, invalidates active tweens, clears event subscribers, and attempts every teardown stage before reporting collected failures.
 
 <a id="member-e0ea222ae27a"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -668,7 +668,7 @@ protected override System.Void OnNotification(System.Int32 what)
 System lifecycle notifications are propagated through a depth-first snapshot of the live hierarchy after inherited handling. Removed or disposed candidates are skipped and callback failures are reported together.
 
 <a id="member-b1e2105eb810"></a>
-### OnPhysicsProcess
+### `OnPhysicsProcess(System.Double)`
 
 Kind: `method`
 
@@ -681,7 +681,7 @@ protected override System.Boolean OnPhysicsProcess(System.Double delta)
 Runs the physics-frame pipeline and returns whether quit was requested.
 
 <a id="member-7402174edb4a"></a>
-### OnProcess
+### `OnProcess(System.Double)`
 
 Kind: `method`
 
@@ -694,7 +694,7 @@ protected override System.Boolean OnProcess(System.Double delta)
 Runs the process-frame pipeline and returns whether quit was requested.
 
 <a id="member-a2948b7858f3"></a>
-### PhysicsFrame
+### `PhysicsFrame(System.Double)`
 
 Kind: `method`
 
@@ -722,7 +722,7 @@ Attached bodies and areas use the internal physics world after node callbacks. C
 - `T:System.AggregateException`: One or more frame events, node callbacks, timers, tweens, or deferred operations fail.
 
 <a id="member-b6bcfca0dfbf"></a>
-### ProcessFrame
+### `ProcessFrame(System.Double)`
 
 Kind: `method`
 
@@ -746,7 +746,7 @@ Runs one host-driven process frame, process timers, process tweens, and one defe
 - `T:System.AggregateException`: One or more frame events, node callbacks, timers, tweens, or deferred operations fail.
 
 <a id="member-38f60528d62f"></a>
-### QueueDelete
+### `QueueDelete(Electron2D.ElectronObject)`
 
 Kind: `method`
 
@@ -768,13 +768,13 @@ A node attached to this tree is detached before disposal. Detached objects are a
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: instance is .
+- `T:System.ArgumentNullException`: instance is null.
 - `T:System.ArgumentException`: instance is this tree.
 - `T:System.InvalidOperationException`: The object is this tree's root or is a node attached to another tree.
 - `T:System.ObjectDisposedException`: The tree has been finalized, tree disposal has started or finished, or object disposal has started or finished.
 
 <a id="member-e3ca8868c6be"></a>
-### Quit
+### `Quit(System.Int32)`
 
 Kind: `method`
 
@@ -799,7 +799,7 @@ May be called from any thread. The latest accepted request supplies the exit cod
 - `T:System.ObjectDisposedException`: The tree no longer accepts work.
 
 <a id="member-7d07702ab08d"></a>
-### SetDeferred
+### `SetDeferred(Action<T>, T)`
 
 Kind: `method`
 
@@ -808,7 +808,7 @@ public System.Void SetDeferred<T>(Action<T> setter, T value)
 ```
 
 <a id="member-01a8eabd844a"></a>
-### SetGroup
+### `SetGroup(System.String, Action<Electron2D.Node, T>, T, Electron2D.GroupCallFlags)`
 
 Kind: `method`
 
@@ -817,7 +817,7 @@ public System.Void SetGroup<T>(System.String group, Action<Electron2D.Node, T> s
 ```
 
 <a id="member-c07d3fc96132"></a>
-### SetInputAsHandled
+### `SetInputAsHandled()`
 
 Kind: `method`
 
@@ -839,7 +839,7 @@ Handling stops the current stage immediately and skips every later input stage. 
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
 
 <a id="member-6f8829f49de5"></a>
-### UnloadCurrentScene
+### `UnloadCurrentScene()`
 
 Kind: `method`
 
@@ -862,7 +862,7 @@ A pending scene change remains scheduled.
 - `T:System.Exception`: A disposal callback fails after the scene is removed.
 
 <a id="member-b72fb081487f"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 
@@ -879,7 +879,7 @@ Requires the owner thread and rejects disposal re-entered from a frame, input, f
 - `T:System.InvalidOperationException`: The caller is not the owner thread or execution is active.
 
 <a id="member-1292f0fb5f30"></a>
-### ValidateFinalization
+### `ValidateFinalization()`
 
 Kind: `method`
 
@@ -896,7 +896,7 @@ Rejects finalization during construction, a frame, input dispatch, a flush, life
 - `T:System.InvalidOperationException`: Construction is incomplete or execution is active.
 
 <a id="member-c41665ec3f21"></a>
-### AutoAcceptQuit
+### `AutoAcceptQuit`
 
 Kind: `property`
 
@@ -918,7 +918,7 @@ True by default.
 - `T:System.ObjectDisposedException`: The tree is finalized or disposed.
 
 <a id="member-c71fafcfb616"></a>
-### CurrentScene
+### `CurrentScene`
 
 Kind: `property`
 
@@ -945,7 +945,7 @@ The selected direct child, or null when no scene is selected.
 - `T:System.ObjectDisposedException`: The tree or assigned node is disposed.
 
 <a id="member-21d79a55fb12"></a>
-### DebugPathsHint
+### `DebugPathsHint`
 
 Kind: `property`
 
@@ -971,7 +971,7 @@ False initially.
 - `T:System.InvalidOperationException`: The caller is not the scene owner thread.
 
 <a id="member-5b010ccb08cd"></a>
-### EditedSceneRoot
+### `EditedSceneRoot`
 
 Kind: `property`
 
@@ -998,7 +998,7 @@ Null initially. A nonnull value must be a live node in this tree; this tree's Ro
 - `T:System.InvalidOperationException`: The caller is not the scene owner thread.
 
 <a id="member-f5c97ef7e333"></a>
-### NodeCount
+### `NodeCount`
 
 Kind: `property`
 
@@ -1020,7 +1020,7 @@ The current hierarchy size, including Electron2D.SceneTree.Root, or zero after f
 - `T:System.ObjectDisposedException`: The tree is disposing on another thread or has finished disposing.
 
 <a id="member-2e8cdca9c8c2"></a>
-### Paused
+### `Paused`
 
 Kind: `property`
 
@@ -1038,7 +1038,7 @@ On an actual change, the new state is stored first and the hierarchy is synchron
 
 #### Value
 
-by default.
+false by default.
 
 #### Exceptions
 
@@ -1047,7 +1047,7 @@ by default.
 - `T:System.AggregateException`: One or more node notification handlers fail.
 
 <a id="member-05b5e1cf264b"></a>
-### PhysicsInterpolation
+### `PhysicsInterpolation`
 
 Kind: `property`
 
@@ -1074,7 +1074,7 @@ Sampled from Electron2D.ProjectSettings.PhysicsInterpolation at construction; fa
 - `T:System.AggregateException`: A reset notification callback failed after later descendants were attempted.
 
 <a id="member-9201e5937225"></a>
-### Root
+### `Root`
 
 Kind: `property`
 

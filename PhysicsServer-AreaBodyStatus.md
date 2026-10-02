@@ -33,7 +33,7 @@ public enum Electron2D.PhysicsServer.AreaBodyStatus
 ## Member Details
 
 <a id="member-30c46ac50215"></a>
-### Added
+### `Added`
 
 Kind: `enumValue`
 
@@ -46,7 +46,7 @@ public const Electron2D.PhysicsServer.AreaBodyStatus Added = 0
 A body or Area shape pair entered the receiver.
 
 <a id="member-620dfaef2c87"></a>
-### Removed
+### `Removed`
 
 Kind: `enumValue`
 

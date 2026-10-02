@@ -35,7 +35,7 @@ public enum Electron2D.FlowContainer.LastWrapAlignmentMode
 ## Member Details
 
 <a id="member-94e6d2ffd737"></a>
-### Begin
+### `Begin`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.FlowContainer.LastWrapAlignmentMode Begin = 1
 Uses the preceding group's leading edge.
 
 <a id="member-78cd531251ff"></a>
-### Center
+### `Center`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.FlowContainer.LastWrapAlignmentMode Center = 2
 Centers within the preceding group.
 
 <a id="member-99766f44e9e5"></a>
-### End
+### `End`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.FlowContainer.LastWrapAlignmentMode End = 3
 Uses the preceding group's trailing edge.
 
 <a id="member-62316247fd70"></a>
-### Inherit
+### `Inherit`
 
 Kind: `enumValue`
 

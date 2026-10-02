@@ -40,7 +40,7 @@ Tweeners are created only by the corresponding Electron2D.Tween append methods. 
 ## Member Details
 
 <a id="member-b4eb262fe483"></a>
-### Finished
+### `Finished`
 
 Kind: `event`
 
@@ -57,7 +57,7 @@ Occurs immediately after this tweener completes or its target becomes unavailabl
 The source tweener is passed as the sole argument. A killed tween does not complete unfinished tweeners.
 
 <a id="member-a5f9cf534fef"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -70,7 +70,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 Cancels owned subscriptions, clears completion subscribers, and calls the base implementation.
 
 <a id="member-8e67c0150443"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 

@@ -43,7 +43,7 @@ Checked/unchecked, disabled and mirrored theme icons determine the indicator siz
 ## Member Details
 
 <a id="member-a4f01640a9c5"></a>
-### .ctor
+### `CheckButton()`
 
 Kind: `constructor`
 
@@ -56,7 +56,7 @@ public CheckButton()
 Creates an empty check button with toggle mode enabled.
 
 <a id="member-ac0dccae3084"></a>
-### .ctor
+### `CheckButton(System.String)`
 
 Kind: `constructor`
 
@@ -77,7 +77,7 @@ Creates a check button with untranslated text.
 - `T:System.ArgumentNullException`: The text is null.
 
 <a id="member-e458c9daa455"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -86,7 +86,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-92745c320bd8"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -95,7 +95,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-4e4d22e0b081"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -104,7 +104,7 @@ protected override Electron2D.Vector2 OnGetMinimumSize()
 ```
 
 <a id="member-95da01cafafd"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 

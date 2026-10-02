@@ -46,7 +46,7 @@ Membership is runtime state. Copies contain only configuration; scene-local dupl
 ## Member Details
 
 <a id="member-07d6e326d1d7"></a>
-### .ctor
+### `ButtonGroup()`
 
 Kind: `constructor`
 
@@ -59,7 +59,7 @@ public ButtonGroup()
 Creates a scene-local group which disallows toggling off its last active radio button.
 
 <a id="member-baf27f3fcae4"></a>
-### Pressed
+### `Pressed`
 
 Kind: `event`
 
@@ -72,7 +72,7 @@ public event System.Action<Electron2D.BaseButton> Pressed
 Occurs after peer buttons are unpressed and before the activating button's Toggled event.
 
 <a id="member-edccc9452510"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -81,7 +81,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-60706c791231"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -90,7 +90,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-8571bf184cf9"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -99,7 +99,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-6e8dbe97fbdd"></a>
-### GetButtons
+### `GetButtons()`
 
 Kind: `method`
 
@@ -120,7 +120,7 @@ Borrowed member nodes; the returned array does not change with later membership 
 - `T:System.ObjectDisposedException`: The group is disposed.
 
 <a id="member-7aef38406959"></a>
-### GetPressedButton
+### `GetPressedButton()`
 
 Kind: `method`
 
@@ -142,7 +142,7 @@ A borrowed button. If silent assignments left multiple members pressed, selectio
 - `T:System.ObjectDisposedException`: The group is disposed.
 
 <a id="member-79d83d226180"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -151,7 +151,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-6a55ee75e2f1"></a>
-### AllowUnpress
+### `AllowUnpress`
 
 Kind: `property`
 

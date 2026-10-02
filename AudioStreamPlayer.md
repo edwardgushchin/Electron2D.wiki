@@ -65,7 +65,7 @@ Node configuration and events require the scene owner thread. Stream mixing runs
 ## Member Details
 
 <a id="member-942a991c12a7"></a>
-### .ctor
+### `AudioStreamPlayer()`
 
 Kind: `constructor`
 
@@ -78,7 +78,7 @@ public AudioStreamPlayer()
 Creates an empty player with one voice capacity, Master bus and unity gain/rate.
 
 <a id="member-dd77a95ac91f"></a>
-### Finished
+### `Finished`
 
 Kind: `event`
 
@@ -95,7 +95,7 @@ Occurs when one or more voices complete naturally during an owner-thread frame.
 Explicit Stop and stream replacement do not emit Finished.
 
 <a id="member-aaed3dffb4c6"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -104,7 +104,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-22044d07625c"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -113,7 +113,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-b4b56f88ab23"></a>
-### GetParameter
+### `GetParameter(PropertyDescriptor<TPlayback, TValue>)`
 
 Kind: `method`
 
@@ -122,7 +122,7 @@ public TValue GetParameter<TPlayback, TValue>(PropertyDescriptor<TPlayback, TVal
 ```
 
 <a id="member-a4b310170059"></a>
-### GetPlaybackPosition
+### `GetPlaybackPosition()`
 
 Kind: `method`
 
@@ -139,7 +139,7 @@ Gets the current position of the most recently started voice.
 Concrete stream seconds including resampling prefetch; zero without an active/paused voice.
 
 <a id="member-03b8baf0e083"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -148,7 +148,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-6ccfbbb07902"></a>
-### GetStreamPlayback
+### `GetStreamPlayback()`
 
 Kind: `method`
 
@@ -173,7 +173,7 @@ The active player-owned playback; stopped pool slots are not exposed.
 - `T:System.InvalidOperationException`: No playback is prepared.
 
 <a id="member-5607a469c33b"></a>
-### HasStreamPlayback
+### `HasStreamPlayback()`
 
 Kind: `method`
 
@@ -190,7 +190,7 @@ Gets whether a prepared stream playback is available.
 True while an active or paused voice exists.
 
 <a id="member-d27b317dc538"></a>
-### IsPlaying
+### `IsPlaying()`
 
 Kind: `method`
 
@@ -207,7 +207,7 @@ Gets whether any voice is actively playing rather than paused.
 False for an empty/stopped player.
 
 <a id="member-0fa994fd36d9"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -216,7 +216,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-0be7ff68a62c"></a>
-### Play
+### `Play(System.Double)`
 
 Kind: `method`
 
@@ -242,7 +242,7 @@ Native slots are prepared lazily and reused. A replaced slot disposes its old bo
 - `T:System.ArgumentOutOfRangeException`: The time is nonfinite.
 
 <a id="member-f6b2cd0baa52"></a>
-### Seek
+### `Seek(System.Double)`
 
 Kind: `method`
 
@@ -259,7 +259,7 @@ Stops active voices and starts one voice at the requested time.
 - `toPosition`: Finite seconds.
 
 <a id="member-86fe4a8de684"></a>
-### SetParameter
+### `SetParameter(PropertyDescriptor<TPlayback, TValue>, TValue)`
 
 Kind: `method`
 
@@ -268,7 +268,7 @@ public System.Void SetParameter<TPlayback, TValue>(PropertyDescriptor<TPlayback,
 ```
 
 <a id="member-a3b41cf2071f"></a>
-### Stop
+### `Stop()`
 
 Kind: `method`
 
@@ -281,7 +281,7 @@ public System.Void Stop()
 Stops all voices without emitting Finished.
 
 <a id="member-835660b548a1"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 
@@ -294,7 +294,7 @@ protected override System.Void ValidateDisposal()
 A detached player retaining audio registration still requires its configuration owner.
 
 <a id="member-790ebeed9c11"></a>
-### ValidateMutation
+### `ValidateMutation()`
 
 Kind: `method`
 
@@ -303,7 +303,7 @@ protected override System.Void ValidateMutation()
 ```
 
 <a id="member-ae21d781e789"></a>
-### Autoplay
+### `Autoplay`
 
 Kind: `property`
 
@@ -326,7 +326,7 @@ False; actual EnterTree starts a configured stream.
 - `T:System.ObjectDisposedException`: The player is disposed.
 
 <a id="member-55fe1c0cce37"></a>
-### Bus
+### `Bus`
 
 Kind: `property`
 
@@ -349,7 +349,7 @@ Master initially; absent names query and route as Master while retaining their r
 - `T:System.ObjectDisposedException`: The player is disposed.
 
 <a id="member-cd614582f7a5"></a>
-### MaxPolyphony
+### `MaxPolyphony`
 
 Kind: `property`
 
@@ -372,7 +372,7 @@ One initially; oldest voices are replaced when all slots are active.
 - `T:System.ObjectDisposedException`: The player is disposed.
 
 <a id="member-f30ae780777d"></a>
-### MixTargetMode
+### `MixTargetMode`
 
 Kind: `property`
 
@@ -395,7 +395,7 @@ Stereo initially; undefined values reject.
 - `T:System.ObjectDisposedException`: The player is disposed.
 
 <a id="member-a1422e4ff980"></a>
-### PitchScale
+### `PitchScale`
 
 Kind: `property`
 
@@ -418,7 +418,7 @@ One initially; finite strictly positive values only.
 - `T:System.ObjectDisposedException`: The player is disposed.
 
 <a id="member-3bb99d718c1b"></a>
-### PlaybackType
+### `PlaybackType`
 
 Kind: `property`
 
@@ -441,7 +441,7 @@ Default initially; explicit native sample playback requires a sample-capable str
 - `T:System.ObjectDisposedException`: The player is disposed.
 
 <a id="member-ae92cc4b93c0"></a>
-### Playing
+### `Playing`
 
 Kind: `property`
 
@@ -458,7 +458,7 @@ Gets or sets whether any voice is playing.
 Setting true starts at zero; setting false stops all voices.
 
 <a id="member-35809b98c225"></a>
-### Stream
+### `Stream`
 
 Kind: `property`
 
@@ -480,7 +480,7 @@ Null initially. Replacement stops current voices before preparing the new resour
 - `T:System.InvalidOperationException`: Mutation is off-owner/capture-owned.
 
 <a id="member-80f5a5de6777"></a>
-### StreamPaused
+### `StreamPaused`
 
 Kind: `property`
 
@@ -503,7 +503,7 @@ False without active voices; pauses/resumes existing voices without advancing cu
 - `T:System.ObjectDisposedException`: The player is disposed.
 
 <a id="member-35f90809037d"></a>
-### VolumeDB
+### `VolumeDB`
 
 Kind: `property`
 
@@ -526,7 +526,7 @@ Zero dB initially; negative infinity silences volume-scaled channels. The center
 - `T:System.ObjectDisposedException`: The player is disposed.
 
 <a id="member-1554b6c2193f"></a>
-### VolumeLinear
+### `VolumeLinear`
 
 Kind: `property`
 

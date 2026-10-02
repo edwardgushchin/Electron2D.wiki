@@ -36,7 +36,7 @@ public enum Electron2D.InputBindingKind
 ## Member Details
 
 <a id="member-427b37a46a8e"></a>
-### Action
+### `Action`
 
 Kind: `enumValue`
 
@@ -49,7 +49,7 @@ public const Electron2D.InputBindingKind Action = 4
 Named synthetic action.
 
 <a id="member-ef7b8b036e16"></a>
-### JoypadButton
+### `JoypadButton`
 
 Kind: `enumValue`
 
@@ -62,7 +62,7 @@ public const Electron2D.InputBindingKind JoypadButton = 2
 Controller button.
 
 <a id="member-9204f1762009"></a>
-### JoypadMotion
+### `JoypadMotion`
 
 Kind: `enumValue`
 
@@ -75,7 +75,7 @@ public const Electron2D.InputBindingKind JoypadMotion = 3
 Controller axis and signed direction.
 
 <a id="member-286a237ae4a6"></a>
-### Key
+### `Key`
 
 Kind: `enumValue`
 
@@ -88,7 +88,7 @@ public const Electron2D.InputBindingKind Key = 0
 Keyboard key and modifiers.
 
 <a id="member-0cd60ca88ea4"></a>
-### MouseButton
+### `MouseButton`
 
 Kind: `enumValue`
 

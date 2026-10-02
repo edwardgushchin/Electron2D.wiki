@@ -144,7 +144,7 @@ Electron2D.ProjectSettings.Instance is the process-wide runtime registry. Additi
 ## Member Details
 
 <a id="member-4350c1668770"></a>
-### OverrideFileName
+### `OverrideFileName`
 
 Kind: `constant`
 
@@ -157,7 +157,7 @@ public const System.String OverrideFileName = "override.cfg"
 Gets the conventional optional runtime override file name.
 
 <a id="member-c94b841dde81"></a>
-### ProjectDataDirectoryName
+### `ProjectDataDirectoryName`
 
 Kind: `constant`
 
@@ -170,7 +170,7 @@ public const System.String ProjectDataDirectoryName = ".electron2d"
 Gets the project-local directory name reserved for generated engine data.
 
 <a id="member-4abe4b650134"></a>
-### ProjectFileName
+### `ProjectFileName`
 
 Kind: `constant`
 
@@ -183,7 +183,7 @@ public const System.String ProjectFileName = "project.e2d"
 Gets the conventional project settings file name.
 
 <a id="member-d5d16485cffd"></a>
-### .ctor
+### `ProjectSettings(System.String)`
 
 Kind: `constructor`
 
@@ -201,12 +201,12 @@ Initializes an isolated registry using a platform-appropriate user-data director
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: projectRoot is .
+- `T:System.ArgumentNullException`: projectRoot is null.
 - `T:System.ArgumentException`: projectRoot is empty or invalid.
 - `T:System.IO.DirectoryNotFoundException`: projectRoot does not exist.
 
 <a id="member-72cbce7a067c"></a>
-### .ctor
+### `ProjectSettings(System.String, System.String)`
 
 Kind: `constructor`
 
@@ -225,12 +225,12 @@ Initializes an isolated registry with explicit project and user-data directories
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: projectRoot or userDataRoot is .
+- `T:System.ArgumentNullException`: projectRoot or userDataRoot is null.
 - `T:System.ArgumentException`: A path is empty or invalid, or both paths resolve to the same directory.
 - `T:System.IO.DirectoryNotFoundException`: projectRoot does not exist.
 
 <a id="member-3c4c81ddcf3b"></a>
-### SettingsChanged
+### `SettingsChanged`
 
 Kind: `event`
 
@@ -247,7 +247,7 @@ Occurs after one or more settings change and Electron2D.ProjectSettings.FlushCha
 Delivery is synchronous on the flushing thread and is coalesced to one invocation per flush. A change made by a handler is retained for the next flush. The process-wide Electron2D.Engine flushes at the end of each successfully processed frame. Handler exceptions propagate after the pending invocation has been consumed.
 
 <a id="member-bcbc4e816db2"></a>
-### AddCustomFeature
+### `AddCustomFeature(System.String)`
 
 Kind: `method`
 
@@ -261,7 +261,7 @@ Adds a custom feature to the process feature set.
 
 #### Returns
 
-when the active set changed; otherwise .
+true when the active set changed; otherwise false.
 
 #### Parameters
 
@@ -269,13 +269,13 @@ when the active set changed; otherwise .
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: feature is .
+- `T:System.ArgumentNullException`: feature is null.
 - `T:System.ArgumentException`: feature is invalid.
 - `T:System.InvalidOperationException`: A load is running.
 - `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-d6337bdd19a6"></a>
-### CheckChangedSettingsInGroup
+### `CheckChangedSettingsInGroup(System.String)`
 
 Kind: `method`
 
@@ -289,7 +289,7 @@ Checks whether any changed setting starts with a category prefix.
 
 #### Returns
 
-when at least one changed setting starts with prefix.
+true when at least one changed setting starts with prefix.
 
 #### Parameters
 
@@ -297,11 +297,11 @@ when at least one changed setting starts with prefix.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: prefix is .
+- `T:System.ArgumentNullException`: prefix is null.
 - `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-d9e1e87c1ed1"></a>
-### ClearFeatureOverride
+### `ClearFeatureOverride(ProjectSetting<T>, System.String)`
 
 Kind: `method`
 
@@ -310,7 +310,7 @@ public System.Boolean ClearFeatureOverride<T>(ProjectSetting<T> setting, System.
 ```
 
 <a id="member-cac3f97a0d44"></a>
-### ConfigurePaths
+### `ConfigurePaths(System.String, System.String)`
 
 Kind: `method`
 
@@ -333,14 +333,14 @@ Registered setting definitions and metadata are retained. Call this during host 
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: A path is .
+- `T:System.ArgumentNullException`: A path is null.
 - `T:System.ArgumentException`: A path is empty or invalid, or both paths resolve to the same directory.
 - `T:System.IO.DirectoryNotFoundException`: projectRoot does not exist.
 - `T:System.InvalidOperationException`: Unsaved setting changes exist or a load is already running.
 - `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-fbfb2e0cffe3"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -349,7 +349,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-80c1ba96c298"></a>
-### FindProjectRoot
+### `FindProjectRoot(System.String)`
 
 Kind: `method`
 
@@ -371,13 +371,13 @@ The absolute directory containing the nearest project file.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: startPath is .
+- `T:System.ArgumentNullException`: startPath is null.
 - `T:System.ArgumentException`: startPath is empty or invalid.
 - `T:System.IO.DirectoryNotFoundException`: The starting location does not exist.
 - `T:System.IO.FileNotFoundException`: No project file exists at or above the starting location.
 
 <a id="member-3b20da7009b9"></a>
-### FlushChanges
+### `FlushChanges()`
 
 Kind: `method`
 
@@ -395,7 +395,7 @@ The callback runs without the registry lock, so handlers may read or modify sett
 
 #### Returns
 
-when an event invocation was consumed; otherwise .
+true when an event invocation was consumed; otherwise false.
 
 #### Exceptions
 
@@ -403,7 +403,7 @@ when an event invocation was consumed; otherwise .
 - `T:System.Exception`: An event handler throws.
 
 <a id="member-e54742b99da2"></a>
-### Get
+### `Get(ProjectSetting<T>)`
 
 Kind: `method`
 
@@ -412,7 +412,7 @@ public T Get<T>(ProjectSetting<T> setting)
 ```
 
 <a id="member-14192afdbe5c"></a>
-### GetActiveFeatures
+### `GetActiveFeatures()`
 
 Kind: `method`
 
@@ -433,7 +433,7 @@ An immutable ordinally sorted snapshot of normalized feature tags.
 - `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-ad07ea82cde1"></a>
-### GetChangedSettings
+### `GetChangedSettings()`
 
 Kind: `method`
 
@@ -454,7 +454,7 @@ An immutable ordinally sorted snapshot, cleared after the notification finishes.
 - `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-c71bf134ac30"></a>
-### GetFeatureOverrides
+### `GetFeatureOverrides(ProjectSetting<T>)`
 
 Kind: `method`
 
@@ -463,7 +463,7 @@ public System.Collections.Generic.IReadOnlyList<System.String> GetFeatureOverrid
 ```
 
 <a id="member-dd8aff80b3fe"></a>
-### GetOrder
+### `GetOrder(ProjectSetting<T>)`
 
 Kind: `method`
 
@@ -472,7 +472,7 @@ public System.Int32 GetOrder<T>(ProjectSetting<T> setting)
 ```
 
 <a id="member-cd52233e6e77"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -481,7 +481,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-42920a3becfc"></a>
-### GetSettingNames
+### `GetSettingNames(System.Boolean)`
 
 Kind: `method`
 
@@ -506,7 +506,7 @@ An immutable snapshot of full case-sensitive setting paths.
 - `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-53d7b555c7fe"></a>
-### GetWithOverride
+### `GetWithOverride(ProjectSetting<T>)`
 
 Kind: `method`
 
@@ -515,7 +515,7 @@ public T GetWithOverride<T>(ProjectSetting<T> setting)
 ```
 
 <a id="member-ae4151b9e59e"></a>
-### GetWithOverride
+### `GetWithOverride(ProjectSetting<T>, System.Collections.Generic.IEnumerable<System.String>)`
 
 Kind: `method`
 
@@ -524,7 +524,7 @@ public T GetWithOverride<T>(ProjectSetting<T> setting, System.Collections.Generi
 ```
 
 <a id="member-033c9456cce2"></a>
-### GlobalizePath
+### `GlobalizePath(System.String)`
 
 Kind: `method`
 
@@ -550,14 +550,14 @@ An absolute normalized path.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.UnauthorizedAccessException`: A virtual path escapes its configured root.
 - `T:System.NotSupportedException`: path uses an unknown virtual-path scheme.
 - `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-6fc790710f36"></a>
-### HasFeature
+### `HasFeature(System.String)`
 
 Kind: `method`
 
@@ -571,7 +571,7 @@ Determines whether a platform, build, architecture, or custom feature is active.
 
 #### Returns
 
-when the normalized feature is active.
+true when the normalized feature is active.
 
 #### Parameters
 
@@ -579,12 +579,12 @@ when the normalized feature is active.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: feature is .
+- `T:System.ArgumentNullException`: feature is null.
 - `T:System.ArgumentException`: feature is invalid.
 - `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-8de8a54bd556"></a>
-### HasSetting
+### `HasSetting(ProjectSetting<T>)`
 
 Kind: `method`
 
@@ -593,7 +593,7 @@ public System.Boolean HasSetting<T>(ProjectSetting<T> setting)
 ```
 
 <a id="member-6d80b19f73ec"></a>
-### IsBasic
+### `IsBasic(ProjectSetting<T>)`
 
 Kind: `method`
 
@@ -602,7 +602,7 @@ public System.Boolean IsBasic<T>(ProjectSetting<T> setting)
 ```
 
 <a id="member-3fa56713c982"></a>
-### IsInternal
+### `IsInternal(ProjectSetting<T>)`
 
 Kind: `method`
 
@@ -611,7 +611,7 @@ public System.Boolean IsInternal<T>(ProjectSetting<T> setting)
 ```
 
 <a id="member-30cb6ad73757"></a>
-### IsRestartRequired
+### `IsRestartRequired(ProjectSetting<T>)`
 
 Kind: `method`
 
@@ -620,7 +620,7 @@ public System.Boolean IsRestartRequired<T>(ProjectSetting<T> setting)
 ```
 
 <a id="member-f5b9d8a035fc"></a>
-### Load
+### `Load()`
 
 Kind: `method`
 
@@ -648,7 +648,7 @@ The complete candidate document and every registered typed value are validated b
 - `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-4ae5e8e88c0c"></a>
-### LoadCustom
+### `LoadCustom(System.String)`
 
 Kind: `method`
 
@@ -670,7 +670,7 @@ Values already unsaved before the merge remain unsaved because loading another d
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.IOException`: The file cannot be read.
 - `T:System.UnauthorizedAccessException`: The file cannot be read by the caller.
@@ -681,7 +681,7 @@ Values already unsaved before the merge remain unsaved because loading another d
 - `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-4ff5ffd9f83a"></a>
-### LocalizePath
+### `LocalizePath(System.String)`
 
 Kind: `method`
 
@@ -703,13 +703,13 @@ A `res://` or `user://` path when contained by a configured root; otherwise an a
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.NotSupportedException`: path uses an unknown virtual-path scheme.
 - `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-5e18c52e5911"></a>
-### Register
+### `Register(ProjectSetting<T>)`
 
 Kind: `method`
 
@@ -718,7 +718,7 @@ public System.Void Register<T>(ProjectSetting<T> setting)
 ```
 
 <a id="member-35f35f658abe"></a>
-### RemoveCustomFeature
+### `RemoveCustomFeature(System.String)`
 
 Kind: `method`
 
@@ -732,7 +732,7 @@ Removes a custom feature from the process feature set.
 
 #### Returns
 
-when the active set changed; otherwise .
+true when the active set changed; otherwise false.
 
 #### Parameters
 
@@ -740,13 +740,13 @@ when the active set changed; otherwise .
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: feature is .
+- `T:System.ArgumentNullException`: feature is null.
 - `T:System.ArgumentException`: feature is invalid.
 - `T:System.InvalidOperationException`: A load is running.
 - `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-1c99e4aaf7dd"></a>
-### Reset
+### `Reset(ProjectSetting<T>)`
 
 Kind: `method`
 
@@ -755,7 +755,7 @@ public System.Void Reset<T>(ProjectSetting<T> setting)
 ```
 
 <a id="member-04a211d645b1"></a>
-### Save
+### `Save()`
 
 Kind: `method`
 
@@ -779,7 +779,7 @@ A successful save clears internal unsaved-value tracking. Change-notification na
 - `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-684981076919"></a>
-### SaveCustom
+### `SaveCustom(System.String)`
 
 Kind: `method`
 
@@ -801,7 +801,7 @@ A successful save clears internal unsaved-value tracking. Change-notification na
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.IOException`: The file cannot be written or replaced.
 - `T:System.UnauthorizedAccessException`: The caller cannot write the file.
@@ -809,7 +809,7 @@ A successful save clears internal unsaved-value tracking. Change-notification na
 - `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-7fe3254f15ed"></a>
-### Set
+### `Set(ProjectSetting<T>, T)`
 
 Kind: `method`
 
@@ -818,7 +818,7 @@ public System.Void Set<T>(ProjectSetting<T> setting, T value)
 ```
 
 <a id="member-0fa3a6dcb4a9"></a>
-### SetAsBasic
+### `SetAsBasic(ProjectSetting<T>, System.Boolean)`
 
 Kind: `method`
 
@@ -827,7 +827,7 @@ public System.Void SetAsBasic<T>(ProjectSetting<T> setting, System.Boolean basic
 ```
 
 <a id="member-38c6e70398c5"></a>
-### SetAsInternal
+### `SetAsInternal(ProjectSetting<T>, System.Boolean)`
 
 Kind: `method`
 
@@ -836,7 +836,7 @@ public System.Void SetAsInternal<T>(ProjectSetting<T> setting, System.Boolean in
 ```
 
 <a id="member-67973e3a7523"></a>
-### SetFeatureOverride
+### `SetFeatureOverride(ProjectSetting<T>, System.String, T)`
 
 Kind: `method`
 
@@ -845,7 +845,7 @@ public System.Void SetFeatureOverride<T>(ProjectSetting<T> setting, System.Strin
 ```
 
 <a id="member-653db7807b60"></a>
-### SetInitialValue
+### `SetInitialValue(ProjectSetting<T>, T)`
 
 Kind: `method`
 
@@ -854,7 +854,7 @@ public System.Void SetInitialValue<T>(ProjectSetting<T> setting, T value)
 ```
 
 <a id="member-11a03b0cf647"></a>
-### SetOrder
+### `SetOrder(ProjectSetting<T>, System.Int32)`
 
 Kind: `method`
 
@@ -863,7 +863,7 @@ public System.Void SetOrder<T>(ProjectSetting<T> setting, System.Int32 order)
 ```
 
 <a id="member-1396f8374a4b"></a>
-### SetRestartIfChanged
+### `SetRestartIfChanged(ProjectSetting<T>, System.Boolean)`
 
 Kind: `method`
 
@@ -872,7 +872,7 @@ public System.Void SetRestartIfChanged<T>(ProjectSetting<T> setting, System.Bool
 ```
 
 <a id="member-1939d73259e5"></a>
-### Unregister
+### `Unregister(ProjectSetting<T>)`
 
 Kind: `method`
 
@@ -881,7 +881,7 @@ public System.Void Unregister<T>(ProjectSetting<T> setting)
 ```
 
 <a id="member-6ed6ce1c9d0d"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 
@@ -890,7 +890,7 @@ protected override System.Void ValidateDisposal()
 ```
 
 <a id="member-bfc76d5e6198"></a>
-### AnisotropicFilteringLevel
+### `AnisotropicFilteringLevel`
 
 Kind: `property`
 
@@ -907,7 +907,7 @@ Defines the initial viewport anisotropy limit as a power of two.
 Zero disables anisotropy, 1..4 select 2..16 samples; default 2 selects four samples. Sampled when a viewport is constructed. Existing viewports retain their own setting.
 
 <a id="member-69436740a226"></a>
-### ApplicationName
+### `ApplicationName`
 
 Kind: `property`
 
@@ -920,7 +920,7 @@ public static Electron2D.ProjectSetting<System.String> ApplicationName { get;  }
 Defines the human-readable application name.
 
 <a id="member-2ea69c369e04"></a>
-### ApplicationVersion
+### `ApplicationVersion`
 
 Kind: `property`
 
@@ -933,7 +933,7 @@ public static Electron2D.ProjectSetting<System.String> ApplicationVersion { get;
 Defines the application version string.
 
 <a id="member-c6e8215dff60"></a>
-### AudioBusesChannelDisableThresholdDB
+### `AudioBusesChannelDisableThresholdDB`
 
 Kind: `property`
 
@@ -950,7 +950,7 @@ Gets the threshold below which unused bus stereo pairs become inactive after the
 audio/buses/channel_disable_threshold_db; minus 60 dB initially. Read at output preparation.
 
 <a id="member-980c343d3800"></a>
-### AudioBusesChannelDisableTime
+### `AudioBusesChannelDisableTime`
 
 Kind: `property`
 
@@ -967,7 +967,7 @@ Gets the silent unused-bus activity timeout in seconds.
 audio/buses/channel_disable_time; two seconds initially. Read at output preparation.
 
 <a id="member-30f6bc51cfc7"></a>
-### AudioDriverEnableInput
+### `AudioDriverEnableInput`
 
 Kind: `property`
 
@@ -984,7 +984,7 @@ Allows recording-device activation by AudioServer and microphone playbacks.
 The typed audio/driver/enable_input setting, false initially; checked before each new capture request.
 
 <a id="member-1ddf2cda9fc8"></a>
-### ButtonShortcutFeedbackHighlightTime
+### `ButtonShortcutFeedbackHighlightTime`
 
 Kind: `property`
 
@@ -1001,7 +1001,7 @@ Defines the shortcut feedback highlight duration sampled when a button first act
 A finite positive duration in seconds; 0.2 initially.
 
 <a id="member-1faa3909b592"></a>
-### DebugPathsColor
+### `DebugPathsColor`
 
 Kind: `property`
 
@@ -1018,7 +1018,7 @@ Defines the color of path curves and tangent markers when scene path diagnostics
 Defaults to (0.1, 1, 0.7, 0.4). Channels must be finite. Active feature overrides apply at SceneTree construction; existing trees retain their color. Diagnostics draw through the ordinary canvas backends.
 
 <a id="member-06605e1192f9"></a>
-### DefaultClearColor
+### `DefaultClearColor`
 
 Kind: `property`
 
@@ -1031,7 +1031,7 @@ public static Electron2D.ProjectSetting<Electron2D.Color> DefaultClearColor { ge
 Defines the finite initial root-framebuffer clear color.
 
 <a id="member-2158d9063d47"></a>
-### DefaultGUIDragThreshold
+### `DefaultGUIDragThreshold`
 
 Kind: `property`
 
@@ -1048,7 +1048,7 @@ Defines the initial automatic GUI drag distance for new viewports.
 Ten logical pixels initially; signed values retain the source setting's policy.
 
 <a id="member-81f9a3458527"></a>
-### DefaultScrollDeadzone
+### `DefaultScrollDeadzone`
 
 Kind: `property`
 
@@ -1065,7 +1065,7 @@ Defines the initial touch-scroll deadzone in logical pixels for new scroll conta
 Zero initially; signed values retain the source setting's permissive contract.
 
 <a id="member-91d1abb1738b"></a>
-### IgnoreJoypadOnUnfocusedApplication
+### `IgnoreJoypadOnUnfocusedApplication`
 
 Kind: `property`
 
@@ -1082,7 +1082,7 @@ Defines whether native controller input and effects are suppressed while the app
 The permanent typed project setting, false by default.
 
 <a id="member-c9985c323fd2"></a>
-### IncrementalSearchMaxIntervalMsec
+### `IncrementalSearchMaxIntervalMsec`
 
 Kind: `property`
 
@@ -1099,7 +1099,7 @@ Defines the maximum pause between ItemList incremental-search characters.
 Two thousand milliseconds initially; nonnegative values are accepted.
 
 <a id="member-6ae58ec89ae7"></a>
-### InputUIAccept
+### `InputUIAccept`
 
 Kind: `property`
 
@@ -1116,7 +1116,7 @@ Defines Enter, keypad Enter, Space and gamepad A activation of a focused GUI con
 The permanent typed input/ui_accept setting with the standard action deadzone.
 
 <a id="member-97beda2530f8"></a>
-### InputUICancel
+### `InputUICancel`
 
 Kind: `property`
 
@@ -1133,7 +1133,7 @@ Defines Escape and gamepad B cancellation of transient GUI interactions.
 The permanent typed input/ui_cancel setting with the standard action deadzone.
 
 <a id="member-30b0e18827f7"></a>
-### InputUIDown
+### `InputUIDown`
 
 Kind: `property`
 
@@ -1150,7 +1150,7 @@ Defines down-arrow, D-pad down, and left-stick-down GUI navigation.
 The permanent typed `input/ui_down` setting.
 
 <a id="member-a2f10f6dd29d"></a>
-### InputUIEnd
+### `InputUIEnd`
 
 Kind: `property`
 
@@ -1167,7 +1167,7 @@ Defines the default End binding for moving a GUI value or caret to its end.
 The permanent typed `input/ui_end` setting.
 
 <a id="member-3ab18c7b39bf"></a>
-### InputUIFocusNext
+### `InputUIFocusNext`
 
 Kind: `property`
 
@@ -1184,7 +1184,7 @@ Defines the default Tab binding for moving GUI focus forward.
 The permanent typed `input/ui_focus_next` setting.
 
 <a id="member-386d3518adfb"></a>
-### InputUIFocusPrev
+### `InputUIFocusPrev`
 
 Kind: `property`
 
@@ -1201,7 +1201,7 @@ Defines the default Shift+Tab binding for moving GUI focus backward.
 The permanent typed `input/ui_focus_prev` setting.
 
 <a id="member-640a4064ec49"></a>
-### InputUIHome
+### `InputUIHome`
 
 Kind: `property`
 
@@ -1218,7 +1218,7 @@ Defines the default Home binding for moving a GUI value or caret to its beginnin
 The permanent typed `input/ui_home` setting.
 
 <a id="member-239b848627f1"></a>
-### InputUILeft
+### `InputUILeft`
 
 Kind: `property`
 
@@ -1235,7 +1235,7 @@ Defines left-arrow, D-pad left, and left-stick-left GUI navigation.
 The permanent typed `input/ui_left` setting.
 
 <a id="member-10ae8a8ac37b"></a>
-### InputUIMenu
+### `InputUIMenu`
 
 Kind: `property`
 
@@ -1252,7 +1252,7 @@ Defines the keyboard Menu key for focused list context input.
 The permanent typed `input/ui_menu` setting.
 
 <a id="member-ad1e1b2d83c5"></a>
-### InputUIPageDown
+### `InputUIPageDown`
 
 Kind: `property`
 
@@ -1269,7 +1269,7 @@ Defines Page Down for moving a focused list by one visible page.
 The permanent typed `input/ui_page_down` setting.
 
 <a id="member-420e53e79167"></a>
-### InputUIPageUp
+### `InputUIPageUp`
 
 Kind: `property`
 
@@ -1286,7 +1286,7 @@ Defines Page Up for moving a focused list by one visible page.
 The permanent typed `input/ui_page_up` setting.
 
 <a id="member-47a49745baea"></a>
-### InputUIRight
+### `InputUIRight`
 
 Kind: `property`
 
@@ -1303,7 +1303,7 @@ Defines right-arrow, D-pad right, and left-stick-right GUI navigation.
 The permanent typed `input/ui_right` setting.
 
 <a id="member-128a841e0a77"></a>
-### InputUISelect
+### `InputUISelect`
 
 Kind: `property`
 
@@ -1320,7 +1320,7 @@ Defines Space and any controller's Y button for focused list selection.
 The permanent typed `input/ui_select` setting.
 
 <a id="member-04dad96aa460"></a>
-### InputUIUp
+### `InputUIUp`
 
 Kind: `property`
 
@@ -1337,7 +1337,7 @@ Defines up-arrow, D-pad up, and left-stick-up GUI navigation.
 The permanent typed `input/ui_up` setting.
 
 <a id="member-645d30820dd5"></a>
-### Instance
+### `Instance`
 
 Kind: `property`
 
@@ -1354,7 +1354,7 @@ Gets the process-wide project settings registry.
 The same non-disposable instance for the lifetime of the process.
 
 <a id="member-59982dcef107"></a>
-### LocaleFallback
+### `LocaleFallback`
 
 Kind: `property`
 
@@ -1371,7 +1371,7 @@ Defines the catalog locale consulted after the selected locale has no translatio
 The permanent typed project setting, `en` by default. Empty disables the fallback.
 
 <a id="member-282cbdb39430"></a>
-### LocaleTest
+### `LocaleTest`
 
 Kind: `property`
 
@@ -1388,7 +1388,7 @@ Defines an optional locale used instead of the process UI culture when an applic
 The permanent typed project setting, empty by default.
 
 <a id="member-9a35ebf2201e"></a>
-### MaxPhysicsStepsPerFrame
+### `MaxPhysicsStepsPerFrame`
 
 Kind: `property`
 
@@ -1401,7 +1401,7 @@ public static Electron2D.ProjectSetting<System.Int32> MaxPhysicsStepsPerFrame { 
 Defines the maximum fixed-step callbacks processed during one frame.
 
 <a id="member-c1abe754fc6d"></a>
-### OverrideFilePath
+### `OverrideFilePath`
 
 Kind: `property`
 
@@ -1418,7 +1418,7 @@ Gets the absolute path of the optional runtime override file.
 Electron2D.ProjectSettings.OverrideFileName inside Electron2D.ProjectSettings.ProjectRoot.
 
 <a id="member-a3d851f5c7df"></a>
-### Physics2DDefaultAngularDamp
+### `Physics2DDefaultAngularDamp`
 
 Kind: `property`
 
@@ -1435,7 +1435,7 @@ Defines the two-dimensional world's default angular damping per second.
 The typed setting with default one; finite signed values are accepted by the registry.
 
 <a id="member-7395b16d69b2"></a>
-### Physics2DDefaultGravity
+### `Physics2DDefaultGravity`
 
 Kind: `property`
 
@@ -1452,7 +1452,7 @@ Defines the two-dimensional world's default gravity strength in scene units per 
 The typed setting with default 980; finite signed values are accepted by the registry.
 
 <a id="member-b5cf16989a26"></a>
-### Physics2DDefaultGravityVector
+### `Physics2DDefaultGravityVector`
 
 Kind: `property`
 
@@ -1469,7 +1469,7 @@ Defines the two-dimensional world's default gravity direction without implicit n
 The typed setting with default (0, 1); components must be finite.
 
 <a id="member-49276d93bff7"></a>
-### Physics2DDefaultLinearDamp
+### `Physics2DDefaultLinearDamp`
 
 Kind: `property`
 
@@ -1486,7 +1486,7 @@ Defines the two-dimensional world's default linear damping per second.
 The typed setting with default 0.1; finite signed values are accepted by the registry.
 
 <a id="member-3ac14f21698e"></a>
-### PhysicsInterpolation
+### `PhysicsInterpolation`
 
 Kind: `property`
 
@@ -1503,7 +1503,7 @@ Determines whether new scene trees interpolate 2D canvas transforms between phys
 False by default; sampled when a SceneTree is constructed.
 
 <a id="member-09275117db03"></a>
-### PhysicsJitterFix
+### `PhysicsJitterFix`
 
 Kind: `property`
 
@@ -1516,7 +1516,7 @@ public static Electron2D.ProjectSetting<System.Double> PhysicsJitterFix { get;  
 Defines the finite non-negative fixed-step boundary tolerance.
 
 <a id="member-f1c190d8d81b"></a>
-### PhysicsTicksPerSecond
+### `PhysicsTicksPerSecond`
 
 Kind: `property`
 
@@ -1529,7 +1529,7 @@ public static Electron2D.ProjectSetting<System.Int32> PhysicsTicksPerSecond { ge
 Defines the fixed-step callback frequency used by Electron2D.Engine.
 
 <a id="member-c93b35b4717c"></a>
-### ProjectDataPath
+### `ProjectDataPath`
 
 Kind: `property`
 
@@ -1546,7 +1546,7 @@ Gets the absolute path reserved for generated project-local engine data.
 Electron2D.ProjectSettings.ProjectDataDirectoryName inside Electron2D.ProjectSettings.ProjectRoot.
 
 <a id="member-e2c7ca638b94"></a>
-### ProjectFilePath
+### `ProjectFilePath`
 
 Kind: `property`
 
@@ -1563,7 +1563,7 @@ Gets the absolute path of the current project settings file.
 Electron2D.ProjectSettings.ProjectFileName inside Electron2D.ProjectSettings.ProjectRoot.
 
 <a id="member-97e32a0232d8"></a>
-### ProjectRoot
+### `ProjectRoot`
 
 Kind: `property`
 
@@ -1580,7 +1580,7 @@ Gets the current absolute project resource directory.
 The directory to which `res://` resolves.
 
 <a id="member-71c2bce8f7ec"></a>
-### PseudolocalizationDoubleVowels
+### `PseudolocalizationDoubleVowels`
 
 Kind: `property`
 
@@ -1597,7 +1597,7 @@ Doubles unprotected vowels during pseudolocalization.
 The permanent typed project setting, false by default.
 
 <a id="member-4f5a48ed49ec"></a>
-### PseudolocalizationEnabled
+### `PseudolocalizationEnabled`
 
 Kind: `property`
 
@@ -1614,7 +1614,7 @@ Enables pseudolocalization when an application loop starts.
 The permanent typed project setting, false by default.
 
 <a id="member-4f16153d9764"></a>
-### PseudolocalizationExpansionRatio
+### `PseudolocalizationExpansionRatio`
 
 Kind: `property`
 
@@ -1631,7 +1631,7 @@ Defines the finite, non-negative text expansion ratio.
 The permanent typed project setting, zero by default.
 
 <a id="member-e799ae77f745"></a>
-### PseudolocalizationFakeBIDI
+### `PseudolocalizationFakeBIDI`
 
 Kind: `property`
 
@@ -1648,7 +1648,7 @@ Adds right-to-left direction controls during pseudolocalization.
 The permanent typed project setting, false by default.
 
 <a id="member-13ad3f27f708"></a>
-### PseudolocalizationOverride
+### `PseudolocalizationOverride`
 
 Kind: `property`
 
@@ -1665,7 +1665,7 @@ Replaces unprotected characters with asterisks during pseudolocalization.
 The permanent typed project setting, false by default.
 
 <a id="member-c8dab85be013"></a>
-### PseudolocalizationPrefix
+### `PseudolocalizationPrefix`
 
 Kind: `property`
 
@@ -1682,7 +1682,7 @@ Defines the prefix of pseudolocalized text.
 The permanent typed project setting, `[` by default.
 
 <a id="member-ec0feb882d7a"></a>
-### PseudolocalizationReplaceWithAccents
+### `PseudolocalizationReplaceWithAccents`
 
 Kind: `property`
 
@@ -1699,7 +1699,7 @@ Replaces Latin letters with accented variants during pseudolocalization.
 The permanent typed project setting, true by default.
 
 <a id="member-74aeb93522f3"></a>
-### PseudolocalizationSkipPlaceholders
+### `PseudolocalizationSkipPlaceholders`
 
 Kind: `property`
 
@@ -1716,7 +1716,7 @@ Preserves formatting placeholders during pseudolocalization.
 The permanent typed project setting, true by default.
 
 <a id="member-3c64d769bdef"></a>
-### PseudolocalizationSuffix
+### `PseudolocalizationSuffix`
 
 Kind: `property`
 
@@ -1733,7 +1733,7 @@ Defines the suffix of pseudolocalized text.
 The permanent typed project setting, `]` by default.
 
 <a id="member-b1d83ae9bbe3"></a>
-### RenderingFallback
+### `RenderingFallback`
 
 Kind: `property`
 
@@ -1750,7 +1750,7 @@ Allows startup to use the compatibility renderer when GPU initialization fails.
 Set false to require the programmable GPU path. Shader materials reject compatibility rendering.
 
 <a id="member-54bab562741f"></a>
-### RenderingMethod
+### `RenderingMethod`
 
 Kind: `property`
 
@@ -1763,7 +1763,7 @@ public static Electron2D.ProjectSetting<System.String> RenderingMethod { get;  }
 Selects the canvas rendering method sampled when Engine.Run opens its window.
 
 <a id="member-10b952d2f31e"></a>
-### RenderingTimeRolloverSeconds
+### `RenderingTimeRolloverSeconds`
 
 Kind: `property`
 
@@ -1780,7 +1780,7 @@ Defines the render-clock wrap period in seconds.
 Defaults to 3600. Must be finite and positive. Active feature overrides apply on each submitted frame. Drives canvas animation intervals and the optional float32 TIME built-in in GPU fragment shaders. Shader TIME loses precision as values grow; a clock outside finite float32 range fails before drawing that shader.
 
 <a id="member-6ad55090355c"></a>
-### RootNodeAutoTranslate
+### `RootNodeAutoTranslate`
 
 Kind: `property`
 
@@ -1797,7 +1797,7 @@ Determines whether a newly activated scene root automatically translates message
 The permanent typed project setting, true by default; sampled at scene-tree construction.
 
 <a id="member-6912b37b4ffe"></a>
-### SnapTransformsToPixel
+### `SnapTransformsToPixel`
 
 Kind: `property`
 
@@ -1814,7 +1814,7 @@ Defines the initial canvas transform snapping choice for newly constructed windo
 False by default. Active feature overrides apply; existing windows keep their own property value.
 
 <a id="member-1db11cf94751"></a>
-### SnapVerticesToPixel
+### `SnapVerticesToPixel`
 
 Kind: `property`
 
@@ -1831,7 +1831,7 @@ Defines the initial canvas vertex snapping choice for newly constructed windows.
 False by default. Active feature overrides apply; existing windows keep their own property value.
 
 <a id="member-3e03bde5d5ab"></a>
-### TooltipDelaySeconds
+### `TooltipDelaySeconds`
 
 Kind: `property`
 
@@ -1848,7 +1848,7 @@ Defines the pointer tooltip delay in unscaled seconds.
 A finite nonnegative duration, 0.5 initially, sampled when a tooltip is scheduled.
 
 <a id="member-19cf0433918f"></a>
-### TooltipPositionOffset
+### `TooltipPositionOffset`
 
 Kind: `property`
 
@@ -1865,7 +1865,7 @@ Defines the tooltip offset from the pointer in viewport pixels.
 A finite vector, (10,10) initially. Presentation flips it near viewport edges.
 
 <a id="member-60d196ae6c48"></a>
-### UseNearestMipmapFilter
+### `UseNearestMipmapFilter`
 
 Kind: `property`
 
@@ -1882,7 +1882,7 @@ Selects nearest rather than linear interpolation between canvas mip levels.
 False by default. Sampled when the GPU renderer opens.
 
 <a id="member-eb76bb76739e"></a>
-### UserDataRoot
+### `UserDataRoot`
 
 Kind: `property`
 
@@ -1899,7 +1899,7 @@ Gets the current absolute user-data directory.
 The directory to which `user://` resolves. The directory may not exist yet.
 
 <a id="member-0dd04769c8a9"></a>
-### Version
+### `Version`
 
 Kind: `property`
 

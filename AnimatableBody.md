@@ -44,7 +44,7 @@ With Electron2D.AnimatableBody.SyncToPhysics enabled, a new transform is present
 ## Member Details
 
 <a id="member-692f395d09c1"></a>
-### .ctor
+### `AnimatableBody()`
 
 Kind: `constructor`
 
@@ -57,7 +57,7 @@ public AnimatableBody()
 Creates a detached kinematic body with synchronized presentation enabled.
 
 <a id="member-d1612ad18a64"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -66,7 +66,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-96aa3d348754"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -75,7 +75,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-4e0db12c54e3"></a>
-### OnEnterTree
+### `OnEnterTree()`
 
 Kind: `method`
 
@@ -84,7 +84,7 @@ protected override System.Void OnEnterTree()
 ```
 
 <a id="member-3b83e9c2696c"></a>
-### OnExitTree
+### `OnExitTree()`
 
 Kind: `method`
 
@@ -93,7 +93,7 @@ protected override System.Void OnExitTree()
 ```
 
 <a id="member-2a5c51e42c62"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -102,7 +102,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-7414876d1dde"></a>
-### SyncToPhysics
+### `SyncToPhysics`
 
 Kind: `property`
 

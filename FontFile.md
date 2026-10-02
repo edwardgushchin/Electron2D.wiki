@@ -56,7 +56,7 @@ Data and file replacement validate a new face before committing it. Successful d
 ## Member Details
 
 <a id="member-77082ef0d76d"></a>
-### .ctor
+### `FontFile()`
 
 Kind: `constructor`
 
@@ -69,7 +69,7 @@ public FontFile()
 Creates an empty font with light hinting, automatic subpixel positioning and remainder preservation.
 
 <a id="member-b997fa3b0876"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -78,7 +78,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-165563c48f8f"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -87,7 +87,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-18a7c9fd5c70"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -96,7 +96,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-ec7a31079a62"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -105,7 +105,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-cd88056a3294"></a>
-### LoadDynamicFont
+### `LoadDynamicFont(System.String)`
 
 Kind: `method`
 
@@ -132,7 +132,7 @@ Input is bounded to sixty-four MiB. Success resets hinting to Light, subpixel po
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-94bf828a4079"></a>
-### OnResetState
+### `OnResetState()`
 
 Kind: `method`
 
@@ -141,7 +141,7 @@ protected override System.Void OnResetState()
 ```
 
 <a id="member-a9c20f8c3304"></a>
-### Data
+### `Data`
 
 Kind: `property`
 
@@ -168,7 +168,7 @@ Empty initially. At most sixty-four MiB; an empty assignment clears the face whi
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-af4b8bf10e9e"></a>
-### FontName
+### `FontName`
 
 Kind: `property`
 
@@ -190,7 +190,7 @@ The native family name after loading, or an empty name before loading. Assignmen
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-5720c916aafe"></a>
-### FontStretch
+### `FontStretch`
 
 Kind: `property`
 
@@ -211,7 +211,7 @@ Intrinsic stretch after loading; initially one hundred. Assignments clamp to fif
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-faa6b8912a32"></a>
-### FontStyle
+### `FontStyle`
 
 Kind: `property`
 
@@ -232,7 +232,7 @@ Intrinsic flags after loading; initially None. Numeric flag values are preserved
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-b879c67c806e"></a>
-### FontWeight
+### `FontWeight`
 
 Kind: `property`
 
@@ -253,7 +253,7 @@ Intrinsic weight after loading; initially four hundred. Assignments clamp to one
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-c891e47d6c3b"></a>
-### Hinting
+### `Hinting`
 
 Kind: `property`
 
@@ -274,7 +274,7 @@ Light initially. Unknown numeric values are retained and use normal hinting; equ
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-ef6ef166c60f"></a>
-### KeepRoundingRemainders
+### `KeepRoundingRemainders`
 
 Kind: `property`
 
@@ -295,7 +295,7 @@ True initially. Equal assignments are silent.
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-63afaf43d8b3"></a>
-### ModulateColorGlyphs
+### `ModulateColorGlyphs`
 
 Kind: `property`
 
@@ -320,7 +320,7 @@ False initially. Alpha modulation always applies; equal assignments are silent.
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-c6c2cba81e88"></a>
-### OpenTypeFeatureOverrides
+### `OpenTypeFeatureOverrides`
 
 Kind: `property`
 
@@ -346,7 +346,7 @@ An independent dictionary snapshot, initially empty. Keys accept registered read
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-174a45a73a33"></a>
-### Oversampling
+### `Oversampling`
 
 Kind: `property`
 
@@ -368,7 +368,7 @@ Zero initially. A positive value supplies automatic draw requests; an explicit p
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-37ecb068706b"></a>
-### StyleName
+### `StyleName`
 
 Kind: `property`
 
@@ -390,7 +390,7 @@ The native style name after loading; initially empty. Assignments are silent.
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-7aa8308d74fb"></a>
-### SubpixelPositioning
+### `SubpixelPositioning`
 
 Kind: `property`
 

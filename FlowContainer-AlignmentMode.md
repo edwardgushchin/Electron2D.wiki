@@ -34,7 +34,7 @@ public enum Electron2D.FlowContainer.AlignmentMode
 ## Member Details
 
 <a id="member-032e2b56efab"></a>
-### Begin
+### `Begin`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.FlowContainer.AlignmentMode Begin = 0
 Uses the leading edge.
 
 <a id="member-0790838c9175"></a>
-### Center
+### `Center`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.FlowContainer.AlignmentMode Center = 1
 Centers the occupied group.
 
 <a id="member-5457f124c47d"></a>
-### End
+### `End`
 
 Kind: `enumValue`
 

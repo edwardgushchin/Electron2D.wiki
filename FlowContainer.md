@@ -52,7 +52,7 @@ Primary expansion uses positive child stretch weights and maximum bounds. Last-w
 ## Member Details
 
 <a id="member-9eea2bf8519c"></a>
-### .ctor
+### `FlowContainer()`
 
 Kind: `constructor`
 
@@ -65,7 +65,7 @@ public FlowContainer()
 Creates a horizontal flow with Begin/Inherit alignment and four-pixel gaps.
 
 <a id="member-da8d85d6b027"></a>
-### .ctor
+### `FlowContainer(System.Boolean)`
 
 Kind: `constructor`
 
@@ -82,7 +82,7 @@ Initializes a fixed-orientation specialization.
 - `vertical`: Whether children fill columns before wrapping horizontally.
 
 <a id="member-cde74f358716"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -91,7 +91,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-5eb9126b45f9"></a>
-### GetAllowedSizeFlagsHorizontal
+### `GetAllowedSizeFlagsHorizontal()`
 
 Kind: `method`
 
@@ -100,7 +100,7 @@ protected override Electron2D.Control.SizeFlags[] GetAllowedSizeFlagsHorizontal(
 ```
 
 <a id="member-f5a22cc5e4f0"></a>
-### GetAllowedSizeFlagsVertical
+### `GetAllowedSizeFlagsVertical()`
 
 Kind: `method`
 
@@ -109,7 +109,7 @@ protected override Electron2D.Control.SizeFlags[] GetAllowedSizeFlagsVertical()
 ```
 
 <a id="member-120eaf7894ad"></a>
-### GetLineCount
+### `GetLineCount()`
 
 Kind: `method`
 
@@ -131,7 +131,7 @@ Zero before first arrangement; one after an empty visible arrangement.
 - `T:System.ObjectDisposedException`: The flow is disposed.
 
 <a id="member-73e252393f73"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -140,7 +140,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-61e8688acbf6"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -149,7 +149,7 @@ protected override Electron2D.Vector2 OnGetMinimumSize()
 ```
 
 <a id="member-bcb8adaa77cf"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -158,7 +158,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-2b5254247f36"></a>
-### Alignment
+### `Alignment`
 
 Kind: `property`
 
@@ -181,7 +181,7 @@ Begin initially; attached changes arrange synchronously.
 - `T:System.ObjectDisposedException`: The flow is disposed.
 
 <a id="member-3f8bc9bf8bba"></a>
-### HSeparation
+### `HSeparation`
 
 Kind: `property`
 
@@ -203,7 +203,7 @@ Four in the built-in theme; assignments create local typed overrides.
 - `T:System.ObjectDisposedException`: The flow is disposed.
 
 <a id="member-fd24dc306feb"></a>
-### LastWrapAlignment
+### `LastWrapAlignment`
 
 Kind: `property`
 
@@ -226,7 +226,7 @@ Inherit initially. An unfilled non-first wrap aligns relative to the preceding g
 - `T:System.ObjectDisposedException`: The flow is disposed.
 
 <a id="member-f49f193bd8e5"></a>
-### ReverseFill
+### `ReverseFill`
 
 Kind: `property`
 
@@ -248,7 +248,7 @@ False initially. Horizontal reversal fills upward; vertical reversal combines wi
 - `T:System.ObjectDisposedException`: The flow is disposed.
 
 <a id="member-4ebf87df0589"></a>
-### VSeparation
+### `VSeparation`
 
 Kind: `property`
 
@@ -270,7 +270,7 @@ Four in the built-in theme; assignments create local typed overrides.
 - `T:System.ObjectDisposedException`: The flow is disposed.
 
 <a id="member-a77771e76f5b"></a>
-### Vertical
+### `Vertical`
 
 Kind: `property`
 

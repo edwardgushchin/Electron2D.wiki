@@ -34,7 +34,7 @@ public enum Electron2D.ScreenEnableMode
 ## Member Details
 
 <a id="member-c0f9de3544ae"></a>
-### Always
+### `Always`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.ScreenEnableMode Always = 1
 Enables processing regardless of scene pause.
 
 <a id="member-59d99a67f06c"></a>
-### Inherit
+### `Inherit`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.ScreenEnableMode Inherit = 0
 Enables inherited processing.
 
 <a id="member-6f92ae0e2af6"></a>
-### WhenPaused
+### `WhenPaused`
 
 Kind: `enumValue`
 

@@ -53,7 +53,7 @@ Custom implementations provide GetWidth, GetHeight and GetImage, and emit Change
 ## Member Details
 
 <a id="member-552de51f1c62"></a>
-### .ctor
+### `Texture()`
 
 Kind: `constructor`
 
@@ -66,7 +66,7 @@ protected Texture()
 Initializes the texture's pixel-cache invalidation.
 
 <a id="member-3b7727dcedb9"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -75,7 +75,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-a2fd1eb5424c"></a>
-### Draw
+### `Draw(Electron2D.CanvasItem, Electron2D.Vector2, System.Nullable<Electron2D.Color>, System.Boolean)`
 
 Kind: `method`
 
@@ -102,7 +102,7 @@ Draws this texture at its logical size during the target item's canvas recording
 - `T:System.ObjectDisposedException`: The texture or target node is disposed.
 
 <a id="member-e87a23bf0611"></a>
-### DrawRect
+### `DrawRect(Electron2D.CanvasItem, Electron2D.Rect2, System.Boolean, System.Nullable<Electron2D.Color>, System.Boolean)`
 
 Kind: `method`
 
@@ -134,7 +134,7 @@ A zero-area destination or uninitialized texture records no geometry. Pixel chan
 - `T:System.ObjectDisposedException`: The texture or target node is disposed.
 
 <a id="member-6f67f4312181"></a>
-### DrawRectRegion
+### `DrawRectRegion(Electron2D.CanvasItem, Electron2D.Rect2, Electron2D.Rect2, System.Nullable<Electron2D.Color>, System.Boolean, System.Boolean)`
 
 Kind: `method`
 
@@ -167,7 +167,7 @@ Sampling outside the full texture clamps to its edges. Zero-area regions draw no
 - `T:System.ObjectDisposedException`: The texture or target node is disposed.
 
 <a id="member-eea47e1b87f5"></a>
-### GetHeight
+### `GetHeight()`
 
 Kind: `method`
 
@@ -184,7 +184,7 @@ Gets the logical height used for drawing.
 Height in pixels, as defined by the concrete texture.
 
 <a id="member-e14831f438d9"></a>
-### GetImage
+### `GetImage()`
 
 Kind: `method`
 
@@ -205,7 +205,7 @@ The base implementation represents an uninitialized texture. A renderable custom
 An independent image, or null when the texture has no readable pixels.
 
 <a id="member-2b36b3654a3d"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -214,7 +214,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-567d6e31b002"></a>
-### GetRID
+### `GetRID()`
 
 Kind: `method`
 
@@ -239,7 +239,7 @@ A borrowed RID retained until resource disposal, independent of the active rende
 - `T:System.ObjectDisposedException`: The texture is disposed.
 
 <a id="member-37bb6b60efc0"></a>
-### GetSize
+### `GetSize()`
 
 Kind: `method`
 
@@ -256,7 +256,7 @@ Gets the logical drawing size.
 The width and height as a floating-point vector.
 
 <a id="member-6e3e1673e992"></a>
-### GetWidth
+### `GetWidth()`
 
 Kind: `method`
 
@@ -273,7 +273,7 @@ Gets the logical width used for drawing.
 Width in pixels, as defined by the concrete texture.
 
 <a id="member-bc1f3fa000e6"></a>
-### IsPixelOpaque
+### `IsPixelOpaque(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -299,7 +299,7 @@ True when alpha exceeds 0.1, or when the texture has no image.
 - `T:System.ObjectDisposedException`: The texture is disposed.
 
 <a id="member-6f0dc9f5554f"></a>
-### HasAlpha
+### `HasAlpha`
 
 Kind: `property`
 
@@ -316,7 +316,7 @@ Gets whether the original format contains an alpha channel.
 False for formats without alpha or for an uninitialized texture.
 
 <a id="member-bd4e8c1b68c2"></a>
-### HasMipmaps
+### `HasMipmaps`
 
 Kind: `property`
 
@@ -333,7 +333,7 @@ Gets whether the texture contains a mipmap chain.
 False for an uninitialized texture.
 
 <a id="member-a58330d2c690"></a>
-### MipmapCount
+### `MipmapCount`
 
 Kind: `property`
 
@@ -350,7 +350,7 @@ Gets the number of mip levels after the base image.
 Zero when no mipmaps are stored.
 
 <a id="member-5aeb75d0bfc1"></a>
-### PixelFormat
+### `PixelFormat`
 
 Kind: `property`
 

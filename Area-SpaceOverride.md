@@ -36,7 +36,7 @@ public enum Electron2D.Area.SpaceOverride
 ## Member Details
 
 <a id="member-94fb1c433c67"></a>
-### Combine
+### `Combine`
 
 Kind: `enumValue`
 
@@ -49,7 +49,7 @@ public const Electron2D.Area.SpaceOverride Combine = 1
 Adds this field and continues with lower-priority areas and the world default.
 
 <a id="member-b87503b03117"></a>
-### CombineReplace
+### `CombineReplace`
 
 Kind: `enumValue`
 
@@ -62,7 +62,7 @@ public const Electron2D.Area.SpaceOverride CombineReplace = 2
 Adds this field and ignores lower-priority areas and the world default.
 
 <a id="member-1380991b3066"></a>
-### Disabled
+### `Disabled`
 
 Kind: `enumValue`
 
@@ -75,7 +75,7 @@ public const Electron2D.Area.SpaceOverride Disabled = 0
 Leaves this field disabled.
 
 <a id="member-9706d53fc087"></a>
-### Replace
+### `Replace`
 
 Kind: `enumValue`
 
@@ -88,7 +88,7 @@ public const Electron2D.Area.SpaceOverride Replace = 3
 Replaces the current field and ignores lower-priority areas and the world default.
 
 <a id="member-b2f1586065c9"></a>
-### ReplaceCombine
+### `ReplaceCombine`
 
 Kind: `enumValue`
 

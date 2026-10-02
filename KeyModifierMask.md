@@ -40,7 +40,7 @@ public enum Electron2D.KeyModifierMask
 ## Member Details
 
 <a id="member-e4660ad86f07"></a>
-### Alt
+### `Alt`
 
 Kind: `enumValue`
 
@@ -53,7 +53,7 @@ public const Electron2D.KeyModifierMask Alt = 67108864
 Identifies Alt or Option.
 
 <a id="member-3f5200d8457e"></a>
-### CodeMask
+### `CodeMask`
 
 Kind: `enumValue`
 
@@ -66,7 +66,7 @@ public const Electron2D.KeyModifierMask CodeMask = 8388607
 Contains every non-modifier key-code bit.
 
 <a id="member-2c8abff5e4b8"></a>
-### CommandOrControl
+### `CommandOrControl`
 
 Kind: `enumValue`
 
@@ -79,7 +79,7 @@ public const Electron2D.KeyModifierMask CommandOrControl = 16777216
 Requests Command on macOS and Control on other platforms.
 
 <a id="member-8bd1c928dda2"></a>
-### Control
+### `Control`
 
 Kind: `enumValue`
 
@@ -92,7 +92,7 @@ public const Electron2D.KeyModifierMask Control = 268435456
 Identifies Control.
 
 <a id="member-56186a74394f"></a>
-### GroupSwitch
+### `GroupSwitch`
 
 Kind: `enumValue`
 
@@ -105,7 +105,7 @@ public const Electron2D.KeyModifierMask GroupSwitch = 1073741824
 Identifies a group-layout switch.
 
 <a id="member-6c5d7504703d"></a>
-### Keypad
+### `Keypad`
 
 Kind: `enumValue`
 
@@ -118,7 +118,7 @@ public const Electron2D.KeyModifierMask Keypad = 536870912
 Identifies a numeric-keypad key.
 
 <a id="member-468c833a1dbd"></a>
-### Meta
+### `Meta`
 
 Kind: `enumValue`
 
@@ -131,7 +131,7 @@ public const Electron2D.KeyModifierMask Meta = 134217728
 Identifies Meta, Command, Windows, or Super.
 
 <a id="member-be2d3bb846b9"></a>
-### ModifierMask
+### `ModifierMask`
 
 Kind: `enumValue`
 
@@ -144,7 +144,7 @@ public const Electron2D.KeyModifierMask ModifierMask = 2130706432
 Contains every modifier bit.
 
 <a id="member-0f711577cd2f"></a>
-### Shift
+### `Shift`
 
 Kind: `enumValue`
 

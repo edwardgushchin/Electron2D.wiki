@@ -36,7 +36,7 @@ public enum Electron2D.Image.Interpolation
 ## Member Details
 
 <a id="member-57a61a295bc8"></a>
-### Bilinear
+### `Bilinear`
 
 Kind: `enumValue`
 
@@ -49,7 +49,7 @@ public const Electron2D.Image.Interpolation Bilinear = 1
 Linearly blends the nearest four source pixels.
 
 <a id="member-473774921ccd"></a>
-### Cubic
+### `Cubic`
 
 Kind: `enumValue`
 
@@ -62,7 +62,7 @@ public const Electron2D.Image.Interpolation Cubic = 2
 Uses a bicubic reconstruction over sixteen neighboring samples.
 
 <a id="member-aefea5843ee6"></a>
-### Lanczos
+### `Lanczos`
 
 Kind: `enumValue`
 
@@ -75,7 +75,7 @@ public const Electron2D.Image.Interpolation Lanczos = 4
 Uses a radius-three Lanczos reconstruction filter.
 
 <a id="member-472f13791f7a"></a>
-### Nearest
+### `Nearest`
 
 Kind: `enumValue`
 
@@ -88,7 +88,7 @@ public const Electron2D.Image.Interpolation Nearest = 0
 Uses the nearest source pixel and preserves hard pixel edges.
 
 <a id="member-5c5b5fc750ea"></a>
-### Trilinear
+### `Trilinear`
 
 Kind: `enumValue`
 

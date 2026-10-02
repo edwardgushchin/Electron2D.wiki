@@ -38,7 +38,7 @@ public enum Electron2D.Mesh.ArrayFormat
 ## Member Details
 
 <a id="member-ef49eab27ede"></a>
-### Color
+### `Color`
 
 Kind: `enumValue`
 
@@ -51,7 +51,7 @@ public const Electron2D.Mesh.ArrayFormat Color = 8
 Vertex colors.
 
 <a id="member-5c17183857cf"></a>
-### Index
+### `Index`
 
 Kind: `enumValue`
 
@@ -64,7 +64,7 @@ public const Electron2D.Mesh.ArrayFormat Index = 4096
 Vertex ordering indices.
 
 <a id="member-64c205bd943b"></a>
-### None
+### `None`
 
 Kind: `enumValue`
 
@@ -77,7 +77,7 @@ public const Electron2D.Mesh.ArrayFormat None = 0
 No channels or policies.
 
 <a id="member-fa0d32016407"></a>
-### TexUV
+### `TexUV`
 
 Kind: `enumValue`
 
@@ -90,7 +90,7 @@ public const Electron2D.Mesh.ArrayFormat TexUV = 16
 Primary texture coordinates.
 
 <a id="member-61831205a46d"></a>
-### Use2DVertices
+### `Use2DVertices`
 
 Kind: `enumValue`
 
@@ -103,7 +103,7 @@ public const Electron2D.Mesh.ArrayFormat Use2DVertices = 33554432
 Vertex positions use two floating components.
 
 <a id="member-300562e6bfca"></a>
-### UseDynamicUpdate
+### `UseDynamicUpdate`
 
 Kind: `enumValue`
 
@@ -116,7 +116,7 @@ public const Electron2D.Mesh.ArrayFormat UseDynamicUpdate = 67108864
 Surface buffers accept explicit region updates.
 
 <a id="member-f52fb0091bba"></a>
-### Vertex
+### `Vertex`
 
 Kind: `enumValue`
 

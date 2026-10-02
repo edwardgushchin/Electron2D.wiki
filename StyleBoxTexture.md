@@ -64,7 +64,7 @@ Signed fractional margins are preserved. Atlas mapping precedes expansion. Textu
 ## Member Details
 
 <a id="member-6aaa25db7a2e"></a>
-### .ctor
+### `StyleBoxTexture()`
 
 Kind: `constructor`
 
@@ -77,7 +77,7 @@ public StyleBoxTexture()
 Creates an untextured style with zero texture/expansion margins, white tint and stretch axes.
 
 <a id="member-38b41415e1b6"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -86,7 +86,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-3e4ec3f748e5"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -95,7 +95,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-3d7e75c744cc"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -104,7 +104,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-f9f686539f88"></a>
-### GetExpandMargin
+### `GetExpandMargin(Electron2D.Side)`
 
 Kind: `method`
 
@@ -130,7 +130,7 @@ The stored pixel value.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-1812fd637d6a"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -139,7 +139,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-d2d3cb5dc171"></a>
-### GetTextureMargin
+### `GetTextureMargin(Electron2D.Side)`
 
 Kind: `method`
 
@@ -165,7 +165,7 @@ The stored pixel value.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-708e2144ad81"></a>
-### OnDraw
+### `OnDraw(Electron2D.CanvasItem, Electron2D.Rect2)`
 
 Kind: `method`
 
@@ -174,7 +174,7 @@ protected override System.Void OnDraw(Electron2D.CanvasItem canvasItem, Electron
 ```
 
 <a id="member-cf880cb66d34"></a>
-### OnGetDrawRect
+### `OnGetDrawRect(Electron2D.Rect2)`
 
 Kind: `method`
 
@@ -183,7 +183,7 @@ protected override Electron2D.Rect2 OnGetDrawRect(Electron2D.Rect2 rect)
 ```
 
 <a id="member-497af6b86667"></a>
-### SetExpandMargin
+### `SetExpandMargin(Electron2D.Side, System.Single)`
 
 Kind: `method`
 
@@ -206,7 +206,7 @@ Sets one outward drawing expansion and emits Changed even for an equal assignmen
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-dbb55b5943dd"></a>
-### SetExpandMarginAll
+### `SetExpandMarginAll(System.Single)`
 
 Kind: `method`
 
@@ -228,7 +228,7 @@ Sets all four outward drawing expansions atomically and emits Changed once.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-347cf935d604"></a>
-### SetTextureMargin
+### `SetTextureMargin(Electron2D.Side, System.Single)`
 
 Kind: `method`
 
@@ -251,7 +251,7 @@ Sets one source border width and emits Changed even for an equal assignment.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-69b792f7cb13"></a>
-### SetTextureMarginAll
+### `SetTextureMarginAll(System.Single)`
 
 Kind: `method`
 
@@ -273,7 +273,7 @@ Sets all four source border widths atomically and emits Changed once.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-981716c009e0"></a>
-### AxisStretchHorizontal
+### `AxisStretchHorizontal`
 
 Kind: `property`
 
@@ -295,7 +295,7 @@ Stretch initially. Every valid assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-6075df93d07e"></a>
-### AxisStretchVertical
+### `AxisStretchVertical`
 
 Kind: `property`
 
@@ -317,7 +317,7 @@ Stretch initially. Every valid assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-346a8925bac3"></a>
-### DrawCenter
+### `DrawCenter`
 
 Kind: `property`
 
@@ -338,7 +338,7 @@ True initially. Every valid assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-0e766652f838"></a>
-### ExpandMarginBottom
+### `ExpandMarginBottom`
 
 Kind: `property`
 
@@ -360,7 +360,7 @@ Zero initially; fractions and negative values are retained. Every assignment emi
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-1be0b0acd66d"></a>
-### ExpandMarginLeft
+### `ExpandMarginLeft`
 
 Kind: `property`
 
@@ -382,7 +382,7 @@ Zero initially; fractions and negative values are retained. Every assignment emi
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-bdfde659e01d"></a>
-### ExpandMarginRight
+### `ExpandMarginRight`
 
 Kind: `property`
 
@@ -404,7 +404,7 @@ Zero initially; fractions and negative values are retained. Every assignment emi
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-e4691145f85b"></a>
-### ExpandMarginTop
+### `ExpandMarginTop`
 
 Kind: `property`
 
@@ -426,7 +426,7 @@ Zero initially; fractions and negative values are retained. Every assignment emi
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-7bc6faf686c4"></a>
-### ModulateColor
+### `ModulateColor`
 
 Kind: `property`
 
@@ -448,7 +448,7 @@ Opaque white initially; equal values are silent.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-86558838f205"></a>
-### RegionRect
+### `RegionRect`
 
 Kind: `property`
 
@@ -470,7 +470,7 @@ An empty rectangle initially selects the texture's current source extent. Equal 
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-16f7fe537efc"></a>
-### Texture
+### `Texture`
 
 Kind: `property`
 
@@ -495,7 +495,7 @@ Null initially; null draws no decoration. An equal live reference is silent.
 - `T:System.ObjectDisposedException`: The style or assigned texture is disposed.
 
 <a id="member-02239410031d"></a>
-### TextureMarginBottom
+### `TextureMarginBottom`
 
 Kind: `property`
 
@@ -517,7 +517,7 @@ Zero initially; fractions and negative values are retained. Every assignment emi
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-25e369553362"></a>
-### TextureMarginLeft
+### `TextureMarginLeft`
 
 Kind: `property`
 
@@ -539,7 +539,7 @@ Zero initially; fractions and negative values are retained. Every assignment emi
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-06aaec4dc95e"></a>
-### TextureMarginRight
+### `TextureMarginRight`
 
 Kind: `property`
 
@@ -561,7 +561,7 @@ Zero initially; fractions and negative values are retained. Every assignment emi
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-ac7660363514"></a>
-### TextureMarginTop
+### `TextureMarginTop`
 
 Kind: `property`
 

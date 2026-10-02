@@ -62,7 +62,7 @@ Points are caller-owned values. Gradient, width curve and texture are borrowed r
 ## Member Details
 
 <a id="member-38971d8a8387"></a>
-### .ctor
+### `Line()`
 
 Kind: `constructor`
 
@@ -75,7 +75,7 @@ public Line()
 Creates an empty line with width ten and white color.
 
 <a id="member-64c583262fe2"></a>
-### AddPoint
+### `AddPoint(Electron2D.Vector2, System.Int32)`
 
 Kind: `method`
 
@@ -97,7 +97,7 @@ Adds a local point, inserting before index or appending when index is negative o
 - `T:System.ArgumentException`: The position is nonfinite.
 
 <a id="member-5bbff7d5f400"></a>
-### ClearPoints
+### `ClearPoints()`
 
 Kind: `method`
 
@@ -110,7 +110,7 @@ public System.Void ClearPoints()
 Removes every point.
 
 <a id="member-00a6d6d98de0"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -119,7 +119,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-cf2a303688f8"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -128,7 +128,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-d046da2b83c2"></a>
-### GetPointCount
+### `GetPointCount()`
 
 Kind: `method`
 
@@ -145,7 +145,7 @@ Returns the number of stored points.
 The count, including duplicate points.
 
 <a id="member-5b761a3dbeb6"></a>
-### GetPointPosition
+### `GetPointPosition(System.Int32)`
 
 Kind: `method`
 
@@ -170,7 +170,7 @@ The stored local position.
 - `T:System.IndexOutOfRangeException`: The index is invalid.
 
 <a id="member-e87727dd35ba"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -179,7 +179,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-67e9166401a1"></a>
-### OnDraw
+### `OnDraw()`
 
 Kind: `method`
 
@@ -188,7 +188,7 @@ protected override System.Void OnDraw()
 ```
 
 <a id="member-2f8f62d6837f"></a>
-### RemovePoint
+### `RemovePoint(System.Int32)`
 
 Kind: `method`
 
@@ -209,7 +209,7 @@ Removes a point at the specified index.
 - `T:System.ArgumentOutOfRangeException`: The index is invalid.
 
 <a id="member-2f76822131f9"></a>
-### SetPointPosition
+### `SetPointPosition(System.Int32, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -232,7 +232,7 @@ Changes a point's local position.
 - `T:System.ArgumentException`: The position is nonfinite.
 
 <a id="member-0784d49dbd98"></a>
-### Antialiased
+### `Antialiased`
 
 Kind: `property`
 
@@ -245,7 +245,7 @@ public System.Boolean Antialiased { get; set; }
 Gets or sets whether the line has a one-unit feather along its edges.
 
 <a id="member-0d03b03876c5"></a>
-### BeginCapMode
+### `BeginCapMode`
 
 Kind: `property`
 
@@ -258,7 +258,7 @@ public Electron2D.LineCapMode BeginCapMode { get; set; }
 Gets or sets the first endpoint cap when open.
 
 <a id="member-18f4498c1c43"></a>
-### Closed
+### `Closed`
 
 Kind: `property`
 
@@ -271,7 +271,7 @@ public System.Boolean Closed { get; set; }
 Connects the last point to the first when at least three distinct points exist.
 
 <a id="member-e1ab104cb740"></a>
-### DefaultColor
+### `DefaultColor`
 
 Kind: `property`
 
@@ -292,7 +292,7 @@ Opaque white initially.
 - `T:System.ArgumentException`: The assigned color is nonfinite.
 
 <a id="member-59e476a0ec11"></a>
-### EndCapMode
+### `EndCapMode`
 
 Kind: `property`
 
@@ -305,7 +305,7 @@ public Electron2D.LineCapMode EndCapMode { get; set; }
 Gets or sets the final endpoint cap when open.
 
 <a id="member-9faead517786"></a>
-### Gradient
+### `Gradient`
 
 Kind: `property`
 
@@ -322,7 +322,7 @@ Gets or sets a borrowed gradient across the full line.
 Open-line cap extensions contribute to the normalized distance at interior points.
 
 <a id="member-d4390a3beb60"></a>
-### JointMode
+### `JointMode`
 
 Kind: `property`
 
@@ -335,7 +335,7 @@ public Electron2D.LineJointMode JointMode { get; set; }
 Gets or sets the shape of every bend.
 
 <a id="member-3b8fc5485c32"></a>
-### Points
+### `Points`
 
 Kind: `property`
 
@@ -356,7 +356,7 @@ Copied finite local positions, empty initially.
 - `T:System.ArgumentException`: An assigned point is nonfinite.
 
 <a id="member-08a0ff251804"></a>
-### RoundPrecision
+### `RoundPrecision`
 
 Kind: `property`
 
@@ -369,7 +369,7 @@ public System.Int32 RoundPrecision { get; set; }
 Gets or sets the number of subdivisions per semicircular cap; values below one clamp to one.
 
 <a id="member-7a4eb10ecb06"></a>
-### SharpLimit
+### `SharpLimit`
 
 Kind: `property`
 
@@ -382,7 +382,7 @@ public System.Single SharpLimit { get; set; }
 Gets or sets the maximum miter length in half-widths; negative values clamp to zero.
 
 <a id="member-ac986aa12a9b"></a>
-### Texture
+### `Texture`
 
 Kind: `property`
 
@@ -395,7 +395,7 @@ public Electron2D.Texture Texture { get; set; }
 Gets or sets a borrowed line texture.
 
 <a id="member-b6be2d78d95e"></a>
-### TextureMode
+### `TextureMode`
 
 Kind: `property`
 
@@ -412,7 +412,7 @@ Gets or sets the texture's longitudinal coordinate policy.
 Round caps map their arc into columns before or after the body; Tile requires repeat sampling.
 
 <a id="member-03535bbbef8a"></a>
-### Width
+### `Width`
 
 Kind: `property`
 
@@ -433,7 +433,7 @@ Ten initially.
 - `T:System.ArgumentOutOfRangeException`: The assigned width is nonfinite.
 
 <a id="member-eea63eb1bd33"></a>
-### WidthCurve
+### `WidthCurve`
 
 Kind: `property`
 

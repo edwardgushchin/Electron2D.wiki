@@ -38,7 +38,7 @@ Created by OggPacketSequence. Packet/granule changes invalidate this cursor; dis
 ## Member Details
 
 <a id="member-6733c53a338c"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 

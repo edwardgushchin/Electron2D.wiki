@@ -41,7 +41,7 @@ public enum Electron2D.MouseButton
 ## Member Details
 
 <a id="member-7431aa1a76e6"></a>
-### Left
+### `Left`
 
 Kind: `enumValue`
 
@@ -54,7 +54,7 @@ public const Electron2D.MouseButton Left = 1
 Identifies the primary left button.
 
 <a id="member-92d458a22c8e"></a>
-### Middle
+### `Middle`
 
 Kind: `enumValue`
 
@@ -67,7 +67,7 @@ public const Electron2D.MouseButton Middle = 3
 Identifies the middle button.
 
 <a id="member-8cd8c70457ae"></a>
-### None
+### `None`
 
 Kind: `enumValue`
 
@@ -80,7 +80,7 @@ public const Electron2D.MouseButton None = 0
 Identifies no button.
 
 <a id="member-9fa19a669060"></a>
-### Right
+### `Right`
 
 Kind: `enumValue`
 
@@ -93,7 +93,7 @@ public const Electron2D.MouseButton Right = 2
 Identifies the secondary right button.
 
 <a id="member-43a450789758"></a>
-### WheelDown
+### `WheelDown`
 
 Kind: `enumValue`
 
@@ -106,7 +106,7 @@ public const Electron2D.MouseButton WheelDown = 5
 Identifies a downward wheel step.
 
 <a id="member-12dde1fa0252"></a>
-### WheelLeft
+### `WheelLeft`
 
 Kind: `enumValue`
 
@@ -119,7 +119,7 @@ public const Electron2D.MouseButton WheelLeft = 6
 Identifies a leftward wheel step.
 
 <a id="member-4870ced8ce7a"></a>
-### WheelRight
+### `WheelRight`
 
 Kind: `enumValue`
 
@@ -132,7 +132,7 @@ public const Electron2D.MouseButton WheelRight = 7
 Identifies a rightward wheel step.
 
 <a id="member-31aa9855ac04"></a>
-### WheelUp
+### `WheelUp`
 
 Kind: `enumValue`
 
@@ -145,7 +145,7 @@ public const Electron2D.MouseButton WheelUp = 4
 Identifies an upward wheel step.
 
 <a id="member-2f9b8878f599"></a>
-### XButton1
+### `XButton1`
 
 Kind: `enumValue`
 
@@ -158,7 +158,7 @@ public const Electron2D.MouseButton XButton1 = 8
 Identifies the first auxiliary thumb button.
 
 <a id="member-dd522356de88"></a>
-### XButton2
+### `XButton2`
 
 Kind: `enumValue`
 

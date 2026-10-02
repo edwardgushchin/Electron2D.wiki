@@ -57,7 +57,7 @@ Surface arrays are private. Edits validate before commit and emit Changed afterw
 ## Member Details
 
 <a id="member-a21582d4cf2e"></a>
-### .ctor
+### `ArrayMesh()`
 
 Kind: `constructor`
 
@@ -70,7 +70,7 @@ public ArrayMesh()
 Creates an empty mesh.
 
 <a id="member-d50106498983"></a>
-### AddSurfaceFromArrays
+### `AddSurfaceFromArrays(Electron2D.Mesh.PrimitiveType, Electron2D.MeshSurfaceData, System.Collections.Generic.IReadOnlyList<Electron2D.MeshSurfaceData>, System.Collections.Generic.IReadOnlyDictionary<System.Single, System.Int32[]>, Electron2D.Mesh.ArrayFormat)`
 
 Kind: `method`
 
@@ -103,7 +103,7 @@ Channel bits are inferred. The new surface index is the old GetSurfaceCount resu
 - `T:System.ObjectDisposedException`: The mesh is disposed.
 
 <a id="member-607ed6f94df4"></a>
-### ClearSurfaces
+### `ClearSurfaces()`
 
 Kind: `method`
 
@@ -120,7 +120,7 @@ Removes every surface without disposing borrowed materials.
 - `T:System.ObjectDisposedException`: The mesh is disposed.
 
 <a id="member-85f1066d212e"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -129,7 +129,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-57e95449a200"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -138,7 +138,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-c9fd73837f6b"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -147,7 +147,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-c1be73151de1"></a>
-### OnGetSurfaceCount
+### `OnGetSurfaceCount()`
 
 Kind: `method`
 
@@ -156,7 +156,7 @@ protected override System.Int32 OnGetSurfaceCount()
 ```
 
 <a id="member-ca20fc2e5624"></a>
-### OnSurfaceGetArrayIndexLen
+### `OnSurfaceGetArrayIndexLen(System.Int32)`
 
 Kind: `method`
 
@@ -165,7 +165,7 @@ protected override System.Int32 OnSurfaceGetArrayIndexLen(System.Int32 surfaceIn
 ```
 
 <a id="member-dba1e8ad2ad0"></a>
-### OnSurfaceGetArrayLen
+### `OnSurfaceGetArrayLen(System.Int32)`
 
 Kind: `method`
 
@@ -174,7 +174,7 @@ protected override System.Int32 OnSurfaceGetArrayLen(System.Int32 surfaceIndex)
 ```
 
 <a id="member-008cc4fc42f3"></a>
-### OnSurfaceGetArrays
+### `OnSurfaceGetArrays(System.Int32)`
 
 Kind: `method`
 
@@ -183,7 +183,7 @@ protected override Electron2D.MeshSurfaceData OnSurfaceGetArrays(System.Int32 su
 ```
 
 <a id="member-9fd474196ff0"></a>
-### OnSurfaceGetFormat
+### `OnSurfaceGetFormat(System.Int32)`
 
 Kind: `method`
 
@@ -192,7 +192,7 @@ protected override Electron2D.Mesh.ArrayFormat OnSurfaceGetFormat(System.Int32 s
 ```
 
 <a id="member-cb0cf7253100"></a>
-### OnSurfaceGetMaterial
+### `OnSurfaceGetMaterial(System.Int32)`
 
 Kind: `method`
 
@@ -201,7 +201,7 @@ protected override Electron2D.Material OnSurfaceGetMaterial(System.Int32 surface
 ```
 
 <a id="member-f5ba1ae1621c"></a>
-### OnSurfaceGetPrimitiveType
+### `OnSurfaceGetPrimitiveType(System.Int32)`
 
 Kind: `method`
 
@@ -210,7 +210,7 @@ protected override Electron2D.Mesh.PrimitiveType OnSurfaceGetPrimitiveType(Syste
 ```
 
 <a id="member-6f296b746d28"></a>
-### OnSurfaceSetMaterial
+### `OnSurfaceSetMaterial(System.Int32, Electron2D.Material)`
 
 Kind: `method`
 
@@ -219,7 +219,7 @@ protected override System.Void OnSurfaceSetMaterial(System.Int32 surfaceIndex, E
 ```
 
 <a id="member-1b72d1605a22"></a>
-### SurfaceFindByName
+### `SurfaceFindByName(System.String)`
 
 Kind: `method`
 
@@ -244,7 +244,7 @@ The first index, or minus one.
 - `T:System.ArgumentNullException`: The name is null.
 
 <a id="member-3ed711316f17"></a>
-### SurfaceGetName
+### `SurfaceGetName(System.Int32)`
 
 Kind: `method`
 
@@ -265,7 +265,7 @@ The literal name, empty initially.
 - `surfaceIndex`: Existing zero-based index.
 
 <a id="member-a545774c39f1"></a>
-### SurfaceRemove
+### `SurfaceRemove(System.Int32)`
 
 Kind: `method`
 
@@ -287,7 +287,7 @@ Removes one surface and shifts subsequent indices down.
 - `T:System.ObjectDisposedException`: The mesh is disposed.
 
 <a id="member-31e26c58b492"></a>
-### SurfaceSetName
+### `SurfaceSetName(System.Int32, System.String)`
 
 Kind: `method`
 
@@ -309,7 +309,7 @@ Assigns a literal name and emits Changed.
 - `T:System.ArgumentNullException`: The name is null.
 
 <a id="member-481d8303048c"></a>
-### SurfaceUpdateAttributeRegion
+### `SurfaceUpdateAttributeRegion(System.Int32, System.Int32, System.ReadOnlySpan<System.Byte>)`
 
 Kind: `method`
 
@@ -337,7 +337,7 @@ Color uses four bytes per vertex, UV uses eight; partial records retain untouche
 - `T:System.ArgumentOutOfRangeException`: The region exceeds the buffer.
 
 <a id="member-9e9a4fcd83e8"></a>
-### SurfaceUpdateVertexRegion
+### `SurfaceUpdateVertexRegion(System.Int32, System.Int32, System.ReadOnlySpan<System.Byte>)`
 
 Kind: `method`
 

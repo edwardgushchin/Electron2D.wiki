@@ -38,7 +38,7 @@ public enum Electron2D.TextOverrunBehavior
 ## Member Details
 
 <a id="member-fa1b13aa7aaf"></a>
-### NoTrimming
+### `NoTrimming`
 
 Kind: `enumValue`
 
@@ -51,7 +51,7 @@ public const Electron2D.TextOverrunBehavior NoTrimming = 0
 Preserves the complete text.
 
 <a id="member-1c17f01d4421"></a>
-### TrimChar
+### `TrimChar`
 
 Kind: `enumValue`
 
@@ -64,7 +64,7 @@ public const Electron2D.TextOverrunBehavior TrimChar = 1
 Removes complete character clusters.
 
 <a id="member-ceda1fbe74a3"></a>
-### TrimEllipsis
+### `TrimEllipsis`
 
 Kind: `enumValue`
 
@@ -77,7 +77,7 @@ public const Electron2D.TextOverrunBehavior TrimEllipsis = 3
 Trims clusters and adds an ellipsis when at least six glyphs remain.
 
 <a id="member-de2d0fffeeec"></a>
-### TrimEllipsisForce
+### `TrimEllipsisForce`
 
 Kind: `enumValue`
 
@@ -90,7 +90,7 @@ public const Electron2D.TextOverrunBehavior TrimEllipsisForce = 5
 Always includes the ellipsis while trimming clusters.
 
 <a id="member-2aa6493d39d1"></a>
-### TrimWord
+### `TrimWord`
 
 Kind: `enumValue`
 
@@ -103,7 +103,7 @@ public const Electron2D.TextOverrunBehavior TrimWord = 2
 Removes complete words.
 
 <a id="member-a635b76919ab"></a>
-### TrimWordEllipsis
+### `TrimWordEllipsis`
 
 Kind: `enumValue`
 
@@ -116,7 +116,7 @@ public const Electron2D.TextOverrunBehavior TrimWordEllipsis = 4
 Trims words and adds an ellipsis when at least six glyphs remain.
 
 <a id="member-ebb02d1c238b"></a>
-### TrimWordEllipsisForce
+### `TrimWordEllipsisForce`
 
 Kind: `enumValue`
 

@@ -37,7 +37,7 @@ public enum Electron2D.MouseButtonMask
 ## Member Details
 
 <a id="member-70e1a7d9076b"></a>
-### Left
+### `Left`
 
 Kind: `enumValue`
 
@@ -50,7 +50,7 @@ public const Electron2D.MouseButtonMask Left = 1
 The left button is held.
 
 <a id="member-b997f98e53a7"></a>
-### Middle
+### `Middle`
 
 Kind: `enumValue`
 
@@ -63,7 +63,7 @@ public const Electron2D.MouseButtonMask Middle = 4
 The middle button is held.
 
 <a id="member-7f956de9b72c"></a>
-### None
+### `None`
 
 Kind: `enumValue`
 
@@ -76,7 +76,7 @@ public const Electron2D.MouseButtonMask None = 0
 No mouse button is held.
 
 <a id="member-9d30a91181d7"></a>
-### Right
+### `Right`
 
 Kind: `enumValue`
 
@@ -89,7 +89,7 @@ public const Electron2D.MouseButtonMask Right = 2
 The right button is held.
 
 <a id="member-816427258516"></a>
-### XButton1
+### `XButton1`
 
 Kind: `enumValue`
 
@@ -102,7 +102,7 @@ public const Electron2D.MouseButtonMask XButton1 = 128
 The first auxiliary thumb button is held.
 
 <a id="member-0381e321e0e6"></a>
-### XButton2
+### `XButton2`
 
 Kind: `enumValue`
 

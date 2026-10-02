@@ -33,7 +33,7 @@ public enum Electron2D.PolygonBuildMode
 ## Member Details
 
 <a id="member-19f0c6bb9088"></a>
-### Segments
+### `Segments`
 
 Kind: `enumValue`
 
@@ -46,7 +46,7 @@ public const Electron2D.PolygonBuildMode Segments = 1
 Builds only the closed perimeter as paired segment fixtures.
 
 <a id="member-e2d5acdba48e"></a>
-### Solids
+### `Solids`
 
 Kind: `enumValue`
 

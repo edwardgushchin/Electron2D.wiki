@@ -95,7 +95,7 @@ Addition, subtraction, multiplication, and negation use wrapping 32-bit arithmet
 ## Member Details
 
 <a id="member-418d19d8d036"></a>
-### .ctor
+### `Vector3i(Electron2D.Vector3)`
 
 Kind: `constructor`
 
@@ -116,7 +116,7 @@ Initializes an integer vector by truncating a finite floating-point vector towar
 - `T:System.ArgumentOutOfRangeException`: A component is not finite or is outside the 32-bit signed integer range.
 
 <a id="member-0f4cb05ee87d"></a>
-### .ctor
+### `Vector3i(System.Int32, System.Int32, System.Int32)`
 
 Kind: `constructor`
 
@@ -135,7 +135,7 @@ Initializes an integer vector from three components.
 - `z`: The Z component.
 
 <a id="member-9b7772636df0"></a>
-### X
+### `X`
 
 Kind: `field`
 
@@ -148,7 +148,7 @@ public System.Int32 X
 Gets or sets the X component.
 
 <a id="member-19771d3bdeef"></a>
-### Y
+### `Y`
 
 Kind: `field`
 
@@ -161,7 +161,7 @@ public System.Int32 Y
 Gets or sets the Y component.
 
 <a id="member-6063b4f108ed"></a>
-### Z
+### `Z`
 
 Kind: `field`
 
@@ -174,7 +174,7 @@ public System.Int32 Z
 Gets or sets the Z component.
 
 <a id="member-02adc27ffed3"></a>
-### Item
+### `Item(System.Int32)`
 
 Kind: `indexer`
 
@@ -199,7 +199,7 @@ The selected component.
 - `T:System.ArgumentOutOfRangeException`: index is outside zero through two.
 
 <a id="member-908bb90d9350"></a>
-### Abs
+### `Abs()`
 
 Kind: `method`
 
@@ -220,7 +220,7 @@ A vector with nonnegative components.
 - `T:System.OverflowException`: A component is System.Int32.MinValue.
 
 <a id="member-8bb9a76584c2"></a>
-### Clamp
+### `Clamp(Electron2D.Vector3i, Electron2D.Vector3i)`
 
 Kind: `method`
 
@@ -246,7 +246,7 @@ The clamped vector.
 - `T:System.ArgumentException`: A lower bound is greater than its corresponding upper bound.
 
 <a id="member-a73cf56c0732"></a>
-### Clamp
+### `Clamp(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -272,7 +272,7 @@ The clamped vector.
 - `T:System.ArgumentException`: min is greater than max.
 
 <a id="member-72207ff7321f"></a>
-### Deconstruct
+### `Deconstruct(ref System.Int32, ref System.Int32, ref System.Int32)`
 
 Kind: `method`
 
@@ -281,7 +281,7 @@ public System.Void Deconstruct(out System.Int32 x, out System.Int32 y, out Syste
 ```
 
 <a id="member-b314f86415e3"></a>
-### DistanceSquaredTo
+### `DistanceSquaredTo(Electron2D.Vector3i)`
 
 Kind: `method`
 
@@ -310,7 +310,7 @@ The exact squared distance when it fits in a signed 64-bit integer.
 - `T:System.OverflowException`: The squared distance exceeds System.Int64.MaxValue.
 
 <a id="member-e751bbcc8325"></a>
-### DistanceTo
+### `DistanceTo(Electron2D.Vector3i)`
 
 Kind: `method`
 
@@ -335,7 +335,7 @@ The nonnegative distance, rounded to single precision.
 - `to`: The destination point.
 
 <a id="member-9568922920f6"></a>
-### Equals
+### `Equals(Electron2D.Vector3i)`
 
 Kind: `method`
 
@@ -349,14 +349,14 @@ Tests every component for exact equality.
 
 #### Returns
 
-when all corresponding components are equal.
+true when all corresponding components are equal.
 
 #### Parameters
 
 - `other`: The vector to compare.
 
 <a id="member-09718aba30a2"></a>
-### Equals
+### `Equals(System.Object)`
 
 Kind: `method`
 
@@ -370,14 +370,14 @@ Tests whether another object is an equal integer vector.
 
 #### Returns
 
-when obj is an integer vector with equal components.
+true when obj is an integer vector with equal components.
 
 #### Parameters
 
 - `obj`: The object to compare.
 
 <a id="member-4da5b775c246"></a>
-### GetHashCode
+### `GetHashCode()`
 
 Kind: `method`
 
@@ -394,7 +394,7 @@ Returns a hash code based on all components.
 The component hash code.
 
 <a id="member-1553e9dd034c"></a>
-### Length
+### `Length()`
 
 Kind: `method`
 
@@ -415,7 +415,7 @@ Squared terms use widened arithmetic, so this remains finite even when Electron2
 The nonnegative length, rounded to single precision.
 
 <a id="member-3735e2f52d94"></a>
-### LengthSquared
+### `LengthSquared()`
 
 Kind: `method`
 
@@ -436,7 +436,7 @@ The exact squared length when it fits in a signed 64-bit integer.
 - `T:System.OverflowException`: The squared length exceeds System.Int64.MaxValue.
 
 <a id="member-0a5afabd8df7"></a>
-### Max
+### `Max(Electron2D.Vector3i)`
 
 Kind: `method`
 
@@ -457,7 +457,7 @@ The componentwise maximum.
 - `with`: The other vector.
 
 <a id="member-ad890ca58f81"></a>
-### Max
+### `Max(System.Int32)`
 
 Kind: `method`
 
@@ -478,7 +478,7 @@ The componentwise maximum.
 - `with`: The scalar compared with every component.
 
 <a id="member-ece8402fedb8"></a>
-### MaxAxisIndex
+### `MaxAxisIndex()`
 
 Kind: `method`
 
@@ -495,7 +495,7 @@ Returns the axis containing the greatest component.
 Electron2D.Vector3i.Axis.X when all components are equal; otherwise the first greatest axis.
 
 <a id="member-8b92534a6a03"></a>
-### Min
+### `Min(Electron2D.Vector3i)`
 
 Kind: `method`
 
@@ -516,7 +516,7 @@ The componentwise minimum.
 - `with`: The other vector.
 
 <a id="member-2f112b8228f6"></a>
-### Min
+### `Min(System.Int32)`
 
 Kind: `method`
 
@@ -537,7 +537,7 @@ The componentwise minimum.
 - `with`: The scalar compared with every component.
 
 <a id="member-7f7c86d2b0ea"></a>
-### MinAxisIndex
+### `MinAxisIndex()`
 
 Kind: `method`
 
@@ -554,7 +554,7 @@ Returns the axis containing the least component.
 Electron2D.Vector3i.Axis.Z when all components are equal; otherwise the last least axis.
 
 <a id="member-0ae85c561bb9"></a>
-### Sign
+### `Sign()`
 
 Kind: `method`
 
@@ -571,7 +571,7 @@ Returns the sign of every component.
 Components containing negative one, zero, or positive one.
 
 <a id="member-7afe144fa4b1"></a>
-### Snapped
+### `Snapped(Electron2D.Vector3i)`
 
 Kind: `method`
 
@@ -596,7 +596,7 @@ The snapped vector.
 - `T:System.OverflowException`: A snapped component is outside the 32-bit signed integer range.
 
 <a id="member-ae09d46d7ca5"></a>
-### Snapped
+### `Snapped(System.Int32)`
 
 Kind: `method`
 
@@ -621,7 +621,7 @@ The snapped vector.
 - `T:System.OverflowException`: A snapped component is outside the 32-bit signed integer range.
 
 <a id="member-f19800558353"></a>
-### ToString
+### `ToString()`
 
 Kind: `method`
 
@@ -638,7 +638,7 @@ Formats every component using invariant culture.
 A parenthesized component tuple.
 
 <a id="member-cd6b2d4baeca"></a>
-### ToString
+### `ToString(System.String)`
 
 Kind: `method`
 
@@ -656,14 +656,14 @@ A parenthesized component tuple.
 
 #### Parameters
 
-- `format`: A standard or custom numeric format, or for the default.
+- `format`: A standard or custom numeric format, or null for the default.
 
 #### Exceptions
 
 - `T:System.FormatException`: format is invalid.
 
 <a id="member-f092abbdf57d"></a>
-### op_Addition
+### `op_Addition(Electron2D.Vector3i, Electron2D.Vector3i)`
 
 Kind: `operator`
 
@@ -685,7 +685,7 @@ The wrapping componentwise sum.
 - `right`: The second vector.
 
 <a id="member-971e0927a920"></a>
-### op_Division
+### `op_Division(Electron2D.Vector3i, Electron2D.Vector3i)`
 
 Kind: `operator`
 
@@ -712,7 +712,7 @@ The componentwise quotient.
 - `T:System.OverflowException`: A minimum-valued dividend component has a divisor of negative one.
 
 <a id="member-a3c3be401841"></a>
-### op_Division
+### `op_Division(Electron2D.Vector3i, System.Int32)`
 
 Kind: `operator`
 
@@ -739,7 +739,7 @@ The componentwise quotient.
 - `T:System.OverflowException`: A component is System.Int32.MinValue and divisor is negative one.
 
 <a id="member-cdcbab645711"></a>
-### op_Division
+### `op_Division(Electron2D.Vector3i, System.Single)`
 
 Kind: `operator`
 
@@ -761,7 +761,7 @@ The IEEE 754 floating-point componentwise quotient.
 - `divisor`: The floating-point divisor.
 
 <a id="member-7c47674158d0"></a>
-### op_Equality
+### `op_Equality(Electron2D.Vector3i, Electron2D.Vector3i)`
 
 Kind: `operator`
 
@@ -775,7 +775,7 @@ Tests every component for exact equality.
 
 #### Returns
 
-when all corresponding components are equal.
+true when all corresponding components are equal.
 
 #### Parameters
 
@@ -783,7 +783,7 @@ when all corresponding components are equal.
 - `right`: The second vector.
 
 <a id="member-7e6feed55f6b"></a>
-### op_Explicit
+### `op_Explicit(Electron2D.Vector3)`
 
 Kind: `operator`
 
@@ -792,7 +792,7 @@ public static Electron2D.Vector3i op_Explicit(Electron2D.Vector3 value)
 ```
 
 <a id="member-42672117889c"></a>
-### op_GreaterThan
+### `op_GreaterThan(Electron2D.Vector3i, Electron2D.Vector3i)`
 
 Kind: `operator`
 
@@ -806,7 +806,7 @@ Compares vectors lexicographically by X, Y, then Z.
 
 #### Returns
 
-when left sorts after right.
+true when left sorts after right.
 
 #### Parameters
 
@@ -814,7 +814,7 @@ when left sorts after right.
 - `right`: The second vector.
 
 <a id="member-5f4fb2918e38"></a>
-### op_GreaterThanOrEqual
+### `op_GreaterThanOrEqual(Electron2D.Vector3i, Electron2D.Vector3i)`
 
 Kind: `operator`
 
@@ -828,7 +828,7 @@ Compares vectors lexicographically by X, Y, then Z.
 
 #### Returns
 
-when left does not sort before right.
+true when left does not sort before right.
 
 #### Parameters
 
@@ -836,7 +836,7 @@ when left does not sort before right.
 - `right`: The second vector.
 
 <a id="member-35f45fa6fa52"></a>
-### op_Implicit
+### `op_Implicit(Electron2D.Vector3i)`
 
 Kind: `operator`
 
@@ -845,7 +845,7 @@ public static Electron2D.Vector3 op_Implicit(Electron2D.Vector3i value)
 ```
 
 <a id="member-7817147f22dd"></a>
-### op_Inequality
+### `op_Inequality(Electron2D.Vector3i, Electron2D.Vector3i)`
 
 Kind: `operator`
 
@@ -859,7 +859,7 @@ Tests whether any component differs.
 
 #### Returns
 
-when a corresponding component differs.
+true when a corresponding component differs.
 
 #### Parameters
 
@@ -867,7 +867,7 @@ when a corresponding component differs.
 - `right`: The second vector.
 
 <a id="member-16294e22dfca"></a>
-### op_LessThan
+### `op_LessThan(Electron2D.Vector3i, Electron2D.Vector3i)`
 
 Kind: `operator`
 
@@ -881,7 +881,7 @@ Compares vectors lexicographically by X, Y, then Z.
 
 #### Returns
 
-when left sorts before right.
+true when left sorts before right.
 
 #### Parameters
 
@@ -889,7 +889,7 @@ when left sorts before right.
 - `right`: The second vector.
 
 <a id="member-923c7470d129"></a>
-### op_LessThanOrEqual
+### `op_LessThanOrEqual(Electron2D.Vector3i, Electron2D.Vector3i)`
 
 Kind: `operator`
 
@@ -903,7 +903,7 @@ Compares vectors lexicographically by X, Y, then Z.
 
 #### Returns
 
-when left does not sort after right.
+true when left does not sort after right.
 
 #### Parameters
 
@@ -911,7 +911,7 @@ when left does not sort after right.
 - `right`: The second vector.
 
 <a id="member-608b1a7e8101"></a>
-### op_Modulus
+### `op_Modulus(Electron2D.Vector3i, Electron2D.Vector3i)`
 
 Kind: `operator`
 
@@ -938,7 +938,7 @@ The componentwise remainder.
 - `T:System.OverflowException`: A minimum-valued dividend component has a divisor of negative one.
 
 <a id="member-7281a36e7763"></a>
-### op_Modulus
+### `op_Modulus(Electron2D.Vector3i, System.Int32)`
 
 Kind: `operator`
 
@@ -965,7 +965,7 @@ The componentwise remainder.
 - `T:System.OverflowException`: A component is System.Int32.MinValue and divisor is negative one.
 
 <a id="member-1f6243abcb57"></a>
-### op_Multiply
+### `op_Multiply(Electron2D.Vector3i, Electron2D.Vector3i)`
 
 Kind: `operator`
 
@@ -987,7 +987,7 @@ The wrapping componentwise product.
 - `right`: The second vector.
 
 <a id="member-2ab9e4bf0140"></a>
-### op_Multiply
+### `op_Multiply(Electron2D.Vector3i, System.Int32)`
 
 Kind: `operator`
 
@@ -1009,7 +1009,7 @@ The wrapping componentwise product.
 - `scalar`: The scalar multiplier.
 
 <a id="member-042a262d20ba"></a>
-### op_Multiply
+### `op_Multiply(Electron2D.Vector3i, System.Single)`
 
 Kind: `operator`
 
@@ -1031,7 +1031,7 @@ A floating-point componentwise product.
 - `scalar`: The floating-point multiplier.
 
 <a id="member-a7af942b315a"></a>
-### op_Multiply
+### `op_Multiply(System.Int32, Electron2D.Vector3i)`
 
 Kind: `operator`
 
@@ -1053,7 +1053,7 @@ The wrapping componentwise product.
 - `vector`: The vector.
 
 <a id="member-9921d8c5ad89"></a>
-### op_Multiply
+### `op_Multiply(System.Single, Electron2D.Vector3i)`
 
 Kind: `operator`
 
@@ -1075,7 +1075,7 @@ A floating-point componentwise product.
 - `vector`: The integer vector.
 
 <a id="member-86d9cdb69a9e"></a>
-### op_Subtraction
+### `op_Subtraction(Electron2D.Vector3i, Electron2D.Vector3i)`
 
 Kind: `operator`
 
@@ -1097,7 +1097,7 @@ The wrapping componentwise difference.
 - `right`: The subtrahend.
 
 <a id="member-b48611394617"></a>
-### op_UnaryNegation
+### `op_UnaryNegation(Electron2D.Vector3i)`
 
 Kind: `operator`
 
@@ -1118,7 +1118,7 @@ The wrapping componentwise negation.
 - `value`: The vector to negate.
 
 <a id="member-cfe1e44eddd0"></a>
-### op_UnaryPlus
+### `op_UnaryPlus(Electron2D.Vector3i)`
 
 Kind: `operator`
 
@@ -1139,7 +1139,7 @@ value.
 - `value`: The vector.
 
 <a id="member-4256ed7f4675"></a>
-### Back
+### `Back`
 
 Kind: `property`
 
@@ -1152,7 +1152,7 @@ public static Electron2D.Vector3i Back { get;  }
 Gets the positive Z unit vector.
 
 <a id="member-f6826b3ede84"></a>
-### Down
+### `Down`
 
 Kind: `property`
 
@@ -1165,7 +1165,7 @@ public static Electron2D.Vector3i Down { get;  }
 Gets the negative Y unit vector.
 
 <a id="member-331441d5632d"></a>
-### Forward
+### `Forward`
 
 Kind: `property`
 
@@ -1178,7 +1178,7 @@ public static Electron2D.Vector3i Forward { get;  }
 Gets the negative Z unit vector.
 
 <a id="member-bd9bb01c777e"></a>
-### Left
+### `Left`
 
 Kind: `property`
 
@@ -1191,7 +1191,7 @@ public static Electron2D.Vector3i Left { get;  }
 Gets the negative X unit vector.
 
 <a id="member-aafd54b62f3e"></a>
-### MaxValue
+### `MaxValue`
 
 Kind: `property`
 
@@ -1208,7 +1208,7 @@ Gets the vector containing the maximum 32-bit integer in every component.
 `(int.MaxValue, int.MaxValue, int.MaxValue)`.
 
 <a id="member-7d89137903a5"></a>
-### MinValue
+### `MinValue`
 
 Kind: `property`
 
@@ -1225,7 +1225,7 @@ Gets the vector containing the minimum 32-bit integer in every component.
 `(int.MinValue, int.MinValue, int.MinValue)`.
 
 <a id="member-7235c160fc61"></a>
-### One
+### `One`
 
 Kind: `property`
 
@@ -1242,7 +1242,7 @@ Gets the vector whose components are all one.
 `(1, 1, 1)`.
 
 <a id="member-973fd8978f2f"></a>
-### Right
+### `Right`
 
 Kind: `property`
 
@@ -1255,7 +1255,7 @@ public static Electron2D.Vector3i Right { get;  }
 Gets the positive X unit vector.
 
 <a id="member-ec917fc95a6e"></a>
-### Up
+### `Up`
 
 Kind: `property`
 
@@ -1268,7 +1268,7 @@ public static Electron2D.Vector3i Up { get;  }
 Gets the positive Y unit vector.
 
 <a id="member-fee0b08ec99f"></a>
-### Zero
+### `Zero`
 
 Kind: `property`
 

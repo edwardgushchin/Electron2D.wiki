@@ -36,7 +36,7 @@ public class Electron2D.StyleBoxEmpty
 ## Member Details
 
 <a id="member-f1b1f97e4e76"></a>
-### .ctor
+### `StyleBoxEmpty()`
 
 Kind: `constructor`
 
@@ -49,7 +49,7 @@ public StyleBoxEmpty()
 Creates an empty style with inherited negative content overrides and zero effective margins.
 
 <a id="member-511583afada9"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -58,7 +58,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-ca85b4ebaf60"></a>
-### OnDraw
+### `OnDraw(Electron2D.CanvasItem, Electron2D.Rect2)`
 
 Kind: `method`
 

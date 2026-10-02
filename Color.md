@@ -101,7 +101,7 @@ Components usually range from `0` to `1`, but values outside that range are reta
 ## Member Details
 
 <a id="member-b2c81cf5eb45"></a>
-### .ctor
+### `Color(Electron2D.Color, System.Single)`
 
 Kind: `constructor`
 
@@ -123,7 +123,7 @@ Omitting alpha produces opaque output; ordinary assignment copies all four compo
 - `alpha`: The replacement alpha component.
 
 <a id="member-4c1c47329480"></a>
-### .ctor
+### `Color(System.Single, System.Single, System.Single, System.Single)`
 
 Kind: `constructor`
 
@@ -147,7 +147,7 @@ Values are stored unchanged and are not clamped.
 - `a`: The linear alpha component, where `0` is transparent and `1` is opaque.
 
 <a id="member-fb1ec2192941"></a>
-### .ctor
+### `Color(System.String)`
 
 Kind: `constructor`
 
@@ -165,11 +165,11 @@ Initializes a color from an HTML hexadecimal code or a standard color name.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: code is .
+- `T:System.ArgumentNullException`: code is null.
 - `T:System.ArgumentOutOfRangeException`: code is neither a valid hexadecimal code nor a known name.
 
 <a id="member-30fd81e66c20"></a>
-### .ctor
+### `Color(System.String, System.Single)`
 
 Kind: `constructor`
 
@@ -188,11 +188,11 @@ Initializes a color from an HTML hexadecimal code or standard name and replaces 
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: code is .
+- `T:System.ArgumentNullException`: code is null.
 - `T:System.ArgumentOutOfRangeException`: code is neither a valid hexadecimal code nor a known name.
 
 <a id="member-7dfdf32e8045"></a>
-### .ctor
+### `Color(System.UInt32)`
 
 Kind: `constructor`
 
@@ -209,7 +209,7 @@ Initializes a color from packed `0xRRGGBBAA` bytes.
 - `rgba`: The packed 32-bit RGBA value.
 
 <a id="member-1a0fc44b3f59"></a>
-### .ctor
+### `Color(System.UInt64)`
 
 Kind: `constructor`
 
@@ -226,7 +226,7 @@ Initializes a color from packed `0xRRRRGGGGBBBBAAAA` words.
 - `rgba`: The packed 64-bit RGBA value.
 
 <a id="member-c5dfaacbe779"></a>
-### A
+### `A`
 
 Kind: `field`
 
@@ -239,7 +239,7 @@ public System.Single A
 Gets or sets the linear alpha component, where `0` is transparent and `1` is opaque.
 
 <a id="member-d7147580a834"></a>
-### B
+### `B`
 
 Kind: `field`
 
@@ -252,7 +252,7 @@ public System.Single B
 Gets or sets the blue component, typically from `0` to `1`.
 
 <a id="member-e0443541a2e9"></a>
-### G
+### `G`
 
 Kind: `field`
 
@@ -265,7 +265,7 @@ public System.Single G
 Gets or sets the green component, typically from `0` to `1`.
 
 <a id="member-bc6e3e54bf47"></a>
-### R
+### `R`
 
 Kind: `field`
 
@@ -278,7 +278,7 @@ public System.Single R
 Gets or sets the red component, typically from `0` to `1`.
 
 <a id="member-b5223197d262"></a>
-### Item
+### `Item(System.Int32)`
 
 Kind: `indexer`
 
@@ -303,7 +303,7 @@ The selected floating-point component.
 - `T:System.ArgumentOutOfRangeException`: index is outside the range `0..3`.
 
 <a id="member-13e8932372c6"></a>
-### Blend
+### `Blend(Electron2D.Color)`
 
 Kind: `method`
 
@@ -324,7 +324,7 @@ The source-over composite. An exactly zero output alpha produces transparent bla
 - `over`: The straight-alpha foreground color.
 
 <a id="member-d8aa0f6b7674"></a>
-### Clamp
+### `Clamp(System.Nullable<Electron2D.Color>, System.Nullable<Electron2D.Color>)`
 
 Kind: `method`
 
@@ -350,7 +350,7 @@ A componentwise-clamped color.
 - `T:System.ArgumentException`: A minimum component is greater than its matching maximum component.
 
 <a id="member-983d33cf2f9b"></a>
-### Color8
+### `Color8(System.Byte, System.Byte, System.Byte, System.Byte)`
 
 Kind: `method`
 
@@ -374,7 +374,7 @@ The components divided by 255.
 - `a8`: The alpha byte.
 
 <a id="member-80b891b920f7"></a>
-### Darkened
+### `Darkened(System.Single)`
 
 Kind: `method`
 
@@ -399,7 +399,7 @@ A color whose RGB components are multiplied by `1 - amount`.
 - `amount`: The darkening ratio, normally from `0` to `1`.
 
 <a id="member-9f5848171323"></a>
-### Equals
+### `Equals(Electron2D.Color)`
 
 Kind: `method`
 
@@ -413,14 +413,14 @@ Tests all components for exact floating-point equality.
 
 #### Returns
 
-when every component is exactly equal.
+true when every component is exactly equal.
 
 #### Parameters
 
 - `other`: The other color.
 
 <a id="member-4e6eff9eef7c"></a>
-### Equals
+### `Equals(System.Object)`
 
 Kind: `method`
 
@@ -434,14 +434,14 @@ Tests whether another object is an exactly equal color.
 
 #### Returns
 
-when obj is a color with exactly equal components.
+true when obj is a color with exactly equal components.
 
 #### Parameters
 
 - `obj`: The object to compare.
 
 <a id="member-78db83a10cb0"></a>
-### FromHSV
+### `FromHSV(System.Single, System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -469,7 +469,7 @@ The equivalent RGBA color.
 - `alpha`: The alpha component, typically from `0` to `1`.
 
 <a id="member-360bedaa4715"></a>
-### FromHTML
+### `FromHTML(System.ReadOnlySpan<System.Char>)`
 
 Kind: `method`
 
@@ -498,7 +498,7 @@ The parsed color; formats without alpha produce an alpha value of `1`.
 - `T:System.ArgumentOutOfRangeException`: The length or a character is invalid.
 
 <a id="member-37e881132a97"></a>
-### FromOKHSL
+### `FromOKHSL(System.Single, System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -522,7 +522,7 @@ The equivalent sRGB color, componentwise clamped to `0..1`, including alpha.
 - `alpha`: The alpha component, typically from `0` to `1`.
 
 <a id="member-958ffd65a932"></a>
-### FromRGBE9995
+### `FromRGBE9995(System.UInt32)`
 
 Kind: `method`
 
@@ -543,7 +543,7 @@ The decoded linear RGB color with opaque alpha.
 - `rgbe`: Nine-bit red, green, and blue mantissas followed by a five-bit exponent.
 
 <a id="member-469f3b8c1545"></a>
-### FromString
+### `FromString(System.String, Electron2D.Color)`
 
 Kind: `method`
 
@@ -566,10 +566,10 @@ The parsed color or defaultColor.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: text is .
+- `T:System.ArgumentNullException`: text is null.
 
 <a id="member-6f4577c54298"></a>
-### GetHashCode
+### `GetHashCode()`
 
 Kind: `method`
 
@@ -586,7 +586,7 @@ Returns a hash code based on all four components.
 The component hash code.
 
 <a id="member-b85f4325c350"></a>
-### HTMLIsValid
+### `HTMLIsValid(System.ReadOnlySpan<System.Char>)`
 
 Kind: `method`
 
@@ -604,14 +604,14 @@ Whitespace and multiple hash signs are not accepted.
 
 #### Returns
 
-for 3, 4, 6, or 8 hexadecimal digits with an optional leading `#`; otherwise .
+true for 3, 4, 6, or 8 hexadecimal digits with an optional leading `#`; otherwise false.
 
 #### Parameters
 
 - `color`: The candidate text.
 
 <a id="member-767e10906842"></a>
-### Inverted
+### `Inverted()`
 
 Kind: `method`
 
@@ -628,7 +628,7 @@ Inverts the RGB components while preserving alpha.
 `(1 - R, 1 - G, 1 - B, A)`.
 
 <a id="member-dcb5027c69a1"></a>
-### IsEqualApprox
+### `IsEqualApprox(Electron2D.Color)`
 
 Kind: `method`
 
@@ -642,14 +642,14 @@ Tests all components for scale-aware approximate equality.
 
 #### Returns
 
-when every component is within the scale-aware Electron2D.Mathf.Epsilon tolerance.
+true when every component is within the scale-aware Electron2D.Mathf.Epsilon tolerance.
 
 #### Parameters
 
 - `other`: The other color.
 
 <a id="member-f2d6af02c865"></a>
-### Lerp
+### `Lerp(Electron2D.Color, System.Single)`
 
 Kind: `method`
 
@@ -675,7 +675,7 @@ The componentwise interpolation.
 - `weight`: The interpolation weight, normally from `0` to `1`.
 
 <a id="member-c2ff802788ca"></a>
-### Lightened
+### `Lightened(System.Single)`
 
 Kind: `method`
 
@@ -700,7 +700,7 @@ A color linearly moved toward white in RGB space.
 - `amount`: The lightening ratio, normally from `0` to `1`.
 
 <a id="member-48e8d12c5a6b"></a>
-### LinearToSRGB
+### `LinearToSRGB()`
 
 Kind: `method`
 
@@ -717,7 +717,7 @@ Converts linear RGB components to nonlinear sRGB while preserving alpha.
 The sRGB-encoded color.
 
 <a id="member-a0cc643c5f58"></a>
-### SRGBToLinear
+### `SRGBToLinear()`
 
 Kind: `method`
 
@@ -734,7 +734,7 @@ Converts nonlinear sRGB components to linear RGB while preserving alpha.
 The linear-space color.
 
 <a id="member-2b4953aa6f33"></a>
-### ToABGR32
+### `ToABGR32()`
 
 Kind: `method`
 
@@ -755,7 +755,7 @@ Components are clamped to `0..1`; NaN becomes zero.
 An unsigned 32-bit ABGR value with one rounded byte per component.
 
 <a id="member-95fabe18885e"></a>
-### ToABGR64
+### `ToABGR64()`
 
 Kind: `method`
 
@@ -776,7 +776,7 @@ Components are clamped to `0..1`; NaN becomes zero.
 An unsigned 64-bit ABGR value with one rounded word per component.
 
 <a id="member-43b60cea9c2c"></a>
-### ToARGB32
+### `ToARGB32()`
 
 Kind: `method`
 
@@ -797,7 +797,7 @@ Components are clamped to `0..1`; NaN becomes zero.
 An unsigned 32-bit ARGB value with one rounded byte per component.
 
 <a id="member-3cf632c4bf13"></a>
-### ToARGB64
+### `ToARGB64()`
 
 Kind: `method`
 
@@ -818,7 +818,7 @@ Components are clamped to `0..1`; NaN becomes zero.
 An unsigned 64-bit ARGB value with one rounded word per component.
 
 <a id="member-134f8ba7a10f"></a>
-### ToHSV
+### `ToHSV(ref System.Single, ref System.Single, ref System.Single)`
 
 Kind: `method`
 
@@ -827,7 +827,7 @@ public System.Void ToHSV(out System.Single hue, out System.Single saturation, ou
 ```
 
 <a id="member-965f1fee9246"></a>
-### ToHTML
+### `ToHTML(System.Boolean)`
 
 Kind: `method`
 
@@ -848,7 +848,7 @@ Six or eight hexadecimal digits. Each component is clamped to `0..1` and rounded
 - `includeAlpha`: Whether to append the alpha byte.
 
 <a id="member-3854b4794fc9"></a>
-### ToRGBA32
+### `ToRGBA32()`
 
 Kind: `method`
 
@@ -869,7 +869,7 @@ Components are clamped to `0..1`; NaN becomes zero.
 An unsigned 32-bit RGBA value with one rounded byte per component.
 
 <a id="member-06c2a3109732"></a>
-### ToRGBA64
+### `ToRGBA64()`
 
 Kind: `method`
 
@@ -890,7 +890,7 @@ Components are clamped to `0..1`; NaN becomes zero.
 An unsigned 64-bit RGBA value with one rounded word per component.
 
 <a id="member-22647e6cca7d"></a>
-### ToString
+### `ToString()`
 
 Kind: `method`
 
@@ -907,7 +907,7 @@ Formats all four components using invariant culture.
 A string in the form `(R, G, B, A)`.
 
 <a id="member-722200daf876"></a>
-### ToString
+### `ToString(System.String)`
 
 Kind: `method`
 
@@ -925,14 +925,14 @@ A string in the form `(R, G, B, A)`.
 
 #### Parameters
 
-- `format`: A standard or custom numeric format string, or for the default format.
+- `format`: A standard or custom numeric format string, or null for the default format.
 
 #### Exceptions
 
 - `T:System.FormatException`: format is invalid.
 
 <a id="member-4de52b99b668"></a>
-### op_Addition
+### `op_Addition(Electron2D.Color, Electron2D.Color)`
 
 Kind: `operator`
 
@@ -954,7 +954,7 @@ The componentwise sum.
 - `right`: The second color.
 
 <a id="member-74e6be9080d3"></a>
-### op_Division
+### `op_Division(Electron2D.Color, Electron2D.Color)`
 
 Kind: `operator`
 
@@ -976,7 +976,7 @@ The componentwise quotient; zero divisors can produce infinities or NaN.
 - `right`: The divisor color.
 
 <a id="member-ab9f89b43947"></a>
-### op_Division
+### `op_Division(Electron2D.Color, System.Single)`
 
 Kind: `operator`
 
@@ -998,7 +998,7 @@ The scaled quotient; zero divisors can produce infinities or NaN.
 - `scale`: The scalar divisor.
 
 <a id="member-491c6d3b16a5"></a>
-### op_Equality
+### `op_Equality(Electron2D.Color, Electron2D.Color)`
 
 Kind: `operator`
 
@@ -1012,7 +1012,7 @@ Tests all components for exact floating-point equality.
 
 #### Returns
 
-when every component is exactly equal.
+true when every component is exactly equal.
 
 #### Parameters
 
@@ -1020,7 +1020,7 @@ when every component is exactly equal.
 - `right`: The second color.
 
 <a id="member-2db79a998333"></a>
-### op_GreaterThan
+### `op_GreaterThan(Electron2D.Color, Electron2D.Color)`
 
 Kind: `operator`
 
@@ -1034,7 +1034,7 @@ Compares colors lexicographically in red, green, blue, alpha order.
 
 #### Returns
 
-when left sorts after right.
+true when left sorts after right.
 
 #### Parameters
 
@@ -1042,7 +1042,7 @@ when left sorts after right.
 - `right`: The second color.
 
 <a id="member-b1c7f9db002d"></a>
-### op_GreaterThanOrEqual
+### `op_GreaterThanOrEqual(Electron2D.Color, Electron2D.Color)`
 
 Kind: `operator`
 
@@ -1056,7 +1056,7 @@ Compares colors lexicographically in red, green, blue, alpha order.
 
 #### Returns
 
-when left does not sort before right.
+true when left does not sort before right.
 
 #### Parameters
 
@@ -1064,7 +1064,7 @@ when left does not sort before right.
 - `right`: The second color.
 
 <a id="member-3f05daef9f8a"></a>
-### op_Inequality
+### `op_Inequality(Electron2D.Color, Electron2D.Color)`
 
 Kind: `operator`
 
@@ -1078,7 +1078,7 @@ Tests whether any component differs under exact floating-point equality.
 
 #### Returns
 
-when at least one component differs.
+true when at least one component differs.
 
 #### Parameters
 
@@ -1086,7 +1086,7 @@ when at least one component differs.
 - `right`: The second color.
 
 <a id="member-ed6651f20f61"></a>
-### op_LessThan
+### `op_LessThan(Electron2D.Color, Electron2D.Color)`
 
 Kind: `operator`
 
@@ -1100,7 +1100,7 @@ Compares colors lexicographically in red, green, blue, alpha order.
 
 #### Returns
 
-when left sorts before right.
+true when left sorts before right.
 
 #### Parameters
 
@@ -1108,7 +1108,7 @@ when left sorts before right.
 - `right`: The second color.
 
 <a id="member-69535bb778a8"></a>
-### op_LessThanOrEqual
+### `op_LessThanOrEqual(Electron2D.Color, Electron2D.Color)`
 
 Kind: `operator`
 
@@ -1122,7 +1122,7 @@ Compares colors lexicographically in red, green, blue, alpha order.
 
 #### Returns
 
-when left does not sort after right.
+true when left does not sort after right.
 
 #### Parameters
 
@@ -1130,7 +1130,7 @@ when left does not sort after right.
 - `right`: The second color.
 
 <a id="member-8102915ec863"></a>
-### op_Multiply
+### `op_Multiply(Electron2D.Color, Electron2D.Color)`
 
 Kind: `operator`
 
@@ -1152,7 +1152,7 @@ The componentwise product.
 - `right`: The second color.
 
 <a id="member-1ad82075caff"></a>
-### op_Multiply
+### `op_Multiply(Electron2D.Color, System.Single)`
 
 Kind: `operator`
 
@@ -1174,7 +1174,7 @@ The scaled color.
 - `scale`: The scalar multiplier.
 
 <a id="member-fd59fa3f1c8f"></a>
-### op_Multiply
+### `op_Multiply(System.Single, Electron2D.Color)`
 
 Kind: `operator`
 
@@ -1196,7 +1196,7 @@ The scaled color.
 - `color`: The color.
 
 <a id="member-41d09aa74f35"></a>
-### op_Subtraction
+### `op_Subtraction(Electron2D.Color, Electron2D.Color)`
 
 Kind: `operator`
 
@@ -1218,7 +1218,7 @@ The componentwise difference.
 - `right`: The subtrahend.
 
 <a id="member-f401360e8b02"></a>
-### op_UnaryNegation
+### `op_UnaryNegation(Electron2D.Color)`
 
 Kind: `operator`
 
@@ -1239,7 +1239,7 @@ Complements all four components.
 - `color`: The color to complement.
 
 <a id="member-416a596e3a5a"></a>
-### op_UnaryPlus
+### `op_UnaryPlus(Electron2D.Color)`
 
 Kind: `operator`
 
@@ -1260,7 +1260,7 @@ color.
 - `color`: The color.
 
 <a id="member-40d87e426fb1"></a>
-### A8
+### `A8`
 
 Kind: `property`
 
@@ -1281,7 +1281,7 @@ Finite values are not clamped to byte range; overflow saturates to an System.Int
 The rounded value of Electron2D.Color.A multiplied by 255, or a value divided by 255 when set.
 
 <a id="member-aa690babf7c1"></a>
-### B8
+### `B8`
 
 Kind: `property`
 
@@ -1302,7 +1302,7 @@ Finite values are not clamped to byte range; overflow saturates to an System.Int
 The rounded value of Electron2D.Color.B multiplied by 255, or a value divided by 255 when set.
 
 <a id="member-d65b8a4d92f2"></a>
-### G8
+### `G8`
 
 Kind: `property`
 
@@ -1323,7 +1323,7 @@ Finite values are not clamped to byte range; overflow saturates to an System.Int
 The rounded value of Electron2D.Color.G multiplied by 255, or a value divided by 255 when set.
 
 <a id="member-a7916d7bafb0"></a>
-### H
+### `H`
 
 Kind: `property`
 
@@ -1344,7 +1344,7 @@ Setting the value reconstructs RGB through Electron2D.Color.FromHSV(System.Singl
 The hue of this color; achromatic colors report `0`.
 
 <a id="member-a46324cbb426"></a>
-### Luminance
+### `Luminance`
 
 Kind: `property`
 
@@ -1365,7 +1365,7 @@ Call Electron2D.Color.SRGBToLinear first when the stored RGB components are sRGB
 `0.2126 × R + 0.7152 × G + 0.0722 × B`; alpha is ignored.
 
 <a id="member-c0b1674ab214"></a>
-### OKHSLH
+### `OKHSLH`
 
 Kind: `property`
 
@@ -1386,7 +1386,7 @@ Setting the value reconstructs RGB through Electron2D.Color.FromOKHSL(System.Sin
 The normalized perceptual hue; achromatic colors report `0`.
 
 <a id="member-1c99cb35ee79"></a>
-### OKHSLL
+### `OKHSLL`
 
 Kind: `property`
 
@@ -1407,7 +1407,7 @@ Setting the value reconstructs RGB through Electron2D.Color.FromOKHSL(System.Sin
 The normalized perceptual lightness.
 
 <a id="member-86cb692d90b9"></a>
-### OKHSLS
+### `OKHSLS`
 
 Kind: `property`
 
@@ -1428,7 +1428,7 @@ Setting the value reconstructs RGB through Electron2D.Color.FromOKHSL(System.Sin
 The normalized perceptual saturation; achromatic colors report `0`.
 
 <a id="member-b523a7bbda83"></a>
-### R8
+### `R8`
 
 Kind: `property`
 
@@ -1449,7 +1449,7 @@ Finite values are not clamped to byte range; overflow saturates to an System.Int
 The rounded value of Electron2D.Color.R multiplied by 255, or a value divided by 255 when set.
 
 <a id="member-6dc13c95ba13"></a>
-### S
+### `S`
 
 Kind: `property`
 
@@ -1470,7 +1470,7 @@ Setting the value reconstructs RGB through Electron2D.Color.FromHSV(System.Singl
 The ratio of RGB chroma to the greatest RGB component, or `0` when the greatest component is zero.
 
 <a id="member-a723ed7f9bec"></a>
-### V
+### `V`
 
 Kind: `property`
 

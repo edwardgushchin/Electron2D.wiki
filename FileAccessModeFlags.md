@@ -35,7 +35,7 @@ public enum Electron2D.FileAccessModeFlags
 ## Member Details
 
 <a id="member-2096d56fcb61"></a>
-### Read
+### `Read`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.FileAccessModeFlags Read = 1
 Opens an existing file for reading from its beginning.
 
 <a id="member-10382c6707b1"></a>
-### ReadWrite
+### `ReadWrite`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.FileAccessModeFlags ReadWrite = 3
 Opens an existing file for reading and writing without truncating it.
 
 <a id="member-a7bd2321d16b"></a>
-### Write
+### `Write`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.FileAccessModeFlags Write = 2
 Creates or truncates a file and opens it for writing from its beginning.
 
 <a id="member-f6c98cd1f06c"></a>
-### WriteRead
+### `WriteRead`
 
 Kind: `enumValue`
 

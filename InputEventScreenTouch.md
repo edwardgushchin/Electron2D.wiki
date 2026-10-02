@@ -44,7 +44,7 @@ public sealed class Electron2D.InputEventScreenTouch
 ## Member Details
 
 <a id="member-cbb8ee9cb384"></a>
-### .ctor
+### `InputEventScreenTouch()`
 
 Kind: `constructor`
 
@@ -53,7 +53,7 @@ public InputEventScreenTouch()
 ```
 
 <a id="member-28384b5c3158"></a>
-### AsText
+### `AsText()`
 
 Kind: `method`
 
@@ -78,7 +78,7 @@ The touch state, local position and signed contact index.
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-a45ec280b730"></a>
-### CopyEventStateTo
+### `CopyEventStateTo(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -87,7 +87,7 @@ protected override System.Void CopyEventStateTo(Electron2D.InputEvent target)
 ```
 
 <a id="member-1fdde2398abe"></a>
-### CreateEventInstance
+### `CreateEventInstance()`
 
 Kind: `method`
 
@@ -96,7 +96,7 @@ protected override Electron2D.InputEvent CreateEventInstance()
 ```
 
 <a id="member-83959617ec56"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -105,7 +105,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-4e4aad09f12f"></a>
-### XformedBy
+### `XformedBy(Electron2D.Transform, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -118,7 +118,7 @@ public override Electron2D.InputEvent XformedBy(Electron2D.Transform transform, 
 - `T:System.ArgumentOutOfRangeException`: transform or localOffset is nonfinite, or transformed coordinates overflow; rejected before copying.
 
 <a id="member-be3b94540177"></a>
-### Canceled
+### `Canceled`
 
 Kind: `property`
 
@@ -140,7 +140,7 @@ A canceled contact is neither pressed nor released.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-014919b62728"></a>
-### DoubleTap
+### `DoubleTap`
 
 Kind: `property`
 
@@ -154,7 +154,7 @@ Gets or sets whether the contact begins a double tap.
 
 #### Value
 
-by default.
+false by default.
 
 #### Exceptions
 
@@ -162,7 +162,7 @@ by default.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-7adc1f39f52e"></a>
-### Index
+### `Index`
 
 Kind: `property`
 
@@ -184,7 +184,7 @@ A signed identifier that remains stable for the life of one contact.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-983704cbe9e9"></a>
-### Position
+### `Position`
 
 Kind: `property`
 
@@ -206,7 +206,7 @@ The source position in pixels, retained without normalization.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-80fd583a902b"></a>
-### Pressed
+### `Pressed`
 
 Kind: `property`
 
@@ -220,7 +220,7 @@ Gets or sets whether the contact is pressed.
 
 #### Value
 
-for an end; for a beginning.
+false for an end; true for a beginning.
 
 #### Exceptions
 

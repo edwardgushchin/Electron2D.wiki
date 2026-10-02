@@ -32,7 +32,7 @@ public enum Electron2D.Geometry.PolyJoinType
 ## Member Details
 
 <a id="member-f46c625efc51"></a>
-### Miter
+### `Miter`
 
 Kind: `enumValue`
 
@@ -45,7 +45,7 @@ public const Electron2D.Geometry.PolyJoinType Miter = 2
 Extends the two offset edges until they meet, subject to the miter limit.
 
 <a id="member-58048eb714d3"></a>
-### Round
+### `Round`
 
 Kind: `enumValue`
 
@@ -58,7 +58,7 @@ public const Electron2D.Geometry.PolyJoinType Round = 1
 Rounds the corner.
 
 <a id="member-04af7a1f436e"></a>
-### Square
+### `Square`
 
 Kind: `enumValue`
 

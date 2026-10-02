@@ -38,7 +38,7 @@ public enum Electron2D.Theme.DataType
 ## Member Details
 
 <a id="member-745c84ab7e0a"></a>
-### Color
+### `Color`
 
 Kind: `enumValue`
 
@@ -51,7 +51,7 @@ public const Electron2D.Theme.DataType Color = 0
 A color value.
 
 <a id="member-f14bcbfdfa9e"></a>
-### Constant
+### `Constant`
 
 Kind: `enumValue`
 
@@ -64,7 +64,7 @@ public const Electron2D.Theme.DataType Constant = 1
 A signed integer constant.
 
 <a id="member-dfef21f0bed0"></a>
-### Font
+### `Font`
 
 Kind: `enumValue`
 
@@ -77,7 +77,7 @@ public const Electron2D.Theme.DataType Font = 2
 A borrowed font resource.
 
 <a id="member-786c3b5e1a80"></a>
-### FontSize
+### `FontSize`
 
 Kind: `enumValue`
 
@@ -90,7 +90,7 @@ public const Electron2D.Theme.DataType FontSize = 3
 A signed font-size entry.
 
 <a id="member-9d4e3b08fb1a"></a>
-### Icon
+### `Icon`
 
 Kind: `enumValue`
 
@@ -103,7 +103,7 @@ public const Electron2D.Theme.DataType Icon = 4
 A borrowed texture.
 
 <a id="member-5e1ce61fe4d3"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -116,7 +116,7 @@ public const Electron2D.Theme.DataType Max = 6
 The exclusive category upper bound.
 
 <a id="member-bccb42b80fc4"></a>
-### StyleBox
+### `StyleBox`
 
 Kind: `enumValue`
 

@@ -43,7 +43,7 @@ Derived resources supply the sampling function. Image generation reads a coheren
 ## Member Details
 
 <a id="member-ec5f6df34d28"></a>
-### .ctor
+### `Noise()`
 
 Kind: `constructor`
 
@@ -56,7 +56,7 @@ protected Noise()
 Constructs a noise resource for a concrete sampler.
 
 <a id="member-a82464f24b37"></a>
-### GetImage
+### `GetImage(System.Int32, System.Int32, System.Boolean, System.Boolean)`
 
 Kind: `method`
 
@@ -84,7 +84,7 @@ A new independent L8 image.
 - `normalize`: Whether to scale the sampled minimum and maximum to zero and 255.
 
 <a id="member-c6a5ee1336d0"></a>
-### GetNoise1D
+### `GetNoise1D(System.Single)`
 
 Kind: `method`
 
@@ -105,7 +105,7 @@ The noise value.
 - `x`: The sample coordinate.
 
 <a id="member-8e2ed21cc501"></a>
-### GetNoise2D
+### `GetNoise2D(System.Single, System.Single)`
 
 Kind: `method`
 
@@ -127,7 +127,7 @@ The noise value.
 - `y`: The vertical coordinate.
 
 <a id="member-358b7ce47f6c"></a>
-### GetNoise2DV
+### `GetNoise2DV(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -148,7 +148,7 @@ The noise value.
 - `position`: The sample position.
 
 <a id="member-10b8a8ed052f"></a>
-### GetSeamlessImage
+### `GetSeamlessImage(System.Int32, System.Int32, System.Boolean, System.Single, System.Boolean)`
 
 Kind: `method`
 

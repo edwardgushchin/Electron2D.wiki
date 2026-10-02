@@ -34,7 +34,7 @@ public enum Electron2D.BoxContainer.AlignmentMode
 ## Member Details
 
 <a id="member-8410fb1c1f82"></a>
-### Begin
+### `Begin`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.BoxContainer.AlignmentMode Begin = 0
 Begins at the leading edge.
 
 <a id="member-d566515c9a91"></a>
-### Center
+### `Center`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.BoxContainer.AlignmentMode Center = 1
 Centers the child group.
 
 <a id="member-780d7c3b0328"></a>
-### End
+### `End`
 
 Kind: `enumValue`
 

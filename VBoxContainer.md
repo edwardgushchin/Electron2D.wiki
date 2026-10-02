@@ -35,7 +35,7 @@ public class Electron2D.VBoxContainer
 ## Member Details
 
 <a id="member-27fadbad461d"></a>
-### .ctor
+### `VBoxContainer()`
 
 Kind: `constructor`
 
@@ -48,7 +48,7 @@ public VBoxContainer()
 Creates a fixed vertical box.
 
 <a id="member-c90b5585e506"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 

@@ -50,7 +50,7 @@ Zero is empty. A nonzero value only indicates that an identity was assigned; the
 ## Member Details
 
 <a id="member-37e87b46a758"></a>
-### .ctor
+### `RID()`
 
 Kind: `constructor`
 
@@ -63,7 +63,7 @@ public RID()
 Creates an empty identity.
 
 <a id="member-cdb4074d23f3"></a>
-### .ctor
+### `RID(Electron2D.RID)`
 
 Kind: `constructor`
 
@@ -80,7 +80,7 @@ Copies another resource identity.
 - `from`: The identity to copy.
 
 <a id="member-ce9993b8ca94"></a>
-### CompareTo
+### `CompareTo(Electron2D.RID)`
 
 Kind: `method`
 
@@ -89,7 +89,7 @@ public virtual System.Int32 CompareTo(Electron2D.RID other)
 ```
 
 <a id="member-2ddd81a3d7ec"></a>
-### Equals
+### `Equals(Electron2D.RID)`
 
 Kind: `method`
 
@@ -98,7 +98,7 @@ public virtual System.Boolean Equals(Electron2D.RID other)
 ```
 
 <a id="member-df35bc1bec20"></a>
-### Equals
+### `Equals(System.Object)`
 
 Kind: `method`
 
@@ -107,7 +107,7 @@ public override System.Boolean Equals(System.Object obj)
 ```
 
 <a id="member-0894eab5538e"></a>
-### GetHashCode
+### `GetHashCode()`
 
 Kind: `method`
 
@@ -116,7 +116,7 @@ public override System.Int32 GetHashCode()
 ```
 
 <a id="member-57027828afca"></a>
-### GetID
+### `GetID()`
 
 Kind: `method`
 
@@ -133,7 +133,7 @@ Gets the session-local numeric identity.
 Zero for an empty RID; otherwise a positive value never reassigned in this session.
 
 <a id="member-fb10cdd0efa9"></a>
-### IsValid
+### `IsValid()`
 
 Kind: `method`
 
@@ -150,7 +150,7 @@ Tests whether this value is nonempty.
 True for a nonzero identity, even after its server resource is freed.
 
 <a id="member-4c022e1e3327"></a>
-### ToString
+### `ToString()`
 
 Kind: `method`
 
@@ -159,7 +159,7 @@ public override System.String ToString()
 ```
 
 <a id="member-7353b18ea808"></a>
-### op_Equality
+### `op_Equality(Electron2D.RID, Electron2D.RID)`
 
 Kind: `operator`
 
@@ -181,7 +181,7 @@ True when both numeric identities match.
 - `right`: Second identity.
 
 <a id="member-0a51d1e96441"></a>
-### op_GreaterThan
+### `op_GreaterThan(Electron2D.RID, Electron2D.RID)`
 
 Kind: `operator`
 
@@ -203,7 +203,7 @@ True when left follows right.
 - `right`: Second identity.
 
 <a id="member-7fb4d8eae9b0"></a>
-### op_GreaterThanOrEqual
+### `op_GreaterThanOrEqual(Electron2D.RID, Electron2D.RID)`
 
 Kind: `operator`
 
@@ -225,7 +225,7 @@ True when left follows or equals right.
 - `right`: Second identity.
 
 <a id="member-7b2e56dbc7df"></a>
-### op_Inequality
+### `op_Inequality(Electron2D.RID, Electron2D.RID)`
 
 Kind: `operator`
 
@@ -247,7 +247,7 @@ True when the numeric identities differ.
 - `right`: Second identity.
 
 <a id="member-8ae3d54d2bd2"></a>
-### op_LessThan
+### `op_LessThan(Electron2D.RID, Electron2D.RID)`
 
 Kind: `operator`
 
@@ -269,7 +269,7 @@ True when left precedes right.
 - `right`: Second identity.
 
 <a id="member-1e0055672cdb"></a>
-### op_LessThanOrEqual
+### `op_LessThanOrEqual(Electron2D.RID, Electron2D.RID)`
 
 Kind: `operator`
 

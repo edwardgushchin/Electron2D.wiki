@@ -36,7 +36,7 @@ public enum Electron2D.BlendMode
 ## Member Details
 
 <a id="member-5671877539a6"></a>
-### Add
+### `Add`
 
 Kind: `enumValue`
 
@@ -49,7 +49,7 @@ public const Electron2D.BlendMode Add = 1
 Adds source color weighted by its alpha.
 
 <a id="member-1cc0afbe54e5"></a>
-### Mix
+### `Mix`
 
 Kind: `enumValue`
 
@@ -62,7 +62,7 @@ public const Electron2D.BlendMode Mix = 0
 Normal source-over alpha blending.
 
 <a id="member-a55d849c5787"></a>
-### Mul
+### `Mul`
 
 Kind: `enumValue`
 
@@ -75,7 +75,7 @@ public const Electron2D.BlendMode Mul = 3
 Multiplies source and target components.
 
 <a id="member-4d907775bd5c"></a>
-### PremultAlpha
+### `PremultAlpha`
 
 Kind: `enumValue`
 
@@ -88,7 +88,7 @@ public const Electron2D.BlendMode PremultAlpha = 4
 Blends source color that is already multiplied by its alpha.
 
 <a id="member-403afda887fb"></a>
-### Sub
+### `Sub`
 
 Kind: `enumValue`
 

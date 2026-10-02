@@ -50,7 +50,7 @@ The node owns its generated shape resources. Its polygon coordinates are local t
 ## Member Details
 
 <a id="member-6fc1cf52c513"></a>
-### .ctor
+### `CollisionPolygon()`
 
 Kind: `constructor`
 
@@ -63,7 +63,7 @@ public CollisionPolygon()
 Creates an empty solid polygon with no collision fixtures.
 
 <a id="member-0576fe38ad27"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -72,7 +72,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-a0ad3cb13b5c"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -81,7 +81,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-1983ad346b7d"></a>
-### GetConfigurationWarnings
+### `GetConfigurationWarnings()`
 
 Kind: `method`
 
@@ -90,7 +90,7 @@ public override System.String[] GetConfigurationWarnings()
 ```
 
 <a id="member-13bf46cb85c3"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -99,7 +99,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-4873d8c64d1f"></a>
-### OnEnterTree
+### `OnEnterTree()`
 
 Kind: `method`
 
@@ -108,7 +108,7 @@ protected override System.Void OnEnterTree()
 ```
 
 <a id="member-ca67842bf366"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -117,7 +117,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-f40a30636722"></a>
-### BuildMode
+### `BuildMode`
 
 Kind: `property`
 
@@ -138,7 +138,7 @@ Electron2D.PolygonBuildMode.Solids by default.
 - `T:System.ArgumentOutOfRangeException`: The mode is undefined.
 
 <a id="member-43dd20237dc1"></a>
-### Disabled
+### `Disabled`
 
 Kind: `property`
 
@@ -155,7 +155,7 @@ Gets or sets whether the polygon contributes fixtures to its collision owner.
 False by default.
 
 <a id="member-4f7735148070"></a>
-### OneWayCollision
+### `OneWayCollision`
 
 Kind: `property`
 
@@ -172,7 +172,7 @@ Gets or sets whether body contacts are accepted only from the configured side.
 False by default. Area sensors ignore this setting.
 
 <a id="member-2656164c6de2"></a>
-### OneWayCollisionDirection
+### `OneWayCollisionDirection`
 
 Kind: `property`
 
@@ -193,7 +193,7 @@ Gets or sets the local pass-through direction for one-way body contacts.
 - `T:System.ArgumentOutOfRangeException`: A component is nonfinite.
 
 <a id="member-1dee62e45c11"></a>
-### OneWayCollisionMargin
+### `OneWayCollisionMargin`
 
 Kind: `property`
 
@@ -214,7 +214,7 @@ One by default; body motion uses at least its own recovery margin.
 - `T:System.ArgumentOutOfRangeException`: The value is negative or nonfinite.
 
 <a id="member-1ed3b040d171"></a>
-### Polygon
+### `Polygon`
 
 Kind: `property`
 

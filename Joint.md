@@ -48,7 +48,7 @@ Node paths resolve from this node. A valid connection is built after both bodies
 ## Member Details
 
 <a id="member-8b5ab25e7fe2"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -57,7 +57,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-f6171d969a10"></a>
-### GetConfigurationWarnings
+### `GetConfigurationWarnings()`
 
 Kind: `method`
 
@@ -82,7 +82,7 @@ Current scene configuration warnings.
 - `T:System.InvalidOperationException`: An attached query is off the scene owner thread.
 
 <a id="member-27da130bc726"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -91,7 +91,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-c507d08528ef"></a>
-### GetRID
+### `GetRID()`
 
 Kind: `method`
 
@@ -108,7 +108,7 @@ Gets the stable physics server identity of this scene joint.
 A nonempty RID unchanged by connection rebuilds, clear or tree reentry.
 
 <a id="member-1d2c56b59b7b"></a>
-### OnEnterTree
+### `OnEnterTree()`
 
 Kind: `method`
 
@@ -117,7 +117,7 @@ protected override System.Void OnEnterTree()
 ```
 
 <a id="member-dced7462789d"></a>
-### OnExitTree
+### `OnExitTree()`
 
 Kind: `method`
 
@@ -126,7 +126,7 @@ protected override System.Void OnExitTree()
 ```
 
 <a id="member-98a483ab2305"></a>
-### OnReady
+### `OnReady()`
 
 Kind: `method`
 
@@ -135,7 +135,7 @@ protected override System.Void OnReady()
 ```
 
 <a id="member-46e3cc2a9f80"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 
@@ -152,7 +152,7 @@ Checks scene and dependent joint world ownership before beginning disposal.
 - `T:System.InvalidOperationException`: A related active world is off-owner or stepping.
 
 <a id="member-2f6dd4b09a33"></a>
-### DisableCollision
+### `DisableCollision`
 
 Kind: `property`
 
@@ -177,7 +177,7 @@ True by default. A change updates contact policy without resampling the local an
 - `T:System.InvalidOperationException`: An attached write is off the owner thread or occurs during a solver step.
 
 <a id="member-827135097eec"></a>
-### NodeA
+### `NodeA`
 
 Kind: `property`
 
@@ -203,7 +203,7 @@ An empty path by default. An unresolved or non-body path leaves the joint unconf
 - `T:System.InvalidOperationException`: An attached write is off the owner thread or occurs during a solver step.
 
 <a id="member-1df185851396"></a>
-### NodeB
+### `NodeB`
 
 Kind: `property`
 

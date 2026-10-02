@@ -40,7 +40,7 @@ public enum Electron2D.TextLineBreakFlags
 ## Member Details
 
 <a id="member-04f173cc7394"></a>
-### Adaptive
+### `Adaptive`
 
 Kind: `enumValue`
 
@@ -53,7 +53,7 @@ public const Electron2D.TextLineBreakFlags Adaptive = 8
 Falls back to grapheme boundaries when a word cannot fit.
 
 <a id="member-f61741cd5819"></a>
-### GraphemeBound
+### `GraphemeBound`
 
 Kind: `enumValue`
 
@@ -66,7 +66,7 @@ public const Electron2D.TextLineBreakFlags GraphemeBound = 4
 Allows breaks at grapheme boundaries.
 
 <a id="member-1bc17211f26e"></a>
-### Mandatory
+### `Mandatory`
 
 Kind: `enumValue`
 
@@ -79,7 +79,7 @@ public const Electron2D.TextLineBreakFlags Mandatory = 1
 Breaks at mandatory Unicode separators.
 
 <a id="member-63ce3a66607a"></a>
-### None
+### `None`
 
 Kind: `enumValue`
 
@@ -92,7 +92,7 @@ public const Electron2D.TextLineBreakFlags None = 0
 Does not break the text.
 
 <a id="member-e0ad008d88e4"></a>
-### TrimEdgeSpaces
+### `TrimEdgeSpaces`
 
 Kind: `enumValue`
 
@@ -105,7 +105,7 @@ public const Electron2D.TextLineBreakFlags TrimEdgeSpaces = 16
 Trims both start and end spaces.
 
 <a id="member-eca29100b284"></a>
-### TrimEndEdgeSpaces
+### `TrimEndEdgeSpaces`
 
 Kind: `enumValue`
 
@@ -118,7 +118,7 @@ public const Electron2D.TextLineBreakFlags TrimEndEdgeSpaces = 128
 Trims spaces at line ends.
 
 <a id="member-4855c718dca8"></a>
-### TrimIndent
+### `TrimIndent`
 
 Kind: `enumValue`
 
@@ -131,7 +131,7 @@ public const Electron2D.TextLineBreakFlags TrimIndent = 32
 Trims indentation after the initial line.
 
 <a id="member-87d031747c00"></a>
-### TrimStartEdgeSpaces
+### `TrimStartEdgeSpaces`
 
 Kind: `enumValue`
 
@@ -144,7 +144,7 @@ public const Electron2D.TextLineBreakFlags TrimStartEdgeSpaces = 64
 Trims spaces at line starts.
 
 <a id="member-5dee64230c1c"></a>
-### WordBound
+### `WordBound`
 
 Kind: `enumValue`
 

@@ -72,7 +72,7 @@ A tween is created by Electron2D.SceneTree.CreateTween or Electron2D.Node.Create
 ## Member Details
 
 <a id="member-0bfd082ff45b"></a>
-### Finished
+### `Finished`
 
 Kind: `event`
 
@@ -89,7 +89,7 @@ Occurs after every tweener in the final loop finishes.
 The tween is stopped but remains valid through delivery and until its next matching step. A subscriber may stop and restart it. Killed tweens do not raise this event.
 
 <a id="member-e4017e10c9c5"></a>
-### LoopFinished
+### `LoopFinished`
 
 Kind: `event`
 
@@ -106,7 +106,7 @@ Occurs after a non-final loop completes.
 The first argument is this tween and the second is the one-based completed-loop count.
 
 <a id="member-3fcafb91dcf9"></a>
-### StepFinished
+### `StepFinished`
 
 Kind: `event`
 
@@ -123,7 +123,7 @@ Occurs when one sequential step or parallel step group completes.
 The first argument is this tween and the second is the zero-based step index.
 
 <a id="member-79c956775bbe"></a>
-### BindNode
+### `BindNode(Electron2D.Node)`
 
 Kind: `method`
 
@@ -149,13 +149,13 @@ This tween.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: node is .
+- `T:System.ArgumentNullException`: node is null.
 - `T:System.ArgumentException`: node is currently owned by another scene tree.
 - `T:System.ObjectDisposedException`: The tween or node is disposing or disposed.
 - `T:System.InvalidOperationException`: The call is off the owner thread or the tween is invalid.
 
 <a id="member-606624d5c6ea"></a>
-### Chain
+### `Chain()`
 
 Kind: `method`
 
@@ -181,7 +181,7 @@ This tween.
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-6882bc084227"></a>
-### CustomStep
+### `CustomStep(System.Double)`
 
 Kind: `method`
 
@@ -199,7 +199,7 @@ This advances a paused tween but still honors a bound node being detached or dis
 
 #### Returns
 
-on the finishing step; on the following step.
+true on the finishing step; false on the following step.
 
 #### Parameters
 
@@ -213,7 +213,7 @@ on the finishing step; on the following step.
 - `T:System.AggregateException`: One or more parallel callbacks or completion subscribers fail.
 
 <a id="member-36a8a85dd6e3"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -226,7 +226,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 Invalidates nested tweens, disposes owned tweener objects, clears subscribers, and calls the base implementation. Nested tween objects remain managed and inspectable until separately disposed.
 
 <a id="member-833abca8ad32"></a>
-### GetLoopsLeft
+### `GetLoopsLeft()`
 
 Kind: `method`
 
@@ -247,7 +247,7 @@ Gets the number of remaining sequence executions.
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-02725c113aa4"></a>
-### GetTotalElapsedTime
+### `GetTotalElapsedTime()`
 
 Kind: `method`
 
@@ -272,7 +272,7 @@ Seconds accumulated while the tween was actively advanced, including final-frame
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-42878526744e"></a>
-### HasTweeners
+### `HasTweeners()`
 
 Kind: `method`
 
@@ -286,14 +286,14 @@ Gets whether this tween contains at least one tweener.
 
 #### Returns
 
-while tweeners remain, including after killing; after tree removal.
+true while tweeners remain, including after killing; false after tree removal.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-eecaf05777be"></a>
-### InterpolateValue
+### `InterpolateValue(TValue, TValue, System.Double, System.Double, Electron2D.Tween.TransitionType, Electron2D.Tween.EaseType)`
 
 Kind: `method`
 
@@ -302,7 +302,7 @@ public static TValue InterpolateValue<TValue>(TValue initialValue, TValue deltaV
 ```
 
 <a id="member-f51db6ed2949"></a>
-### IsRunning
+### `IsRunning()`
 
 Kind: `method`
 
@@ -316,14 +316,14 @@ Gets whether the tween is currently playing.
 
 #### Returns
 
-while running, including before its first frame.
+true while running, including before its first frame.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-d97641aa0b6f"></a>
-### IsValid
+### `IsValid()`
 
 Kind: `method`
 
@@ -337,14 +337,14 @@ Gets whether this tween remains valid for normal processing and configuration.
 
 #### Returns
 
-through the finishing frame; immediately after killing or after tree removal.
+true through the finishing frame; false immediately after killing or after tree removal.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-e52994a9a99d"></a>
-### Kill
+### `Kill()`
 
 Kind: `method`
 
@@ -366,7 +366,7 @@ No completion events are raised. Nested tweens are killed as well. A top-level r
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-bcbd86cce306"></a>
-### Parallel
+### `Parallel()`
 
 Kind: `method`
 
@@ -388,7 +388,7 @@ This tween.
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-18932a237b77"></a>
-### Pause
+### `Pause()`
 
 Kind: `method`
 
@@ -406,7 +406,7 @@ Pauses progression without resetting current tweener state.
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-201e75b8725f"></a>
-### Play
+### `Play()`
 
 Kind: `method`
 
@@ -428,7 +428,7 @@ A stopped tween restarts from step zero and property tweeners recapture their co
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-af444e69ca50"></a>
-### SetEase
+### `SetEase(Electron2D.Tween.EaseType)`
 
 Kind: `method`
 
@@ -455,7 +455,7 @@ This tween.
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-fea9e737af7e"></a>
-### SetIgnoreTimeScale
+### `SetIgnoreTimeScale(System.Boolean)`
 
 Kind: `method`
 
@@ -481,7 +481,7 @@ This tween.
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-822885ba041d"></a>
-### SetLoops
+### `SetLoops(System.Int32)`
 
 Kind: `method`
 
@@ -507,7 +507,7 @@ This tween.
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-c70308fbfc6b"></a>
-### SetParallel
+### `SetParallel(System.Boolean)`
 
 Kind: `method`
 
@@ -537,7 +537,7 @@ This tween.
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-104b27c7d5a6"></a>
-### SetPauseMode
+### `SetPauseMode(Electron2D.Tween.TweenPauseMode)`
 
 Kind: `method`
 
@@ -564,7 +564,7 @@ This tween.
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-81d9bb38b37f"></a>
-### SetProcessMode
+### `SetProcessMode(Electron2D.Tween.TweenProcessMode)`
 
 Kind: `method`
 
@@ -591,7 +591,7 @@ This tween.
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-7f9da7832f99"></a>
-### SetSpeedScale
+### `SetSpeedScale(System.Double)`
 
 Kind: `method`
 
@@ -618,7 +618,7 @@ This tween.
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-102d5bf1a21b"></a>
-### SetTrans
+### `SetTrans(Electron2D.Tween.TransitionType)`
 
 Kind: `method`
 
@@ -645,7 +645,7 @@ This tween.
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-2fb4e2c5b969"></a>
-### Stop
+### `Stop()`
 
 Kind: `method`
 
@@ -667,7 +667,7 @@ Appended tweeners remain and animated targets are not restored. The last loop co
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-a1fb4b6c8910"></a>
-### TweenAwait
+### `TweenAwait(Electron2D.ElectronObject, System.Action<System.Action>, System.Action<System.Action>)`
 
 Kind: `method`
 
@@ -691,13 +691,13 @@ The appended event-wait tweener.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: A required argument is .
+- `T:System.ArgumentNullException`: A required argument is null.
 - `T:System.ObjectDisposedException`: The tween or source is disposing or disposed.
 - `T:System.InvalidOperationException`: The call is off the owner thread, processing started, or the tween is invalid.
 - `T:System.Exception`: A supplied event accessor throws.
 
 <a id="member-d37475d47833"></a>
-### TweenAwait
+### `TweenAwait(Electron2D.ElectronObject, Action<Action<T>>, Action<Action<T>>)`
 
 Kind: `method`
 
@@ -706,7 +706,7 @@ public Electron2D.AwaitTweener TweenAwait<T>(Electron2D.ElectronObject source, A
 ```
 
 <a id="member-4856a632e7d2"></a>
-### TweenAwait
+### `TweenAwait(Electron2D.ElectronObject, Action<Action<T1, T2>>, Action<Action<T1, T2>>)`
 
 Kind: `method`
 
@@ -715,7 +715,7 @@ public Electron2D.AwaitTweener TweenAwait<T1, T2>(Electron2D.ElectronObject sour
 ```
 
 <a id="member-90cfa79cfa7b"></a>
-### TweenCallback
+### `TweenCallback(System.Action)`
 
 Kind: `method`
 
@@ -737,12 +737,12 @@ The appended tweener.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: callback is .
+- `T:System.ArgumentNullException`: callback is null.
 - `T:System.InvalidOperationException`: The call is off the owner thread, processing started, or the tween is invalid.
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-115aeb5c4aea"></a>
-### TweenInterval
+### `TweenInterval(System.Double)`
 
 Kind: `method`
 
@@ -769,7 +769,7 @@ The appended tweener.
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
 <a id="member-41d468a21b86"></a>
-### TweenMethod
+### `TweenMethod(Action<TValue>, TValue, TValue, System.Double, Func<TValue, TValue, System.Double, TValue>)`
 
 Kind: `method`
 
@@ -778,7 +778,7 @@ public MethodTweener<TValue> TweenMethod<TValue>(Action<TValue> method, TValue f
 ```
 
 <a id="member-d3cf90bfda56"></a>
-### TweenProperty
+### `TweenProperty(TTarget, Func<TTarget, TValue>, Action<TTarget, TValue>, TValue, System.Double, Func<TValue, TValue, System.Double, TValue>)`
 
 Kind: `method`
 
@@ -787,7 +787,7 @@ public PropertyTweener<TValue> TweenProperty<TTarget, TValue>(TTarget target, Fu
 ```
 
 <a id="member-290c67346d5e"></a>
-### TweenSubtween
+### `TweenSubtween(Electron2D.Tween)`
 
 Kind: `method`
 
@@ -813,13 +813,13 @@ The appended nested-tween step.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: subtween is .
+- `T:System.ArgumentNullException`: subtween is null.
 - `T:System.ArgumentException`: The tween is nested into itself, already nested, or would create a cycle.
 - `T:System.InvalidOperationException`: The call is off either owner's thread, parent processing has started, or the child is currently processing.
 - `T:System.ObjectDisposedException`: Either tween is disposing or disposed.
 
 <a id="member-acddf2ee3f51"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 

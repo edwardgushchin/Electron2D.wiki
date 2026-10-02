@@ -49,7 +49,7 @@ The direct parent must be a Electron2D.CollisionObject for this shape to partici
 ## Member Details
 
 <a id="member-c399292825d1"></a>
-### .ctor
+### `CollisionShape()`
 
 Kind: `constructor`
 
@@ -62,7 +62,7 @@ public CollisionShape()
 Creates a detached node with no shape and an enabled collision slot.
 
 <a id="member-e6f622496721"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -71,7 +71,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-4983979212fa"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -80,7 +80,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-1631ddb7ff1c"></a>
-### GetConfigurationWarnings
+### `GetConfigurationWarnings()`
 
 Kind: `method`
 
@@ -89,7 +89,7 @@ public override System.String[] GetConfigurationWarnings()
 ```
 
 <a id="member-7da409579790"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -98,7 +98,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-4fa6c57aec73"></a>
-### OnEnterTree
+### `OnEnterTree()`
 
 Kind: `method`
 
@@ -107,7 +107,7 @@ protected override System.Void OnEnterTree()
 ```
 
 <a id="member-b0c1b58a084f"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -116,7 +116,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-b58d18049a50"></a>
-### Disabled
+### `Disabled`
 
 Kind: `property`
 
@@ -133,7 +133,7 @@ Gets or sets whether this node contributes collision geometry.
 False by default.
 
 <a id="member-b5848bfeff90"></a>
-### OneWayCollision
+### `OneWayCollision`
 
 Kind: `property`
 
@@ -154,7 +154,7 @@ The contact's side is selected when it first touches; it remains selected until 
 False by default. This has no effect when the parent is an Area.
 
 <a id="member-194ee049996b"></a>
-### OneWayCollisionDirection
+### `OneWayCollisionDirection`
 
 Kind: `property`
 
@@ -175,7 +175,7 @@ Gets or sets the local direction through a one-way collision surface.
 - `T:System.ArgumentOutOfRangeException`: A component is nonfinite.
 
 <a id="member-41b063cc390b"></a>
-### OneWayCollisionMargin
+### `OneWayCollisionMargin`
 
 Kind: `property`
 
@@ -196,7 +196,7 @@ One by default; body motion uses at least its own recovery margin.
 - `T:System.ArgumentOutOfRangeException`: The value is negative or nonfinite.
 
 <a id="member-c6eabc5b642d"></a>
-### Shape
+### `Shape`
 
 Kind: `property`
 

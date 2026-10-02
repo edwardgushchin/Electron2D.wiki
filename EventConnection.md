@@ -40,7 +40,7 @@ This type wraps ordinary C# event accessors without introducing string-addressed
 ## Member Details
 
 <a id="member-ec05d6a83ac4"></a>
-### Dispose
+### `Dispose()`
 
 Kind: `method`
 
@@ -61,7 +61,7 @@ The operation is idempotent and safe to race with event delivery. It does not wa
 - `T:System.Exception`: The supplied event removal accessor throws.
 
 <a id="member-b989f64c1e66"></a>
-### Subscribe
+### `Subscribe(System.Action<System.Action>, System.Action<System.Action>, System.Action, System.Boolean, System.Action<System.Action>)`
 
 Kind: `method`
 
@@ -87,15 +87,15 @@ An idempotently disposable connection token.
 - `unsubscribe`: Removes the same wrapper from the event.
 - `handler`: Receives accepted event emissions.
 - `oneShot`: Whether only the first accepted emission can invoke the handler.
-- `defer`: An optional scheduler that accepts work for later execution. Pass Electron2D.SceneTree.Defer(System.Action) for scene-tree deferred delivery; pass for synchronous delivery.
+- `defer`: An optional scheduler that accepts work for later execution. Pass Electron2D.SceneTree.Defer(System.Action) for scene-tree deferred delivery; pass null for synchronous delivery.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: A required delegate is .
+- `T:System.ArgumentNullException`: A required delegate is null.
 - `T:System.Exception`: A supplied event accessor or scheduler throws. If subscription fails after partially attaching the wrapper, rollback is attempted; failures from both operations are reported as an System.AggregateException.
 
 <a id="member-7f8a23d2b5d2"></a>
-### Subscribe
+### `Subscribe(Action<Action<T>>, Action<Action<T>>, Action<T>, System.Boolean, System.Action<System.Action>)`
 
 Kind: `method`
 
@@ -104,7 +104,7 @@ public static Electron2D.EventConnection Subscribe<T>(Action<Action<T>> subscrib
 ```
 
 <a id="member-e1b74e5b2e22"></a>
-### Subscribe
+### `Subscribe(Action<Action<T1, T2>>, Action<Action<T1, T2>>, Action<T1, T2>, System.Boolean, System.Action<System.Action>)`
 
 Kind: `method`
 
@@ -113,7 +113,7 @@ public static Electron2D.EventConnection Subscribe<T1, T2>(Action<Action<T1, T2>
 ```
 
 <a id="member-17f126e28f9e"></a>
-### IsConnected
+### `IsConnected`
 
 Kind: `property`
 
@@ -131,4 +131,4 @@ This reports the token's logical state. It cannot detect a publisher that indepe
 
 #### Value
 
-until disposal or, for a one-shot connection, until the first emission is accepted. A deferred one-shot callback can still be pending when this property is .
+true until disposal or, for a one-shot connection, until the first emission is accepted. A deferred one-shot callback can still be pending when this property is false.

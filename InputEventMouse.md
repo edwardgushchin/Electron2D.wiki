@@ -39,7 +39,7 @@ public abstract class Electron2D.InputEventMouse
 ## Member Details
 
 <a id="member-b21138231229"></a>
-### .ctor
+### `InputEventMouse()`
 
 Kind: `constructor`
 
@@ -52,7 +52,7 @@ protected InputEventMouse()
 Initializes a mouse event with the primary-mouse device identifier.
 
 <a id="member-43565baf62ab"></a>
-### CopyEventStateTo
+### `CopyEventStateTo(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -61,7 +61,7 @@ protected override System.Void CopyEventStateTo(Electron2D.InputEvent target)
 ```
 
 <a id="member-c847d50d2894"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -70,7 +70,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-c8ff32ccb7f8"></a>
-### ButtonMask
+### `ButtonMask`
 
 Kind: `property`
 
@@ -92,7 +92,7 @@ The source button bitfield, normally a combination of the five named non-wheel m
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-5d7577108c11"></a>
-### GlobalPosition
+### `GlobalPosition`
 
 Kind: `property`
 
@@ -118,7 +118,7 @@ The source viewport or canvas position in pixels, preserved by Electron2D.InputE
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-b5fd5da5654b"></a>
-### Position
+### `Position`
 
 Kind: `property`
 

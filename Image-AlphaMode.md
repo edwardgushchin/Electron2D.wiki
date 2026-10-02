@@ -34,7 +34,7 @@ public enum Electron2D.Image.AlphaMode
 ## Member Details
 
 <a id="member-6d59fb249136"></a>
-### Bit
+### `Bit`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.Image.AlphaMode Bit = 1
 Every transparent pixel is either fully transparent or fully opaque.
 
 <a id="member-884512cdf0a2"></a>
-### Blend
+### `Blend`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.Image.AlphaMode Blend = 2
 The image contains fractional alpha.
 
 <a id="member-151331c59df5"></a>
-### None
+### `None`
 
 Kind: `enumValue`
 

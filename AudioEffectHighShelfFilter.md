@@ -35,7 +35,7 @@ public sealed class Electron2D.AudioEffectHighShelfFilter
 ## Member Details
 
 <a id="member-7b50be0d2ae6"></a>
-### .ctor
+### `AudioEffectHighShelfFilter()`
 
 Kind: `constructor`
 
@@ -48,7 +48,7 @@ public AudioEffectHighShelfFilter()
 Creates the default high-shelf response.
 
 <a id="member-c137ea2a7bc7"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 

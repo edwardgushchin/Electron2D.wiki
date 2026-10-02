@@ -76,7 +76,7 @@ All valid assignments emit Changed, including equal values. Content margins fall
 ## Member Details
 
 <a id="member-84c341074198"></a>
-### .ctor
+### `StyleBoxFlat()`
 
 Kind: `constructor`
 
@@ -89,7 +89,7 @@ public StyleBoxFlat()
 Creates a gray filled style with zero borders/radii/shadow and enabled one-unit antialiasing.
 
 <a id="member-de1871b26d1a"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -98,7 +98,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-3ffdbf0db231"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -107,7 +107,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-893ae9d5d2b3"></a>
-### GetBorderWidth
+### `GetBorderWidth(Electron2D.Side)`
 
 Kind: `method`
 
@@ -133,7 +133,7 @@ The stored local-unit value, without geometry adaptation.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-6505124abd6f"></a>
-### GetBorderWidthMin
+### `GetBorderWidthMin()`
 
 Kind: `method`
 
@@ -154,7 +154,7 @@ The minimum stored width before destination adaptation.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-061ad59d6a95"></a>
-### GetCornerRadius
+### `GetCornerRadius(Electron2D.Corner)`
 
 Kind: `method`
 
@@ -180,7 +180,7 @@ The stored local-unit value, without geometry adaptation.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-12b7c54936eb"></a>
-### GetExpandMargin
+### `GetExpandMargin(Electron2D.Side)`
 
 Kind: `method`
 
@@ -206,7 +206,7 @@ The stored local-unit value, without geometry adaptation.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-3c62fe57ef68"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -215,7 +215,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-ad427214a43e"></a>
-### OnDraw
+### `OnDraw(Electron2D.CanvasItem, Electron2D.Rect2)`
 
 Kind: `method`
 
@@ -224,7 +224,7 @@ protected override System.Void OnDraw(Electron2D.CanvasItem canvasItem, Electron
 ```
 
 <a id="member-0b8ab2fda5f8"></a>
-### OnGetDrawRect
+### `OnGetDrawRect(Electron2D.Rect2)`
 
 Kind: `method`
 
@@ -233,7 +233,7 @@ protected override Electron2D.Rect2 OnGetDrawRect(Electron2D.Rect2 rect)
 ```
 
 <a id="member-ebcc2b2c47f4"></a>
-### SetBorderWidth
+### `SetBorderWidth(Electron2D.Side, System.Int32)`
 
 Kind: `method`
 
@@ -256,7 +256,7 @@ Sets one signed border width and emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-4ec8124950a1"></a>
-### SetBorderWidthAll
+### `SetBorderWidthAll(System.Int32)`
 
 Kind: `method`
 
@@ -277,7 +277,7 @@ Sets all four border widths atomically and emits Changed once.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-2d25c85d349c"></a>
-### SetCornerRadius
+### `SetCornerRadius(Electron2D.Corner, System.Int32)`
 
 Kind: `method`
 
@@ -300,7 +300,7 @@ Sets one signed corner radius and emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-ce0f4ed692ee"></a>
-### SetCornerRadiusAll
+### `SetCornerRadiusAll(System.Int32)`
 
 Kind: `method`
 
@@ -321,7 +321,7 @@ Sets all four corner radii atomically and emits Changed once.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-7810623e8c01"></a>
-### SetExpandMargin
+### `SetExpandMargin(Electron2D.Side, System.Single)`
 
 Kind: `method`
 
@@ -344,7 +344,7 @@ Sets one signed outward expansion and emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-b24a33419179"></a>
-### SetExpandMarginAll
+### `SetExpandMarginAll(System.Single)`
 
 Kind: `method`
 
@@ -366,7 +366,7 @@ Sets all four outward expansions atomically and emits Changed once.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-b1da3a55b1dd"></a>
-### AntiAliasing
+### `AntiAliasing`
 
 Kind: `property`
 
@@ -392,7 +392,7 @@ True initially; sharp unskewed rectangles do not need a feather. Every valid ass
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-a49b9c0f8cc5"></a>
-### AntiAliasingSize
+### `AntiAliasingSize`
 
 Kind: `property`
 
@@ -414,7 +414,7 @@ One initially. Finite values clamp to [0.01, 10]. Every valid assignment emits C
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-a190e3ad2886"></a>
-### BGColor
+### `BGColor`
 
 Kind: `property`
 
@@ -436,7 +436,7 @@ Opaque 0.6 gray initially. Every valid assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-9819e1095a7a"></a>
-### BorderBlend
+### `BorderBlend`
 
 Kind: `property`
 
@@ -457,7 +457,7 @@ False initially. Every valid assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-20e33a33c1e9"></a>
-### BorderColor
+### `BorderColor`
 
 Kind: `property`
 
@@ -479,7 +479,7 @@ Opaque 0.8 gray initially. Every valid assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-4cfe4af09dcf"></a>
-### BorderWidthBottom
+### `BorderWidthBottom`
 
 Kind: `property`
 
@@ -500,7 +500,7 @@ Zero initially; every assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-52847036c8b7"></a>
-### BorderWidthLeft
+### `BorderWidthLeft`
 
 Kind: `property`
 
@@ -521,7 +521,7 @@ Zero initially; every assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-6bfec9a4988c"></a>
-### BorderWidthRight
+### `BorderWidthRight`
 
 Kind: `property`
 
@@ -542,7 +542,7 @@ Zero initially; every assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-828124569bdc"></a>
-### BorderWidthTop
+### `BorderWidthTop`
 
 Kind: `property`
 
@@ -563,7 +563,7 @@ Zero initially; every assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-2190669ad27e"></a>
-### CornerDetail
+### `CornerDetail`
 
 Kind: `property`
 
@@ -584,7 +584,7 @@ Eight initially. Values clamp to [1, 20]. Every valid assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-e4fff0d55977"></a>
-### CornerRadiusBottomLeft
+### `CornerRadiusBottomLeft`
 
 Kind: `property`
 
@@ -605,7 +605,7 @@ Zero initially; every assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-f2a11553fc55"></a>
-### CornerRadiusBottomRight
+### `CornerRadiusBottomRight`
 
 Kind: `property`
 
@@ -626,7 +626,7 @@ Zero initially; every assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-4acabde9e33f"></a>
-### CornerRadiusTopLeft
+### `CornerRadiusTopLeft`
 
 Kind: `property`
 
@@ -647,7 +647,7 @@ Zero initially; every assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-2e3b76db7f00"></a>
-### CornerRadiusTopRight
+### `CornerRadiusTopRight`
 
 Kind: `property`
 
@@ -668,7 +668,7 @@ Zero initially; every assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-283b92a5e53d"></a>
-### DrawCenter
+### `DrawCenter`
 
 Kind: `property`
 
@@ -689,7 +689,7 @@ True initially. Every valid assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-ea95d980c525"></a>
-### ExpandMarginBottom
+### `ExpandMarginBottom`
 
 Kind: `property`
 
@@ -711,7 +711,7 @@ Zero initially; every assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-64b6dda073cc"></a>
-### ExpandMarginLeft
+### `ExpandMarginLeft`
 
 Kind: `property`
 
@@ -733,7 +733,7 @@ Zero initially; every assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-bc348fe8182f"></a>
-### ExpandMarginRight
+### `ExpandMarginRight`
 
 Kind: `property`
 
@@ -755,7 +755,7 @@ Zero initially; every assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-c3912257874f"></a>
-### ExpandMarginTop
+### `ExpandMarginTop`
 
 Kind: `property`
 
@@ -777,7 +777,7 @@ Zero initially; every assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-4c126e665266"></a>
-### ShadowColor
+### `ShadowColor`
 
 Kind: `property`
 
@@ -799,7 +799,7 @@ Black with alpha 0.6 initially. Every valid assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-1c9a627582b5"></a>
-### ShadowOffset
+### `ShadowOffset`
 
 Kind: `property`
 
@@ -821,7 +821,7 @@ Zero initially. Every valid assignment emits Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-4cdf40b6bfb6"></a>
-### ShadowSize
+### `ShadowSize`
 
 Kind: `property`
 
@@ -842,7 +842,7 @@ Zero initially. Only positive sizes draw a shadow. Every valid assignment emits 
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-3c3e9c42ecb3"></a>
-### Skew
+### `Skew`
 
 Kind: `property`
 

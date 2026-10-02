@@ -42,7 +42,7 @@ The decode cursor includes a 128-frame prefetch. BeginResample resets history; o
 ## Member Details
 
 <a id="member-5c56042692a5"></a>
-### .ctor
+### `AudioStreamPlaybackResampled()`
 
 Kind: `constructor`
 
@@ -55,7 +55,7 @@ protected AudioStreamPlaybackResampled()
 Initializes the independent prepared resampling state.
 
 <a id="member-b9125492c5de"></a>
-### BeginResample
+### `BeginResample()`
 
 Kind: `method`
 
@@ -72,7 +72,7 @@ Clears interpolation history and prefills the first source block.
 - `T:System.ObjectDisposedException`: The playback is disposed.
 
 <a id="member-6a9e752bd330"></a>
-### OnGetStreamSamplingRate
+### `OnGetStreamSamplingRate()`
 
 Kind: `method`
 
@@ -89,7 +89,7 @@ Supplies the source sampling frequency.
 Sampling rate in Hz.
 
 <a id="member-223392eafd64"></a>
-### OnMix
+### `OnMix(System.Span<Electron2D.Vector2>, System.Single)`
 
 Kind: `method`
 
@@ -98,7 +98,7 @@ protected override System.Int32 OnMix(System.Span<Electron2D.Vector2> buffer, Sy
 ```
 
 <a id="member-0e13e8e9702f"></a>
-### OnMixResampled
+### `OnMixResampled(System.Span<Electron2D.Vector2>)`
 
 Kind: `method`
 

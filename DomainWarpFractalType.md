@@ -34,7 +34,7 @@ public enum Electron2D.DomainWarpFractalType
 ## Member Details
 
 <a id="member-81fff5454813"></a>
-### Independent
+### `Independent`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.DomainWarpFractalType Independent = 2
 Independent mode.
 
 <a id="member-76f83843de6a"></a>
-### None
+### `None`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.DomainWarpFractalType None = 0
 None mode.
 
 <a id="member-2b027eb0b8e5"></a>
-### Progressive
+### `Progressive`
 
 Kind: `enumValue`
 

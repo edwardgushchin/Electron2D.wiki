@@ -36,7 +36,7 @@ public enum Electron2D.FileCompressionMode
 ## Member Details
 
 <a id="member-8770585377af"></a>
-### Brotli
+### `Brotli`
 
 Kind: `enumValue`
 
@@ -49,7 +49,7 @@ public const Electron2D.FileCompressionMode Brotli = 4
 Uses the Brotli codec.
 
 <a id="member-d51f5e1dbdda"></a>
-### Deflate
+### `Deflate`
 
 Kind: `enumValue`
 
@@ -62,7 +62,7 @@ public const Electron2D.FileCompressionMode Deflate = 1
 Uses the DEFLATE codec.
 
 <a id="member-201a550379c3"></a>
-### FastLz
+### `FastLz`
 
 Kind: `enumValue`
 
@@ -75,7 +75,7 @@ public const Electron2D.FileCompressionMode FastLz = 0
 Uses the FastLZ codec. The current runtime has no FastLZ provider.
 
 <a id="member-97d5b8847edb"></a>
-### Gzip
+### `Gzip`
 
 Kind: `enumValue`
 
@@ -88,7 +88,7 @@ public const Electron2D.FileCompressionMode Gzip = 3
 Uses the GZip container and DEFLATE codec.
 
 <a id="member-2b7c4a6dd040"></a>
-### Zstandard
+### `Zstandard`
 
 Kind: `enumValue`
 

@@ -37,7 +37,7 @@ Reuse one key instance for each logical setting. The empty section addresses ent
 ## Member Details
 
 <a id="member-fb5f74260cab"></a>
-### .ctor
+### `ConfigKey<T>(System.String, System.String)`
 
 Kind: `constructor`
 
@@ -56,11 +56,11 @@ Initializes a typed configuration key.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: section or name is .
-- `T:System.NotSupportedException`: is an untyped JSON DOM value, System.Object, a delegate, or an engine object.
+- `T:System.ArgumentNullException`: section or name is null.
+- `T:System.NotSupportedException`: T is an untyped JSON DOM value, System.Object, a delegate, or an engine object.
 
 <a id="member-ceb68014dd5e"></a>
-### ToString
+### `ToString()`
 
 Kind: `method`
 
@@ -77,7 +77,7 @@ Returns the section and entry name for diagnostics.
 `section/name`, or only the entry name for a sectionless key.
 
 <a id="member-936a6ee073d0"></a>
-### Name
+### `Name`
 
 Kind: `property`
 
@@ -94,7 +94,7 @@ Gets the case-sensitive entry name.
 The entry name, which may be empty.
 
 <a id="member-8aa7a948ebd0"></a>
-### Section
+### `Section`
 
 Kind: `property`
 

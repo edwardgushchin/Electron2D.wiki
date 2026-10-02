@@ -37,7 +37,7 @@ public enum Electron2D.FontSubpixelPositioning
 ## Member Details
 
 <a id="member-a2e5c443e1f2"></a>
-### Auto
+### `Auto`
 
 Kind: `enumValue`
 
@@ -50,7 +50,7 @@ public const Electron2D.FontSubpixelPositioning Auto = 1
 Uses quarter pixels through size sixteen, half pixels through twenty and whole pixels above twenty.
 
 <a id="member-fb431e451bfe"></a>
-### Disabled
+### `Disabled`
 
 Kind: `enumValue`
 
@@ -63,7 +63,7 @@ public const Electron2D.FontSubpixelPositioning Disabled = 0
 Uses whole-pixel positions.
 
 <a id="member-a5915a708116"></a>
-### Half
+### `Half`
 
 Kind: `enumValue`
 
@@ -76,7 +76,7 @@ public const Electron2D.FontSubpixelPositioning Half = 2
 Uses half-pixel positions.
 
 <a id="member-5ba77eb6f1e3"></a>
-### HalfMaxSize
+### `HalfMaxSize`
 
 Kind: `enumValue`
 
@@ -89,7 +89,7 @@ public const Electron2D.FontSubpixelPositioning HalfMaxSize = 20
 Defines the largest size that automatic positioning renders at half-pixel precision; this is a threshold, not a positioning mode.
 
 <a id="member-6a7cccccb4a6"></a>
-### Quarter
+### `Quarter`
 
 Kind: `enumValue`
 
@@ -102,7 +102,7 @@ public const Electron2D.FontSubpixelPositioning Quarter = 3
 Uses quarter-pixel positions.
 
 <a id="member-38a24f03e31c"></a>
-### QuarterMaxSize
+### `QuarterMaxSize`
 
 Kind: `enumValue`
 

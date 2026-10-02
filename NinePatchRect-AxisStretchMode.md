@@ -34,7 +34,7 @@ public enum Electron2D.NinePatchRect.AxisStretchMode
 ## Member Details
 
 <a id="member-8da807b839cf"></a>
-### Stretch
+### `Stretch`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.NinePatchRect.AxisStretchMode Stretch = 0
 Stretches one source center across the destination center.
 
 <a id="member-c85a398223f7"></a>
-### Tile
+### `Tile`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.NinePatchRect.AxisStretchMode Tile = 1
 Repeats at natural pixel size, clipping the last partial tile.
 
 <a id="member-12ffff2acf75"></a>
-### TileFit
+### `TileFit`
 
 Kind: `enumValue`
 

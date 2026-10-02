@@ -34,7 +34,7 @@ public enum Electron2D.AspectRatioContainer.AlignmentMode
 ## Member Details
 
 <a id="member-0cf1d3e89e01"></a>
-### Begin
+### `Begin`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.AspectRatioContainer.AlignmentMode Begin = 0
 Places the child at the leading edge.
 
 <a id="member-7c0e9ff29208"></a>
-### Center
+### `Center`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.AspectRatioContainer.AlignmentMode Center = 1
 Centers the child.
 
 <a id="member-5c926586da9f"></a>
-### End
+### `End`
 
 Kind: `enumValue`
 

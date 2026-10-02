@@ -47,7 +47,7 @@ Assigning Electron2D.PhysicsShapeQueryParameters2D.Shape retains the caller reso
 ## Member Details
 
 <a id="member-6a0b38d1590c"></a>
-### .ctor
+### `PhysicsShapeQueryParameters2D()`
 
 Kind: `constructor`
 
@@ -60,7 +60,7 @@ public PhysicsShapeQueryParameters2D()
 Creates an empty query with all layers and body detection enabled.
 
 <a id="member-85f0cc9d2e73"></a>
-### CollideWithAreas
+### `CollideWithAreas`
 
 Kind: `property`
 
@@ -77,7 +77,7 @@ Gets or sets whether Area sensors are eligible.
 False by default.
 
 <a id="member-4775efd841f1"></a>
-### CollideWithBodies
+### `CollideWithBodies`
 
 Kind: `property`
 
@@ -94,7 +94,7 @@ Gets or sets whether physics bodies are eligible.
 True by default.
 
 <a id="member-2a9602d032aa"></a>
-### CollisionMask
+### `CollisionMask`
 
 Kind: `property`
 
@@ -111,7 +111,7 @@ Gets or sets accepted collision-layer bits.
 All 32 layers by default.
 
 <a id="member-11771f41bee3"></a>
-### Exclude
+### `Exclude`
 
 Kind: `property`
 
@@ -132,7 +132,7 @@ Empty by default.
 - `T:System.ArgumentNullException`: The assigned array is null.
 
 <a id="member-bb420c80a614"></a>
-### Margin
+### `Margin`
 
 Kind: `property`
 
@@ -153,7 +153,7 @@ Zero by default.
 - `T:System.ArgumentOutOfRangeException`: The value is negative or nonfinite.
 
 <a id="member-dba432decd83"></a>
-### Motion
+### `Motion`
 
 Kind: `property`
 
@@ -174,7 +174,7 @@ Zero by default.
 - `T:System.ArgumentOutOfRangeException`: A component is nonfinite.
 
 <a id="member-a232497a08ce"></a>
-### Shape
+### `Shape`
 
 Kind: `property`
 
@@ -196,7 +196,7 @@ Null by default. A successful assignment also sets ShapeRID.
 - `T:System.ObjectDisposedException`: The assigned resource was disposed.
 
 <a id="member-625f2f08e59a"></a>
-### ShapeRID
+### `ShapeRID`
 
 Kind: `property`
 
@@ -213,7 +213,7 @@ Gets or sets the server identity of the shape to query.
 An empty RID by default. Assigning a different value clears Shape.
 
 <a id="member-77c80bf34e2f"></a>
-### Transform
+### `Transform`
 
 Kind: `property`
 

@@ -50,7 +50,7 @@ System.Text.Json.Nodes.JsonNode values belong to this JSON boundary. They are mu
 ## Member Details
 
 <a id="member-97d156243c9c"></a>
-### .ctor
+### `JSON()`
 
 Kind: `constructor`
 
@@ -63,7 +63,7 @@ public JSON()
 Creates an empty JSON resource.
 
 <a id="member-7ad7199c0350"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -72,7 +72,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-5a543cea4e35"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -81,7 +81,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-883079bfb2b5"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -90,7 +90,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-a305f6d2151b"></a>
-### FromNative
+### `FromNative(T)`
 
 Kind: `method`
 
@@ -99,7 +99,7 @@ public static System.Text.Json.Nodes.JsonNode FromNative<T>(T value)
 ```
 
 <a id="member-e67bb84fcf2d"></a>
-### GetErrorLine
+### `GetErrorLine()`
 
 Kind: `method`
 
@@ -112,7 +112,7 @@ public System.Int32 GetErrorLine()
 Gets the zero-based source line of the most recent parse error, or zero after success.
 
 <a id="member-ff34e1caa352"></a>
-### GetErrorMessage
+### `GetErrorMessage()`
 
 Kind: `method`
 
@@ -125,7 +125,7 @@ public System.String GetErrorMessage()
 Gets the document parser's most recent error, or an empty string after success.
 
 <a id="member-2796b8a449ae"></a>
-### GetParsedText
+### `GetParsedText()`
 
 Kind: `method`
 
@@ -142,7 +142,7 @@ Gets the last source supplied with text retention enabled.
 Success and failure retain source when requested. A parse without retention or an explicit Electron2D.JSON.Data assignment clears it.
 
 <a id="member-b2ddf3130f45"></a>
-### Parse
+### `Parse(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -173,7 +173,7 @@ True on success; false when the text is malformed or exceeds the parser's limits
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-3fd0f5f9cefa"></a>
-### ParseString
+### `ParseString(System.String)`
 
 Kind: `method`
 
@@ -198,7 +198,7 @@ A mutable JSON tree, or null.
 - `T:System.ArgumentNullException`: jsonText is null.
 
 <a id="member-d2bc95aaeb0c"></a>
-### Stringify
+### `Stringify(System.Text.Json.Nodes.JsonNode, System.String, System.Boolean, System.Boolean)`
 
 Kind: `method`
 
@@ -231,7 +231,7 @@ Formatted document text containing the supplied value.
 - `T:System.InvalidOperationException`: The JSON tree changes during traversal.
 
 <a id="member-fe6c90d35b4e"></a>
-### ToNative
+### `ToNative(System.Text.Json.Nodes.JsonNode)`
 
 Kind: `method`
 
@@ -240,7 +240,7 @@ public static T ToNative<T>(System.Text.Json.Nodes.JsonNode json)
 ```
 
 <a id="member-5155aadb5bac"></a>
-### Data
+### `Data`
 
 Kind: `property`
 

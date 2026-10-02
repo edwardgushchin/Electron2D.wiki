@@ -55,7 +55,7 @@ The panel contributes margin sums as its intrinsic minimum size and ignores poin
 ## Member Details
 
 <a id="member-14c5e316b286"></a>
-### .ctor
+### `NinePatchRect()`
 
 Kind: `constructor`
 
@@ -68,7 +68,7 @@ public NinePatchRect()
 Creates an empty centered-fill panel with zero margins and stretch modes.
 
 <a id="member-4a25b256b489"></a>
-### TextureChanged
+### `TextureChanged`
 
 Kind: `event`
 
@@ -85,7 +85,7 @@ Occurs after an actual texture assignment or disposal clears the borrowed textur
 Content updates do not emit this event. Binding is already committed if a subscriber throws.
 
 <a id="member-d9970f92a54c"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -94,7 +94,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-9ffa1b2ba27e"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -103,7 +103,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-e5aad87e9940"></a>
-### GetPatchMargin
+### `GetPatchMargin(Electron2D.Side)`
 
 Kind: `method`
 
@@ -130,7 +130,7 @@ The stored pixel width, including negative values.
 - `T:System.ObjectDisposedException`: The panel is disposed.
 
 <a id="member-4064b2b6f084"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -139,7 +139,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-f4714faa15e6"></a>
-### OnDraw
+### `OnDraw()`
 
 Kind: `method`
 
@@ -148,7 +148,7 @@ protected override System.Void OnDraw()
 ```
 
 <a id="member-5627a4469f71"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -157,7 +157,7 @@ protected override Electron2D.Vector2 OnGetMinimumSize()
 ```
 
 <a id="member-38e7a88e2cc7"></a>
-### SetPatchMargin
+### `SetPatchMargin(Electron2D.Side, System.Int32)`
 
 Kind: `method`
 
@@ -181,7 +181,7 @@ Sets one signed border width and invalidates drawing and intrinsic minimum size.
 - `T:System.ObjectDisposedException`: The panel is disposed.
 
 <a id="member-2f66aad5e86d"></a>
-### AxisStretchHorizontal
+### `AxisStretchHorizontal`
 
 Kind: `property`
 
@@ -204,7 +204,7 @@ AxisStretchMode.Stretch initially.
 - `T:System.ArgumentOutOfRangeException`: The mode is undefined.
 
 <a id="member-d8cbb28fd23e"></a>
-### AxisStretchVertical
+### `AxisStretchVertical`
 
 Kind: `property`
 
@@ -227,7 +227,7 @@ AxisStretchMode.Stretch initially.
 - `T:System.ArgumentOutOfRangeException`: The mode is undefined.
 
 <a id="member-f3dcef9a979d"></a>
-### DrawCenter
+### `DrawCenter`
 
 Kind: `property`
 
@@ -249,7 +249,7 @@ true initially.
 - `T:System.ObjectDisposedException`: The panel is disposed.
 
 <a id="member-482bc1f77308"></a>
-### PatchMarginBottom
+### `PatchMarginBottom`
 
 Kind: `property`
 
@@ -271,7 +271,7 @@ Zero initially; contributes to the corresponding intrinsic minimum-size sum.
 - `T:System.ObjectDisposedException`: The panel is disposed.
 
 <a id="member-b5a5a1bbdf01"></a>
-### PatchMarginLeft
+### `PatchMarginLeft`
 
 Kind: `property`
 
@@ -293,7 +293,7 @@ Zero initially; contributes to the corresponding intrinsic minimum-size sum.
 - `T:System.ObjectDisposedException`: The panel is disposed.
 
 <a id="member-7be99abb402f"></a>
-### PatchMarginRight
+### `PatchMarginRight`
 
 Kind: `property`
 
@@ -315,7 +315,7 @@ Zero initially; contributes to the corresponding intrinsic minimum-size sum.
 - `T:System.ObjectDisposedException`: The panel is disposed.
 
 <a id="member-3e6713f0fc8f"></a>
-### PatchMarginTop
+### `PatchMarginTop`
 
 Kind: `property`
 
@@ -337,7 +337,7 @@ Zero initially; contributes to the corresponding intrinsic minimum-size sum.
 - `T:System.ObjectDisposedException`: The panel is disposed.
 
 <a id="member-5f275949f1f4"></a>
-### RegionRect
+### `RegionRect`
 
 Kind: `property`
 
@@ -360,7 +360,7 @@ default initially.
 - `T:System.ArgumentException`: The rectangle or endpoint is nonfinite.
 
 <a id="member-458cbe4141fe"></a>
-### Texture
+### `Texture`
 
 Kind: `property`
 

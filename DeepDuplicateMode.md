@@ -34,7 +34,7 @@ public enum Electron2D.DeepDuplicateMode
 ## Member Details
 
 <a id="member-29f7c9fde545"></a>
-### All
+### `All`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.DeepDuplicateMode All = 2
 Duplicates every nested resource, including resources with external paths.
 
 <a id="member-2c01ba2d115b"></a>
-### Internal
+### `Internal`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.DeepDuplicateMode Internal = 1
 Duplicates only nested resources that are embedded or do not have an external path.
 
 <a id="member-71bb1a0997a1"></a>
-### None
+### `None`
 
 Kind: `enumValue`
 

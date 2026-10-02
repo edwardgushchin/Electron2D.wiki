@@ -38,7 +38,7 @@ public sealed class Electron2D.CircleShape
 ## Member Details
 
 <a id="member-3743939b3ee7"></a>
-### .ctor
+### `CircleShape()`
 
 Kind: `constructor`
 
@@ -51,7 +51,7 @@ public CircleShape()
 Creates a circle with the default ten-unit radius.
 
 <a id="member-70b2c5012903"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -60,7 +60,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-acf3a7c8a403"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -69,7 +69,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-f09c19a0144e"></a>
-### GetRect
+### `GetRect()`
 
 Kind: `method`
 
@@ -78,7 +78,7 @@ public override Electron2D.Rect2 GetRect()
 ```
 
 <a id="member-297d817676b7"></a>
-### Radius
+### `Radius`
 
 Kind: `property`
 

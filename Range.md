@@ -57,7 +57,7 @@ Bounds, value, step, page and allow/exponential policies can be shared. Rounded 
 ## Member Details
 
 <a id="member-ceccd3378c93"></a>
-### .ctor
+### `Range()`
 
 Kind: `constructor`
 
@@ -70,7 +70,7 @@ protected Range()
 Initializes a detached range with min zero, max 100, step 0.01 and vertical ShrinkBegin.
 
 <a id="member-a5debc79e498"></a>
-### Changed
+### `Changed`
 
 Kind: `event`
 
@@ -83,7 +83,7 @@ public event System.Action Changed
 Occurs after min/max/page/step configuration changes, following any value clamp notification.
 
 <a id="member-7394872ccff2"></a>
-### ValueChanged
+### `ValueChanged`
 
 Kind: `event`
 
@@ -100,7 +100,7 @@ Occurs after a changed shared value, following the typed value hook.
 Explicit sharing and interaction notifications can also emit when the stored value is unchanged.
 
 <a id="member-24d03fa3f088"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -109,7 +109,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-3e05d1204f60"></a>
-### GetConfigurationWarnings
+### `GetConfigurationWarnings()`
 
 Kind: `method`
 
@@ -118,7 +118,7 @@ public override System.String[] GetConfigurationWarnings()
 ```
 
 <a id="member-b53a34008b47"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -127,7 +127,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-4f031b9789e2"></a>
-### OnValueChanged
+### `OnValueChanged(System.Double)`
 
 Kind: `method`
 
@@ -148,7 +148,7 @@ Override for a concrete value consumer; the state has committed before this hook
 - `newValue`: The current shared value at delivery time.
 
 <a id="member-247486b708e6"></a>
-### SetValueNoSignal
+### `SetValueNoSignal(System.Double)`
 
 Kind: `method`
 
@@ -174,7 +174,7 @@ The protected value hook still executes for attached owners.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-648035ff3602"></a>
-### Share
+### `Share(Electron2D.Range)`
 
 Kind: `method`
 
@@ -200,7 +200,7 @@ Rounded remains local. Explicit target Changed and ValueChanged run even while d
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-9439e9bbfe1f"></a>
-### Unshare
+### `Unshare()`
 
 Kind: `method`
 
@@ -218,7 +218,7 @@ Detaches this control into an independent copy of its shared configuration witho
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-6dcbf3b2cd87"></a>
-### AllowGreater
+### `AllowGreater`
 
 Kind: `property`
 
@@ -240,7 +240,7 @@ False initially; assignment does not resnap the existing value or emit Changed.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-e3dbad633cc0"></a>
-### AllowLesser
+### `AllowLesser`
 
 Kind: `property`
 
@@ -262,7 +262,7 @@ False initially; assignment does not resnap the existing value or emit Changed.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-1a887060d358"></a>
-### ExpEdit
+### `ExpEdit`
 
 Kind: `property`
 
@@ -284,7 +284,7 @@ False initially; assignment does not resnap the existing value or emit Changed.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-ae4315076c14"></a>
-### MaxValue
+### `MaxValue`
 
 Kind: `property`
 
@@ -307,7 +307,7 @@ Gets or sets the finite shared MaxValue configuration.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-7927e1fc6704"></a>
-### MinValue
+### `MinValue`
 
 Kind: `property`
 
@@ -330,7 +330,7 @@ Gets or sets the finite shared MinValue configuration.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-43cecdbf3d7a"></a>
-### Page
+### `Page`
 
 Kind: `property`
 
@@ -353,7 +353,7 @@ Gets or sets the finite shared Page configuration.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-1c3b383e053a"></a>
-### Ratio
+### `Ratio`
 
 Kind: `property`
 
@@ -375,7 +375,7 @@ Equal/approximately equal bounds return one. Exponential mode applies only for n
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-bf434d638bcf"></a>
-### Rounded
+### `Rounded`
 
 Kind: `property`
 
@@ -397,7 +397,7 @@ False initially; assignment does not resnap the existing value or emit Changed.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-5cb5011cccfa"></a>
-### Step
+### `Step`
 
 Kind: `property`
 
@@ -420,7 +420,7 @@ Gets or sets the finite shared Step configuration.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-09c07df9965d"></a>
-### Value
+### `Value`
 
 Kind: `property`
 

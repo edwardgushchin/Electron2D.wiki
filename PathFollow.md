@@ -48,7 +48,7 @@ Children inherit the sampled transform. No automatic clock advances Progress; us
 ## Member Details
 
 <a id="member-6bdcebc7fb8b"></a>
-### .ctor
+### `PathFollow()`
 
 Kind: `constructor`
 
@@ -61,7 +61,7 @@ public PathFollow()
 Creates a detached follower at zero progress/offset with rotation, cubic interpolation and looping enabled.
 
 <a id="member-9e2ca439347a"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -70,7 +70,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-b71d8541fd4e"></a>
-### GetConfigurationWarnings
+### `GetConfigurationWarnings()`
 
 Kind: `method`
 
@@ -83,7 +83,7 @@ public override System.String[] GetConfigurationWarnings()
 Appends a warning when visible in a tree without a direct Path parent. Hidden or detached followers add no warning. A missing or zero-length curve is valid and adds no warning.
 
 <a id="member-cd365a2ecc3d"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -96,7 +96,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 Stores progress, offsets and policies; ProgressRatio is tooling-only and derived on attachment.
 
 <a id="member-d2d2b92cdabc"></a>
-### CubicInterp
+### `CubicInterp`
 
 Kind: `property`
 
@@ -122,7 +122,7 @@ True initially.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-8f582a6beb80"></a>
-### HOffset
+### `HOffset`
 
 Kind: `property`
 
@@ -150,7 +150,7 @@ Zero initially, in finite local units.
 - `T:System.Exception`: A transform callback fails after assignment.
 
 <a id="member-d6bb2f0cb749"></a>
-### Loop
+### `Loop`
 
 Kind: `property`
 
@@ -176,7 +176,7 @@ True initially.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-4981054df442"></a>
-### Progress
+### `Progress`
 
 Kind: `property`
 
@@ -204,7 +204,7 @@ Zero initially; any finite value can be assigned.
 - `T:System.Exception`: A transform callback fails after stored progress has changed.
 
 <a id="member-160551bf8932"></a>
-### ProgressRatio
+### `ProgressRatio`
 
 Kind: `property`
 
@@ -232,7 +232,7 @@ Zero when unbound, missing a curve or its length is zero; otherwise Progress div
 - `T:System.Exception`: A transform callback fails after progress has changed.
 
 <a id="member-f4ac7a07fc2a"></a>
-### Rotates
+### `Rotates`
 
 Kind: `property`
 
@@ -259,7 +259,7 @@ True initially.
 - `T:System.Exception`: A transform callback fails after assignment.
 
 <a id="member-e3c92a6ac910"></a>
-### VOffset
+### `VOffset`
 
 Kind: `property`
 

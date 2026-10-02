@@ -42,7 +42,7 @@ public sealed class Electron2D.PhysicsRayQueryParameters2D
 ## Member Details
 
 <a id="member-dadfc45d3401"></a>
-### .ctor
+### `PhysicsRayQueryParameters2D()`
 
 Kind: `constructor`
 
@@ -55,7 +55,7 @@ public PhysicsRayQueryParameters2D()
 Creates an empty ray with all collision layers enabled.
 
 <a id="member-00bacb762ffc"></a>
-### Create
+### `Create(Electron2D.Vector2, Electron2D.Vector2, System.UInt32, Electron2D.RID[])`
 
 Kind: `method`
 
@@ -79,7 +79,7 @@ A caller-owned parameter object.
 - `exclude`: Collider RIDs to skip; null means empty.
 
 <a id="member-af88cf755eb2"></a>
-### CollideWithAreas
+### `CollideWithAreas`
 
 Kind: `property`
 
@@ -96,7 +96,7 @@ Gets or sets whether Area sensors are eligible.
 False by default.
 
 <a id="member-493623a04908"></a>
-### CollideWithBodies
+### `CollideWithBodies`
 
 Kind: `property`
 
@@ -113,7 +113,7 @@ Gets or sets whether physics bodies are eligible.
 True by default.
 
 <a id="member-1d8b35468969"></a>
-### CollisionMask
+### `CollisionMask`
 
 Kind: `property`
 
@@ -130,7 +130,7 @@ Gets or sets accepted collision-layer bits.
 All 32 layers by default.
 
 <a id="member-886f00bf5f27"></a>
-### Exclude
+### `Exclude`
 
 Kind: `property`
 
@@ -151,7 +151,7 @@ Empty by default.
 - `T:System.ArgumentNullException`: The assigned array is null.
 
 <a id="member-682729ec3665"></a>
-### From
+### `From`
 
 Kind: `property`
 
@@ -172,7 +172,7 @@ Zero by default.
 - `T:System.ArgumentOutOfRangeException`: A component is nonfinite.
 
 <a id="member-b440fa640c9c"></a>
-### HitFromInside
+### `HitFromInside`
 
 Kind: `property`
 
@@ -189,7 +189,7 @@ Gets or sets whether a filled shape containing the origin produces a zero-normal
 False by default.
 
 <a id="member-8d7f804e480b"></a>
-### To
+### `To`
 
 Kind: `property`
 

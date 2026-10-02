@@ -44,7 +44,7 @@ public abstract class Electron2D.PhysicsBody
 ## Member Details
 
 <a id="member-a40a6888d0fb"></a>
-### .ctor
+### `PhysicsBody()`
 
 Kind: `constructor`
 
@@ -57,7 +57,7 @@ protected PhysicsBody()
 Creates a detached body with no collision shapes.
 
 <a id="member-22a59124aef6"></a>
-### AddCollisionExceptionWith
+### `AddCollisionExceptionWith(Electron2D.PhysicsBody)`
 
 Kind: `method`
 
@@ -78,7 +78,7 @@ Adds another physics body to this body's collision-exception list.
 - `T:System.ArgumentNullException`: The body is null.
 
 <a id="member-4b72e0c7a949"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -87,7 +87,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-88f93dba8521"></a>
-### GetCollisionExceptions
+### `GetCollisionExceptions()`
 
 Kind: `method`
 
@@ -108,7 +108,7 @@ A caller-owned array with explicit entries first, then active joint targets; ser
 - `T:System.InvalidOperationException`: An attached body is read off its scene owner thread.
 
 <a id="member-8b67b10ee3da"></a>
-### GetGravity
+### `GetGravity()`
 
 Kind: `method`
 
@@ -130,7 +130,7 @@ Zero for detached bodies and StaticBody; RigidBody and CharacterBody report reso
 - `T:System.ObjectDisposedException`: The body has been disposed.
 
 <a id="member-9b24d5d36665"></a>
-### MoveAndCollide
+### `MoveAndCollide(Electron2D.Vector2, System.Boolean, System.Single, System.Boolean)`
 
 Kind: `method`
 
@@ -154,7 +154,7 @@ A caller-owned collision snapshot, or null when motion is unobstructed.
 - `recoveryAsCollision`: Whether initial depenetration can produce a collision result.
 
 <a id="member-3969c15e6322"></a>
-### OnEnterTree
+### `OnEnterTree()`
 
 Kind: `method`
 
@@ -163,7 +163,7 @@ protected override System.Void OnEnterTree()
 ```
 
 <a id="member-278dba9376d6"></a>
-### OnExitTree
+### `OnExitTree()`
 
 Kind: `method`
 
@@ -172,7 +172,7 @@ protected override System.Void OnExitTree()
 ```
 
 <a id="member-18e7c252041b"></a>
-### RemoveCollisionExceptionWith
+### `RemoveCollisionExceptionWith(Electron2D.PhysicsBody)`
 
 Kind: `method`
 
@@ -193,7 +193,7 @@ Removes another body from this body's collision-exception list.
 - `T:System.ArgumentNullException`: The body is null.
 
 <a id="member-8656f9484208"></a>
-### TestMove
+### `TestMove(Electron2D.Transform, Electron2D.Vector2, Electron2D.KinematicCollision2D, System.Single, System.Boolean)`
 
 Kind: `method`
 
@@ -218,7 +218,7 @@ Whether motion or requested recovery reaches a body contact.
 - `recoveryAsCollision`: Whether initial depenetration counts as a collision.
 
 <a id="member-bcde41348a6f"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 

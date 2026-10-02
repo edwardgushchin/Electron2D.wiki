@@ -58,7 +58,7 @@ A caller-created event may supply logical, physical, label, and Unicode data. Th
 ## Member Details
 
 <a id="member-7caaddc6e914"></a>
-### .ctor
+### `InputEventKey()`
 
 Kind: `constructor`
 
@@ -67,7 +67,7 @@ public InputEventKey()
 ```
 
 <a id="member-49fe88ab781a"></a>
-### AsText
+### `AsText()`
 
 Kind: `method`
 
@@ -92,7 +92,7 @@ The key name with modifiers and applicable physical/Unicode origin marker.
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-7ac9bc900c92"></a>
-### AsTextKeyLabel
+### `AsTextKeyLabel()`
 
 Kind: `method`
 
@@ -113,7 +113,7 @@ The current key-label name with modifiers, or a localized parenthesized unset la
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-36fd755b33bc"></a>
-### AsTextKeycode
+### `AsTextKeycode()`
 
 Kind: `method`
 
@@ -134,7 +134,7 @@ The registered key name with modifiers, or a localized parenthesized unset label
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-00dcc8d5858e"></a>
-### AsTextLocation
+### `AsTextLocation()`
 
 Kind: `method`
 
@@ -155,7 +155,7 @@ Returns the key-location description.
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-8d0481320090"></a>
-### AsTextPhysicalKeycode
+### `AsTextPhysicalKeycode()`
 
 Kind: `method`
 
@@ -176,7 +176,7 @@ The registered physical key name with modifiers, or a localized parenthesized un
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-07fe7f7ae97a"></a>
-### CopyEventStateTo
+### `CopyEventStateTo(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -185,7 +185,7 @@ protected override System.Void CopyEventStateTo(Electron2D.InputEvent target)
 ```
 
 <a id="member-63349c251156"></a>
-### CreateEventInstance
+### `CreateEventInstance()`
 
 Kind: `method`
 
@@ -194,7 +194,7 @@ protected override Electron2D.InputEvent CreateEventInstance()
 ```
 
 <a id="member-9da8595f49a7"></a>
-### GetKeyLabelWithModifiers
+### `GetKeyLabelWithModifiers()`
 
 Kind: `method`
 
@@ -215,7 +215,7 @@ The numeric union of Electron2D.InputEventKey.KeyLabel and Electron2D.InputEvent
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-fd9d3f8f1707"></a>
-### GetKeycodeWithModifiers
+### `GetKeycodeWithModifiers()`
 
 Kind: `method`
 
@@ -236,7 +236,7 @@ The numeric union of Electron2D.InputEventKey.Keycode and Electron2D.InputEventW
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-c8d53bc249d5"></a>
-### GetPhysicalKeycodeWithModifiers
+### `GetPhysicalKeycodeWithModifiers()`
 
 Kind: `method`
 
@@ -257,7 +257,7 @@ The numeric union of Electron2D.InputEventKey.PhysicalKeycode and Electron2D.Inp
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-ea8e8d926850"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -266,7 +266,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-dac3cf0d0aae"></a>
-### IsEcho
+### `IsEcho()`
 
 Kind: `method`
 
@@ -275,7 +275,7 @@ public override System.Boolean IsEcho()
 ```
 
 <a id="member-52828248a958"></a>
-### IsMatch
+### `IsMatch(Electron2D.InputEvent, System.Boolean)`
 
 Kind: `method`
 
@@ -284,7 +284,7 @@ public override System.Boolean IsMatch(Electron2D.InputEvent event, System.Boole
 ```
 
 <a id="member-fada0e2fe8b1"></a>
-### Echo
+### `Echo`
 
 Kind: `property`
 
@@ -298,7 +298,7 @@ Gets or sets whether this is a repeated press for a key that was already held.
 
 #### Value
 
-by default.
+false by default.
 
 #### Exceptions
 
@@ -306,7 +306,7 @@ by default.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-ba960247fe70"></a>
-### KeyLabel
+### `KeyLabel`
 
 Kind: `property`
 
@@ -328,7 +328,7 @@ A key identifier or Unicode-compatible printable character; Electron2D.Key.None 
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-9b0fe83ba7f0"></a>
-### Keycode
+### `Keycode`
 
 Kind: `property`
 
@@ -350,7 +350,7 @@ A special-key identifier or Unicode-compatible printable key; Electron2D.Key.Non
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-35babe06a648"></a>
-### Location
+### `Location`
 
 Kind: `property`
 
@@ -373,7 +373,7 @@ Electron2D.KeyLocation.Unspecified by default.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-6965986117be"></a>
-### PhysicalKeycode
+### `PhysicalKeycode`
 
 Kind: `property`
 
@@ -395,7 +395,7 @@ A location-oriented key code; Electron2D.Key.None when absent.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-3cda212322a1"></a>
-### Pressed
+### `Pressed`
 
 Kind: `property`
 
@@ -409,7 +409,7 @@ Gets or sets whether the key is pressed.
 
 #### Value
 
-for a release; for a press.
+false for a release; true for a press.
 
 #### Exceptions
 
@@ -417,7 +417,7 @@ for a release; for a press.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-3661c7936ff5"></a>
-### Unicode
+### `Unicode`
 
 Kind: `property`
 

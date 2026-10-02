@@ -33,7 +33,7 @@ public enum Electron2D.TimerProcessCallback
 ## Member Details
 
 <a id="member-af229081d5eb"></a>
-### Idle
+### `Idle`
 
 Kind: `enumValue`
 
@@ -46,7 +46,7 @@ public const Electron2D.TimerProcessCallback Idle = 1
 Advances the timer during variable-step process frames.
 
 <a id="member-10d9698b316f"></a>
-### Physics
+### `Physics`
 
 Kind: `enumValue`
 

@@ -80,7 +80,7 @@ Attach it to a SceneTree and add one or more direct CollisionShape children. The
 ## Member Details
 
 <a id="member-f291d3e176fb"></a>
-### .ctor
+### `RigidBody()`
 
 Kind: `constructor`
 
@@ -93,7 +93,7 @@ public RigidBody()
 Creates a detached dynamic body with one-unit mass and ordinary gravity.
 
 <a id="member-bd51ec8cee9f"></a>
-### BodyEntered
+### `BodyEntered`
 
 Kind: `event`
 
@@ -106,7 +106,7 @@ public event System.Action<Electron2D.Node> BodyEntered
 Occurs when a physics body begins contributing a reported contact.
 
 <a id="member-412995f97b71"></a>
-### BodyExited
+### `BodyExited`
 
 Kind: `event`
 
@@ -119,7 +119,7 @@ public event System.Action<Electron2D.Node> BodyExited
 Occurs when a physics body stops contributing reported contacts.
 
 <a id="member-aee52190978a"></a>
-### BodyShapeEntered
+### `BodyShapeEntered`
 
 Kind: `event`
 
@@ -136,7 +136,7 @@ Occurs when a retained logical body-shape pair starts contributing monitored con
 Arguments are collider RID, scene Node, collider global logical shape index and this body's global index. Requires ContactMonitor and a positive reported-contact cap. Compound fixtures are deduplicated by logical pair.
 
 <a id="member-81c8b58a3cba"></a>
-### BodyShapeExited
+### `BodyShapeExited`
 
 Kind: `event`
 
@@ -153,7 +153,7 @@ Occurs when a retained logical body-shape pair stops contributing monitored cont
 The sampled indices and departed RID are preserved; object exit precedes its last shape exit.
 
 <a id="member-7e4f0727acf3"></a>
-### SleepingStateChanged
+### `SleepingStateChanged`
 
 Kind: `event`
 
@@ -166,7 +166,7 @@ public event System.Action<Electron2D.RigidBody> SleepingStateChanged
 Occurs when the solver, rather than a direct property assignment, changes sleep state.
 
 <a id="member-8ff2b5befbb6"></a>
-### AddConstantCentralForce
+### `AddConstantCentralForce(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -187,7 +187,7 @@ Adds a persistent force at the center of mass without changing torque.
 - `T:System.ArgumentOutOfRangeException`: The force or resulting total is nonfinite.
 
 <a id="member-d6430b6d796a"></a>
-### AddConstantForce
+### `AddConstantForce(Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -213,7 +213,7 @@ The moment is accumulated when this method is called and persists until Electron
 - `T:System.ArgumentOutOfRangeException`: An input or resulting force/torque is nonfinite.
 
 <a id="member-e75b8994a7a3"></a>
-### AddConstantTorque
+### `AddConstantTorque(System.Single)`
 
 Kind: `method`
 
@@ -234,7 +234,7 @@ Adds a persistent finite torque without changing constant force.
 - `T:System.ArgumentOutOfRangeException`: The input or resulting total is nonfinite.
 
 <a id="member-ef21ec9d878a"></a>
-### ApplyCentralForce
+### `ApplyCentralForce(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -256,7 +256,7 @@ Applies a finite force at the center of mass during the current physics step.
 - `T:System.InvalidOperationException`: The body is detached from a scene tree.
 
 <a id="member-61c3505014f0"></a>
-### ApplyCentralImpulse
+### `ApplyCentralImpulse(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -278,7 +278,7 @@ Applies a finite instantaneous impulse at the center of mass.
 - `T:System.InvalidOperationException`: The body is detached from a scene tree.
 
 <a id="member-4dcaa899cfe6"></a>
-### ApplyForce
+### `ApplyForce(Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -301,7 +301,7 @@ Applies a force for the current physics step at a world-axis offset from the bod
 - `T:System.InvalidOperationException`: The body is detached from a scene tree.
 
 <a id="member-8ca8ba01413a"></a>
-### ApplyImpulse
+### `ApplyImpulse(Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -324,7 +324,7 @@ Applies a one-time impulse at a world-axis offset from the body origin.
 - `T:System.InvalidOperationException`: The body is detached from a scene tree.
 
 <a id="member-fba26fbe9401"></a>
-### ApplyTorque
+### `ApplyTorque(System.Single)`
 
 Kind: `method`
 
@@ -346,7 +346,7 @@ Applies a finite torque for the current physics step.
 - `T:System.InvalidOperationException`: The body is detached from a scene tree.
 
 <a id="member-d96937e726ee"></a>
-### ApplyTorqueImpulse
+### `ApplyTorqueImpulse(System.Single)`
 
 Kind: `method`
 
@@ -368,7 +368,7 @@ Applies a finite one-time angular impulse.
 - `T:System.InvalidOperationException`: The body is detached from a scene tree.
 
 <a id="member-183ee7c90dcf"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -377,7 +377,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-1f20ef14eb1f"></a>
-### GetCollidingBodies
+### `GetCollidingBodies()`
 
 Kind: `method`
 
@@ -398,7 +398,7 @@ Multiple shape pairs with the same body appear once. Attached access requires th
 A caller-owned array of spatial bodies; empty while monitoring is disabled.
 
 <a id="member-563c31854578"></a>
-### GetContactCount
+### `GetContactCount()`
 
 Kind: `method`
 
@@ -419,7 +419,7 @@ The count is independent of Electron2D.RigidBody.ContactMonitor. Attached access
 Zero when Electron2D.RigidBody.MaxContactsReported is zero or the body is detached.
 
 <a id="member-6b7f81daa25c"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -428,7 +428,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-67d47e586cff"></a>
-### IntegrateForces
+### `IntegrateForces(Electron2D.PhysicsDirectBodyState)`
 
 Kind: `method`
 
@@ -449,7 +449,7 @@ The scene pose is synchronized before and after this hook. It runs for ordinary 
 - `state`: An owner-thread view of this attachment and its solved contacts.
 
 <a id="member-fa954bf9fa75"></a>
-### SetAxisVelocity
+### `SetAxisVelocity(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -474,7 +474,7 @@ A zero vector leaves the velocity unchanged.
 - `T:System.ArgumentOutOfRangeException`: An input or resulting velocity is nonfinite.
 
 <a id="member-af0b539f813c"></a>
-### AngularDamp
+### `AngularDamp`
 
 Kind: `property`
 
@@ -495,7 +495,7 @@ Zero by default.
 - `T:System.ArgumentOutOfRangeException`: The assigned value is nonfinite.
 
 <a id="member-62c1f85dbd57"></a>
-### AngularDampMode
+### `AngularDampMode`
 
 Kind: `property`
 
@@ -516,7 +516,7 @@ Electron2D.RigidBody.DampMode.Combine by default.
 - `T:System.ArgumentOutOfRangeException`: The assigned mode is undefined.
 
 <a id="member-7aef2bf34bee"></a>
-### AngularVelocity
+### `AngularVelocity`
 
 Kind: `property`
 
@@ -541,7 +541,7 @@ Zero by default.
 - `T:System.ArgumentOutOfRangeException`: The assigned value is nonfinite.
 
 <a id="member-d501d78a52b7"></a>
-### CanSleep
+### `CanSleep`
 
 Kind: `property`
 
@@ -558,7 +558,7 @@ Gets or sets whether an idle body may sleep.
 True by default.
 
 <a id="member-d2fd12faf82f"></a>
-### CenterOfMass
+### `CenterOfMass`
 
 Kind: `property`
 
@@ -580,7 +580,7 @@ Zero by default. Automatic geometry calculations do not replace this stored valu
 - `T:System.ArgumentOutOfRangeException`: The vector or resulting mass geometry exceeds the finite solver range.
 
 <a id="member-288293a51af2"></a>
-### CenterOfMassMode
+### `CenterOfMassMode`
 
 Kind: `property`
 
@@ -606,7 +606,7 @@ Electron2D.RigidCenterOfMassMode.Auto by default.
 - `T:System.Exception`: A property-list subscriber throws after the profile is committed.
 
 <a id="member-16de735b2c98"></a>
-### ConstantForce
+### `ConstantForce`
 
 Kind: `property`
 
@@ -627,7 +627,7 @@ Zero by default; the value persists until replaced or cleared.
 - `T:System.ArgumentOutOfRangeException`: A component is nonfinite.
 
 <a id="member-5a1e9826168f"></a>
-### ConstantTorque
+### `ConstantTorque`
 
 Kind: `property`
 
@@ -648,7 +648,7 @@ Zero by default; the value persists until replaced or cleared.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite.
 
 <a id="member-eda20831681b"></a>
-### ContactMonitor
+### `ContactMonitor`
 
 Kind: `property`
 
@@ -673,7 +673,7 @@ False by default; reporting also requires Electron2D.RigidBody.MaxContactsReport
 - `T:System.InvalidOperationException`: The monitor is disabled from inside its contact callback.
 
 <a id="member-111a35dea0a5"></a>
-### CustomIntegrator
+### `CustomIntegrator`
 
 Kind: `property`
 
@@ -694,7 +694,7 @@ Use the post-solver integration hook to implement custom velocity changes. The f
 False by default. Impulses, motion and solver contacts remain active when true.
 
 <a id="member-4ec93635aae7"></a>
-### Freeze
+### `Freeze`
 
 Kind: `property`
 
@@ -715,7 +715,7 @@ The configured freeze flag is independent of the inherited disable policy. Attac
 False by default.
 
 <a id="member-96c05036e457"></a>
-### FreezeMode
+### `FreezeMode`
 
 Kind: `property`
 
@@ -742,7 +742,7 @@ Electron2D.RigidFreezeMode.Static by default. The value has no effect while Free
 - `T:System.ObjectDisposedException`: The body is disposed.
 
 <a id="member-3167805933d5"></a>
-### GravityScale
+### `GravityScale`
 
 Kind: `property`
 
@@ -767,7 +767,7 @@ One by default.
 - `T:System.ArgumentOutOfRangeException`: The assigned value is nonfinite.
 
 <a id="member-a707895a06c3"></a>
-### Inertia
+### `Inertia`
 
 Kind: `property`
 
@@ -788,7 +788,7 @@ Zero by default, selecting geometry-derived inertia without changing this stored
 - `T:System.ArgumentOutOfRangeException`: The value is negative, nonfinite or outside the solver range.
 
 <a id="member-76efbff29c3d"></a>
-### LinearDamp
+### `LinearDamp`
 
 Kind: `property`
 
@@ -809,7 +809,7 @@ Zero by default.
 - `T:System.ArgumentOutOfRangeException`: The assigned value is nonfinite.
 
 <a id="member-d4ee4e63fee2"></a>
-### LinearDampMode
+### `LinearDampMode`
 
 Kind: `property`
 
@@ -830,7 +830,7 @@ Electron2D.RigidBody.DampMode.Combine by default.
 - `T:System.ArgumentOutOfRangeException`: The assigned mode is undefined.
 
 <a id="member-6d0cb0095829"></a>
-### LinearVelocity
+### `LinearVelocity`
 
 Kind: `property`
 
@@ -855,7 +855,7 @@ Zero by default.
 - `T:System.ArgumentOutOfRangeException`: A component is nonfinite.
 
 <a id="member-83daf061dc85"></a>
-### LockRotation
+### `LockRotation`
 
 Kind: `property`
 
@@ -872,7 +872,7 @@ Gets or sets whether the solver prevents rotation.
 False by default.
 
 <a id="member-ac9f109230f6"></a>
-### Mass
+### `Mass`
 
 Kind: `property`
 
@@ -893,7 +893,7 @@ One by default. Automatic inertia scales with mass; an explicit Inertia override
 - `T:System.ArgumentOutOfRangeException`: The mass is not positive and finite, is below the solver range, or its shape inertia would overflow or underflow the solver range.
 
 <a id="member-7dec539b1c49"></a>
-### MaxContactsReported
+### `MaxContactsReported`
 
 Kind: `property`
 
@@ -918,7 +918,7 @@ Zero by default, which disables contact-point reporting and contact entry/exit.
 - `T:System.ArgumentOutOfRangeException`: The assigned count is negative.
 
 <a id="member-a48f48fa3983"></a>
-### PhysicsMaterialOverride
+### `PhysicsMaterialOverride`
 
 Kind: `property`
 
@@ -943,7 +943,7 @@ Null by default, which uses friction one and bounce zero.
 - `T:System.ObjectDisposedException`: The assigned material or body has been disposed.
 
 <a id="member-1584176f45e6"></a>
-### Sleeping
+### `Sleeping`
 
 Kind: `property`
 

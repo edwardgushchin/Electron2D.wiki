@@ -35,7 +35,7 @@ public enum Electron2D.Side
 ## Member Details
 
 <a id="member-690f68239d25"></a>
-### Bottom
+### `Bottom`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.Side Bottom = 3
 The bottom side.
 
 <a id="member-606ea6248a05"></a>
-### Left
+### `Left`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.Side Left = 0
 The left side.
 
 <a id="member-24065a576c5f"></a>
-### Right
+### `Right`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.Side Right = 2
 The right side.
 
 <a id="member-e69d0300d79e"></a>
-### Top
+### `Top`
 
 Kind: `enumValue`
 

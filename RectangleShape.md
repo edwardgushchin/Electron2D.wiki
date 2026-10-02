@@ -38,7 +38,7 @@ public sealed class Electron2D.RectangleShape
 ## Member Details
 
 <a id="member-9dbbb7c4e40f"></a>
-### .ctor
+### `RectangleShape()`
 
 Kind: `constructor`
 
@@ -51,7 +51,7 @@ public RectangleShape()
 Creates a rectangle with the default twenty-unit dimensions.
 
 <a id="member-c120bdecfbae"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -60,7 +60,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-0247cb7fdf8e"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -69,7 +69,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-c81ef0b97c7a"></a>
-### GetRect
+### `GetRect()`
 
 Kind: `method`
 
@@ -78,7 +78,7 @@ public override Electron2D.Rect2 GetRect()
 ```
 
 <a id="member-acac5d681ac8"></a>
-### Size
+### `Size`
 
 Kind: `property`
 

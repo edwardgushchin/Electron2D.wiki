@@ -49,7 +49,7 @@ Patterns use the .NET regular-expression dialect. Matches retain their own resul
 ## Member Details
 
 <a id="member-a1721af7e795"></a>
-### .ctor
+### `RegEx()`
 
 Kind: `constructor`
 
@@ -62,7 +62,7 @@ public RegEx()
 Creates an uncompiled regular expression.
 
 <a id="member-9b9840c6bafc"></a>
-### .ctor
+### `RegEx(System.String)`
 
 Kind: `constructor`
 
@@ -83,7 +83,7 @@ Creates and compiles a regular expression.
 - `T:System.ArgumentException`: The pattern is invalid.
 
 <a id="member-2d8be3df7f8f"></a>
-### Clear
+### `Clear()`
 
 Kind: `method`
 
@@ -100,7 +100,7 @@ Removes the compiled pattern and resets its text.
 - `T:System.ObjectDisposedException`: The expression has been disposed.
 
 <a id="member-16b55475d889"></a>
-### Compile
+### `Compile(System.String)`
 
 Kind: `method`
 
@@ -123,7 +123,7 @@ Compiles a pattern, replacing any previous pattern even when compilation fails.
 - `T:System.ObjectDisposedException`: The expression has been disposed.
 
 <a id="member-90c3e77a961f"></a>
-### CreateFromString
+### `CreateFromString(System.String)`
 
 Kind: `method`
 
@@ -149,7 +149,7 @@ A compiled expression owned by the caller.
 - `T:System.ArgumentException`: The pattern is invalid.
 
 <a id="member-97b7b28ecbd8"></a>
-### GetNames
+### `GetNames()`
 
 Kind: `method`
 
@@ -170,7 +170,7 @@ A fresh array, or an empty array when uncompiled.
 - `T:System.ObjectDisposedException`: The expression has been disposed.
 
 <a id="member-7dcdb312e5e5"></a>
-### Search
+### `Search(System.String, System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -201,7 +201,7 @@ A match owned by the caller, or null when none exists.
 - `T:System.ObjectDisposedException`: The expression has been disposed.
 
 <a id="member-300e42441826"></a>
-### SearchAll
+### `SearchAll(System.String, System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -232,7 +232,7 @@ New match objects in source order.
 - `T:System.ObjectDisposedException`: The expression has been disposed.
 
 <a id="member-2404f148eeab"></a>
-### Sub
+### `Sub(System.String, System.String, System.Boolean, System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -265,7 +265,7 @@ The replaced text.
 - `T:System.ObjectDisposedException`: The expression has been disposed.
 
 <a id="member-f379652ecef5"></a>
-### GroupCount
+### `GroupCount`
 
 Kind: `property`
 
@@ -286,7 +286,7 @@ Zero when uncompiled.
 - `T:System.ObjectDisposedException`: The expression has been disposed.
 
 <a id="member-e5ac75341449"></a>
-### IsValid
+### `IsValid`
 
 Kind: `property`
 
@@ -307,7 +307,7 @@ True after successful compilation and before Electron2D.RegEx.Clear.
 - `T:System.ObjectDisposedException`: The expression has been disposed.
 
 <a id="member-a0632aae6ac6"></a>
-### Pattern
+### `Pattern`
 
 Kind: `property`
 

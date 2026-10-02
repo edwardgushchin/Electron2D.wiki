@@ -43,7 +43,7 @@ The curve is null initially and is drawn only when SceneTree.DebugPathsHint is e
 ## Member Details
 
 <a id="member-4e357f330595"></a>
-### .ctor
+### `Path()`
 
 Kind: `constructor`
 
@@ -56,7 +56,7 @@ public Path()
 Creates a detached path with no curve.
 
 <a id="member-4020b0a0962a"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -65,7 +65,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-375256032c90"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -74,7 +74,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-6c1924e7cb21"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -87,7 +87,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 Appends the stored borrowed Curve resource; local-scene copying uses existing PackedScene rules.
 
 <a id="member-cef712c583ba"></a>
-### OnDraw
+### `OnDraw()`
 
 Kind: `method`
 
@@ -104,7 +104,7 @@ When DebugPathsHint is enabled, records one-pixel curve segments at approximatel
 - `T:System.InvalidOperationException`: The curve exceeds the diagnostic sampling budget or has invalid geometry.
 
 <a id="member-0be204cfc984"></a>
-### Curve
+### `Curve`
 
 Kind: `property`
 

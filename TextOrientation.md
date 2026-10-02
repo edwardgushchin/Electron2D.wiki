@@ -33,7 +33,7 @@ public enum Electron2D.TextOrientation
 ## Member Details
 
 <a id="member-f4b80d9c359e"></a>
-### Horizontal
+### `Horizontal`
 
 Kind: `enumValue`
 
@@ -46,7 +46,7 @@ public const Electron2D.TextOrientation Horizontal = 0
 Glyphs advance horizontally.
 
 <a id="member-14b58849c5cd"></a>
-### Vertical
+### `Vertical`
 
 Kind: `enumValue`
 

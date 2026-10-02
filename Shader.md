@@ -48,7 +48,7 @@ HLSL and GLSL source is compiled during import or build. Runtime loading checks 
 ## Member Details
 
 <a id="member-ee2ce4e4231d"></a>
-### .ctor
+### `Shader()`
 
 Kind: `constructor`
 
@@ -61,7 +61,7 @@ public Shader()
 Creates a canvas shader multiplying command texture samples by drawing color.
 
 <a id="member-1a7cdd18ac09"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -70,7 +70,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-85665974e904"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -79,7 +79,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-175577c9e833"></a>
-### CreateFromSPIRV
+### `CreateFromSPIRV(System.ReadOnlySpan<System.Byte>)`
 
 Kind: `method`
 
@@ -105,7 +105,7 @@ A shader owning an immutable copy of the validated bytecode.
 - `T:System.NotSupportedException`: The module uses unsupported stages, capabilities or interfaces.
 
 <a id="member-751cba850bab"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -114,7 +114,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-a1c79c739d7b"></a>
-### GetDefaultTextureParameter
+### `GetDefaultTextureParameter(System.String, System.Int32)`
 
 Kind: `method`
 
@@ -142,7 +142,7 @@ The assigned default, or null.
 - `T:System.ObjectDisposedException`: The shader is disposed.
 
 <a id="member-2ca6af636bee"></a>
-### GetMode
+### `GetMode()`
 
 Kind: `method`
 
@@ -163,7 +163,7 @@ Mode.CanvasItem.
 - `T:System.ObjectDisposedException`: The shader is disposed.
 
 <a id="member-30f955e407e9"></a>
-### GetSPIRV
+### `GetSPIRV()`
 
 Kind: `method`
 
@@ -184,7 +184,7 @@ The compiled shader payload, suitable for later binary loading.
 - `T:System.ObjectDisposedException`: The shader is disposed.
 
 <a id="member-f4649769371c"></a>
-### GetShaderUniformList
+### `GetShaderUniformList()`
 
 Kind: `method`
 
@@ -209,7 +209,7 @@ An immutable list with case-sensitive member names. Float4 values use Vector4 de
 - `T:System.ObjectDisposedException`: The shader is disposed.
 
 <a id="member-432f0e4c9bf0"></a>
-### SetDefaultTextureParameter
+### `SetDefaultTextureParameter(System.String, Electron2D.Texture, System.Int32)`
 
 Kind: `method`
 
@@ -238,7 +238,7 @@ A material override takes precedence. Changes emit Changed; texture ownership re
 - `T:System.ObjectDisposedException`: The shader or supplied texture is disposed.
 
 <a id="member-5489e05fc413"></a>
-### SetSPIRV
+### `SetSPIRV(System.ReadOnlySpan<System.Byte>)`
 
 Kind: `method`
 

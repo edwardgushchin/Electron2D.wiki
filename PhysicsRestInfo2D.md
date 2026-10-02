@@ -38,7 +38,7 @@ public struct Electron2D.PhysicsRestInfo2D
 ## Member Details
 
 <a id="member-fc9c53e65fe2"></a>
-### Collider
+### `Collider`
 
 Kind: `property`
 
@@ -55,7 +55,7 @@ Gets the live scene collider, or null for a server-only collider.
 A scene object when one exists.
 
 <a id="member-325f51e9ac7b"></a>
-### ColliderID
+### `ColliderID`
 
 Kind: `property`
 
@@ -72,7 +72,7 @@ Gets the scene object instance ID, or zero for a server-only collider.
 A managed instance ID or zero.
 
 <a id="member-c446e4ae7fb3"></a>
-### ColliderRID
+### `ColliderRID`
 
 Kind: `property`
 
@@ -89,7 +89,7 @@ Gets the stable RID of the intersecting collider.
 A nonempty server identity.
 
 <a id="member-0829d2713507"></a>
-### LinearVelocity
+### `LinearVelocity`
 
 Kind: `property`
 
@@ -106,7 +106,7 @@ Gets the collider velocity at Point in scene units per second.
 Zero for an Area sensor.
 
 <a id="member-107c8b924647"></a>
-### Normal
+### `Normal`
 
 Kind: `property`
 
@@ -123,7 +123,7 @@ Gets the contact normal pointing away from the collider.
 A global unit direction for a resolved contact.
 
 <a id="member-0ea24af191fa"></a>
-### Point
+### `Point`
 
 Kind: `property`
 
@@ -140,7 +140,7 @@ Gets the collider contact point in global scene units.
 The selected point on the intersecting shape.
 
 <a id="member-7e766536e535"></a>
-### ShapeIndex
+### `ShapeIndex`
 
 Kind: `property`
 

@@ -50,7 +50,7 @@ Construction is independent of an active renderer. GPU data is uploaded when fir
 ## Member Details
 
 <a id="member-385389e60a02"></a>
-### .ctor
+### `ImageTexture()`
 
 Kind: `constructor`
 
@@ -63,7 +63,7 @@ public ImageTexture()
 Creates an uninitialized texture with zero size and no image.
 
 <a id="member-8f6ecf9953ee"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -72,7 +72,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-0b4b9c159874"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -81,7 +81,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-57ae48591e9d"></a>
-### CreateFromImage
+### `CreateFromImage(Electron2D.Image)`
 
 Kind: `method`
 
@@ -108,7 +108,7 @@ An independent texture; the supplied image remains caller-owned.
 - `T:System.ObjectDisposedException`: The image is disposed.
 
 <a id="member-3503520b23ac"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -117,7 +117,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-3701fb732ab1"></a>
-### GetHeight
+### `GetHeight()`
 
 Kind: `method`
 
@@ -126,7 +126,7 @@ public override System.Int32 GetHeight()
 ```
 
 <a id="member-84849c6c4845"></a>
-### GetImage
+### `GetImage()`
 
 Kind: `method`
 
@@ -135,7 +135,7 @@ public override Electron2D.Image GetImage()
 ```
 
 <a id="member-4111d696009c"></a>
-### GetSize
+### `GetSize()`
 
 Kind: `method`
 
@@ -144,7 +144,7 @@ public override Electron2D.Vector2 GetSize()
 ```
 
 <a id="member-78fe0cb1cc1d"></a>
-### GetWidth
+### `GetWidth()`
 
 Kind: `method`
 
@@ -153,7 +153,7 @@ public override System.Int32 GetWidth()
 ```
 
 <a id="member-7421d92655e4"></a>
-### IsPixelOpaque
+### `IsPixelOpaque(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -162,7 +162,7 @@ public override System.Boolean IsPixelOpaque(System.Int32 x, System.Int32 y)
 ```
 
 <a id="member-41e7dd150e09"></a>
-### SetImage
+### `SetImage(Electron2D.Image)`
 
 Kind: `method`
 
@@ -189,7 +189,7 @@ Validation and copying precede mutation; failure preserves the previous texture.
 - `T:System.ObjectDisposedException`: The texture or image is disposed.
 
 <a id="member-afc891f9c5da"></a>
-### SetSizeOverride
+### `SetSizeOverride(Electron2D.Vector2i)`
 
 Kind: `method`
 
@@ -211,7 +211,7 @@ Changes the logical drawing size without reallocating or resampling pixel data.
 - `T:System.ObjectDisposedException`: The texture is disposed.
 
 <a id="member-782ff07d932b"></a>
-### Update
+### `Update(Electron2D.Image)`
 
 Kind: `method`
 

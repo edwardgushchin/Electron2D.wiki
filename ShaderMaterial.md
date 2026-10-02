@@ -49,7 +49,7 @@ A null shader uses normal color drawing. An assigned shader requires the GPU bac
 ## Member Details
 
 <a id="member-3fd76761e1db"></a>
-### .ctor
+### `ShaderMaterial()`
 
 Kind: `constructor`
 
@@ -62,7 +62,7 @@ public ShaderMaterial()
 Creates a material using ordinary canvas colors.
 
 <a id="member-d56948b12926"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -71,7 +71,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-c18dcffaa216"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -80,7 +80,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-dc4a7e2cf5fe"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -89,7 +89,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-85e6aee8bd14"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -98,7 +98,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-0d2f5bf4cdc2"></a>
-### GetShaderParameter
+### `GetShaderParameter(System.String)`
 
 Kind: `method`
 
@@ -125,7 +125,7 @@ The borrowed texture override, or null when the Shader default will be used.
 - `T:System.ObjectDisposedException`: The material or shader is disposed.
 
 <a id="member-08cc30ab39aa"></a>
-### GetShaderParameter
+### `GetShaderParameter(System.String)`
 
 Kind: `method`
 
@@ -134,7 +134,7 @@ public T GetShaderParameter<T>(System.String name)
 ```
 
 <a id="member-003e3fc63e57"></a>
-### GetShaderParameterArray
+### `GetShaderParameterArray(System.String)`
 
 Kind: `method`
 
@@ -143,7 +143,7 @@ public T[] GetShaderParameterArray<T>(System.String name)
 ```
 
 <a id="member-2e0ea9063992"></a>
-### SetShaderParameter
+### `SetShaderParameter(System.String, Electron2D.Texture)`
 
 Kind: `method`
 
@@ -171,7 +171,7 @@ An unbound parameter without a Shader default fails explicitly before drawing. T
 - `T:System.ObjectDisposedException`: The material, shader or supplied texture is disposed.
 
 <a id="member-a59723fdc4a3"></a>
-### SetShaderParameter
+### `SetShaderParameter(System.String, ReadOnlySpan<T>)`
 
 Kind: `method`
 
@@ -180,7 +180,7 @@ public System.Void SetShaderParameter<T>(System.String name, ReadOnlySpan<T> val
 ```
 
 <a id="member-9d0aaabfec81"></a>
-### SetShaderParameter
+### `SetShaderParameter(System.String, T)`
 
 Kind: `method`
 
@@ -189,7 +189,7 @@ public System.Void SetShaderParameter<T>(System.String name, T value)
 ```
 
 <a id="member-dc0ba82bdd00"></a>
-### Shader
+### `Shader`
 
 Kind: `property`
 

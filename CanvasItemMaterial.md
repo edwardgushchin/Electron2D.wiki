@@ -42,7 +42,7 @@ Nodes borrow this resource. The active mode is read each frame without re-record
 ## Member Details
 
 <a id="member-c4d88543b0cb"></a>
-### .ctor
+### `CanvasItemMaterial()`
 
 Kind: `constructor`
 
@@ -55,7 +55,7 @@ public CanvasItemMaterial()
 Creates a material with normal alpha blending.
 
 <a id="member-5b74b4e50ecc"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -64,7 +64,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-be14e1b898e4"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -73,7 +73,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-da1cfd500d09"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -82,7 +82,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-66548da22718"></a>
-### BlendMode
+### `BlendMode`
 
 Kind: `property`
 

@@ -55,7 +55,7 @@ A draft is invisible until SurfaceEnd succeeds. Completed surfaces use copied Ar
 ## Member Details
 
 <a id="member-ef6021faceaf"></a>
-### .ctor
+### `ImmediateMesh()`
 
 Kind: `constructor`
 
@@ -68,7 +68,7 @@ public ImmediateMesh()
 Creates an empty mesh without an active draft.
 
 <a id="member-c53a41dfa60e"></a>
-### ClearSurfaces
+### `ClearSurfaces()`
 
 Kind: `method`
 
@@ -89,7 +89,7 @@ Borrowed materials remain live. Retained drawing observes the emptied storage.
 - `T:System.ObjectDisposedException`: The mesh is disposed.
 
 <a id="member-1cecbe7d0575"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -98,7 +98,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-f9297d9d2fd8"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -107,7 +107,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-4bff013aa6a1"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -116,7 +116,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-3bde5ec9501d"></a>
-### OnGetSurfaceCount
+### `OnGetSurfaceCount()`
 
 Kind: `method`
 
@@ -125,7 +125,7 @@ protected override System.Int32 OnGetSurfaceCount()
 ```
 
 <a id="member-9bf67407a248"></a>
-### OnSurfaceGetArrayIndexLen
+### `OnSurfaceGetArrayIndexLen(System.Int32)`
 
 Kind: `method`
 
@@ -134,7 +134,7 @@ protected override System.Int32 OnSurfaceGetArrayIndexLen(System.Int32 surfaceIn
 ```
 
 <a id="member-9188aabf6813"></a>
-### OnSurfaceGetArrayLen
+### `OnSurfaceGetArrayLen(System.Int32)`
 
 Kind: `method`
 
@@ -143,7 +143,7 @@ protected override System.Int32 OnSurfaceGetArrayLen(System.Int32 surfaceIndex)
 ```
 
 <a id="member-d59e9dfa2798"></a>
-### OnSurfaceGetArrays
+### `OnSurfaceGetArrays(System.Int32)`
 
 Kind: `method`
 
@@ -152,7 +152,7 @@ protected override Electron2D.MeshSurfaceData OnSurfaceGetArrays(System.Int32 su
 ```
 
 <a id="member-e200d1781e47"></a>
-### OnSurfaceGetFormat
+### `OnSurfaceGetFormat(System.Int32)`
 
 Kind: `method`
 
@@ -161,7 +161,7 @@ protected override Electron2D.Mesh.ArrayFormat OnSurfaceGetFormat(System.Int32 s
 ```
 
 <a id="member-9e036e4ea5af"></a>
-### OnSurfaceGetMaterial
+### `OnSurfaceGetMaterial(System.Int32)`
 
 Kind: `method`
 
@@ -170,7 +170,7 @@ protected override Electron2D.Material OnSurfaceGetMaterial(System.Int32 surface
 ```
 
 <a id="member-c9435adbfad8"></a>
-### OnSurfaceGetPrimitiveType
+### `OnSurfaceGetPrimitiveType(System.Int32)`
 
 Kind: `method`
 
@@ -179,7 +179,7 @@ protected override Electron2D.Mesh.PrimitiveType OnSurfaceGetPrimitiveType(Syste
 ```
 
 <a id="member-cfa01aabb84e"></a>
-### OnSurfaceSetMaterial
+### `OnSurfaceSetMaterial(System.Int32, Electron2D.Material)`
 
 Kind: `method`
 
@@ -188,7 +188,7 @@ protected override System.Void OnSurfaceSetMaterial(System.Int32 surfaceIndex, E
 ```
 
 <a id="member-314240494a5e"></a>
-### SurfaceAddVertex2D
+### `SurfaceAddVertex2D(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -211,7 +211,7 @@ Appends a finite local vertex using the current color and primary UV.
 - `T:System.ObjectDisposedException`: The mesh is disposed.
 
 <a id="member-244093a30b9f"></a>
-### SurfaceBegin
+### `SurfaceBegin(Electron2D.Mesh.PrimitiveType, Electron2D.Material)`
 
 Kind: `method`
 
@@ -235,7 +235,7 @@ Begins an invisible surface using the selected topology and borrowed material.
 - `T:System.ObjectDisposedException`: The mesh or material is disposed.
 
 <a id="member-9a736d60b3c7"></a>
-### SurfaceEnd
+### `SurfaceEnd()`
 
 Kind: `method`
 
@@ -258,7 +258,7 @@ An empty or incomplete primitive rejects without losing the draft; append the mi
 - `T:System.ObjectDisposedException`: The mesh or draft material is disposed.
 
 <a id="member-b35b977a9981"></a>
-### SurfaceSetColor
+### `SurfaceSetColor(Electron2D.Color)`
 
 Kind: `method`
 
@@ -285,7 +285,7 @@ The first call also fills previously added vertices with this color. Later calls
 - `T:System.ObjectDisposedException`: The mesh is disposed.
 
 <a id="member-3597f81187ff"></a>
-### SurfaceSetUV
+### `SurfaceSetUV(Electron2D.Vector2)`
 
 Kind: `method`
 

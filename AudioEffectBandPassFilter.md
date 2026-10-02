@@ -35,7 +35,7 @@ public sealed class Electron2D.AudioEffectBandPassFilter
 ## Member Details
 
 <a id="member-cb38f0c51b36"></a>
-### .ctor
+### `AudioEffectBandPassFilter()`
 
 Kind: `constructor`
 
@@ -48,7 +48,7 @@ public AudioEffectBandPassFilter()
 Creates the default band-pass response.
 
 <a id="member-b3e4a64515ab"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 

@@ -121,7 +121,7 @@ The two owned bars are internal scene children. Item metadata uses typed generic
 ## Member Details
 
 <a id="member-b126810f0e3e"></a>
-### .ctor
+### `ItemList()`
 
 Kind: `constructor`
 
@@ -134,7 +134,7 @@ public ItemList()
 Creates a focused, clipped list with two owned internal scroll bars.
 
 <a id="member-57451dffad09"></a>
-### EmptyClicked
+### `EmptyClicked`
 
 Kind: `event`
 
@@ -147,7 +147,7 @@ public event System.Action<Electron2D.Vector2, Electron2D.MouseButton> EmptyClic
 Occurs when a pointer button is pressed outside every item.
 
 <a id="member-4f828af99b0e"></a>
-### ItemActivated
+### `ItemActivated`
 
 Kind: `event`
 
@@ -160,7 +160,7 @@ public event System.Action<System.Int32> ItemActivated
 Occurs when an item is activated by double-click or the accept action.
 
 <a id="member-010f3d99a4e3"></a>
-### ItemClicked
+### `ItemClicked`
 
 Kind: `event`
 
@@ -173,7 +173,7 @@ public event System.Action<System.Int32, Electron2D.Vector2, Electron2D.MouseBut
 Occurs when a pointer button is pressed over an enabled item.
 
 <a id="member-e6b3a90a2632"></a>
-### ItemSelected
+### `ItemSelected`
 
 Kind: `event`
 
@@ -186,7 +186,7 @@ public event System.Action<System.Int32> ItemSelected
 Occurs when GUI input selects an item in Single mode.
 
 <a id="member-2ee5beaa00ea"></a>
-### MultiSelected
+### `MultiSelected`
 
 Kind: `event`
 
@@ -199,7 +199,7 @@ public event System.Action<System.Int32, System.Boolean> MultiSelected
 Occurs when GUI input changes one item in Multi or Toggle mode.
 
 <a id="member-6fa178ac2436"></a>
-### AddIconItem
+### `AddIconItem(Electron2D.Texture, System.Boolean)`
 
 Kind: `method`
 
@@ -221,7 +221,7 @@ The added index.
 - `selectable`: Whether the item may be newly selected.
 
 <a id="member-413cbd25c0ed"></a>
-### AddItem
+### `AddItem(System.String, Electron2D.Texture, System.Boolean)`
 
 Kind: `method`
 
@@ -244,7 +244,7 @@ The added index.
 - `selectable`: Whether the item may be newly selected.
 
 <a id="member-4cf7c14bfbd3"></a>
-### CenterOnCurrent
+### `CenterOnCurrent(System.Boolean, System.Boolean)`
 
 Kind: `method`
 
@@ -266,7 +266,7 @@ Centers the current item along one or both active scroll axes.
 - `T:System.ArgumentException`: Both axis choices are false for an existing current item.
 
 <a id="member-0b1b480722a5"></a>
-### Clear
+### `Clear()`
 
 Kind: `method`
 
@@ -279,7 +279,7 @@ public System.Void Clear()
 Removes all entries without disposing borrowed resources.
 
 <a id="member-8a6b5569c8cb"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -288,7 +288,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-e2d168937746"></a>
-### Deselect
+### `Deselect(System.Int32)`
 
 Kind: `method`
 
@@ -305,7 +305,7 @@ Clears one item's selected state.
 - `index`: A valid zero-based item index.
 
 <a id="member-5f4550291495"></a>
-### DeselectAll
+### `DeselectAll()`
 
 Kind: `method`
 
@@ -318,7 +318,7 @@ public System.Void DeselectAll()
 Clears every selected item and the current navigation index.
 
 <a id="member-356b6d45beea"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -327,7 +327,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-08d55e52bad4"></a>
-### EnsureCurrentIsVisible
+### `EnsureCurrentIsVisible()`
 
 Kind: `method`
 
@@ -340,7 +340,7 @@ public System.Void EnsureCurrentIsVisible()
 Queues a scroll adjustment that reveals the current item on the next layout/draw pass.
 
 <a id="member-1907498ba4f8"></a>
-### FindMetadata
+### `FindMetadata(T)`
 
 Kind: `method`
 
@@ -349,7 +349,7 @@ public System.Int32 FindMetadata<T>(T value)
 ```
 
 <a id="member-c6fa5cf1853e"></a>
-### ForceUpdateListSize
+### `ForceUpdateListSize()`
 
 Kind: `method`
 
@@ -366,7 +366,7 @@ Synchronously refreshes item rectangles, measured minima and both scroll ranges.
 Normal changes queue redraw; use this before querying geometry immediately after a mutation.
 
 <a id="member-b83aafeb51da"></a>
-### GetHScrollBar
+### `GetHScrollBar()`
 
 Kind: `method`
 
@@ -383,7 +383,7 @@ Gets the owned horizontal bar.
 The live borrowed internal bar.
 
 <a id="member-e413872aa2c8"></a>
-### GetItemAtPosition
+### `GetItemAtPosition(Electron2D.Vector2, System.Boolean)`
 
 Kind: `method`
 
@@ -405,7 +405,7 @@ An item index, or minus one when none qualifies.
 - `exact`: Require containment rather than proximity.
 
 <a id="member-8b31304c8e42"></a>
-### GetItemAutoTranslateMode
+### `GetItemAutoTranslateMode(System.Int32)`
 
 Kind: `method`
 
@@ -426,7 +426,7 @@ Inherit initially.
 - `index`: A valid zero-based item index.
 
 <a id="member-53b423082f2f"></a>
-### GetItemCustomBGColor
+### `GetItemCustomBGColor(System.Int32)`
 
 Kind: `method`
 
@@ -447,7 +447,7 @@ Transparent initially.
 - `index`: A valid zero-based item index.
 
 <a id="member-87ce2f42979b"></a>
-### GetItemCustomFGColor
+### `GetItemCustomFGColor(System.Int32)`
 
 Kind: `method`
 
@@ -468,7 +468,7 @@ Transparent initially, selecting the theme color.
 - `index`: A valid zero-based item index.
 
 <a id="member-5ded2c304bf7"></a>
-### GetItemIcon
+### `GetItemIcon(System.Int32)`
 
 Kind: `method`
 
@@ -489,7 +489,7 @@ The icon, or null.
 - `index`: A valid zero-based item index.
 
 <a id="member-08ec63a840de"></a>
-### GetItemIconModulate
+### `GetItemIconModulate(System.Int32)`
 
 Kind: `method`
 
@@ -510,7 +510,7 @@ White initially.
 - `index`: A valid zero-based item index.
 
 <a id="member-8620bed64f87"></a>
-### GetItemIconRegion
+### `GetItemIconRegion(System.Int32)`
 
 Kind: `method`
 
@@ -531,7 +531,7 @@ Zero by default, selecting the full texture.
 - `index`: A valid zero-based item index.
 
 <a id="member-c1b245f62b51"></a>
-### GetItemLanguage
+### `GetItemLanguage(System.Int32)`
 
 Kind: `method`
 
@@ -552,7 +552,7 @@ The stored tag, empty by default.
 - `index`: A valid zero-based item index.
 
 <a id="member-12e2475fe447"></a>
-### GetItemMetadata
+### `GetItemMetadata(System.Int32)`
 
 Kind: `method`
 
@@ -561,7 +561,7 @@ public T GetItemMetadata<T>(System.Int32 index)
 ```
 
 <a id="member-72a64b4df30d"></a>
-### GetItemRect
+### `GetItemRect(System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -583,7 +583,7 @@ The current item rectangle with panel offset; scrolling does not change this con
 - `expand`: Extend the final column to the available width.
 
 <a id="member-e700500279f5"></a>
-### GetItemText
+### `GetItemText(System.Int32)`
 
 Kind: `method`
 
@@ -604,7 +604,7 @@ The stored text.
 - `index`: A valid zero-based item index.
 
 <a id="member-a4c63b170ffc"></a>
-### GetItemTextDirection
+### `GetItemTextDirection(System.Int32)`
 
 Kind: `method`
 
@@ -625,7 +625,7 @@ Auto initially.
 - `index`: A valid zero-based item index.
 
 <a id="member-e13836b4c17d"></a>
-### GetItemTooltip
+### `GetItemTooltip(System.Int32)`
 
 Kind: `method`
 
@@ -646,7 +646,7 @@ The stored text, empty initially.
 - `index`: A valid zero-based item index.
 
 <a id="member-6ea351df98e2"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -655,7 +655,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-df18d31e79b9"></a>
-### GetSelectedItems
+### `GetSelectedItems()`
 
 Kind: `method`
 
@@ -672,7 +672,7 @@ Returns the selected indices in display order.
 A caller-owned array; Single mode returns at most one item.
 
 <a id="member-e1306c21fbf3"></a>
-### GetVScrollBar
+### `GetVScrollBar()`
 
 Kind: `method`
 
@@ -689,7 +689,7 @@ Gets the owned vertical bar.
 The live borrowed internal bar.
 
 <a id="member-eed763a7abed"></a>
-### IsAnythingSelected
+### `IsAnythingSelected()`
 
 Kind: `method`
 
@@ -706,7 +706,7 @@ Returns whether any item is selected.
 True when at least one entry has its selection flag set.
 
 <a id="member-766fc3a05267"></a>
-### IsItemDisabled
+### `IsItemDisabled(System.Int32)`
 
 Kind: `method`
 
@@ -727,7 +727,7 @@ The stored disabled flag.
 - `index`: A valid zero-based item index.
 
 <a id="member-7863cea6ac0e"></a>
-### IsItemIconTransposed
+### `IsItemIconTransposed(System.Int32)`
 
 Kind: `method`
 
@@ -748,7 +748,7 @@ False initially.
 - `index`: A valid zero-based item index.
 
 <a id="member-b1dd1c20e8f6"></a>
-### IsItemSelectable
+### `IsItemSelectable(System.Int32)`
 
 Kind: `method`
 
@@ -769,7 +769,7 @@ The stored selection policy.
 - `index`: A valid zero-based item index.
 
 <a id="member-2c7c4307bd0d"></a>
-### IsItemTooltipEnabled
+### `IsItemTooltipEnabled(System.Int32)`
 
 Kind: `method`
 
@@ -790,7 +790,7 @@ True initially.
 - `index`: A valid zero-based item index.
 
 <a id="member-f2770c8f8348"></a>
-### IsPosAtEndOfItems
+### `IsPosAtEndOfItems(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -811,7 +811,7 @@ True for an empty list or a point below its final item.
 - `position`: Finite position in this control's local coordinates.
 
 <a id="member-1a95930aff42"></a>
-### IsSelected
+### `IsSelected(System.Int32)`
 
 Kind: `method`
 
@@ -832,7 +832,7 @@ The stored selection flag.
 - `index`: A valid zero-based item index.
 
 <a id="member-984b1894a7b3"></a>
-### MoveItem
+### `MoveItem(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -850,7 +850,7 @@ Moves one entry to another index, preserving the entry's state.
 - `toIndex`: A valid destination index.
 
 <a id="member-ac557c6f227d"></a>
-### OnGUIInput
+### `OnGUIInput(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -859,7 +859,7 @@ protected override System.Void OnGUIInput(Electron2D.InputEvent inputEvent)
 ```
 
 <a id="member-8c73d751ed30"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -868,7 +868,7 @@ protected override Electron2D.Vector2 OnGetMinimumSize()
 ```
 
 <a id="member-d1a8598ae27d"></a>
-### OnGetTooltip
+### `OnGetTooltip(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -877,7 +877,7 @@ protected override System.String OnGetTooltip(Electron2D.Vector2 atPosition)
 ```
 
 <a id="member-878a178bb96c"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -886,7 +886,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-156ef0dc61f6"></a>
-### RemoveItem
+### `RemoveItem(System.Int32)`
 
 Kind: `method`
 
@@ -903,7 +903,7 @@ Removes one entry without disposing its borrowed resources.
 - `index`: A valid zero-based index.
 
 <a id="member-7dcc971eecc2"></a>
-### Select
+### `Select(System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -921,7 +921,7 @@ Selects an eligible item without emitting a GUI-selection event.
 - `single`: Clear other selections, or force single selection in Single mode.
 
 <a id="member-728bdcc3283c"></a>
-### SetItemAutoTranslateMode
+### `SetItemAutoTranslateMode(System.Int32, Electron2D.NodeAutoTranslateMode)`
 
 Kind: `method`
 
@@ -939,7 +939,7 @@ Changes one item's automatic translation policy and rebuilds displayed text.
 - `mode`: Inherit, Always or Disabled.
 
 <a id="member-9f024f235f5d"></a>
-### SetItemCustomBGColor
+### `SetItemCustomBGColor(System.Int32, Electron2D.Color)`
 
 Kind: `method`
 
@@ -957,7 +957,7 @@ Changes one item's custom background color.
 - `color`: A finite color; transparent disables the overlay.
 
 <a id="member-772e0c2e9bc1"></a>
-### SetItemCustomFGColor
+### `SetItemCustomFGColor(System.Int32, Electron2D.Color)`
 
 Kind: `method`
 
@@ -975,7 +975,7 @@ Changes one item's custom foreground text color.
 - `color`: A finite color; zero selects the theme color.
 
 <a id="member-0078035829ca"></a>
-### SetItemDisabled
+### `SetItemDisabled(System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -993,7 +993,7 @@ Changes an item's disabled flag without clearing an existing selection.
 - `disabled`: The new disabled flag.
 
 <a id="member-318913879b31"></a>
-### SetItemIcon
+### `SetItemIcon(System.Int32, Electron2D.Texture)`
 
 Kind: `method`
 
@@ -1011,7 +1011,7 @@ Changes one item's borrowed icon.
 - `icon`: A live borrowed icon, or null.
 
 <a id="member-5ccad298225d"></a>
-### SetItemIconModulate
+### `SetItemIconModulate(System.Int32, Electron2D.Color)`
 
 Kind: `method`
 
@@ -1029,7 +1029,7 @@ Changes one item's icon modulation color.
 - `color`: A finite color multiplier.
 
 <a id="member-e1b29fc8365a"></a>
-### SetItemIconRegion
+### `SetItemIconRegion(System.Int32, Electron2D.Rect2)`
 
 Kind: `method`
 
@@ -1047,7 +1047,7 @@ Changes the source icon rectangle.
 - `region`: A finite source region; a zero-size axis selects the full texture.
 
 <a id="member-576761c2dda4"></a>
-### SetItemIconTransposed
+### `SetItemIconTransposed(System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -1065,7 +1065,7 @@ Changes whether an item's icon exchanges its axes while drawing.
 - `transposed`: The new orientation.
 
 <a id="member-26ca625cd895"></a>
-### SetItemLanguage
+### `SetItemLanguage(System.Int32, System.String)`
 
 Kind: `method`
 
@@ -1083,7 +1083,7 @@ Changes one item's shaping language tag.
 - `language`: The non-null language tag; empty uses the text service default.
 
 <a id="member-66e8704447aa"></a>
-### SetItemMetadata
+### `SetItemMetadata(System.Int32, T)`
 
 Kind: `method`
 
@@ -1092,7 +1092,7 @@ public System.Void SetItemMetadata<T>(System.Int32 index, T value)
 ```
 
 <a id="member-5094410e0b93"></a>
-### SetItemSelectable
+### `SetItemSelectable(System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -1110,7 +1110,7 @@ Changes whether an item may be newly selected.
 - `selectable`: The new policy; existing selection is retained.
 
 <a id="member-344a469511c6"></a>
-### SetItemText
+### `SetItemText(System.Int32, System.String)`
 
 Kind: `method`
 
@@ -1128,7 +1128,7 @@ Changes an item's source text.
 - `text`: The required new text.
 
 <a id="member-7bb53c3b5ae2"></a>
-### SetItemTextDirection
+### `SetItemTextDirection(System.Int32, Electron2D.TextDirection)`
 
 Kind: `method`
 
@@ -1146,7 +1146,7 @@ Changes one item's text direction and rebuilds its shaped text.
 - `direction`: A defined direction or inherited layout direction.
 
 <a id="member-0100494e6d20"></a>
-### SetItemTooltip
+### `SetItemTooltip(System.Int32, System.String)`
 
 Kind: `method`
 
@@ -1164,7 +1164,7 @@ Changes one item's explicit tooltip text.
 - `tooltip`: The non-null tooltip text.
 
 <a id="member-07d0181b0e08"></a>
-### SetItemTooltipEnabled
+### `SetItemTooltipEnabled(System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -1182,7 +1182,7 @@ Changes whether one item may show a tooltip.
 - `enabled`: The new policy.
 
 <a id="member-49696a8aa16e"></a>
-### SortItemsByText
+### `SortItemsByText()`
 
 Kind: `method`
 
@@ -1195,7 +1195,7 @@ public System.Void SortItemsByText()
 Sorts items by source text using ordinal string order, carrying their state with them.
 
 <a id="member-2a8d8c6196e2"></a>
-### TryGetItemMetadata
+### `TryGetItemMetadata(System.Int32, ref T)`
 
 Kind: `method`
 
@@ -1204,7 +1204,7 @@ public System.Boolean TryGetItemMetadata<T>(System.Int32 index, out T value)
 ```
 
 <a id="member-67d3e235828f"></a>
-### AllowRMBSelect
+### `AllowRMBSelect`
 
 Kind: `property`
 
@@ -1221,7 +1221,7 @@ Gets or sets whether right-click can select an item.
 False initially.
 
 <a id="member-20fccb7e5c0e"></a>
-### AllowReselect
+### `AllowReselect`
 
 Kind: `property`
 
@@ -1238,7 +1238,7 @@ Gets or sets whether clicking an already selected item repeats selection notific
 False initially.
 
 <a id="member-98762226e1d7"></a>
-### AllowSearch
+### `AllowSearch`
 
 Kind: `property`
 
@@ -1255,7 +1255,7 @@ Gets or sets whether typed Unicode keys incrementally find items by text prefix.
 True initially.
 
 <a id="member-4792c6aaf454"></a>
-### AutoHeight
+### `AutoHeight`
 
 Kind: `property`
 
@@ -1272,7 +1272,7 @@ Gets or sets whether the measured content height contributes an intrinsic minimu
 False initially.
 
 <a id="member-c6501536e58a"></a>
-### AutoWidth
+### `AutoWidth`
 
 Kind: `property`
 
@@ -1289,7 +1289,7 @@ Gets or sets whether the measured content width contributes an intrinsic minimum
 False initially.
 
 <a id="member-f5ecb9549c81"></a>
-### Current
+### `Current`
 
 Kind: `property`
 
@@ -1310,7 +1310,7 @@ Minus one initially. A Single-mode assignment selects the item.
 - `T:System.ArgumentOutOfRangeException`: The requested item is outside the list.
 
 <a id="member-2172811cf9f4"></a>
-### FixedColumnWidth
+### `FixedColumnWidth`
 
 Kind: `property`
 
@@ -1327,7 +1327,7 @@ Gets or sets a fixed item-column width, with zero selecting measured widths.
 Zero initially.
 
 <a id="member-4c56c52c0b21"></a>
-### FixedIconSize
+### `FixedIconSize`
 
 Kind: `property`
 
@@ -1344,7 +1344,7 @@ Gets or sets a fixed icon allocation when both components are positive.
 Zero in both axes initially, selecting each icon's intrinsic size.
 
 <a id="member-5f015bcc1b61"></a>
-### HintMode
+### `HintMode`
 
 Kind: `property`
 
@@ -1361,7 +1361,7 @@ Gets or sets which reachable vertical edges show the themed scroll hint.
 Disabled initially.
 
 <a id="member-1f4380339c26"></a>
-### IconDisplayMode
+### `IconDisplayMode`
 
 Kind: `property`
 
@@ -1378,7 +1378,7 @@ Gets or sets whether item icons appear above or beside text.
 Left initially.
 
 <a id="member-087b715ee9df"></a>
-### IconScale
+### `IconScale`
 
 Kind: `property`
 
@@ -1399,7 +1399,7 @@ One initially.
 - `T:System.ArgumentOutOfRangeException`: The scale is nonfinite.
 
 <a id="member-b9f40f48c3d5"></a>
-### ItemCount
+### `ItemCount`
 
 Kind: `property`
 
@@ -1420,7 +1420,7 @@ Zero initially; newly added entries use empty text and remain selectable.
 - `T:System.ArgumentOutOfRangeException`: The requested count is negative.
 
 <a id="member-88d43ea29111"></a>
-### MaxColumns
+### `MaxColumns`
 
 Kind: `property`
 
@@ -1437,7 +1437,7 @@ Gets or sets the maximum items in one row, with zero allowing any count that fit
 One initially.
 
 <a id="member-956cfd7958ac"></a>
-### MaxTextLines
+### `MaxTextLines`
 
 Kind: `property`
 
@@ -1454,7 +1454,7 @@ Gets or sets the maximum shaped lines per top-icon item.
 One initially; must remain positive.
 
 <a id="member-4889fe16482a"></a>
-### SameColumnWidth
+### `SameColumnWidth`
 
 Kind: `property`
 
@@ -1471,7 +1471,7 @@ Gets or sets whether all item columns use the widest measured item width.
 False initially.
 
 <a id="member-39aa2b04312e"></a>
-### SelectionMode
+### `SelectionMode`
 
 Kind: `property`
 
@@ -1492,7 +1492,7 @@ Single initially.
 - `T:System.ArgumentOutOfRangeException`: The mode is undefined.
 
 <a id="member-259606813684"></a>
-### TextOverrunBehavior
+### `TextOverrunBehavior`
 
 Kind: `property`
 
@@ -1509,7 +1509,7 @@ Gets or sets the policy for text extending beyond an item cell.
 TrimEllipsis initially.
 
 <a id="member-9a8d717dbc16"></a>
-### TileScrollHint
+### `TileScrollHint`
 
 Kind: `property`
 
@@ -1526,7 +1526,7 @@ Gets or sets whether the scroll-hint texture tiles instead of stretching.
 False initially.
 
 <a id="member-d44b27c48f48"></a>
-### WraparoundItems
+### `WraparoundItems`
 
 Kind: `property`
 

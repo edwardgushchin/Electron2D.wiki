@@ -49,7 +49,7 @@ Weighted expansion is constrained by child min/max bounds; residual space follow
 ## Member Details
 
 <a id="member-c3b543b2d026"></a>
-### .ctor
+### `BoxContainer()`
 
 Kind: `constructor`
 
@@ -62,7 +62,7 @@ public BoxContainer()
 Creates a horizontal box aligned to its leading edge with separation four.
 
 <a id="member-9ff73456ed7a"></a>
-### .ctor
+### `BoxContainer(System.Boolean)`
 
 Kind: `constructor`
 
@@ -79,7 +79,7 @@ Initializes a fixed-orientation box specialization.
 - `vertical`: True for vertical orientation.
 
 <a id="member-ab907cac89e6"></a>
-### AddSpacer
+### `AddSpacer(System.Boolean)`
 
 Kind: `method`
 
@@ -106,7 +106,7 @@ The new child, owned by this scene hierarchy; it uses pointer Pass and primary E
 - `T:System.AggregateException`: Structural or lifecycle callbacks fail after insertion.
 
 <a id="member-c99c35ece3e4"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -115,7 +115,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-5540fc921d1e"></a>
-### GetAllowedSizeFlagsHorizontal
+### `GetAllowedSizeFlagsHorizontal()`
 
 Kind: `method`
 
@@ -124,7 +124,7 @@ protected override Electron2D.Control.SizeFlags[] GetAllowedSizeFlagsHorizontal(
 ```
 
 <a id="member-df3a576fd080"></a>
-### GetAllowedSizeFlagsVertical
+### `GetAllowedSizeFlagsVertical()`
 
 Kind: `method`
 
@@ -133,7 +133,7 @@ protected override Electron2D.Control.SizeFlags[] GetAllowedSizeFlagsVertical()
 ```
 
 <a id="member-fe56797b3d47"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -142,7 +142,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-b9d8aae3d8eb"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -151,7 +151,7 @@ protected override Electron2D.Vector2 OnGetMinimumSize()
 ```
 
 <a id="member-df662e1d0eb2"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -160,7 +160,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-66b6662dcc0c"></a>
-### Alignment
+### `Alignment`
 
 Kind: `property`
 
@@ -183,7 +183,7 @@ Begin initially; changes arrange children synchronously while attached.
 - `T:System.ObjectDisposedException`: The box is disposed.
 
 <a id="member-4bb9a547dd2f"></a>
-### Separation
+### `Separation`
 
 Kind: `property`
 
@@ -205,7 +205,7 @@ Four in the built-in theme; assignments create a local typed theme override.
 - `T:System.ObjectDisposedException`: The box is disposed.
 
 <a id="member-ad305764576f"></a>
-### Vertical
+### `Vertical`
 
 Kind: `property`
 

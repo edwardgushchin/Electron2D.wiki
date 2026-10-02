@@ -34,7 +34,7 @@ public enum Electron2D.AudioStreamRandomizer.PlaybackMode
 ## Member Details
 
 <a id="member-ca62c5d380fd"></a>
-### Random
+### `Random`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.AudioStreamRandomizer.PlaybackMode Random = 1
 Use positive weights and allow repeated identities.
 
 <a id="member-ad26b8b6899e"></a>
-### RandomNoRepeats
+### `RandomNoRepeats`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.AudioStreamRandomizer.PlaybackMode RandomNoRepeats = 0
 Use positive weights and avoid the preceding stream identity when another is eligible.
 
 <a id="member-6449e3f13172"></a>
-### Sequential
+### `Sequential`
 
 Kind: `enumValue`
 

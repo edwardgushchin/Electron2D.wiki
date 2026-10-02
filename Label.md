@@ -71,7 +71,7 @@ Text indices count Unicode scalars. Fonts and LabelSettings are borrowed. Attach
 ## Member Details
 
 <a id="member-a447a9a22094"></a>
-### .ctor
+### `Label()`
 
 Kind: `constructor`
 
@@ -84,7 +84,7 @@ public Label()
 Creates an empty label that ignores pointer input and centers within vertical container surplus.
 
 <a id="member-adc877df9ff9"></a>
-### .ctor
+### `Label(System.String)`
 
 Kind: `constructor`
 
@@ -105,7 +105,7 @@ Creates a label with the supplied text and default themed appearance.
 - `T:System.ArgumentNullException`: Text is null.
 
 <a id="member-13c3f1af42ae"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -114,7 +114,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-bdaad39e1ee7"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -123,7 +123,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-f2bfe09a4cc9"></a>
-### GetCharacterBounds
+### `GetCharacterBounds(System.Int32)`
 
 Kind: `method`
 
@@ -149,7 +149,7 @@ The cluster rectangle, or an empty rectangle outside the laid-out visible lines.
 - `T:System.ObjectDisposedException`: The label or a borrowed resource is disposed.
 
 <a id="member-b192edec03e0"></a>
-### GetLineCount
+### `GetLineCount()`
 
 Kind: `method`
 
@@ -171,7 +171,7 @@ One while detached; the complete line count while in a tree.
 - `T:System.ObjectDisposedException`: The label or a borrowed resource is disposed.
 
 <a id="member-88da3abaf60f"></a>
-### GetLineHeight
+### `GetLineHeight(System.Int32)`
 
 Kind: `method`
 
@@ -197,7 +197,7 @@ The pixel height, truncated to an integer.
 - `T:System.ObjectDisposedException`: The label or a borrowed resource is disposed.
 
 <a id="member-62ba7e36fe09"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -206,7 +206,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-05d5d4ce7c12"></a>
-### GetTotalCharacterCount
+### `GetTotalCharacterCount()`
 
 Kind: `method`
 
@@ -228,7 +228,7 @@ The complete source character count.
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-d2a7d915971b"></a>
-### GetVisibleLineCount
+### `GetVisibleLineCount()`
 
 Kind: `method`
 
@@ -250,7 +250,7 @@ The visible line count.
 - `T:System.ObjectDisposedException`: The label or a borrowed resource is disposed.
 
 <a id="member-871ea3c5c243"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -264,7 +264,7 @@ protected override Electron2D.Vector2 OnGetMinimumSize()
 - `T:System.ObjectDisposedException`: A borrowed settings, font or style resource is disposed.
 
 <a id="member-7237c666cd04"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -277,7 +277,7 @@ protected override System.Void OnNotification(System.Int32 what)
 - `T:System.Exception`: Resource, theme, shaping, drawing or inherited notification callbacks fail.
 
 <a id="member-ba8bef870392"></a>
-### AutowrapMode
+### `AutowrapMode`
 
 Kind: `property`
 
@@ -299,7 +299,7 @@ Off initially. Unknown numeric values are retained.
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-9b0db936057e"></a>
-### AutowrapTrimFlags
+### `AutowrapTrimFlags`
 
 Kind: `property`
 
@@ -321,7 +321,7 @@ Start and end trimming initially. Only TrimIndent, TrimStartEdgeSpaces and TrimE
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-4c988fb699e1"></a>
-### ClipText
+### `ClipText`
 
 Kind: `property`
 
@@ -343,7 +343,7 @@ False initially.
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-a53ab9f1abd4"></a>
-### EllipsisChar
+### `EllipsisChar`
 
 Kind: `property`
 
@@ -366,7 +366,7 @@ An ellipsis initially. Only the first scalar is retained; empty selects the defa
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-5d00249bb347"></a>
-### HorizontalAlignment
+### `HorizontalAlignment`
 
 Kind: `property`
 
@@ -389,7 +389,7 @@ Left initially.
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-ed8eba9ebd9a"></a>
-### JustificationFlags
+### `JustificationFlags`
 
 Kind: `property`
 
@@ -411,7 +411,7 @@ Kashida, word expansion, skip-last-line and do-not-skip-single-line initially.
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-ea7828ccc1dc"></a>
-### LabelSettings
+### `LabelSettings`
 
 Kind: `property`
 
@@ -433,7 +433,7 @@ Null initially; equal identities are silent.
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-239c1006144d"></a>
-### Language
+### `Language`
 
 Kind: `property`
 
@@ -456,7 +456,7 @@ Empty initially. An empty value uses the translation domain's locale override, t
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-9f49b74c2c9d"></a>
-### LinesSkipped
+### `LinesSkipped`
 
 Kind: `property`
 
@@ -479,7 +479,7 @@ Zero initially; must be nonnegative.
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-2ef54cc1c7e7"></a>
-### MaxLinesVisible
+### `MaxLinesVisible`
 
 Kind: `property`
 
@@ -501,7 +501,7 @@ Minus one initially. A negative value means unlimited; zero displays no lines.
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-75cfeef988a2"></a>
-### ParagraphSeparator
+### `ParagraphSeparator`
 
 Kind: `property`
 
@@ -524,7 +524,7 @@ The two-character escape \n initially; empty keeps one paragraph.
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-17593ef59f86"></a>
-### StructuredTextBIDIOverride
+### `StructuredTextBIDIOverride`
 
 Kind: `property`
 
@@ -547,7 +547,7 @@ Default initially. Unknown numeric values are retained.
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-a89375800549"></a>
-### StructuredTextBIDIOverrideOptions
+### `StructuredTextBIDIOverrideOptions`
 
 Kind: `property`
 
@@ -570,7 +570,7 @@ An independent empty array initially; List uses exactly one delimiter string.
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-c5733bbf51b3"></a>
-### TabStops
+### `TabStops`
 
 Kind: `property`
 
@@ -593,7 +593,7 @@ An independent empty array initially.
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-355b3a976e53"></a>
-### Text
+### `Text`
 
 Kind: `property`
 
@@ -616,7 +616,7 @@ Empty initially; equal writes are silent.
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-65135edcc7f9"></a>
-### TextDirection
+### `TextDirection`
 
 Kind: `property`
 
@@ -639,7 +639,7 @@ Auto initially.
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-2ad1b4da8934"></a>
-### TextOverrunBehavior
+### `TextOverrunBehavior`
 
 Kind: `property`
 
@@ -661,7 +661,7 @@ NoTrimming initially. Unknown numeric values are retained.
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-4a942ed556a7"></a>
-### Uppercase
+### `Uppercase`
 
 Kind: `property`
 
@@ -683,7 +683,7 @@ False initially.
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-2659f0991cec"></a>
-### VerticalAlignment
+### `VerticalAlignment`
 
 Kind: `property`
 
@@ -706,7 +706,7 @@ Top initially.
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-1afd5c95ea6d"></a>
-### VisibleCharacters
+### `VisibleCharacters`
 
 Kind: `property`
 
@@ -728,7 +728,7 @@ Minus one initially. Negative limits display all text; the stored ratio follows 
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-80c46c168e9f"></a>
-### VisibleCharactersBehavior
+### `VisibleCharactersBehavior`
 
 Kind: `property`
 
@@ -750,7 +750,7 @@ CharsBeforeShaping initially. Unknown numeric values are retained.
 - `T:System.ObjectDisposedException`: The label is disposed.
 
 <a id="member-58b9d8a87ffb"></a>
-### VisibleRatio
+### `VisibleRatio`
 
 Kind: `property`
 

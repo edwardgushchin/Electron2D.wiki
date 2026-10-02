@@ -54,7 +54,7 @@ Messages are copied into this resource and can be registered with Electron2D.Tra
 ## Member Details
 
 <a id="member-ea6cfe2e0697"></a>
-### .ctor
+### `Translation()`
 
 Kind: `constructor`
 
@@ -67,7 +67,7 @@ public Translation()
 Creates an empty English translation catalog.
 
 <a id="member-475e70170acb"></a>
-### AddMessage
+### `AddMessage(System.String, System.String, System.String)`
 
 Kind: `method`
 
@@ -91,7 +91,7 @@ Adds or replaces one translated message in a context.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-14bbb074a1d7"></a>
-### AddPluralMessage
+### `AddPluralMessage(System.String, System.Collections.Generic.IReadOnlyList<System.String>, System.String)`
 
 Kind: `method`
 
@@ -116,7 +116,7 @@ Adds or replaces the translated plural forms of one message.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-3f8f75c6325d"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -125,7 +125,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-588514c35b32"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -134,7 +134,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-1faa432def39"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -143,7 +143,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-ee59340d0f7c"></a>
-### EraseMessage
+### `EraseMessage(System.String, System.String)`
 
 Kind: `method`
 
@@ -161,7 +161,7 @@ Erases one contextual message and all of its plural forms.
 - `context`: An optional case-sensitive context.
 
 <a id="member-b468bfed5ad3"></a>
-### GetMessage
+### `GetMessage(System.String, System.String)`
 
 Kind: `method`
 
@@ -188,7 +188,7 @@ The first registered form or an empty string.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-46112c48dae0"></a>
-### GetMessageCount
+### `GetMessageCount()`
 
 Kind: `method`
 
@@ -205,7 +205,7 @@ Gets the number of contextual source-message entries.
 The entry count; plural forms count as one entry.
 
 <a id="member-ccdfe98188c3"></a>
-### GetMessageList
+### `GetMessageList()`
 
 Kind: `method`
 
@@ -222,7 +222,7 @@ Gets source messages with context separated by the EOT character.
 An independent array of source-message keys.
 
 <a id="member-52d517cd53cf"></a>
-### GetPluralMessage
+### `GetPluralMessage(System.String, System.String, System.Int64, System.String)`
 
 Kind: `method`
 
@@ -252,7 +252,7 @@ The selected translated form, or an empty string when absent or the count is neg
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-24dacc06d1bd"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -261,7 +261,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-01a989854747"></a>
-### GetTranslatedMessageList
+### `GetTranslatedMessageList()`
 
 Kind: `method`
 
@@ -278,7 +278,7 @@ Gets every translated form stored by this catalog.
 An independent array including all plural forms.
 
 <a id="member-71f9fc83ae03"></a>
-### OnGetMessage
+### `OnGetMessage(System.String, System.String)`
 
 Kind: `method`
 
@@ -300,7 +300,7 @@ A translation, or null to query local storage.
 - `context`: The context.
 
 <a id="member-03cd7f1a3a52"></a>
-### OnGetPluralMessage
+### `OnGetPluralMessage(System.String, System.String, System.Int64, System.String)`
 
 Kind: `method`
 
@@ -324,7 +324,7 @@ A translation, or null to query local storage.
 - `context`: The context.
 
 <a id="member-ba3f6bc026b1"></a>
-### Locale
+### `Locale`
 
 Kind: `property`
 
@@ -347,7 +347,7 @@ A normalized culture name; the default is `en`.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-9f914dead71e"></a>
-### PluralSelector
+### `PluralSelector`
 
 Kind: `property`
 

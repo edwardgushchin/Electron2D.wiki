@@ -40,7 +40,7 @@ Canvas and navigation-map identities are implemented in their respective server 
 ## Member Details
 
 <a id="member-b40f273283b2"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -49,7 +49,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-4cd7eefa2148"></a>
-### DirectSpaceState
+### `DirectSpaceState`
 
 Kind: `property`
 
@@ -71,7 +71,7 @@ The view shares the scene's solver state and obeys its owner thread.
 - `T:System.ObjectDisposedException`: This world wrapper was disposed.
 
 <a id="member-8c96dca99595"></a>
-### Space
+### `Space`
 
 Kind: `property`
 

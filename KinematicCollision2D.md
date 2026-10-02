@@ -47,7 +47,7 @@ public sealed class Electron2D.KinematicCollision2D
 ## Member Details
 
 <a id="member-734ab5341cc7"></a>
-### .ctor
+### `KinematicCollision2D()`
 
 Kind: `constructor`
 
@@ -60,7 +60,7 @@ public KinematicCollision2D()
 Creates an empty result for an optional Electron2D.PhysicsBody.TestMove(Electron2D.Transform,Electron2D.Vector2,Electron2D.KinematicCollision2D,System.Single,System.Boolean) output.
 
 <a id="member-03c82c60b0a9"></a>
-### GetAngle
+### `GetAngle(System.Nullable<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -81,7 +81,7 @@ An angle in radians from zero through pi.
 - `upDirection`: A finite nonzero up direction, up by default.
 
 <a id="member-5a94e7ed6f65"></a>
-### GetCollider
+### `GetCollider()`
 
 Kind: `method`
 
@@ -98,7 +98,7 @@ Returns the live scene collider, if any.
 A scene object or null for a freed or server-only body.
 
 <a id="member-50ab857b01bc"></a>
-### GetColliderID
+### `GetColliderID()`
 
 Kind: `method`
 
@@ -115,7 +115,7 @@ Returns the sampled collider instance ID.
 Zero for a server-only body.
 
 <a id="member-c1612e05162f"></a>
-### GetColliderRID
+### `GetColliderRID()`
 
 Kind: `method`
 
@@ -132,7 +132,7 @@ Returns the sampled collider RID.
 An empty RID before collision.
 
 <a id="member-918dea6caaa4"></a>
-### GetColliderShape
+### `GetColliderShape()`
 
 Kind: `method`
 
@@ -149,7 +149,7 @@ Returns the collider's logical shape-owner object.
 A live child or arbitrary configured owner object, or null when absent, disposed or server-only.
 
 <a id="member-93f3720707e9"></a>
-### GetColliderShapeIndex
+### `GetColliderShapeIndex()`
 
 Kind: `method`
 
@@ -166,7 +166,7 @@ Returns the collider's global logical shape index.
 Zero before collision.
 
 <a id="member-73d3c1b8e586"></a>
-### GetColliderVelocity
+### `GetColliderVelocity()`
 
 Kind: `method`
 
@@ -183,7 +183,7 @@ Returns collider point velocity in scene units per second.
 Zero before collision.
 
 <a id="member-5842d50f2686"></a>
-### GetDepth
+### `GetDepth()`
 
 Kind: `method`
 
@@ -200,7 +200,7 @@ Returns collision overlap along the contact normal in scene units.
 Zero before collision.
 
 <a id="member-830a2a4b25d6"></a>
-### GetLocalShape
+### `GetLocalShape()`
 
 Kind: `method`
 
@@ -217,7 +217,7 @@ Returns the moving body's logical shape-owner object.
 A live child or arbitrary configured owner object, or null when absent, disposed or server-only.
 
 <a id="member-185ed46cfb87"></a>
-### GetNormal
+### `GetNormal()`
 
 Kind: `method`
 
@@ -234,7 +234,7 @@ Returns the contact normal pointing away from the collider.
 Zero before collision.
 
 <a id="member-1e242caa960f"></a>
-### GetPosition
+### `GetPosition()`
 
 Kind: `method`
 
@@ -251,7 +251,7 @@ Returns the global contact point on the collider.
 Zero before collision.
 
 <a id="member-8af23b7c460f"></a>
-### GetRemainder
+### `GetRemainder()`
 
 Kind: `method`
 
@@ -268,7 +268,7 @@ Returns untraveled requested motion.
 Zero on a motion without obstruction.
 
 <a id="member-91fc8ebd3b51"></a>
-### GetTravel
+### `GetTravel()`
 
 Kind: `method`
 

@@ -48,7 +48,7 @@ The stream uses PCG32. Set Electron2D.RandomNumberGenerator.Seed for a reproduci
 ## Member Details
 
 <a id="member-7d80693faa71"></a>
-### .ctor
+### `RandomNumberGenerator()`
 
 Kind: `constructor`
 
@@ -61,7 +61,7 @@ public RandomNumberGenerator()
 Creates a generator with a time-dependent seed.
 
 <a id="member-d58ab8fe7c84"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -70,7 +70,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-61c1d24d5846"></a>
-### RandWeighted
+### `RandWeighted(System.Single[])`
 
 Kind: `method`
 
@@ -96,7 +96,7 @@ The chosen index, or -1 for an empty array, a negative weight, or no positive we
 - `T:System.ObjectDisposedException`: The generator has been disposed.
 
 <a id="member-8e82e61e1736"></a>
-### Randf
+### `Randf()`
 
 Kind: `method`
 
@@ -117,7 +117,7 @@ A value in the unit interval.
 - `T:System.ObjectDisposedException`: The generator has been disposed.
 
 <a id="member-cc314ee4a017"></a>
-### RandfRange
+### `RandfRange(System.Single, System.Single)`
 
 Kind: `method`
 
@@ -143,7 +143,7 @@ A sample between the bounds for finite, representable inputs.
 - `T:System.ObjectDisposedException`: The generator has been disposed.
 
 <a id="member-e27ce4fde053"></a>
-### Randfn
+### `Randfn(System.Single, System.Single)`
 
 Kind: `method`
 
@@ -169,7 +169,7 @@ A normally distributed floating-point sample.
 - `T:System.ObjectDisposedException`: The generator has been disposed.
 
 <a id="member-2e6991e66dc2"></a>
-### Randi
+### `Randi()`
 
 Kind: `method`
 
@@ -190,7 +190,7 @@ A value from zero through System.UInt32.MaxValue.
 - `T:System.ObjectDisposedException`: The generator has been disposed.
 
 <a id="member-18be442e5b43"></a>
-### RandiRange
+### `RandiRange(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -220,7 +220,7 @@ An integer within the two bounds.
 - `T:System.ObjectDisposedException`: The generator has been disposed.
 
 <a id="member-50a7755db6a8"></a>
-### Randomize
+### `Randomize()`
 
 Kind: `method`
 
@@ -237,7 +237,7 @@ Restarts the stream using the current wall clock and monotonic clock.
 - `T:System.ObjectDisposedException`: The generator has been disposed.
 
 <a id="member-9e727e530b31"></a>
-### Seed
+### `Seed`
 
 Kind: `property`
 
@@ -258,7 +258,7 @@ A random value initially; assigning it restarts the sequence and replaces Electr
 - `T:System.ObjectDisposedException`: The generator has been disposed.
 
 <a id="member-3a230649cf2f"></a>
-### State
+### `State`
 
 Kind: `property`
 

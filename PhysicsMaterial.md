@@ -44,7 +44,7 @@ Bodies borrow this resource. Assigning a property raises Electron2D.Resource.Cha
 ## Member Details
 
 <a id="member-27ee63c97073"></a>
-### .ctor
+### `PhysicsMaterial()`
 
 Kind: `constructor`
 
@@ -57,7 +57,7 @@ public PhysicsMaterial()
 Creates a material with friction one, bounce zero, and both modifiers disabled.
 
 <a id="member-3a8faf09f7fc"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -66,7 +66,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-5cd4989708d8"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -75,7 +75,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-68a65fe52787"></a>
-### Absorbent
+### `Absorbent`
 
 Kind: `property`
 
@@ -92,7 +92,7 @@ Gets or sets whether this surface subtracts its bounce from the other surface's 
 False by default.
 
 <a id="member-9e67891b338b"></a>
-### Bounce
+### `Bounce`
 
 Kind: `property`
 
@@ -113,7 +113,7 @@ Zero by default.
 - `T:System.ArgumentOutOfRangeException`: The value is not finite.
 
 <a id="member-a094eb2d9ad2"></a>
-### Friction
+### `Friction`
 
 Kind: `property`
 
@@ -134,7 +134,7 @@ One by default.
 - `T:System.ArgumentOutOfRangeException`: The value is not finite.
 
 <a id="member-6b3139972589"></a>
-### Rough
+### `Rough`
 
 Kind: `property`
 

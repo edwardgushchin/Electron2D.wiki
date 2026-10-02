@@ -38,7 +38,7 @@ The event subscription is established on append and retained across parent loops
 ## Member Details
 
 <a id="member-7ad8f4e1508a"></a>
-### SetTimeout
+### `SetTimeout(System.Double)`
 
 Kind: `method`
 

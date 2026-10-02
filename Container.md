@@ -50,7 +50,7 @@ Child sizing/visibility/flags/order changes coalesce sorting. Layout notificatio
 ## Member Details
 
 <a id="member-6f452af96a2e"></a>
-### NotificationPreSortChildren
+### `NotificationPreSortChildren`
 
 Kind: `constant`
 
@@ -63,7 +63,7 @@ public const System.Int32 NotificationPreSortChildren = 50
 Identifies the notification immediately before a child arrangement pass.
 
 <a id="member-31a102eb26ae"></a>
-### NotificationSortChildren
+### `NotificationSortChildren`
 
 Kind: `constant`
 
@@ -76,7 +76,7 @@ public const System.Int32 NotificationSortChildren = 51
 Identifies the child arrangement notification.
 
 <a id="member-48f7fa1511b7"></a>
-### .ctor
+### `Container()`
 
 Kind: `constructor`
 
@@ -89,7 +89,7 @@ public Container()
 Creates a container with pass-through pointer input and maximum-size propagation enabled.
 
 <a id="member-75e12784467c"></a>
-### PreSortChildren
+### `PreSortChildren`
 
 Kind: `event`
 
@@ -102,7 +102,7 @@ public event System.Action PreSortChildren
 Occurs after the pre-sort notification and before arrangement.
 
 <a id="member-3863fc35b37c"></a>
-### SortChildren
+### `SortChildren`
 
 Kind: `event`
 
@@ -115,7 +115,7 @@ public event System.Action SortChildren
 Occurs after the sort notification and concrete arrangement.
 
 <a id="member-8200290557bb"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -124,7 +124,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-7c012a6e2ac3"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -133,7 +133,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-c561017b6890"></a>
-### FitChildInRect
+### `FitChildInRect(Electron2D.Control, Electron2D.Rect2)`
 
 Kind: `method`
 
@@ -162,7 +162,7 @@ Minimum/maximum bounds apply; end takes priority over center. Horizontal shrink 
 - `T:System.ObjectDisposedException`: The container is disposed.
 
 <a id="member-c812580fea9e"></a>
-### GetAllowedSizeFlagsHorizontal
+### `GetAllowedSizeFlagsHorizontal()`
 
 Kind: `method`
 
@@ -179,7 +179,7 @@ Returns the available horizontal sizing choices for a host inspector.
 A caller-owned array. Choices are advisory and do not restrict stored flag bits.
 
 <a id="member-cbde1824f889"></a>
-### GetAllowedSizeFlagsVertical
+### `GetAllowedSizeFlagsVertical()`
 
 Kind: `method`
 
@@ -196,7 +196,7 @@ Returns the available vertical sizing choices for a host inspector.
 A caller-owned advisory array.
 
 <a id="member-d1735ce4a660"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -205,7 +205,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-e4a14eb385a4"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -214,7 +214,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-ff79beb0a256"></a>
-### QueueSort
+### `QueueSort()`
 
 Kind: `method`
 

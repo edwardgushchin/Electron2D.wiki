@@ -63,7 +63,7 @@ The base draws no decoration. Buttons borrow their shortcut and group. Attached 
 ## Member Details
 
 <a id="member-bb4c9c5d7a3b"></a>
-### .ctor
+### `BaseButton()`
 
 Kind: `constructor`
 
@@ -76,7 +76,7 @@ protected BaseButton()
 Initializes a momentary button activated on release, with left-button input and full focus.
 
 <a id="member-a1722f71442f"></a>
-### ButtonDown
+### `ButtonDown`
 
 Kind: `event`
 
@@ -89,7 +89,7 @@ public event System.Action ButtonDown
 Occurs when an eligible input first begins holding the button.
 
 <a id="member-9a18cb4d459d"></a>
-### ButtonUp
+### `ButtonUp`
 
 Kind: `event`
 
@@ -102,7 +102,7 @@ public event System.Action ButtonUp
 Occurs when holding ends, including disable and focus cancellation.
 
 <a id="member-5b96456de106"></a>
-### Pressed
+### `Pressed`
 
 Kind: `event`
 
@@ -115,7 +115,7 @@ public event System.Action Pressed
 Occurs when the configured edge activates the button, after the pressed hook.
 
 <a id="member-22b7eb98bbb0"></a>
-### Toggled
+### `Toggled`
 
 Kind: `event`
 
@@ -128,7 +128,7 @@ public event System.Action<System.Boolean> Toggled
 Occurs after a signalled toggle and its hook; the argument is the committed toggle state.
 
 <a id="member-f9dafe9b09a7"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -137,7 +137,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-2d1c6f696144"></a>
-### GetConfigurationWarnings
+### `GetConfigurationWarnings()`
 
 Kind: `method`
 
@@ -146,7 +146,7 @@ public override System.String[] GetConfigurationWarnings()
 ```
 
 <a id="member-cbf414e25aa5"></a>
-### GetDrawMode
+### `GetDrawMode()`
 
 Kind: `method`
 
@@ -168,7 +168,7 @@ Disabled, shortcut feedback, hover and press-attempt state in that priority orde
 - `T:System.ObjectDisposedException`: The button is disposed.
 
 <a id="member-8f0e7225c041"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -177,7 +177,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-863480afc452"></a>
-### IsHovered
+### `IsHovered()`
 
 Kind: `method`
 
@@ -199,7 +199,7 @@ The current hover state, independent of disabled state.
 - `T:System.ObjectDisposedException`: The button is disposed.
 
 <a id="member-16ca5d496dfc"></a>
-### OnGUIInput
+### `OnGUIInput(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -216,7 +216,7 @@ protected override System.Void OnGUIInput(Electron2D.InputEvent inputEvent)
 - `T:System.AggregateException`: An input, toggle or activation callback fails after committed state.
 
 <a id="member-84d5ab5d1003"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -229,7 +229,7 @@ protected override System.Void OnNotification(System.Int32 what)
 - `T:System.AggregateException`: Inherited notifications or button cleanup callbacks fail after required state maintenance.
 
 <a id="member-b4053a58694a"></a>
-### OnPressed
+### `OnPressed()`
 
 Kind: `method`
 
@@ -242,7 +242,7 @@ protected virtual System.Void OnPressed()
 Handles activation before Electron2D.BaseButton.Pressed.
 
 <a id="member-e8749bb61ece"></a>
-### OnShortcutInput
+### `OnShortcutInput(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -258,7 +258,7 @@ protected override System.Void OnShortcutInput(Electron2D.InputEvent inputEvent)
 - `T:System.AggregateException`: An activation or input-acceptance phase fails after state commits.
 
 <a id="member-45d53555b714"></a>
-### OnToggled
+### `OnToggled(System.Boolean)`
 
 Kind: `method`
 
@@ -275,7 +275,7 @@ Handles a signalled toggle before Electron2D.BaseButton.Toggled.
 - `toggledOn`: The committed toggle state.
 
 <a id="member-57ea97bd75df"></a>
-### SetPressedNoSignal
+### `SetPressedNoSignal(System.Boolean)`
 
 Kind: `method`
 
@@ -297,7 +297,7 @@ Changes persistent toggle state without callbacks or unpressing group peers.
 - `T:System.ObjectDisposedException`: The button is disposed.
 
 <a id="member-2cf787861ee2"></a>
-### ActionMode
+### `ActionMode`
 
 Kind: `property`
 
@@ -319,7 +319,7 @@ ButtonRelease initially. Unknown values are retained and activate on neither edg
 - `T:System.ObjectDisposedException`: The button is disposed.
 
 <a id="member-54f546459703"></a>
-### ButtonGroup
+### `ButtonGroup`
 
 Kind: `property`
 
@@ -341,7 +341,7 @@ Null initially. Assignment changes membership without changing any pressed state
 - `T:System.ObjectDisposedException`: The button or supplied group is disposed.
 
 <a id="member-8d2d56c5e0bc"></a>
-### ButtonMask
+### `ButtonMask`
 
 Kind: `property`
 
@@ -363,7 +363,7 @@ Left initially. Unknown bits are retained.
 - `T:System.ObjectDisposedException`: The button is disposed.
 
 <a id="member-d8de516a25d2"></a>
-### ButtonPressed
+### `ButtonPressed`
 
 Kind: `property`
 
@@ -390,7 +390,7 @@ False initially; setting has no effect outside toggle mode.
 - `T:System.AggregateException`: A committed group or toggle callback fails.
 
 <a id="member-d513a43480d1"></a>
-### Disabled
+### `Disabled`
 
 Kind: `property`
 
@@ -413,7 +413,7 @@ False initially. Disabling releases a held button before redraw and minimum-size
 - `T:System.AggregateException`: A release or invalidation callback fails after state commits.
 
 <a id="member-175fbd68c7b3"></a>
-### KeepPressedOutside
+### `KeepPressedOutside`
 
 Kind: `property`
 
@@ -435,7 +435,7 @@ False initially. This affects appearance only; release outside does not activate
 - `T:System.ObjectDisposedException`: The button is disposed.
 
 <a id="member-c44f60be8785"></a>
-### Shortcut
+### `Shortcut`
 
 Kind: `property`
 
@@ -457,7 +457,7 @@ Null initially. Changing identity enables or disables shortcut input delivery.
 - `T:System.ObjectDisposedException`: The button or supplied shortcut is disposed.
 
 <a id="member-9232cdbc72ae"></a>
-### ShortcutFeedback
+### `ShortcutFeedback`
 
 Kind: `property`
 
@@ -479,7 +479,7 @@ True initially. Changing this does not stop an already active highlight.
 - `T:System.ObjectDisposedException`: The button is disposed.
 
 <a id="member-a9ce7fba040b"></a>
-### ShortcutInTooltip
+### `ShortcutInTooltip`
 
 Kind: `property`
 
@@ -501,7 +501,7 @@ True initially. A user-supplied tooltip control takes precedence.
 - `T:System.ObjectDisposedException`: The button is disposed.
 
 <a id="member-ab4c3ab13ad4"></a>
-### ToggleMode
+### `ToggleMode`
 
 Kind: `property`
 

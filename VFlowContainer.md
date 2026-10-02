@@ -35,7 +35,7 @@ public class Electron2D.VFlowContainer
 ## Member Details
 
 <a id="member-aa5c2e2dc3c5"></a>
-### .ctor
+### `VFlowContainer()`
 
 Kind: `constructor`
 
@@ -48,7 +48,7 @@ public VFlowContainer()
 Creates a fixed vertical wrapping flow.
 
 <a id="member-e38d0cceb4b8"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 

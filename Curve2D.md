@@ -64,7 +64,7 @@ Coordinates and distances are local, normally pixels. Point order is explicit; h
 ## Member Details
 
 <a id="member-2092ab461e83"></a>
-### .ctor
+### `Curve2D()`
 
 Kind: `constructor`
 
@@ -77,7 +77,7 @@ public Curve2D()
 Creates an empty spatial curve with a bake interval of five local units.
 
 <a id="member-03e621e096b6"></a>
-### AddPoint
+### `AddPoint(Electron2D.Vector2, Electron2D.Vector2, Electron2D.Vector2, System.Int32)`
 
 Kind: `method`
 
@@ -106,7 +106,7 @@ Emits Changed then PropertyListChanged, with state committed before callbacks.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-6b87fbbacdb4"></a>
-### ClearPoints
+### `ClearPoints()`
 
 Kind: `method`
 
@@ -123,7 +123,7 @@ Removes all vertices, emitting Changed then PropertyListChanged; empty curves ar
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-76a84affc12d"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -132,7 +132,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-0f19d1ed41b6"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -141,7 +141,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-2b2a3b9b8d8c"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -150,7 +150,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-4ef7ddbee8b7"></a>
-### GetBakedLength
+### `GetBakedLength()`
 
 Kind: `method`
 
@@ -172,7 +172,7 @@ Zero for fewer than two distinct baked positions.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-c903a14dc78b"></a>
-### GetBakedPoints
+### `GetBakedPoints()`
 
 Kind: `method`
 
@@ -194,7 +194,7 @@ A new array, possibly empty.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-9d8302ece5da"></a>
-### GetClosestOffset
+### `GetClosestOffset(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -221,7 +221,7 @@ The earliest closest distance on ties; zero for a one-point curve.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-e982838c1010"></a>
-### GetClosestPoint
+### `GetClosestPoint(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -248,7 +248,7 @@ The earliest segment's nearest point on ties; degenerate segments remain valid p
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-2bf081450535"></a>
-### GetPointIn
+### `GetPointIn(System.Int32)`
 
 Kind: `method`
 
@@ -274,7 +274,7 @@ The stored relative offset.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-2847bb281d56"></a>
-### GetPointOut
+### `GetPointOut(System.Int32)`
 
 Kind: `method`
 
@@ -300,7 +300,7 @@ The stored relative offset.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-0af7e5ecbe05"></a>
-### GetPointPosition
+### `GetPointPosition(System.Int32)`
 
 Kind: `method`
 
@@ -326,7 +326,7 @@ The stored position.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-a1dc0967a6ec"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -339,7 +339,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 Tooling receives typed descriptors for limits/cache policy and indexed points. Indexed descriptors address the current index and can become invalid after structural edits; copying uses the custom resource hook.
 
 <a id="member-beef35596d0b"></a>
-### OnResetState
+### `OnResetState()`
 
 Kind: `method`
 
@@ -348,7 +348,7 @@ protected override System.Void OnResetState()
 ```
 
 <a id="member-5d2c6887a38b"></a>
-### RemovePoint
+### `RemovePoint(System.Int32)`
 
 Kind: `method`
 
@@ -370,7 +370,7 @@ Removes an existing vertex and emits Changed then PropertyListChanged.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-8ddef6ca20ca"></a>
-### Sample
+### `Sample(System.Int32, System.Single)`
 
 Kind: `method`
 
@@ -398,7 +398,7 @@ A local position.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-7648fdee0545"></a>
-### SampleBaked
+### `SampleBaked(System.Single, System.Boolean)`
 
 Kind: `method`
 
@@ -426,7 +426,7 @@ The local sample; a one-point curve returns that point.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-8bb4f0b43f8a"></a>
-### SampleBakedWithRotation
+### `SampleBakedWithRotation(System.Single, System.Boolean)`
 
 Kind: `method`
 
@@ -454,7 +454,7 @@ A transform with tangent X, perpendicular Y and sampled Origin. A one-point or f
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-1e40ce7427ac"></a>
-### Samplef
+### `Samplef(System.Single)`
 
 Kind: `method`
 
@@ -481,7 +481,7 @@ A local position using Sample's endpoint behavior.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-8cce7e11082a"></a>
-### SetPointIn
+### `SetPointIn(System.Int32, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -505,7 +505,7 @@ Sets a relative incoming handle and emits Changed.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-13b626834a98"></a>
-### SetPointOut
+### `SetPointOut(System.Int32, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -529,7 +529,7 @@ Sets a relative outgoing handle and emits Changed.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-6135f1e178a7"></a>
-### SetPointPosition
+### `SetPointPosition(System.Int32, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -553,7 +553,7 @@ Sets a vertex position without changing its relative handles and emits Changed.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-9da1b1696fd3"></a>
-### Tessellate
+### `Tessellate(System.Int32, System.Single)`
 
 Kind: `method`
 
@@ -585,7 +585,7 @@ An independent array; one vertex returns one point, no vertices returns empty.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-84e9fb9bbb37"></a>
-### TessellateEvenLength
+### `TessellateEvenLength(System.Int32, System.Single)`
 
 Kind: `method`
 
@@ -613,7 +613,7 @@ An independent array; fewer than two vertices returns empty. At most 2^maxStages
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-e85be103959b"></a>
-### BakeInterval
+### `BakeInterval`
 
 Kind: `property`
 
@@ -639,7 +639,7 @@ Five initially; finite and positive.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-e73a1f27be37"></a>
-### PointCount
+### `PointCount`
 
 Kind: `property`
 

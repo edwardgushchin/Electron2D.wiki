@@ -35,7 +35,7 @@ public struct Electron2D.PhysicsShapeResult2D
 ## Member Details
 
 <a id="member-56971a3effa3"></a>
-### Collider
+### `Collider`
 
 Kind: `property`
 
@@ -52,7 +52,7 @@ Gets the scene collider, or null for a server-only collider.
 The live scene object when one exists.
 
 <a id="member-64391f8ed2a4"></a>
-### ColliderID
+### `ColliderID`
 
 Kind: `property`
 
@@ -69,7 +69,7 @@ Gets the scene object instance ID, or zero for a server-only collider.
 A managed instance ID or zero.
 
 <a id="member-c4ce9f0908d7"></a>
-### ColliderRID
+### `ColliderRID`
 
 Kind: `property`
 
@@ -86,7 +86,7 @@ Gets the stable RID of the intersecting collider.
 A nonempty server identity.
 
 <a id="member-965e3ba843f5"></a>
-### ShapeIndex
+### `ShapeIndex`
 
 Kind: `property`
 

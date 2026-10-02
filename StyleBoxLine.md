@@ -47,7 +47,7 @@ The supplied position/size are truncated before signed growth is applied and tru
 ## Member Details
 
 <a id="member-1eea57645603"></a>
-### .ctor
+### `StyleBoxLine()`
 
 Kind: `constructor`
 
@@ -60,7 +60,7 @@ public StyleBoxLine()
 Creates a horizontal black strip, thickness one and growth one at each end.
 
 <a id="member-566a13fd7bb0"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -69,7 +69,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-7be8cb83aa39"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -78,7 +78,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-a8230ac1f018"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -87,7 +87,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-4efb6bf62c3a"></a>
-### OnDraw
+### `OnDraw(Electron2D.CanvasItem, Electron2D.Rect2)`
 
 Kind: `method`
 
@@ -96,7 +96,7 @@ protected override System.Void OnDraw(Electron2D.CanvasItem canvasItem, Electron
 ```
 
 <a id="member-d687ed2b48d2"></a>
-### Color
+### `Color`
 
 Kind: `property`
 
@@ -118,7 +118,7 @@ Opaque black initially. Equal assignments emit Changed.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-eed56bcec60f"></a>
-### GrowBegin
+### `GrowBegin`
 
 Kind: `property`
 
@@ -140,7 +140,7 @@ One initially. Fractions are stored; drawing truncates the resulting pixel posit
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-d22468a4722b"></a>
-### GrowEnd
+### `GrowEnd`
 
 Kind: `property`
 
@@ -162,7 +162,7 @@ One initially. Fractions are stored; drawing truncates the resulting pixel size.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-5c25eed47770"></a>
-### Thickness
+### `Thickness`
 
 Kind: `property`
 
@@ -183,7 +183,7 @@ One initially. Each perpendicular style margin is half this value; zero draws no
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-9f00d183552b"></a>
-### Vertical
+### `Vertical`
 
 Kind: `property`
 

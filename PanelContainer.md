@@ -44,7 +44,7 @@ Content margins contribute to the minimum size and reduce propagated maximum bou
 ## Member Details
 
 <a id="member-5210ba74ed59"></a>
-### .ctor
+### `PanelContainer()`
 
 Kind: `constructor`
 
@@ -57,7 +57,7 @@ public PanelContainer()
 Creates a panel container with stopping pointer input and inherited maximum propagation.
 
 <a id="member-0067f8552ad0"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -66,7 +66,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-7051cefdb052"></a>
-### GetAllowedSizeFlagsHorizontal
+### `GetAllowedSizeFlagsHorizontal()`
 
 Kind: `method`
 
@@ -75,7 +75,7 @@ protected override Electron2D.Control.SizeFlags[] GetAllowedSizeFlagsHorizontal(
 ```
 
 <a id="member-5895be35235a"></a>
-### GetAllowedSizeFlagsVertical
+### `GetAllowedSizeFlagsVertical()`
 
 Kind: `method`
 
@@ -84,7 +84,7 @@ protected override Electron2D.Control.SizeFlags[] GetAllowedSizeFlagsVertical()
 ```
 
 <a id="member-b6e1fb98e138"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -93,7 +93,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-a5264590bbe6"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -102,7 +102,7 @@ protected override Electron2D.Vector2 OnGetMinimumSize()
 ```
 
 <a id="member-b9609233ea07"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 

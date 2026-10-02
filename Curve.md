@@ -71,7 +71,7 @@ Point insertion clamps to the current domain/value limits. SetPointValue permits
 ## Member Details
 
 <a id="member-23f9942488c1"></a>
-### .ctor
+### `Curve()`
 
 Kind: `constructor`
 
@@ -84,7 +84,7 @@ public Curve()
 Creates an empty curve with unit domain/value limits and bake resolution 100.
 
 <a id="member-ed34068a0550"></a>
-### DomainChanged
+### `DomainChanged`
 
 Kind: `event`
 
@@ -97,7 +97,7 @@ public event System.Action DomainChanged
 Occurs after a domain setter's Changed event, including equal assignments.
 
 <a id="member-54f318cd97a9"></a>
-### RangeChanged
+### `RangeChanged`
 
 Kind: `event`
 
@@ -110,7 +110,7 @@ public event System.Action RangeChanged
 Occurs after a value-limit setter; that setter does not emit Changed.
 
 <a id="member-1f9af3d0aedf"></a>
-### AddPoint
+### `AddPoint(Electron2D.Vector2, System.Single, System.Single, Electron2D.Curve.TangentMode, Electron2D.Curve.TangentMode)`
 
 Kind: `method`
 
@@ -144,7 +144,7 @@ The inserted index; equal offsets are retained.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-ed688c9ba9a0"></a>
-### Bake
+### `Bake()`
 
 Kind: `method`
 
@@ -161,7 +161,7 @@ Recomputes the evenly spaced sample cache without emitting an event.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-f72ab7f4816f"></a>
-### CleanDupes
+### `CleanDupes()`
 
 Kind: `method`
 
@@ -182,7 +182,7 @@ Preserves the first of each near-duplicate run. Emits Changed only when points w
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-feda3795ea58"></a>
-### ClearPoints
+### `ClearPoints()`
 
 Kind: `method`
 
@@ -199,7 +199,7 @@ Removes all points and emits Changed then PropertyListChanged; an empty curve is
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-29967d2e9b36"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -208,7 +208,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-9dc52dd75d5a"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -217,7 +217,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-14f4f71571ab"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -226,7 +226,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-5fe89ca4e364"></a>
-### GetDomainRange
+### `GetDomainRange()`
 
 Kind: `method`
 
@@ -247,7 +247,7 @@ The positive finite horizontal range.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-9001b892a460"></a>
-### GetPointLeftMode
+### `GetPointLeftMode(System.Int32)`
 
 Kind: `method`
 
@@ -273,7 +273,7 @@ Free or Linear.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-e81efa885a35"></a>
-### GetPointLeftTangent
+### `GetPointLeftTangent(System.Int32)`
 
 Kind: `method`
 
@@ -299,7 +299,7 @@ The stored slope; automatic duplicate-offset slopes may be nonfinite.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-e4e87d391147"></a>
-### GetPointPosition
+### `GetPointPosition(System.Int32)`
 
 Kind: `method`
 
@@ -325,7 +325,7 @@ The ordered offset and value.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-fd310fd3226f"></a>
-### GetPointRightMode
+### `GetPointRightMode(System.Int32)`
 
 Kind: `method`
 
@@ -351,7 +351,7 @@ Free or Linear.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-9b41bb936953"></a>
-### GetPointRightTangent
+### `GetPointRightTangent(System.Int32)`
 
 Kind: `method`
 
@@ -377,7 +377,7 @@ The stored slope; automatic duplicate-offset slopes may be nonfinite.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-e4147fde2ad3"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -390,7 +390,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 Tooling receives typed descriptors for limits/cache policy and indexed points. Indexed descriptors address the current index and can become invalid after structural edits; copying uses the custom resource hook.
 
 <a id="member-726cb8693034"></a>
-### GetValueRange
+### `GetValueRange()`
 
 Kind: `method`
 
@@ -411,7 +411,7 @@ The positive finite insertion-value range.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-64011b1bb293"></a>
-### OnResetState
+### `OnResetState()`
 
 Kind: `method`
 
@@ -420,7 +420,7 @@ protected override System.Void OnResetState()
 ```
 
 <a id="member-49b16576572a"></a>
-### RemovePoint
+### `RemovePoint(System.Int32)`
 
 Kind: `method`
 
@@ -442,7 +442,7 @@ Removes a point, refreshes surviving automatic tangents and emits Changed then P
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-15652c2800d2"></a>
-### Sample
+### `Sample(System.Single)`
 
 Kind: `method`
 
@@ -472,7 +472,7 @@ Zero for no points; otherwise a cubic sample with constant extrapolation past en
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-b907e198e881"></a>
-### SampleBaked
+### `SampleBaked(System.Single)`
 
 Kind: `method`
 
@@ -498,7 +498,7 @@ Linearly interpolated cached values, or zero for an empty curve.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-5f9df0f35b5c"></a>
-### SetPointLeftMode
+### `SetPointLeftMode(System.Int32, Electron2D.Curve.TangentMode)`
 
 Kind: `method`
 
@@ -521,7 +521,7 @@ Sets the left mode, recalculates its slope when Linear has a neighbor, and emits
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-867ffc75d1d5"></a>
-### SetPointLeftTangent
+### `SetPointLeftTangent(System.Int32, System.Single)`
 
 Kind: `method`
 
@@ -544,7 +544,7 @@ Sets a finite left slope, switches that side to Free, and emits Changed.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-4f68dc4c4ffc"></a>
-### SetPointOffset
+### `SetPointOffset(System.Int32, System.Single)`
 
 Kind: `method`
 
@@ -575,7 +575,7 @@ The new index. Reinsertion also clamps the point's value to current value limits
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-097a180db41b"></a>
-### SetPointRightMode
+### `SetPointRightMode(System.Int32, Electron2D.Curve.TangentMode)`
 
 Kind: `method`
 
@@ -598,7 +598,7 @@ Sets the right mode, recalculates its slope when Linear has a neighbor, and emit
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-044eb42556fa"></a>
-### SetPointRightTangent
+### `SetPointRightTangent(System.Int32, System.Single)`
 
 Kind: `method`
 
@@ -621,7 +621,7 @@ Sets a finite right slope, switches that side to Free, and emits Changed.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-63460e4b8515"></a>
-### SetPointValue
+### `SetPointValue(System.Int32, System.Single)`
 
 Kind: `method`
 
@@ -644,7 +644,7 @@ Sets a point's value without clamping to value limits, updates automatic tangent
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-9866a09b6d41"></a>
-### BakeResolution
+### `BakeResolution`
 
 Kind: `property`
 
@@ -670,7 +670,7 @@ Invalidates the cache without emitting Changed. Resolution one samples the last 
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-4d26a24edc6c"></a>
-### MaxDomain
+### `MaxDomain`
 
 Kind: `property`
 
@@ -696,7 +696,7 @@ One initially.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-404d901e2613"></a>
-### MaxValue
+### `MaxValue`
 
 Kind: `property`
 
@@ -722,7 +722,7 @@ One initially.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-c5050bac0b21"></a>
-### MinDomain
+### `MinDomain`
 
 Kind: `property`
 
@@ -748,7 +748,7 @@ Zero initially.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-f8a277897293"></a>
-### MinValue
+### `MinValue`
 
 Kind: `property`
 
@@ -774,7 +774,7 @@ Zero initially.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-3bdc5ae7c21f"></a>
-### PointCount
+### `PointCount`
 
 Kind: `property`
 

@@ -108,7 +108,7 @@ Image state is held in a managed byte buffer. Reads and writes are serialized pe
 ## Member Details
 
 <a id="member-2eca894ad8ba"></a>
-### MaxHeight
+### `MaxHeight`
 
 Kind: `constant`
 
@@ -121,7 +121,7 @@ public const System.Int32 MaxHeight = 16777216
 Gets the maximum accepted image height.
 
 <a id="member-8d19de384ca2"></a>
-### MaxWidth
+### `MaxWidth`
 
 Kind: `constant`
 
@@ -134,7 +134,7 @@ public const System.Int32 MaxWidth = 16777216
 Gets the maximum accepted image width.
 
 <a id="member-6c7df1da71f4"></a>
-### .ctor
+### `Image()`
 
 Kind: `constructor`
 
@@ -147,7 +147,7 @@ public Image()
 Initializes an empty image with no pixel data.
 
 <a id="member-016bd3c9bdd8"></a>
-### AdjustBCS
+### `AdjustBCS(System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -173,7 +173,7 @@ Adjusts RGB brightness, contrast, and saturation in every stored level.
 - `T:System.Exception`: A change subscriber throws after the adjustment commits.
 
 <a id="member-319ac7fb5ac4"></a>
-### BlendRect
+### `BlendRect(Electron2D.Image, Electron2D.Rect2i, Electron2D.Vector2i)`
 
 Kind: `method`
 
@@ -193,14 +193,14 @@ Alpha-composites a clipped source rectangle over this image.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: source is .
+- `T:System.ArgumentNullException`: source is null.
 - `T:System.ArgumentException`: The source and destination formats differ.
 - `T:System.InvalidOperationException`: Either image is empty or block-compressed.
 - `T:System.ObjectDisposedException`: Either image is disposing or disposed.
 - `T:System.Exception`: A change subscriber throws after the blend commits.
 
 <a id="member-96ea24c55239"></a>
-### BlendRectMask
+### `BlendRectMask(Electron2D.Image, Electron2D.Image, Electron2D.Rect2i, Electron2D.Vector2i)`
 
 Kind: `method`
 
@@ -221,14 +221,14 @@ Alpha-composites source pixels whose corresponding mask alpha is nonzero.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: source or mask is .
+- `T:System.ArgumentNullException`: source or mask is null.
 - `T:System.ArgumentException`: Formats or source/mask dimensions violate the operation contract.
 - `T:System.InvalidOperationException`: An image is empty or block-compressed, or source or mask lacks alpha.
 - `T:System.ObjectDisposedException`: An image is disposing or disposed.
 - `T:System.Exception`: A change subscriber throws after the blend commits.
 
 <a id="member-94a2123b1f62"></a>
-### BlitRect
+### `BlitRect(Electron2D.Image, Electron2D.Rect2i, Electron2D.Vector2i)`
 
 Kind: `method`
 
@@ -248,14 +248,14 @@ Copies a clipped source rectangle into this image without alpha blending.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: source is .
+- `T:System.ArgumentNullException`: source is null.
 - `T:System.ArgumentException`: The source and destination formats differ.
 - `T:System.InvalidOperationException`: Either image is empty or block-compressed.
 - `T:System.ObjectDisposedException`: Either image is disposing or disposed.
 - `T:System.Exception`: A change subscriber throws after the copy commits.
 
 <a id="member-b54817249288"></a>
-### BlitRectMask
+### `BlitRectMask(Electron2D.Image, Electron2D.Image, Electron2D.Rect2i, Electron2D.Vector2i)`
 
 Kind: `method`
 
@@ -276,14 +276,14 @@ Copies source pixels whose corresponding mask alpha is nonzero.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: source or mask is .
+- `T:System.ArgumentNullException`: source or mask is null.
 - `T:System.ArgumentException`: Formats or source/mask dimensions violate the operation contract.
 - `T:System.InvalidOperationException`: An image is empty or block-compressed, or the mask has no alpha channel.
 - `T:System.ObjectDisposedException`: An image is disposing or disposed.
 - `T:System.Exception`: A change subscriber throws after the copy commits.
 
 <a id="member-8af3d1f301e5"></a>
-### BumpMapToNormalMap
+### `BumpMapToNormalMap(System.Single)`
 
 Kind: `method`
 
@@ -307,7 +307,7 @@ Converts a height image into a wrapping RGBA8 tangent-space normal map.
 - `T:System.Exception`: A change subscriber throws after the conversion commits.
 
 <a id="member-8c131d1eaf83"></a>
-### ClearMipmaps
+### `ClearMipmaps()`
 
 Kind: `method`
 
@@ -325,7 +325,7 @@ Removes all mip levels while retaining the base image unchanged.
 - `T:System.Exception`: A change subscriber throws after the operation commits.
 
 <a id="member-cbf07a6483b6"></a>
-### ComputeImageMetrics
+### `ComputeImageMetrics(Electron2D.Image, System.Boolean)`
 
 Kind: `method`
 
@@ -348,12 +348,12 @@ Maximum, mean, squared, root-mean-squared, and peak signal-to-noise values in 8-
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: comparedImage is .
+- `T:System.ArgumentNullException`: comparedImage is null.
 - `T:System.InvalidOperationException`: Either image is empty, compressed, or contains a component outside `0..1`.
 - `T:System.ObjectDisposedException`: Either image is disposing or disposed.
 
 <a id="member-181d16096fbe"></a>
-### Convert
+### `Convert(Electron2D.Image.Format)`
 
 Kind: `method`
 
@@ -377,7 +377,7 @@ Converts every stored level to another uncompressed pixel format.
 - `T:System.Exception`: A change subscriber throws after the conversion commits.
 
 <a id="member-ec7d13bc9917"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -386,7 +386,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-c841657888cd"></a>
-### CopyFrom
+### `CopyFrom(Electron2D.Image)`
 
 Kind: `method`
 
@@ -404,12 +404,12 @@ Copies all image state from another image while preserving this resource's ident
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: source is .
+- `T:System.ArgumentNullException`: source is null.
 - `T:System.ObjectDisposedException`: Either image is disposing or disposed.
 - `T:System.Exception`: A change subscriber throws after the copied state commits.
 
 <a id="member-0d36c1267cd0"></a>
-### Create
+### `Create(System.Int32, System.Int32, System.Boolean, Electron2D.Image.Format)`
 
 Kind: `method`
 
@@ -437,7 +437,7 @@ A new independent image.
 - `T:System.ArgumentOutOfRangeException`: A dimension or format is invalid, the pixel limit is exceeded, or the required buffer cannot be represented by a managed array.
 
 <a id="member-647c9b13ed66"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -446,7 +446,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-9b749caee7d6"></a>
-### CreateEmpty
+### `CreateEmpty(System.Int32, System.Int32, System.Boolean, Electron2D.Image.Format)`
 
 Kind: `method`
 
@@ -474,7 +474,7 @@ A new independent image.
 - `T:System.ArgumentOutOfRangeException`: A dimension or format is invalid, the pixel limit is exceeded, or the required buffer cannot be represented by a managed array.
 
 <a id="member-ed5b76c99774"></a>
-### CreateFromData
+### `CreateFromData(System.Int32, System.Int32, System.Boolean, Electron2D.Image.Format, System.Byte[])`
 
 Kind: `method`
 
@@ -500,12 +500,12 @@ A new independent image.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: data is .
+- `T:System.ArgumentNullException`: data is null.
 - `T:System.ArgumentException`: The byte count does not exactly match the declared image.
 - `T:System.ArgumentOutOfRangeException`: A dimension or format is invalid or exceeds the supported bounds.
 
 <a id="member-d6f04d859dcd"></a>
-### Crop
+### `Crop(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -530,7 +530,7 @@ Crops or expands the image from its top-left corner, filling new pixels with tra
 - `T:System.Exception`: A change subscriber throws after the crop commits.
 
 <a id="member-91c5f4e90231"></a>
-### DetectAlpha
+### `DetectAlpha()`
 
 Kind: `method`
 
@@ -551,7 +551,7 @@ Electron2D.Image.AlphaMode.None, Electron2D.Image.AlphaMode.Bit, or Electron2D.I
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 
 <a id="member-fbb977e7cfde"></a>
-### DetectUsedChannels
+### `DetectUsedChannels(Electron2D.Image.CompressSource)`
 
 Kind: `method`
 
@@ -578,7 +578,7 @@ The detected channel set.
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 
 <a id="member-51ff613216d2"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -587,7 +587,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-0a56f37fb5c5"></a>
-### Fill
+### `Fill(Electron2D.Color)`
 
 Kind: `method`
 
@@ -610,7 +610,7 @@ Fills every pixel in every stored level with one color.
 - `T:System.Exception`: A change subscriber throws after the fill commits.
 
 <a id="member-b9839c22101b"></a>
-### FillRect
+### `FillRect(Electron2D.Rect2i, Electron2D.Color)`
 
 Kind: `method`
 
@@ -634,7 +634,7 @@ Fills the base-level intersection of a rectangle and the image bounds.
 - `T:System.Exception`: A change subscriber throws after the fill commits.
 
 <a id="member-16f83039478e"></a>
-### FixAlphaEdges
+### `FixAlphaEdges()`
 
 Kind: `method`
 
@@ -657,7 +657,7 @@ Search is limited to a four-pixel radius. Alpha values are not changed.
 - `T:System.Exception`: A change subscriber throws after the operation commits.
 
 <a id="member-4bb6abb05439"></a>
-### FlipX
+### `FlipX()`
 
 Kind: `method`
 
@@ -676,7 +676,7 @@ Flips every stored level horizontally.
 - `T:System.Exception`: A change subscriber throws after the flip commits.
 
 <a id="member-aca12a0a7b81"></a>
-### FlipY
+### `FlipY()`
 
 Kind: `method`
 
@@ -695,7 +695,7 @@ Flips every stored level vertically.
 - `T:System.Exception`: A change subscriber throws after the flip commits.
 
 <a id="member-0b098bc4b059"></a>
-### GenerateMipmaps
+### `GenerateMipmaps(System.Boolean)`
 
 Kind: `method`
 
@@ -718,7 +718,7 @@ Generates a complete lower-resolution mip chain from the base image.
 - `T:System.Exception`: A change subscriber throws after the chain commits.
 
 <a id="member-3571db48737c"></a>
-### GetData
+### `GetData()`
 
 Kind: `method`
 
@@ -739,7 +739,7 @@ The base level followed by all mip levels, or an empty array for an empty image.
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 
 <a id="member-9e2912f4f85f"></a>
-### GetMipmapOffset
+### `GetMipmapOffset(System.Int32)`
 
 Kind: `method`
 
@@ -766,7 +766,7 @@ The zero-based byte offset.
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 
 <a id="member-1644d0bfea00"></a>
-### GetPixel
+### `GetPixel(Electron2D.Vector2i)`
 
 Kind: `method`
 
@@ -793,7 +793,7 @@ The decoded color.
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 
 <a id="member-aa545229fd15"></a>
-### GetPixel
+### `GetPixel(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -821,7 +821,7 @@ The decoded color.
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 
 <a id="member-895d7ea39d18"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -830,7 +830,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-32a92d25a8b9"></a>
-### GetRegion
+### `GetRegion(Electron2D.Rect2i)`
 
 Kind: `method`
 
@@ -856,7 +856,7 @@ An empty image when the intersection has no area; otherwise an uncompressed imag
 - `T:System.ObjectDisposedException`: This image is disposing or disposed.
 
 <a id="member-e346f42c6506"></a>
-### GetUsedRect
+### `GetUsedRect()`
 
 Kind: `method`
 
@@ -878,7 +878,7 @@ An empty rectangle when no pixel is visible; otherwise half-open pixel bounds.
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 
 <a id="member-a3d0f72cb673"></a>
-### LinearToSRGB
+### `LinearToSRGB()`
 
 Kind: `method`
 
@@ -897,7 +897,7 @@ Converts RGB components from linear encoding to nonlinear sRGB encoding.
 - `T:System.Exception`: A change subscriber throws after the conversion commits.
 
 <a id="member-f921f718ed8d"></a>
-### Load
+### `Load(System.String)`
 
 Kind: `method`
 
@@ -925,7 +925,7 @@ Input is bounded to 64 MiB. Decoding produces a copied RGBA8 base image without 
 - `T:System.ObjectDisposedException`: The image is disposed.
 
 <a id="member-3a3ae2078dd6"></a>
-### LoadBMPFromBuffer
+### `LoadBMPFromBuffer(System.ReadOnlySpan<System.Byte>)`
 
 Kind: `method`
 
@@ -951,7 +951,7 @@ Produces RGBA8 without mipmaps. Failure preserves pixels; success emits Changed.
 - `T:System.ObjectDisposedException`: The image is disposed.
 
 <a id="member-9dff99c664bf"></a>
-### LoadFromFile
+### `LoadFromFile(System.String)`
 
 Kind: `method`
 
@@ -982,7 +982,7 @@ An independent caller-owned image.
 - `T:System.IO.IOException`: The file cannot be read.
 
 <a id="member-f56e87cad0ec"></a>
-### LoadJPGFromBuffer
+### `LoadJPGFromBuffer(System.ReadOnlySpan<System.Byte>)`
 
 Kind: `method`
 
@@ -1008,7 +1008,7 @@ Produces RGBA8 with opaque alpha and no mipmaps. Failure preserves pixels; succe
 - `T:System.ObjectDisposedException`: The image is disposed.
 
 <a id="member-9e552364920e"></a>
-### LoadPNGFromBuffer
+### `LoadPNGFromBuffer(System.ReadOnlySpan<System.Byte>)`
 
 Kind: `method`
 
@@ -1034,7 +1034,7 @@ Produces RGBA8 without mipmaps. Failure preserves pixels; success emits Changed.
 - `T:System.ObjectDisposedException`: The image is disposed.
 
 <a id="member-a69f62eeab2a"></a>
-### LoadSVGFromBuffer
+### `LoadSVGFromBuffer(System.ReadOnlySpan<System.Byte>, System.Single)`
 
 Kind: `method`
 
@@ -1062,7 +1062,7 @@ Produces an RGBA8 base image without mipmaps. The document must have finite intr
 - `T:System.ObjectDisposedException`: The image is disposed.
 
 <a id="member-a38a8390809a"></a>
-### LoadSVGFromString
+### `LoadSVGFromString(System.String, System.Single)`
 
 Kind: `method`
 
@@ -1091,7 +1091,7 @@ Uses the same size, format and failure contract as Electron2D.Image.LoadSVGFromB
 - `T:System.ObjectDisposedException`: The image is disposed.
 
 <a id="member-f4d68cff59c3"></a>
-### LoadTGAFromBuffer
+### `LoadTGAFromBuffer(System.ReadOnlySpan<System.Byte>)`
 
 Kind: `method`
 
@@ -1117,7 +1117,7 @@ Produces RGBA8 without mipmaps. Failure preserves pixels; success emits Changed.
 - `T:System.ObjectDisposedException`: The image is disposed.
 
 <a id="member-d57203b63840"></a>
-### LoadWebPFromBuffer
+### `LoadWebPFromBuffer(System.ReadOnlySpan<System.Byte>)`
 
 Kind: `method`
 
@@ -1143,7 +1143,7 @@ Produces RGBA8 without mipmaps. Animated input supplies its first frame. Failure
 - `T:System.ObjectDisposedException`: The image is disposed.
 
 <a id="member-2a544ce51578"></a>
-### NormalMapToXY
+### `NormalMapToXY()`
 
 Kind: `method`
 
@@ -1162,7 +1162,7 @@ Packs normal-map X and Y components into LA8 luminance and alpha storage.
 - `T:System.Exception`: A change subscriber throws after the conversion commits.
 
 <a id="member-56eddd6cf95a"></a>
-### PremultiplyAlpha
+### `PremultiplyAlpha()`
 
 Kind: `method`
 
@@ -1181,7 +1181,7 @@ Multiplies every stored RGB component by its alpha component.
 - `T:System.Exception`: A change subscriber throws after the operation commits.
 
 <a id="member-aef88f79e3e2"></a>
-### RGBEToSRGB
+### `RGBEToSRGB()`
 
 Kind: `method`
 
@@ -1203,7 +1203,7 @@ A new independent image that preserves the source mipmap policy.
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 
 <a id="member-87cfc087b03b"></a>
-### Resize
+### `Resize(System.Int32, System.Int32, Electron2D.Image.Interpolation)`
 
 Kind: `method`
 
@@ -1229,7 +1229,7 @@ Resizes the base image and regenerates an existing mip chain.
 - `T:System.Exception`: A change subscriber throws after the resize commits.
 
 <a id="member-675e151fe00d"></a>
-### ResizeToPowerOfTwo
+### `ResizeToPowerOfTwo(System.Boolean, Electron2D.Image.Interpolation)`
 
 Kind: `method`
 
@@ -1254,7 +1254,7 @@ Resizes each dimension to the next power of two and optionally makes the result 
 - `T:System.Exception`: A change subscriber throws after the resize commits.
 
 <a id="member-4b51fc74a584"></a>
-### Rotate180
+### `Rotate180()`
 
 Kind: `method`
 
@@ -1273,7 +1273,7 @@ Rotates every stored level by 180 degrees.
 - `T:System.Exception`: A change subscriber throws after the rotation commits.
 
 <a id="member-5c473efd0d27"></a>
-### Rotate90
+### `Rotate90(Electron2D.ClockDirection)`
 
 Kind: `method`
 
@@ -1297,7 +1297,7 @@ Rotates the base image by 90 degrees and regenerates an existing mip chain.
 - `T:System.Exception`: A change subscriber throws after the rotation commits.
 
 <a id="member-e06494c69255"></a>
-### SRGBToLinear
+### `SRGBToLinear()`
 
 Kind: `method`
 
@@ -1316,7 +1316,7 @@ Converts RGB components from nonlinear sRGB encoding to linear encoding.
 - `T:System.Exception`: A change subscriber throws after the conversion commits.
 
 <a id="member-0c911ddd3b5f"></a>
-### SaveJPG
+### `SaveJPG(System.String, System.Single)`
 
 Kind: `method`
 
@@ -1346,7 +1346,7 @@ Uses SaveJPGToBuffer, then atomically replaces the destination. Parent directori
 - `T:System.ObjectDisposedException`: The image is disposed.
 
 <a id="member-0f160c4c7ce9"></a>
-### SaveJPGToBuffer
+### `SaveJPGToBuffer(System.Single)`
 
 Kind: `method`
 
@@ -1379,7 +1379,7 @@ Caller-owned encoded bytes.
 - `T:System.ObjectDisposedException`: The image is disposed.
 
 <a id="member-2aae73d663db"></a>
-### SavePNG
+### `SavePNG(System.String)`
 
 Kind: `method`
 
@@ -1407,7 +1407,7 @@ Uses SavePNGToBuffer, then atomically replaces the destination. Parent directori
 - `T:System.ObjectDisposedException`: The image is disposed.
 
 <a id="member-17001bfcbe5e"></a>
-### SavePNGToBuffer
+### `SavePNGToBuffer()`
 
 Kind: `method`
 
@@ -1435,7 +1435,7 @@ Caller-owned encoded bytes.
 - `T:System.ObjectDisposedException`: The image is disposed.
 
 <a id="member-3e9b3f66a44d"></a>
-### SetData
+### `SetData(System.Int32, System.Int32, System.Boolean, Electron2D.Image.Format, System.Byte[])`
 
 Kind: `method`
 
@@ -1457,14 +1457,14 @@ Replaces the complete image state by copying a raw base-level and optional mipma
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: data is .
+- `T:System.ArgumentNullException`: data is null.
 - `T:System.ArgumentException`: The byte count does not exactly match the declared image.
 - `T:System.ArgumentOutOfRangeException`: A dimension or format is invalid or exceeds the supported bounds.
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 - `T:System.Exception`: A change subscriber throws after the new state commits.
 
 <a id="member-66b63e281950"></a>
-### SetPixel
+### `SetPixel(Electron2D.Vector2i, Electron2D.Color)`
 
 Kind: `method`
 
@@ -1493,7 +1493,7 @@ Existing mip levels are not regenerated; call Electron2D.Image.GenerateMipmaps(S
 - `T:System.Exception`: A change subscriber throws after the pixel commits.
 
 <a id="member-01347821d7fd"></a>
-### SetPixel
+### `SetPixel(System.Int32, System.Int32, Electron2D.Color)`
 
 Kind: `method`
 
@@ -1523,7 +1523,7 @@ Existing mip levels are not regenerated; call Electron2D.Image.GenerateMipmaps(S
 - `T:System.Exception`: A change subscriber throws after the pixel commits.
 
 <a id="member-177050fee802"></a>
-### ShrinkX2
+### `ShrinkX2()`
 
 Kind: `method`
 
@@ -1542,7 +1542,7 @@ Halves both dimensions using box filtering, clamped to one pixel, and regenerate
 - `T:System.Exception`: A change subscriber throws after the resize commits.
 
 <a id="member-9e0844c0eae0"></a>
-### DataSize
+### `DataSize`
 
 Kind: `property`
 
@@ -1563,7 +1563,7 @@ Zero for an empty image; otherwise the base level and every mip level in bytes.
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 
 <a id="member-2903591cb4d8"></a>
-### HasMipmaps
+### `HasMipmaps`
 
 Kind: `property`
 
@@ -1577,14 +1577,14 @@ Gets whether lower-resolution mip levels follow the base level in the raw buffer
 
 #### Value
 
-only when at least one complete mip level is stored.
+true only when at least one complete mip level is stored.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 
 <a id="member-5325c130e95b"></a>
-### Height
+### `Height`
 
 Kind: `property`
 
@@ -1605,7 +1605,7 @@ A value from zero through Electron2D.Image.MaxHeight.
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 
 <a id="member-e3050d3dddb6"></a>
-### IsCompressed
+### `IsCompressed`
 
 Kind: `property`
 
@@ -1619,14 +1619,14 @@ Gets whether the current format uses GPU block compression.
 
 #### Value
 
-for the DXT, RGTC, BPTC, ETC, ETC2, or ASTC format families.
+true for the DXT, RGTC, BPTC, ETC, ETC2, or ASTC format families.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 
 <a id="member-07f61077adb8"></a>
-### IsEmpty
+### `IsEmpty`
 
 Kind: `property`
 
@@ -1640,14 +1640,14 @@ Gets whether the image has no dimensions and no pixel data.
 
 #### Value
 
-only for the canonical zero-by-zero empty state.
+true only for the canonical zero-by-zero empty state.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 
 <a id="member-37f1a25e648a"></a>
-### IsInvisible
+### `IsInvisible`
 
 Kind: `property`
 
@@ -1661,14 +1661,14 @@ Gets whether every base-level pixel is fully transparent.
 
 #### Value
 
-for an empty image or when every alpha-capable base-level pixel has zero alpha.
+true for an empty image or when every alpha-capable base-level pixel has zero alpha.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 
 <a id="member-1eb34cd5bf73"></a>
-### MipmapCount
+### `MipmapCount`
 
 Kind: `property`
 
@@ -1689,7 +1689,7 @@ Zero when mipmaps are absent or the image is empty.
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 
 <a id="member-ac4f76846d89"></a>
-### PixelFormat
+### `PixelFormat`
 
 Kind: `property`
 
@@ -1710,7 +1710,7 @@ Electron2D.Image.Format.L8 for a newly constructed empty image; otherwise the co
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 
 <a id="member-e3c8d6847072"></a>
-### Size
+### `Size`
 
 Kind: `property`
 
@@ -1731,7 +1731,7 @@ Zero for an empty image; otherwise the current positive width and height.
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 
 <a id="member-b82f9d9321b0"></a>
-### Width
+### `Width`
 
 Kind: `property`
 

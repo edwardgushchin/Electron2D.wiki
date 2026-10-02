@@ -40,7 +40,7 @@ Arrays are borrowed while passing this value to a mesh. Adding a surface copies 
 ## Member Details
 
 <a id="member-56195b9fb40b"></a>
-### .ctor
+### `MeshSurfaceData()`
 
 Kind: `constructor`
 
@@ -53,7 +53,7 @@ public MeshSurfaceData()
 Creates an empty set of typed surface arrays.
 
 <a id="member-c46937dcd07a"></a>
-### Colors
+### `Colors`
 
 Kind: `property`
 
@@ -70,7 +70,7 @@ Gets or sets optional vertex colors.
 Empty or one finite color per vertex.
 
 <a id="member-11d859bb3de8"></a>
-### Indices
+### `Indices`
 
 Kind: `property`
 
@@ -87,7 +87,7 @@ Gets or sets optional indices defining primitive vertex order.
 Empty initially; each index must address Vertices when consumed.
 
 <a id="member-3dc985979bb2"></a>
-### UVs
+### `UVs`
 
 Kind: `property`
 
@@ -104,7 +104,7 @@ Gets or sets optional primary texture coordinates.
 Empty or one finite normalized-space coordinate per vertex; values outside zero through one retain sampler behavior.
 
 <a id="member-ca6927559444"></a>
-### Vertices
+### `Vertices`
 
 Kind: `property`
 

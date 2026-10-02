@@ -40,7 +40,7 @@ Supported resources are image textures, dynamic font files and WAV/MP3/Ogg audio
 ## Member Details
 
 <a id="member-2250e1b0dad0"></a>
-### Exists
+### `Exists(System.String)`
 
 Kind: `method`
 
@@ -49,7 +49,7 @@ public static System.Boolean Exists<TResource>(System.String path)
 ```
 
 <a id="member-884bec15ba40"></a>
-### GetCachedRef
+### `GetCachedRef(System.String)`
 
 Kind: `method`
 
@@ -58,7 +58,7 @@ public static TResource GetCachedRef<TResource>(System.String path)
 ```
 
 <a id="member-bb8993f82127"></a>
-### GetRecognizedExtensionsForType
+### `GetRecognizedExtensionsForType()`
 
 Kind: `method`
 
@@ -67,7 +67,7 @@ public static System.String[] GetRecognizedExtensionsForType<TResource>()
 ```
 
 <a id="member-cbe43c14b72e"></a>
-### HasCached
+### `HasCached(System.String)`
 
 Kind: `method`
 
@@ -92,7 +92,7 @@ True for a live registered resource, including a resource registered outside thi
 - `T:System.ArgumentException`: The path is null or empty.
 
 <a id="member-b8dbcdb9271d"></a>
-### Load
+### `Load(System.String, Electron2D.ResourceLoader.CacheMode)`
 
 Kind: `method`
 

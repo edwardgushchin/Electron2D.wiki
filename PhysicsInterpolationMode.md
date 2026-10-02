@@ -34,7 +34,7 @@ public enum Electron2D.PhysicsInterpolationMode
 ## Member Details
 
 <a id="member-a6879ae94c4c"></a>
-### Inherit
+### `Inherit`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.PhysicsInterpolationMode Inherit = 0
 Uses the nearest ancestor policy; a root defaults to on.
 
 <a id="member-b5cf584287b7"></a>
-### Off
+### `Off`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.PhysicsInterpolationMode Off = 2
 Disables interpolation for this node and inheriting descendants.
 
 <a id="member-a6804ec38a12"></a>
-### On
+### `On`
 
 Kind: `enumValue`
 

@@ -42,7 +42,7 @@ The owning tree updates the timer after node callbacks in the selected frame lan
 ## Member Details
 
 <a id="member-b2af932f340d"></a>
-### Timeout
+### `Timeout`
 
 Kind: `event`
 
@@ -59,7 +59,7 @@ Occurs once when the remaining delay reaches zero.
 Delivery is synchronous on the tree owner thread after node callbacks and before deferred work. The timer is disposed after the event invocation returns or throws. A handler failure propagates through the owning frame as part of an System.AggregateException.
 
 <a id="member-b44ba4a1476e"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -72,7 +72,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 Removes the timer from its tree, clears timeout subscribers, and calls the base implementation.
 
 <a id="member-41155a7cfc2d"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -85,7 +85,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 Appends this class's remaining-time and processing-policy descriptors.
 
 <a id="member-e8be41c31f90"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 
@@ -102,7 +102,7 @@ Requires the owner thread while this timer remains owned by a scene tree.
 - `T:System.InvalidOperationException`: The caller is not the owner thread.
 
 <a id="member-6e5d3a7ec456"></a>
-### TimeLeft
+### `TimeLeft`
 
 Kind: `property`
 

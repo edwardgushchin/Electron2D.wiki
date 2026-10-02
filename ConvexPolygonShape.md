@@ -43,7 +43,7 @@ Polygons wider than one backend fixture are partitioned into convex pieces. A di
 ## Member Details
 
 <a id="member-eac340b4cc25"></a>
-### .ctor
+### `ConvexPolygonShape()`
 
 Kind: `constructor`
 
@@ -56,7 +56,7 @@ public ConvexPolygonShape()
 Creates an empty polygon with no collision fixture.
 
 <a id="member-ff4bd4a9e2ea"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -65,7 +65,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-fc4e41dc2e9d"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -74,7 +74,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-fac4fb01d720"></a>
-### GetRect
+### `GetRect()`
 
 Kind: `method`
 
@@ -83,7 +83,7 @@ public override Electron2D.Rect2 GetRect()
 ```
 
 <a id="member-2e43d3945aae"></a>
-### SetPointCloud
+### `SetPointCloud(System.ReadOnlySpan<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -104,7 +104,7 @@ Computes the convex hull of a point cloud and assigns it as Electron2D.ConvexPol
 - `T:System.ArgumentException`: The cloud has fewer than three noncollinear hull points or an invalid coordinate.
 
 <a id="member-85d730da3d1f"></a>
-### Points
+### `Points`
 
 Kind: `property`
 

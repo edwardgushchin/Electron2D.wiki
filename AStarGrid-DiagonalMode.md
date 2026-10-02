@@ -36,7 +36,7 @@ public enum Electron2D.AStarGrid.DiagonalMode
 ## Member Details
 
 <a id="member-8e5fd27ff058"></a>
-### Always
+### `Always`
 
 Kind: `enumValue`
 
@@ -49,7 +49,7 @@ public const Electron2D.AStarGrid.DiagonalMode Always = 0
 Allow every unblocked diagonal destination.
 
 <a id="member-9cd2ef3fc3be"></a>
-### AtLeastOneWalkable
+### `AtLeastOneWalkable`
 
 Kind: `enumValue`
 
@@ -62,7 +62,7 @@ public const Electron2D.AStarGrid.DiagonalMode AtLeastOneWalkable = 2
 Require either neighboring cardinal cell to be walkable.
 
 <a id="member-2ef4f7d33829"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -75,7 +75,7 @@ public const Electron2D.AStarGrid.DiagonalMode Max = 4
 Exclusive upper bound for valid modes.
 
 <a id="member-c089989161b9"></a>
-### Never
+### `Never`
 
 Kind: `enumValue`
 
@@ -88,7 +88,7 @@ public const Electron2D.AStarGrid.DiagonalMode Never = 1
 Traverse only cardinal neighbors.
 
 <a id="member-1e85722b3a1d"></a>
-### OnlyIfNoObstacles
+### `OnlyIfNoObstacles`
 
 Kind: `enumValue`
 

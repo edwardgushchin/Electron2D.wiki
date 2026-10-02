@@ -42,7 +42,7 @@ public sealed class Electron2D.InputEventJoypadButton
 ## Member Details
 
 <a id="member-bccaa65f383b"></a>
-### .ctor
+### `InputEventJoypadButton()`
 
 Kind: `constructor`
 
@@ -51,7 +51,7 @@ public InputEventJoypadButton()
 ```
 
 <a id="member-835546ac23df"></a>
-### AsText
+### `AsText()`
 
 Kind: `method`
 
@@ -76,7 +76,7 @@ A numbered button with an optional known control description and pressure suffix
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-cd3354445c07"></a>
-### CopyEventStateTo
+### `CopyEventStateTo(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -85,7 +85,7 @@ protected override System.Void CopyEventStateTo(Electron2D.InputEvent target)
 ```
 
 <a id="member-e72ce9c3ac98"></a>
-### CreateEventInstance
+### `CreateEventInstance()`
 
 Kind: `method`
 
@@ -94,7 +94,7 @@ protected override Electron2D.InputEvent CreateEventInstance()
 ```
 
 <a id="member-91f040c55d1a"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -103,7 +103,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-90d3e3154a3d"></a>
-### IsMatch
+### `IsMatch(Electron2D.InputEvent, System.Boolean)`
 
 Kind: `method`
 
@@ -112,7 +112,7 @@ public override System.Boolean IsMatch(Electron2D.InputEvent event, System.Boole
 ```
 
 <a id="member-9ce5aa340b5b"></a>
-### ButtonIndex
+### `ButtonIndex`
 
 Kind: `property`
 
@@ -134,7 +134,7 @@ A standardized or arbitrary signed raw button index.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-70403f27c576"></a>
-### Pressed
+### `Pressed`
 
 Kind: `property`
 
@@ -148,14 +148,14 @@ Gets or sets whether the controller button is pressed.
 
 #### Value
 
-for a release; for a press.
+false for a release; true for a press.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-65850cfbed80"></a>
-### Pressure
+### `Pressure`
 
 Kind: `property`
 

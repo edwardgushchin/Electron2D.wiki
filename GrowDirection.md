@@ -34,7 +34,7 @@ public enum Electron2D.GrowDirection
 ## Member Details
 
 <a id="member-7666b6e9f460"></a>
-### Begin
+### `Begin`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.GrowDirection Begin = 0
 Keep the trailing edge fixed.
 
 <a id="member-ae06093e3b16"></a>
-### Both
+### `Both`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.GrowDirection Both = 2
 Move both edges equally around the center.
 
 <a id="member-a6f7207b554a"></a>
-### End
+### `End`
 
 Kind: `enumValue`
 

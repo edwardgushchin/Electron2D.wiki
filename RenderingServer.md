@@ -77,7 +77,7 @@ Engine.Run owns startup, frame submission and shutdown on the scene owner thread
 ## Member Details
 
 <a id="member-020c4c97a205"></a>
-### CanvasLayerMax
+### `CanvasLayerMax`
 
 Kind: `constant`
 
@@ -90,7 +90,7 @@ public const System.Int32 CanvasLayerMax = 2147483647
 Specifies the largest canvas-layer index, drawn after every smaller layer index.
 
 <a id="member-aa366a36245f"></a>
-### CanvasLayerMin
+### `CanvasLayerMin`
 
 Kind: `constant`
 
@@ -103,7 +103,7 @@ public const System.Int32 CanvasLayerMin = -2147483648
 Specifies the smallest canvas-layer index, drawn before every greater layer index.
 
 <a id="member-add56296c8a7"></a>
-### FramePostDraw
+### `FramePostDraw`
 
 Kind: `event`
 
@@ -120,7 +120,7 @@ Occurs after the canvas frame is submitted to the active backend.
 Submission does not imply the GPU has completed or the compositor has displayed the frame. Runs synchronously on the owner thread. Frame or event-pump re-entry is rejected.
 
 <a id="member-d69e7207b84f"></a>
-### FramePreDraw
+### `FramePreDraw`
 
 Kind: `event`
 
@@ -137,7 +137,7 @@ Occurs before the scene's canvas commands are prepared for a frame.
 Runs after animated textures advance and emit frame-change notifications, synchronously on the owner thread within the scene execution barrier. A failing subscriber aborts this frame and Engine.Run cleans up before propagating the error.
 
 <a id="member-ff272a0febf8"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -146,7 +146,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-690d526dcfb1"></a>
-### FreeRID
+### `FreeRID(Electron2D.RID)`
 
 Kind: `method`
 
@@ -173,7 +173,7 @@ Resource-owned identities must be released by their resource. Retained commands 
 - `T:System.ObjectDisposedException`: The renderer is disposed.
 
 <a id="member-ce02e7d8041b"></a>
-### GetCurrentRenderingDriverName
+### `GetCurrentRenderingDriverName()`
 
 Kind: `method`
 
@@ -195,7 +195,7 @@ The SDL GPU or SDL_Renderer driver name.
 - `T:System.ObjectDisposedException`: The service is disposed.
 
 <a id="member-2295fb0be349"></a>
-### GetCurrentRenderingMethod
+### `GetCurrentRenderingMethod()`
 
 Kind: `method`
 
@@ -217,7 +217,7 @@ gpu or compatibility.
 - `T:System.ObjectDisposedException`: The service is disposed.
 
 <a id="member-02200c952c15"></a>
-### GetDefaultClearColor
+### `GetDefaultClearColor()`
 
 Kind: `method`
 
@@ -239,7 +239,7 @@ The current clear color, initialized from ProjectSettings.DefaultClearColor.
 - `T:System.ObjectDisposedException`: The service is disposed.
 
 <a id="member-4bac72300e63"></a>
-### MeshAddSurfaceFromArrays
+### `MeshAddSurfaceFromArrays(Electron2D.RID, Electron2D.Mesh.PrimitiveType, Electron2D.MeshSurfaceData, Electron2D.Mesh.ArrayFormat)`
 
 Kind: `method`
 
@@ -264,7 +264,7 @@ Adds copied typed surface channels to an owned mesh.
 - `T:System.InvalidOperationException`: The mesh is borrowed or owned by another renderer.
 
 <a id="member-9a2457d8d24f"></a>
-### MeshClear
+### `MeshClear(Electron2D.RID)`
 
 Kind: `method`
 
@@ -281,7 +281,7 @@ Removes every surface from an owned mesh.
 - `mesh`: Owned mesh identity.
 
 <a id="member-df1c7ee431e6"></a>
-### MeshCreate
+### `MeshCreate()`
 
 Kind: `method`
 
@@ -302,7 +302,7 @@ A logical mesh identity owned until FreeRID or renderer shutdown.
 - `T:System.InvalidOperationException`: The renderer is off-owner or submitting.
 
 <a id="member-863b828f8723"></a>
-### MeshGetSurfaceCount
+### `MeshGetSurfaceCount(Electron2D.RID)`
 
 Kind: `method`
 
@@ -323,7 +323,7 @@ The current surface count.
 - `mesh`: Borrowed or owned mesh identity.
 
 <a id="member-b7eef05cc48c"></a>
-### MeshSurfaceGetArrayIndexLen
+### `MeshSurfaceGetArrayIndexLen(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
@@ -345,7 +345,7 @@ Zero for sequential vertices.
 - `surface`: Existing zero-based surface index.
 
 <a id="member-19102059b9e0"></a>
-### MeshSurfaceGetArrayLen
+### `MeshSurfaceGetArrayLen(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
@@ -367,7 +367,7 @@ The vertex count.
 - `surface`: Existing zero-based surface index.
 
 <a id="member-26fc48601783"></a>
-### MeshSurfaceGetArrays
+### `MeshSurfaceGetArrays(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
@@ -389,7 +389,7 @@ Independent caller-owned channels.
 - `surface`: Existing zero-based surface index.
 
 <a id="member-15ab2882a34d"></a>
-### MeshSurfaceGetFormat
+### `MeshSurfaceGetFormat(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
@@ -411,7 +411,7 @@ The supported surface format.
 - `surface`: Existing zero-based surface index.
 
 <a id="member-08c6a3deb7e2"></a>
-### MeshSurfaceGetFormatAttributeStride
+### `MeshSurfaceGetFormatAttributeStride(Electron2D.Mesh.ArrayFormat, System.Int32)`
 
 Kind: `method`
 
@@ -437,7 +437,7 @@ Four bytes for color plus eight bytes for primary UV when present.
 - `T:System.NotSupportedException`: The format requires unsupported channels or non-2D vertices.
 
 <a id="member-8d2010e59ee9"></a>
-### MeshSurfaceGetFormatVertexStride
+### `MeshSurfaceGetFormatVertexStride(Electron2D.Mesh.ArrayFormat, System.Int32)`
 
 Kind: `method`
 
@@ -463,7 +463,7 @@ Eight bytes for positions, zero when no vertex channel exists.
 - `T:System.NotSupportedException`: The format requires unsupported channels or non-2D vertices.
 
 <a id="member-50db37be0737"></a>
-### MeshSurfaceGetMaterial
+### `MeshSurfaceGetMaterial(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
@@ -485,7 +485,7 @@ The borrowed material or null.
 - `surface`: Existing zero-based surface index.
 
 <a id="member-b9b519546f9f"></a>
-### MeshSurfaceGetPrimitiveType
+### `MeshSurfaceGetPrimitiveType(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
@@ -507,7 +507,7 @@ The topology.
 - `surface`: Existing zero-based surface index.
 
 <a id="member-f911998e2f87"></a>
-### MeshSurfaceRemove
+### `MeshSurfaceRemove(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
@@ -525,7 +525,7 @@ Removes one surface from an owned mesh.
 - `surface`: Existing zero-based index.
 
 <a id="member-cea4caf08f72"></a>
-### MeshSurfaceSetMaterial
+### `MeshSurfaceSetMaterial(Electron2D.RID, System.Int32, Electron2D.Material)`
 
 Kind: `method`
 
@@ -544,7 +544,7 @@ Assigns a borrowed surface material on an owned mesh.
 - `material`: Borrowed live material or null.
 
 <a id="member-0da281ab3dd1"></a>
-### MeshSurfaceUpdateAttributeRegion
+### `MeshSurfaceUpdateAttributeRegion(Electron2D.RID, System.Int32, System.Int32, System.ReadOnlySpan<System.Byte>)`
 
 Kind: `method`
 
@@ -564,7 +564,7 @@ Updates packed attribute bytes, including partial records, in an owned mesh.
 - `data`: Present RGBA8 UNORM bytes followed by present little-endian UV floats.
 
 <a id="member-4e7c8783393a"></a>
-### MeshSurfaceUpdateVertexRegion
+### `MeshSurfaceUpdateVertexRegion(Electron2D.RID, System.Int32, System.Int32, System.ReadOnlySpan<System.Byte>)`
 
 Kind: `method`
 
@@ -584,7 +584,7 @@ Updates packed position bytes, including partial records, in an owned mesh.
 - `data`: Little-endian X/Y records.
 
 <a id="member-ffc1000465be"></a>
-### SetDefaultClearColor
+### `SetDefaultClearColor(Electron2D.Color)`
 
 Kind: `method`
 
@@ -607,7 +607,7 @@ Changes the root framebuffer clear color for subsequent frames.
 - `T:System.ObjectDisposedException`: The service is disposed.
 
 <a id="member-b9ac171dfb2d"></a>
-### Texture2DCreate
+### `Texture2DCreate(Electron2D.Image)`
 
 Kind: `method`
 
@@ -636,7 +636,7 @@ A stable texture RID valid until FreeRID or renderer shutdown.
 - `T:System.InvalidOperationException`: The renderer is off-owner, submitting geometry or shutting down.
 
 <a id="member-b610281cc3b5"></a>
-### Texture2DGet
+### `Texture2DGet(Electron2D.RID)`
 
 Kind: `method`
 
@@ -667,7 +667,7 @@ A caller-owned image, including checkerboard pixels for an uninitialized resourc
 - `T:System.ObjectDisposedException`: The renderer is disposed.
 
 <a id="member-70478344de74"></a>
-### Texture2DPlaceholderCreate
+### `Texture2DPlaceholderCreate()`
 
 Kind: `method`
 
@@ -689,7 +689,7 @@ A texture RID that can be drawn, replaced and freed like an ordinary two-dimensi
 - `T:System.ObjectDisposedException`: The renderer is disposed.
 
 <a id="member-78ae0882846c"></a>
-### Texture2DUpdate
+### `Texture2DUpdate(Electron2D.RID, Electron2D.Image, System.Int32)`
 
 Kind: `method`
 
@@ -721,7 +721,7 @@ Input is copied before commit; subsequent retained draws see the new pixels.
 - `T:System.InvalidOperationException`: The RID is resource-owned, or the renderer is off-owner/submitting.
 
 <a id="member-985bda9242a1"></a>
-### TextureGetFormat
+### `TextureGetFormat(Electron2D.RID)`
 
 Kind: `method`
 
@@ -748,7 +748,7 @@ The backing format, or RGBA8 for an uninitialized resource's rendering placehold
 - `T:System.ObjectDisposedException`: The renderer is disposed.
 
 <a id="member-d74efd2a22b1"></a>
-### TextureGetPath
+### `TextureGetPath(Electron2D.RID)`
 
 Kind: `method`
 
@@ -775,7 +775,7 @@ Owned diagnostic path, or the resource's existing ResourcePath.
 - `T:System.ObjectDisposedException`: The renderer is disposed.
 
 <a id="member-b249f0be68c7"></a>
-### TextureProxyCreate
+### `TextureProxyCreate(Electron2D.RID)`
 
 Kind: `method`
 
@@ -806,7 +806,7 @@ A stable owned proxy RID; its source pixels remain borrowed.
 - `T:System.ObjectDisposedException`: The renderer is disposed.
 
 <a id="member-b3b0241c7ac5"></a>
-### TextureProxyUpdate
+### `TextureProxyUpdate(Electron2D.RID, Electron2D.RID)`
 
 Kind: `method`
 
@@ -834,7 +834,7 @@ Validation precedes publication. Current pixels, logical size, format and diagno
 - `T:System.ObjectDisposedException`: The renderer is disposed.
 
 <a id="member-c5fcb98ac775"></a>
-### TextureReplace
+### `TextureReplace(Electron2D.RID, Electron2D.RID)`
 
 Kind: `method`
 
@@ -862,7 +862,7 @@ Both RIDs must belong to this renderer. Replacing a texture with itself does not
 - `T:System.ObjectDisposedException`: The renderer is disposed.
 
 <a id="member-515ba36a81ed"></a>
-### TextureSetPath
+### `TextureSetPath(Electron2D.RID, System.String)`
 
 Kind: `method`
 
@@ -887,7 +887,7 @@ Sets diagnostic path metadata for an owned rendering texture.
 - `T:System.ObjectDisposedException`: The renderer is disposed.
 
 <a id="member-a04b31b1ae3e"></a>
-### TextureSetSizeOverride
+### `TextureSetSizeOverride(Electron2D.RID, System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -913,7 +913,7 @@ Changes an owned texture's logical drawing size without resampling pixels.
 - `T:System.ObjectDisposedException`: The renderer is disposed.
 
 <a id="member-f0cccabbcbc8"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 
@@ -922,7 +922,7 @@ protected override System.Void ValidateDisposal()
 ```
 
 <a id="member-cb28e2160fe7"></a>
-### Instance
+### `Instance`
 
 Kind: `property`
 
@@ -939,7 +939,7 @@ Gets the rendering service belonging to the active Engine.Run invocation.
 Null before startup and after native cleanup.
 
 <a id="member-8fbd1254ec56"></a>
-### RenderLoopEnabled
+### `RenderLoopEnabled`
 
 Kind: `property`
 

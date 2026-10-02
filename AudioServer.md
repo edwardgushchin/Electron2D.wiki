@@ -87,7 +87,7 @@ Configuration requires its owner thread. Native resources open for playback or e
 ## Member Details
 
 <a id="member-f50c1cb64dd6"></a>
-### BusLayoutChanged
+### `BusLayoutChanged`
 
 Kind: `event`
 
@@ -100,7 +100,7 @@ public event System.Action BusLayoutChanged
 Occurs after the bus list or routing graph changes.
 
 <a id="member-f71980abc0ea"></a>
-### BusRenamed
+### `BusRenamed`
 
 Kind: `event`
 
@@ -117,7 +117,7 @@ Occurs after a bus rename commits.
 Arguments are the index, old name and unique new name.
 
 <a id="member-4e5fbb359f79"></a>
-### AddBus
+### `AddBus(System.Int32)`
 
 Kind: `method`
 
@@ -138,7 +138,7 @@ Adds a uniquely named bus at an index or appends it.
 - `T:System.ArgumentOutOfRangeException`: The insertion range or bus limit is invalid.
 
 <a id="member-0af01decb369"></a>
-### AddBusEffect
+### `AddBusEffect(System.Int32, Electron2D.AudioEffect, System.Int32)`
 
 Kind: `method`
 
@@ -167,7 +167,7 @@ Prepares output and fresh instances for the complete edited chain. Factory failu
 - `T:System.InvalidOperationException`: Access is off-owner/reentrant or preparation fails.
 
 <a id="member-c8721a7efdc5"></a>
-### GetBusChannels
+### `GetBusChannels(System.Int32)`
 
 Kind: `method`
 
@@ -188,7 +188,7 @@ Actual native output channels divided by two.
 - `index`: Live bus index.
 
 <a id="member-ce477a7c6ea8"></a>
-### GetBusEffect
+### `GetBusEffect(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -210,7 +210,7 @@ The exact resource supplied to AddBusEffect.
 - `effectIndex`: Live effect index.
 
 <a id="member-a68e90a075d5"></a>
-### GetBusEffectCount
+### `GetBusEffectCount(System.Int32)`
 
 Kind: `method`
 
@@ -231,7 +231,7 @@ The count, including disabled effects.
 - `busIndex`: Live bus index.
 
 <a id="member-b857e3eae5b4"></a>
-### GetBusEffectInstance
+### `GetBusEffectInstance(System.Int32, System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -258,7 +258,7 @@ Bus-owned state; structural effect edits/output closure invalidate it. Routing e
 - `T:System.ArgumentOutOfRangeException`: An index is invalid.
 
 <a id="member-2199ccf3fa3d"></a>
-### GetBusIndex
+### `GetBusIndex(System.String)`
 
 Kind: `method`
 
@@ -279,7 +279,7 @@ Minus one when absent.
 - `busName`: Nonnull exact bus name.
 
 <a id="member-473e73308a6c"></a>
-### GetBusName
+### `GetBusName(System.Int32)`
 
 Kind: `method`
 
@@ -300,7 +300,7 @@ The unique exact name.
 - `index`: Live bus index.
 
 <a id="member-9f9af6d75fca"></a>
-### GetBusPeakVolumeLeftDB
+### `GetBusPeakVolumeLeftDB(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -322,7 +322,7 @@ Measured peak, with silence bounded at minus 200 dB.
 - `channel`: Stereo pair index.
 
 <a id="member-d0befedd8cad"></a>
-### GetBusPeakVolumeRightDB
+### `GetBusPeakVolumeRightDB(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -344,7 +344,7 @@ Measured peak, with silence bounded at minus 200 dB.
 - `channel`: Stereo pair index.
 
 <a id="member-a94fc40248fa"></a>
-### GetBusSend
+### `GetBusSend(System.Int32)`
 
 Kind: `method`
 
@@ -365,7 +365,7 @@ The requested target; invalid or later targets resolve to Master during mixing.
 - `index`: Live bus index.
 
 <a id="member-741e6781d0dc"></a>
-### GetBusVolumeDB
+### `GetBusVolumeDB(System.Int32)`
 
 Kind: `method`
 
@@ -386,7 +386,7 @@ Gain in dB.
 - `index`: Live bus index.
 
 <a id="member-6d578709dde2"></a>
-### GetBusVolumeLinear
+### `GetBusVolumeLinear(System.Int32)`
 
 Kind: `method`
 
@@ -407,7 +407,7 @@ Ten raised to dB/20.
 - `index`: Live bus index.
 
 <a id="member-353edbc157b1"></a>
-### GetDriverName
+### `GetDriverName()`
 
 Kind: `method`
 
@@ -424,7 +424,7 @@ Gets the actual native audio driver.
 The SDL audio driver after output preparation.
 
 <a id="member-86615052c3eb"></a>
-### GetInputBufferLengthFrames
+### `GetInputBufferLengthFrames()`
 
 Kind: `method`
 
@@ -445,7 +445,7 @@ Four native recording quanta; zero before input preparation or after engine clos
 - `T:System.InvalidOperationException`: Access is off-owner.
 
 <a id="member-328c420a6538"></a>
-### GetInputDeviceList
+### `GetInputDeviceList()`
 
 Kind: `method`
 
@@ -466,7 +466,7 @@ A caller-owned array starting with Default; duplicate native names appear once.
 - `T:System.InvalidOperationException`: Access is off-owner or native enumeration fails.
 
 <a id="member-ed32912210f4"></a>
-### GetInputFrames
+### `GetInputFrames(System.Int32)`
 
 Kind: `method`
 
@@ -496,7 +496,7 @@ A caller-owned array; empty without consumption if insufficient input is availab
 - `T:System.InvalidOperationException`: Access is off-owner or capture failed.
 
 <a id="member-77eb08d24cde"></a>
-### GetInputFramesAvailable
+### `GetInputFramesAvailable()`
 
 Kind: `method`
 
@@ -517,7 +517,7 @@ Zero through input capacity. Overflow drops the oldest unread frames.
 - `T:System.InvalidOperationException`: Access is off-owner or capture failed.
 
 <a id="member-d3a8fa577321"></a>
-### GetInputMixRate
+### `GetInputMixRate()`
 
 Kind: `method`
 
@@ -543,7 +543,7 @@ The actual opened input device's frequency in Hz, independent of the output rate
 - `T:System.NotSupportedException`: The opened device has unsupported frequency or quantum dimensions.
 
 <a id="member-3b34a98fd73f"></a>
-### GetMixRate
+### `GetMixRate()`
 
 Kind: `method`
 
@@ -560,7 +560,7 @@ Gets the active audio mix frequency.
 44100 Hz before output preparation, otherwise actual native mix frequency.
 
 <a id="member-87f72107e74d"></a>
-### GetOutputDeviceList
+### `GetOutputDeviceList()`
 
 Kind: `method`
 
@@ -577,7 +577,7 @@ Lists actual output devices.
 A caller-owned device-name array.
 
 <a id="member-03b89bfc07b3"></a>
-### GetSpeakerMode
+### `GetSpeakerMode()`
 
 Kind: `method`
 
@@ -594,7 +594,7 @@ Gets the native output channel arrangement.
 The current speaker selector.
 
 <a id="member-493cce40cd68"></a>
-### GetTimeSinceLastMix
+### `GetTimeSinceLastMix()`
 
 Kind: `method`
 
@@ -611,7 +611,7 @@ Gets elapsed time since the last actual native mix quantum.
 Seconds, zero before native output exists.
 
 <a id="member-4c5db64551cb"></a>
-### GetTimeToNextMix
+### `GetTimeToNextMix()`
 
 Kind: `method`
 
@@ -628,7 +628,7 @@ Gets the estimated time until the next native quantum.
 Nonnegative seconds based on actual quantum size and mix timestamp.
 
 <a id="member-d1433316db54"></a>
-### IsBusBypassingEffects
+### `IsBusBypassingEffects(System.Int32)`
 
 Kind: `method`
 
@@ -649,7 +649,7 @@ False initially; gain and peak metering remain active.
 - `busIndex`: Live bus index.
 
 <a id="member-3595e17c5d8e"></a>
-### IsBusEffectEnabled
+### `IsBusEffectEnabled(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -671,7 +671,7 @@ True initially.
 - `effectIndex`: Live effect index.
 
 <a id="member-37346b2b3a00"></a>
-### IsBusMute
+### `IsBusMute(System.Int32)`
 
 Kind: `method`
 
@@ -692,7 +692,7 @@ The current flag.
 - `index`: Live bus index.
 
 <a id="member-6f9e3d29f2a5"></a>
-### IsBusSolo
+### `IsBusSolo(System.Int32)`
 
 Kind: `method`
 
@@ -713,7 +713,7 @@ The current flag.
 - `index`: Live bus index.
 
 <a id="member-262e9c62df32"></a>
-### Lock
+### `Lock()`
 
 Kind: `method`
 
@@ -730,7 +730,7 @@ Locks configuration for an explicit caller-owned critical section.
 Pair with Unlock in finally; this protects the owned bus/playback state, not arbitrary game code.
 
 <a id="member-9a166d0b508c"></a>
-### MoveBus
+### `MoveBus(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -752,7 +752,7 @@ Moves a non-Master bus; minus one moves it to the end.
 - `T:System.ArgumentOutOfRangeException`: An index is invalid or identifies Master.
 
 <a id="member-f701186fd3f2"></a>
-### RemoveBus
+### `RemoveBus(System.Int32)`
 
 Kind: `method`
 
@@ -773,7 +773,7 @@ Removes a non-Master bus, redirecting unresolved sends to Master.
 - `T:System.ArgumentOutOfRangeException`: The index is invalid or identifies Master.
 
 <a id="member-1a3ba4205525"></a>
-### RemoveBusEffect
+### `RemoveBusEffect(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -795,7 +795,7 @@ The removed resource remains caller-owned; old instances are disposed after nati
 - `effectIndex`: Live effect index.
 
 <a id="member-fa52c5d093f1"></a>
-### SetBusBypassEffects
+### `SetBusBypassEffects(System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -813,7 +813,7 @@ Bypasses or restores a bus's public effects while retaining instance state/enabl
 - `enable`: True to bypass.
 
 <a id="member-0ce2ff6a903c"></a>
-### SetBusEffectEnabled
+### `SetBusEffectEnabled(System.Int32, System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -832,7 +832,7 @@ Enables or disables an effect without recreating its state.
 - `enabled`: Requested flag; bypass still suppresses processing.
 
 <a id="member-a4b00c12f169"></a>
-### SetBusMute
+### `SetBusMute(System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -850,7 +850,7 @@ Sets the bus mute flag and updates live native gains.
 - `enable`: New flag.
 
 <a id="member-3d810545a825"></a>
-### SetBusName
+### `SetBusName(System.Int32, System.String)`
 
 Kind: `method`
 
@@ -872,7 +872,7 @@ Renames a bus, updating named sends and resolving duplicate names.
 - `T:System.ArgumentOutOfRangeException`: The index is invalid or identifies Master.
 
 <a id="member-1d71f48045c7"></a>
-### SetBusSend
+### `SetBusSend(System.Int32, System.String)`
 
 Kind: `method`
 
@@ -890,7 +890,7 @@ Sets a non-Master bus send target.
 - `send`: Nonnull requested target name.
 
 <a id="member-20122e792e4d"></a>
-### SetBusSolo
+### `SetBusSolo(System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -908,7 +908,7 @@ Sets the bus solo flag and updates live native gains.
 - `enable`: New flag.
 
 <a id="member-25c95881086d"></a>
-### SetBusVolumeDB
+### `SetBusVolumeDB(System.Int32, System.Single)`
 
 Kind: `method`
 
@@ -930,7 +930,7 @@ Sets finite bus gain in decibels.
 - `T:System.ArgumentOutOfRangeException`: The gain is not finite.
 
 <a id="member-5196e0822a7a"></a>
-### SetBusVolumeLinear
+### `SetBusVolumeLinear(System.Int32, System.Single)`
 
 Kind: `method`
 
@@ -948,7 +948,7 @@ Sets nonnegative finite linear bus gain.
 - `volumeLinear`: Zero mutes through negative infinity decibels.
 
 <a id="member-82f1f26308b0"></a>
-### SetInputDeviceActive
+### `SetInputDeviceActive(System.Boolean)`
 
 Kind: `method`
 
@@ -973,7 +973,7 @@ Repeated requests are idempotent. Activation resets empty input history only whe
 - `T:System.InvalidOperationException`: Access is off-owner, input is disabled or native activation fails.
 
 <a id="member-f7ac666ff19b"></a>
-### SwapBusEffects
+### `SwapBusEffects(System.Int32, System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -992,7 +992,7 @@ Swaps two configured effects and recreates their bus's complete processing state
 - `byEffectIndex`: Second effect; equal indices do nothing.
 
 <a id="member-7f36db11a3ca"></a>
-### Unlock
+### `Unlock()`
 
 Kind: `method`
 
@@ -1009,7 +1009,7 @@ Releases one matching configuration lock.
 - `T:System.Threading.SynchronizationLockException`: The calling thread owns no matching lock.
 
 <a id="member-4798fefbb955"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 
@@ -1026,7 +1026,7 @@ The process-wide service has process lifetime; engine teardown closes its native
 - `T:System.InvalidOperationException`: Always thrown for the borrowed singleton.
 
 <a id="member-eab3ee5d121b"></a>
-### BusCount
+### `BusCount`
 
 Kind: `property`
 
@@ -1048,7 +1048,7 @@ One initially; values must be between one and 255.
 - `T:System.InvalidOperationException`: Access is off-owner.
 
 <a id="member-53b5c3ff0579"></a>
-### InputDevice
+### `InputDevice`
 
 Kind: `property`
 
@@ -1076,7 +1076,7 @@ Default initially. A successful switch resets input history and reader cursors.
 - `T:System.NotSupportedException`: The opened device has unsupported frequency or quantum dimensions.
 
 <a id="member-828232fff6d1"></a>
-### Instance
+### `Instance`
 
 Kind: `property`
 
@@ -1093,7 +1093,7 @@ Gets the process-wide audio service.
 The borrowed singleton; applications configure it rather than disposing it.
 
 <a id="member-a44f16eb0ae7"></a>
-### PlaybackSpeedScale
+### `PlaybackSpeedScale`
 
 Kind: `property`
 

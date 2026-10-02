@@ -35,7 +35,7 @@ public enum Electron2D.FractalType
 ## Member Details
 
 <a id="member-5d1cace2548c"></a>
-### FBM
+### `FBM`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.FractalType FBM = 1
 FBM mode.
 
 <a id="member-cb5688e031b5"></a>
-### None
+### `None`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.FractalType None = 0
 None mode.
 
 <a id="member-e5e7ed04ec75"></a>
-### PingPong
+### `PingPong`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.FractalType PingPong = 3
 PingPong mode.
 
 <a id="member-9d7a3240cf6a"></a>
-### Ridged
+### `Ridged`
 
 Kind: `enumValue`
 

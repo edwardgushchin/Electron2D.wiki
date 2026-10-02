@@ -35,7 +35,7 @@ public enum Electron2D.FillEnum
 ## Member Details
 
 <a id="member-45ac406e0768"></a>
-### Conic
+### `Conic`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.FillEnum Conic = 3
 Signed angle wrapped into one full turn.
 
 <a id="member-7529b02329f1"></a>
-### Linear
+### `Linear`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.FillEnum Linear = 0
 Signed projection onto the start-to-end line.
 
 <a id="member-2e8295b43269"></a>
-### Radial
+### `Radial`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.FillEnum Radial = 1
 Distance from the start relative to the start-to-end radius.
 
 <a id="member-5a017ebcceea"></a>
-### Square
+### `Square`
 
 Kind: `enumValue`
 

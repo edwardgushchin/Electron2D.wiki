@@ -33,7 +33,7 @@ public enum Electron2D.ItemList.IconMode
 ## Member Details
 
 <a id="member-27a517526b81"></a>
-### Left
+### `Left`
 
 Kind: `enumValue`
 
@@ -46,7 +46,7 @@ public const Electron2D.ItemList.IconMode Left = 1
 Draws the icon beside the item text.
 
 <a id="member-87b549ccef57"></a>
-### Top
+### `Top`
 
 Kind: `enumValue`
 

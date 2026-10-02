@@ -63,7 +63,7 @@ Offsets are relative to weighted default split positions. Internal drag controls
 ## Member Details
 
 <a id="member-fae2a06b344e"></a>
-### .ctor
+### `SplitContainer()`
 
 Kind: `constructor`
 
@@ -76,7 +76,7 @@ public SplitContainer()
 Creates a horizontal split with one retained internal drag area and zero offset.
 
 <a id="member-c04794b3315d"></a>
-### .ctor
+### `SplitContainer(System.Boolean)`
 
 Kind: `constructor`
 
@@ -93,7 +93,7 @@ Creates a fixed-orientation specialization.
 - `vertical`: Whether panels stack vertically.
 
 <a id="member-014ce2c51a13"></a>
-### DragEnded
+### `DragEnded`
 
 Kind: `event`
 
@@ -106,7 +106,7 @@ public event System.Action DragEnded
 Occurs once when a started pointer drag ends or is cancelled.
 
 <a id="member-8fb5abbb6992"></a>
-### DragStarted
+### `DragStarted`
 
 Kind: `event`
 
@@ -119,7 +119,7 @@ public event System.Action DragStarted
 Occurs after pointer dragging starts; offsets are clamped to visual positions first.
 
 <a id="member-2a3384fc3aad"></a>
-### Dragged
+### `Dragged`
 
 Kind: `event`
 
@@ -136,7 +136,7 @@ Occurs after pointer motion commits and clamps the active offset.
 The argument is the relative offset of the dragger that moved, not its index.
 
 <a id="member-5c1ac8e3f302"></a>
-### ClampSplitOffset
+### `ClampSplitOffset(System.Int32)`
 
 Kind: `method`
 
@@ -164,7 +164,7 @@ Fewer than two panels is a no-op after validating the stored index. Does not emi
 - `T:System.Exception`: User callbacks fail after configuration commits.
 
 <a id="member-97b4eda06387"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -173,7 +173,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-69a4679799d0"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -182,7 +182,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-a81ff5cc9500"></a>
-### GetAllowedSizeFlagsHorizontal
+### `GetAllowedSizeFlagsHorizontal()`
 
 Kind: `method`
 
@@ -191,7 +191,7 @@ protected override Electron2D.Control.SizeFlags[] GetAllowedSizeFlagsHorizontal(
 ```
 
 <a id="member-57efa0c9c233"></a>
-### GetAllowedSizeFlagsVertical
+### `GetAllowedSizeFlagsVertical()`
 
 Kind: `method`
 
@@ -200,7 +200,7 @@ protected override Electron2D.Control.SizeFlags[] GetAllowedSizeFlagsVertical()
 ```
 
 <a id="member-1af42a83edc0"></a>
-### GetDragAreaControl
+### `GetDragAreaControl()`
 
 Kind: `method`
 
@@ -226,7 +226,7 @@ The same control as the first element of GetDragAreaControls.
 - `T:System.ObjectDisposedException`: The split or drag area is disposed.
 
 <a id="member-d2a70331ca86"></a>
-### GetDragAreaControls
+### `GetDragAreaControls()`
 
 Kind: `method`
 
@@ -252,7 +252,7 @@ A caller-owned array. At least one drag area is retained, including while there 
 - `T:System.ObjectDisposedException`: The split or required area is disposed.
 
 <a id="member-81865347d421"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -261,7 +261,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-0132a3a6b9ed"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -270,7 +270,7 @@ protected override Electron2D.Vector2 OnGetMinimumSize()
 ```
 
 <a id="member-bdd2dde9a003"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -279,7 +279,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-7b582c6f852f"></a>
-### Collapsed
+### `Collapsed`
 
 Kind: `property`
 
@@ -302,7 +302,7 @@ False; true uses zero visual offsets and hides/disables drag areas.
 - `T:System.Exception`: User callbacks fail after configuration commits.
 
 <a id="member-5566d04e0b4c"></a>
-### DragAreaMarginBegin
+### `DragAreaMarginBegin`
 
 Kind: `property`
 
@@ -325,7 +325,7 @@ Zero; signed cross-axis inset at the beginning of the drag area.
 - `T:System.Exception`: User callbacks fail after configuration commits.
 
 <a id="member-bd2f7beefeaa"></a>
-### DragAreaMarginEnd
+### `DragAreaMarginEnd`
 
 Kind: `property`
 
@@ -348,7 +348,7 @@ Zero; signed cross-axis inset at the end of the drag area.
 - `T:System.Exception`: User callbacks fail after configuration commits.
 
 <a id="member-49924fa6f9fd"></a>
-### DragAreaOffset
+### `DragAreaOffset`
 
 Kind: `property`
 
@@ -371,7 +371,7 @@ Zero; signed displacement of the pointer target along the split axis.
 - `T:System.Exception`: User callbacks fail after configuration commits.
 
 <a id="member-25877efaa8c6"></a>
-### DragNestedIntersections
+### `DragNestedIntersections`
 
 Kind: `property`
 
@@ -394,7 +394,7 @@ False; true enables orthogonal ancestor/descendant joint pointer handles.
 - `T:System.Exception`: User callbacks fail after configuration commits.
 
 <a id="member-f7511918c40a"></a>
-### DraggerVisibilityMode
+### `DraggerVisibilityMode`
 
 Kind: `property`
 
@@ -417,7 +417,7 @@ Visible initially; hiding the icon does not disable dragging.
 - `T:System.ArgumentOutOfRangeException`: The enum value is undefined.
 
 <a id="member-bcc38fa9eb14"></a>
-### DraggingEnabled
+### `DraggingEnabled`
 
 Kind: `property`
 
@@ -440,7 +440,7 @@ True; disabling ends active drags before updating pointer targets.
 - `T:System.Exception`: User callbacks fail after configuration commits.
 
 <a id="member-1926dc6fbce3"></a>
-### SplitOffset
+### `SplitOffset`
 
 Kind: `property`
 
@@ -464,7 +464,7 @@ Zero initially. This is the scalar projection of SplitOffsets[0].
 - `T:System.Exception`: User callbacks fail after configuration commits.
 
 <a id="member-514c2157427e"></a>
-### SplitOffsets
+### `SplitOffsets`
 
 Kind: `property`
 
@@ -488,7 +488,7 @@ A caller-owned array, initially [0]. Layout grows a short array; longer pending 
 - `T:System.Exception`: User callbacks fail after configuration commits.
 
 <a id="member-3aec430cc058"></a>
-### TouchDraggerEnabled
+### `TouchDraggerEnabled`
 
 Kind: `property`
 
@@ -511,7 +511,7 @@ False; true adds overlapping TextureRect handles and suppresses ordinary grabber
 - `T:System.Exception`: User callbacks fail after configuration commits.
 
 <a id="member-3a6ecbbd1e93"></a>
-### Vertical
+### `Vertical`
 
 Kind: `property`
 

@@ -59,7 +59,7 @@ Selection occurs at InstantiatePlayback, with shared history per resource. Start
 ## Member Details
 
 <a id="member-db9f9ff93276"></a>
-### .ctor
+### `AudioStreamRandomizer()`
 
 Kind: `constructor`
 
@@ -72,7 +72,7 @@ public AudioStreamRandomizer()
 Creates an empty pool, no-repeat selection and disabled pitch/volume variation.
 
 <a id="member-215f381d0ad2"></a>
-### AddStream
+### `AddStream(System.Int32, Electron2D.AudioStream, System.Single)`
 
 Kind: `method`
 
@@ -101,7 +101,7 @@ Commits before Changed and PropertyListChanged notifications. Nested randomizer 
 - `T:System.ObjectDisposedException`: This resource or the assigned stream is disposed.
 
 <a id="member-62c113fd9188"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -110,7 +110,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-96285e156ffb"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -119,7 +119,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-1f3f9e7f6962"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -128,7 +128,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-bca4dbf42c26"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -137,7 +137,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-09b4778de5c5"></a>
-### GetStream
+### `GetStream(System.Int32)`
 
 Kind: `method`
 
@@ -163,7 +163,7 @@ The borrowed resource or null.
 - `T:System.ObjectDisposedException`: This resource is disposed.
 
 <a id="member-cbf046b0b46d"></a>
-### GetStreamProbabilityWeight
+### `GetStreamProbabilityWeight(System.Int32)`
 
 Kind: `method`
 
@@ -189,7 +189,7 @@ The stored signed weight.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-9f5c5e1c01dc"></a>
-### IsMetaStream
+### `IsMetaStream()`
 
 Kind: `method`
 
@@ -198,7 +198,7 @@ public override System.Boolean IsMetaStream()
 ```
 
 <a id="member-8a420af10e60"></a>
-### MoveStream
+### `MoveStream(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -225,7 +225,7 @@ Moving index 1 to boundary 3 in [0,1,2,3] produces [0,2,1,3]. Emits both change 
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-376361db2043"></a>
-### OnGetLength
+### `OnGetLength()`
 
 Kind: `method`
 
@@ -234,7 +234,7 @@ protected override System.Double OnGetLength()
 ```
 
 <a id="member-86b321ece018"></a>
-### OnGetStreamName
+### `OnGetStreamName()`
 
 Kind: `method`
 
@@ -243,7 +243,7 @@ protected override System.String OnGetStreamName()
 ```
 
 <a id="member-8f1d6a2db82f"></a>
-### OnInstantiatePlayback
+### `OnInstantiatePlayback()`
 
 Kind: `method`
 
@@ -252,7 +252,7 @@ protected override Electron2D.AudioStreamPlayback OnInstantiatePlayback()
 ```
 
 <a id="member-71df4dde3c88"></a>
-### OnIsMonophonic
+### `OnIsMonophonic()`
 
 Kind: `method`
 
@@ -261,7 +261,7 @@ protected override System.Boolean OnIsMonophonic()
 ```
 
 <a id="member-8f851a7a3406"></a>
-### RemoveStream
+### `RemoveStream(System.Int32)`
 
 Kind: `method`
 
@@ -287,7 +287,7 @@ Emits Changed and PropertyListChanged; the previous selection remains available 
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-d09476e8c697"></a>
-### SetStream
+### `SetStream(System.Int32, Electron2D.AudioStream)`
 
 Kind: `method`
 
@@ -315,7 +315,7 @@ Retains the weight and emits Changed after commit, including equal assignments.
 - `T:System.ObjectDisposedException`: This resource or the assigned stream is disposed.
 
 <a id="member-f705c40d44da"></a>
-### SetStreamProbabilityWeight
+### `SetStreamProbabilityWeight(System.Int32, System.Single)`
 
 Kind: `method`
 
@@ -342,7 +342,7 @@ Emits Changed after commit, including equal assignments.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-a3f6dbad2b40"></a>
-### Mode
+### `Mode`
 
 Kind: `property`
 
@@ -364,7 +364,7 @@ RandomNoRepeats initially; history persists when the mode changes.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-e324687bd9cb"></a>
-### RandomPitch
+### `RandomPitch`
 
 Kind: `property`
 
@@ -386,7 +386,7 @@ One initially; assignments below one clamp to one. Pitch is uniform in logarithm
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-8925aff2a9c2"></a>
-### RandomPitchSemitones
+### `RandomPitchSemitones`
 
 Kind: `property`
 
@@ -412,7 +412,7 @@ Zero initially. Writes set the multiplier to 2^(value/12); reads use 12*log2(max
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-45a75ce1f3ca"></a>
-### RandomVolumeOffsetDB
+### `RandomVolumeOffsetDB`
 
 Kind: `property`
 
@@ -434,7 +434,7 @@ Zero initially; negative writes clamp to zero. Start samples a uniform offset in
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-0d589cb77f18"></a>
-### StreamsCount
+### `StreamsCount`
 
 Kind: `property`
 

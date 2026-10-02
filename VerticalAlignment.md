@@ -35,7 +35,7 @@ public enum Electron2D.VerticalAlignment
 ## Member Details
 
 <a id="member-cf482e7eacc7"></a>
-### Bottom
+### `Bottom`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.VerticalAlignment Bottom = 2
 Aligns the last visible line to the bottom.
 
 <a id="member-1cad066d578b"></a>
-### Center
+### `Center`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.VerticalAlignment Center = 1
 Centers the visible lines.
 
 <a id="member-2e3db437be0f"></a>
-### Fill
+### `Fill`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.VerticalAlignment Fill = 3
 Distributes remaining height between visible lines.
 
 <a id="member-984059346e6d"></a>
-### Top
+### `Top`
 
 Kind: `enumValue`
 

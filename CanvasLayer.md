@@ -54,7 +54,7 @@ Layer order precedes item Z order. A layer has its own transform and optional vi
 ## Member Details
 
 <a id="member-ed8ed4ed26bb"></a>
-### .ctor
+### `CanvasLayer()`
 
 Kind: `constructor`
 
@@ -67,7 +67,7 @@ public CanvasLayer()
 Creates a visible layer at index one with an identity transform and no viewport following.
 
 <a id="member-082dc50d7c8f"></a>
-### VisibilityChanged
+### `VisibilityChanged`
 
 Kind: `event`
 
@@ -84,7 +84,7 @@ Occurs after the visibility value changes and before child visibility propagatio
 Synchronous on the scene owner while attached; equal assignments do not emit. Handler failure stops later handlers but does not prevent child state from being reconciled.
 
 <a id="member-73b0750aa73b"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -93,7 +93,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-e17144f85088"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -106,7 +106,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 Disposes owned children, then clears subscriptions and borrowed viewport references.
 
 <a id="member-8ca30b503b19"></a>
-### GetFinalTransform
+### `GetFinalTransform()`
 
 Kind: `method`
 
@@ -132,7 +132,7 @@ The layer transform when not following; otherwise viewport CanvasTransform times
 - `T:System.ObjectDisposedException`: The layer is disposed.
 
 <a id="member-f2caa9248ea7"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -141,7 +141,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-60dec67585f5"></a>
-### Hide
+### `Hide()`
 
 Kind: `method`
 
@@ -160,7 +160,7 @@ Hides the layer's canvas children by setting Visible to false.
 - `T:System.ObjectDisposedException`: The layer is disposed.
 
 <a id="member-65600ebecf33"></a>
-### Show
+### `Show()`
 
 Kind: `method`
 
@@ -179,7 +179,7 @@ Shows the layer's canvas children by setting Visible to true.
 - `T:System.ObjectDisposedException`: The layer is disposed.
 
 <a id="member-632d59c909b5"></a>
-### CustomViewport
+### `CustomViewport`
 
 Kind: `property`
 
@@ -206,7 +206,7 @@ Null initially. Null or a non-Viewport node restores the containing viewport.
 - `T:System.ObjectDisposedException`: The layer or assigned node is disposed.
 
 <a id="member-cb7b34a5ca75"></a>
-### FollowViewportEnabled
+### `FollowViewportEnabled`
 
 Kind: `property`
 
@@ -228,7 +228,7 @@ False initially, keeping the layer fixed on screen independently of a camera.
 - `T:System.ObjectDisposedException`: The layer is disposed.
 
 <a id="member-636082a57992"></a>
-### FollowViewportScale
+### `FollowViewportScale`
 
 Kind: `property`
 
@@ -255,7 +255,7 @@ One initially; any finite value, including zero and negative values, is accepted
 - `T:System.ObjectDisposedException`: The layer is disposed.
 
 <a id="member-b51447d3f6b5"></a>
-### Layer
+### `Layer`
 
 Kind: `property`
 
@@ -281,7 +281,7 @@ One by default; the inclusive range is RenderingServer.CanvasLayerMin through Re
 - `T:System.ObjectDisposedException`: The layer is disposed.
 
 <a id="member-0ef62b6f8459"></a>
-### Offset
+### `Offset`
 
 Kind: `property`
 
@@ -308,7 +308,7 @@ Zero initially.
 - `T:System.ObjectDisposedException`: The layer is disposed.
 
 <a id="member-5c0f24742873"></a>
-### Rotation
+### `Rotation`
 
 Kind: `property`
 
@@ -331,7 +331,7 @@ Zero initially. Explicit finite angles are not normalized until matrix decomposi
 - `T:System.ObjectDisposedException`: The layer is disposed.
 
 <a id="member-32112ffbd753"></a>
-### Scale
+### `Scale`
 
 Kind: `property`
 
@@ -358,7 +358,7 @@ One on both axes initially; finite zero and negative values are accepted.
 - `T:System.ObjectDisposedException`: The layer is disposed.
 
 <a id="member-4cf12a367902"></a>
-### Transform
+### `Transform`
 
 Kind: `property`
 
@@ -385,7 +385,7 @@ Identity initially; finite singular and skewed transforms are accepted.
 - `T:System.ObjectDisposedException`: The layer is disposed.
 
 <a id="member-d948f952795d"></a>
-### Visible
+### `Visible`
 
 Kind: `property`
 

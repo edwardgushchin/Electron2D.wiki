@@ -46,7 +46,7 @@ Each instance owns four prepared stages per channel. Live settings affect the ne
 ## Member Details
 
 <a id="member-a4f5dcf9b71e"></a>
-### .ctor
+### `AudioEffectFilter()`
 
 Kind: `constructor`
 
@@ -59,7 +59,7 @@ public AudioEffectFilter()
 Creates low-pass configuration with 2000 Hz cutoff, 0.5 resonance, unity gain and first preset.
 
 <a id="member-e07ec642a020"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -68,7 +68,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-ba9d4efd1c7c"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -77,7 +77,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-5be0a5bbffc2"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -90,7 +90,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 Pass filters omit the unused Gain from authoring descriptors; other types retain it.
 
 <a id="member-d8ed3704beb2"></a>
-### OnInstantiate
+### `OnInstantiate()`
 
 Kind: `method`
 
@@ -99,7 +99,7 @@ protected override Electron2D.AudioEffectInstance OnInstantiate()
 ```
 
 <a id="member-40e847924061"></a>
-### CutoffHZ
+### `CutoffHZ`
 
 Kind: `property`
 
@@ -121,7 +121,7 @@ Gets or sets the requested frequency threshold in hertz.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-5f79c87f5287"></a>
-### DB
+### `DB`
 
 Kind: `property`
 
@@ -143,7 +143,7 @@ Filter6DB initially; presets select one through four prepared stages.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-138238ecf8d3"></a>
-### Gain
+### `Gain`
 
 Kind: `property`
 
@@ -165,7 +165,7 @@ One initially; shelf processing floors it at 0.001 and distributes it across sel
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-34eec862308f"></a>
-### Resonance
+### `Resonance`
 
 Kind: `property`
 

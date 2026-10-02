@@ -34,7 +34,7 @@ public enum Electron2D.DomainWarpType
 ## Member Details
 
 <a id="member-caf77f5f8e4e"></a>
-### BasicGrid
+### `BasicGrid`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.DomainWarpType BasicGrid = 2
 BasicGrid mode.
 
 <a id="member-c2a61b001f9b"></a>
-### Simplex
+### `Simplex`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.DomainWarpType Simplex = 0
 Simplex mode.
 
 <a id="member-54bf0498c1f3"></a>
-### SimplexReduced
+### `SimplexReduced`
 
 Kind: `enumValue`
 

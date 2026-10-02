@@ -37,7 +37,7 @@ public enum Electron2D.Control.SizeFlags
 ## Member Details
 
 <a id="member-b0fa15d0fa48"></a>
-### Expand
+### `Expand`
 
 Kind: `enumValue`
 
@@ -50,7 +50,7 @@ public const Electron2D.Control.SizeFlags Expand = 2
 Participates in weighted surplus allocation.
 
 <a id="member-3f6dac2f636e"></a>
-### ExpandFill
+### `ExpandFill`
 
 Kind: `enumValue`
 
@@ -63,7 +63,7 @@ public const Electron2D.Control.SizeFlags ExpandFill = 3
 Expands and fills its allocation.
 
 <a id="member-e84fbda667a1"></a>
-### Fill
+### `Fill`
 
 Kind: `enumValue`
 
@@ -76,7 +76,7 @@ public const Electron2D.Control.SizeFlags Fill = 1
 Fills the available allocation.
 
 <a id="member-6596967378f3"></a>
-### ShrinkBegin
+### `ShrinkBegin`
 
 Kind: `enumValue`
 
@@ -89,7 +89,7 @@ public const Electron2D.Control.SizeFlags ShrinkBegin = 0
 Uses bound minimum size at the beginning of its allocation.
 
 <a id="member-cf7927d076e6"></a>
-### ShrinkCenter
+### `ShrinkCenter`
 
 Kind: `enumValue`
 
@@ -102,7 +102,7 @@ public const Electron2D.Control.SizeFlags ShrinkCenter = 4
 Centers a non-filled control within its allocation.
 
 <a id="member-e33b5a577f4a"></a>
-### ShrinkEnd
+### `ShrinkEnd`
 
 Kind: `enumValue`
 

@@ -40,7 +40,7 @@ public enum Electron2D.TextureProgressFillMode
 ## Member Details
 
 <a id="member-91df6afd6b3b"></a>
-### BilinearLeftAndRight
+### `BilinearLeftAndRight`
 
 Kind: `enumValue`
 
@@ -53,7 +53,7 @@ public const Electron2D.TextureProgressFillMode BilinearLeftAndRight = 6
 Fills from the horizontal center toward both edges.
 
 <a id="member-c9488c120122"></a>
-### BilinearTopAndBottom
+### `BilinearTopAndBottom`
 
 Kind: `enumValue`
 
@@ -66,7 +66,7 @@ public const Electron2D.TextureProgressFillMode BilinearTopAndBottom = 7
 Fills from the vertical center toward both edges.
 
 <a id="member-5f045b7ae1a0"></a>
-### BottomToTop
+### `BottomToTop`
 
 Kind: `enumValue`
 
@@ -79,7 +79,7 @@ public const Electron2D.TextureProgressFillMode BottomToTop = 3
 Fills from the bottom edge.
 
 <a id="member-c85bdc47dba7"></a>
-### Clockwise
+### `Clockwise`
 
 Kind: `enumValue`
 
@@ -92,7 +92,7 @@ public const Electron2D.TextureProgressFillMode Clockwise = 4
 Fills clockwise from the configured angle.
 
 <a id="member-42f1074e8973"></a>
-### ClockwiseAndCounterClockwise
+### `ClockwiseAndCounterClockwise`
 
 Kind: `enumValue`
 
@@ -105,7 +105,7 @@ public const Electron2D.TextureProgressFillMode ClockwiseAndCounterClockwise = 8
 Fills in both angular directions from the configured angle.
 
 <a id="member-21d427eceae4"></a>
-### CounterClockwise
+### `CounterClockwise`
 
 Kind: `enumValue`
 
@@ -118,7 +118,7 @@ public const Electron2D.TextureProgressFillMode CounterClockwise = 5
 Fills counterclockwise from the configured angle.
 
 <a id="member-0df5a9450c39"></a>
-### LeftToRight
+### `LeftToRight`
 
 Kind: `enumValue`
 
@@ -131,7 +131,7 @@ public const Electron2D.TextureProgressFillMode LeftToRight = 0
 Fills from the left edge.
 
 <a id="member-51b3d6e4c951"></a>
-### RightToLeft
+### `RightToLeft`
 
 Kind: `enumValue`
 
@@ -144,7 +144,7 @@ public const Electron2D.TextureProgressFillMode RightToLeft = 1
 Fills from the right edge.
 
 <a id="member-5b6e2473ea54"></a>
-### TopToBottom
+### `TopToBottom`
 
 Kind: `enumValue`
 

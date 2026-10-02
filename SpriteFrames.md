@@ -61,7 +61,7 @@ Starts with an empty default animation at five frames per second and linear loop
 ## Member Details
 
 <a id="member-f819d014e7e8"></a>
-### .ctor
+### `SpriteFrames()`
 
 Kind: `constructor`
 
@@ -74,7 +74,7 @@ public SpriteFrames()
 Creates the empty default animation.
 
 <a id="member-93bb68ca4c73"></a>
-### AddAnimation
+### `AddAnimation(System.String)`
 
 Kind: `method`
 
@@ -97,7 +97,7 @@ Adds an empty animation at five frames per second with linear looping, without e
 - `T:System.ObjectDisposedException`: The library is disposed.
 
 <a id="member-5fb29085547c"></a>
-### AddFrame
+### `AddFrame(System.String, Electron2D.Texture, System.Single, System.Int32)`
 
 Kind: `method`
 
@@ -125,7 +125,7 @@ Adds a borrowed frame and emits Changed.
 - `T:System.Exception`: A change handler throws after commitment.
 
 <a id="member-c5f7d071f775"></a>
-### Clear
+### `Clear(System.String)`
 
 Kind: `method`
 
@@ -149,7 +149,7 @@ Removes every frame from an existing animation and emits Changed, even when alre
 - `T:System.Exception`: A change handler throws after commitment.
 
 <a id="member-5a1580da117a"></a>
-### ClearAll
+### `ClearAll()`
 
 Kind: `method`
 
@@ -166,7 +166,7 @@ Removes every animation and recreates the empty default animation without emitti
 - `T:System.ObjectDisposedException`: The library is disposed.
 
 <a id="member-386e5fb7adba"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -175,7 +175,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-6a10291e9a9a"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -184,7 +184,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-b03cd32a11c5"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -193,7 +193,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-eed9d16ce29b"></a>
-### DuplicateAnimation
+### `DuplicateAnimation(System.String, System.String)`
 
 Kind: `method`
 
@@ -221,7 +221,7 @@ Does not emit Changed.
 - `T:System.ObjectDisposedException`: The library is disposed.
 
 <a id="member-12f4d7d9a6e1"></a>
-### GetAnimationLoop
+### `GetAnimationLoop(System.String)`
 
 Kind: `method`
 
@@ -246,7 +246,7 @@ Whether the animation loops linearly.
 - `animation`: The existing name.
 
 <a id="member-597430156b6d"></a>
-### GetAnimationLoopMode
+### `GetAnimationLoopMode(System.String)`
 
 Kind: `method`
 
@@ -273,7 +273,7 @@ The loop mode, initially Linear.
 - `T:System.ObjectDisposedException`: The library is disposed.
 
 <a id="member-5e33ab83c828"></a>
-### GetAnimationNames
+### `GetAnimationNames()`
 
 Kind: `method`
 
@@ -294,7 +294,7 @@ An independent array, possibly empty.
 - `T:System.ObjectDisposedException`: The library is disposed.
 
 <a id="member-855c71b88ba7"></a>
-### GetAnimationSpeed
+### `GetAnimationSpeed(System.String)`
 
 Kind: `method`
 
@@ -321,7 +321,7 @@ The finite nonnegative rate, initially five.
 - `T:System.ObjectDisposedException`: The library is disposed.
 
 <a id="member-96099fc76f73"></a>
-### GetFrameCount
+### `GetFrameCount(System.String)`
 
 Kind: `method`
 
@@ -348,7 +348,7 @@ The nonnegative frame count.
 - `T:System.ObjectDisposedException`: The library is disposed.
 
 <a id="member-1b16c3dced4a"></a>
-### GetFrameDuration
+### `GetFrameDuration(System.String, System.Int32)`
 
 Kind: `method`
 
@@ -377,7 +377,7 @@ The stored relative duration, or one for a past-end index. Seconds equal duratio
 - `T:System.ObjectDisposedException`: The library is disposed.
 
 <a id="member-71bb406020f2"></a>
-### GetFrameTexture
+### `GetFrameTexture(System.String, System.Int32)`
 
 Kind: `method`
 
@@ -406,7 +406,7 @@ The borrowed texture, or null for an empty frame or past-end index.
 - `T:System.ObjectDisposedException`: The library is disposed.
 
 <a id="member-47202a6ec099"></a>
-### HasAnimation
+### `HasAnimation(System.String)`
 
 Kind: `method`
 
@@ -432,7 +432,7 @@ Whether the animation exists.
 - `T:System.ObjectDisposedException`: The library is disposed.
 
 <a id="member-23babc45b299"></a>
-### RemoveAnimation
+### `RemoveAnimation(System.String)`
 
 Kind: `method`
 
@@ -454,7 +454,7 @@ Removes an animation if present, without emitting Changed.
 - `T:System.ObjectDisposedException`: The library is disposed.
 
 <a id="member-3d5b07e23496"></a>
-### RemoveFrame
+### `RemoveFrame(System.String, System.Int32)`
 
 Kind: `method`
 
@@ -480,7 +480,7 @@ Removes an existing frame and emits Changed.
 - `T:System.Exception`: A change handler throws after commitment.
 
 <a id="member-cd24bd8ea191"></a>
-### RenameAnimation
+### `RenameAnimation(System.String, System.String)`
 
 Kind: `method`
 
@@ -504,7 +504,7 @@ Renames an animation, placing it last in insertion order, without emitting Chang
 - `T:System.ObjectDisposedException`: The library is disposed.
 
 <a id="member-c13773e61fac"></a>
-### SetAnimationLoop
+### `SetAnimationLoop(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -526,7 +526,7 @@ Uses SetAnimationLoopMode validation and emits no Changed event.
 - `loop`: Whether to use linear repetition.
 
 <a id="member-cf6c80be896e"></a>
-### SetAnimationLoopMode
+### `SetAnimationLoopMode(System.String, Electron2D.SpriteFrames.LoopMode)`
 
 Kind: `method`
 
@@ -551,7 +551,7 @@ Sets the endpoint behavior without emitting Changed.
 - `T:System.ObjectDisposedException`: The library is disposed.
 
 <a id="member-e43de7b05523"></a>
-### SetAnimationSpeed
+### `SetAnimationSpeed(System.String, System.Double)`
 
 Kind: `method`
 
@@ -576,7 +576,7 @@ Sets an animation's frames per second without emitting Changed.
 - `T:System.ObjectDisposedException`: The library is disposed.
 
 <a id="member-26067b974007"></a>
-### SetFrame
+### `SetFrame(System.String, System.Int32, Electron2D.Texture, System.Single)`
 
 Kind: `method`
 

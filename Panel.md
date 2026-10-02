@@ -40,7 +40,7 @@ The panel style is borrowed through inherited theme lookup. Theme changes invali
 ## Member Details
 
 <a id="member-aef2c86cac79"></a>
-### .ctor
+### `Panel()`
 
 Kind: `constructor`
 
@@ -53,7 +53,7 @@ public Panel()
 Creates a panel with stopping pointer input and the inherited theme's panel style.
 
 <a id="member-a9c1142fc7df"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -62,7 +62,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-6f796da40d06"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 

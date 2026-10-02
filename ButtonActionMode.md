@@ -33,7 +33,7 @@ public enum Electron2D.ButtonActionMode
 ## Member Details
 
 <a id="member-69016101ea10"></a>
-### ButtonPress
+### `ButtonPress`
 
 Kind: `enumValue`
 
@@ -46,7 +46,7 @@ public const Electron2D.ButtonActionMode ButtonPress = 0
 Activates on the initial press.
 
 <a id="member-2924373ef7e6"></a>
-### ButtonRelease
+### `ButtonRelease`
 
 Kind: `enumValue`
 

@@ -35,7 +35,7 @@ public enum Electron2D.Tween.EaseType
 ## Member Details
 
 <a id="member-3bb4688b0b1d"></a>
-### In
+### `In`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.Tween.EaseType In = 0
 Starts slowly and accelerates.
 
 <a id="member-a97761e9e8a6"></a>
-### InOut
+### `InOut`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.Tween.EaseType InOut = 2
 Starts and ends slowly.
 
 <a id="member-4437919899a5"></a>
-### Out
+### `Out`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.Tween.EaseType Out = 1
 Starts quickly and decelerates.
 
 <a id="member-747cb1073eec"></a>
-### OutIn
+### `OutIn`
 
 Kind: `enumValue`
 

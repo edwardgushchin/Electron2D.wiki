@@ -40,7 +40,7 @@ public enum Electron2D.TextJustificationFlags
 ## Member Details
 
 <a id="member-984331e1a139"></a>
-### AfterLastTab
+### `AfterLastTab`
 
 Kind: `enumValue`
 
@@ -53,7 +53,7 @@ public const Electron2D.TextJustificationFlags AfterLastTab = 8
 Expands only content following the last tab.
 
 <a id="member-864d63028fd8"></a>
-### ConstrainEllipsis
+### `ConstrainEllipsis`
 
 Kind: `enumValue`
 
@@ -66,7 +66,7 @@ public const Electron2D.TextJustificationFlags ConstrainEllipsis = 16
 Preserves space occupied by an ellipsis.
 
 <a id="member-c74151606de4"></a>
-### DoNotSkipSingleLine
+### `DoNotSkipSingleLine`
 
 Kind: `enumValue`
 
@@ -79,7 +79,7 @@ public const Electron2D.TextJustificationFlags DoNotSkipSingleLine = 128
 Justifies a one-line paragraph even when final lines are otherwise skipped.
 
 <a id="member-6efa43a1f79f"></a>
-### Kashida
+### `Kashida`
 
 Kind: `enumValue`
 
@@ -92,7 +92,7 @@ public const Electron2D.TextJustificationFlags Kashida = 1
 Allows joining-script elongation.
 
 <a id="member-b985826084f6"></a>
-### None
+### `None`
 
 Kind: `enumValue`
 
@@ -105,7 +105,7 @@ public const Electron2D.TextJustificationFlags None = 0
 Does not expand glyph spacing.
 
 <a id="member-1adca8520da8"></a>
-### SkipLastLine
+### `SkipLastLine`
 
 Kind: `enumValue`
 
@@ -118,7 +118,7 @@ public const Electron2D.TextJustificationFlags SkipLastLine = 32
 Does not justify the paragraph's final line.
 
 <a id="member-ff8017f908cf"></a>
-### SkipLastLineWithVisibleChars
+### `SkipLastLineWithVisibleChars`
 
 Kind: `enumValue`
 
@@ -131,7 +131,7 @@ public const Electron2D.TextJustificationFlags SkipLastLineWithVisibleChars = 64
 Does not justify its last line containing visible content.
 
 <a id="member-34879906ebf6"></a>
-### TrimEdgeSpaces
+### `TrimEdgeSpaces`
 
 Kind: `enumValue`
 
@@ -144,7 +144,7 @@ public const Electron2D.TextJustificationFlags TrimEdgeSpaces = 4
 Excludes spaces at line edges.
 
 <a id="member-861bb893306f"></a>
-### WordBound
+### `WordBound`
 
 Kind: `enumValue`
 

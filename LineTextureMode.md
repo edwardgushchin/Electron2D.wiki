@@ -34,7 +34,7 @@ public enum Electron2D.LineTextureMode
 ## Member Details
 
 <a id="member-abfe75118517"></a>
-### None
+### `None`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.LineTextureMode None = 0
 Samples the first texture column along the line.
 
 <a id="member-628f5c9ff456"></a>
-### Stretch
+### `Stretch`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.LineTextureMode Stretch = 2
 Stretches the texture along the full length.
 
 <a id="member-65b8ac2539fc"></a>
-### Tile
+### `Tile`
 
 Kind: `enumValue`
 

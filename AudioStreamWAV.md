@@ -56,7 +56,7 @@ Data/metadata are synchronized independently of scene ownership. Changes affect 
 ## Member Details
 
 <a id="member-ec365af07c0b"></a>
-### .ctor
+### `AudioStreamWAV()`
 
 Kind: `constructor`
 
@@ -69,7 +69,7 @@ public AudioStreamWAV()
 Creates empty mono eight-bit data at 44100 Hz with no loop.
 
 <a id="member-eff57bc2deac"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -78,7 +78,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-e439dc064eff"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -87,7 +87,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-1ae8f8e7f5ec"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -96,7 +96,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-046fd817a64a"></a>
-### LoadFromBuffer
+### `LoadFromBuffer(System.ReadOnlySpan<System.Byte>, Electron2D.AudioWAVImportOptions)`
 
 Kind: `method`
 
@@ -123,7 +123,7 @@ A caller-owned audio resource.
 - `T:System.ArgumentOutOfRangeException`: Import options are invalid.
 
 <a id="member-84591f83504a"></a>
-### LoadFromFile
+### `LoadFromFile(System.String, Electron2D.AudioWAVImportOptions)`
 
 Kind: `method`
 
@@ -145,7 +145,7 @@ A caller-owned stream.
 - `options`: Optional typed import edits.
 
 <a id="member-6a4748f16f73"></a>
-### OnGetLength
+### `OnGetLength()`
 
 Kind: `method`
 
@@ -154,7 +154,7 @@ protected override System.Double OnGetLength()
 ```
 
 <a id="member-ed3cc198d4f3"></a>
-### OnGetTags
+### `OnGetTags()`
 
 Kind: `method`
 
@@ -163,7 +163,7 @@ protected override System.Collections.Generic.Dictionary<System.String, System.S
 ```
 
 <a id="member-8de9e89c0131"></a>
-### OnInstantiatePlayback
+### `OnInstantiatePlayback()`
 
 Kind: `method`
 
@@ -172,7 +172,7 @@ protected override Electron2D.AudioStreamPlayback OnInstantiatePlayback()
 ```
 
 <a id="member-5bdc1e18bde1"></a>
-### OnIsMonophonic
+### `OnIsMonophonic()`
 
 Kind: `method`
 
@@ -181,7 +181,7 @@ protected override System.Boolean OnIsMonophonic()
 ```
 
 <a id="member-ef5a9425d456"></a>
-### SaveToWAV
+### `SaveToWAV(System.String)`
 
 Kind: `method`
 
@@ -203,7 +203,7 @@ Saves internal PCM as an ordinary RIFF WAVE file.
 - `T:System.ObjectDisposedException`: The stream is disposed.
 
 <a id="member-491cc1186c48"></a>
-### Data
+### `Data`
 
 Kind: `property`
 
@@ -225,7 +225,7 @@ Empty initially; setters/getters never share caller-owned array storage.
 - `T:System.ObjectDisposedException`: The stream is disposed.
 
 <a id="member-6cb0bd4ba7d5"></a>
-### Loop
+### `Loop`
 
 Kind: `property`
 
@@ -247,7 +247,7 @@ Disabled initially. Undefined modes reject.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-18cd41a1653d"></a>
-### LoopBegin
+### `LoopBegin`
 
 Kind: `property`
 
@@ -269,7 +269,7 @@ Zero initially; loop sample index. Validity is checked when consumed.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-e65e6f8c2aea"></a>
-### LoopEnd
+### `LoopEnd`
 
 Kind: `property`
 
@@ -291,7 +291,7 @@ Zero initially; loop boundary sample index. Validity is checked when consumed.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-2fbb9c881e1b"></a>
-### MixRate
+### `MixRate`
 
 Kind: `property`
 
@@ -313,7 +313,7 @@ Gets or sets MixRate sample metadata.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-d7b0b0840d2b"></a>
-### SampleFormat
+### `SampleFormat`
 
 Kind: `property`
 
@@ -335,7 +335,7 @@ PCM8 initially. Undefined formats reject.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-b50a125d5ef0"></a>
-### Stereo
+### `Stereo`
 
 Kind: `property`
 
@@ -357,7 +357,7 @@ False initially; true uses interleaved left/right data.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-52ad2b5dc374"></a>
-### Tags
+### `Tags`
 
 Kind: `property`
 

@@ -43,7 +43,7 @@ A view becomes unusable when its owning space is freed. Queries require that spa
 ## Member Details
 
 <a id="member-9a405f5a7680"></a>
-### CastMotion
+### `CastMotion(Electron2D.PhysicsShapeQueryParameters2D)`
 
 Kind: `method`
 
@@ -64,7 +64,7 @@ Finds safe and unsafe fractions of a shape's requested global motion.
 - `parameters`: A live query shape, pose, motion, margin and filters.
 
 <a id="member-1155bbd5d9d4"></a>
-### CollideShape
+### `CollideShape(Electron2D.PhysicsShapeQueryParameters2D, System.Int32)`
 
 Kind: `method`
 
@@ -90,7 +90,7 @@ A caller-owned even array: query point first, collider point second for each pai
 - `T:System.ArgumentOutOfRangeException`: The maximum is negative.
 
 <a id="member-14fecd2de161"></a>
-### GetRestInfo
+### `GetRestInfo(Electron2D.PhysicsShapeQueryParameters2D)`
 
 Kind: `method`
 
@@ -111,7 +111,7 @@ A typed contact, or null when the shape touches no eligible collider.
 - `parameters`: A live shape, pose, global motion, margin and filters.
 
 <a id="member-c95fffb7635c"></a>
-### IntersectPoint
+### `IntersectPoint(Electron2D.PhysicsPointQueryParameters2D, System.Int32)`
 
 Kind: `method`
 
@@ -140,7 +140,7 @@ A caller-owned array of typed collider hits, empty when none qualify.
 - `T:System.ObjectDisposedException`: The view has been disposed.
 
 <a id="member-53902fd065ed"></a>
-### IntersectRay
+### `IntersectRay(Electron2D.PhysicsRayQueryParameters2D)`
 
 Kind: `method`
 
@@ -167,7 +167,7 @@ The nearest typed hit, or null when the ray finds none.
 - `T:System.ObjectDisposedException`: The view has been disposed.
 
 <a id="member-7c977081d3a5"></a>
-### IntersectShape
+### `IntersectShape(Electron2D.PhysicsShapeQueryParameters2D, System.Int32)`
 
 Kind: `method`
 

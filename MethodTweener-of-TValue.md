@@ -34,7 +34,7 @@ public sealed class Electron2D.MethodTweener<TValue>
 ## Member Details
 
 <a id="member-3e20c9e24689"></a>
-### SetDelay
+### `SetDelay(System.Double)`
 
 Kind: `method`
 
@@ -61,7 +61,7 @@ This tweener.
 - `T:System.ObjectDisposedException`: The tweener is disposing or disposed.
 
 <a id="member-9387ddace740"></a>
-### SetEase
+### `SetEase(Electron2D.Tween.EaseType)`
 
 Kind: `method`
 
@@ -88,7 +88,7 @@ This tweener.
 - `T:System.ObjectDisposedException`: The tweener is disposing or disposed.
 
 <a id="member-b5843db14640"></a>
-### SetTrans
+### `SetTrans(Electron2D.Tween.TransitionType)`
 
 Kind: `method`
 

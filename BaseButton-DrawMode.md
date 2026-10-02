@@ -36,7 +36,7 @@ public enum Electron2D.BaseButton.DrawMode
 ## Member Details
 
 <a id="member-af3b1137e18a"></a>
-### Disabled
+### `Disabled`
 
 Kind: `enumValue`
 
@@ -49,7 +49,7 @@ public const Electron2D.BaseButton.DrawMode Disabled = 3
 Interaction is disabled.
 
 <a id="member-3447bc1b089b"></a>
-### Hover
+### `Hover`
 
 Kind: `enumValue`
 
@@ -62,7 +62,7 @@ public const Electron2D.BaseButton.DrawMode Hover = 2
 Hovered without being pressed.
 
 <a id="member-ab788de26984"></a>
-### HoverPressed
+### `HoverPressed`
 
 Kind: `enumValue`
 
@@ -75,7 +75,7 @@ public const Electron2D.BaseButton.DrawMode HoverPressed = 4
 Both hovered and pressed, including shortcut feedback.
 
 <a id="member-a1d5606869f9"></a>
-### Normal
+### `Normal`
 
 Kind: `enumValue`
 
@@ -88,7 +88,7 @@ public const Electron2D.BaseButton.DrawMode Normal = 0
 Neither pressed nor hovered.
 
 <a id="member-37276de3ad0e"></a>
-### Pressed
+### `Pressed`
 
 Kind: `enumValue`
 

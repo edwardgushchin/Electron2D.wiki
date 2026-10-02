@@ -49,7 +49,7 @@ Native key events omit the key's own modifier bit while retaining other held mod
 ## Member Details
 
 <a id="member-17308ebaf76b"></a>
-### .ctor
+### `InputEventWithModifiers()`
 
 Kind: `constructor`
 
@@ -62,7 +62,7 @@ protected InputEventWithModifiers()
 Initializes a modifier-bearing event with the primary-keyboard device identifier.
 
 <a id="member-f0b876b6888f"></a>
-### AsText
+### `AsText()`
 
 Kind: `method`
 
@@ -87,7 +87,7 @@ The joined platform-specific modifier names, or an empty string when none are ac
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-b717e53b88c0"></a>
-### CopyEventStateTo
+### `CopyEventStateTo(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -96,7 +96,7 @@ protected override System.Void CopyEventStateTo(Electron2D.InputEvent target)
 ```
 
 <a id="member-80901c9e35e1"></a>
-### GetModifiersMask
+### `GetModifiersMask()`
 
 Kind: `method`
 
@@ -117,7 +117,7 @@ The combination of Control, Shift, Alt, and Meta currently stored by the event.
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-38f8c1661a92"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -126,7 +126,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-bbfb7c7eb1a1"></a>
-### IsCommandOrControlPressed
+### `IsCommandOrControlPressed()`
 
 Kind: `method`
 
@@ -147,7 +147,7 @@ Meta on macOS; Control on every other target.
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-1bf904c3e8e7"></a>
-### SetModifiersFromEvent
+### `SetModifiersFromEvent(Electron2D.InputEventWithModifiers)`
 
 Kind: `method`
 
@@ -165,12 +165,12 @@ Copies modifier state from another event.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: source is .
+- `T:System.ArgumentNullException`: source is null.
 - `T:System.ObjectDisposedException`: Either event is disposing or disposed.
 - `T:System.Exception`: A property-list or Electron2D.Resource.Changed handler throws after all modifier values are assigned.
 
 <a id="member-321fd54349f5"></a>
-### AltPressed
+### `AltPressed`
 
 Kind: `property`
 
@@ -184,7 +184,7 @@ Gets or sets whether Alt or Option is pressed.
 
 #### Value
 
-by default.
+false by default.
 
 #### Exceptions
 
@@ -192,7 +192,7 @@ by default.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-8648ee39018a"></a>
-### CommandOrControlAutoremap
+### `CommandOrControlAutoremap`
 
 Kind: `property`
 
@@ -214,7 +214,7 @@ When enabled, Meta is selected on macOS and Control on every other target. Disab
 - `T:System.Exception`: A property-list or Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-2d60263ff279"></a>
-### ControlPressed
+### `ControlPressed`
 
 Kind: `property`
 
@@ -228,7 +228,7 @@ Gets or sets whether Control is pressed.
 
 #### Value
 
-by default.
+false by default.
 
 #### Exceptions
 
@@ -237,7 +237,7 @@ by default.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-037babb598ed"></a>
-### MetaPressed
+### `MetaPressed`
 
 Kind: `property`
 
@@ -251,7 +251,7 @@ Gets or sets whether Meta, Command, Windows, or Super is pressed.
 
 #### Value
 
-by default.
+false by default.
 
 #### Exceptions
 
@@ -260,7 +260,7 @@ by default.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-931204dde50c"></a>
-### ShiftPressed
+### `ShiftPressed`
 
 Kind: `property`
 
@@ -274,7 +274,7 @@ Gets or sets whether Shift is pressed.
 
 #### Value
 
-by default.
+false by default.
 
 #### Exceptions
 

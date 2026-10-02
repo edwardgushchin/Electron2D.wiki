@@ -34,7 +34,7 @@ public enum Electron2D.StyleBoxTexture.AxisStretchMode
 ## Member Details
 
 <a id="member-f3a7813698c3"></a>
-### Stretch
+### `Stretch`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.StyleBoxTexture.AxisStretchMode Stretch = 0
 Stretches the inner region.
 
 <a id="member-3a0cfb0b0634"></a>
-### Tile
+### `Tile`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.StyleBoxTexture.AxisStretchMode Tile = 1
 Repeats the region at its source pixel size.
 
 <a id="member-d3c55c823464"></a>
-### TileFit
+### `TileFit`
 
 Kind: `enumValue`
 

@@ -33,7 +33,7 @@ public enum Electron2D.RigidFreezeMode
 ## Member Details
 
 <a id="member-bba2c8a4b217"></a>
-### Kinematic
+### `Kinematic`
 
 Kind: `enumValue`
 
@@ -46,7 +46,7 @@ public const Electron2D.RigidFreezeMode Kinematic = 1
 Manual transforms drive a kinematic body with derived contact velocity.
 
 <a id="member-d3913bc0f638"></a>
-### Static
+### `Static`
 
 Kind: `enumValue`
 

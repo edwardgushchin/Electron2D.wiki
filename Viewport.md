@@ -70,7 +70,7 @@ Only a root Electron2D.Window is currently supported. Offscreen render targets, 
 ## Member Details
 
 <a id="member-8bd68fb9ebe4"></a>
-### GUIFocusChanged
+### `GUIFocusChanged`
 
 Kind: `event`
 
@@ -87,7 +87,7 @@ Occurs when this root viewport gives keyboard focus to a control.
 Delivered after the previous control loses focus and before the new control's focus notification. Releasing focus does not raise this event.
 
 <a id="member-603163e8ed10"></a>
-### SizeChanged
+### `SizeChanged`
 
 Kind: `event`
 
@@ -104,7 +104,7 @@ Occurs after the client size changes, before subsequent frame callbacks.
 Subscribers run synchronously on the scene owner thread. Desktop movement does not notify.
 
 <a id="member-c262a30d0a1b"></a>
-### CancelGUIDrag
+### `CancelGUIDrag()`
 
 Kind: `method`
 
@@ -117,7 +117,7 @@ public System.Void CancelGUIDrag()
 Cancels this root viewport's active drag, destroying its preview.
 
 <a id="member-4308ea230379"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -126,7 +126,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-6a50262d3eaa"></a>
-### GetCamera
+### `GetCamera()`
 
 Kind: `method`
 
@@ -152,7 +152,7 @@ A borrowed Camera, or null when no enabled camera is selected.
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-eed37875e2e2"></a>
-### GetCanvasCullMaskBit
+### `GetCanvasCullMaskBit(System.Int32)`
 
 Kind: `method`
 
@@ -179,7 +179,7 @@ True when the selected bit in CanvasCullMask is set.
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-0d971d727518"></a>
-### GetFinalTransform
+### `GetFinalTransform()`
 
 Kind: `method`
 
@@ -205,7 +205,7 @@ GlobalCanvasTransform for the current root-window runtime, whose content stretch
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-7ca7d8af5168"></a>
-### GetGUIDragData
+### `GetGUIDragData()`
 
 Kind: `method`
 
@@ -222,7 +222,7 @@ Gets the active borrowed drag payload, or null.
 The payload while dragging; the caller never owns it through this query.
 
 <a id="member-a6ae52b18d6f"></a>
-### GetGUIDragDescription
+### `GetGUIDragDescription()`
 
 Kind: `method`
 
@@ -239,7 +239,7 @@ Gets a description of the active drag for a host accessibility layer.
 The explicit description, or a localized generic drag label when empty.
 
 <a id="member-1c4eb777b697"></a>
-### GetGUIFocusOwner
+### `GetGUIFocusOwner()`
 
 Kind: `method`
 
@@ -261,7 +261,7 @@ The borrowed focused control, or null when no control is focused or the viewport
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-9fc9944903fc"></a>
-### GetMousePosition
+### `GetMousePosition()`
 
 Kind: `method`
 
@@ -287,7 +287,7 @@ The native client pointer transformed by the inverse final transform; zero when 
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-117612d9c27b"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -296,7 +296,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-0b561d0d86c3"></a>
-### GetScreenTransform
+### `GetScreenTransform()`
 
 Kind: `method`
 
@@ -322,7 +322,7 @@ GetFinalTransform for the supported native root window.
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-fe5f14fd89e4"></a>
-### GetVisibleRect
+### `GetVisibleRect()`
 
 Kind: `method`
 
@@ -343,7 +343,7 @@ A zero-origin rectangle in client units, independent of desktop and node positio
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-8d05221d5af7"></a>
-### IsGUIDragSuccessful
+### `IsGUIDragSuccessful()`
 
 Kind: `method`
 
@@ -360,7 +360,7 @@ Reports whether the most recent GUI drag completed on an accepting target.
 False before a drag or after cancellation and failed drops.
 
 <a id="member-e380083d7d64"></a>
-### IsGUIDragging
+### `IsGUIDragging()`
 
 Kind: `method`
 
@@ -377,7 +377,7 @@ Reports whether this root viewport is preparing or carrying a GUI drag.
 True during an active drag or while its source callback prepares one.
 
 <a id="member-927bb5224f51"></a>
-### IsInputHandled
+### `IsInputHandled()`
 
 Kind: `method`
 
@@ -399,7 +399,7 @@ The active event's handled state; the state resets for each event.
 - `T:System.ObjectDisposedException`: The viewport or scene tree is disposed.
 
 <a id="member-fe518ad1d106"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -412,7 +412,7 @@ protected override System.Void OnNotification(System.Int32 what)
 Also resets camera presentation history on the inherited physics-interpolation reset notification.
 
 <a id="member-e4c6daafb189"></a>
-### PushInput
+### `PushInput(Electron2D.InputEvent, System.Boolean)`
 
 Kind: `method`
 
@@ -442,7 +442,7 @@ Does not update global Input state or emulate pointer devices. For window coordi
 - `T:System.AggregateException`: Scene callbacks fail after dispatch.
 
 <a id="member-af077f7fc3a0"></a>
-### ReleaseGUIFocus
+### `ReleaseGUIFocus()`
 
 Kind: `method`
 
@@ -460,7 +460,7 @@ Releases keyboard focus from this root viewport's control, if any.
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-ca3808cbd78f"></a>
-### SetCanvasCullMaskBit
+### `SetCanvasCullMaskBit(System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -488,7 +488,7 @@ The next submission uses the new mask without invalidating retained commands.
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-4050a87617f2"></a>
-### SetGUIDragDescription
+### `SetGUIDragDescription(System.String)`
 
 Kind: `method`
 
@@ -505,7 +505,7 @@ Sets an active drag's host-facing description.
 - `description`: The nonnull description to retain until drag completion.
 
 <a id="member-811ecdeeb859"></a>
-### SetInputAsHandled
+### `SetInputAsHandled()`
 
 Kind: `method`
 
@@ -527,7 +527,7 @@ Stops later scene input callbacks without changing the global polling state.
 - `T:System.ObjectDisposedException`: The viewport or scene tree is disposed.
 
 <a id="member-41b412ddec02"></a>
-### WarpMouse
+### `WarpMouse(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -555,7 +555,7 @@ The final transform is applied; CanvasTransform is not. The native request trunc
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-74df7b059aef"></a>
-### AnisotropicFilteringLevel
+### `AnisotropicFilteringLevel`
 
 Kind: `property`
 
@@ -582,7 +582,7 @@ Initialized from ProjectSettings.AnisotropicFilteringLevel (four samples by defa
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-6610d35fc837"></a>
-### CanvasCullMask
+### `CanvasCullMask`
 
 Kind: `property`
 
@@ -608,7 +608,7 @@ All bits set initially. Zero suppresses canvas geometry while the viewport still
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-8561a3e2a307"></a>
-### CanvasItemDefaultTextureFilter
+### `CanvasItemDefaultTextureFilter`
 
 Kind: `property`
 
@@ -635,7 +635,7 @@ Linear by default. ParentNode on a root also resolves to linear.
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-459ffa14a499"></a>
-### CanvasItemDefaultTextureRepeat
+### `CanvasItemDefaultTextureRepeat`
 
 Kind: `property`
 
@@ -662,7 +662,7 @@ Disabled by default. ParentNode on a root also resolves to disabled.
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-d2c3179709f1"></a>
-### CanvasTransform
+### `CanvasTransform`
 
 Kind: `property`
 
@@ -689,7 +689,7 @@ Identity initially. Finite singular transforms are allowed for rendering.
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-5f0212742915"></a>
-### GUIDragThreshold
+### `GUIDragThreshold`
 
 Kind: `property`
 
@@ -710,7 +710,7 @@ A travel length must exceed the signed threshold. A negative value attempts on t
 Ten logical pixels initially, sampled from the active project setting at construction.
 
 <a id="member-27a81bc906a3"></a>
-### GlobalCanvasTransform
+### `GlobalCanvasTransform`
 
 Kind: `property`
 
@@ -737,7 +737,7 @@ Identity initially. Finite singular transforms are allowed.
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-53abff467f08"></a>
-### SnapTransformsToPixel
+### `SnapTransformsToPixel`
 
 Kind: `property`
 
@@ -763,7 +763,7 @@ False by default; a newly constructed Window reads the corresponding project set
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-4573250bc33b"></a>
-### SnapVerticesToPixel
+### `SnapVerticesToPixel`
 
 Kind: `property`
 

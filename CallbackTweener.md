@@ -34,7 +34,7 @@ public sealed class Electron2D.CallbackTweener
 ## Member Details
 
 <a id="member-1afeac75263b"></a>
-### SetDelay
+### `SetDelay(System.Double)`
 
 Kind: `method`
 

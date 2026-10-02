@@ -58,7 +58,7 @@ Resources are borrowed by callers. Changes emit synchronous Changed after commit
 ## Member Details
 
 <a id="member-64671e4b0e54"></a>
-### .ctor
+### `StyleBox()`
 
 Kind: `constructor`
 
@@ -71,7 +71,7 @@ protected StyleBox()
 Initializes all content-margin overrides to minus one, selecting style-specific margins.
 
 <a id="member-55e5be8143d2"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -80,7 +80,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-a0f67ae6600a"></a>
-### Draw
+### `Draw(Electron2D.CanvasItem, Electron2D.Rect2)`
 
 Kind: `method`
 
@@ -105,7 +105,7 @@ Records this style's decoration on a currently recording canvas item.
 - `T:System.ObjectDisposedException`: The style, item or borrowed drawing resource is disposed.
 
 <a id="member-e1b34bc321fa"></a>
-### GetContentMargin
+### `GetContentMargin(Electron2D.Side)`
 
 Kind: `method`
 
@@ -131,7 +131,7 @@ The signed override, initially minus one.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-c78e0ec24496"></a>
-### GetCurrentItemDrawn
+### `GetCurrentItemDrawn()`
 
 Kind: `method`
 
@@ -152,7 +152,7 @@ The active item during its draw notification, Draw event or OnDraw callback; oth
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-cf38d636a6a2"></a>
-### GetDrawRect
+### `GetDrawRect(Electron2D.Rect2)`
 
 Kind: `method`
 
@@ -183,7 +183,7 @@ The finite expanded rectangle, or the input for the default hook.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-d084d3d02663"></a>
-### GetMargin
+### `GetMargin(Electron2D.Side)`
 
 Kind: `method`
 
@@ -209,7 +209,7 @@ The override or the concrete style margin, which may itself be negative.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-316da5d07f27"></a>
-### GetMinimumSize
+### `GetMinimumSize()`
 
 Kind: `method`
 
@@ -231,7 +231,7 @@ A finite local size; the default custom hook supplies zero.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-32d06a151e80"></a>
-### GetOffset
+### `GetOffset()`
 
 Kind: `method`
 
@@ -252,7 +252,7 @@ The local content offset.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-332204f60491"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -261,7 +261,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-6f862fe81748"></a>
-### OnDraw
+### `OnDraw(Electron2D.CanvasItem, Electron2D.Rect2)`
 
 Kind: `method`
 
@@ -279,7 +279,7 @@ Records custom decoration during a validated target recording scope.
 - `rect`: The finite local rectangle.
 
 <a id="member-8191b5d61d0a"></a>
-### OnGetDrawRect
+### `OnGetDrawRect(Electron2D.Rect2)`
 
 Kind: `method`
 
@@ -300,7 +300,7 @@ The finite draw rectangle; the input by default.
 - `rect`: The requested finite local rectangle.
 
 <a id="member-b96407d21c30"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -317,7 +317,7 @@ Supplies an additional minimum size, combined with the effective margin sums.
 A finite local size; zero by default.
 
 <a id="member-ba09354dfc62"></a>
-### OnTestMask
+### `OnTestMask(Electron2D.Vector2, Electron2D.Rect2)`
 
 Kind: `method`
 
@@ -339,7 +339,7 @@ True by default, without an implicit rectangle containment test.
 - `rect`: The finite style rectangle.
 
 <a id="member-b6e2be3a823a"></a>
-### SetContentMargin
+### `SetContentMargin(Electron2D.Side, System.Single)`
 
 Kind: `method`
 
@@ -363,7 +363,7 @@ Sets one content-margin override and emits Changed even for an equal value.
 - `T:System.Exception`: A Changed observer fails after state commitment.
 
 <a id="member-545c403b1b43"></a>
-### SetContentMarginAll
+### `SetContentMarginAll(System.Single)`
 
 Kind: `method`
 
@@ -386,7 +386,7 @@ Sets all four content margins atomically and emits Changed once, including equal
 - `T:System.Exception`: A Changed observer fails after state commitment.
 
 <a id="member-0c1c8b5ac1bd"></a>
-### TestMask
+### `TestMask(Electron2D.Vector2, Electron2D.Rect2)`
 
 Kind: `method`
 
@@ -413,7 +413,7 @@ The hook result; true by default even outside the rectangle.
 - `T:System.ObjectDisposedException`: The style is disposed.
 
 <a id="member-8e11949c64bf"></a>
-### ContentMarginBottom
+### `ContentMarginBottom`
 
 Kind: `property`
 
@@ -430,7 +430,7 @@ Gets or sets the bottom content-margin override.
 Minus one initially; any negative value selects the style margin. Every assignment emits Changed.
 
 <a id="member-146d2b6084c3"></a>
-### ContentMarginLeft
+### `ContentMarginLeft`
 
 Kind: `property`
 
@@ -447,7 +447,7 @@ Gets or sets the left content-margin override.
 Minus one initially; any negative value selects the style margin. Every assignment emits Changed.
 
 <a id="member-518d75cfd483"></a>
-### ContentMarginRight
+### `ContentMarginRight`
 
 Kind: `property`
 
@@ -464,7 +464,7 @@ Gets or sets the right content-margin override.
 Minus one initially; any negative value selects the style margin. Every assignment emits Changed.
 
 <a id="member-2a4e3b27fc34"></a>
-### ContentMarginTop
+### `ContentMarginTop`
 
 Kind: `property`
 

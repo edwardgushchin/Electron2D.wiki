@@ -35,7 +35,7 @@ public enum Electron2D.HorizontalAlignment
 ## Member Details
 
 <a id="member-04a7bf37941c"></a>
-### Center
+### `Center`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.HorizontalAlignment Center = 1
 Centers in the available axis.
 
 <a id="member-7c7bc5c56654"></a>
-### Fill
+### `Fill`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.HorizontalAlignment Fill = 3
 Expands eligible spacing to fill the available axis.
 
 <a id="member-ab5bca373444"></a>
-### Left
+### `Left`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.HorizontalAlignment Left = 0
 Aligns to the start of the available axis.
 
 <a id="member-6244f797047c"></a>
-### Right
+### `Right`
 
 Kind: `enumValue`
 

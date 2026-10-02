@@ -48,7 +48,7 @@ The target is resolved when this node enters a tree, when Electron2D.RemoteTrans
 ## Member Details
 
 <a id="member-906e8fed57d4"></a>
-### .ctor
+### `RemoteTransform()`
 
 Kind: `constructor`
 
@@ -61,7 +61,7 @@ public RemoteTransform()
 Creates a node that initially copies all global transform components.
 
 <a id="member-3b2a7e409d50"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -70,7 +70,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-ccb4bf95fc4e"></a>
-### ForceUpdateCache
+### `ForceUpdateCache()`
 
 Kind: `method`
 
@@ -87,7 +87,7 @@ Resolves Electron2D.RemoteTransform.RemotePath again without changing the target
 Use this after the target is added, moved, or replaced in the same tree.
 
 <a id="member-81ba7edd9479"></a>
-### GetConfigurationWarnings
+### `GetConfigurationWarnings()`
 
 Kind: `method`
 
@@ -96,7 +96,7 @@ public override System.String[] GetConfigurationWarnings()
 ```
 
 <a id="member-047d1c3eabdd"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -105,7 +105,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-4ef9efbc2429"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -114,7 +114,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-23768d2e855c"></a>
-### RemotePath
+### `RemotePath`
 
 Kind: `property`
 
@@ -140,7 +140,7 @@ An empty path by default; empty or unresolved paths have no target.
 - `T:System.InvalidOperationException`: Scene mutation is unavailable or the target transform cannot be assigned.
 
 <a id="member-84c2cbaec78c"></a>
-### UpdatePosition
+### `UpdatePosition`
 
 Kind: `property`
 
@@ -157,7 +157,7 @@ Gets or sets whether the target receives the source position.
 True by default.
 
 <a id="member-e5f8382dcb22"></a>
-### UpdateRotation
+### `UpdateRotation`
 
 Kind: `property`
 
@@ -174,7 +174,7 @@ Gets or sets whether the target receives the source rotation and skew basis.
 True by default.
 
 <a id="member-9297bfe84b73"></a>
-### UpdateScale
+### `UpdateScale`
 
 Kind: `property`
 
@@ -191,7 +191,7 @@ Gets or sets whether the target receives the source scale.
 True by default.
 
 <a id="member-03394c7f6a44"></a>
-### UseGlobalCoordinates
+### `UseGlobalCoordinates`
 
 Kind: `property`
 

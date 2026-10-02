@@ -40,7 +40,7 @@ public sealed class Electron2D.InputEventMagnifyGesture
 ## Member Details
 
 <a id="member-bcc0872e0c4e"></a>
-### .ctor
+### `InputEventMagnifyGesture()`
 
 Kind: `constructor`
 
@@ -49,7 +49,7 @@ public InputEventMagnifyGesture()
 ```
 
 <a id="member-e573bd34da40"></a>
-### AsText
+### `AsText()`
 
 Kind: `method`
 
@@ -74,7 +74,7 @@ The local position and source factor.
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-2b033f06cba1"></a>
-### CopyEventStateTo
+### `CopyEventStateTo(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -83,7 +83,7 @@ protected override System.Void CopyEventStateTo(Electron2D.InputEvent target)
 ```
 
 <a id="member-83d39c5c0a3a"></a>
-### CreateEventInstance
+### `CreateEventInstance()`
 
 Kind: `method`
 
@@ -92,7 +92,7 @@ protected override Electron2D.InputEvent CreateEventInstance()
 ```
 
 <a id="member-04f01b7aaca5"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -101,7 +101,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-95c4eae20971"></a>
-### XformedBy
+### `XformedBy(Electron2D.Transform, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -114,7 +114,7 @@ public override Electron2D.InputEvent XformedBy(Electron2D.Transform transform, 
 - `T:System.ArgumentOutOfRangeException`: transform or localOffset is nonfinite, or transformed coordinates overflow; rejected before copying.
 
 <a id="member-8d65b42eadaa"></a>
-### Factor
+### `Factor`
 
 Kind: `property`
 

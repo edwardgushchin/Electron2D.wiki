@@ -54,7 +54,7 @@ Collection operations are lock-serialized and return snapshots. Binding resource
 ## Member Details
 
 <a id="member-9515f40ae1d9"></a>
-### ProjectSettingsLoaded
+### `ProjectSettingsLoaded`
 
 Kind: `event`
 
@@ -71,7 +71,7 @@ Occurs after a project action map has replaced the live bindings.
 Raised synchronously outside the map lock. A throwing listener observes the committed map.
 
 <a id="member-cfaa5f4d2f47"></a>
-### ActionAddEvent
+### `ActionAddEvent(System.String, Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -95,13 +95,13 @@ An equal exact action binding is ignored. At most 32 bindings may belong to one 
 #### Exceptions
 
 - `T:System.ArgumentException`: action is invalid or event is not action-compatible.
-- `T:System.ArgumentNullException`: event or action is .
+- `T:System.ArgumentNullException`: event or action is null.
 - `T:System.InvalidOperationException`: The action already has 32 distinct bindings.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 - `T:System.ObjectDisposedException`: event is disposing or disposed.
 
 <a id="member-b8e291c0e8aa"></a>
-### ActionEraseEvent
+### `ActionEraseEvent(System.String, Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -125,12 +125,12 @@ An absent binding leaves the action unchanged. Removing a binding invalidates it
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: event or action is .
+- `T:System.ArgumentNullException`: event or action is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 - `T:System.ObjectDisposedException`: event is disposing or disposed.
 
 <a id="member-f155b3a394c4"></a>
-### ActionEraseEvents
+### `ActionEraseEvents(System.String)`
 
 Kind: `method`
 
@@ -149,11 +149,11 @@ Removes every binding from an action.
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 
 <a id="member-89b9a3b6beae"></a>
-### ActionGetDeadzone
+### `ActionGetDeadzone(System.String)`
 
 Kind: `method`
 
@@ -176,11 +176,11 @@ A value from zero through one.
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 
 <a id="member-78f49fba6525"></a>
-### ActionGetEvents
+### `ActionGetEvents(System.String)`
 
 Kind: `method`
 
@@ -203,11 +203,11 @@ An immutable snapshot containing the original binding references.
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 
 <a id="member-280b74331bfd"></a>
-### ActionHasEvent
+### `ActionHasEvent(System.String, Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -221,7 +221,7 @@ Gets whether an action contains an exact event binding.
 
 #### Returns
 
-when an exact action binding exists.
+true when an exact action binding exists.
 
 #### Parameters
 
@@ -231,12 +231,12 @@ when an exact action binding exists.
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: event or action is .
+- `T:System.ArgumentNullException`: event or action is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 - `T:System.ObjectDisposedException`: event is disposing or disposed.
 
 <a id="member-b31adab508c3"></a>
-### ActionSetDeadzone
+### `ActionSetDeadzone(System.String, System.Single)`
 
 Kind: `method`
 
@@ -256,12 +256,12 @@ Changes an action's analog deadzone.
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 - `T:System.ArgumentOutOfRangeException`: deadzone is outside zero through one, NaN, or infinite.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 
 <a id="member-6fa2f87421cd"></a>
-### AddAction
+### `AddAction(System.String, System.Single)`
 
 Kind: `method`
 
@@ -281,12 +281,12 @@ Adds an empty action.
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 - `T:System.ArgumentOutOfRangeException`: deadzone is outside zero through one, NaN, or infinite.
 - `T:System.InvalidOperationException`: The action already exists.
 
 <a id="member-491ef9567ebd"></a>
-### EraseAction
+### `EraseAction(System.String)`
 
 Kind: `method`
 
@@ -305,11 +305,11 @@ Removes an action and all of its bindings.
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 
 <a id="member-2c2e2eb0bad1"></a>
-### EventIsAction
+### `EventIsAction(Electron2D.InputEvent, System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -323,7 +323,7 @@ Tests whether an event belongs to an action.
 
 #### Returns
 
-when the event matches the action.
+true when the event matches the action.
 
 #### Parameters
 
@@ -334,12 +334,12 @@ when the event matches the action.
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: event or action is .
+- `T:System.ArgumentNullException`: event or action is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 - `T:System.ObjectDisposedException`: event or a tested binding is disposing or disposed.
 
 <a id="member-371624c1baa4"></a>
-### GetActionDescription
+### `GetActionDescription(System.String)`
 
 Kind: `method`
 
@@ -366,12 +366,12 @@ The localized no-input message, or concrete binding descriptions joined by a loc
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 - `T:System.ObjectDisposedException`: A binding is disposing or disposed.
 
 <a id="member-6b7554212301"></a>
-### GetActions
+### `GetActions()`
 
 Kind: `method`
 
@@ -388,7 +388,7 @@ Gets action names in registration order.
 An immutable snapshot.
 
 <a id="member-4cf61fc27013"></a>
-### HasAction
+### `HasAction(System.String)`
 
 Kind: `method`
 
@@ -402,7 +402,7 @@ Gets whether an action exists.
 
 #### Returns
 
-when registered.
+true when registered.
 
 #### Parameters
 
@@ -411,10 +411,10 @@ when registered.
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 
 <a id="member-666071eb7fbb"></a>
-### LoadFromProjectSettings
+### `LoadFromProjectSettings()`
 
 Kind: `method`
 
@@ -436,7 +436,7 @@ Active project feature overrides are applied. Validation finishes before the liv
 - `T:System.ObjectDisposedException`: The project settings registry is disposed.
 
 <a id="member-12c5be5691cd"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 
@@ -453,7 +453,7 @@ The process-wide action map cannot be disposed.
 - `T:System.InvalidOperationException`: Always thrown because the singleton has process lifetime.
 
 <a id="member-677e816edb58"></a>
-### Instance
+### `Instance`
 
 Kind: `property`
 

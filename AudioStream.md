@@ -56,7 +56,7 @@ Consumers borrow the stream. Playback objects are caller-owned. Mixing callbacks
 ## Member Details
 
 <a id="member-fca14d2b75ec"></a>
-### .ctor
+### `AudioStream()`
 
 Kind: `constructor`
 
@@ -69,7 +69,7 @@ protected AudioStream()
 Initializes the independent stream resource.
 
 <a id="member-2dd938cbe19d"></a>
-### ParameterListChanged
+### `ParameterListChanged`
 
 Kind: `event`
 
@@ -82,7 +82,7 @@ public event System.Action ParameterListChanged
 Occurs when the available parameter descriptors change.
 
 <a id="member-c65011b4ac3e"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -91,7 +91,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-75c9cee20864"></a>
-### GetLength
+### `GetLength()`
 
 Kind: `method`
 
@@ -108,7 +108,7 @@ Gets the duration in seconds; zero represents an unknown or empty duration.
 Duration in seconds.
 
 <a id="member-5b7002a263ad"></a>
-### GetParameterList
+### `GetParameterList()`
 
 Kind: `method`
 
@@ -125,7 +125,7 @@ Returns typed parameter descriptors for a custom stream.
 A caller-owned array of descriptors; empty for parameterless streams.
 
 <a id="member-eb3b2c71de55"></a>
-### InstantiatePlayback
+### `InstantiatePlayback()`
 
 Kind: `method`
 
@@ -146,7 +146,7 @@ A new caller-owned playback that borrows this resource.
 - `T:System.ObjectDisposedException`: The stream is disposed.
 
 <a id="member-7deb0dbe1bb0"></a>
-### IsMetaStream
+### `IsMetaStream()`
 
 Kind: `method`
 
@@ -163,7 +163,7 @@ Gets whether the resource selects or combines other streams rather than holding 
 False for ordinary sample resources.
 
 <a id="member-4da98323ca70"></a>
-### IsMonophonic
+### `IsMonophonic()`
 
 Kind: `method`
 
@@ -180,7 +180,7 @@ Gets whether the stream permits only one active voice.
 True by default; ordinary WAV streams are polyphonic.
 
 <a id="member-9fe86a516156"></a>
-### NotifyParameterListChanged
+### `NotifyParameterListChanged()`
 
 Kind: `method`
 
@@ -197,7 +197,7 @@ Reports an actual custom parameter-list change.
 - `T:System.ObjectDisposedException`: The stream is disposed.
 
 <a id="member-8ab6f13914af"></a>
-### OnGetBPM
+### `OnGetBPM()`
 
 Kind: `method`
 
@@ -214,7 +214,7 @@ Supplies optional musical tempo metadata.
 Beats per minute, zero when absent.
 
 <a id="member-500cf2786323"></a>
-### OnGetBarBeats
+### `OnGetBarBeats()`
 
 Kind: `method`
 
@@ -231,7 +231,7 @@ Supplies the number of beats per bar.
 Zero when no musical metadata is supplied.
 
 <a id="member-31aa2ae75aaf"></a>
-### OnGetBeatCount
+### `OnGetBeatCount()`
 
 Kind: `method`
 
@@ -248,7 +248,7 @@ Supplies optional total beat metadata.
 Zero by default.
 
 <a id="member-7bc165026849"></a>
-### OnGetLength
+### `OnGetLength()`
 
 Kind: `method`
 
@@ -265,7 +265,7 @@ Supplies the stream duration.
 Duration in seconds, zero by default.
 
 <a id="member-a43ea6d6ec62"></a>
-### OnGetParameterList
+### `OnGetParameterList()`
 
 Kind: `method`
 
@@ -282,7 +282,7 @@ Supplies custom typed parameter descriptors.
 A caller-owned array, empty by default.
 
 <a id="member-3e670a03af17"></a>
-### OnGetStreamName
+### `OnGetStreamName()`
 
 Kind: `method`
 
@@ -299,7 +299,7 @@ Supplies a descriptive stream name for diagnostics and derived stream containers
 An empty name by default.
 
 <a id="member-d324c58a135f"></a>
-### OnGetTags
+### `OnGetTags()`
 
 Kind: `method`
 
@@ -316,7 +316,7 @@ Supplies copied textual stream metadata.
 A caller-owned map, empty by default.
 
 <a id="member-178e02368cc3"></a>
-### OnHasLoop
+### `OnHasLoop()`
 
 Kind: `method`
 
@@ -333,7 +333,7 @@ Supplies optional looping metadata for composite streams.
 False by default.
 
 <a id="member-6731188bedd3"></a>
-### OnInstantiatePlayback
+### `OnInstantiatePlayback()`
 
 Kind: `method`
 
@@ -350,7 +350,7 @@ Creates independent playback state.
 A new caller-owned playback.
 
 <a id="member-d99a5ea81497"></a>
-### OnIsMonophonic
+### `OnIsMonophonic()`
 
 Kind: `method`
 

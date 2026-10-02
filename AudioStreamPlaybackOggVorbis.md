@@ -45,7 +45,7 @@ Created by AudioStreamOggVorbis. Packet/granule mutation invalidates this playba
 ## Member Details
 
 <a id="member-d0e91a2a142a"></a>
-### OnGetLoopCount
+### `OnGetLoopCount()`
 
 Kind: `method`
 
@@ -54,7 +54,7 @@ protected override System.Int32 OnGetLoopCount()
 ```
 
 <a id="member-cf5db443799f"></a>
-### OnGetPlaybackPosition
+### `OnGetPlaybackPosition()`
 
 Kind: `method`
 
@@ -63,7 +63,7 @@ protected override System.Double OnGetPlaybackPosition()
 ```
 
 <a id="member-b79029d726dd"></a>
-### OnGetStreamSamplingRate
+### `OnGetStreamSamplingRate()`
 
 Kind: `method`
 
@@ -72,7 +72,7 @@ protected override System.Single OnGetStreamSamplingRate()
 ```
 
 <a id="member-4326d091dcba"></a>
-### OnIsPlaying
+### `OnIsPlaying()`
 
 Kind: `method`
 
@@ -81,7 +81,7 @@ protected override System.Boolean OnIsPlaying()
 ```
 
 <a id="member-3535b0ac484e"></a>
-### OnMixResampled
+### `OnMixResampled(System.Span<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -90,7 +90,7 @@ protected override System.Int32 OnMixResampled(System.Span<Electron2D.Vector2> b
 ```
 
 <a id="member-7d2437a2e16c"></a>
-### OnSeek
+### `OnSeek(System.Double)`
 
 Kind: `method`
 
@@ -99,7 +99,7 @@ protected override System.Void OnSeek(System.Double time)
 ```
 
 <a id="member-06d1dab6a139"></a>
-### OnStart
+### `OnStart(System.Double)`
 
 Kind: `method`
 
@@ -108,7 +108,7 @@ protected override System.Void OnStart(System.Double fromPosition)
 ```
 
 <a id="member-39881fe82f69"></a>
-### OnStop
+### `OnStop()`
 
 Kind: `method`
 

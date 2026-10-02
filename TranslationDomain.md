@@ -61,7 +61,7 @@ Catalogs remain caller-owned. Their edits and locale changes are visible without
 ## Member Details
 
 <a id="member-784052782f63"></a>
-### .ctor
+### `TranslationDomain()`
 
 Kind: `constructor`
 
@@ -74,7 +74,7 @@ public TranslationDomain()
 Creates an empty independent domain.
 
 <a id="member-18fb6e571606"></a>
-### AddTranslation
+### `AddTranslation(Electron2D.Translation)`
 
 Kind: `method`
 
@@ -91,7 +91,7 @@ Registers a live catalog by identity; repeated registrations do nothing.
 - `translation`: A caller-owned resource.
 
 <a id="member-08b336219fd4"></a>
-### Clear
+### `Clear()`
 
 Kind: `method`
 
@@ -104,7 +104,7 @@ public System.Void Clear()
 Unregisters all catalogs without disposing them.
 
 <a id="member-2fdec9e3627f"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -113,7 +113,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-22eb58e6de6a"></a>
-### FindTranslations
+### `FindTranslations(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -131,7 +131,7 @@ Returns a snapshot of catalogs matching a locale exactly or by language.
 - `exact`: Whether a normalized exact match is required.
 
 <a id="member-0400c842e78c"></a>
-### GetTranslationObject
+### `GetTranslationObject(System.String)`
 
 Kind: `method`
 
@@ -148,7 +148,7 @@ Gets the highest-scoring matching catalog, or null when none matches.
 - `locale`: The requested locale.
 
 <a id="member-dca766e997a5"></a>
-### GetTranslations
+### `GetTranslations()`
 
 Kind: `method`
 
@@ -161,7 +161,7 @@ public Electron2D.Translation[] GetTranslations()
 Returns a snapshot of registered catalogs in registration order.
 
 <a id="member-e50e048f68fb"></a>
-### HasTranslation
+### `HasTranslation(Electron2D.Translation)`
 
 Kind: `method`
 
@@ -178,7 +178,7 @@ Reports whether a resource is registered by identity.
 - `translation`: The resource to inspect.
 
 <a id="member-81b505d60c6c"></a>
-### HasTranslationForLocale
+### `HasTranslationForLocale(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -196,7 +196,7 @@ Reports whether any catalog matches a locale.
 - `exact`: Whether a normalized exact match is required.
 
 <a id="member-d9ac60592609"></a>
-### Pseudolocalize
+### `Pseudolocalize(System.String)`
 
 Kind: `method`
 
@@ -213,7 +213,7 @@ Applies this domain's configured pseudolocalization transforms to a string.
 - `message`: The string to transform.
 
 <a id="member-b18640ceedd2"></a>
-### RemoveTranslation
+### `RemoveTranslation(Electron2D.Translation)`
 
 Kind: `method`
 
@@ -230,7 +230,7 @@ Unregisters a catalog without disposing it.
 - `translation`: The resource to remove.
 
 <a id="member-a7526482db09"></a>
-### Translate
+### `Translate(System.String, System.String)`
 
 Kind: `method`
 
@@ -248,7 +248,7 @@ Resolves a singular message using this domain's catalogs, effective culture and 
 - `context`: A case-sensitive context.
 
 <a id="member-4401740c0f7b"></a>
-### TranslatePlural
+### `TranslatePlural(System.String, System.String, System.Int64, System.String)`
 
 Kind: `method`
 
@@ -268,7 +268,7 @@ Resolves a plural message using this domain's catalogs, effective culture and pr
 - `context`: A case-sensitive context.
 
 <a id="member-3016c63f9149"></a>
-### Enabled
+### `Enabled`
 
 Kind: `property`
 
@@ -281,7 +281,7 @@ public System.Boolean Enabled { get; set; }
 Gets or sets whether lookup is enabled for this domain.
 
 <a id="member-668d05684318"></a>
-### LocaleOverride
+### `LocaleOverride`
 
 Kind: `property`
 
@@ -294,7 +294,7 @@ public System.String LocaleOverride { get; set; }
 Gets or sets a culture name used instead of the process-wide UI culture; empty clears the override.
 
 <a id="member-98c55c934a42"></a>
-### PseudolocalizationAccentsEnabled
+### `PseudolocalizationAccentsEnabled`
 
 Kind: `property`
 
@@ -307,7 +307,7 @@ public System.Boolean PseudolocalizationAccentsEnabled { get; set; }
 Gets or sets whether Latin letters receive accented substitutes.
 
 <a id="member-fe9ffcaad9b4"></a>
-### PseudolocalizationDoubleVowelsEnabled
+### `PseudolocalizationDoubleVowelsEnabled`
 
 Kind: `property`
 
@@ -320,7 +320,7 @@ public System.Boolean PseudolocalizationDoubleVowelsEnabled { get; set; }
 Gets or sets whether unprotected ASCII vowels are doubled.
 
 <a id="member-6c0eb20a7e4d"></a>
-### PseudolocalizationEnabled
+### `PseudolocalizationEnabled`
 
 Kind: `property`
 
@@ -333,7 +333,7 @@ public System.Boolean PseudolocalizationEnabled { get; set; }
 Gets or sets whether singular results are pseudolocalized.
 
 <a id="member-5f4e35327ffc"></a>
-### PseudolocalizationExpansionRatio
+### `PseudolocalizationExpansionRatio`
 
 Kind: `property`
 
@@ -350,7 +350,7 @@ Gets or sets the fraction of source length to add as underscore padding.
 - `T:System.ArgumentOutOfRangeException`: The ratio is negative or not finite.
 
 <a id="member-246d4c71197d"></a>
-### PseudolocalizationFakeBIDIEnabled
+### `PseudolocalizationFakeBIDIEnabled`
 
 Kind: `property`
 
@@ -363,7 +363,7 @@ public System.Boolean PseudolocalizationFakeBIDIEnabled { get; set; }
 Gets or sets whether right-to-left override marks surround the result.
 
 <a id="member-09694b704324"></a>
-### PseudolocalizationOverrideEnabled
+### `PseudolocalizationOverrideEnabled`
 
 Kind: `property`
 
@@ -376,7 +376,7 @@ public System.Boolean PseudolocalizationOverrideEnabled { get; set; }
 Gets or sets whether unprotected characters are replaced with asterisks.
 
 <a id="member-710e2a15a4f9"></a>
-### PseudolocalizationPrefix
+### `PseudolocalizationPrefix`
 
 Kind: `property`
 
@@ -389,7 +389,7 @@ public System.String PseudolocalizationPrefix { get; set; }
 Gets or sets the prefix of pseudolocalized text.
 
 <a id="member-9dabc756e95e"></a>
-### PseudolocalizationSkipPlaceholdersEnabled
+### `PseudolocalizationSkipPlaceholdersEnabled`
 
 Kind: `property`
 
@@ -402,7 +402,7 @@ public System.Boolean PseudolocalizationSkipPlaceholdersEnabled { get; set; }
 Gets or sets whether common percent placeholders are preserved by transformations.
 
 <a id="member-19c41d300099"></a>
-### PseudolocalizationSuffix
+### `PseudolocalizationSuffix`
 
 Kind: `property`
 

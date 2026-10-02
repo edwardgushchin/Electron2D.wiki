@@ -43,7 +43,7 @@ The indicator reserves the maximum dimensions of all checked, unchecked, radio a
 ## Member Details
 
 <a id="member-5b7c6bfe38a3"></a>
-### .ctor
+### `CheckBox()`
 
 Kind: `constructor`
 
@@ -56,7 +56,7 @@ public CheckBox()
 Creates an empty checkbox with toggle mode enabled.
 
 <a id="member-57dee05d0836"></a>
-### .ctor
+### `CheckBox(System.String)`
 
 Kind: `constructor`
 
@@ -77,7 +77,7 @@ Creates a checkbox with untranslated text.
 - `T:System.ArgumentNullException`: The text is null.
 
 <a id="member-d3182c663aea"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -86,7 +86,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-b74c75efc340"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -95,7 +95,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-d3c7dd6a5fc1"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -104,7 +104,7 @@ protected override Electron2D.Vector2 OnGetMinimumSize()
 ```
 
 <a id="member-c5460da308bb"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 

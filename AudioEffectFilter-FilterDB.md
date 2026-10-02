@@ -35,7 +35,7 @@ public enum Electron2D.AudioEffectFilter.FilterDB
 ## Member Details
 
 <a id="member-6ce0f4ba499b"></a>
-### Filter12DB
+### `Filter12DB`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.AudioEffectFilter.FilterDB Filter12DB = 1
 Second preset, two stages.
 
 <a id="member-971d8cac96d7"></a>
-### Filter18DB
+### `Filter18DB`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.AudioEffectFilter.FilterDB Filter18DB = 2
 Third preset, three stages.
 
 <a id="member-29d849598cb1"></a>
-### Filter24DB
+### `Filter24DB`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.AudioEffectFilter.FilterDB Filter24DB = 3
 Fourth preset, four stages.
 
 <a id="member-59d355af49e3"></a>
-### Filter6DB
+### `Filter6DB`
 
 Kind: `enumValue`
 

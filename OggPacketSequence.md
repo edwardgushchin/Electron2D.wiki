@@ -46,7 +46,7 @@ Packet and granule changes invalidate captured packet readers. Sampling-rate met
 ## Member Details
 
 <a id="member-eb5e37791281"></a>
-### .ctor
+### `OggPacketSequence()`
 
 Kind: `constructor`
 
@@ -59,7 +59,7 @@ public OggPacketSequence()
 Creates empty packet/granule arrays and zero sampling-rate metadata.
 
 <a id="member-da26a597f39a"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -68,7 +68,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-df036754dcee"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -77,7 +77,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-60fef2e687fc"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -86,7 +86,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-ed7b73896e66"></a>
-### GetLength
+### `GetLength()`
 
 Kind: `method`
 
@@ -107,7 +107,7 @@ Zero for absent/negative final granules; otherwise literal floating-point divisi
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-136478c8cb3a"></a>
-### InstantiatePlayback
+### `InstantiatePlayback()`
 
 Kind: `method`
 
@@ -128,7 +128,7 @@ A version-bound decoder cursor borrowing this sequence.
 - `T:System.ObjectDisposedException`: The sequence is disposed.
 
 <a id="member-81dccee54c21"></a>
-### GranulePositions
+### `GranulePositions`
 
 Kind: `property`
 
@@ -150,7 +150,7 @@ Empty initially; setters retain literal positions and invalidate captured reader
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-c202eeecfda4"></a>
-### PacketData
+### `PacketData`
 
 Kind: `property`
 
@@ -172,7 +172,7 @@ Empty initially. Every array layer is independent of caller storage.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-b2e2c16ce135"></a>
-### SamplingRate
+### `SamplingRate`
 
 Kind: `property`
 

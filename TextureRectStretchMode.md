@@ -38,7 +38,7 @@ public enum Electron2D.TextureRectStretchMode
 ## Member Details
 
 <a id="member-0db1ddd470b3"></a>
-### Keep
+### `Keep`
 
 Kind: `enumValue`
 
@@ -51,7 +51,7 @@ public const Electron2D.TextureRectStretchMode Keep = 2
 Keeps natural size at the leading top-left position.
 
 <a id="member-29895172698c"></a>
-### KeepAspect
+### `KeepAspect`
 
 Kind: `enumValue`
 
@@ -64,7 +64,7 @@ public const Electron2D.TextureRectStretchMode KeepAspect = 4
 Fits aspect with integer-truncated dimensions.
 
 <a id="member-fbf73fe10272"></a>
-### KeepAspectCentered
+### `KeepAspectCentered`
 
 Kind: `enumValue`
 
@@ -77,7 +77,7 @@ public const Electron2D.TextureRectStretchMode KeepAspectCentered = 5
 Centers an aspect-preserving integer fit.
 
 <a id="member-93a7e2dd046c"></a>
-### KeepAspectCovered
+### `KeepAspectCovered`
 
 Kind: `enumValue`
 
@@ -90,7 +90,7 @@ public const Electron2D.TextureRectStretchMode KeepAspectCovered = 6
 Covers the rectangle using a centered source crop.
 
 <a id="member-b4f037484ad4"></a>
-### KeepCentered
+### `KeepCentered`
 
 Kind: `enumValue`
 
@@ -103,7 +103,7 @@ public const Electron2D.TextureRectStretchMode KeepCentered = 3
 Centers natural size.
 
 <a id="member-fb13a79207e7"></a>
-### Scale
+### `Scale`
 
 Kind: `enumValue`
 
@@ -116,7 +116,7 @@ public const Electron2D.TextureRectStretchMode Scale = 0
 Stretches to the full control rectangle.
 
 <a id="member-de77b60954ce"></a>
-### Tile
+### `Tile`
 
 Kind: `enumValue`
 

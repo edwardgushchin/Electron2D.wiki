@@ -48,7 +48,7 @@ Only the properties used to identify an action binding are persisted. Unknown pr
 ## Member Details
 
 <a id="member-65ff725b1a14"></a>
-### .ctor
+### `InputBindingSettings()`
 
 Kind: `constructor`
 
@@ -61,7 +61,7 @@ public InputBindingSettings()
 Creates a key binding with its default field values.
 
 <a id="member-91a1e49e14cc"></a>
-### Action
+### `Action`
 
 Kind: `property`
 
@@ -78,7 +78,7 @@ Gets the name of a synthetic action binding.
 A nonblank ordinal action name.
 
 <a id="member-f235103265ba"></a>
-### AxisValue
+### `AxisValue`
 
 Kind: `property`
 
@@ -95,7 +95,7 @@ Gets the signed controller-axis direction; a nonzero value is required.
 A finite, nonzero direction from minus one through one in a version-one project binding.
 
 <a id="member-11927f1b3025"></a>
-### Device
+### `Device`
 
 Kind: `property`
 
@@ -112,7 +112,7 @@ Gets the source device, or null for the event kind's default device.
 A device identifier, including -1 for all controller devices.
 
 <a id="member-87ddbaf3f594"></a>
-### JoyAxis
+### `JoyAxis`
 
 Kind: `property`
 
@@ -129,7 +129,7 @@ Gets the controller axis.
 A raw axis from zero through nine in a version-one project binding.
 
 <a id="member-e2e9196417f6"></a>
-### JoyButtonIndex
+### `JoyButtonIndex`
 
 Kind: `property`
 
@@ -146,7 +146,7 @@ Gets the controller button.
 A raw button from zero through 127 in a version-one project binding.
 
 <a id="member-e33500187e99"></a>
-### KeyLabel
+### `KeyLabel`
 
 Kind: `property`
 
@@ -163,7 +163,7 @@ Gets the localized label for a key binding.
 A label key or Electron2D.Key.None.
 
 <a id="member-e525449d800f"></a>
-### Keycode
+### `Keycode`
 
 Kind: `property`
 
@@ -180,7 +180,7 @@ Gets the logical key code for a key binding.
 A logical key or Electron2D.Key.None.
 
 <a id="member-18dad4eb9e4a"></a>
-### Kind
+### `Kind`
 
 Kind: `property`
 
@@ -197,7 +197,7 @@ Gets the concrete event kind.
 The event discriminator.
 
 <a id="member-91751b733bf7"></a>
-### Location
+### `Location`
 
 Kind: `property`
 
@@ -218,7 +218,7 @@ A location alone does not identify a key; at least one key code or label is requ
 A key location or Electron2D.KeyLocation.Unspecified.
 
 <a id="member-a15788bdf7cc"></a>
-### Modifiers
+### `Modifiers`
 
 Kind: `property`
 
@@ -235,7 +235,7 @@ Gets Shift, Alt, Control, Meta, or portable Command-or-Control modifier bits.
 Modifier flags for a key or mouse binding.
 
 <a id="member-e1036e4f7a9d"></a>
-### MouseButtonIndex
+### `MouseButtonIndex`
 
 Kind: `property`
 
@@ -252,7 +252,7 @@ Gets the mouse button or wheel direction.
 A mouse button or Electron2D.MouseButton.None.
 
 <a id="member-da69863cd4f9"></a>
-### PhysicalKeycode
+### `PhysicalKeycode`
 
 Kind: `property`
 

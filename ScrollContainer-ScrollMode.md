@@ -37,7 +37,7 @@ public enum Electron2D.ScrollContainer.ScrollMode
 ## Member Details
 
 <a id="member-d0ec00f3b48c"></a>
-### Auto
+### `Auto`
 
 Kind: `enumValue`
 
@@ -50,7 +50,7 @@ public const Electron2D.ScrollContainer.ScrollMode Auto = 1
 Show a bar when content exceeds the available extent.
 
 <a id="member-00db09389be2"></a>
-### Disabled
+### `Disabled`
 
 Kind: `enumValue`
 
@@ -63,7 +63,7 @@ public const Electron2D.ScrollContainer.ScrollMode Disabled = 0
 Fit the child minimum and disable axis scrolling.
 
 <a id="member-a6d98bdad720"></a>
-### MaximizeFirst
+### `MaximizeFirst`
 
 Kind: `enumValue`
 
@@ -76,7 +76,7 @@ public const Electron2D.ScrollContainer.ScrollMode MaximizeFirst = 5
 Prefer the content's desired size, bounded by this control's maximum.
 
 <a id="member-53f0ba18e3f3"></a>
-### Reserve
+### `Reserve`
 
 Kind: `enumValue`
 
@@ -89,7 +89,7 @@ public const Electron2D.ScrollContainer.ScrollMode Reserve = 4
 Reserve bar space even when the bar is hidden.
 
 <a id="member-ee40bc694473"></a>
-### ShowAlways
+### `ShowAlways`
 
 Kind: `enumValue`
 
@@ -102,7 +102,7 @@ public const Electron2D.ScrollContainer.ScrollMode ShowAlways = 2
 Always show the bar.
 
 <a id="member-667175694c93"></a>
-### ShowNever
+### `ShowNever`
 
 Kind: `enumValue`
 

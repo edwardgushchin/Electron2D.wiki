@@ -48,7 +48,7 @@ Texel i samples Curve.SampleBaked(i / Width); the endpoint at one is not sampled
 ## Member Details
 
 <a id="member-50061702d182"></a>
-### .ctor
+### `CurveTexture()`
 
 Kind: `constructor`
 
@@ -61,7 +61,7 @@ public CurveTexture()
 Creates an uninitialized 256-by-1 RGB texture with no curve or image.
 
 <a id="member-727cdffe160b"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -70,7 +70,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-77bfaf42de92"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -79,7 +79,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-4d1862b8d67e"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -88,7 +88,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-e8310ace8916"></a>
-### GetHeight
+### `GetHeight()`
 
 Kind: `method`
 
@@ -97,7 +97,7 @@ public override System.Int32 GetHeight()
 ```
 
 <a id="member-08088fb9d736"></a>
-### GetImage
+### `GetImage()`
 
 Kind: `method`
 
@@ -106,7 +106,7 @@ public override Electron2D.Image GetImage()
 ```
 
 <a id="member-c05e45e47ec0"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -115,7 +115,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-9f7a3b30c2bd"></a>
-### GetWidth
+### `GetWidth()`
 
 Kind: `method`
 
@@ -124,7 +124,7 @@ public override System.Int32 GetWidth()
 ```
 
 <a id="member-f000087c6380"></a>
-### Curve
+### `Curve`
 
 Kind: `property`
 
@@ -149,7 +149,7 @@ Null by default. A null curve supplies zero after the texture is initialized.
 - `T:System.ObjectDisposedException`: This texture or a supplied curve is disposed.
 
 <a id="member-4f4a06a8be48"></a>
-### TextureMode
+### `TextureMode`
 
 Kind: `property`
 
@@ -175,7 +175,7 @@ RGB by default; uses Image.Format.Rgbf or Image.Format.Rf respectively.
 - `T:System.ObjectDisposedException`: This texture or its curve is disposed.
 
 <a id="member-d63092824ce5"></a>
-### Width
+### `Width`
 
 Kind: `property`
 

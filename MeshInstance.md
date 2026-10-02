@@ -46,7 +46,7 @@ Mesh and texture resources remain caller-owned. Live mesh geometry is read durin
 ## Member Details
 
 <a id="member-a2913854e7b2"></a>
-### .ctor
+### `MeshInstance()`
 
 Kind: `constructor`
 
@@ -59,7 +59,7 @@ public MeshInstance()
 Creates a node without mesh or texture.
 
 <a id="member-40b5573551e4"></a>
-### TextureChanged
+### `TextureChanged`
 
 Kind: `event`
 
@@ -72,7 +72,7 @@ public event System.Action TextureChanged
 Occurs after replacing the borrowed texture and scheduling redraw.
 
 <a id="member-9c284e143391"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -81,7 +81,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-6e4abb1cf5da"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -90,7 +90,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-83ee415bac3e"></a>
-### GetConfigurationWarnings
+### `GetConfigurationWarnings()`
 
 Kind: `method`
 
@@ -107,7 +107,7 @@ Reports a missing mesh along with inherited scene warnings.
 Independent warning strings; an empty mesh still counts as an assigned resource.
 
 <a id="member-8e46d183eb61"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -116,7 +116,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-a106cbec5b43"></a>
-### OnDraw
+### `OnDraw()`
 
 Kind: `method`
 
@@ -125,7 +125,7 @@ protected override System.Void OnDraw()
 ```
 
 <a id="member-55a928e5ea7a"></a>
-### Mesh
+### `Mesh`
 
 Kind: `property`
 
@@ -147,7 +147,7 @@ Null initially. Equal assignments are silent; replacement detaches the previous 
 - `T:System.InvalidOperationException`: Mutation is off-owner or capture-owned.
 
 <a id="member-bd6f932e8ec6"></a>
-### Texture
+### `Texture`
 
 Kind: `property`
 

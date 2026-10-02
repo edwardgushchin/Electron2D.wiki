@@ -34,7 +34,7 @@ public enum Electron2D.Image.CompressSource
 ## Member Details
 
 <a id="member-b81f177a1791"></a>
-### Generic
+### `Generic`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.Image.CompressSource Generic = 0
 Treats the image as ordinary color or data.
 
 <a id="member-2254866f6c0d"></a>
-### Normal
+### `Normal`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.Image.CompressSource Normal = 2
 Treats the image as a tangent-space normal map whose red and green channels are sufficient.
 
 <a id="member-d3ed92d9dde2"></a>
-### Srgb
+### `Srgb`
 
 Kind: `enumValue`
 

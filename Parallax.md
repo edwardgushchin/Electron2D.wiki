@@ -51,7 +51,7 @@ Camera movement updates ScreenOffset while this node is attached. The inherited 
 ## Member Details
 
 <a id="member-89f1e62ca3e7"></a>
-### .ctor
+### `Parallax()`
 
 Kind: `constructor`
 
@@ -64,7 +64,7 @@ public Parallax()
 Creates a detached parallax canvas with unit scroll scale and no repetition.
 
 <a id="member-835ccad5aa62"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -73,7 +73,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-7b5ed490e667"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -82,7 +82,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-b66373631f88"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -91,7 +91,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-a9bda129c215"></a>
-### Autoscroll
+### `Autoscroll`
 
 Kind: `property`
 
@@ -114,7 +114,7 @@ Zero initially. Automatic motion runs only while at least one repeat axis is ena
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-797b73b1bedf"></a>
-### FollowViewport
+### `FollowViewport`
 
 Kind: `property`
 
@@ -136,7 +136,7 @@ True initially. A changed policy applies on the next scroll update.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-8b96bb357b0f"></a>
-### IgnoreCameraScroll
+### `IgnoreCameraScroll`
 
 Kind: `property`
 
@@ -158,7 +158,7 @@ False initially. The current ScreenOffset is retained when enabled.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-25e28ad39bf7"></a>
-### LimitBegin
+### `LimitBegin`
 
 Kind: `property`
 
@@ -181,7 +181,7 @@ Gets or sets the top-left camera scroll limit.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-3475c2b5b1ba"></a>
-### LimitEnd
+### `LimitEnd`
 
 Kind: `property`
 
@@ -204,7 +204,7 @@ Gets or sets the bottom-right camera scroll limit.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-3c82c65754b9"></a>
-### RepeatSize
+### `RepeatSize`
 
 Kind: `property`
 
@@ -227,7 +227,7 @@ Zero initially. Negative components clamp to zero; a zero axis does not repeat.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-4c81f02aef00"></a>
-### RepeatTimes
+### `RepeatTimes`
 
 Kind: `property`
 
@@ -249,7 +249,7 @@ One initially. Values below one clamp to one.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-57c12d351406"></a>
-### ScreenOffset
+### `ScreenOffset`
 
 Kind: `property`
 
@@ -272,7 +272,7 @@ Zero initially; camera updates overwrite it unless IgnoreCameraScroll is true.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-8c323706c4e4"></a>
-### ScrollOffset
+### `ScrollOffset`
 
 Kind: `property`
 
@@ -295,7 +295,7 @@ Zero initially. Automatic motion wraps enabled repeat axes.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-dce958505f54"></a>
-### ScrollScale
+### `ScrollScale`
 
 Kind: `property`
 

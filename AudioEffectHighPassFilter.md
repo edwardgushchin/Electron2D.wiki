@@ -35,7 +35,7 @@ public sealed class Electron2D.AudioEffectHighPassFilter
 ## Member Details
 
 <a id="member-da5d5beea9c0"></a>
-### .ctor
+### `AudioEffectHighPassFilter()`
 
 Kind: `constructor`
 
@@ -48,7 +48,7 @@ public AudioEffectHighPassFilter()
 Creates the default high-pass response.
 
 <a id="member-6a58297be979"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 

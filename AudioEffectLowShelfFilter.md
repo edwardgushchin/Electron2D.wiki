@@ -35,7 +35,7 @@ public sealed class Electron2D.AudioEffectLowShelfFilter
 ## Member Details
 
 <a id="member-c01b25d0f844"></a>
-### .ctor
+### `AudioEffectLowShelfFilter()`
 
 Kind: `constructor`
 
@@ -48,7 +48,7 @@ public AudioEffectLowShelfFilter()
 Creates the default low-shelf response.
 
 <a id="member-e79cf3a72ea3"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 

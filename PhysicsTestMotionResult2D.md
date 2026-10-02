@@ -47,7 +47,7 @@ public sealed class Electron2D.PhysicsTestMotionResult2D
 ## Member Details
 
 <a id="member-e4944cb8c4ac"></a>
-### .ctor
+### `PhysicsTestMotionResult2D()`
 
 Kind: `constructor`
 
@@ -60,7 +60,7 @@ public PhysicsTestMotionResult2D()
 Creates an empty writable-by-the-server result.
 
 <a id="member-4475bfaa8ef3"></a>
-### GetCollider
+### `GetCollider()`
 
 Kind: `method`
 
@@ -77,7 +77,7 @@ Returns a live scene collider, or null for a server-only or freed body.
 A scene object or null.
 
 <a id="member-4bb9d90bc9ad"></a>
-### GetColliderID
+### `GetColliderID()`
 
 Kind: `method`
 
@@ -94,7 +94,7 @@ Returns the sampled collider instance ID, or zero for server-only.
 The scene instance ID or zero.
 
 <a id="member-8018e9d9e53d"></a>
-### GetColliderRID
+### `GetColliderRID()`
 
 Kind: `method`
 
@@ -111,7 +111,7 @@ Returns the sampled collider RID.
 An empty RID when no collision occurred.
 
 <a id="member-004114452aa2"></a>
-### GetColliderShape
+### `GetColliderShape()`
 
 Kind: `method`
 
@@ -128,7 +128,7 @@ Returns the collider's direct shape-owner index.
 The index, or zero before a collision.
 
 <a id="member-f3c96bc3f1b3"></a>
-### GetColliderVelocity
+### `GetColliderVelocity()`
 
 Kind: `method`
 
@@ -145,7 +145,7 @@ Returns collider velocity at the contact point in scene units per second.
 Zero when no collision occurred.
 
 <a id="member-1c7b4d73dc10"></a>
-### GetCollisionDepth
+### `GetCollisionDepth()`
 
 Kind: `method`
 
@@ -162,7 +162,7 @@ Returns penetration depth along the contact normal in scene units.
 Zero when no collision occurred.
 
 <a id="member-1f3234846f38"></a>
-### GetCollisionLocalShape
+### `GetCollisionLocalShape()`
 
 Kind: `method`
 
@@ -179,7 +179,7 @@ Returns the moving body's direct shape-owner index.
 The index, or zero when no collision occurred.
 
 <a id="member-2eb15a4301d4"></a>
-### GetCollisionNormal
+### `GetCollisionNormal()`
 
 Kind: `method`
 
@@ -196,7 +196,7 @@ Returns the global contact normal pointing away from the collider.
 Zero when no collision occurred.
 
 <a id="member-14475d69871f"></a>
-### GetCollisionPoint
+### `GetCollisionPoint()`
 
 Kind: `method`
 
@@ -213,7 +213,7 @@ Returns the global point on the collider at contact.
 Zero when no collision occurred.
 
 <a id="member-ba7c257578d3"></a>
-### GetCollisionSafeFraction
+### `GetCollisionSafeFraction()`
 
 Kind: `method`
 
@@ -230,7 +230,7 @@ Returns the safe motion fraction before first impact.
 One on a miss.
 
 <a id="member-b9937c054036"></a>
-### GetCollisionUnsafeFraction
+### `GetCollisionUnsafeFraction()`
 
 Kind: `method`
 
@@ -247,7 +247,7 @@ Returns the unsafe motion fraction at first impact.
 One on a miss.
 
 <a id="member-c7f1378910ee"></a>
-### GetRemainder
+### `GetRemainder()`
 
 Kind: `method`
 
@@ -264,7 +264,7 @@ Returns untraveled requested displacement.
 Zero on an unobstructed motion.
 
 <a id="member-13a2f08089d0"></a>
-### GetTravel
+### `GetTravel()`
 
 Kind: `method`
 

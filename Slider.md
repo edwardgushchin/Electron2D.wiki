@@ -50,7 +50,7 @@ Pointer dragging, wheel input, keyboard actions and controller repeat use the in
 ## Member Details
 
 <a id="member-6b6869f9a758"></a>
-### .ctor
+### `Slider(System.Boolean)`
 
 Kind: `constructor`
 
@@ -67,7 +67,7 @@ Initializes the fixed orientation, unit step, full focus and orientation-specifi
 - `vertical`: True for a vertical control; false for a horizontal control.
 
 <a id="member-c91ee15ceab4"></a>
-### DragEnded
+### `DragEnded`
 
 Kind: `event`
 
@@ -84,7 +84,7 @@ Occurs for an editable left-button release with whether the current ratio differ
 A release can notify without an active grab. Lifecycle cancellation does not emit this event.
 
 <a id="member-8df48e51e5a5"></a>
-### DragStarted
+### `DragStarted`
 
 Kind: `event`
 
@@ -101,7 +101,7 @@ Occurs before a pointer press changes the value and activates its drag.
 Callback failures still attempt the value/notification phases unless a callback invalidates this interaction.
 
 <a id="member-9a26d83283df"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -110,7 +110,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-d74cac8d8065"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -119,7 +119,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-456e17cbe2ac"></a>
-### OnGUIInput
+### `OnGUIInput(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -136,7 +136,7 @@ protected override System.Void OnGUIInput(Electron2D.InputEvent inputEvent)
 - `T:System.AggregateException`: Input callbacks or required value/acceptance phases fail after committed interaction state.
 
 <a id="member-ceb504ab0f3f"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -150,7 +150,7 @@ protected override Electron2D.Vector2 OnGetMinimumSize()
 - `T:System.ObjectDisposedException`: A borrowed style or icon is disposed.
 
 <a id="member-e3ab9803aa25"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -166,7 +166,7 @@ protected override System.Void OnNotification(System.Int32 what)
 - `T:System.AggregateException`: Theme, lifecycle or repeated-value callbacks fail after required phases are attempted.
 
 <a id="member-1a9ff5b65983"></a>
-### Editable
+### `Editable`
 
 Kind: `property`
 
@@ -188,7 +188,7 @@ True initially. A changed assignment cancels dragging; disabling also cancels co
 - `T:System.ObjectDisposedException`: The slider is disposed.
 
 <a id="member-e714cbd64be0"></a>
-### Scrollable
+### `Scrollable`
 
 Kind: `property`
 
@@ -210,7 +210,7 @@ True initially. This policy does not affect pointer dragging or action input.
 - `T:System.ObjectDisposedException`: The slider is disposed.
 
 <a id="member-1cc2791d8303"></a>
-### TickCount
+### `TickCount`
 
 Kind: `property`
 
@@ -236,7 +236,7 @@ Zero initially. Signed values are retained; counts below two draw no ticks.
 - `T:System.ObjectDisposedException`: The slider is disposed.
 
 <a id="member-72b7f64fa169"></a>
-### TicksOnBorders
+### `TicksOnBorders`
 
 Kind: `property`
 
@@ -258,7 +258,7 @@ False initially.
 - `T:System.ObjectDisposedException`: The slider is disposed.
 
 <a id="member-d487854c4b78"></a>
-### TicksPosition
+### `TicksPosition`
 
 Kind: `property`
 

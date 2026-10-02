@@ -34,7 +34,7 @@ public enum Electron2D.SplitContainer.DraggerVisibility
 ## Member Details
 
 <a id="member-e6219bf9390c"></a>
-### Hidden
+### `Hidden`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.SplitContainer.DraggerVisibility Hidden = 1
 Hides the icon while retaining separation and pointer dragging.
 
 <a id="member-993e5d08d538"></a>
-### HiddenCollapsed
+### `HiddenCollapsed`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.SplitContainer.DraggerVisibility HiddenCollapsed = 2
 Hides the icon and uses zero separation, retaining a minimum pointer target.
 
 <a id="member-ed7800314d53"></a>
-### Visible
+### `Visible`
 
 Kind: `enumValue`
 

@@ -35,7 +35,7 @@ public enum Electron2D.AudioStreamWAV.Format
 ## Member Details
 
 <a id="member-c69c0e72090c"></a>
-### IMAADPCM
+### `IMAADPCM`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.AudioStreamWAV.Format IMAADPCM = 2
 Interleaved channel-byte IMA ADPCM, low nibble first.
 
 <a id="member-f7bec556e72a"></a>
-### PCM16
+### `PCM16`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.AudioStreamWAV.Format PCM16 = 1
 Little-endian signed sixteen-bit PCM.
 
 <a id="member-498b0472fc6e"></a>
-### PCM8
+### `PCM8`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.AudioStreamWAV.Format PCM8 = 0
 Signed eight-bit PCM.
 
 <a id="member-0e16eb98e4d5"></a>
-### QOA
+### `QOA`
 
 Kind: `enumValue`
 

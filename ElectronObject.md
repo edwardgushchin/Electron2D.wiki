@@ -64,7 +64,7 @@ The contract uses typed properties and events and deliberately omits dynamic cal
 ## Member Details
 
 <a id="member-550e84cacb0b"></a>
-### NotificationPostInitialize
+### `NotificationPostInitialize`
 
 Kind: `constant`
 
@@ -81,7 +81,7 @@ Identifies the post-initialization notification.
 Electron2D does not dispatch this notification from the base constructor because invoking virtual members during construction is unsafe; a host may dispatch it explicitly after construction.
 
 <a id="member-f687eb3ea058"></a>
-### NotificationPreDelete
+### `NotificationPreDelete`
 
 Kind: `constant`
 
@@ -94,7 +94,7 @@ public const System.Int32 NotificationPreDelete = 1
 Identifies the notification delivered immediately before owned resources are released.
 
 <a id="member-bcca7f624701"></a>
-### .ctor
+### `ElectronObject()`
 
 Kind: `constructor`
 
@@ -103,7 +103,7 @@ protected ElectronObject()
 ```
 
 <a id="member-40cd71a67fb8"></a>
-### Disposed
+### `Disposed`
 
 Kind: `event`
 
@@ -120,7 +120,7 @@ Occurs once after the object's owned resources have been released successfully.
 The event is not raised when the pre-delete notification or derived cleanup throws. The object is already in its final disposed state when handlers run, and handler exceptions propagate to the disposing caller.
 
 <a id="member-d3d45dfde413"></a>
-### PropertyListChanged
+### `PropertyListChanged`
 
 Kind: `event`
 
@@ -137,7 +137,7 @@ Occurs when Electron2D.ElectronObject.NotifyPropertyListChanged reports that the
 Delivery is synchronous on the notifying thread.
 
 <a id="member-0915a9327ce9"></a>
-### ScriptChanged
+### `ScriptChanged`
 
 Kind: `event`
 
@@ -154,7 +154,7 @@ Occurs when a derived scripting component reports that this object's script atta
 Electron2D does not yet provide a script attachment. The event reserves the typed notification contract for a future scripting component and is currently raised only through Electron2D.ElectronObject.NotifyScriptChanged.
 
 <a id="member-c5addf8fc9ea"></a>
-### CanRevertProperty
+### `CanRevertProperty(Electron2D.PropertyDescriptor)`
 
 Kind: `method`
 
@@ -168,14 +168,14 @@ Determines whether a property has a distinct revert value.
 
 #### Returns
 
-when the property can currently be reverted; otherwise .
+true when the property can currently be reverted; otherwise false.
 
 #### Parameters
 
 - `property`: A descriptor already validated for this object.
 
 <a id="member-71aad85b688c"></a>
-### Dispose
+### `Dispose()`
 
 Kind: `method`
 
@@ -197,7 +197,7 @@ Disposal is idempotent. The winning caller synchronously sends Electron2D.Electr
 - `T:System.Exception`: Disposal validation, a pre-delete callback, derived cleanup, or a Electron2D.ElectronObject.Disposed handler fails. Validation failure leaves this caller from starting disposal; a Electron2D.ElectronObject.Disposed handler failure occurs after the final disposed state has been published.
 
 <a id="member-f80790d46c2d"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -215,10 +215,10 @@ Overrides release managed resources when disposing is true and then call the bas
 
 #### Parameters
 
-- `disposing`: when called from Electron2D.ElectronObject.Dispose.
+- `disposing`: true when called from Electron2D.ElectronObject.Dispose.
 
 <a id="member-159ab8c29377"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -239,7 +239,7 @@ Overrides append or replace descriptors; they must not yield null entries.
 The descriptor sequence. The base sequence exposes identity, lifetime, and translation state.
 
 <a id="member-44fa15e35393"></a>
-### GetPropertyList
+### `GetPropertyList()`
 
 Kind: `method`
 
@@ -264,7 +264,7 @@ A read-only snapshot whose property names are unique using ordinal comparison.
 - `T:System.Exception`: A derived property-discovery or validation hook throws.
 
 <a id="member-acb115e5ccd7"></a>
-### Notify
+### `Notify(System.Int32)`
 
 Kind: `method`
 
@@ -290,7 +290,7 @@ Delivery uses normal C# virtual dispatch. An override of Electron2D.ElectronObje
 - `T:System.Exception`: Electron2D.ElectronObject.OnNotification(System.Int32) throws.
 
 <a id="member-a410160bcefe"></a>
-### NotifyPropertyListChanged
+### `NotifyPropertyListChanged()`
 
 Kind: `method`
 
@@ -308,7 +308,7 @@ Synchronously raises Electron2D.ElectronObject.PropertyListChanged.
 - `T:System.Exception`: An event handler throws.
 
 <a id="member-cd86c05a5d8d"></a>
-### NotifyScriptChanged
+### `NotifyScriptChanged()`
 
 Kind: `method`
 
@@ -330,7 +330,7 @@ A future scripting component should call this when its script reference changes.
 - `T:System.Exception`: An event handler throws.
 
 <a id="member-791e7cc7028f"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -351,7 +351,7 @@ Derived overrides should call the base implementation unless they intentionally 
 - `what`: The notification identifier.
 
 <a id="member-76e6a022fc0b"></a>
-### PropertyCanRevert
+### `PropertyCanRevert(Electron2D.PropertyDescriptor)`
 
 Kind: `method`
 
@@ -365,7 +365,7 @@ Reports whether a tooling property currently differs from its revert value.
 
 #### Returns
 
-when the property has a distinct revert value; otherwise .
+true when the property has a distinct revert value; otherwise false.
 
 #### Parameters
 
@@ -373,13 +373,13 @@ when the property has a distinct revert value; otherwise .
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: property is .
+- `T:System.ArgumentNullException`: property is null.
 - `T:System.ArgumentException`: property is not compatible with this object.
 - `T:System.ObjectDisposedException`: The object is disposing on another thread or has finished disposing.
 - `T:System.Exception`: A descriptor delegate or custom revert-policy override throws.
 
 <a id="member-e1c9216f3659"></a>
-### RevertProperty
+### `RevertProperty(Electron2D.PropertyDescriptor)`
 
 Kind: `method`
 
@@ -397,14 +397,14 @@ Restores a tooling property to its current typed revert value.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: property is .
+- `T:System.ArgumentNullException`: property is null.
 - `T:System.ArgumentException`: property is not compatible with this object.
 - `T:System.InvalidOperationException`: The descriptor has no writable revert value.
 - `T:System.ObjectDisposedException`: The object is disposing on another thread or has finished disposing.
 - `T:System.Exception`: A descriptor delegate throws.
 
 <a id="member-6c227bf45367"></a>
-### ThrowIfDisposed
+### `ThrowIfDisposed()`
 
 Kind: `method`
 
@@ -421,7 +421,7 @@ Rejects access after disposal starts, except on the thread currently running dis
 - `T:System.ObjectDisposedException`: The object is disposing on another thread or has finished disposing.
 
 <a id="member-ca900f2c2b7e"></a>
-### ToString
+### `ToString()`
 
 Kind: `method`
 
@@ -438,7 +438,7 @@ Returns a diagnostic string containing the runtime class name and instance ident
 A string in the form `<ClassName>#<InstanceID>`.
 
 <a id="member-f0bd711b8189"></a>
-### Tr
+### `Tr(System.String, System.String)`
 
 Kind: `method`
 
@@ -461,11 +461,11 @@ The resolved translation, or message when translation is disabled or no entry ex
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: message is .
+- `T:System.ArgumentNullException`: message is null.
 - `T:System.ObjectDisposedException`: The object is disposing on another thread or has finished disposing.
 
 <a id="member-861518085f25"></a>
-### TrN
+### `TrN(System.String, System.String, System.Int64, System.String)`
 
 Kind: `method`
 
@@ -490,13 +490,13 @@ The resolved plural translation. Without a matching translation, the singular fo
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: singular or plural is .
-- `T:System.InvalidOperationException`: A matching plural selector returns .
+- `T:System.ArgumentNullException`: singular or plural is null.
+- `T:System.InvalidOperationException`: A matching plural selector returns null.
 - `T:System.ObjectDisposedException`: The object is disposing on another thread or has finished disposing.
 - `T:System.Exception`: A matching plural selector throws.
 
 <a id="member-e8d00ac1c63a"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 
@@ -513,7 +513,7 @@ Validates caller-specific disposal preconditions before this caller attempts the
 This method can run concurrently in multiple callers and can race with another caller starting disposal. Overrides must therefore be side-effect-free and tolerate repeated execution.
 
 <a id="member-e2946bbb3f1e"></a>
-### ValidateMutation
+### `ValidateMutation()`
 
 Kind: `method`
 
@@ -534,7 +534,7 @@ Derived types may reject mutation while they are participating in an atomic oper
 - `T:System.ObjectDisposedException`: Disposal has started.
 
 <a id="member-5a98b40a4627"></a>
-### ValidateProperty
+### `ValidateProperty(Electron2D.PropertyDescriptor)`
 
 Kind: `method`
 
@@ -548,14 +548,14 @@ Validates or customizes one property before it is exposed to tooling.
 
 #### Returns
 
-The descriptor to expose, a replacement descriptor, or to hide the property.
+The descriptor to expose, a replacement descriptor, or null to hide the property.
 
 #### Parameters
 
 - `property`: The descriptor supplied by Electron2D.ElectronObject.GetPropertyDescriptors.
 
 <a id="member-cabe826c1315"></a>
-### CanTranslateMessages
+### `CanTranslateMessages`
 
 Kind: `property`
 
@@ -569,14 +569,14 @@ Gets or sets whether this object resolves messages through Electron2D.Translatio
 
 #### Value
 
-by default; to return source messages unchanged.
+true by default; false to return source messages unchanged.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The object is disposing on another thread or has finished disposing.
 
 <a id="member-3388f74c78cd"></a>
-### ClassName
+### `ClassName`
 
 Kind: `property`
 
@@ -593,7 +593,7 @@ Gets the unqualified runtime class name.
 The `Name` of the System.Type returned by System.Object.GetType.
 
 <a id="member-bbc06ac1af2c"></a>
-### InstanceID
+### `InstanceID`
 
 Kind: `property`
 
@@ -610,7 +610,7 @@ Gets this object's process-local instance identifier.
 A nonzero identifier that is never changed or reused during the current process.
 
 <a id="member-05cee0cbb8d7"></a>
-### IsDisposed
+### `IsDisposed`
 
 Kind: `property`
 
@@ -624,10 +624,10 @@ Gets whether deterministic disposal has started.
 
 #### Value
 
-from the moment a caller wins the disposal transition; otherwise .
+true from the moment a caller wins the disposal transition; otherwise false.
 
 <a id="member-c5cb7d26669b"></a>
-### TranslationDomain
+### `TranslationDomain`
 
 Kind: `property`
 
@@ -649,5 +649,5 @@ The case-sensitive domain passed to Electron2D.TranslationServer. The default is
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: The assigned value is .
+- `T:System.ArgumentNullException`: The assigned value is null.
 - `T:System.ObjectDisposedException`: The object is disposing on another thread or has finished disposing.

@@ -42,7 +42,7 @@ public struct Electron2D.TextBIDIRange
 ## Member Details
 
 <a id="member-133c7f774f3e"></a>
-### .ctor
+### `TextBIDIRange(System.Int32, System.Int32, Electron2D.TextDirection)`
 
 Kind: `constructor`
 
@@ -61,7 +61,7 @@ Identifies one independently resolved bidirectional context in logical Unicode-s
 - `Direction`: The context's direction; Inherited uses the surrounding paragraph direction.
 
 <a id="member-145fdeb20157"></a>
-### Deconstruct
+### `Deconstruct(ref System.Int32, ref System.Int32, ref Electron2D.TextDirection)`
 
 Kind: `method`
 
@@ -70,7 +70,7 @@ public System.Void Deconstruct(out System.Int32 Start, out System.Int32 End, out
 ```
 
 <a id="member-ef29263f99db"></a>
-### Equals
+### `Equals(Electron2D.TextBIDIRange)`
 
 Kind: `method`
 
@@ -79,7 +79,7 @@ public virtual System.Boolean Equals(Electron2D.TextBIDIRange other)
 ```
 
 <a id="member-de93244bdc36"></a>
-### Equals
+### `Equals(System.Object)`
 
 Kind: `method`
 
@@ -88,7 +88,7 @@ public override System.Boolean Equals(System.Object obj)
 ```
 
 <a id="member-a503db9031a6"></a>
-### GetHashCode
+### `GetHashCode()`
 
 Kind: `method`
 
@@ -97,7 +97,7 @@ public override System.Int32 GetHashCode()
 ```
 
 <a id="member-91637d3d1999"></a>
-### ToString
+### `ToString()`
 
 Kind: `method`
 
@@ -106,7 +106,7 @@ public override System.String ToString()
 ```
 
 <a id="member-72cc5a1bcac8"></a>
-### op_Equality
+### `op_Equality(Electron2D.TextBIDIRange, Electron2D.TextBIDIRange)`
 
 Kind: `operator`
 
@@ -115,7 +115,7 @@ public static System.Boolean op_Equality(Electron2D.TextBIDIRange left, Electron
 ```
 
 <a id="member-7a5061fc7f03"></a>
-### op_Inequality
+### `op_Inequality(Electron2D.TextBIDIRange, Electron2D.TextBIDIRange)`
 
 Kind: `operator`
 
@@ -124,7 +124,7 @@ public static System.Boolean op_Inequality(Electron2D.TextBIDIRange left, Electr
 ```
 
 <a id="member-3414d0031364"></a>
-### Direction
+### `Direction`
 
 Kind: `property`
 
@@ -137,7 +137,7 @@ public Electron2D.TextDirection Direction { get; set; }
 The context's direction; Inherited uses the surrounding paragraph direction.
 
 <a id="member-a29f0abc9153"></a>
-### End
+### `End`
 
 Kind: `property`
 
@@ -150,7 +150,7 @@ public System.Int32 End { get; set; }
 Exclusive scalar offset.
 
 <a id="member-527eb11774f8"></a>
-### Start
+### `Start`
 
 Kind: `property`
 

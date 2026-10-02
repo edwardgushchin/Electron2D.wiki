@@ -59,7 +59,7 @@ Data replacement validates/decodes before committing. Prepared PCM snapshots are
 ## Member Details
 
 <a id="member-1462c79111c5"></a>
-### .ctor
+### `AudioStreamOggVorbis()`
 
 Kind: `constructor`
 
@@ -72,7 +72,7 @@ public AudioStreamOggVorbis()
 Creates empty data, disabled looping, zero tempo/beat count and four beats per bar.
 
 <a id="member-a475727a2d01"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -81,7 +81,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-d7fff87f5786"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -90,7 +90,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-a0c2d03be085"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -99,7 +99,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-56f4692539d1"></a>
-### LoadFromBuffer
+### `LoadFromBuffer(System.ReadOnlySpan<System.Byte>)`
 
 Kind: `method`
 
@@ -124,7 +124,7 @@ A caller-owned independent audio resource.
 - `T:System.FormatException`: The encoded data is invalid.
 
 <a id="member-969a4968746f"></a>
-### LoadFromFile
+### `LoadFromFile(System.String)`
 
 Kind: `method`
 
@@ -145,7 +145,7 @@ A caller-owned independent audio resource.
 - `path`: Filesystem, resource or user path.
 
 <a id="member-0ef0389e7123"></a>
-### OnGetBPM
+### `OnGetBPM()`
 
 Kind: `method`
 
@@ -154,7 +154,7 @@ protected override System.Double OnGetBPM()
 ```
 
 <a id="member-50da6e98eb85"></a>
-### OnGetBarBeats
+### `OnGetBarBeats()`
 
 Kind: `method`
 
@@ -163,7 +163,7 @@ protected override System.Int32 OnGetBarBeats()
 ```
 
 <a id="member-cd13a29d44cb"></a>
-### OnGetBeatCount
+### `OnGetBeatCount()`
 
 Kind: `method`
 
@@ -172,7 +172,7 @@ protected override System.Int32 OnGetBeatCount()
 ```
 
 <a id="member-46af47a3e108"></a>
-### OnGetLength
+### `OnGetLength()`
 
 Kind: `method`
 
@@ -181,7 +181,7 @@ protected override System.Double OnGetLength()
 ```
 
 <a id="member-1736fe76356d"></a>
-### OnGetParameterList
+### `OnGetParameterList()`
 
 Kind: `method`
 
@@ -190,7 +190,7 @@ protected override Electron2D.PropertyDescriptor[] OnGetParameterList()
 ```
 
 <a id="member-6d021da43f65"></a>
-### OnGetTags
+### `OnGetTags()`
 
 Kind: `method`
 
@@ -199,7 +199,7 @@ protected override System.Collections.Generic.Dictionary<System.String, System.S
 ```
 
 <a id="member-e32ef6814f3c"></a>
-### OnHasLoop
+### `OnHasLoop()`
 
 Kind: `method`
 
@@ -208,7 +208,7 @@ protected override System.Boolean OnHasLoop()
 ```
 
 <a id="member-81217efde31a"></a>
-### OnInstantiatePlayback
+### `OnInstantiatePlayback()`
 
 Kind: `method`
 
@@ -217,7 +217,7 @@ protected override Electron2D.AudioStreamPlayback OnInstantiatePlayback()
 ```
 
 <a id="member-91c9abcb4d70"></a>
-### OnIsMonophonic
+### `OnIsMonophonic()`
 
 Kind: `method`
 
@@ -226,7 +226,7 @@ protected override System.Boolean OnIsMonophonic()
 ```
 
 <a id="member-95a91ddb1326"></a>
-### BPM
+### `BPM`
 
 Kind: `property`
 
@@ -248,7 +248,7 @@ Nonnegative finite beats per minute.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-49e861f7f237"></a>
-### BarBeats
+### `BarBeats`
 
 Kind: `property`
 
@@ -270,7 +270,7 @@ At least two beats per bar; four initially.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-3060fa1215b2"></a>
-### BeatCount
+### `BeatCount`
 
 Kind: `property`
 
@@ -292,7 +292,7 @@ Nonnegative total musical beats.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-bbec165a5f09"></a>
-### Loop
+### `Loop`
 
 Kind: `property`
 
@@ -313,7 +313,7 @@ False initially; enabled EOF or beat loops restart at LoopOffset.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-df1590f8c008"></a>
-### LoopOffset
+### `LoopOffset`
 
 Kind: `property`
 
@@ -335,7 +335,7 @@ Finite seconds; zero initially.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-4bfc899b9a76"></a>
-### PacketSequence
+### `PacketSequence`
 
 Kind: `property`
 
@@ -357,7 +357,7 @@ Null initially. Non-null replacement validates/decodes headers and snapshots bef
 - `T:System.ObjectDisposedException`: This resource or its sequence is disposed.
 
 <a id="member-4ab61591741c"></a>
-### Tags
+### `Tags`
 
 Kind: `property`
 

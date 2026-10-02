@@ -50,7 +50,7 @@ Pixel work is coalesced until image access or renderer use. Source edits invalid
 ## Member Details
 
 <a id="member-e91bd0942d5c"></a>
-### .ctor
+### `GradientRampTexture()`
 
 Kind: `constructor`
 
@@ -63,7 +63,7 @@ public GradientRampTexture()
 Creates an uninitialized 256-by-1 gradient ramp with a null source and UseHDR false.
 
 <a id="member-358a39c877cb"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -72,7 +72,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-7c5072818935"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -81,7 +81,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-579dbfc91267"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -90,7 +90,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-b71f8a5547e6"></a>
-### GetHeight
+### `GetHeight()`
 
 Kind: `method`
 
@@ -99,7 +99,7 @@ public override System.Int32 GetHeight()
 ```
 
 <a id="member-52ea6bde500c"></a>
-### GetImage
+### `GetImage()`
 
 Kind: `method`
 
@@ -112,7 +112,7 @@ public override Electron2D.Image GetImage()
 Flushes pending work and returns copied pixels. A null gradient preserves the last generated image. Checked buffer sizing or allocation can fail for very large dimensions; failure preserves the previous payload.
 
 <a id="member-e481954473f2"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -121,7 +121,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-6b56de964dbe"></a>
-### GetSize
+### `GetSize()`
 
 Kind: `method`
 
@@ -130,7 +130,7 @@ public override Electron2D.Vector2 GetSize()
 ```
 
 <a id="member-dc164d1a30fb"></a>
-### GetWidth
+### `GetWidth()`
 
 Kind: `method`
 
@@ -139,7 +139,7 @@ public override System.Int32 GetWidth()
 ```
 
 <a id="member-4c68b0d9f459"></a>
-### Gradient
+### `Gradient`
 
 Kind: `property`
 
@@ -160,7 +160,7 @@ null by default.
 - `T:System.ObjectDisposedException`: This texture or the supplied gradient is disposed.
 
 <a id="member-cb25ceb7d530"></a>
-### HasAlpha
+### `HasAlpha`
 
 Kind: `property`
 
@@ -173,7 +173,7 @@ public System.Boolean HasAlpha { get;  }
 Always true, including before initialization.
 
 <a id="member-99f3ad180bd4"></a>
-### UseHDR
+### `UseHDR`
 
 Kind: `property`
 
@@ -194,7 +194,7 @@ false by default.
 - `T:System.ObjectDisposedException`: The texture is disposed.
 
 <a id="member-0022b762363a"></a>
-### Width
+### `Width`
 
 Kind: `property`
 

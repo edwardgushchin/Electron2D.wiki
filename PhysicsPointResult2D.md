@@ -35,7 +35,7 @@ public struct Electron2D.PhysicsPointResult2D
 ## Member Details
 
 <a id="member-ed880bea67ba"></a>
-### Collider
+### `Collider`
 
 Kind: `property`
 
@@ -52,7 +52,7 @@ Gets the scene collider, or null for a server-only collider.
 The scene object when one exists.
 
 <a id="member-9393006560bd"></a>
-### ColliderID
+### `ColliderID`
 
 Kind: `property`
 
@@ -69,7 +69,7 @@ Gets the scene object's instance ID, or zero for a server-only collider.
 A managed scene instance ID or zero.
 
 <a id="member-601ee7e5f3d9"></a>
-### ColliderRID
+### `ColliderRID`
 
 Kind: `property`
 
@@ -86,7 +86,7 @@ Gets the stable identity of the collider, including server-only colliders.
 A nonempty RID from the owning physics server.
 
 <a id="member-efb40143debf"></a>
-### ShapeIndex
+### `ShapeIndex`
 
 Kind: `property`
 

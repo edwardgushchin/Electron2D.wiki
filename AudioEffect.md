@@ -40,7 +40,7 @@ Buses borrow resources and own one instance per output stereo pair. Factories an
 ## Member Details
 
 <a id="member-f8f7569dc1de"></a>
-### .ctor
+### `AudioEffect()`
 
 Kind: `constructor`
 
@@ -53,7 +53,7 @@ protected AudioEffect()
 Initializes an effect resource.
 
 <a id="member-5b51989406ab"></a>
-### Instantiate
+### `Instantiate()`
 
 Kind: `method`
 
@@ -75,7 +75,7 @@ A live, independent instance.
 - `T:System.InvalidOperationException`: The factory returns null, disposed or bus-owned state.
 
 <a id="member-9c26e93b01e1"></a>
-### OnInstantiate
+### `OnInstantiate()`
 
 Kind: `method`
 

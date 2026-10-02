@@ -43,7 +43,7 @@ public enum Electron2D.Tween.TransitionType
 ## Member Details
 
 <a id="member-35f1a707afd5"></a>
-### Back
+### `Back`
 
 Kind: `enumValue`
 
@@ -56,7 +56,7 @@ public const Electron2D.Tween.TransitionType Back = 10
 Uses an overshooting back curve.
 
 <a id="member-9acbdbc6142b"></a>
-### Bounce
+### `Bounce`
 
 Kind: `enumValue`
 
@@ -69,7 +69,7 @@ public const Electron2D.Tween.TransitionType Bounce = 9
 Uses a bouncing curve.
 
 <a id="member-19d4c8ba684b"></a>
-### Circ
+### `Circ`
 
 Kind: `enumValue`
 
@@ -82,7 +82,7 @@ public const Electron2D.Tween.TransitionType Circ = 8
 Uses a circular curve.
 
 <a id="member-0acbd9bec9fe"></a>
-### Cubic
+### `Cubic`
 
 Kind: `enumValue`
 
@@ -95,7 +95,7 @@ public const Electron2D.Tween.TransitionType Cubic = 7
 Uses a cubic curve.
 
 <a id="member-6e72b81c7298"></a>
-### Elastic
+### `Elastic`
 
 Kind: `enumValue`
 
@@ -108,7 +108,7 @@ public const Electron2D.Tween.TransitionType Elastic = 6
 Uses an oscillating elastic curve.
 
 <a id="member-ac01f0529268"></a>
-### Expo
+### `Expo`
 
 Kind: `enumValue`
 
@@ -121,7 +121,7 @@ public const Electron2D.Tween.TransitionType Expo = 5
 Uses an exponential curve.
 
 <a id="member-1b50e65dc1e9"></a>
-### Linear
+### `Linear`
 
 Kind: `enumValue`
 
@@ -134,7 +134,7 @@ public const Electron2D.Tween.TransitionType Linear = 0
 Uses constant interpolation speed.
 
 <a id="member-7cf1bdbe6258"></a>
-### Quad
+### `Quad`
 
 Kind: `enumValue`
 
@@ -147,7 +147,7 @@ public const Electron2D.Tween.TransitionType Quad = 4
 Uses a quadratic curve.
 
 <a id="member-6ed6d7a37e3a"></a>
-### Quart
+### `Quart`
 
 Kind: `enumValue`
 
@@ -160,7 +160,7 @@ public const Electron2D.Tween.TransitionType Quart = 3
 Uses a fourth-power curve.
 
 <a id="member-1b684a9aeee0"></a>
-### Quint
+### `Quint`
 
 Kind: `enumValue`
 
@@ -173,7 +173,7 @@ public const Electron2D.Tween.TransitionType Quint = 2
 Uses a fifth-power curve.
 
 <a id="member-aff2ff981fa3"></a>
-### Sine
+### `Sine`
 
 Kind: `enumValue`
 
@@ -186,7 +186,7 @@ public const Electron2D.Tween.TransitionType Sine = 1
 Uses a sinusoidal curve.
 
 <a id="member-3accde2fe298"></a>
-### Spring
+### `Spring`
 
 Kind: `enumValue`
 

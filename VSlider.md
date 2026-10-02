@@ -35,7 +35,7 @@ public class Electron2D.VSlider
 ## Member Details
 
 <a id="member-bca1a26f9517"></a>
-### .ctor
+### `VSlider()`
 
 Kind: `constructor`
 
@@ -48,7 +48,7 @@ public VSlider()
 Creates a vertical slider with unit step and full keyboard/controller focus.
 
 <a id="member-9f5395f298e1"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 

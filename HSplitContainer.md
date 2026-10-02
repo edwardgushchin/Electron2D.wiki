@@ -35,7 +35,7 @@ public class Electron2D.HSplitContainer
 ## Member Details
 
 <a id="member-582c4e1464c8"></a>
-### .ctor
+### `HSplitContainer()`
 
 Kind: `constructor`
 
@@ -48,7 +48,7 @@ public HSplitContainer()
 Creates a fixed horizontal split.
 
 <a id="member-538a82f8f940"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 

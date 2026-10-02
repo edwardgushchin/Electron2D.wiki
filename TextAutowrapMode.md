@@ -35,7 +35,7 @@ public enum Electron2D.TextAutowrapMode
 ## Member Details
 
 <a id="member-37743325a0d0"></a>
-### Arbitrary
+### `Arbitrary`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.TextAutowrapMode Arbitrary = 1
 Allows breaks at grapheme boundaries.
 
 <a id="member-803ba2e63827"></a>
-### Off
+### `Off`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.TextAutowrapMode Off = 0
 Uses only explicit line separators.
 
 <a id="member-92cd9697c4ef"></a>
-### Word
+### `Word`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.TextAutowrapMode Word = 2
 Allows Unicode word-boundary line breaks.
 
 <a id="member-6efdbef9ebb0"></a>
-### WordSmart
+### `WordSmart`
 
 Kind: `enumValue`
 

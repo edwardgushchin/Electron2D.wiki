@@ -183,7 +183,7 @@ public sealed class Electron2D.PhysicsServer
 ## Member Details
 
 <a id="member-a292aa8eb912"></a>
-### AreaAddShape
+### `AreaAddShape(Electron2D.RID, Electron2D.RID, System.Nullable<Electron2D.Transform>, System.Boolean)`
 
 Kind: `method`
 
@@ -203,7 +203,7 @@ Adds a typed server shape to an Area sensor as one indexed owner slot.
 - `disabled`: Whether this slot initially contributes no fixtures.
 
 <a id="member-bae2fa7f1a7b"></a>
-### AreaClearShapes
+### `AreaClearShapes(Electron2D.RID)`
 
 Kind: `method`
 
@@ -229,7 +229,7 @@ Scene owner identities and child nodes remain; a later child resource edit can r
 - `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
 
 <a id="member-9eb5f32ad7c9"></a>
-### AreaCreate
+### `AreaCreate()`
 
 Kind: `method`
 
@@ -246,7 +246,7 @@ Creates a detached sensor Area with layer and mask one.
 A caller-owned Area RID.
 
 <a id="member-4721a06bae58"></a>
-### AreaGetAngularDamp
+### `AreaGetAngularDamp(Electron2D.RID)`
 
 Kind: `method`
 
@@ -276,7 +276,7 @@ The stored value; default one.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-ed98ca1aede9"></a>
-### AreaGetAngularDampSpaceOverride
+### `AreaGetAngularDampSpaceOverride(Electron2D.RID)`
 
 Kind: `method`
 
@@ -302,7 +302,7 @@ The stored value; default Disabled.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-f9b283b23615"></a>
-### AreaGetCollisionLayer
+### `AreaGetCollisionLayer(Electron2D.RID)`
 
 Kind: `method`
 
@@ -328,7 +328,7 @@ Current categories; default one.
 - `T:System.InvalidOperationException`: Attached access is off-owner, solver-owned, or receiver configuration is mutated from its own callback.
 
 <a id="member-c27f28176c53"></a>
-### AreaGetCollisionMask
+### `AreaGetCollisionMask(Electron2D.RID)`
 
 Kind: `method`
 
@@ -354,7 +354,7 @@ Current accepted category bits; default one.
 - `T:System.InvalidOperationException`: Attached access is off-owner, solver-owned, or receiver configuration is mutated from its own callback.
 
 <a id="member-5bf78d3c5af5"></a>
-### AreaGetGravity
+### `AreaGetGravity(Electron2D.RID)`
 
 Kind: `method`
 
@@ -384,7 +384,7 @@ The stored value; default 9.80665 for server-only Areas; 980 for scene Areas.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-8d00c599a4e2"></a>
-### AreaGetGravityPoint
+### `AreaGetGravityPoint(Electron2D.RID)`
 
 Kind: `method`
 
@@ -410,7 +410,7 @@ The stored value; default false.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-756d637d2753"></a>
-### AreaGetGravityPointUnitDistance
+### `AreaGetGravityPointUnitDistance(Electron2D.RID)`
 
 Kind: `method`
 
@@ -436,7 +436,7 @@ The stored value; default zero.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-cc8614dd8589"></a>
-### AreaGetGravitySpaceOverride
+### `AreaGetGravitySpaceOverride(Electron2D.RID)`
 
 Kind: `method`
 
@@ -462,7 +462,7 @@ The stored value; default Disabled.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-0692b83b5c07"></a>
-### AreaGetGravityVector
+### `AreaGetGravityVector(Electron2D.RID)`
 
 Kind: `method`
 
@@ -492,7 +492,7 @@ The stored value; default (0, -1) for server-only Areas; (0, 1) for scene Areas.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-d955323fc7eb"></a>
-### AreaGetLinearDamp
+### `AreaGetLinearDamp(Electron2D.RID)`
 
 Kind: `method`
 
@@ -522,7 +522,7 @@ The stored value; default 0.1.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-cdca9b8a84aa"></a>
-### AreaGetLinearDampSpaceOverride
+### `AreaGetLinearDampSpaceOverride(Electron2D.RID)`
 
 Kind: `method`
 
@@ -548,7 +548,7 @@ The stored value; default Disabled.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-0804356ff4a6"></a>
-### AreaGetPriority
+### `AreaGetPriority(Electron2D.RID)`
 
 Kind: `method`
 
@@ -574,7 +574,7 @@ The stored value; default zero for a bounded Area, -1 for a space.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-37f4c979d522"></a>
-### AreaGetShape
+### `AreaGetShape(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
@@ -602,7 +602,7 @@ The borrowed shape RID, or empty for a retained disposed resource slot.
 - `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
 
 <a id="member-4e0804343b72"></a>
-### AreaGetShapeCount
+### `AreaGetShapeCount(Electron2D.RID)`
 
 Kind: `method`
 
@@ -623,7 +623,7 @@ The current slot count.
 - `area`: A live scene or server Area RID.
 
 <a id="member-b5e693c15ee9"></a>
-### AreaGetShapeTransform
+### `AreaGetShapeTransform(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
@@ -651,7 +651,7 @@ The configured local pose, including a raw per-slot override.
 - `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
 
 <a id="member-05f5226a0d98"></a>
-### AreaGetSpace
+### `AreaGetSpace(Electron2D.RID)`
 
 Kind: `method`
 
@@ -672,7 +672,7 @@ The current space identity or default.
 - `area`: A live server Area RID.
 
 <a id="member-5559cf9adfe2"></a>
-### AreaGetTransform
+### `AreaGetTransform(Electron2D.RID)`
 
 Kind: `method`
 
@@ -698,7 +698,7 @@ Stored scene or server translation and rotation.
 - `T:System.InvalidOperationException`: Attached access is off-owner, solver-owned, or receiver configuration is mutated from its own callback.
 
 <a id="member-e651f2add6da"></a>
-### AreaRemoveShape
+### `AreaRemoveShape(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
@@ -716,7 +716,7 @@ Removes one indexed Area shape slot and its fixtures.
 - `index`: Zero-based shape-owner slot index.
 
 <a id="member-07b4b0b2f0e8"></a>
-### AreaSetAngularDamp
+### `AreaSetAngularDamp(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -744,7 +744,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite or the mode is undefined.
 
 <a id="member-981d9944f45e"></a>
-### AreaSetAngularDampSpaceOverride
+### `AreaSetAngularDampSpaceOverride(Electron2D.RID, Electron2D.Area.SpaceOverride)`
 
 Kind: `method`
 
@@ -772,7 +772,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite or the mode is undefined.
 
 <a id="member-a312b97ac4bf"></a>
-### AreaSetAreaMonitorCallback
+### `AreaSetAreaMonitorCallback(Electron2D.RID, System.Action<Electron2D.PhysicsServer.AreaBodyStatus, Electron2D.RID, System.UInt64, System.Int32, System.Int32>)`
 
 Kind: `method`
 
@@ -799,7 +799,7 @@ Replacing either callback resets both pair histories. Only monitorable other Are
 - `T:System.InvalidOperationException`: Attached access is off-owner, solver-owned, or receiver configuration is mutated from its own callback.
 
 <a id="member-5c4957b0001f"></a>
-### AreaSetCollisionLayer
+### `AreaSetCollisionLayer(Electron2D.RID, System.UInt32)`
 
 Kind: `method`
 
@@ -817,7 +817,7 @@ Sets an Area's 32 collision-layer bits.
 - `layer`: All accepted layer bits, including zero and bit 32.
 
 <a id="member-3fcc61b2b28c"></a>
-### AreaSetCollisionMask
+### `AreaSetCollisionMask(Electron2D.RID, System.UInt32)`
 
 Kind: `method`
 
@@ -840,7 +840,7 @@ Sets the Area's directional body/Area detection mask.
 - `T:System.InvalidOperationException`: Attached access is off-owner, solver-owned, or receiver configuration is mutated from its own callback.
 
 <a id="member-599054e96ec7"></a>
-### AreaSetGravity
+### `AreaSetGravity(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -868,7 +868,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite or the mode is undefined.
 
 <a id="member-fa1f347b40bd"></a>
-### AreaSetGravityPoint
+### `AreaSetGravityPoint(Electron2D.RID, System.Boolean)`
 
 Kind: `method`
 
@@ -895,7 +895,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-5274369eaa75"></a>
-### AreaSetGravityPointUnitDistance
+### `AreaSetGravityPointUnitDistance(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -923,7 +923,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite or the mode is undefined.
 
 <a id="member-8aac7f815516"></a>
-### AreaSetGravitySpaceOverride
+### `AreaSetGravitySpaceOverride(Electron2D.RID, Electron2D.Area.SpaceOverride)`
 
 Kind: `method`
 
@@ -951,7 +951,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite or the mode is undefined.
 
 <a id="member-1a93ded30292"></a>
-### AreaSetGravityVector
+### `AreaSetGravityVector(Electron2D.RID, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -979,7 +979,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite or the mode is undefined.
 
 <a id="member-58b8e9bce57f"></a>
-### AreaSetLinearDamp
+### `AreaSetLinearDamp(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -1007,7 +1007,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite or the mode is undefined.
 
 <a id="member-f26e182925a4"></a>
-### AreaSetLinearDampSpaceOverride
+### `AreaSetLinearDampSpaceOverride(Electron2D.RID, Electron2D.Area.SpaceOverride)`
 
 Kind: `method`
 
@@ -1035,7 +1035,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite or the mode is undefined.
 
 <a id="member-2a3f0e1e063b"></a>
-### AreaSetMonitorCallback
+### `AreaSetMonitorCallback(Electron2D.RID, System.Action<Electron2D.PhysicsServer.AreaBodyStatus, Electron2D.RID, System.UInt64, System.Int32, System.Int32>)`
 
 Kind: `method`
 
@@ -1062,7 +1062,7 @@ Registration resets pending pair history; current overlaps enter at the next non
 - `T:System.InvalidOperationException`: Attached access is off-owner, solver-owned, or receiver configuration is mutated from its own callback.
 
 <a id="member-063269da581d"></a>
-### AreaSetMonitorable
+### `AreaSetMonitorable(Electron2D.RID, System.Boolean)`
 
 Kind: `method`
 
@@ -1084,7 +1084,7 @@ The next nonzero overlap scan adopts the policy. Attached changes require the sp
 - `monitorable`: The sensing policy; server Areas default false.
 
 <a id="member-8e7d9767618c"></a>
-### AreaSetPriority
+### `AreaSetPriority(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
@@ -1111,7 +1111,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-e919e9a2a94e"></a>
-### AreaSetShape
+### `AreaSetShape(Electron2D.RID, System.Int32, Electron2D.RID)`
 
 Kind: `method`
 
@@ -1140,7 +1140,7 @@ The collider borrows geometry; it does not free either resource. Child node prop
 - `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
 
 <a id="member-a622571f9337"></a>
-### AreaSetShapeDisabled
+### `AreaSetShapeDisabled(Electron2D.RID, System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -1159,7 +1159,7 @@ Enables or disables one indexed Area shape slot.
 - `disabled`: Whether the slot contributes no sensor fixtures.
 
 <a id="member-058af00dd051"></a>
-### AreaSetShapeTransform
+### `AreaSetShapeTransform(Electron2D.RID, System.Int32, Electron2D.Transform)`
 
 Kind: `method`
 
@@ -1188,7 +1188,7 @@ A later group or child transform edit replaces its slot overrides.
 - `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
 
 <a id="member-4b28df182a4a"></a>
-### AreaSetSpace
+### `AreaSetSpace(Electron2D.RID, Electron2D.RID)`
 
 Kind: `method`
 
@@ -1206,7 +1206,7 @@ Moves an Area into a live space, or detaches it with an empty RID.
 - `space`: A live space RID, or default to detach.
 
 <a id="member-c85d3e61a540"></a>
-### AreaSetTransform
+### `AreaSetTransform(Electron2D.RID, Electron2D.Transform)`
 
 Kind: `method`
 
@@ -1224,7 +1224,7 @@ Changes an Area's translation and rotation in scene units.
 - `transform`: Finite global pose with unit scale and zero skew.
 
 <a id="member-f102699e9199"></a>
-### BodyAddCollisionException
+### `BodyAddCollisionException(Electron2D.RID, Electron2D.RID)`
 
 Kind: `method`
 
@@ -1247,7 +1247,7 @@ Excludes two bodies from ordinary contact and motion tests when either body list
 - `T:System.InvalidOperationException`: The attached body is off-owner or its world is stepping.
 
 <a id="member-bcab17bc9ed2"></a>
-### BodyAddConstantCentralForce
+### `BodyAddConstantCentralForce(Electron2D.RID, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1270,7 +1270,7 @@ Adds a persistent central force without changing torque.
 - `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
 
 <a id="member-f9305d14676c"></a>
-### BodyAddConstantForce
+### `BodyAddConstantForce(Electron2D.RID, Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1298,7 +1298,7 @@ The moment is captured at this call and persists independently of later center o
 - `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
 
 <a id="member-09fc8ddba4f6"></a>
-### BodyAddConstantTorque
+### `BodyAddConstantTorque(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -1321,7 +1321,7 @@ Adds persistent torque without changing force.
 - `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
 
 <a id="member-dfaea0e0d8a5"></a>
-### BodyAddShape
+### `BodyAddShape(Electron2D.RID, Electron2D.RID, System.Nullable<Electron2D.Transform>, System.Boolean)`
 
 Kind: `method`
 
@@ -1341,7 +1341,7 @@ Adds a typed server shape to a body as one indexed owner slot.
 - `disabled`: Whether this slot initially contributes no fixtures.
 
 <a id="member-d0267cfb5d8f"></a>
-### BodyApplyCentralForce
+### `BodyApplyCentralForce(Electron2D.RID, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1368,7 +1368,7 @@ Pending input survives removal, static and dormant participation. Omission clear
 - `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
 
 <a id="member-84293cd2fc3c"></a>
-### BodyApplyCentralImpulse
+### `BodyApplyCentralImpulse(Electron2D.RID, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1391,7 +1391,7 @@ Applies an instantaneous impulse without adding angular motion.
 - `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
 
 <a id="member-35c728139e43"></a>
-### BodyApplyForce
+### `BodyApplyForce(Electron2D.RID, Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1415,7 +1415,7 @@ Applies a positioned force for the next eligible fixed step.
 - `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
 
 <a id="member-bdaacac154fc"></a>
-### BodyApplyImpulse
+### `BodyApplyImpulse(Electron2D.RID, Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1443,7 +1443,7 @@ Detached resource geometry resolves without creating a native body or world; sta
 - `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
 
 <a id="member-c34d405ec893"></a>
-### BodyApplyTorque
+### `BodyApplyTorque(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -1466,7 +1466,7 @@ Applies torque for the next eligible fixed step.
 - `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
 
 <a id="member-65248f2dc7bd"></a>
-### BodyApplyTorqueImpulse
+### `BodyApplyTorqueImpulse(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -1489,7 +1489,7 @@ Applies an instantaneous angular impulse.
 - `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
 
 <a id="member-338676a58112"></a>
-### BodyClearShapes
+### `BodyClearShapes(Electron2D.RID)`
 
 Kind: `method`
 
@@ -1515,7 +1515,7 @@ Scene owner identities and child nodes remain; a later child resource edit can r
 - `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
 
 <a id="member-eafddba1bb5b"></a>
-### BodyCreate
+### `BodyCreate()`
 
 Kind: `method`
 
@@ -1532,7 +1532,7 @@ Creates a detached rigid body with layer and mask one.
 A caller-owned body RID.
 
 <a id="member-736cde9f8f19"></a>
-### BodyGetAngularDamp
+### `BodyGetAngularDamp(Electron2D.RID)`
 
 Kind: `method`
 
@@ -1558,7 +1558,7 @@ Finite signed value; default zero.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-f63eb66fdb9c"></a>
-### BodyGetAngularDampMode
+### `BodyGetAngularDampMode(Electron2D.RID)`
 
 Kind: `method`
 
@@ -1584,7 +1584,7 @@ Combine/default or Replace.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-5e9ba7421829"></a>
-### BodyGetBounce
+### `BodyGetBounce(Electron2D.RID)`
 
 Kind: `method`
 
@@ -1610,7 +1610,7 @@ Finite signed coefficient; default zero.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-ad21542ced19"></a>
-### BodyGetCenterOfMass
+### `BodyGetCenterOfMass(Electron2D.RID)`
 
 Kind: `method`
 
@@ -1636,7 +1636,7 @@ Local scene-unit center, or zero before automatic geometry is first resolved.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-e5569b28529f"></a>
-### BodyGetConstantForce
+### `BodyGetConstantForce(Electron2D.RID)`
 
 Kind: `method`
 
@@ -1662,7 +1662,7 @@ Force in scene units times kilograms per squared second.
 - `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
 
 <a id="member-763e5168b650"></a>
-### BodyGetConstantTorque
+### `BodyGetConstantTorque(Electron2D.RID)`
 
 Kind: `method`
 
@@ -1688,7 +1688,7 @@ Kilograms times squared scene units per squared second.
 - `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
 
 <a id="member-75915482dd78"></a>
-### BodyGetDirectState
+### `BodyGetDirectState(Electron2D.RID)`
 
 Kind: `method`
 
@@ -1714,7 +1714,7 @@ A cached view tied to this backend attachment; caller disposal invalidates only 
 - `T:System.InvalidOperationException`: The caller is off-owner or the solver is stepping.
 
 <a id="member-f28cdcd32251"></a>
-### BodyGetFriction
+### `BodyGetFriction(Electron2D.RID)`
 
 Kind: `method`
 
@@ -1740,7 +1740,7 @@ Finite signed coefficient; default one.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-1189acd338b9"></a>
-### BodyGetGravityScale
+### `BodyGetGravityScale(Electron2D.RID)`
 
 Kind: `method`
 
@@ -1766,7 +1766,7 @@ Finite signed multiplier; default one.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-3742aba06f2d"></a>
-### BodyGetInertia
+### `BodyGetInertia(Electron2D.RID)`
 
 Kind: `method`
 
@@ -1792,7 +1792,7 @@ An explicit override or geometry-derived kilograms times squared scene units; ze
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-a066c705ffcc"></a>
-### BodyGetLinearDamp
+### `BodyGetLinearDamp(Electron2D.RID)`
 
 Kind: `method`
 
@@ -1818,7 +1818,7 @@ Finite signed value; default zero.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-66d3189fa9c9"></a>
-### BodyGetLinearDampMode
+### `BodyGetLinearDampMode(Electron2D.RID)`
 
 Kind: `method`
 
@@ -1844,7 +1844,7 @@ Combine/default or Replace.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-9db2f00145d6"></a>
-### BodyGetMass
+### `BodyGetMass(Electron2D.RID)`
 
 Kind: `method`
 
@@ -1870,7 +1870,7 @@ Configured positive mass, including while static, kinematic or detached.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-2f0d98acb484"></a>
-### BodyGetMaxContactsReported
+### `BodyGetMaxContactsReported(Electron2D.RID)`
 
 Kind: `method`
 
@@ -1891,7 +1891,7 @@ The nonnegative limit; zero disables contact snapshots.
 - `body`: A live body RID.
 
 <a id="member-915ce41d1f57"></a>
-### BodyGetMode
+### `BodyGetMode(Electron2D.RID)`
 
 Kind: `method`
 
@@ -1912,7 +1912,7 @@ The current mode.
 - `body`: A live server body RID.
 
 <a id="member-dc8c93c3e5a5"></a>
-### BodyGetShape
+### `BodyGetShape(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
@@ -1940,7 +1940,7 @@ The borrowed shape RID, or empty for a retained disposed resource slot.
 - `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
 
 <a id="member-92587ee5bcdd"></a>
-### BodyGetShapeCount
+### `BodyGetShapeCount(Electron2D.RID)`
 
 Kind: `method`
 
@@ -1961,7 +1961,7 @@ The current slot count.
 - `body`: A live scene or server body RID.
 
 <a id="member-7fa41fa16c5a"></a>
-### BodyGetShapeTransform
+### `BodyGetShapeTransform(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
@@ -1989,7 +1989,7 @@ The configured local pose, including a raw per-slot override.
 - `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
 
 <a id="member-0fae46b0329d"></a>
-### BodyGetSpace
+### `BodyGetSpace(Electron2D.RID)`
 
 Kind: `method`
 
@@ -2010,7 +2010,7 @@ The current space identity or default.
 - `body`: A live server body RID.
 
 <a id="member-d9b0e189eab2"></a>
-### BodyGetTransform
+### `BodyGetTransform(Electron2D.RID)`
 
 Kind: `method`
 
@@ -2031,7 +2031,7 @@ The current scene-unit pose, including solved dynamic movement.
 - `body`: A live server body RID.
 
 <a id="member-22ae4e91f9e7"></a>
-### BodyIsOmittingForceIntegration
+### `BodyIsOmittingForceIntegration(Electron2D.RID)`
 
 Kind: `method`
 
@@ -2052,7 +2052,7 @@ The current custom-integration policy.
 - `body`: A live body RID.
 
 <a id="member-1b4eb0a56f58"></a>
-### BodyRemoveCollisionException
+### `BodyRemoveCollisionException(Electron2D.RID, Electron2D.RID)`
 
 Kind: `method`
 
@@ -2075,7 +2075,7 @@ Removes one body-owned collision exception entry.
 - `T:System.InvalidOperationException`: The attached body is off-owner or its world is stepping.
 
 <a id="member-98e5d645d52a"></a>
-### BodyRemoveShape
+### `BodyRemoveShape(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
@@ -2093,7 +2093,7 @@ Removes one indexed body shape slot and its fixtures.
 - `index`: Zero-based shape-owner slot index.
 
 <a id="member-1e557b7c1c40"></a>
-### BodyResetMassProperties
+### `BodyResetMassProperties(Electron2D.RID)`
 
 Kind: `method`
 
@@ -2119,7 +2119,7 @@ Scene RigidBody stored Inertia becomes zero and CenterOfMassMode becomes Auto wi
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-84ba2cbed31c"></a>
-### BodySetAngularDamp
+### `BodySetAngularDamp(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -2142,7 +2142,7 @@ Sets signed angular damping in inverse seconds.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-0c49afcb1d67"></a>
-### BodySetAngularDampMode
+### `BodySetAngularDampMode(Electron2D.RID, Electron2D.RigidBody.DampMode)`
 
 Kind: `method`
 
@@ -2165,7 +2165,7 @@ Chooses whether body angular damping combines with or replaces selected fields.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-f81e52b21e4f"></a>
-### BodySetBounce
+### `BodySetBounce(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -2188,7 +2188,7 @@ Sets signed restitution; negative values project absorbent-surface subtraction.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-b19c35e1ecd1"></a>
-### BodySetCenterOfMass
+### `BodySetCenterOfMass(Electron2D.RID, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -2216,7 +2216,7 @@ Scene RigidBody switches to Custom mode. The profile is committed before propert
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-f8a683a5943b"></a>
-### BodySetCollisionLayer
+### `BodySetCollisionLayer(Electron2D.RID, System.UInt32)`
 
 Kind: `method`
 
@@ -2234,7 +2234,7 @@ Sets a body's 32 collision-layer bits.
 - `layer`: All accepted layer bits, including zero and bit 32.
 
 <a id="member-78e2daf9362c"></a>
-### BodySetCollisionMask
+### `BodySetCollisionMask(Electron2D.RID, System.UInt32)`
 
 Kind: `method`
 
@@ -2252,7 +2252,7 @@ Sets a body's 32 collision-mask bits.
 - `mask`: All accepted mask bits, including zero and bit 32.
 
 <a id="member-2b010dfdc541"></a>
-### BodySetConstantForce
+### `BodySetConstantForce(Electron2D.RID, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -2275,7 +2275,7 @@ Replaces the persistent global force.
 - `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
 
 <a id="member-0508e05ad793"></a>
-### BodySetConstantTorque
+### `BodySetConstantTorque(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -2298,7 +2298,7 @@ Replaces the persistent torque.
 - `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
 
 <a id="member-5bfac7b1fdb7"></a>
-### BodySetForceIntegrationCallback
+### `BodySetForceIntegrationCallback(Electron2D.RID, System.Action<Electron2D.PhysicsDirectBodyState>)`
 
 Kind: `method`
 
@@ -2320,7 +2320,7 @@ Scene bodies retain their tree-owned pose synchronization. Registration does not
 - `callback`: Owner-thread callback invoked before state synchronization, or null to clear.
 
 <a id="member-eca8e07c5ca4"></a>
-### BodySetForceIntegrationCallback
+### `BodySetForceIntegrationCallback(Electron2D.RID, Action<Electron2D.PhysicsDirectBodyState, T>, T)`
 
 Kind: `method`
 
@@ -2329,7 +2329,7 @@ public System.Void BodySetForceIntegrationCallback<T>(Electron2D.RID body, Actio
 ```
 
 <a id="member-28ebc1432292"></a>
-### BodySetFriction
+### `BodySetFriction(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -2356,7 +2356,7 @@ A scene override belongs to this body and does not mutate a borrowed PhysicsMate
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-e785f764f33c"></a>
-### BodySetGravityScale
+### `BodySetGravityScale(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -2379,7 +2379,7 @@ Sets the signed multiplier of resolved Area/world gravity.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-7e18f65f9379"></a>
-### BodySetInertia
+### `BodySetInertia(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -2403,7 +2403,7 @@ Sets rotational inertia in kilograms times squared scene units.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-a0d8096e6cc9"></a>
-### BodySetLinearDamp
+### `BodySetLinearDamp(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -2426,7 +2426,7 @@ Sets signed linear damping in inverse seconds.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-bd6c85be064b"></a>
-### BodySetLinearDampMode
+### `BodySetLinearDampMode(Electron2D.RID, Electron2D.RigidBody.DampMode)`
 
 Kind: `method`
 
@@ -2449,7 +2449,7 @@ Chooses whether body linear damping combines with or replaces selected fields.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-2905c2757f99"></a>
-### BodySetLinearVelocity
+### `BodySetLinearVelocity(Electron2D.RID, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -2467,7 +2467,7 @@ Sets the body's finite linear velocity in scene units per second.
 - `velocity`: Finite global scene units per second.
 
 <a id="member-2fb247fe74c5"></a>
-### BodySetMass
+### `BodySetMass(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -2495,7 +2495,7 @@ Retains center and inertia policy. Detached configuration is applied on attachme
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
 <a id="member-31d3d450c8b5"></a>
-### BodySetMaxContactsReported
+### `BodySetMaxContactsReported(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
@@ -2517,7 +2517,7 @@ Sets the maximum retained contact-point count for a body.
 - `T:System.ArgumentOutOfRangeException`: The cap is negative.
 
 <a id="member-aef6a8520e63"></a>
-### BodySetMode
+### `BodySetMode(Electron2D.RID, Electron2D.PhysicsServer.BodyMode)`
 
 Kind: `method`
 
@@ -2539,7 +2539,7 @@ Changes a body among static, kinematic and dynamic modes.
 - `T:System.ArgumentOutOfRangeException`: The mode is undefined.
 
 <a id="member-ff55890c8e5a"></a>
-### BodySetOmitForceIntegration
+### `BodySetOmitForceIntegration(Electron2D.RID, System.Boolean)`
 
 Kind: `method`
 
@@ -2557,7 +2557,7 @@ Enables or disables omission of automatic gravity, damping and accumulated force
 - `enable`: True for manual force integration; impulses and solver contacts remain active.
 
 <a id="member-258be78dd8d5"></a>
-### BodySetShape
+### `BodySetShape(Electron2D.RID, System.Int32, Electron2D.RID)`
 
 Kind: `method`
 
@@ -2586,7 +2586,7 @@ The collider borrows geometry; it does not free either resource. Child node prop
 - `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
 
 <a id="member-5d78afed0157"></a>
-### BodySetShapeAsOneWayCollision
+### `BodySetShapeAsOneWayCollision(Electron2D.RID, System.Int32, System.Boolean, System.Single, System.Nullable<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -2613,7 +2613,7 @@ Changes one body slot's one-way policy for contacts and body motion tests.
 - `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
 
 <a id="member-74a2879df9a8"></a>
-### BodySetShapeDisabled
+### `BodySetShapeDisabled(Electron2D.RID, System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -2632,7 +2632,7 @@ Enables or disables one indexed body shape slot.
 - `disabled`: Whether the slot contributes no fixtures.
 
 <a id="member-1458ef12eb76"></a>
-### BodySetShapeTransform
+### `BodySetShapeTransform(Electron2D.RID, System.Int32, Electron2D.Transform)`
 
 Kind: `method`
 
@@ -2661,7 +2661,7 @@ A later group or child transform edit replaces its slot overrides.
 - `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
 
 <a id="member-f36b0f27c7d9"></a>
-### BodySetSpace
+### `BodySetSpace(Electron2D.RID, Electron2D.RID)`
 
 Kind: `method`
 
@@ -2679,7 +2679,7 @@ Moves a body into a live space, or detaches it with an empty RID.
 - `space`: A live space RID, or default to detach.
 
 <a id="member-ca9ea8b5ee9a"></a>
-### BodySetStateSyncCallback
+### `BodySetStateSyncCallback(Electron2D.RID, System.Action<Electron2D.PhysicsDirectBodyState>)`
 
 Kind: `method`
 
@@ -2701,7 +2701,7 @@ A previous user callback is replaced. Scene-owned pose synchronization remains m
 - `callback`: Post-integration state callback, or null to clear.
 
 <a id="member-e9aeef070444"></a>
-### BodySetTransform
+### `BodySetTransform(Electron2D.RID, Electron2D.Transform)`
 
 Kind: `method`
 
@@ -2719,7 +2719,7 @@ Changes a body's translation and rotation in scene units.
 - `transform`: Finite global pose with unit scale and zero skew.
 
 <a id="member-50f3005ec257"></a>
-### BodyTestMotion
+### `BodyTestMotion(Electron2D.RID, Electron2D.PhysicsTestMotionParameters2D, Electron2D.PhysicsTestMotionResult2D)`
 
 Kind: `method`
 
@@ -2742,7 +2742,7 @@ Whether motion or requested recovery reached a body contact.
 - `result`: Optional caller-owned result updated after a successful test.
 
 <a id="member-049ee16299a6"></a>
-### CapsuleShapeCreate
+### `CapsuleShapeCreate()`
 
 Kind: `method`
 
@@ -2759,7 +2759,7 @@ Creates a caller-owned capsule shape with its default geometry.
 A live capsule-shape RID.
 
 <a id="member-e30b82b7c553"></a>
-### CircleShapeCreate
+### `CircleShapeCreate()`
 
 Kind: `method`
 
@@ -2776,7 +2776,7 @@ Creates a caller-owned circle shape with its default geometry.
 A live circle-shape RID.
 
 <a id="member-70fa68091826"></a>
-### ConcavePolygonShapeCreate
+### `ConcavePolygonShapeCreate()`
 
 Kind: `method`
 
@@ -2793,7 +2793,7 @@ Creates a caller-owned empty paired-segment shape.
 A live concave-polygon-shape RID.
 
 <a id="member-bab09e140095"></a>
-### ConvexPolygonShapeCreate
+### `ConvexPolygonShapeCreate()`
 
 Kind: `method`
 
@@ -2810,7 +2810,7 @@ Creates a caller-owned empty convex polygon shape.
 A live convex-polygon-shape RID.
 
 <a id="member-f4aae155d160"></a>
-### DampedSpringJointGetDamping
+### `DampedSpringJointGetDamping(Electron2D.RID)`
 
 Kind: `method`
 
@@ -2836,7 +2836,7 @@ Nonnegative axial drag coefficient in kilograms per second.
 - `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
 
 <a id="member-4e627ba976f2"></a>
-### DampedSpringJointGetRestLength
+### `DampedSpringJointGetRestLength(Electron2D.RID)`
 
 Kind: `method`
 
@@ -2862,7 +2862,7 @@ Nonnegative relaxed separation in scene units; server zero is literal.
 - `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
 
 <a id="member-f6db5d73a50c"></a>
-### DampedSpringJointGetStiffness
+### `DampedSpringJointGetStiffness(Electron2D.RID)`
 
 Kind: `method`
 
@@ -2888,7 +2888,7 @@ Nonnegative Hooke coefficient in kilograms per second squared.
 - `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
 
 <a id="member-7eb00e15c318"></a>
-### DampedSpringJointSetDamping
+### `DampedSpringJointSetDamping(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -2916,7 +2916,7 @@ Updates the shared scene/server settings and active backend before the next solv
 - `T:System.ArgumentOutOfRangeException`: Numeric input is nonfinite, outside the backend extent, or violates the active physical parameter range.
 
 <a id="member-a685146c38a3"></a>
-### DampedSpringJointSetRestLength
+### `DampedSpringJointSetRestLength(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -2944,7 +2944,7 @@ Updates the shared scene/server settings and active backend before the next solv
 - `T:System.ArgumentOutOfRangeException`: Numeric input is nonfinite, outside the backend extent, or violates the active physical parameter range.
 
 <a id="member-f089a3933dda"></a>
-### DampedSpringJointSetStiffness
+### `DampedSpringJointSetStiffness(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -2972,7 +2972,7 @@ Updates the shared scene/server settings and active backend before the next solv
 - `T:System.ArgumentOutOfRangeException`: Numeric input is nonfinite, outside the backend extent, or violates the active physical parameter range.
 
 <a id="member-1eaa64edc518"></a>
-### FreeRID
+### `FreeRID(Electron2D.RID)`
 
 Kind: `method`
 
@@ -2998,7 +2998,7 @@ Scene-owned spaces, collision objects and joints are released by their scene own
 - `T:System.InvalidOperationException`: The RID belongs to a scene owner or the space is being stepped.
 
 <a id="member-3046d7d55979"></a>
-### JointClear
+### `JointClear(Electron2D.RID)`
 
 Kind: `method`
 
@@ -3024,7 +3024,7 @@ A scene joint remains cleared until scene path/geometry edits or reentry configu
 - `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
 
 <a id="member-ec51693b7281"></a>
-### JointCreate
+### `JointCreate()`
 
 Kind: `method`
 
@@ -3041,7 +3041,7 @@ Creates an empty caller-owned joint identity.
 A stable nonempty RID; FreeRID releases it.
 
 <a id="member-d29dd84f7a2b"></a>
-### JointDisableCollisionsBetweenBodies
+### `JointDisableCollisionsBetweenBodies(Electron2D.RID, System.Boolean)`
 
 Kind: `method`
 
@@ -3064,7 +3064,7 @@ Changes mutual contact suppression without changing the local anchors.
 - `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
 
 <a id="member-8e05f1b33c53"></a>
-### JointGetType
+### `JointGetType(Electron2D.RID)`
 
 Kind: `method`
 
@@ -3090,7 +3090,7 @@ The configured role; identity does not change when the role is replaced.
 - `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
 
 <a id="member-e07b1907b2db"></a>
-### JointIsDisabledCollisionsBetweenBodies
+### `JointIsDisabledCollisionsBetweenBodies(Electron2D.RID)`
 
 Kind: `method`
 
@@ -3116,7 +3116,7 @@ True when mutual body contacts are suppressed.
 - `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
 
 <a id="member-874f458a3a39"></a>
-### JointMakeDampedSpring
+### `JointMakeDampedSpring(Electron2D.RID, Electron2D.Vector2, Electron2D.Vector2, Electron2D.RID, Electron2D.RID)`
 
 Kind: `method`
 
@@ -3147,7 +3147,7 @@ Resets relaxed length to anchor separation, stiffness to 20 and damping to 1.5 k
 - `T:System.ArgumentOutOfRangeException`: Numeric input is nonfinite, outside the backend extent, or violates the active physical parameter range.
 
 <a id="member-8b7064e8ec63"></a>
-### JointMakeGroove
+### `JointMakeGroove(Electron2D.RID, Electron2D.Vector2, Electron2D.Vector2, Electron2D.Vector2, Electron2D.RID, Electron2D.RID)`
 
 Kind: `method`
 
@@ -3175,7 +3175,7 @@ Configures a finite body-A groove and a freely rotating body-B anchor.
 - `T:System.ArgumentOutOfRangeException`: Numeric input is nonfinite, outside the backend extent, or violates the active physical parameter range.
 
 <a id="member-32749475a553"></a>
-### JointMakePin
+### `JointMakePin(Electron2D.RID, Electron2D.Vector2, Electron2D.RID, Electron2D.RID)`
 
 Kind: `method`
 
@@ -3205,7 +3205,7 @@ Body-local frames are sampled once. Detached bodies connect when they later shar
 - `T:System.ArgumentOutOfRangeException`: Numeric input is nonfinite, outside the backend extent, or violates the active physical parameter range.
 
 <a id="member-d479e0bc24f9"></a>
-### PinJointGetAngularLimitEnabled
+### `PinJointGetAngularLimitEnabled(Electron2D.RID)`
 
 Kind: `method`
 
@@ -3231,7 +3231,7 @@ Whether the relative angle is limited.
 - `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
 
 <a id="member-1d8b6527f980"></a>
-### PinJointGetAngularLimitLower
+### `PinJointGetAngularLimitLower(Electron2D.RID)`
 
 Kind: `method`
 
@@ -3257,7 +3257,7 @@ Lower relative angle in radians.
 - `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
 
 <a id="member-a201eefcdb1f"></a>
-### PinJointGetAngularLimitUpper
+### `PinJointGetAngularLimitUpper(Electron2D.RID)`
 
 Kind: `method`
 
@@ -3283,7 +3283,7 @@ Upper relative angle in radians.
 - `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
 
 <a id="member-2fa6eb655842"></a>
-### PinJointGetMotorEnabled
+### `PinJointGetMotorEnabled(Electron2D.RID)`
 
 Kind: `method`
 
@@ -3309,7 +3309,7 @@ Whether the angular motor runs.
 - `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
 
 <a id="member-1e21a929bc69"></a>
-### PinJointGetMotorMaxTorque
+### `PinJointGetMotorMaxTorque(Electron2D.RID)`
 
 Kind: `method`
 
@@ -3335,7 +3335,7 @@ Finite nonnegative torque cap in newton-meters.
 - `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
 
 <a id="member-61bb17cbb852"></a>
-### PinJointGetMotorTargetVelocity
+### `PinJointGetMotorTargetVelocity(Electron2D.RID)`
 
 Kind: `method`
 
@@ -3361,7 +3361,7 @@ Desired relative radians per second.
 - `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
 
 <a id="member-fe65a349d026"></a>
-### PinJointSetAngularLimitEnabled
+### `PinJointSetAngularLimitEnabled(Electron2D.RID, System.Boolean)`
 
 Kind: `method`
 
@@ -3389,7 +3389,7 @@ Updates the shared scene/server settings and active backend before the next solv
 - `T:System.ArgumentOutOfRangeException`: Numeric input is nonfinite, outside the backend extent, or violates the active physical parameter range.
 
 <a id="member-010e752b1cce"></a>
-### PinJointSetAngularLimitLower
+### `PinJointSetAngularLimitLower(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -3417,7 +3417,7 @@ Updates the shared scene/server settings and active backend before the next solv
 - `T:System.ArgumentOutOfRangeException`: Numeric input is nonfinite, outside the backend extent, or violates the active physical parameter range.
 
 <a id="member-e21107c088e1"></a>
-### PinJointSetAngularLimitUpper
+### `PinJointSetAngularLimitUpper(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -3445,7 +3445,7 @@ Updates the shared scene/server settings and active backend before the next solv
 - `T:System.ArgumentOutOfRangeException`: Numeric input is nonfinite, outside the backend extent, or violates the active physical parameter range.
 
 <a id="member-8021374d5c1d"></a>
-### PinJointSetMotorEnabled
+### `PinJointSetMotorEnabled(Electron2D.RID, System.Boolean)`
 
 Kind: `method`
 
@@ -3472,7 +3472,7 @@ Updates the shared scene/server settings and active backend before the next solv
 - `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
 
 <a id="member-12cc0e6c3e54"></a>
-### PinJointSetMotorMaxTorque
+### `PinJointSetMotorMaxTorque(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -3500,7 +3500,7 @@ Updates the shared scene/server settings and active backend before the next solv
 - `T:System.ArgumentOutOfRangeException`: Numeric input is nonfinite, outside the backend extent, or violates the active physical parameter range.
 
 <a id="member-500d45ff80ac"></a>
-### PinJointSetMotorTargetVelocity
+### `PinJointSetMotorTargetVelocity(Electron2D.RID, System.Single)`
 
 Kind: `method`
 
@@ -3528,7 +3528,7 @@ Updates the shared scene/server settings and active backend before the next solv
 - `T:System.ArgumentOutOfRangeException`: Numeric input is nonfinite, outside the backend extent, or violates the active physical parameter range.
 
 <a id="member-7f56e219b850"></a>
-### RectangleShapeCreate
+### `RectangleShapeCreate()`
 
 Kind: `method`
 
@@ -3545,7 +3545,7 @@ Creates a caller-owned rectangle shape with its default geometry.
 A live rectangle-shape RID.
 
 <a id="member-c85bd18fa289"></a>
-### SegmentShapeCreate
+### `SegmentShapeCreate()`
 
 Kind: `method`
 
@@ -3562,7 +3562,7 @@ Creates a caller-owned segment shape with its default geometry.
 A live segment-shape RID.
 
 <a id="member-1b370b378ddd"></a>
-### SeparationRayShapeCreate
+### `SeparationRayShapeCreate()`
 
 Kind: `method`
 
@@ -3579,7 +3579,7 @@ Creates a caller-owned twenty-unit directed separation ray.
 A live separation-ray shape RID.
 
 <a id="member-fbf5468ed6fc"></a>
-### SetActive
+### `SetActive(System.Boolean)`
 
 Kind: `method`
 
@@ -3600,7 +3600,7 @@ The server starts enabled. This atomic policy can change on any thread and takes
 - `active`: True advances locally active worlds; false retains their solver state without simulation.
 
 <a id="member-70eb1ba7b610"></a>
-### ShapeGetData
+### `ShapeGetData(Electron2D.RID)`
 
 Kind: `method`
 
@@ -3621,7 +3621,7 @@ An independent caller-owned Shape resource.
 - `shape`: A live server shape RID.
 
 <a id="member-9e0a0c912c55"></a>
-### ShapeSetData
+### `ShapeSetData(Electron2D.RID, Electron2D.Shape)`
 
 Kind: `method`
 
@@ -3644,7 +3644,7 @@ Copies typed geometry into a server-owned shape RID.
 - `T:System.ObjectDisposedException`: The supplied resource is disposed.
 
 <a id="member-0540f017e5e3"></a>
-### SpaceCreate
+### `SpaceCreate()`
 
 Kind: `method`
 
@@ -3661,7 +3661,7 @@ Creates an inactive physics space independent of any scene tree.
 A caller-owned space RID; activate it with SpaceSetActive before advancing simulation.
 
 <a id="member-7c8cc0b4a0be"></a>
-### SpaceGetDirectState
+### `SpaceGetDirectState(Electron2D.RID)`
 
 Kind: `method`
 
@@ -3686,7 +3686,7 @@ The cached query view, or a fresh view if a caller disposed the previous one.
 - `T:System.ArgumentException`: The RID does not identify a live physics space.
 
 <a id="member-f4c576166dd9"></a>
-### SpaceIsActive
+### `SpaceIsActive(Electron2D.RID)`
 
 Kind: `method`
 
@@ -3712,7 +3712,7 @@ The local flag, independent of the process-wide suspension policy.
 - `T:System.InvalidOperationException`: The space is off-owner or currently solving.
 
 <a id="member-b1a3c346a5a1"></a>
-### SpaceSetActive
+### `SpaceSetActive(Electron2D.RID, System.Boolean)`
 
 Kind: `method`
 
@@ -3739,7 +3739,7 @@ SpaceCreate starts inactive; the SceneTree activates its own world. Local policy
 - `T:System.InvalidOperationException`: The space is off-owner or currently solving.
 
 <a id="member-e4a4489a4a05"></a>
-### SpaceStep
+### `SpaceStep(Electron2D.RID, System.Double)`
 
 Kind: `method`
 
@@ -3762,7 +3762,7 @@ Advances one explicitly created space by a finite nonnegative fixed delta.
 - `T:System.InvalidOperationException`: The caller is off the space owner thread or the world is stepping.
 
 <a id="member-c5ac6d877dd5"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 
@@ -3771,7 +3771,7 @@ protected override System.Void ValidateDisposal()
 ```
 
 <a id="member-5e8630bd3268"></a>
-### Instance
+### `Instance`
 
 Kind: `property`
 

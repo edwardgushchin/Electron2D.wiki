@@ -44,7 +44,7 @@ The second anchor is sampled along local Y at Length when connected. The spring 
 ## Member Details
 
 <a id="member-1bed7bfe5d5f"></a>
-### .ctor
+### `DampedSpringJoint()`
 
 Kind: `constructor`
 
@@ -57,7 +57,7 @@ public DampedSpringJoint()
 Creates a detached 50-unit spring with stiffness 20 and damping 1.
 
 <a id="member-507ee8bd72f2"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -66,7 +66,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-4cb36248e718"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -75,7 +75,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-5e1f1784482b"></a>
-### Damping
+### `Damping`
 
 Kind: `property`
 
@@ -97,7 +97,7 @@ One by default. Zero leaves axial velocity undamped; tangential motion is not di
 - `T:System.InvalidOperationException`: Attached access is off-owner, or a write occurs during a solver step.
 
 <a id="member-3f094705ac7c"></a>
-### Length
+### `Length`
 
 Kind: `property`
 
@@ -123,7 +123,7 @@ A change rebuilds the connection before the next nonzero fixed step. This value 
 - `T:System.InvalidOperationException`: Attached access is off-owner, or a write occurs during a solver step.
 
 <a id="member-04f3c76af915"></a>
-### RestLength
+### `RestLength`
 
 Kind: `property`
 
@@ -149,7 +149,7 @@ Zero by default, which uses the magnitude of Length; otherwise a positive scene-
 - `T:System.InvalidOperationException`: Attached access is off-owner, or a write occurs during a solver step.
 
 <a id="member-8c79a6d60ed8"></a>
-### Stiffness
+### `Stiffness`
 
 Kind: `property`
 

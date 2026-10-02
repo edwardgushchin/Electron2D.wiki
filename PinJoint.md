@@ -46,7 +46,7 @@ The relative angle starts at zero when the joint attaches. A finite motor torque
 ## Member Details
 
 <a id="member-befd6a18679e"></a>
-### .ctor
+### `PinJoint()`
 
 Kind: `constructor`
 
@@ -59,7 +59,7 @@ public PinJoint()
 Creates a detached pin joint with no active limit or motor.
 
 <a id="member-42349597df6d"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -68,7 +68,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-f65cec7c64fd"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -77,7 +77,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-cbda9fc06e16"></a>
-### AngularLimitEnabled
+### `AngularLimitEnabled`
 
 Kind: `property`
 
@@ -98,7 +98,7 @@ False by default; enabled limits are measured from the attachment angle.
 - `T:System.ArgumentOutOfRangeException`: Stored limits are not ordered within ±0.99π radians when enabling.
 
 <a id="member-b6cb5b77ba2e"></a>
-### AngularLimitLower
+### `AngularLimitLower`
 
 Kind: `property`
 
@@ -119,7 +119,7 @@ Zero by default. Enabled limits must be ordered and within ±0.99π radians.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite or makes enabled limits invalid.
 
 <a id="member-03e403a2bff7"></a>
-### AngularLimitUpper
+### `AngularLimitUpper`
 
 Kind: `property`
 
@@ -140,7 +140,7 @@ Zero by default. Enabled limits must be ordered and within ±0.99π radians.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite or makes enabled limits invalid.
 
 <a id="member-be3331a1d543"></a>
-### MotorEnabled
+### `MotorEnabled`
 
 Kind: `property`
 
@@ -161,7 +161,7 @@ A nonzero Electron2D.PinJoint.MotorMaxTorque is required for motor response.
 False by default.
 
 <a id="member-bd4d61a68a06"></a>
-### MotorMaxTorque
+### `MotorMaxTorque`
 
 Kind: `property`
 
@@ -182,7 +182,7 @@ Ten newton-meters by default. Increase it for heavier or larger bodies.
 - `T:System.ArgumentOutOfRangeException`: The value is negative or nonfinite.
 
 <a id="member-09e4da904a4e"></a>
-### MotorTargetVelocity
+### `MotorTargetVelocity`
 
 Kind: `property`
 

@@ -100,7 +100,7 @@ Ordinary arithmetic preserves IEEE 754 NaN and infinity values. The zero-initial
 ## Member Details
 
 <a id="member-2dc3d0f8a11d"></a>
-### .ctor
+### `Vector4(Electron2D.Vector4i)`
 
 Kind: `constructor`
 
@@ -121,7 +121,7 @@ Large integer components can lose low-order precision during conversion.
 - `value`: The integer vector to convert.
 
 <a id="member-9b73dd5576ff"></a>
-### .ctor
+### `Vector4(System.Single, System.Single, System.Single, System.Single)`
 
 Kind: `constructor`
 
@@ -141,7 +141,7 @@ Initializes a vector from four components.
 - `w`: The W component.
 
 <a id="member-b109f1fef503"></a>
-### W
+### `W`
 
 Kind: `field`
 
@@ -154,7 +154,7 @@ public System.Single W
 Gets or sets the W component.
 
 <a id="member-27860c99a14b"></a>
-### X
+### `X`
 
 Kind: `field`
 
@@ -167,7 +167,7 @@ public System.Single X
 Gets or sets the X component.
 
 <a id="member-bd984055424d"></a>
-### Y
+### `Y`
 
 Kind: `field`
 
@@ -180,7 +180,7 @@ public System.Single Y
 Gets or sets the Y component.
 
 <a id="member-1a201c3eaa0f"></a>
-### Z
+### `Z`
 
 Kind: `field`
 
@@ -193,7 +193,7 @@ public System.Single Z
 Gets or sets the Z component.
 
 <a id="member-834d910cfe37"></a>
-### Item
+### `Item(System.Int32)`
 
 Kind: `indexer`
 
@@ -218,7 +218,7 @@ The selected component.
 - `T:System.ArgumentOutOfRangeException`: index is outside zero through three.
 
 <a id="member-61b76dd5761d"></a>
-### Abs
+### `Abs()`
 
 Kind: `method`
 
@@ -235,7 +235,7 @@ Returns the componentwise absolute value.
 A vector with nonnegative components, except that NaN remains NaN.
 
 <a id="member-d78df36d54f9"></a>
-### Ceil
+### `Ceil()`
 
 Kind: `method`
 
@@ -252,7 +252,7 @@ Rounds every component upward toward positive infinity.
 The componentwise ceiling.
 
 <a id="member-1630cb3a716b"></a>
-### Clamp
+### `Clamp(Electron2D.Vector4, Electron2D.Vector4)`
 
 Kind: `method`
 
@@ -278,7 +278,7 @@ The clamped vector.
 - `T:System.ArgumentException`: A lower bound is greater than its corresponding upper bound.
 
 <a id="member-e012ccf433f7"></a>
-### Clamp
+### `Clamp(System.Single, System.Single)`
 
 Kind: `method`
 
@@ -304,7 +304,7 @@ The clamped vector.
 - `T:System.ArgumentException`: min is greater than max.
 
 <a id="member-e66461c6a056"></a>
-### CubicInterpolate
+### `CubicInterpolate(Electron2D.Vector4, Electron2D.Vector4, Electron2D.Vector4, System.Single)`
 
 Kind: `method`
 
@@ -328,7 +328,7 @@ The interpolated vector.
 - `weight`: The interpolation weight; values outside zero through one extrapolate.
 
 <a id="member-58c606558bed"></a>
-### CubicInterpolateInTime
+### `CubicInterpolateInTime(Electron2D.Vector4, Electron2D.Vector4, Electron2D.Vector4, System.Single, System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -355,7 +355,7 @@ The time-aware interpolated vector.
 - `postBTime`: The time assigned to postB.
 
 <a id="member-046738943d41"></a>
-### Deconstruct
+### `Deconstruct(ref System.Single, ref System.Single, ref System.Single, ref System.Single)`
 
 Kind: `method`
 
@@ -364,7 +364,7 @@ public System.Void Deconstruct(out System.Single x, out System.Single y, out Sys
 ```
 
 <a id="member-9fa8c1e91503"></a>
-### DirectionTo
+### `DirectionTo(Electron2D.Vector4)`
 
 Kind: `method`
 
@@ -385,7 +385,7 @@ The normalized difference, or Electron2D.Vector4.Zero when the difference is zer
 - `to`: The destination point.
 
 <a id="member-055ca85a814e"></a>
-### DistanceSquaredTo
+### `DistanceSquaredTo(Electron2D.Vector4)`
 
 Kind: `method`
 
@@ -406,7 +406,7 @@ The squared distance.
 - `to`: The destination point.
 
 <a id="member-1429478b8b80"></a>
-### DistanceTo
+### `DistanceTo(Electron2D.Vector4)`
 
 Kind: `method`
 
@@ -427,7 +427,7 @@ The distance.
 - `to`: The destination point.
 
 <a id="member-4e2bf3771a2a"></a>
-### Dot
+### `Dot(Electron2D.Vector4)`
 
 Kind: `method`
 
@@ -448,7 +448,7 @@ The sum of the four component products.
 - `with`: The other vector.
 
 <a id="member-d61733c2b400"></a>
-### Equals
+### `Equals(Electron2D.Vector4)`
 
 Kind: `method`
 
@@ -462,14 +462,14 @@ Tests every component for exact equality.
 
 #### Returns
 
-when all corresponding components are equal.
+true when all corresponding components are equal.
 
 #### Parameters
 
 - `other`: The vector to compare.
 
 <a id="member-04d54fca9c9b"></a>
-### Equals
+### `Equals(System.Object)`
 
 Kind: `method`
 
@@ -483,14 +483,14 @@ Tests whether another object is an exactly equal vector.
 
 #### Returns
 
-when obj is a vector with equal components.
+true when obj is a vector with equal components.
 
 #### Parameters
 
 - `obj`: The object to compare.
 
 <a id="member-ae2ba5f7cd14"></a>
-### Floor
+### `Floor()`
 
 Kind: `method`
 
@@ -507,7 +507,7 @@ Rounds every component downward toward negative infinity.
 The componentwise floor.
 
 <a id="member-582ec4c980cd"></a>
-### GetHashCode
+### `GetHashCode()`
 
 Kind: `method`
 
@@ -524,7 +524,7 @@ Returns a hash code based on all components.
 The component hash code.
 
 <a id="member-130aaf44c901"></a>
-### Inverse
+### `Inverse()`
 
 Kind: `method`
 
@@ -541,7 +541,7 @@ Returns the componentwise reciprocal.
 `(1 / X, 1 / Y, 1 / Z, 1 / W)`, including IEEE 754 zero-division behavior.
 
 <a id="member-c58f26ebbb8d"></a>
-### IsEqualApprox
+### `IsEqualApprox(Electron2D.Vector4)`
 
 Kind: `method`
 
@@ -555,14 +555,14 @@ Tests every component for scale-aware approximate equality.
 
 #### Returns
 
-when all corresponding components are approximately equal.
+true when all corresponding components are approximately equal.
 
 #### Parameters
 
 - `other`: The vector to compare.
 
 <a id="member-d4e0886e6087"></a>
-### IsFinite
+### `IsFinite()`
 
 Kind: `method`
 
@@ -576,10 +576,10 @@ Tests whether every component is finite.
 
 #### Returns
 
-when no component is NaN or infinity.
+true when no component is NaN or infinity.
 
 <a id="member-cbbde986c6ca"></a>
-### IsNormalized
+### `IsNormalized()`
 
 Kind: `method`
 
@@ -593,10 +593,10 @@ Tests whether the squared length is approximately one.
 
 #### Returns
 
-when the vector is approximately unit length.
+true when the vector is approximately unit length.
 
 <a id="member-5d7a70091ce3"></a>
-### IsZeroApprox
+### `IsZeroApprox()`
 
 Kind: `method`
 
@@ -610,10 +610,10 @@ Tests whether every component is approximately zero.
 
 #### Returns
 
-when every component is within the zero tolerance.
+true when every component is within the zero tolerance.
 
 <a id="member-3d739f42e64a"></a>
-### Length
+### `Length()`
 
 Kind: `method`
 
@@ -630,7 +630,7 @@ Returns the Euclidean length.
 The square root of Electron2D.Vector4.LengthSquared.
 
 <a id="member-ca939fe0400d"></a>
-### LengthSquared
+### `LengthSquared()`
 
 Kind: `method`
 
@@ -647,7 +647,7 @@ Returns the squared Euclidean length.
 The sum of the four squared components.
 
 <a id="member-9ccea3c3bffd"></a>
-### Lerp
+### `Lerp(Electron2D.Vector4, System.Single)`
 
 Kind: `method`
 
@@ -669,7 +669,7 @@ The componentwise linear interpolation.
 - `weight`: The interpolation weight.
 
 <a id="member-d5ab6457a1b9"></a>
-### Max
+### `Max(Electron2D.Vector4)`
 
 Kind: `method`
 
@@ -690,7 +690,7 @@ The componentwise maximum.
 - `with`: The other vector.
 
 <a id="member-0e886f46b1a7"></a>
-### Max
+### `Max(System.Single)`
 
 Kind: `method`
 
@@ -711,7 +711,7 @@ The componentwise maximum.
 - `with`: The scalar compared with every component.
 
 <a id="member-83aca68a3c73"></a>
-### MaxAxisIndex
+### `MaxAxisIndex()`
 
 Kind: `method`
 
@@ -728,7 +728,7 @@ Returns the axis containing the greatest component.
 Electron2D.Vector4.Axis.X when all components are equal; otherwise the first greatest axis.
 
 <a id="member-e2c908c07175"></a>
-### Min
+### `Min(Electron2D.Vector4)`
 
 Kind: `method`
 
@@ -749,7 +749,7 @@ The componentwise minimum.
 - `with`: The other vector.
 
 <a id="member-c99783b60537"></a>
-### Min
+### `Min(System.Single)`
 
 Kind: `method`
 
@@ -770,7 +770,7 @@ The componentwise minimum.
 - `with`: The scalar compared with every component.
 
 <a id="member-55c573fbfc07"></a>
-### MinAxisIndex
+### `MinAxisIndex()`
 
 Kind: `method`
 
@@ -787,7 +787,7 @@ Returns the axis containing the least component.
 Electron2D.Vector4.Axis.W when all components are equal; otherwise the last least axis.
 
 <a id="member-66f3e3e536bd"></a>
-### Normalized
+### `Normalized()`
 
 Kind: `method`
 
@@ -804,7 +804,7 @@ Returns this vector scaled to unit length.
 A normalized vector, or Electron2D.Vector4.Zero when the input is zero or non-finite.
 
 <a id="member-d50375933467"></a>
-### PosMod
+### `PosMod(Electron2D.Vector4)`
 
 Kind: `method`
 
@@ -825,7 +825,7 @@ The componentwise canonical remainders using each divisor's sign.
 - `mod`: The component divisors.
 
 <a id="member-ac114714e558"></a>
-### PosMod
+### `PosMod(System.Single)`
 
 Kind: `method`
 
@@ -846,7 +846,7 @@ The componentwise canonical remainder using the divisor's sign.
 - `mod`: The scalar divisor.
 
 <a id="member-b1362ea17d4f"></a>
-### Round
+### `Round()`
 
 Kind: `method`
 
@@ -863,7 +863,7 @@ Rounds every component to the nearest integer using midpoint-to-even behavior.
 The componentwise rounded vector.
 
 <a id="member-df7da20e81a2"></a>
-### Sign
+### `Sign()`
 
 Kind: `method`
 
@@ -884,7 +884,7 @@ Components containing negative one, zero, or positive one.
 - `T:System.ArithmeticException`: A component is NaN.
 
 <a id="member-28eec0763a8a"></a>
-### Snapped
+### `Snapped(Electron2D.Vector4)`
 
 Kind: `method`
 
@@ -905,7 +905,7 @@ The snapped vector.
 - `step`: The componentwise step. A zero component leaves the corresponding value unchanged.
 
 <a id="member-7680f5fdce91"></a>
-### Snapped
+### `Snapped(System.Single)`
 
 Kind: `method`
 
@@ -926,7 +926,7 @@ The snapped vector.
 - `step`: The scalar step. Zero leaves every value unchanged.
 
 <a id="member-913098ccad78"></a>
-### ToString
+### `ToString()`
 
 Kind: `method`
 
@@ -943,7 +943,7 @@ Formats every component using invariant culture.
 A parenthesized component tuple.
 
 <a id="member-5ec6efaaa65c"></a>
-### ToString
+### `ToString(System.String)`
 
 Kind: `method`
 
@@ -961,14 +961,14 @@ A parenthesized component tuple.
 
 #### Parameters
 
-- `format`: A standard or custom numeric format, or for the default.
+- `format`: A standard or custom numeric format, or null for the default.
 
 #### Exceptions
 
 - `T:System.FormatException`: format is invalid.
 
 <a id="member-02548963a95c"></a>
-### op_Addition
+### `op_Addition(Electron2D.Vector4, Electron2D.Vector4)`
 
 Kind: `operator`
 
@@ -990,7 +990,7 @@ The componentwise sum.
 - `right`: The second vector.
 
 <a id="member-faa839cbccca"></a>
-### op_Division
+### `op_Division(Electron2D.Vector4, Electron2D.Vector4)`
 
 Kind: `operator`
 
@@ -1012,7 +1012,7 @@ The IEEE 754 componentwise quotient.
 - `right`: The component divisors.
 
 <a id="member-339397978f48"></a>
-### op_Division
+### `op_Division(Electron2D.Vector4, System.Single)`
 
 Kind: `operator`
 
@@ -1034,7 +1034,7 @@ The IEEE 754 componentwise quotient.
 - `divisor`: The scalar divisor.
 
 <a id="member-7776958f9c23"></a>
-### op_Equality
+### `op_Equality(Electron2D.Vector4, Electron2D.Vector4)`
 
 Kind: `operator`
 
@@ -1048,7 +1048,7 @@ Tests every component for exact equality.
 
 #### Returns
 
-when all corresponding components are equal.
+true when all corresponding components are equal.
 
 #### Parameters
 
@@ -1056,7 +1056,7 @@ when all corresponding components are equal.
 - `right`: The second vector.
 
 <a id="member-f7b99e675a45"></a>
-### op_GreaterThan
+### `op_GreaterThan(Electron2D.Vector4, Electron2D.Vector4)`
 
 Kind: `operator`
 
@@ -1070,7 +1070,7 @@ Compares vectors lexicographically by X, Y, Z, then W.
 
 #### Returns
 
-when left sorts after right.
+true when left sorts after right.
 
 #### Parameters
 
@@ -1078,7 +1078,7 @@ when left sorts after right.
 - `right`: The second vector.
 
 <a id="member-3dbd6745e4dc"></a>
-### op_GreaterThanOrEqual
+### `op_GreaterThanOrEqual(Electron2D.Vector4, Electron2D.Vector4)`
 
 Kind: `operator`
 
@@ -1092,7 +1092,7 @@ Compares vectors lexicographically by X, Y, Z, then W.
 
 #### Returns
 
-when left does not sort before right.
+true when left does not sort before right.
 
 #### Parameters
 
@@ -1100,7 +1100,7 @@ when left does not sort before right.
 - `right`: The second vector.
 
 <a id="member-a0da357fee46"></a>
-### op_Inequality
+### `op_Inequality(Electron2D.Vector4, Electron2D.Vector4)`
 
 Kind: `operator`
 
@@ -1114,7 +1114,7 @@ Tests whether any component differs.
 
 #### Returns
 
-when a corresponding component differs.
+true when a corresponding component differs.
 
 #### Parameters
 
@@ -1122,7 +1122,7 @@ when a corresponding component differs.
 - `right`: The second vector.
 
 <a id="member-87d9129fcc8c"></a>
-### op_LessThan
+### `op_LessThan(Electron2D.Vector4, Electron2D.Vector4)`
 
 Kind: `operator`
 
@@ -1136,7 +1136,7 @@ Compares vectors lexicographically by X, Y, Z, then W.
 
 #### Returns
 
-when left sorts before right.
+true when left sorts before right.
 
 #### Parameters
 
@@ -1144,7 +1144,7 @@ when left sorts before right.
 - `right`: The second vector.
 
 <a id="member-794666aa0b78"></a>
-### op_LessThanOrEqual
+### `op_LessThanOrEqual(Electron2D.Vector4, Electron2D.Vector4)`
 
 Kind: `operator`
 
@@ -1158,7 +1158,7 @@ Compares vectors lexicographically by X, Y, Z, then W.
 
 #### Returns
 
-when left does not sort after right.
+true when left does not sort after right.
 
 #### Parameters
 
@@ -1166,7 +1166,7 @@ when left does not sort after right.
 - `right`: The second vector.
 
 <a id="member-4cceeeef901f"></a>
-### op_Modulus
+### `op_Modulus(Electron2D.Vector4, Electron2D.Vector4)`
 
 Kind: `operator`
 
@@ -1188,7 +1188,7 @@ The componentwise remainder.
 - `right`: The component divisors.
 
 <a id="member-8eefef0df704"></a>
-### op_Modulus
+### `op_Modulus(Electron2D.Vector4, System.Single)`
 
 Kind: `operator`
 
@@ -1210,7 +1210,7 @@ The componentwise remainder.
 - `divisor`: The scalar divisor.
 
 <a id="member-43d9b4a432ba"></a>
-### op_Multiply
+### `op_Multiply(Electron2D.Vector4, Electron2D.Vector4)`
 
 Kind: `operator`
 
@@ -1232,7 +1232,7 @@ The componentwise product.
 - `right`: The second vector.
 
 <a id="member-14e47bcdff7e"></a>
-### op_Multiply
+### `op_Multiply(Electron2D.Vector4, System.Single)`
 
 Kind: `operator`
 
@@ -1254,7 +1254,7 @@ The componentwise product.
 - `scalar`: The scalar multiplier.
 
 <a id="member-728a0e3a91d7"></a>
-### op_Multiply
+### `op_Multiply(System.Single, Electron2D.Vector4)`
 
 Kind: `operator`
 
@@ -1276,7 +1276,7 @@ The componentwise product.
 - `vector`: The vector.
 
 <a id="member-189ba2acac2f"></a>
-### op_Subtraction
+### `op_Subtraction(Electron2D.Vector4, Electron2D.Vector4)`
 
 Kind: `operator`
 
@@ -1298,7 +1298,7 @@ The componentwise difference.
 - `right`: The subtrahend.
 
 <a id="member-18c2a1d9ee48"></a>
-### op_UnaryNegation
+### `op_UnaryNegation(Electron2D.Vector4)`
 
 Kind: `operator`
 
@@ -1319,7 +1319,7 @@ The componentwise negation.
 - `value`: The vector to negate.
 
 <a id="member-19555a47dbdf"></a>
-### op_UnaryPlus
+### `op_UnaryPlus(Electron2D.Vector4)`
 
 Kind: `operator`
 
@@ -1340,7 +1340,7 @@ value.
 - `value`: The vector.
 
 <a id="member-40fcb89b0490"></a>
-### Inf
+### `Inf`
 
 Kind: `property`
 
@@ -1357,7 +1357,7 @@ Gets the vector whose components are all positive infinity.
 `(+Infinity, +Infinity, +Infinity, +Infinity)`.
 
 <a id="member-66fe4a0aaded"></a>
-### One
+### `One`
 
 Kind: `property`
 
@@ -1374,7 +1374,7 @@ Gets the vector whose components are all one.
 `(1, 1, 1, 1)`.
 
 <a id="member-c21761f6b8b4"></a>
-### Zero
+### `Zero`
 
 Kind: `property`
 

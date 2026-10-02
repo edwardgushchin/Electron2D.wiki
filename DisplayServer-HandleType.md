@@ -38,7 +38,7 @@ public enum Electron2D.DisplayServer.HandleType
 ## Member Details
 
 <a id="member-c576c9ad188c"></a>
-### DisplayHandle
+### `DisplayHandle`
 
 Kind: `enumValue`
 
@@ -51,7 +51,7 @@ public const Electron2D.DisplayServer.HandleType DisplayHandle = 0
 The X11 or Wayland display connection.
 
 <a id="member-854aac876545"></a>
-### EGLConfig
+### `EGLConfig`
 
 Kind: `enumValue`
 
@@ -64,7 +64,7 @@ public const Electron2D.DisplayServer.HandleType EGLConfig = 5
 The EGL configuration associated with the Linux compatibility renderer's context.
 
 <a id="member-854d2284c307"></a>
-### EGLDisplay
+### `EGLDisplay`
 
 Kind: `enumValue`
 
@@ -77,7 +77,7 @@ public const Electron2D.DisplayServer.HandleType EGLDisplay = 4
 The EGL display associated with the Linux compatibility renderer's context.
 
 <a id="member-dd85b90c5f8f"></a>
-### GLXFBConfig
+### `GLXFBConfig`
 
 Kind: `enumValue`
 
@@ -90,7 +90,7 @@ public const Electron2D.DisplayServer.HandleType GLXFBConfig = 7
 The framebuffer configuration associated with the X11 compatibility renderer's GLX context.
 
 <a id="member-5f874e587ec4"></a>
-### GLXVisualID
+### `GLXVisualID`
 
 Kind: `enumValue`
 
@@ -103,7 +103,7 @@ public const Electron2D.DisplayServer.HandleType GLXVisualID = 6
 The visual ID associated with the X11 compatibility renderer's GLX context.
 
 <a id="member-c7fa8a928062"></a>
-### OpenGLContext
+### `OpenGLContext`
 
 Kind: `enumValue`
 
@@ -116,7 +116,7 @@ public const Electron2D.DisplayServer.HandleType OpenGLContext = 3
 The compatibility renderer's GL context on Linux Wayland or X11.
 
 <a id="member-7be220debcd0"></a>
-### WindowHandle
+### `WindowHandle`
 
 Kind: `enumValue`
 

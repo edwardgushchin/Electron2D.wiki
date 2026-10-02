@@ -104,7 +104,7 @@ Instances own their stream until Electron2D.FileAccess.Close or disposal. Indivi
 ## Member Details
 
 <a id="member-8775f0c3ddd6"></a>
-### Close
+### `Close()`
 
 Kind: `method`
 
@@ -128,7 +128,7 @@ The method is idempotent. Owned buffers and key material are released even when 
 - `T:System.ObjectDisposedException`: The instance is already disposed.
 
 <a id="member-5b8808ade964"></a>
-### CreateTemp
+### `CreateTemp(Electron2D.FileAccessModeFlags, System.String, System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -153,13 +153,13 @@ An open temporary file owner.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: prefix or extension is .
+- `T:System.ArgumentNullException`: prefix or extension is null.
 - `T:System.ArgumentException`: A filename part is invalid or the mode is invalid.
 - `T:System.IO.IOException`: A temporary file cannot be created.
 - `T:System.UnauthorizedAccessException`: The caller lacks access to the temporary directory.
 
 <a id="member-5cc5c4f0a903"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -168,7 +168,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-7ab7c74840f6"></a>
-### FileExists
+### `FileExists(System.String)`
 
 Kind: `method`
 
@@ -182,7 +182,7 @@ Determines whether a physical or directory-backed virtual file exists.
 
 #### Returns
 
-only when the resolved path identifies an existing file.
+true only when the resolved path identifies an existing file.
 
 #### Parameters
 
@@ -190,13 +190,13 @@ only when the resolved path identifies an existing file.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.UnauthorizedAccessException`: A virtual path escapes its configured root.
 - `T:System.NotSupportedException`: The path uses an unsupported virtual scheme.
 
 <a id="member-4914712c1122"></a>
-### Flush
+### `Flush()`
 
 Kind: `method`
 
@@ -219,7 +219,7 @@ Transformed data is encoded and atomically replaces the destination; ordinary st
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-bd11c0c616c8"></a>
-### GetAccessTime
+### `GetAccessTime(System.String)`
 
 Kind: `method`
 
@@ -241,14 +241,14 @@ Seconds since 1970-01-01 UTC.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.FileNotFoundException`: The file does not exist.
 - `T:System.UnauthorizedAccessException`: The caller lacks filesystem access or a virtual path escapes its root.
 - `T:System.NotSupportedException`: The path uses an unsupported virtual scheme.
 
 <a id="member-3e4fc01446e8"></a>
-### GetExtendedAttribute
+### `GetExtendedAttribute(System.String, System.String)`
 
 Kind: `method`
 
@@ -271,14 +271,14 @@ A new byte array containing the attribute value.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: An argument is .
+- `T:System.ArgumentNullException`: An argument is null.
 - `T:System.ArgumentException`: An argument is empty or the attribute name is invalid.
 - `T:System.IO.IOException`: The filesystem rejects the request.
 - `T:System.UnauthorizedAccessException`: The caller lacks filesystem access.
 - `T:System.PlatformNotSupportedException`: The platform has no implemented extended-attribute backend.
 
 <a id="member-0eaaf1a54c67"></a>
-### GetExtendedAttributeString
+### `GetExtendedAttributeString(System.String, System.String)`
 
 Kind: `method`
 
@@ -301,7 +301,7 @@ The decoded value.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: An argument is .
+- `T:System.ArgumentNullException`: An argument is null.
 - `T:System.ArgumentException`: An argument is empty or the attribute name is invalid.
 - `T:System.Text.DecoderFallbackException`: The value is not valid UTF-8.
 - `T:System.IO.IOException`: The filesystem rejects the request.
@@ -309,7 +309,7 @@ The decoded value.
 - `T:System.PlatformNotSupportedException`: The platform has no implemented extended-attribute backend.
 
 <a id="member-674d4f222b9f"></a>
-### GetExtendedAttributesList
+### `GetExtendedAttributesList(System.String)`
 
 Kind: `method`
 
@@ -331,14 +331,14 @@ An immutable snapshot in operating-system order.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.IOException`: The filesystem rejects the request.
 - `T:System.UnauthorizedAccessException`: The caller lacks filesystem access.
 - `T:System.PlatformNotSupportedException`: The platform has no implemented extended-attribute backend.
 
 <a id="member-6f35f22eb768"></a>
-### GetFileAsBytes
+### `GetFileAsBytes(System.String)`
 
 Kind: `method`
 
@@ -360,14 +360,14 @@ A new byte array containing the file.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.IOException`: The file cannot be read.
 - `T:System.UnauthorizedAccessException`: The caller lacks filesystem access or a virtual path escapes its root.
 - `T:System.NotSupportedException`: The path uses an unsupported virtual scheme.
 
 <a id="member-00c8046c5fb5"></a>
-### GetFileAsString
+### `GetFileAsString(System.String)`
 
 Kind: `method`
 
@@ -389,7 +389,7 @@ The decoded text.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.Text.DecoderFallbackException`: The file is not valid UTF-8.
 - `T:System.IO.IOException`: The file cannot be read.
@@ -397,7 +397,7 @@ The decoded text.
 - `T:System.NotSupportedException`: The path uses an unsupported virtual scheme.
 
 <a id="member-6d32235e372a"></a>
-### GetMD5
+### `GetMD5(System.String)`
 
 Kind: `method`
 
@@ -423,14 +423,14 @@ A lowercase hexadecimal digest.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.IOException`: The file cannot be read.
 - `T:System.UnauthorizedAccessException`: The caller lacks filesystem access or a virtual path escapes its root.
 - `T:System.NotSupportedException`: The path uses an unsupported virtual scheme.
 
 <a id="member-a369abad6ee8"></a>
-### GetModifiedTime
+### `GetModifiedTime(System.String)`
 
 Kind: `method`
 
@@ -452,14 +452,14 @@ Seconds since 1970-01-01 UTC.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.FileNotFoundException`: The file does not exist.
 - `T:System.UnauthorizedAccessException`: The caller lacks filesystem access or a virtual path escapes its root.
 - `T:System.NotSupportedException`: The path uses an unsupported virtual scheme.
 
 <a id="member-399fa73c64b2"></a>
-### GetSHA256
+### `GetSHA256(System.String)`
 
 Kind: `method`
 
@@ -481,14 +481,14 @@ A lowercase hexadecimal digest.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.IOException`: The file cannot be read.
 - `T:System.UnauthorizedAccessException`: The caller lacks filesystem access or a virtual path escapes its root.
 - `T:System.NotSupportedException`: The path uses an unsupported virtual scheme.
 
 <a id="member-22f654527bf9"></a>
-### GetSize
+### `GetSize(System.String)`
 
 Kind: `method`
 
@@ -510,14 +510,14 @@ The physical byte count.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.FileNotFoundException`: The file does not exist.
 - `T:System.UnauthorizedAccessException`: The caller lacks filesystem access or a virtual path escapes its root.
 - `T:System.NotSupportedException`: The path uses an unsupported virtual scheme.
 
 <a id="member-f9fb8496f458"></a>
-### GetUnixPermissions
+### `GetUnixPermissions(System.String)`
 
 Kind: `method`
 
@@ -539,7 +539,7 @@ The permission and special-mode bits.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.IOException`: The filesystem cannot read the mode.
 - `T:System.UnauthorizedAccessException`: The caller lacks filesystem access or a virtual path escapes its root.
@@ -547,7 +547,7 @@ The permission and special-mode bits.
 - `T:System.PlatformNotSupportedException`: The current platform does not expose Unix file modes.
 
 <a id="member-3d4bd8d794f9"></a>
-### IsHidden
+### `IsHidden(System.String)`
 
 Kind: `method`
 
@@ -561,7 +561,7 @@ Gets whether the filesystem marks a file as hidden.
 
 #### Returns
 
-when the hidden attribute is set.
+true when the hidden attribute is set.
 
 #### Parameters
 
@@ -569,7 +569,7 @@ when the hidden attribute is set.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.IOException`: The filesystem cannot read the attribute.
 - `T:System.UnauthorizedAccessException`: The caller lacks filesystem access or a virtual path escapes its root.
@@ -577,7 +577,7 @@ when the hidden attribute is set.
 - `T:System.PlatformNotSupportedException`: The current platform does not expose this file attribute.
 
 <a id="member-7bb8496fe1fa"></a>
-### IsReadOnly
+### `IsReadOnly(System.String)`
 
 Kind: `method`
 
@@ -591,7 +591,7 @@ Gets whether the filesystem marks a file as read-only.
 
 #### Returns
 
-when the read-only attribute is set.
+true when the read-only attribute is set.
 
 #### Parameters
 
@@ -599,7 +599,7 @@ when the read-only attribute is set.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.IOException`: The filesystem cannot read the attribute.
 - `T:System.UnauthorizedAccessException`: The caller lacks filesystem access or a virtual path escapes its root.
@@ -607,7 +607,7 @@ when the read-only attribute is set.
 - `T:System.PlatformNotSupportedException`: The current platform does not expose this file attribute.
 
 <a id="member-f10769f0907e"></a>
-### Open
+### `Open(System.String, Electron2D.FileAccessModeFlags)`
 
 Kind: `method`
 
@@ -630,14 +630,14 @@ A new owner of the opened file stream.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: The path is empty or mode is invalid.
 - `T:System.IO.IOException`: The file cannot be opened.
 - `T:System.UnauthorizedAccessException`: The caller lacks filesystem access.
 - `T:System.NotSupportedException`: The path uses an unsupported virtual scheme.
 
 <a id="member-efe23f0edc8b"></a>
-### OpenCompressed
+### `OpenCompressed(System.String, Electron2D.FileAccessModeFlags, Electron2D.FileCompressionMode)`
 
 Kind: `method`
 
@@ -665,7 +665,7 @@ A seekable view of the decoded bytes.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: The path is empty or the mode is invalid.
 - `T:System.ArgumentOutOfRangeException`: compressionMode is unknown.
 - `T:System.NotSupportedException`: The selected codec has no runtime provider.
@@ -674,7 +674,7 @@ A seekable view of the decoded bytes.
 - `T:System.UnauthorizedAccessException`: The caller lacks filesystem access.
 
 <a id="member-47346624af0a"></a>
-### OpenEncrypted
+### `OpenEncrypted(System.String, Electron2D.FileAccessModeFlags, System.ReadOnlySpan<System.Byte>)`
 
 Kind: `method`
 
@@ -702,7 +702,7 @@ A seekable view of authenticated plaintext bytes.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: key is not exactly 32 bytes or the mode is invalid.
 - `T:System.Security.Cryptography.CryptographicException`: Authentication fails.
 - `T:System.IO.InvalidDataException`: The encryption envelope is malformed or uses password mode.
@@ -711,7 +711,7 @@ A seekable view of authenticated plaintext bytes.
 - `T:System.PlatformNotSupportedException`: AES-GCM is unavailable.
 
 <a id="member-6744fcb237f1"></a>
-### OpenEncryptedWithPassword
+### `OpenEncryptedWithPassword(System.String, Electron2D.FileAccessModeFlags, System.String)`
 
 Kind: `method`
 
@@ -739,7 +739,7 @@ A seekable view of authenticated plaintext bytes.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path or password is .
+- `T:System.ArgumentNullException`: path or password is null.
 - `T:System.ArgumentException`: password is empty or the mode is invalid.
 - `T:System.Security.Cryptography.CryptographicException`: Authentication fails.
 - `T:System.IO.InvalidDataException`: The encryption envelope is malformed or uses raw-key mode.
@@ -748,7 +748,7 @@ A seekable view of authenticated plaintext bytes.
 - `T:System.PlatformNotSupportedException`: AES-GCM is unavailable.
 
 <a id="member-8584ca7cc51b"></a>
-### ReadAllText
+### `ReadAllText(System.Boolean)`
 
 Kind: `method`
 
@@ -776,7 +776,7 @@ The decoded complete contents.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-4758599bad8a"></a>
-### ReadByte
+### `ReadByte()`
 
 Kind: `method`
 
@@ -800,7 +800,7 @@ The next byte.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-11245430d4bf"></a>
-### ReadBytes
+### `ReadBytes(System.Int32)`
 
 Kind: `method`
 
@@ -832,7 +832,7 @@ A new array containing all available requested bytes.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-4031ac83d810"></a>
-### ReadCSVLine
+### `ReadCSVLine(System.Char)`
 
 Kind: `method`
 
@@ -862,7 +862,7 @@ The decoded fields; an empty array when called at end of file.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-547a70e12a78"></a>
-### ReadDouble
+### `ReadDouble()`
 
 Kind: `method`
 
@@ -886,7 +886,7 @@ The next double-precision value.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-98d77f62439d"></a>
-### ReadHalf
+### `ReadHalf()`
 
 Kind: `method`
 
@@ -910,7 +910,7 @@ The next half-precision value.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-428866a10733"></a>
-### ReadLine
+### `ReadLine()`
 
 Kind: `method`
 
@@ -934,7 +934,7 @@ The decoded line without its terminator; an empty string after end of file.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-c1551a6cb987"></a>
-### ReadPascalString
+### `ReadPascalString()`
 
 Kind: `method`
 
@@ -959,7 +959,7 @@ The decoded string whose byte count is stored as an unsigned 32-bit prefix.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-3b7db7444af6"></a>
-### ReadReal
+### `ReadReal()`
 
 Kind: `method`
 
@@ -983,7 +983,7 @@ The next binary32 value used by the engine's 2D numeric types.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-7f51dc66e391"></a>
-### ReadSingle
+### `ReadSingle()`
 
 Kind: `method`
 
@@ -1007,7 +1007,7 @@ The next single-precision value.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-4f5e82d21636"></a>
-### ReadUInt16
+### `ReadUInt16()`
 
 Kind: `method`
 
@@ -1031,7 +1031,7 @@ The next value using Electron2D.FileAccess.BigEndian byte order.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-35520e57068c"></a>
-### ReadUInt32
+### `ReadUInt32()`
 
 Kind: `method`
 
@@ -1055,7 +1055,7 @@ The next value using Electron2D.FileAccess.BigEndian byte order.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-e238c311d7e7"></a>
-### ReadUInt64
+### `ReadUInt64()`
 
 Kind: `method`
 
@@ -1079,7 +1079,7 @@ The next value using Electron2D.FileAccess.BigEndian byte order.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-c201e64e94bb"></a>
-### RemoveExtendedAttribute
+### `RemoveExtendedAttribute(System.String, System.String)`
 
 Kind: `method`
 
@@ -1098,14 +1098,14 @@ Removes one extended attribute.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: An argument is .
+- `T:System.ArgumentNullException`: An argument is null.
 - `T:System.ArgumentException`: An argument is empty or the attribute name is invalid.
 - `T:System.IO.IOException`: The filesystem rejects the request.
 - `T:System.UnauthorizedAccessException`: The caller lacks filesystem access.
 - `T:System.PlatformNotSupportedException`: The platform has no implemented extended-attribute backend.
 
 <a id="member-aba139d0fbd3"></a>
-### Resize
+### `Resize(System.Int64)`
 
 Kind: `method`
 
@@ -1133,7 +1133,7 @@ Extending fills the new region with zero bytes. The current cursor is unchanged.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-6cbf2c53c07e"></a>
-### Seek
+### `Seek(System.Int64)`
 
 Kind: `method`
 
@@ -1157,7 +1157,7 @@ Moves the cursor to an absolute byte offset.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-985ae6288182"></a>
-### SeekEnd
+### `SeekEnd(System.Int64)`
 
 Kind: `method`
 
@@ -1180,7 +1180,7 @@ Moves the cursor relative to the end of the file.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-7215c90b9f3d"></a>
-### SetExtendedAttribute
+### `SetExtendedAttribute(System.String, System.String, System.ReadOnlySpan<System.Byte>)`
 
 Kind: `method`
 
@@ -1200,14 +1200,14 @@ Sets one extended attribute from bytes.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path or name is .
+- `T:System.ArgumentNullException`: path or name is null.
 - `T:System.ArgumentException`: An argument is empty or the attribute name is invalid.
 - `T:System.IO.IOException`: The filesystem rejects the request.
 - `T:System.UnauthorizedAccessException`: The caller lacks filesystem access.
 - `T:System.PlatformNotSupportedException`: The platform has no implemented extended-attribute backend.
 
 <a id="member-98ee1264dcc4"></a>
-### SetExtendedAttributeString
+### `SetExtendedAttributeString(System.String, System.String, System.String)`
 
 Kind: `method`
 
@@ -1227,7 +1227,7 @@ Sets one extended attribute from UTF-8 text.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: An argument is .
+- `T:System.ArgumentNullException`: An argument is null.
 - `T:System.ArgumentException`: An argument is empty or the attribute name is invalid.
 - `T:System.Text.EncoderFallbackException`: value contains invalid UTF-16.
 - `T:System.IO.IOException`: The filesystem rejects the request.
@@ -1235,7 +1235,7 @@ Sets one extended attribute from UTF-8 text.
 - `T:System.PlatformNotSupportedException`: The platform has no implemented extended-attribute backend.
 
 <a id="member-a622a3558cbf"></a>
-### SetHidden
+### `SetHidden(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -1254,7 +1254,7 @@ Changes a file's hidden attribute.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.IOException`: The filesystem cannot change the attribute.
 - `T:System.UnauthorizedAccessException`: The caller lacks filesystem access or a virtual path escapes its root.
@@ -1262,7 +1262,7 @@ Changes a file's hidden attribute.
 - `T:System.PlatformNotSupportedException`: The current platform does not expose this file attribute.
 
 <a id="member-54cc74c9bb75"></a>
-### SetReadOnly
+### `SetReadOnly(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -1281,7 +1281,7 @@ Changes a file's read-only attribute.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.IOException`: The filesystem cannot change the attribute.
 - `T:System.UnauthorizedAccessException`: The caller lacks filesystem access or a virtual path escapes its root.
@@ -1289,7 +1289,7 @@ Changes a file's read-only attribute.
 - `T:System.PlatformNotSupportedException`: The current platform does not expose this file attribute.
 
 <a id="member-522b2f741130"></a>
-### SetUnixPermissions
+### `SetUnixPermissions(System.String, Electron2D.UnixPermissionFlags)`
 
 Kind: `method`
 
@@ -1308,7 +1308,7 @@ Sets Unix mode bits for a file.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentOutOfRangeException`: permissions contains unknown bits.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.IOException`: The filesystem cannot change the mode.
@@ -1317,7 +1317,7 @@ Sets Unix mode bits for a file.
 - `T:System.PlatformNotSupportedException`: The current platform does not expose Unix file modes.
 
 <a id="member-2f496e2ba6a8"></a>
-### WriteByte
+### `WriteByte(System.Byte)`
 
 Kind: `method`
 
@@ -1340,7 +1340,7 @@ Writes one unsigned byte.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-5195f544c1b0"></a>
-### WriteBytes
+### `WriteBytes(System.ReadOnlySpan<System.Byte>)`
 
 Kind: `method`
 
@@ -1363,7 +1363,7 @@ Writes bytes at the current cursor.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-462c3379b62b"></a>
-### WriteCSVLine
+### `WriteCSVLine(System.Collections.Generic.IEnumerable<System.String>, System.Char)`
 
 Kind: `method`
 
@@ -1382,7 +1382,7 @@ Writes one CSV record followed by LF.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: values or one of its fields is .
+- `T:System.ArgumentNullException`: values or one of its fields is null.
 - `T:System.ArgumentException`: delimiter is CR, LF, or a double quote.
 - `T:System.Text.EncoderFallbackException`: A field contains invalid UTF-16.
 - `T:System.InvalidOperationException`: The file is closed or not writable.
@@ -1390,7 +1390,7 @@ Writes one CSV record followed by LF.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-e3ca18c514f0"></a>
-### WriteDouble
+### `WriteDouble(System.Double)`
 
 Kind: `method`
 
@@ -1413,7 +1413,7 @@ Writes an IEEE 754 binary64 value.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-a43f378b119b"></a>
-### WriteHalf
+### `WriteHalf(System.Half)`
 
 Kind: `method`
 
@@ -1436,7 +1436,7 @@ Writes an IEEE 754 binary16 value.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-98f7bc0e2e43"></a>
-### WriteLine
+### `WriteLine(System.String)`
 
 Kind: `method`
 
@@ -1454,14 +1454,14 @@ Writes UTF-8 text followed by LF.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: value is .
+- `T:System.ArgumentNullException`: value is null.
 - `T:System.Text.EncoderFallbackException`: The string contains invalid UTF-16.
 - `T:System.InvalidOperationException`: The file is closed or not writable.
 - `T:System.IO.IOException`: Writing fails.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-ffa27b4b0db0"></a>
-### WritePascalString
+### `WritePascalString(System.String)`
 
 Kind: `method`
 
@@ -1479,14 +1479,14 @@ Writes a UTF-8 string preceded by its unsigned 32-bit byte count.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: value is .
+- `T:System.ArgumentNullException`: value is null.
 - `T:System.Text.EncoderFallbackException`: The string contains invalid UTF-16.
 - `T:System.InvalidOperationException`: The file is closed or not writable.
 - `T:System.IO.IOException`: Writing fails.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-405046194b32"></a>
-### WriteReal
+### `WriteReal(System.Single)`
 
 Kind: `method`
 
@@ -1509,7 +1509,7 @@ Writes the engine real-number storage format.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-343ab8333711"></a>
-### WriteSingle
+### `WriteSingle(System.Single)`
 
 Kind: `method`
 
@@ -1532,7 +1532,7 @@ Writes an IEEE 754 binary32 value.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-f177a2fc1412"></a>
-### WriteString
+### `WriteString(System.String)`
 
 Kind: `method`
 
@@ -1550,14 +1550,14 @@ Writes UTF-8 text without a length prefix or terminator.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: value is .
+- `T:System.ArgumentNullException`: value is null.
 - `T:System.Text.EncoderFallbackException`: The string contains invalid UTF-16.
 - `T:System.InvalidOperationException`: The file is closed or not writable.
 - `T:System.IO.IOException`: Writing fails.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-807a3666bae1"></a>
-### WriteUInt16
+### `WriteUInt16(System.UInt16)`
 
 Kind: `method`
 
@@ -1580,7 +1580,7 @@ Writes one unsigned 16-bit integer.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-c31b10216aaa"></a>
-### WriteUInt32
+### `WriteUInt32(System.UInt32)`
 
 Kind: `method`
 
@@ -1603,7 +1603,7 @@ Writes one unsigned 32-bit integer.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-ffacb6fa57b7"></a>
-### WriteUInt64
+### `WriteUInt64(System.UInt64)`
 
 Kind: `method`
 
@@ -1626,7 +1626,7 @@ Writes one unsigned 64-bit integer.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-390b34ce6241"></a>
-### AbsolutePath
+### `AbsolutePath`
 
 Kind: `property`
 
@@ -1643,7 +1643,7 @@ Gets the normalized absolute operating-system path.
 The resolved path used for physical file operations.
 
 <a id="member-f70cfb695357"></a>
-### BigEndian
+### `BigEndian`
 
 Kind: `property`
 
@@ -1657,14 +1657,14 @@ Gets or sets whether multi-byte numeric values use big-endian byte order.
 
 #### Value
 
-for little-endian order by default.
+false for little-endian order by default.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-0ce65aa77726"></a>
-### EOFReached
+### `EOFReached`
 
 Kind: `property`
 
@@ -1678,7 +1678,7 @@ Gets whether a read has attempted to move beyond the end of the file.
 
 #### Value
 
-only after an incomplete read; a successful seek clears it.
+true only after an incomplete read; a successful seek clears it.
 
 #### Exceptions
 
@@ -1686,7 +1686,7 @@ only after an incomplete read; a successful seek clears it.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-30aefe19896c"></a>
-### Hidden
+### `Hidden`
 
 Kind: `property`
 
@@ -1711,7 +1711,7 @@ The current filesystem hidden-attribute state.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-86f0451cf24a"></a>
-### IsOpen
+### `IsOpen`
 
 Kind: `property`
 
@@ -1725,14 +1725,14 @@ Gets whether the owned stream is still open.
 
 #### Value
 
-until Electron2D.FileAccess.Close succeeds or releases the stream after a failure.
+true until Electron2D.FileAccess.Close succeeds or releases the stream after a failure.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-c76b09f696f8"></a>
-### Length
+### `Length`
 
 Kind: `property`
 
@@ -1755,7 +1755,7 @@ The number of bytes visible through this instance.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-1c171d5dde74"></a>
-### Path
+### `Path`
 
 Kind: `property`
 
@@ -1772,7 +1772,7 @@ Gets the path supplied when this file was opened.
 The original virtual or ordinary path.
 
 <a id="member-51790a37fb39"></a>
-### Position
+### `Position`
 
 Kind: `property`
 
@@ -1795,7 +1795,7 @@ A zero-based position from the beginning of the decoded file.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-d74d5dc32b8e"></a>
-### ReadOnly
+### `ReadOnly`
 
 Kind: `property`
 
@@ -1820,7 +1820,7 @@ The current filesystem read-only attribute state.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-95e56ea0bb17"></a>
-### UnixPermissions
+### `UnixPermissions`
 
 Kind: `property`
 

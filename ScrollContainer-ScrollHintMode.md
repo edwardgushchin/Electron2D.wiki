@@ -35,7 +35,7 @@ public enum Electron2D.ScrollContainer.ScrollHintMode
 ## Member Details
 
 <a id="member-4a481d219110"></a>
-### All
+### `All`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.ScrollContainer.ScrollHintMode All = 1
 Show hints on both eligible edges.
 
 <a id="member-8db23648320a"></a>
-### BottomAndRight
+### `BottomAndRight`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.ScrollContainer.ScrollHintMode BottomAndRight = 3
 Show only bottom and trailing-side hints.
 
 <a id="member-eb4dbb6923df"></a>
-### Disabled
+### `Disabled`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.ScrollContainer.ScrollHintMode Disabled = 0
 Show no hints.
 
 <a id="member-982d1cc0f823"></a>
-### TopAndLeft
+### `TopAndLeft`
 
 Kind: `enumValue`
 

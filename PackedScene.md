@@ -46,7 +46,7 @@ Runtime packing is typed and uses storage-enabled Electron2D.PropertyDescriptor 
 ## Member Details
 
 <a id="member-b4e75fc8ad9b"></a>
-### .ctor
+### `PackedScene()`
 
 Kind: `constructor`
 
@@ -59,7 +59,7 @@ public PackedScene()
 Initializes an empty packed scene.
 
 <a id="member-bf5a1a0ce47a"></a>
-### CanInstantiate
+### `CanInstantiate()`
 
 Kind: `method`
 
@@ -73,14 +73,14 @@ Gets whether this resource contains a scene that can be instantiated.
 
 #### Returns
 
-after a successful nonempty pack or state copy; otherwise .
+true after a successful nonempty pack or state copy; otherwise false.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The resource is disposing on another thread or has finished disposing.
 
 <a id="member-f0f9b19a757e"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -89,7 +89,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-94c022ebd743"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -98,7 +98,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-98ee43deef8e"></a>
-### GetState
+### `GetState()`
 
 Kind: `method`
 
@@ -123,7 +123,7 @@ A state object that observes later content and path transitions until either obj
 - `T:System.ObjectDisposedException`: The resource is disposing on another thread or has finished disposing.
 
 <a id="member-5b5e9ebbb1d6"></a>
-### Instantiate
+### `Instantiate(Electron2D.PackedSceneEditState)`
 
 Kind: `method`
 
@@ -156,7 +156,7 @@ The live, detached root node. It has not entered a Electron2D.SceneTree.
 - `T:System.Exception`: A factory, property setter, setup callback, notification, or cleanup operation fails.
 
 <a id="member-be6efc9bbb37"></a>
-### OnResetState
+### `OnResetState()`
 
 Kind: `method`
 
@@ -165,7 +165,7 @@ protected override System.Void OnResetState()
 ```
 
 <a id="member-d7ee0ac3adc0"></a>
-### OnResourcePathChanged
+### `OnResourcePathChanged(System.String)`
 
 Kind: `method`
 
@@ -174,7 +174,7 @@ protected override System.Void OnResourcePathChanged(System.String path)
 ```
 
 <a id="member-3be7cb3cf99c"></a>
-### Pack
+### `Pack(Electron2D.Node)`
 
 Kind: `method`
 
@@ -192,11 +192,11 @@ The root is always captured. A descendant branch is captured only when its first
 
 #### Parameters
 
-- `root`: The live root to capture. A argument is rejected without changing existing state.
+- `root`: The live root to capture. A null argument is rejected without changing existing state.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: root is .
+- `T:System.ArgumentNullException`: root is null.
 - `T:System.InvalidOperationException`: Capture is re-entered, the hierarchy changes, or a node factory is unsafe.
 - `T:System.NotSupportedException`: A stored property uses an unsupported typed representation.
 - `T:System.ObjectDisposedException`: This resource, a captured node, or a captured resource is disposing or disposed.

@@ -128,7 +128,7 @@ Open one server on the SDL main thread. Window and display calls are confined to
 ## Member Details
 
 <a id="member-1af927428cbc"></a>
-### InvalidScreen
+### `InvalidScreen`
 
 Kind: `constant`
 
@@ -141,7 +141,7 @@ public const System.Int32 InvalidScreen = -1
 Identifies a display that does not exist.
 
 <a id="member-0fccd794851f"></a>
-### InvalidWindowId
+### `InvalidWindowId`
 
 Kind: `constant`
 
@@ -154,7 +154,7 @@ public const System.Int32 InvalidWindowId = -1
 Identifies a window that does not exist.
 
 <a id="member-969b111c857e"></a>
-### MainWindowId
+### `MainWindowId`
 
 Kind: `constant`
 
@@ -167,7 +167,7 @@ public const System.Int32 MainWindowId = 0
 Identifies the main window.
 
 <a id="member-f37f2b98ab3a"></a>
-### ScreenOfMainWindow
+### `ScreenOfMainWindow`
 
 Kind: `constant`
 
@@ -180,7 +180,7 @@ public const System.Int32 ScreenOfMainWindow = -1
 Selects the display containing the main window.
 
 <a id="member-62241044d01c"></a>
-### ScreenPrimary
+### `ScreenPrimary`
 
 Kind: `constant`
 
@@ -193,7 +193,7 @@ public const System.Int32 ScreenPrimary = -2
 Selects the primary display.
 
 <a id="member-b97b6a90cb2f"></a>
-### ScreenWithKeyboardFocus
+### `ScreenWithKeyboardFocus`
 
 Kind: `constant`
 
@@ -206,7 +206,7 @@ public const System.Int32 ScreenWithKeyboardFocus = -3
 Selects the display containing the keyboard-focused window.
 
 <a id="member-08a334119717"></a>
-### ScreenWithMouseFocus
+### `ScreenWithMouseFocus`
 
 Kind: `constant`
 
@@ -219,7 +219,7 @@ public const System.Int32 ScreenWithMouseFocus = -4
 Selects the display containing the mouse pointer; on Wayland this is index zero.
 
 <a id="member-7833353ece31"></a>
-### CloseRequested
+### `CloseRequested`
 
 Kind: `event`
 
@@ -236,7 +236,7 @@ Occurs when the main window receives a close request.
 Delivery is synchronous in native queue order during Electron2D.DisplayServer.ProcessEvents or Electron2D.DisplayServer.ForceProcessAndDropEvents for the main window only. The server does not close automatically. A failing handler does not prevent later queued events from being delivered; the pump reports its failure afterward.
 
 <a id="member-08f5f6ae86c4"></a>
-### FilesDropped
+### `FilesDropped`
 
 Kind: `event`
 
@@ -253,7 +253,7 @@ Occurs when the operating system finishes dropping one or more files onto the ma
 Paths are copied from native event memory in arrival order. One completed drop produces one callback, even when it contains multiple files. The returned array belongs to the caller and remains valid after delivery.
 
 <a id="member-5560403ce214"></a>
-### QuitRequested
+### `QuitRequested`
 
 Kind: `event`
 
@@ -270,7 +270,7 @@ Occurs when the operating system requests that the application quit.
 Delivery is synchronous during Electron2D.DisplayServer.ProcessEvents. The server does not close automatically.
 
 <a id="member-fd505cd8b62d"></a>
-### SystemThemeChanged
+### `SystemThemeChanged`
 
 Kind: `event`
 
@@ -287,7 +287,7 @@ Occurs when the native system theme changes.
 Delivery is synchronous in native event order during Electron2D.DisplayServer.ProcessEvents. Query Electron2D.DisplayServer.IsDarkMode after delivery to read the current theme.
 
 <a id="member-caa6584bd132"></a>
-### TextEditing
+### `TextEditing`
 
 Kind: `event`
 
@@ -304,7 +304,7 @@ Occurs after the native input method updates its uncommitted composition.
 The text and Unicode-codepoint selection have already committed to Electron2D.DisplayServer.IMEGetText and Electron2D.DisplayServer.IMEGetSelection. Unknown negative native selection offsets become zero.
 
 <a id="member-e3eb2e3204e8"></a>
-### TextInput
+### `TextInput`
 
 Kind: `event`
 
@@ -321,7 +321,7 @@ Occurs when the platform commits text input, including text composed through an 
 Delivery is synchronous during Electron2D.DisplayServer.ProcessEvents; the input event retains no string state.
 
 <a id="member-1f720c599862"></a>
-### WindowDpiChanged
+### `WindowDpiChanged`
 
 Kind: `event`
 
@@ -338,7 +338,7 @@ Occurs when the main window's native display content scale changes.
 Delivery follows native event order during Electron2D.DisplayServer.ProcessEvents. The notification does not include a DPI value: native content scale may change when a window moves between displays, and it is not a measurement of physical dots per inch. A failing handler does not prevent later queued events from being delivered.
 
 <a id="member-8cd18cd186a5"></a>
-### WindowFocusChanged
+### `WindowFocusChanged`
 
 Kind: `event`
 
@@ -355,7 +355,7 @@ Occurs when the main window gains or loses keyboard focus.
 Delivery is synchronous for the main window during Electron2D.DisplayServer.ProcessEvents or Electron2D.DisplayServer.ForceProcessAndDropEvents. The window callback precedes the application notification. Losing focus releases tracked pressed input afterward, even when either callback fails; failures are reported after later queued events are delivered.
 
 <a id="member-5708c1fcfd5c"></a>
-### WindowMouseEntered
+### `WindowMouseEntered`
 
 Kind: `event`
 
@@ -372,7 +372,7 @@ Occurs when the pointer enters the main window.
 Only effective pointer transitions for the main window notify, in native queue order during Electron2D.DisplayServer.ProcessEvents or Electron2D.DisplayServer.ForceProcessAndDropEvents. A failing handler does not prevent later queued events from being delivered.
 
 <a id="member-c014a4c23344"></a>
-### WindowMouseExited
+### `WindowMouseExited`
 
 Kind: `event`
 
@@ -389,7 +389,7 @@ Occurs when the pointer leaves the main window.
 Only effective pointer transitions for the main window notify, in native queue order during Electron2D.DisplayServer.ProcessEvents or Electron2D.DisplayServer.ForceProcessAndDropEvents. A failing handler does not prevent later queued events from being delivered.
 
 <a id="member-808ede625e14"></a>
-### WindowRectChanged
+### `WindowRectChanged`
 
 Kind: `event`
 
@@ -406,7 +406,7 @@ Occurs when the main window's observed client rectangle changes.
 Receives the full rectangle in pixel coordinates on Wayland and platform-native window coordinates elsewhere, after the changed position or size has been committed and in native event order during Electron2D.DisplayServer.ProcessEvents. On Wayland, the position is conventionally zero because the compositor does not disclose a reliable global position. Unchanged rectangles and events from other windows do not notify. Delivery is confined to the opening thread; a failing handler does not prevent later queued events from being delivered.
 
 <a id="member-52e6b9bb22c5"></a>
-### ClipboardGet
+### `ClipboardGet()`
 
 Kind: `method`
 
@@ -432,7 +432,7 @@ The current text or an empty string when no text is available.
 - `T:System.InvalidOperationException`: The caller is not the opening thread.
 
 <a id="member-1b953d2753ca"></a>
-### ClipboardGetPrimary
+### `ClipboardGetPrimary()`
 
 Kind: `method`
 
@@ -458,7 +458,7 @@ The selected text, or an empty string when the backend has no primary selection.
 - `T:System.InvalidOperationException`: The caller is not the opening thread.
 
 <a id="member-3018e9e3b394"></a>
-### ClipboardHas
+### `ClipboardHas()`
 
 Kind: `method`
 
@@ -472,11 +472,11 @@ Gets whether the system clipboard currently contains nonempty text.
 
 #### Remarks
 
-Reads the clipboard on the opening thread. An unavailable text selection returns .
+Reads the clipboard on the opening thread. An unavailable text selection returns false.
 
 #### Returns
 
-when Electron2D.DisplayServer.ClipboardGet returns nonempty text.
+true when Electron2D.DisplayServer.ClipboardGet returns nonempty text.
 
 #### Exceptions
 
@@ -484,7 +484,7 @@ when Electron2D.DisplayServer.ClipboardGet returns nonempty text.
 - `T:System.InvalidOperationException`: The caller is not the opening thread.
 
 <a id="member-6eedb95da343"></a>
-### ClipboardSet
+### `ClipboardSet(System.String)`
 
 Kind: `method`
 
@@ -511,7 +511,7 @@ Requests replacement of the system clipboard on the opening thread. This does no
 - `T:System.InvalidOperationException`: The caller is not the opening thread or the native backend rejects the replacement.
 
 <a id="member-ce4950c3c5c8"></a>
-### ClipboardSetPrimary
+### `ClipboardSetPrimary(System.String)`
 
 Kind: `method`
 
@@ -538,7 +538,7 @@ Requests replacement of the separate primary selection on the opening thread. Th
 - `T:System.InvalidOperationException`: The caller is not the opening thread or the native backend rejects the selection.
 
 <a id="member-71071e71dbf2"></a>
-### CursorGetShape
+### `CursorGetShape()`
 
 Kind: `method`
 
@@ -555,7 +555,7 @@ Gets the last successfully selected standard pointer shape.
 The current server-owned shape.
 
 <a id="member-faa74c3c5419"></a>
-### CursorSetCustomImage
+### `CursorSetCustomImage(Electron2D.Resource, Electron2D.DisplayServer.CursorShape, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -573,7 +573,7 @@ Pixels are copied before this method returns; the resource remains caller-owned.
 
 #### Parameters
 
-- `image`: A live Image or readable Texture to copy into a native cursor, or to restore the system shape.
+- `image`: A live Image or readable Texture to copy into a native cursor, or null to restore the system shape.
 - `shape`: The pointer shape slot to customize.
 - `hotspot`: The active point relative to the image's upper-left corner, truncated to a pixel on native submission.
 
@@ -586,7 +586,7 @@ Pixels are copied before this method returns; the resource remains caller-owned.
 - `T:System.NotSupportedException`: The image requires an unavailable pixel conversion, including decompression.
 
 <a id="member-b12a3769e65d"></a>
-### CursorSetShape
+### `CursorSetShape(Electron2D.DisplayServer.CursorShape)`
 
 Kind: `method`
 
@@ -607,7 +607,7 @@ Selects a standard pointer shape from the native cursor theme.
 - `T:System.ArgumentOutOfRangeException`: shape is unknown.
 
 <a id="member-e27c898748e5"></a>
-### DialogShow
+### `DialogShow(System.String, System.String, System.Collections.Generic.IReadOnlyList<System.String>, System.Action<System.Int32>)`
 
 Kind: `method`
 
@@ -638,7 +638,7 @@ The native message box blocks the owner thread; the callback runs on that thread
 - `T:System.InvalidOperationException`: The native dialog could not be shown or the call is off the owner thread.
 
 <a id="member-2c43ebeba3e1"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -647,7 +647,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-f048784913e9"></a>
-### FileDialogShow
+### `FileDialogShow(System.String, System.String, System.String, System.Boolean, Electron2D.DisplayServer.FileDialogMode, System.Collections.Generic.IReadOnlyList<System.String>, System.Action<System.Boolean, System.Collections.Generic.IReadOnlyList<System.String>, System.Int32>, System.Int32)`
 
 Kind: `method`
 
@@ -656,7 +656,7 @@ public System.Void FileDialogShow(System.String title, System.String currentDire
 ```
 
 <a id="member-1c61474f8363"></a>
-### ForceProcessAndDropEvents
+### `ForceProcessAndDropEvents()`
 
 Kind: `method`
 
@@ -678,7 +678,7 @@ Tracked pressed state is released before draining the queue; window and quit cal
 - `T:System.AggregateException`: One or more delivered callbacks failed.
 
 <a id="member-d1e68b808130"></a>
-### GetKeyboardFocusScreen
+### `GetKeyboardFocusScreen()`
 
 Kind: `method`
 
@@ -699,7 +699,7 @@ Wayland does not expose a process-wide keyboard-focus window, so its result is a
 The main window's screen when it has focus on a backend with global focus information; otherwise the primary screen.
 
 <a id="member-5f2a11362c06"></a>
-### GetName
+### `GetName()`
 
 Kind: `method`
 
@@ -721,7 +721,7 @@ The active backend's public name, such as `Wayland` or `X11`.
 - `T:System.InvalidOperationException`: The caller is not the owner thread or the video driver is unavailable.
 
 <a id="member-fda4057d8a31"></a>
-### GetPrimaryScreen
+### `GetPrimaryScreen()`
 
 Kind: `method`
 
@@ -742,7 +742,7 @@ Wayland does not expose a primary display and uses index zero.
 The zero-based index or Electron2D.DisplayServer.InvalidScreen when no display matches.
 
 <a id="member-7310aa5bb49d"></a>
-### GetScreenCount
+### `GetScreenCount()`
 
 Kind: `method`
 
@@ -759,7 +759,7 @@ Gets the current number of connected displays.
 The display count, which may change after hotplug events.
 
 <a id="member-91226f62e6fb"></a>
-### GetScreenFromRect
+### `GetScreenFromRect(Electron2D.Rect2)`
 
 Kind: `method`
 
@@ -784,7 +784,7 @@ The zero-based index of the screen with the greatest whole-pixel overlap area, o
 - `rectangle`: Desktop rectangle in platform-native coordinates.
 
 <a id="member-6e03baacefc1"></a>
-### GetWindowAtScreenPosition
+### `GetWindowAtScreenPosition(Electron2D.Vector2i)`
 
 Kind: `method`
 
@@ -813,7 +813,7 @@ Electron2D.DisplayServer.MainWindowId when the point is inside the visible main 
 - `T:System.NotSupportedException`: The active Wayland compositor does not expose a reliable global window position.
 
 <a id="member-aec359acb2bc"></a>
-### GetWindowList
+### `GetWindowList()`
 
 Kind: `method`
 
@@ -830,7 +830,7 @@ Gets a snapshot of the engine-owned native window IDs.
 A one-element snapshot containing Electron2D.DisplayServer.MainWindowId.
 
 <a id="member-7faba6022b1f"></a>
-### HasFeature
+### `HasFeature(Electron2D.DisplayServer.Feature)`
 
 Kind: `method`
 
@@ -848,14 +848,14 @@ A false result may mean that the platform offers a service that this engine has 
 
 #### Returns
 
-for an integrated capability advertised for the current native driver or device state.
+true for an integrated capability advertised for the current native driver or device state.
 
 #### Parameters
 
 - `feature`: The display capability to query.
 
 <a id="member-c25de7344b16"></a>
-### HasHardwareKeyboard
+### `HasHardwareKeyboard()`
 
 Kind: `method`
 
@@ -873,10 +873,10 @@ The mobile result can change when devices are attached or removed. Query it on t
 
 #### Returns
 
-On Android and iOS, whether SDL detects a connected keyboard; on other targets, .
+On Android and iOS, whether SDL detects a connected keyboard; on other targets, true.
 
 <a id="member-4727b9cc95cf"></a>
-### IMEGetSelection
+### `IMEGetSelection()`
 
 Kind: `method`
 
@@ -898,7 +898,7 @@ The zero-based Unicode-codepoint start and length reported by the input method. 
 - `T:System.InvalidOperationException`: The caller is not the opening thread.
 
 <a id="member-8a67900f396a"></a>
-### IMEGetText
+### `IMEGetText()`
 
 Kind: `method`
 
@@ -920,7 +920,7 @@ The active composition, or an empty string before composition begins or after it
 - `T:System.InvalidOperationException`: The caller is not the opening thread.
 
 <a id="member-e2f356f56783"></a>
-### IsDarkMode
+### `IsDarkMode()`
 
 Kind: `method`
 
@@ -934,11 +934,11 @@ Reports whether the operating system currently requests a dark appearance.
 
 #### Remarks
 
-On Linux Wayland and X11, the system Settings portal must be available. An unknown or unset preference returns without classifying the theme as light. Query on the opening thread after processing native events to observe changes.
+On Linux Wayland and X11, the system Settings portal must be available. An unknown or unset preference returns false without classifying the theme as light. Query on the opening thread after processing native events to observe changes.
 
 #### Returns
 
-only when the native system theme is dark.
+true only when the native system theme is dark.
 
 #### Exceptions
 
@@ -946,7 +946,7 @@ only when the native system theme is dark.
 - `T:System.InvalidOperationException`: The caller is not the opening thread.
 
 <a id="member-94388db3b46c"></a>
-### IsDarkModeSupported
+### `IsDarkModeSupported()`
 
 Kind: `method`
 
@@ -960,11 +960,11 @@ Reports whether the system can provide a light or dark appearance preference.
 
 #### Remarks
 
-The Linux check queries the Settings portal when the server opens and requires interface version one or newer. A missing portal or native library returns . On other drivers, an unknown theme returns .
+The Linux check queries the Settings portal when the server opens and requires interface version one or newer. A missing portal or native library returns false. On other drivers, an unknown theme returns false.
 
 #### Returns
 
-on Linux Wayland or X11 when the desktop Settings portal is available, even if no appearance is preferred; on other drivers, when the native theme is known.
+true on Linux Wayland or X11 when the desktop Settings portal is available, even if no appearance is preferred; on other drivers, when the native theme is known.
 
 #### Exceptions
 
@@ -972,7 +972,7 @@ on Linux Wayland or X11 when the desktop Settings portal is available, even if n
 - `T:System.InvalidOperationException`: The caller is not the opening thread.
 
 <a id="member-2a4e8c0c3315"></a>
-### IsTouchscreenAvailable
+### `IsTouchscreenAvailable()`
 
 Kind: `method`
 
@@ -990,7 +990,7 @@ Reads the current Electron2D.Input.EmulateTouchFromMouse setting and native devi
 
 #### Returns
 
-when a touch device is connected or mouse-to-touch emulation is enabled.
+true when a touch device is connected or mouse-to-touch emulation is enabled.
 
 #### Exceptions
 
@@ -998,7 +998,7 @@ when a touch device is connected or mouse-to-touch emulation is enabled.
 - `T:System.InvalidOperationException`: The caller is not the opening thread.
 
 <a id="member-668bb28f1faa"></a>
-### KeyboardGetKeycodeFromPhysical
+### `KeyboardGetKeycodeFromPhysical(Electron2D.Key)`
 
 Kind: `method`
 
@@ -1028,7 +1028,7 @@ The current logical key, or the supplied physical key when no layout mapping is 
 - `T:System.InvalidOperationException`: The call is not on the opening thread.
 
 <a id="member-f8101c1137b4"></a>
-### KeyboardGetLabelFromPhysical
+### `KeyboardGetLabelFromPhysical(Electron2D.Key)`
 
 Kind: `method`
 
@@ -1058,7 +1058,7 @@ The current label key, including a non-Latin Unicode scalar where applicable, or
 - `T:System.InvalidOperationException`: The call is not on the opening thread.
 
 <a id="member-8b5b358f9968"></a>
-### MouseGetButtonState
+### `MouseGetButtonState()`
 
 Kind: `method`
 
@@ -1075,7 +1075,7 @@ Gets the mouse buttons currently reported as held by SDL.
 A mask of non-wheel buttons.
 
 <a id="member-d269c5736d33"></a>
-### MouseGetMode
+### `MouseGetMode()`
 
 Kind: `method`
 
@@ -1092,7 +1092,7 @@ Gets the current mouse mode.
 The mode owned by this display server.
 
 <a id="member-d7fecf83a025"></a>
-### MouseGetPosition
+### `MouseGetPosition()`
 
 Kind: `method`
 
@@ -1117,7 +1117,7 @@ Desktop coordinates where available; on Wayland, the last position in physical p
 - `T:System.InvalidOperationException`: The native Wayland window pixel density cannot be read.
 
 <a id="member-a03a65c23b32"></a>
-### MouseSetMode
+### `MouseSetMode(Electron2D.DisplayServer.MouseMode)`
 
 Kind: `method`
 
@@ -1144,7 +1144,7 @@ Repeating the current mode does not resubmit native operations. Window managers 
 - `T:System.AggregateException`: Both a native pointer-mode operation and its rollback fail.
 
 <a id="member-d6600491dcba"></a>
-### Open
+### `Open(System.String, Electron2D.Vector2i, System.Boolean)`
 
 Kind: `method`
 
@@ -1177,7 +1177,7 @@ The process's active display server.
 - `T:System.InvalidOperationException`: Another server is active, the call is off SDL's main thread, or SDL fails to open video or create the window.
 
 <a id="member-3f647aa6d202"></a>
-### ProcessEvents
+### `ProcessEvents()`
 
 Kind: `method`
 
@@ -1200,7 +1200,7 @@ The host calls this on the opening thread before advancing each Engine frame. Ea
 - `T:System.AggregateException`: One or more native pointer/touch values or game callbacks failed; later queued events still run.
 
 <a id="member-183a89965d6f"></a>
-### ScreenGetMaxScale
+### `ScreenGetMaxScale()`
 
 Kind: `method`
 
@@ -1217,7 +1217,7 @@ Gets the largest reported content scale among connected displays.
 The maximum positive logical-to-physical ratio, at least one even when no display is connected.
 
 <a id="member-88d8194a9f0a"></a>
-### ScreenGetPosition
+### `ScreenGetPosition(System.Int32)`
 
 Kind: `method`
 
@@ -1238,7 +1238,7 @@ The upper-left position in platform-native desktop coordinates, or zero if the d
 - `screen`: Display index or one of the negative display selectors; defaults to the main window's display.
 
 <a id="member-f94d0bbbe91d"></a>
-### ScreenGetRefreshRate
+### `ScreenGetRefreshRate(System.Int32)`
 
 Kind: `method`
 
@@ -1259,7 +1259,7 @@ The current display-mode refresh rate in hertz, using the precise rational value
 - `screen`: Display index or one of the negative display selectors; defaults to the main window's display.
 
 <a id="member-3c325e6c29e3"></a>
-### ScreenGetScale
+### `ScreenGetScale(System.Int32)`
 
 Kind: `method`
 
@@ -1284,7 +1284,7 @@ A positive content scale, or one if the display is invalid. A Wayland display in
 - `screen`: Display index or one of the negative display selectors; defaults to the main window's display.
 
 <a id="member-736e343c910c"></a>
-### ScreenGetSize
+### `ScreenGetSize(System.Int32)`
 
 Kind: `method`
 
@@ -1305,7 +1305,7 @@ The display size in pixels on Wayland or platform-native desktop units elsewhere
 - `screen`: Display index or one of the negative display selectors; defaults to the main window's display.
 
 <a id="member-4db0907b5505"></a>
-### ScreenGetUsableRect
+### `ScreenGetUsableRect(System.Int32)`
 
 Kind: `method`
 
@@ -1326,7 +1326,7 @@ The work area after platform-reserved bars are excluded; empty if the display is
 - `screen`: Display index or one of the negative display selectors; defaults to the main window's display.
 
 <a id="member-1c0edd61cd32"></a>
-### ScreenIsKeptOn
+### `ScreenIsKeptOn()`
 
 Kind: `method`
 
@@ -1344,10 +1344,10 @@ This reports SDL's process-wide screensaver setting, not an operating-system pro
 
 #### Returns
 
-while native screen blanking is disabled.
+true while native screen blanking is disabled.
 
 <a id="member-b0339686ec84"></a>
-### ScreenSetKeepOn
+### `ScreenSetKeepOn(System.Boolean)`
 
 Kind: `method`
 
@@ -1373,7 +1373,7 @@ The request applies to this process and is automatically released when SDL video
 - `T:System.AggregateException`: The native request fails and its previous state cannot be restored.
 
 <a id="member-3a47e2737d22"></a>
-### SetIcon
+### `SetIcon(Electron2D.Image)`
 
 Kind: `method`
 
@@ -1401,7 +1401,7 @@ The image is copied before native submission. A prior successful Electron2D.Disp
 - `T:System.ObjectDisposedException`: The display server or image has been disposed.
 
 <a id="member-3bccdfe9685e"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 
@@ -1410,7 +1410,7 @@ protected override System.Void ValidateDisposal()
 ```
 
 <a id="member-0fe05804ef57"></a>
-### WarpMouse
+### `WarpMouse(Electron2D.Vector2i)`
 
 Kind: `method`
 
@@ -1435,7 +1435,7 @@ The request is available only when Electron2D.DisplayServer.HasFeature(Electron2
 - `T:System.NotSupportedException`: Pointer warping is unavailable on the current backend.
 
 <a id="member-0bfc95fb543a"></a>
-### WindowGetCurrentScreen
+### `WindowGetCurrentScreen(System.Int32)`
 
 Kind: `method`
 
@@ -1456,7 +1456,7 @@ The zero-based screen index or Electron2D.DisplayServer.InvalidScreen when the w
 - `windowId`: The window ID; only zero identifies an owned window.
 
 <a id="member-32e5276bdbcb"></a>
-### WindowGetFlag
+### `WindowGetFlag(Electron2D.DisplayServer.WindowFlag, System.Int32)`
 
 Kind: `method`
 
@@ -1487,7 +1487,7 @@ Whether the policy is enabled in the observed native flags.
 - `T:System.NotSupportedException`: The defined policy requires a display capability that is not integrated.
 
 <a id="member-ab40c34498b1"></a>
-### WindowGetMaxSize
+### `WindowGetMaxSize(System.Int32)`
 
 Kind: `method`
 
@@ -1508,7 +1508,7 @@ The requested pixel dimensions on Wayland or native window dimensions elsewhere;
 - `windowId`: The main-window ID, zero.
 
 <a id="member-ff875f4c9b6c"></a>
-### WindowGetMinSize
+### `WindowGetMinSize(System.Int32)`
 
 Kind: `method`
 
@@ -1529,7 +1529,7 @@ The requested pixel dimensions on Wayland or native window dimensions elsewhere;
 - `windowId`: The main-window ID, zero.
 
 <a id="member-f9deb9cc958c"></a>
-### WindowGetMode
+### `WindowGetMode(System.Int32)`
 
 Kind: `method`
 
@@ -1550,7 +1550,7 @@ The state reported by SDL; an exclusive display mode is distinguished from deskt
 - `windowId`: The main-window ID, zero.
 
 <a id="member-296afc7de94b"></a>
-### WindowGetNativeHandle
+### `WindowGetNativeHandle(Electron2D.DisplayServer.HandleType, System.Int32)`
 
 Kind: `method`
 
@@ -1583,7 +1583,7 @@ A nonzero pointer or platform window ID represented as a pointer-sized integer.
 - `T:System.ObjectDisposedException`: The display server has been disposed.
 
 <a id="member-d35924429a58"></a>
-### WindowGetPosition
+### `WindowGetPosition(System.Int32)`
 
 Kind: `method`
 
@@ -1608,7 +1608,7 @@ The upper-left position in platform-native desktop coordinates.
 - `T:System.NotSupportedException`: The active Wayland compositor does not expose a reliable global window position.
 
 <a id="member-e44149eaf776"></a>
-### WindowGetPositionWithDecorations
+### `WindowGetPositionWithDecorations(System.Int32)`
 
 Kind: `method`
 
@@ -1633,7 +1633,7 @@ The outer upper-left position in platform-native desktop coordinates.
 - `T:System.NotSupportedException`: The active Wayland compositor does not expose a reliable global window position.
 
 <a id="member-ea7d3e582190"></a>
-### WindowGetSize
+### `WindowGetSize(System.Int32)`
 
 Kind: `method`
 
@@ -1654,7 +1654,7 @@ Pixel dimensions on Wayland and platform-native window dimensions elsewhere.
 - `windowId`: The main-window ID, zero.
 
 <a id="member-db80b33e727b"></a>
-### WindowGetSizeWithDecorations
+### `WindowGetSizeWithDecorations(System.Int32)`
 
 Kind: `method`
 
@@ -1679,7 +1679,7 @@ Outer window dimensions in platform-native window coordinates; on Wayland, the c
 - `windowId`: The main-window ID, zero.
 
 <a id="member-ae20a3732b83"></a>
-### WindowIsFocused
+### `WindowIsFocused(System.Int32)`
 
 Kind: `method`
 
@@ -1697,14 +1697,14 @@ On Wayland, focus follows SDL's mouse-focused window; tablet and touch focus are
 
 #### Returns
 
-when the window is focused.
+true when the window is focused.
 
 #### Parameters
 
 - `windowId`: The main-window ID, zero.
 
 <a id="member-36969b1f34b9"></a>
-### WindowIsMaximizeAllowed
+### `WindowIsMaximizeAllowed(System.Int32)`
 
 Kind: `method`
 
@@ -1722,14 +1722,14 @@ The Wayland compositor may independently disable maximization through its window
 
 #### Returns
 
-when the window is resizable, regardless of its current mode.
+true when the window is resizable, regardless of its current mode.
 
 #### Parameters
 
 - `windowId`: The main-window ID, zero.
 
 <a id="member-8a60430b9aa4"></a>
-### WindowMoveToForeground
+### `WindowMoveToForeground(System.Int32)`
 
 Kind: `method`
 
@@ -1756,7 +1756,7 @@ Wayland has no standard foreground request for an existing top-level window, so 
 - `T:System.ObjectDisposedException`: The display server is disposing or disposed.
 
 <a id="member-86a8c467620d"></a>
-### WindowRequestAttention
+### `WindowRequestAttention(System.Int32)`
 
 Kind: `method`
 
@@ -1783,7 +1783,7 @@ On Wayland this submits an activation request without an input serial, allowing 
 - `T:System.ObjectDisposedException`: The display server is disposing or disposed.
 
 <a id="member-84eae5408944"></a>
-### WindowSetCurrentScreen
+### `WindowSetCurrentScreen(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -1812,7 +1812,7 @@ A request for the current screen does nothing. A floating window retains its off
 - `T:System.AggregateException`: A transfer fails and restoring the previous window mode also fails.
 
 <a id="member-9426464d6e53"></a>
-### WindowSetFlag
+### `WindowSetFlag(Electron2D.DisplayServer.WindowFlag, System.Boolean, System.Int32)`
 
 Kind: `method`
 
@@ -1840,7 +1840,7 @@ A platform may reject the policy or apply it asynchronously. Wayland cannot appl
 - `T:System.NotSupportedException`: The defined policy requires a display capability that is not integrated.
 
 <a id="member-abfdb46cb7d4"></a>
-### WindowSetIMEActive
+### `WindowSetIMEActive(System.Boolean, System.Int32)`
 
 Kind: `method`
 
@@ -1868,7 +1868,7 @@ The host should enable text input only while a text field owns focus.
 - `T:System.InvalidOperationException`: The caller is off the opening thread or native text input could not change state.
 
 <a id="member-eaa0e3d6c959"></a>
-### WindowSetIMEPosition
+### `WindowSetIMEPosition(Electron2D.Vector2i, System.Int32)`
 
 Kind: `method`
 
@@ -1897,7 +1897,7 @@ On Wayland, the requested client-pixel position is converted to SDL logical wind
 - `T:System.InvalidOperationException`: The caller is off the opening thread or the native density or area request fails.
 
 <a id="member-b52c9e28e7ff"></a>
-### WindowSetIcon
+### `WindowSetIcon(Electron2D.Image, System.Int32)`
 
 Kind: `method`
 
@@ -1927,7 +1927,7 @@ The image is copied and converted to eight-bit RGBA before native submission; th
 - `T:System.ObjectDisposedException`: The display server or image has been disposed.
 
 <a id="member-4c4b208c555d"></a>
-### WindowSetMaxSize
+### `WindowSetMaxSize(Electron2D.Vector2i, System.Int32)`
 
 Kind: `method`
 
@@ -1953,7 +1953,7 @@ Wayland rounds each pixel upper bound downward to native window coordinates and 
 - `T:System.ArgumentOutOfRangeException`: A bound is negative, falls below a nonzero minimum, or cannot represent a finite maximum after native pixel-density conversion.
 
 <a id="member-1ba8015767e1"></a>
-### WindowSetMinSize
+### `WindowSetMinSize(Electron2D.Vector2i, System.Int32)`
 
 Kind: `method`
 
@@ -1979,7 +1979,7 @@ Wayland rounds each pixel lower bound upward to native window coordinates and re
 - `T:System.ArgumentOutOfRangeException`: A bound is negative, exceeds a nonzero maximum, or cannot coexist with it after native pixel-density conversion.
 
 <a id="member-2c6f2d7f25d5"></a>
-### WindowSetMode
+### `WindowSetMode(Electron2D.DisplayServer.WindowMode, System.Int32)`
 
 Kind: `method`
 
@@ -2007,7 +2007,7 @@ On Wayland, exclusive fullscreen uses the compositor's ordinary fullscreen reque
 - `T:System.AggregateException`: A fullscreen transition and restoration of the previous mode both fail.
 
 <a id="member-a9e1c61ddaaa"></a>
-### WindowSetPosition
+### `WindowSetPosition(Electron2D.Vector2i, System.Int32)`
 
 Kind: `method`
 
@@ -2029,7 +2029,7 @@ Requests a global desktop position for the main window.
 - `T:System.NotSupportedException`: Wayland does not allow this top-level window to choose its desktop position.
 
 <a id="member-8e419ca56bce"></a>
-### WindowSetSize
+### `WindowSetSize(Electron2D.Vector2i, System.Int32)`
 
 Kind: `method`
 
@@ -2055,7 +2055,7 @@ Wayland clamps each requested component below one to one before applying native 
 - `T:System.ArgumentOutOfRangeException`: A dimension is not positive on a non-Wayland video driver.
 
 <a id="member-4cfbc97a320b"></a>
-### WindowSetTaskbarProgressState
+### `WindowSetTaskbarProgressState(Electron2D.DisplayServer.ProgressState, System.Int32)`
 
 Kind: `method`
 
@@ -2085,7 +2085,7 @@ Wayland needs a verified desktop entry and a desktop environment that accepts pr
 - `T:System.ObjectDisposedException`: The display server has been disposed.
 
 <a id="member-36ca9853364b"></a>
-### WindowSetTaskbarProgressValue
+### `WindowSetTaskbarProgressValue(System.Single, System.Int32)`
 
 Kind: `method`
 
@@ -2115,7 +2115,7 @@ Wayland needs a verified desktop entry and a desktop environment that accepts pr
 - `T:System.ObjectDisposedException`: The display server has been disposed.
 
 <a id="member-5358683d7266"></a>
-### WindowSetTitle
+### `WindowSetTitle(System.String, System.Int32)`
 
 Kind: `method`
 
@@ -2140,7 +2140,7 @@ Requests a new main-window title.
 - `T:System.ObjectDisposedException`: The display server has been disposed.
 
 <a id="member-3689802c323c"></a>
-### Instance
+### `Instance`
 
 Kind: `property`
 
@@ -2154,4 +2154,4 @@ Gets the active display server, if one has been opened.
 
 #### Value
 
-The active instance or after disposal.
+The active instance or null after disposal.

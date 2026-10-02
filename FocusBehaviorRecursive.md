@@ -34,7 +34,7 @@ public enum Electron2D.FocusBehaviorRecursive
 ## Member Details
 
 <a id="member-794f87cfa3c2"></a>
-### Disabled
+### `Disabled`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.FocusBehaviorRecursive Disabled = 1
 Disable focus unless a descendant explicitly enables it.
 
 <a id="member-73c374638d5c"></a>
-### Enabled
+### `Enabled`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.FocusBehaviorRecursive Enabled = 2
 Allow focus regardless of the parent control's policy.
 
 <a id="member-21f786ed1152"></a>
-### Inherited
+### `Inherited`
 
 Kind: `enumValue`
 

@@ -58,7 +58,7 @@ Settings and source changes invalidate the image. The next image or renderer rea
 ## Member Details
 
 <a id="member-d6e60bffeba0"></a>
-### .ctor
+### `NoiseTexture()`
 
 Kind: `constructor`
 
@@ -71,7 +71,7 @@ public NoiseTexture()
 Creates an uninitialized 512-by-512 noise texture without a noise source.
 
 <a id="member-1bc5da8be053"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -80,7 +80,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-b00a5c9e12c3"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -89,7 +89,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-78caf6680c0c"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -98,7 +98,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-39bb3c361eb6"></a>
-### GetHeight
+### `GetHeight()`
 
 Kind: `method`
 
@@ -107,7 +107,7 @@ public override System.Int32 GetHeight()
 ```
 
 <a id="member-5029c814bdba"></a>
-### GetImage
+### `GetImage()`
 
 Kind: `method`
 
@@ -116,7 +116,7 @@ public override Electron2D.Image GetImage()
 ```
 
 <a id="member-6b5bbd6c242e"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -125,7 +125,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-cac81b7ecde9"></a>
-### GetSize
+### `GetSize()`
 
 Kind: `method`
 
@@ -134,7 +134,7 @@ public override Electron2D.Vector2 GetSize()
 ```
 
 <a id="member-0f345c6f885e"></a>
-### GetWidth
+### `GetWidth()`
 
 Kind: `method`
 
@@ -143,7 +143,7 @@ public override System.Int32 GetWidth()
 ```
 
 <a id="member-ac359b4fb9f8"></a>
-### AsNormalMap
+### `AsNormalMap`
 
 Kind: `property`
 
@@ -160,7 +160,7 @@ Gets or sets whether the sampled image becomes a wrapping tangent-space normal m
 False by default.
 
 <a id="member-ae8b0efbcd6b"></a>
-### BumpStrength
+### `BumpStrength`
 
 Kind: `property`
 
@@ -177,7 +177,7 @@ Gets or sets the finite normal-map bump multiplier.
 8 by default; a change rebakes only while AsNormalMap is enabled.
 
 <a id="member-e8247a399689"></a>
-### ColorRamp
+### `ColorRamp`
 
 Kind: `property`
 
@@ -194,7 +194,7 @@ Gets or sets the borrowed gradient applied to sampled luminance.
 Null by default; a null ramp leaves the sampled image unchanged.
 
 <a id="member-330aa5dafe87"></a>
-### GenerateMipmaps
+### `GenerateMipmaps`
 
 Kind: `property`
 
@@ -211,7 +211,7 @@ Gets or sets whether the generated image contains a complete mipmap chain.
 True by default.
 
 <a id="member-8bbfc616a1d3"></a>
-### HasAlpha
+### `HasAlpha`
 
 Kind: `property`
 
@@ -228,7 +228,7 @@ Reports no alpha in the noise texture's declared sampling contract.
 False, including when a color ramp produces RGBA pixels.
 
 <a id="member-cfc80e572995"></a>
-### Height
+### `Height`
 
 Kind: `property`
 
@@ -245,7 +245,7 @@ Gets or sets the generated image height in pixels.
 512 by default; valid values are 1 through 16384.
 
 <a id="member-9f098a7c0f93"></a>
-### Invert
+### `Invert`
 
 Kind: `property`
 
@@ -262,7 +262,7 @@ Gets or sets whether sampled grayscale values are inverted before further proces
 False by default.
 
 <a id="member-1d460131508c"></a>
-### Noise
+### `Noise`
 
 Kind: `property`
 
@@ -279,7 +279,7 @@ Gets or sets the borrowed noise source; null leaves the texture without pixels.
 Null by default.
 
 <a id="member-b811d6d1e77b"></a>
-### Normalize
+### `Normalize`
 
 Kind: `property`
 
@@ -296,7 +296,7 @@ Gets or sets whether noise samples are normalized across the image.
 True by default.
 
 <a id="member-b3a82756fb7c"></a>
-### Seamless
+### `Seamless`
 
 Kind: `property`
 
@@ -313,7 +313,7 @@ Gets or sets whether noise sampling uses the seamless overlap path.
 False by default.
 
 <a id="member-0313b8f9622b"></a>
-### SeamlessBlendSkirt
+### `SeamlessBlendSkirt`
 
 Kind: `property`
 
@@ -330,7 +330,7 @@ Gets or sets the overlap fraction for seamless generation.
 0.1 by default; valid values are 0 through 1.
 
 <a id="member-5756f70a00c8"></a>
-### Width
+### `Width`
 
 Kind: `property`
 

@@ -53,7 +53,7 @@ Instances are created by Electron2D.PackedScene.GetState. A live state object tr
 ## Member Details
 
 <a id="member-67bd679ddb85"></a>
-### GetBaseSceneState
+### `GetBaseSceneState()`
 
 Kind: `method`
 
@@ -67,14 +67,14 @@ Gets the inherited base scene state.
 
 #### Returns
 
-Always until scene inheritance is available.
+Always null until scene inheritance is available.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: This state has been disposed.
 
 <a id="member-3a885d82d6ff"></a>
-### GetConnectionCount
+### `GetConnectionCount()`
 
 Kind: `method`
 
@@ -95,7 +95,7 @@ Zero because typed persistent connection endpoints are not yet part of the runti
 - `T:System.ObjectDisposedException`: This state has been disposed.
 
 <a id="member-32de15d095f0"></a>
-### GetNodeCount
+### `GetNodeCount()`
 
 Kind: `method`
 
@@ -116,7 +116,7 @@ Zero for an empty state; otherwise the captured node count.
 - `T:System.ObjectDisposedException`: This state has been disposed.
 
 <a id="member-5f94fa673150"></a>
-### GetNodeGroups
+### `GetNodeGroups(System.Int32)`
 
 Kind: `method`
 
@@ -142,7 +142,7 @@ An immutable group-name snapshot in ordinal order.
 - `T:System.ObjectDisposedException`: This state has been disposed.
 
 <a id="member-c97d874d0e5a"></a>
-### GetNodeIndex
+### `GetNodeIndex(System.Int32)`
 
 Kind: `method`
 
@@ -168,7 +168,7 @@ Gets the stored sibling index used by an instanced subscene override.
 - `T:System.ObjectDisposedException`: This state has been disposed.
 
 <a id="member-5e3f1e5d3ea1"></a>
-### GetNodeInstance
+### `GetNodeInstance(System.Int32)`
 
 Kind: `method`
 
@@ -182,7 +182,7 @@ Gets the nested packed scene associated with a node.
 
 #### Returns
 
-The nested scene, or for a locally captured node.
+The nested scene, or null for a locally captured node.
 
 #### Parameters
 
@@ -194,7 +194,7 @@ The nested scene, or for a locally captured node.
 - `T:System.ObjectDisposedException`: This state has been disposed.
 
 <a id="member-e229e9009b88"></a>
-### GetNodeInstancePlaceholder
+### `GetNodeInstancePlaceholder(System.Int32)`
 
 Kind: `method`
 
@@ -220,7 +220,7 @@ An empty string because runtime-authored placeholders are not supported.
 - `T:System.ObjectDisposedException`: This state has been disposed.
 
 <a id="member-112e3df87578"></a>
-### GetNodeName
+### `GetNodeName(System.Int32)`
 
 Kind: `method`
 
@@ -246,7 +246,7 @@ The captured name.
 - `T:System.ObjectDisposedException`: This state has been disposed.
 
 <a id="member-f3f614d6288c"></a>
-### GetNodeOwnerPath
+### `GetNodeOwnerPath(System.Int32)`
 
 Kind: `method`
 
@@ -272,7 +272,7 @@ Gets the path of a stored node's owner.
 - `T:System.ObjectDisposedException`: This state has been disposed.
 
 <a id="member-e67c75d055f9"></a>
-### GetNodePath
+### `GetNodePath(System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -291,7 +291,7 @@ A relative scene path; the root is represented by `.`.
 #### Parameters
 
 - `nodeIndex`: The zero-based node index.
-- `forParent`: to return the stored parent path.
+- `forParent`: true to return the stored parent path.
 
 #### Exceptions
 
@@ -299,7 +299,7 @@ A relative scene path; the root is represented by `.`.
 - `T:System.ObjectDisposedException`: This state has been disposed.
 
 <a id="member-6628554ed0a0"></a>
-### GetNodePropertyCount
+### `GetNodePropertyCount(System.Int32)`
 
 Kind: `method`
 
@@ -325,7 +325,7 @@ The property count.
 - `T:System.ObjectDisposedException`: This state has been disposed.
 
 <a id="member-6d3358f24795"></a>
-### GetNodePropertyName
+### `GetNodePropertyName(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -352,7 +352,7 @@ The property name.
 - `T:System.ObjectDisposedException`: This state has been disposed.
 
 <a id="member-ab02df644466"></a>
-### GetNodePropertyValue
+### `GetNodePropertyValue(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -361,7 +361,7 @@ public TValue GetNodePropertyValue<TValue>(System.Int32 nodeIndex, System.Int32 
 ```
 
 <a id="member-9046f8322179"></a>
-### GetNodeType
+### `GetNodeType(System.Int32)`
 
 Kind: `method`
 
@@ -387,7 +387,7 @@ The unqualified runtime type name captured by the scene.
 - `T:System.ObjectDisposedException`: This state has been disposed.
 
 <a id="member-4b3716966ef5"></a>
-### GetPath
+### `GetPath()`
 
 Kind: `method`
 
@@ -408,7 +408,7 @@ The current path of its live packed scene, or the last path observed before that
 - `T:System.ObjectDisposedException`: This state has been disposed.
 
 <a id="member-0e574db23af6"></a>
-### IsNodeInstancePlaceholder
+### `IsNodeInstancePlaceholder(System.Int32)`
 
 Kind: `method`
 
@@ -422,7 +422,7 @@ Gets whether a stored node is an instance placeholder.
 
 #### Returns
 
-for every runtime-authored node.
+false for every runtime-authored node.
 
 #### Parameters
 

@@ -35,7 +35,7 @@ public class Electron2D.HScrollBar
 ## Member Details
 
 <a id="member-a1fe38c57ce1"></a>
-### .ctor
+### `HScrollBar()`
 
 Kind: `constructor`
 
@@ -48,7 +48,7 @@ public HScrollBar()
 Creates a horizontal bar with horizontal Fill and vertical ShrinkBegin sizing.
 
 <a id="member-03e206f6d4fe"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 

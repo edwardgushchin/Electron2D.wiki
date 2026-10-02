@@ -107,7 +107,7 @@ Names use ASCII letters, digits and underscores; an empty type is valid, while a
 ## Member Details
 
 <a id="member-85aa2d292784"></a>
-### .ctor
+### `Theme()`
 
 Kind: `constructor`
 
@@ -120,7 +120,7 @@ public Theme()
 Creates an empty theme with base scale zero, no default font and default font size minus one.
 
 <a id="member-e57d2c0b7aeb"></a>
-### AddType
+### `AddType(System.String)`
 
 Kind: `method`
 
@@ -137,7 +137,7 @@ Adds a type record to every supported category and emits structural notification
 - `themeType`: The valid type key, including the empty key.
 
 <a id="member-a13722174394"></a>
-### Clear
+### `Clear()`
 
 Kind: `method`
 
@@ -154,7 +154,7 @@ Removes all typed entries and variation links while retaining the configured def
 Releases subscriptions without disposing borrowed resources. Even an empty clear emits PropertyListChanged followed by Changed.
 
 <a id="member-2d0e95a217ae"></a>
-### ClearColor
+### `ClearColor(System.String, System.String)`
 
 Kind: `method`
 
@@ -172,7 +172,7 @@ Removes an existing color; a missing entry throws.
 - `themeType`: The exact theme-type key.
 
 <a id="member-3898fa8e1f04"></a>
-### ClearConstant
+### `ClearConstant(System.String, System.String)`
 
 Kind: `method`
 
@@ -190,7 +190,7 @@ Removes an existing constant; a missing entry throws.
 - `themeType`: The exact theme-type key.
 
 <a id="member-04a45cde61d6"></a>
-### ClearFont
+### `ClearFont(System.String, System.String)`
 
 Kind: `method`
 
@@ -208,7 +208,7 @@ Removes an existing font slot and releases its change subscription.
 - `themeType`: The exact theme-type key.
 
 <a id="member-37f14544d799"></a>
-### ClearFontSize
+### `ClearFontSize(System.String, System.String)`
 
 Kind: `method`
 
@@ -226,7 +226,7 @@ Removes an existing font-size slot.
 - `themeType`: The exact theme-type key.
 
 <a id="member-f782b0fbedfe"></a>
-### ClearIcon
+### `ClearIcon(System.String, System.String)`
 
 Kind: `method`
 
@@ -244,7 +244,7 @@ Removes an existing icon slot and releases its change subscription.
 - `themeType`: The exact theme-type key.
 
 <a id="member-372d57b191a3"></a>
-### ClearStyleBox
+### `ClearStyleBox(System.String, System.String)`
 
 Kind: `method`
 
@@ -262,7 +262,7 @@ Removes an existing style slot and releases its change subscription.
 - `themeType`: The exact theme-type key.
 
 <a id="member-94f12dba2258"></a>
-### ClearThemeItem
+### `ClearThemeItem(Electron2D.Theme.DataType, System.String, System.String)`
 
 Kind: `method`
 
@@ -281,7 +281,7 @@ Removes an existing typed entry, including an explicit placeholder.
 - `themeType`: The exact type key.
 
 <a id="member-ced0ec10cde7"></a>
-### ClearTypeVariation
+### `ClearTypeVariation(System.String)`
 
 Kind: `method`
 
@@ -302,7 +302,7 @@ Removes an existing direct variation link while preserving its theme items and d
 - `T:System.ArgumentException`: The variation is absent.
 
 <a id="member-7cf0e7d7af48"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -311,7 +311,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-d51ccfa230f8"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -320,7 +320,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-6394d389c66d"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -329,7 +329,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-5db54d964cea"></a>
-### GetColor
+### `GetColor(System.String, System.String)`
 
 Kind: `method`
 
@@ -351,7 +351,7 @@ The stored color or opaque black.
 - `themeType`: The exact theme-type key.
 
 <a id="member-53b37330ed92"></a>
-### GetColorList
+### `GetColorList(System.String)`
 
 Kind: `method`
 
@@ -372,7 +372,7 @@ A snapshot, including no items for an absent type.
 - `themeType`: The exact theme-type key.
 
 <a id="member-87891e6eba09"></a>
-### GetColorTypeList
+### `GetColorTypeList()`
 
 Kind: `method`
 
@@ -389,7 +389,7 @@ Lists types with a color-category record, including empty records.
 A type-name snapshot.
 
 <a id="member-8190848766af"></a>
-### GetConstant
+### `GetConstant(System.String, System.String)`
 
 Kind: `method`
 
@@ -411,7 +411,7 @@ The stored value or zero.
 - `themeType`: The exact theme-type key.
 
 <a id="member-c731f41a2a3f"></a>
-### GetConstantList
+### `GetConstantList(System.String)`
 
 Kind: `method`
 
@@ -432,7 +432,7 @@ An item-name snapshot.
 - `themeType`: The exact theme-type key.
 
 <a id="member-727a69c3c956"></a>
-### GetConstantTypeList
+### `GetConstantTypeList()`
 
 Kind: `method`
 
@@ -449,7 +449,7 @@ Lists types with a constant-category record.
 A type-name snapshot.
 
 <a id="member-bd31c698d4a9"></a>
-### GetFont
+### `GetFont(System.String, System.String)`
 
 Kind: `method`
 
@@ -471,7 +471,7 @@ The borrowed font or fallback, which may be null.
 - `themeType`: The exact theme-type key.
 
 <a id="member-20a267cf1948"></a>
-### GetFontList
+### `GetFontList(System.String)`
 
 Kind: `method`
 
@@ -492,7 +492,7 @@ An item-name snapshot.
 - `themeType`: The exact theme-type key.
 
 <a id="member-9f18b0508191"></a>
-### GetFontSize
+### `GetFontSize(System.String, System.String)`
 
 Kind: `method`
 
@@ -514,7 +514,7 @@ The resolved font size.
 - `themeType`: The exact theme-type key.
 
 <a id="member-fa2c283f9023"></a>
-### GetFontSizeList
+### `GetFontSizeList(System.String)`
 
 Kind: `method`
 
@@ -535,7 +535,7 @@ An item-name snapshot.
 - `themeType`: The exact theme-type key.
 
 <a id="member-3bddb67063e4"></a>
-### GetFontSizeTypeList
+### `GetFontSizeTypeList()`
 
 Kind: `method`
 
@@ -552,7 +552,7 @@ Lists types with a font-size-category record.
 A type-name snapshot.
 
 <a id="member-9aac2d84e8ca"></a>
-### GetFontTypeList
+### `GetFontTypeList()`
 
 Kind: `method`
 
@@ -569,7 +569,7 @@ Lists types with a font-category record.
 A type-name snapshot.
 
 <a id="member-d305e5196c34"></a>
-### GetIcon
+### `GetIcon(System.String, System.String)`
 
 Kind: `method`
 
@@ -591,7 +591,7 @@ The borrowed icon or fallback, which may be null.
 - `themeType`: The exact theme-type key.
 
 <a id="member-2be763de577f"></a>
-### GetIconList
+### `GetIconList(System.String)`
 
 Kind: `method`
 
@@ -612,7 +612,7 @@ An item-name snapshot.
 - `themeType`: The exact theme-type key.
 
 <a id="member-8a5498433ed9"></a>
-### GetIconTypeList
+### `GetIconTypeList()`
 
 Kind: `method`
 
@@ -629,7 +629,7 @@ Lists types with an icon-category record.
 A type-name snapshot.
 
 <a id="member-25acfc94dc63"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -638,7 +638,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-6cb47791ed26"></a>
-### GetStyleBox
+### `GetStyleBox(System.String, System.String)`
 
 Kind: `method`
 
@@ -660,7 +660,7 @@ The borrowed style or fallback, which may be null.
 - `themeType`: The exact theme-type key.
 
 <a id="member-7488ece20eb6"></a>
-### GetStyleBoxList
+### `GetStyleBoxList(System.String)`
 
 Kind: `method`
 
@@ -681,7 +681,7 @@ An item-name snapshot.
 - `themeType`: The exact theme-type key.
 
 <a id="member-ad22036cbc9e"></a>
-### GetStyleBoxTypeList
+### `GetStyleBoxTypeList()`
 
 Kind: `method`
 
@@ -698,7 +698,7 @@ Lists types with a style-category record.
 A type-name snapshot.
 
 <a id="member-02e2c321ecf7"></a>
-### GetThemeItemList
+### `GetThemeItemList(Electron2D.Theme.DataType, System.String)`
 
 Kind: `method`
 
@@ -720,7 +720,7 @@ An item-name snapshot.
 - `themeType`: The exact type key.
 
 <a id="member-9898ce911119"></a>
-### GetThemeItemTypeList
+### `GetThemeItemTypeList(Electron2D.Theme.DataType)`
 
 Kind: `method`
 
@@ -741,7 +741,7 @@ A type-name snapshot.
 - `dataType`: The supported category.
 
 <a id="member-ae307330b386"></a>
-### GetTypeList
+### `GetTypeList()`
 
 Kind: `method`
 
@@ -758,7 +758,7 @@ Lists unique types represented by a category record or a variation key.
 A type-name snapshot.
 
 <a id="member-7c56d408974d"></a>
-### GetTypeVariationBase
+### `GetTypeVariationBase(System.String)`
 
 Kind: `method`
 
@@ -779,7 +779,7 @@ The direct base or an empty string.
 - `themeType`: The variation key.
 
 <a id="member-29f62f5b28e5"></a>
-### GetTypeVariationList
+### `GetTypeVariationList(System.String)`
 
 Kind: `method`
 
@@ -800,7 +800,7 @@ A finite snapshot even when links contain cycles.
 - `baseType`: The starting base.
 
 <a id="member-73bc9fb4bb89"></a>
-### HasColor
+### `HasColor(System.String, System.String)`
 
 Kind: `method`
 
@@ -822,7 +822,7 @@ True when present.
 - `themeType`: The exact theme-type key.
 
 <a id="member-43e015751ce9"></a>
-### HasConstant
+### `HasConstant(System.String, System.String)`
 
 Kind: `method`
 
@@ -844,7 +844,7 @@ True when present.
 - `themeType`: The exact theme-type key.
 
 <a id="member-1ae060df736b"></a>
-### HasDefaultBaseScale
+### `HasDefaultBaseScale()`
 
 Kind: `method`
 
@@ -861,7 +861,7 @@ Tests whether this theme supplies a positive base-scale override.
 True when DefaultBaseScale is greater than zero.
 
 <a id="member-07a95743426c"></a>
-### HasDefaultFont
+### `HasDefaultFont()`
 
 Kind: `method`
 
@@ -878,7 +878,7 @@ Tests whether this theme stores a default font identity.
 True when DefaultFont is nonnull.
 
 <a id="member-f808d88a9856"></a>
-### HasDefaultFontSize
+### `HasDefaultFontSize()`
 
 Kind: `method`
 
@@ -895,7 +895,7 @@ Tests whether this theme supplies a positive default font size.
 True when DefaultFontSize is greater than zero.
 
 <a id="member-4556823463fc"></a>
-### HasFont
+### `HasFont(System.String, System.String)`
 
 Kind: `method`
 
@@ -917,7 +917,7 @@ True when a nonnull identity is stored.
 - `themeType`: The exact theme-type key.
 
 <a id="member-b5993b8f43d4"></a>
-### HasFontSize
+### `HasFontSize(System.String, System.String)`
 
 Kind: `method`
 
@@ -939,7 +939,7 @@ True when this theme supplies a usable size.
 - `themeType`: The exact theme-type key.
 
 <a id="member-3756ebdc510a"></a>
-### HasIcon
+### `HasIcon(System.String, System.String)`
 
 Kind: `method`
 
@@ -961,7 +961,7 @@ True when a nonnull identity is stored.
 - `themeType`: The exact theme-type key.
 
 <a id="member-bcefcc1210ea"></a>
-### HasStyleBox
+### `HasStyleBox(System.String, System.String)`
 
 Kind: `method`
 
@@ -983,7 +983,7 @@ True when a nonnull identity is stored.
 - `themeType`: The exact theme-type key.
 
 <a id="member-81b2e519b043"></a>
-### HasThemeItem
+### `HasThemeItem(Electron2D.Theme.DataType, System.String, System.String)`
 
 Kind: `method`
 
@@ -1006,7 +1006,7 @@ The category's presence result, including the local default for font sizes.
 - `themeType`: The exact type key.
 
 <a id="member-37912261dc6a"></a>
-### IsTypeVariation
+### `IsTypeVariation(System.String, System.String)`
 
 Kind: `method`
 
@@ -1028,7 +1028,7 @@ True for a matching direct link.
 - `baseType`: The proposed direct base.
 
 <a id="member-d4235bdbd55a"></a>
-### MergeWith
+### `MergeWith(Electron2D.Theme)`
 
 Kind: `method`
 
@@ -1049,7 +1049,7 @@ Null resource placeholders overwrite existing entries. Empty category records ar
 - `other`: The source theme, or null for no operation.
 
 <a id="member-5938635a911d"></a>
-### OnResetState
+### `OnResetState()`
 
 Kind: `method`
 
@@ -1058,7 +1058,7 @@ protected override System.Void OnResetState()
 ```
 
 <a id="member-be89bffca6fc"></a>
-### RemoveType
+### `RemoveType(System.String)`
 
 Kind: `method`
 
@@ -1079,7 +1079,7 @@ Descendant types retain their items. Resource-category removals and each variati
 - `themeType`: The type to remove.
 
 <a id="member-7a4a3d80e175"></a>
-### RenameColor
+### `RenameColor(System.String, System.String, System.String)`
 
 Kind: `method`
 
@@ -1098,7 +1098,7 @@ Renames an existing color; a missing source or occupied destination throws.
 - `themeType`: The exact theme-type key.
 
 <a id="member-3c499a496794"></a>
-### RenameConstant
+### `RenameConstant(System.String, System.String, System.String)`
 
 Kind: `method`
 
@@ -1117,7 +1117,7 @@ Renames an existing constant, rejecting a missing source or occupied destination
 - `themeType`: The exact theme-type key.
 
 <a id="member-2b940cc10420"></a>
-### RenameFont
+### `RenameFont(System.String, System.String, System.String)`
 
 Kind: `method`
 
@@ -1136,7 +1136,7 @@ Renames a font slot without changing borrowed-resource subscriptions.
 - `themeType`: The exact theme-type key.
 
 <a id="member-510a0233068d"></a>
-### RenameFontSize
+### `RenameFontSize(System.String, System.String, System.String)`
 
 Kind: `method`
 
@@ -1155,7 +1155,7 @@ Renames an existing font-size slot, including a nonpositive placeholder.
 - `themeType`: The exact theme-type key.
 
 <a id="member-a3076cb014cb"></a>
-### RenameIcon
+### `RenameIcon(System.String, System.String, System.String)`
 
 Kind: `method`
 
@@ -1174,7 +1174,7 @@ Renames an icon slot without changing borrowed-resource subscriptions.
 - `themeType`: The exact theme-type key.
 
 <a id="member-37aca486f84b"></a>
-### RenameStyleBox
+### `RenameStyleBox(System.String, System.String, System.String)`
 
 Kind: `method`
 
@@ -1193,7 +1193,7 @@ Renames a style slot without changing borrowed-resource subscriptions.
 - `themeType`: The exact theme-type key.
 
 <a id="member-cf119b488caa"></a>
-### RenameThemeItem
+### `RenameThemeItem(Electron2D.Theme.DataType, System.String, System.String, System.String)`
 
 Kind: `method`
 
@@ -1213,7 +1213,7 @@ Renames a stored entry in a typed category.
 - `themeType`: The exact type key.
 
 <a id="member-7faa6f0a0637"></a>
-### RenameType
+### `RenameType(System.String, System.String)`
 
 Kind: `method`
 
@@ -1235,7 +1235,7 @@ A destination already present in one category preserves both category records. A
 - `themeType`: The valid destination key.
 
 <a id="member-9196c58e406b"></a>
-### SetColor
+### `SetColor(System.String, System.String, Electron2D.Color)`
 
 Kind: `method`
 
@@ -1254,7 +1254,7 @@ Stores a finite color, notifying even for an equal existing value.
 - `color`: The finite color.
 
 <a id="member-07ad6bc0683d"></a>
-### SetConstant
+### `SetConstant(System.String, System.String, System.Int32)`
 
 Kind: `method`
 
@@ -1273,7 +1273,7 @@ Stores a signed integer constant, notifying even for an equal value.
 - `constant`: The signed value.
 
 <a id="member-9869c9e259b9"></a>
-### SetFont
+### `SetFont(System.String, System.String, Electron2D.Font)`
 
 Kind: `method`
 
@@ -1292,7 +1292,7 @@ Stores a borrowed font or an explicit null placeholder.
 - `font`: A live font or null.
 
 <a id="member-2d6893fc4ac5"></a>
-### SetFontSize
+### `SetFontSize(System.String, System.String, System.Int32)`
 
 Kind: `method`
 
@@ -1311,7 +1311,7 @@ Stores a signed font size; nonpositive entries retain their slot but select a fa
 - `fontSize`: The signed value.
 
 <a id="member-5e386ecc969f"></a>
-### SetIcon
+### `SetIcon(System.String, System.String, Electron2D.Texture)`
 
 Kind: `method`
 
@@ -1330,7 +1330,7 @@ Stores a borrowed icon or an explicit null placeholder.
 - `texture`: A live texture or null.
 
 <a id="member-50b80461742b"></a>
-### SetStyleBox
+### `SetStyleBox(System.String, System.String, Electron2D.StyleBox)`
 
 Kind: `method`
 
@@ -1349,7 +1349,7 @@ Stores a borrowed canvas style or an explicit null placeholder.
 - `styleBox`: A live style or null.
 
 <a id="member-ee7aa05a6536"></a>
-### SetTypeVariation
+### `SetTypeVariation(System.String, System.String)`
 
 Kind: `method`
 
@@ -1371,7 +1371,7 @@ Equal assignments move the variation to the end of its base's child order and no
 - `baseType`: The nonempty base key.
 
 <a id="member-dadad8916741"></a>
-### DefaultBaseScale
+### `DefaultBaseScale`
 
 Kind: `property`
 
@@ -1388,7 +1388,7 @@ Gets or sets the finite base-scale override. Only positive values provide a defa
 Zero initially. Equal writes are silent; signed finite values are retained.
 
 <a id="member-0a8291c8d108"></a>
-### DefaultFont
+### `DefaultFont`
 
 Kind: `property`
 
@@ -1413,7 +1413,7 @@ Null initially. Equal assignments are silent; changes emit Changed.
 - `T:System.ObjectDisposedException`: This theme or the assigned font is disposed.
 
 <a id="member-b93aa0a65c5a"></a>
-### DefaultFontSize
+### `DefaultFontSize`
 
 Kind: `property`
 

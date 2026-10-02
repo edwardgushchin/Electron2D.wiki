@@ -41,7 +41,7 @@ public class Electron2D.CenterContainer
 ## Member Details
 
 <a id="member-ce47ce1ea23c"></a>
-### .ctor
+### `CenterContainer()`
 
 Kind: `constructor`
 
@@ -54,7 +54,7 @@ public CenterContainer()
 Creates a container that centers children within its rectangle.
 
 <a id="member-c1440f75d53a"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -63,7 +63,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-11f7d64215be"></a>
-### GetAllowedSizeFlagsHorizontal
+### `GetAllowedSizeFlagsHorizontal()`
 
 Kind: `method`
 
@@ -72,7 +72,7 @@ protected override Electron2D.Control.SizeFlags[] GetAllowedSizeFlagsHorizontal(
 ```
 
 <a id="member-2b986dcd4ed2"></a>
-### GetAllowedSizeFlagsVertical
+### `GetAllowedSizeFlagsVertical()`
 
 Kind: `method`
 
@@ -81,7 +81,7 @@ protected override Electron2D.Control.SizeFlags[] GetAllowedSizeFlagsVertical()
 ```
 
 <a id="member-9e0cb73b6854"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -90,7 +90,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-2fbfb3febc40"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -99,7 +99,7 @@ protected override Electron2D.Vector2 OnGetMinimumSize()
 ```
 
 <a id="member-9231b80dd978"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -108,7 +108,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-6af948914025"></a>
-### UseTopLeft
+### `UseTopLeft`
 
 Kind: `property`
 

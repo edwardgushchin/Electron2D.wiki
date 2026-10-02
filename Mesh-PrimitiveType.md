@@ -36,7 +36,7 @@ public enum Electron2D.Mesh.PrimitiveType
 ## Member Details
 
 <a id="member-aca82f6fd984"></a>
-### LineStrip
+### `LineStrip`
 
 Kind: `enumValue`
 
@@ -49,7 +49,7 @@ public const Electron2D.Mesh.PrimitiveType LineStrip = 2
 Connected one-framebuffer-pixel line segments.
 
 <a id="member-65816fa857b5"></a>
-### Lines
+### `Lines`
 
 Kind: `enumValue`
 
@@ -62,7 +62,7 @@ public const Electron2D.Mesh.PrimitiveType Lines = 1
 Independent pairs of one-framebuffer-pixel line vertices.
 
 <a id="member-27398ddfbf94"></a>
-### Points
+### `Points`
 
 Kind: `enumValue`
 
@@ -75,7 +75,7 @@ public const Electron2D.Mesh.PrimitiveType Points = 0
 Independent one-framebuffer-pixel points.
 
 <a id="member-6445a68728fc"></a>
-### TriangleStrip
+### `TriangleStrip`
 
 Kind: `enumValue`
 
@@ -88,7 +88,7 @@ public const Electron2D.Mesh.PrimitiveType TriangleStrip = 4
 Connected triangles with alternating winding.
 
 <a id="member-765d748f4326"></a>
-### Triangles
+### `Triangles`
 
 Kind: `enumValue`
 

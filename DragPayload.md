@@ -36,7 +36,7 @@ The caller owns the value; the scene tree borrows the payload until the drag end
 ## Member Details
 
 <a id="member-268b5bd75dbd"></a>
-### .ctor
+### `DragPayload()`
 
 Kind: `constructor`
 

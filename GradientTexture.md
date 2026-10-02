@@ -55,7 +55,7 @@ Pixel work is coalesced until image access or renderer use. Source edits invalid
 ## Member Details
 
 <a id="member-fb82b6d07d22"></a>
-### .ctor
+### `GradientTexture()`
 
 Kind: `constructor`
 
@@ -68,7 +68,7 @@ public GradientTexture()
 Creates an uninitialized 64-by-64 linear gradient texture with a null source and UseHDR false.
 
 <a id="member-beb5469c22cd"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -77,7 +77,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-df21ced9bbff"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -86,7 +86,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-21c205e4321e"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -95,7 +95,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-0cc570ad4d7d"></a>
-### GetHeight
+### `GetHeight()`
 
 Kind: `method`
 
@@ -104,7 +104,7 @@ public override System.Int32 GetHeight()
 ```
 
 <a id="member-b1c11e695eba"></a>
-### GetImage
+### `GetImage()`
 
 Kind: `method`
 
@@ -117,7 +117,7 @@ public override Electron2D.Image GetImage()
 Flushes pending work and returns copied pixels. A null gradient preserves the last generated image. Checked buffer sizing or allocation can fail for very large dimensions; failure preserves the previous payload.
 
 <a id="member-433b63397f19"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -126,7 +126,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-7daec22dd844"></a>
-### GetSize
+### `GetSize()`
 
 Kind: `method`
 
@@ -135,7 +135,7 @@ public override Electron2D.Vector2 GetSize()
 ```
 
 <a id="member-b12474318fa3"></a>
-### GetWidth
+### `GetWidth()`
 
 Kind: `method`
 
@@ -144,7 +144,7 @@ public override System.Int32 GetWidth()
 ```
 
 <a id="member-20f05c0825ea"></a>
-### Fill
+### `Fill`
 
 Kind: `property`
 
@@ -166,7 +166,7 @@ Linear by default.
 - `T:System.ObjectDisposedException`: The texture is disposed.
 
 <a id="member-455daaa9e199"></a>
-### FillFrom
+### `FillFrom`
 
 Kind: `property`
 
@@ -188,7 +188,7 @@ Gets or sets start in UV coordinates; finite coordinates outside the unit square
 - `T:System.ObjectDisposedException`: The texture is disposed.
 
 <a id="member-d3d7f5a2ce4d"></a>
-### FillTo
+### `FillTo`
 
 Kind: `property`
 
@@ -210,7 +210,7 @@ Gets or sets end in UV coordinates. Equal endpoints sample offset zero; every as
 - `T:System.ObjectDisposedException`: The texture is disposed.
 
 <a id="member-8cb88e602bea"></a>
-### Gradient
+### `Gradient`
 
 Kind: `property`
 
@@ -231,7 +231,7 @@ null by default.
 - `T:System.ObjectDisposedException`: This texture or the supplied gradient is disposed.
 
 <a id="member-8c46ce7f5ca8"></a>
-### HasAlpha
+### `HasAlpha`
 
 Kind: `property`
 
@@ -244,7 +244,7 @@ public System.Boolean HasAlpha { get;  }
 Always true, including before initialization.
 
 <a id="member-bf958db3ace1"></a>
-### Height
+### `Height`
 
 Kind: `property`
 
@@ -266,7 +266,7 @@ Gets or sets vertical sample count, from 1 through 16384. Every assignment inval
 - `T:System.ObjectDisposedException`: The texture is disposed.
 
 <a id="member-66a4d0aba5c2"></a>
-### Repeat
+### `Repeat`
 
 Kind: `property`
 
@@ -288,7 +288,7 @@ None by default.
 - `T:System.ObjectDisposedException`: The texture is disposed.
 
 <a id="member-5b4a42443200"></a>
-### UseHDR
+### `UseHDR`
 
 Kind: `property`
 
@@ -309,7 +309,7 @@ false by default.
 - `T:System.ObjectDisposedException`: The texture is disposed.
 
 <a id="member-5c12a92d608b"></a>
-### Width
+### `Width`
 
 Kind: `property`
 

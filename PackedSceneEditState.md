@@ -39,7 +39,7 @@ Runtime builds support only Electron2D.PackedSceneEditState.Disabled. The remain
 ## Member Details
 
 <a id="member-e212d8437b18"></a>
-### Disabled
+### `Disabled`
 
 Kind: `enumValue`
 
@@ -52,7 +52,7 @@ public const Electron2D.PackedSceneEditState Disabled = 0
 Creates a runtime scene instance without editable-scene metadata.
 
 <a id="member-8bc5d20a005e"></a>
-### Instance
+### `Instance`
 
 Kind: `enumValue`
 
@@ -65,7 +65,7 @@ public const Electron2D.PackedSceneEditState Instance = 1
 Requests local editable-instance metadata from an editor build.
 
 <a id="member-51fc93a0bcf9"></a>
-### Main
+### `Main`
 
 Kind: `enumValue`
 
@@ -78,7 +78,7 @@ public const Electron2D.PackedSceneEditState Main = 2
 Requests main-scene editing metadata from an editor build.
 
 <a id="member-6291cc0c5f3a"></a>
-### MainInherited
+### `MainInherited`
 
 Kind: `enumValue`
 

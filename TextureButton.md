@@ -54,7 +54,7 @@ The normal, pressed, hover and mask resources determine the minimum in that orde
 ## Member Details
 
 <a id="member-c41f84988410"></a>
-### .ctor
+### `TextureButton()`
 
 Kind: `constructor`
 
@@ -67,7 +67,7 @@ public TextureButton()
 Creates an empty fully focusable button with natural-size texture placement.
 
 <a id="member-babd366419d7"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -76,7 +76,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-6c62c123ddcb"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -85,7 +85,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-f6670a66aac5"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -94,7 +94,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-a85d5ce0faaa"></a>
-### HasPoint
+### `HasPoint(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -111,7 +111,7 @@ Uses the most recently recorded image rectangle; before a recording or for an em
 - `T:System.ObjectDisposedException`: The assigned input mask is disposed.
 
 <a id="member-a2b3ce9cfd15"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -125,7 +125,7 @@ protected override Electron2D.Vector2 OnGetMinimumSize()
 - `T:System.InvalidOperationException`: A virtual texture size query continuously changes the button.
 
 <a id="member-3dadee92ecc0"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -138,7 +138,7 @@ protected override System.Void OnNotification(System.Int32 what)
 - `T:System.Exception`: Inherited notifications or borrowed texture drawing fail.
 
 <a id="member-7223c49e2ca3"></a>
-### FlipH
+### `FlipH`
 
 Kind: `property`
 
@@ -160,7 +160,7 @@ False initially.
 - `T:System.InvalidOperationException`: Attached access is off-owner or mutation occurs during scene capture.
 
 <a id="member-1db41a299b43"></a>
-### FlipV
+### `FlipV`
 
 Kind: `property`
 
@@ -182,7 +182,7 @@ False initially.
 - `T:System.InvalidOperationException`: Attached access is off-owner or mutation occurs during scene capture.
 
 <a id="member-559029aad489"></a>
-### IgnoreTextureSize
+### `IgnoreTextureSize`
 
 Kind: `property`
 
@@ -204,7 +204,7 @@ False initially; true supplies a zero intrinsic minimum.
 - `T:System.InvalidOperationException`: Attached access is off-owner or mutation occurs during scene capture.
 
 <a id="member-0cca8e24217c"></a>
-### StretchMode
+### `StretchMode`
 
 Kind: `property`
 
@@ -226,7 +226,7 @@ Keep initially. Undefined values are retained and use natural top-left placement
 - `T:System.InvalidOperationException`: Attached access is off-owner or mutation occurs during scene capture.
 
 <a id="member-13b9cf0319af"></a>
-### TextureClickMask
+### `TextureClickMask`
 
 Kind: `property`
 
@@ -252,7 +252,7 @@ Null initially. The input mask; unset uses the ordinary control rectangle.
 - `T:System.InvalidOperationException`: Attached access is off-owner or mutation occurs during scene capture.
 
 <a id="member-71c5b5a1939a"></a>
-### TextureDisabled
+### `TextureDisabled`
 
 Kind: `property`
 
@@ -278,7 +278,7 @@ Null initially. The disabled-state image; absent uses normal.
 - `T:System.InvalidOperationException`: Attached access is off-owner or mutation occurs during scene capture.
 
 <a id="member-8aafaf8559ed"></a>
-### TextureFocused
+### `TextureFocused`
 
 Kind: `property`
 
@@ -304,7 +304,7 @@ Null initially. The full-image focus overlay, stretched over the selected state 
 - `T:System.InvalidOperationException`: Attached access is off-owner or mutation occurs during scene capture.
 
 <a id="member-95db018783b7"></a>
-### TextureHover
+### `TextureHover`
 
 Kind: `property`
 
@@ -330,7 +330,7 @@ Null initially. The hover image; absent uses the pressed image while pressed, ot
 - `T:System.InvalidOperationException`: Attached access is off-owner or mutation occurs during scene capture.
 
 <a id="member-fdb569d6651c"></a>
-### TextureNormal
+### `TextureNormal`
 
 Kind: `property`
 
@@ -356,7 +356,7 @@ Null initially. The normal-state image; other states may fall back to it.
 - `T:System.InvalidOperationException`: Attached access is off-owner or mutation occurs during scene capture.
 
 <a id="member-c7ea9df147b1"></a>
-### TexturePressed
+### `TexturePressed`
 
 Kind: `property`
 

@@ -67,7 +67,7 @@ Events are mutable resources so action bindings can be configured in memory. A p
 ## Member Details
 
 <a id="member-30673fc38e4a"></a>
-### DeviceIdEmulation
+### `DeviceIdEmulation`
 
 Kind: `constant`
 
@@ -80,7 +80,7 @@ public const System.Int32 DeviceIdEmulation = -1
 Identifies input synthesized from another pointing-device family.
 
 <a id="member-6561bd6303ec"></a>
-### DeviceIdKeyboard
+### `DeviceIdKeyboard`
 
 Kind: `constant`
 
@@ -93,7 +93,7 @@ public const System.Int32 DeviceIdKeyboard = 16
 Identifies the primary keyboard.
 
 <a id="member-857e1c780c9b"></a>
-### DeviceIdMouse
+### `DeviceIdMouse`
 
 Kind: `constant`
 
@@ -106,7 +106,7 @@ public const System.Int32 DeviceIdMouse = 32
 Identifies the primary mouse.
 
 <a id="member-b3a607659ac9"></a>
-### .ctor
+### `InputEvent()`
 
 Kind: `constructor`
 
@@ -115,7 +115,7 @@ protected InputEvent()
 ```
 
 <a id="member-61353952891d"></a>
-### Accumulate
+### `Accumulate(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -129,7 +129,7 @@ Attempts to merge a newer compatible motion event into this event.
 
 #### Returns
 
-when this event was updated; otherwise .
+true when this event was updated; otherwise false.
 
 #### Parameters
 
@@ -137,11 +137,11 @@ when this event was updated; otherwise .
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: withEvent is .
+- `T:System.ArgumentNullException`: withEvent is null.
 - `T:System.ObjectDisposedException`: Either event is disposing or disposed.
 
 <a id="member-c22c02273937"></a>
-### AsText
+### `AsText()`
 
 Kind: `method`
 
@@ -162,7 +162,7 @@ A non-null description suitable for bindings and diagnostics.
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-611d5bb3d69e"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -171,7 +171,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-836e8230b2f3"></a>
-### CopyEventStateTo
+### `CopyEventStateTo(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -188,7 +188,7 @@ Copies this event's concrete state to another exact-type event.
 - `target`: The destination event.
 
 <a id="member-42bc7df56e54"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -197,7 +197,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-c5e3c1cd01a6"></a>
-### CreateEventInstance
+### `CreateEventInstance()`
 
 Kind: `method`
 
@@ -214,7 +214,7 @@ Creates a default instance of the exact concrete event type.
 A new event instance.
 
 <a id="member-140fc912aa72"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -227,7 +227,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 Removes this event from every action map entry before inherited resource cleanup and public disposal notification.
 
 <a id="member-f4e570411ec3"></a>
-### EmitInputChanged
+### `EmitInputChanged(System.Boolean)`
 
 Kind: `method`
 
@@ -249,7 +249,7 @@ Invalidates registered action state, optionally reports property-list changes, a
 - `T:System.Exception`: A public property-list or content-change handler throws after internal action state is invalidated.
 
 <a id="member-07ec17b3fad6"></a>
-### GetActionStrength
+### `GetActionStrength(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -273,12 +273,12 @@ A value from zero through one, or zero when the event does not match.
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-f550ce5829c3"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -287,7 +287,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-fcc8bf2f5bd6"></a>
-### IsAction
+### `IsAction(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -301,7 +301,7 @@ Gets whether this event matches a registered action.
 
 #### Returns
 
-when the process-wide input map contains a matching binding.
+true when the process-wide input map contains a matching binding.
 
 #### Parameters
 
@@ -311,12 +311,12 @@ when the process-wide input map contains a matching binding.
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-8c1bef185be9"></a>
-### IsActionPressed
+### `IsActionPressed(System.String, System.Boolean, System.Boolean)`
 
 Kind: `method`
 
@@ -330,7 +330,7 @@ Gets whether this event presses a registered action.
 
 #### Returns
 
-when the event matches, is pressed, and satisfies the echo policy.
+true when the event matches, is pressed, and satisfies the echo policy.
 
 #### Parameters
 
@@ -341,12 +341,12 @@ when the event matches, is pressed, and satisfies the echo policy.
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-a2320419cc90"></a>
-### IsActionReleased
+### `IsActionReleased(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -360,7 +360,7 @@ Gets whether this event releases a registered action.
 
 #### Returns
 
-when the event matches and its effective pressed state is false, including cancellation.
+true when the event matches and its effective pressed state is false, including cancellation.
 
 #### Parameters
 
@@ -370,12 +370,12 @@ when the event matches and its effective pressed state is false, including cance
 #### Exceptions
 
 - `T:System.ArgumentException`: action is empty or whitespace.
-- `T:System.ArgumentNullException`: action is .
+- `T:System.ArgumentNullException`: action is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The action is not registered.
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-be00b9a401bc"></a>
-### IsActionType
+### `IsActionType()`
 
 Kind: `method`
 
@@ -389,14 +389,14 @@ Gets whether this event type may be bound to an input action.
 
 #### Returns
 
-for key, mouse-button, gamepad-button, gamepad-motion, and action events.
+true for key, mouse-button, gamepad-button, gamepad-motion, and action events.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-2f81da82f012"></a>
-### IsCanceled
+### `IsCanceled()`
 
 Kind: `method`
 
@@ -410,14 +410,14 @@ Gets whether the event was canceled by its source.
 
 #### Returns
 
-for a canceled event; otherwise .
+true for a canceled event; otherwise false.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-06e815592a70"></a>
-### IsEcho
+### `IsEcho()`
 
 Kind: `method`
 
@@ -431,14 +431,14 @@ Gets whether this is an operating-system key-repeat event.
 
 #### Returns
 
-except for a repeating Electron2D.InputEventKey.
+false except for a repeating Electron2D.InputEventKey.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-7b20109fa0a2"></a>
-### IsMatch
+### `IsMatch(Electron2D.InputEvent, System.Boolean)`
 
 Kind: `method`
 
@@ -456,7 +456,7 @@ An action event can match a physical event through its named action. Exact actio
 
 #### Returns
 
-when the event-type comparison succeeds.
+true when the event-type comparison succeeds.
 
 #### Parameters
 
@@ -465,11 +465,11 @@ when the event-type comparison succeeds.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: event is .
+- `T:System.ArgumentNullException`: event is null.
 - `T:System.ObjectDisposedException`: Either event is disposing or disposed.
 
 <a id="member-872f0c112500"></a>
-### IsPressed
+### `IsPressed()`
 
 Kind: `method`
 
@@ -483,14 +483,14 @@ Gets whether the event represents a non-canceled press.
 
 #### Returns
 
-only when the event is pressed and not canceled.
+true only when the event is pressed and not canceled.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-c691e0f8e5a0"></a>
-### IsReleased
+### `IsReleased()`
 
 Kind: `method`
 
@@ -504,14 +504,14 @@ Gets whether the event represents a non-canceled release.
 
 #### Returns
 
-only when the event is not pressed and not canceled.
+true only when the event is not pressed and not canceled.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-a3cea99d4e88"></a>
-### ToString
+### `ToString()`
 
 Kind: `method`
 
@@ -532,7 +532,7 @@ The current human-readable event description.
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-72bead23a001"></a>
-### ValidateFinite
+### `ValidateFinite(Electron2D.Transform, System.String)`
 
 Kind: `method`
 
@@ -554,7 +554,7 @@ Rejects a non-finite event-coordinate transform.
 - `T:System.ArgumentOutOfRangeException`: value contains NaN or infinity.
 
 <a id="member-170c7359b95d"></a>
-### ValidateFinite
+### `ValidateFinite(Electron2D.Vector2, System.String)`
 
 Kind: `method`
 
@@ -576,7 +576,7 @@ Rejects non-finite two-dimensional event data.
 - `T:System.ArgumentOutOfRangeException`: value contains NaN or infinity.
 
 <a id="member-dda8846dd218"></a>
-### XformedBy
+### `XformedBy(Electron2D.Transform, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -606,7 +606,7 @@ A transformed copy for positional events; this same event for non-positional eve
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-144499a9bd1c"></a>
-### CanceledState
+### `CanceledState`
 
 Kind: `property`
 
@@ -619,7 +619,7 @@ protected System.Boolean CanceledState { get; set; }
 Gets or sets the raw cancellation state used by concrete cancelable events.
 
 <a id="member-b5ef0822f98b"></a>
-### Device
+### `Device`
 
 Kind: `property`
 
@@ -641,7 +641,7 @@ A host-defined identifier. Negative values are reserved for synthesized or inter
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-d19c9cc233b2"></a>
-### PressedState
+### `PressedState`
 
 Kind: `property`
 

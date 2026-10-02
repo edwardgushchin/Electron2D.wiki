@@ -34,7 +34,7 @@ public sealed class Electron2D.EngineVersionInfo
 ## Member Details
 
 <a id="member-941632e5c9c1"></a>
-### ToString
+### `ToString()`
 
 Kind: `method`
 
@@ -51,7 +51,7 @@ Returns the complete product version string.
 Electron2D.EngineVersionInfo.InformationalVersion.
 
 <a id="member-c11003361010"></a>
-### AssemblyVersion
+### `AssemblyVersion`
 
 Kind: `property`
 
@@ -68,7 +68,7 @@ Gets the numeric assembly version.
 The immutable version reported by the loaded Electron2D assembly.
 
 <a id="member-64f04c593fe2"></a>
-### InformationalVersion
+### `InformationalVersion`
 
 Kind: `property`
 

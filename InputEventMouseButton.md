@@ -45,7 +45,7 @@ public sealed class Electron2D.InputEventMouseButton
 ## Member Details
 
 <a id="member-7f7f0bc5c07b"></a>
-### .ctor
+### `InputEventMouseButton()`
 
 Kind: `constructor`
 
@@ -54,7 +54,7 @@ public InputEventMouseButton()
 ```
 
 <a id="member-60472fc769b5"></a>
-### AsText
+### `AsText()`
 
 Kind: `method`
 
@@ -79,7 +79,7 @@ A known button description, or `Button #n` for an unknown numeric identifier.
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-4da08865df11"></a>
-### CopyEventStateTo
+### `CopyEventStateTo(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -88,7 +88,7 @@ protected override System.Void CopyEventStateTo(Electron2D.InputEvent target)
 ```
 
 <a id="member-e1b81c1de1a0"></a>
-### CreateEventInstance
+### `CreateEventInstance()`
 
 Kind: `method`
 
@@ -97,7 +97,7 @@ protected override Electron2D.InputEvent CreateEventInstance()
 ```
 
 <a id="member-bc619c089dde"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -106,7 +106,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-630030411816"></a>
-### IsMatch
+### `IsMatch(Electron2D.InputEvent, System.Boolean)`
 
 Kind: `method`
 
@@ -115,7 +115,7 @@ public override System.Boolean IsMatch(Electron2D.InputEvent event, System.Boole
 ```
 
 <a id="member-83374bac16f3"></a>
-### XformedBy
+### `XformedBy(Electron2D.Transform, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -128,7 +128,7 @@ public override Electron2D.InputEvent XformedBy(Electron2D.Transform transform, 
 - `T:System.ArgumentOutOfRangeException`: transform or localOffset is nonfinite, or transformed coordinates overflow; rejected before copying.
 
 <a id="member-6ebb41f684a3"></a>
-### ButtonIndex
+### `ButtonIndex`
 
 Kind: `property`
 
@@ -150,7 +150,7 @@ Electron2D.MouseButton.None by default; caller-supplied numeric values are retai
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-d66728a3890c"></a>
-### Canceled
+### `Canceled`
 
 Kind: `property`
 
@@ -172,7 +172,7 @@ A canceled event is neither pressed nor released.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-cbb03931e3d3"></a>
-### DoubleClick
+### `DoubleClick`
 
 Kind: `property`
 
@@ -186,7 +186,7 @@ Gets or sets whether this press completed a double click.
 
 #### Value
 
-by default.
+false by default.
 
 #### Exceptions
 
@@ -194,7 +194,7 @@ by default.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-257e00ad7820"></a>
-### Factor
+### `Factor`
 
 Kind: `property`
 
@@ -216,7 +216,7 @@ The source amount; high-precision wheel events use it as their scroll amount. Ze
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-c5896e690617"></a>
-### Pressed
+### `Pressed`
 
 Kind: `property`
 
@@ -230,7 +230,7 @@ Gets or sets whether the button is pressed.
 
 #### Value
 
-for a release; for a press.
+false for a release; true for a press.
 
 #### Exceptions
 

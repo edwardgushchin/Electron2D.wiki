@@ -60,7 +60,7 @@ public enum Electron2D.JoyButton
 ## Member Details
 
 <a id="member-faf8a954decf"></a>
-### A
+### `A`
 
 Kind: `enumValue`
 
@@ -73,7 +73,7 @@ public const Electron2D.JoyButton A = 0
 Identifies the bottom face button.
 
 <a id="member-b5f7dea0f130"></a>
-### B
+### `B`
 
 Kind: `enumValue`
 
@@ -86,7 +86,7 @@ public const Electron2D.JoyButton B = 1
 Identifies the right face button.
 
 <a id="member-f8d9839a314c"></a>
-### Back
+### `Back`
 
 Kind: `enumValue`
 
@@ -99,7 +99,7 @@ public const Electron2D.JoyButton Back = 4
 Identifies Back or Select.
 
 <a id="member-76480f33d044"></a>
-### DpadDown
+### `DpadDown`
 
 Kind: `enumValue`
 
@@ -112,7 +112,7 @@ public const Electron2D.JoyButton DpadDown = 12
 Identifies D-pad down.
 
 <a id="member-ed8fc062d6a4"></a>
-### DpadLeft
+### `DpadLeft`
 
 Kind: `enumValue`
 
@@ -125,7 +125,7 @@ public const Electron2D.JoyButton DpadLeft = 13
 Identifies D-pad left.
 
 <a id="member-f66fa10985f9"></a>
-### DpadRight
+### `DpadRight`
 
 Kind: `enumValue`
 
@@ -138,7 +138,7 @@ public const Electron2D.JoyButton DpadRight = 14
 Identifies D-pad right.
 
 <a id="member-9ff2962077cd"></a>
-### DpadUp
+### `DpadUp`
 
 Kind: `enumValue`
 
@@ -151,7 +151,7 @@ public const Electron2D.JoyButton DpadUp = 11
 Identifies D-pad up.
 
 <a id="member-a3a552ee860f"></a>
-### Guide
+### `Guide`
 
 Kind: `enumValue`
 
@@ -164,7 +164,7 @@ public const Electron2D.JoyButton Guide = 5
 Identifies the guide or home button.
 
 <a id="member-812bfbbb7fb6"></a>
-### Invalid
+### `Invalid`
 
 Kind: `enumValue`
 
@@ -177,7 +177,7 @@ public const Electron2D.JoyButton Invalid = -1
 Identifies an invalid button.
 
 <a id="member-b995e47896db"></a>
-### LeftShoulder
+### `LeftShoulder`
 
 Kind: `enumValue`
 
@@ -190,7 +190,7 @@ public const Electron2D.JoyButton LeftShoulder = 9
 Identifies the left shoulder button.
 
 <a id="member-57bec3c17972"></a>
-### LeftStick
+### `LeftStick`
 
 Kind: `enumValue`
 
@@ -203,7 +203,7 @@ public const Electron2D.JoyButton LeftStick = 7
 Identifies the left-stick button.
 
 <a id="member-af0ca8639871"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -216,7 +216,7 @@ public const Electron2D.JoyButton Max = 128
 Marks the conventional raw button count; event values can exceed it.
 
 <a id="member-3ce667c00c2c"></a>
-### Misc1
+### `Misc1`
 
 Kind: `enumValue`
 
@@ -229,7 +229,7 @@ public const Electron2D.JoyButton Misc1 = 15
 Identifies the first miscellaneous controller button.
 
 <a id="member-fb112bc61234"></a>
-### Misc2
+### `Misc2`
 
 Kind: `enumValue`
 
@@ -242,7 +242,7 @@ public const Electron2D.JoyButton Misc2 = 21
 Identifies the second miscellaneous controller button.
 
 <a id="member-b2875f689146"></a>
-### Misc3
+### `Misc3`
 
 Kind: `enumValue`
 
@@ -255,7 +255,7 @@ public const Electron2D.JoyButton Misc3 = 22
 Identifies the third miscellaneous controller button.
 
 <a id="member-2dd61cadf438"></a>
-### Misc4
+### `Misc4`
 
 Kind: `enumValue`
 
@@ -268,7 +268,7 @@ public const Electron2D.JoyButton Misc4 = 23
 Identifies the fourth miscellaneous controller button.
 
 <a id="member-6e172dddfb59"></a>
-### Misc5
+### `Misc5`
 
 Kind: `enumValue`
 
@@ -281,7 +281,7 @@ public const Electron2D.JoyButton Misc5 = 24
 Identifies the fifth miscellaneous controller button.
 
 <a id="member-6a7b6768006f"></a>
-### Misc6
+### `Misc6`
 
 Kind: `enumValue`
 
@@ -294,7 +294,7 @@ public const Electron2D.JoyButton Misc6 = 25
 Identifies the sixth miscellaneous controller button.
 
 <a id="member-29dce77d09ee"></a>
-### Paddle1
+### `Paddle1`
 
 Kind: `enumValue`
 
@@ -307,7 +307,7 @@ public const Electron2D.JoyButton Paddle1 = 16
 Identifies paddle one.
 
 <a id="member-07459602ed4a"></a>
-### Paddle2
+### `Paddle2`
 
 Kind: `enumValue`
 
@@ -320,7 +320,7 @@ public const Electron2D.JoyButton Paddle2 = 17
 Identifies paddle two.
 
 <a id="member-49e67c2e5f2e"></a>
-### Paddle3
+### `Paddle3`
 
 Kind: `enumValue`
 
@@ -333,7 +333,7 @@ public const Electron2D.JoyButton Paddle3 = 18
 Identifies paddle three.
 
 <a id="member-b57cea8628e0"></a>
-### Paddle4
+### `Paddle4`
 
 Kind: `enumValue`
 
@@ -346,7 +346,7 @@ public const Electron2D.JoyButton Paddle4 = 19
 Identifies paddle four.
 
 <a id="member-bfe4fb87c5df"></a>
-### RightShoulder
+### `RightShoulder`
 
 Kind: `enumValue`
 
@@ -359,7 +359,7 @@ public const Electron2D.JoyButton RightShoulder = 10
 Identifies the right shoulder button.
 
 <a id="member-8eb87a6f8b9e"></a>
-### RightStick
+### `RightStick`
 
 Kind: `enumValue`
 
@@ -372,7 +372,7 @@ public const Electron2D.JoyButton RightStick = 8
 Identifies the right-stick button.
 
 <a id="member-01dd68ba593f"></a>
-### SdlMax
+### `SdlMax`
 
 Kind: `enumValue`
 
@@ -385,7 +385,7 @@ public const Electron2D.JoyButton SdlMax = 26
 Marks the count of standardized SDL controller buttons.
 
 <a id="member-5ac1a6ab5539"></a>
-### Start
+### `Start`
 
 Kind: `enumValue`
 
@@ -398,7 +398,7 @@ public const Electron2D.JoyButton Start = 6
 Identifies Start.
 
 <a id="member-347aabe61a5b"></a>
-### Touchpad
+### `Touchpad`
 
 Kind: `enumValue`
 
@@ -411,7 +411,7 @@ public const Electron2D.JoyButton Touchpad = 20
 Identifies the touchpad button.
 
 <a id="member-8a39b7666928"></a>
-### X
+### `X`
 
 Kind: `enumValue`
 
@@ -424,7 +424,7 @@ public const Electron2D.JoyButton X = 2
 Identifies the left face button.
 
 <a id="member-cf2291c6c5af"></a>
-### Y
+### `Y`
 
 Kind: `enumValue`
 

@@ -35,7 +35,7 @@ public enum Electron2D.CellularDistanceFunction
 ## Member Details
 
 <a id="member-aac72b1197e9"></a>
-### Euclidean
+### `Euclidean`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.CellularDistanceFunction Euclidean = 0
 Euclidean mode.
 
 <a id="member-31f29abc3404"></a>
-### EuclideanSquared
+### `EuclideanSquared`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.CellularDistanceFunction EuclideanSquared = 1
 EuclideanSquared mode.
 
 <a id="member-65a628e17204"></a>
-### Hybrid
+### `Hybrid`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.CellularDistanceFunction Hybrid = 3
 Hybrid mode.
 
 <a id="member-080f5b10f871"></a>
-### Manhattan
+### `Manhattan`
 
 Kind: `enumValue`
 

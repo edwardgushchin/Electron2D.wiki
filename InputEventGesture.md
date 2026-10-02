@@ -37,7 +37,7 @@ public abstract class Electron2D.InputEventGesture
 ## Member Details
 
 <a id="member-cbad1badf916"></a>
-### .ctor
+### `InputEventGesture()`
 
 Kind: `constructor`
 
@@ -50,7 +50,7 @@ protected InputEventGesture()
 Initializes a gesture event with the primary touch-device identifier.
 
 <a id="member-b3045be37c6f"></a>
-### CopyEventStateTo
+### `CopyEventStateTo(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -59,7 +59,7 @@ protected override System.Void CopyEventStateTo(Electron2D.InputEvent target)
 ```
 
 <a id="member-8e61645a144e"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -68,7 +68,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-8e18bbea1a7a"></a>
-### Position
+### `Position`
 
 Kind: `property`
 

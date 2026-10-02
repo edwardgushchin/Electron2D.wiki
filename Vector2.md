@@ -119,7 +119,7 @@ The value uses single-precision components and screen-space direction constants 
 ## Member Details
 
 <a id="member-430ef36922bd"></a>
-### .ctor
+### `Vector2(Electron2D.Vector2i)`
 
 Kind: `constructor`
 
@@ -140,7 +140,7 @@ Large integer components can lose low-order precision during conversion.
 - `value`: The integer vector whose components are converted exactly to single precision when representable.
 
 <a id="member-31dfd3d8c223"></a>
-### .ctor
+### `Vector2(System.Single, System.Single)`
 
 Kind: `constructor`
 
@@ -158,7 +158,7 @@ Initializes a vector from horizontal and vertical components.
 - `y`: The vertical component.
 
 <a id="member-61b503208890"></a>
-### X
+### `X`
 
 Kind: `field`
 
@@ -171,7 +171,7 @@ public System.Single X
 Gets or sets the horizontal component.
 
 <a id="member-076f5237afa9"></a>
-### Y
+### `Y`
 
 Kind: `field`
 
@@ -184,7 +184,7 @@ public System.Single Y
 Gets or sets the vertical component.
 
 <a id="member-2a008b357041"></a>
-### Item
+### `Item(System.Int32)`
 
 Kind: `indexer`
 
@@ -209,7 +209,7 @@ The selected component.
 - `T:System.ArgumentOutOfRangeException`: index is not zero or one.
 
 <a id="member-fa0e0a238a94"></a>
-### Abs
+### `Abs()`
 
 Kind: `method`
 
@@ -226,7 +226,7 @@ Returns a vector containing the absolute value of each component.
 The componentwise absolute value.
 
 <a id="member-819eb6beb61a"></a>
-### Angle
+### `Angle()`
 
 Kind: `method`
 
@@ -243,7 +243,7 @@ Returns the angle from the positive X axis to this vector.
 The clockwise screen-space angle in radians.
 
 <a id="member-7dfab3cd3213"></a>
-### AngleTo
+### `AngleTo(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -264,7 +264,7 @@ The signed angle in radians in the range from negative pi through positive pi.
 - `to`: The destination vector.
 
 <a id="member-b2eab7ccd61e"></a>
-### AngleToPoint
+### `AngleToPoint(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -285,7 +285,7 @@ The clockwise screen-space angle from the positive X axis, in radians.
 - `to`: The destination point.
 
 <a id="member-e85db522987c"></a>
-### Aspect
+### `Aspect()`
 
 Kind: `method`
 
@@ -302,7 +302,7 @@ Returns the ratio of the horizontal component to the vertical component.
 `X / Y`, including normal IEEE 754 division behavior.
 
 <a id="member-cdf45daa5f0e"></a>
-### BezierDerivative
+### `BezierDerivative(Electron2D.Vector2, Electron2D.Vector2, Electron2D.Vector2, System.Single)`
 
 Kind: `method`
 
@@ -326,7 +326,7 @@ The curve derivative at t.
 - `t`: The curve parameter; values outside zero through one extrapolate.
 
 <a id="member-c99401f6681f"></a>
-### BezierInterpolate
+### `BezierInterpolate(Electron2D.Vector2, Electron2D.Vector2, Electron2D.Vector2, System.Single)`
 
 Kind: `method`
 
@@ -350,7 +350,7 @@ The interpolated curve point.
 - `t`: The curve parameter; values outside zero through one extrapolate.
 
 <a id="member-529cd463b184"></a>
-### Bounce
+### `Bounce(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -375,7 +375,7 @@ The vector reflected across the line's normal plane.
 - `normal`: The normalized line normal.
 
 <a id="member-62d2028fa97c"></a>
-### Ceil
+### `Ceil()`
 
 Kind: `method`
 
@@ -392,7 +392,7 @@ Rounds both components upward toward positive infinity.
 The componentwise ceiling.
 
 <a id="member-738864b8556d"></a>
-### Clamp
+### `Clamp(Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -418,7 +418,7 @@ The clamped vector.
 - `T:System.ArgumentException`: A lower bound is greater than its corresponding upper bound.
 
 <a id="member-0ccc701009f9"></a>
-### Clamp
+### `Clamp(System.Single, System.Single)`
 
 Kind: `method`
 
@@ -444,7 +444,7 @@ The clamped vector.
 - `T:System.ArgumentException`: min is greater than max.
 
 <a id="member-b5da76ccb50e"></a>
-### Cross
+### `Cross(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -465,7 +465,7 @@ The signed parallelogram area; positive means with is clockwise in screen space.
 - `with`: The other vector.
 
 <a id="member-6e3fe9079371"></a>
-### CubicInterpolate
+### `CubicInterpolate(Electron2D.Vector2, Electron2D.Vector2, Electron2D.Vector2, System.Single)`
 
 Kind: `method`
 
@@ -489,7 +489,7 @@ The interpolated vector.
 - `weight`: The interpolation weight; values outside zero through one extrapolate.
 
 <a id="member-76347d35d4dc"></a>
-### CubicInterpolateInTime
+### `CubicInterpolateInTime(Electron2D.Vector2, Electron2D.Vector2, Electron2D.Vector2, System.Single, System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -516,7 +516,7 @@ The time-aware interpolated vector.
 - `postBTime`: The time assigned to postB.
 
 <a id="member-4f4097e839dd"></a>
-### Deconstruct
+### `Deconstruct(ref System.Single, ref System.Single)`
 
 Kind: `method`
 
@@ -525,7 +525,7 @@ public System.Void Deconstruct(out System.Single x, out System.Single y)
 ```
 
 <a id="member-6cba7f8c3e06"></a>
-### DirectionTo
+### `DirectionTo(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -546,7 +546,7 @@ The normalized difference, or Electron2D.Vector2.Zero when the difference is zer
 - `to`: The destination point.
 
 <a id="member-8144d2f8ce86"></a>
-### DistanceSquaredTo
+### `DistanceSquaredTo(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -567,7 +567,7 @@ The squared distance.
 - `to`: The destination point.
 
 <a id="member-a7936d137881"></a>
-### DistanceTo
+### `DistanceTo(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -588,7 +588,7 @@ The distance.
 - `to`: The destination point.
 
 <a id="member-9119d488d45e"></a>
-### Dot
+### `Dot(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -609,7 +609,7 @@ Returns the dot product with another vector.
 - `with`: The other vector.
 
 <a id="member-7528539d9b0d"></a>
-### Equals
+### `Equals(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -623,14 +623,14 @@ Tests both components for exact equality.
 
 #### Returns
 
-when both corresponding components are exactly equal.
+true when both corresponding components are exactly equal.
 
 #### Parameters
 
 - `other`: The vector to compare.
 
 <a id="member-c4d055575f13"></a>
-### Equals
+### `Equals(System.Object)`
 
 Kind: `method`
 
@@ -644,14 +644,14 @@ Tests whether another object is an exactly equal vector.
 
 #### Returns
 
-when obj is a vector with equal components.
+true when obj is a vector with equal components.
 
 #### Parameters
 
 - `obj`: The object to compare.
 
 <a id="member-8cc53fc6a66d"></a>
-### Floor
+### `Floor()`
 
 Kind: `method`
 
@@ -668,7 +668,7 @@ Rounds both components downward toward negative infinity.
 The componentwise floor.
 
 <a id="member-42c69cbd1ff0"></a>
-### FromAngle
+### `FromAngle(System.Single)`
 
 Kind: `method`
 
@@ -689,7 +689,7 @@ Creates an approximately unit vector from an angle.
 - `angle`: The clockwise screen-space angle in radians.
 
 <a id="member-1f8f82b46d3d"></a>
-### GetHashCode
+### `GetHashCode()`
 
 Kind: `method`
 
@@ -706,7 +706,7 @@ Returns a hash code based on both components.
 The component hash code.
 
 <a id="member-6c0238f073b2"></a>
-### Inverse
+### `Inverse()`
 
 Kind: `method`
 
@@ -723,7 +723,7 @@ Returns the componentwise reciprocal.
 `(1 / X, 1 / Y)`, including normal IEEE 754 zero-division behavior.
 
 <a id="member-9a225cf912f0"></a>
-### IsEqualApprox
+### `IsEqualApprox(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -737,14 +737,14 @@ Tests both components for scale-aware approximate equality.
 
 #### Returns
 
-when both components are approximately equal.
+true when both components are approximately equal.
 
 #### Parameters
 
 - `other`: The vector to compare.
 
 <a id="member-3c6343102a1e"></a>
-### IsFinite
+### `IsFinite()`
 
 Kind: `method`
 
@@ -758,10 +758,10 @@ Tests whether both components are finite.
 
 #### Returns
 
-when neither component is NaN or infinity.
+true when neither component is NaN or infinity.
 
 <a id="member-04a76808c33d"></a>
-### IsNormalized
+### `IsNormalized()`
 
 Kind: `method`
 
@@ -775,10 +775,10 @@ Tests whether the squared length is approximately one.
 
 #### Returns
 
-when the vector is approximately unit length.
+true when the vector is approximately unit length.
 
 <a id="member-c63f5bef606b"></a>
-### IsZeroApprox
+### `IsZeroApprox()`
 
 Kind: `method`
 
@@ -792,10 +792,10 @@ Tests whether both components are approximately zero.
 
 #### Returns
 
-when each component's absolute value is below the comparison tolerance.
+true when each component's absolute value is below the comparison tolerance.
 
 <a id="member-6e8d5424cf2f"></a>
-### Length
+### `Length()`
 
 Kind: `method`
 
@@ -812,7 +812,7 @@ Returns the Euclidean length.
 The square root of Electron2D.Vector2.LengthSquared.
 
 <a id="member-f22e0b2b3019"></a>
-### LengthSquared
+### `LengthSquared()`
 
 Kind: `method`
 
@@ -829,7 +829,7 @@ Returns the squared Euclidean length.
 `X * X + Y * Y`.
 
 <a id="member-40eafa2ece5b"></a>
-### Lerp
+### `Lerp(Electron2D.Vector2, System.Single)`
 
 Kind: `method`
 
@@ -851,7 +851,7 @@ The componentwise linear interpolation.
 - `weight`: The interpolation weight; values outside zero through one extrapolate.
 
 <a id="member-f6de0a393e18"></a>
-### LimitLength
+### `LimitLength(System.Single)`
 
 Kind: `method`
 
@@ -876,7 +876,7 @@ This vector unchanged when already shorter, otherwise a vector with the requeste
 - `length`: The maximum length.
 
 <a id="member-0e8276a78339"></a>
-### Max
+### `Max(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -897,7 +897,7 @@ The componentwise maximum.
 - `with`: The other vector.
 
 <a id="member-47725b983bc0"></a>
-### Max
+### `Max(System.Single)`
 
 Kind: `method`
 
@@ -918,7 +918,7 @@ The componentwise maximum.
 - `with`: The scalar compared with both components.
 
 <a id="member-20742517cad9"></a>
-### MaxAxisIndex
+### `MaxAxisIndex()`
 
 Kind: `method`
 
@@ -935,7 +935,7 @@ Returns the axis containing the greatest component.
 Electron2D.Vector2.Axis.X when components are equal; otherwise the greatest component's axis.
 
 <a id="member-680677f76165"></a>
-### Min
+### `Min(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -956,7 +956,7 @@ The componentwise minimum.
 - `with`: The other vector.
 
 <a id="member-81a2cfd6f446"></a>
-### Min
+### `Min(System.Single)`
 
 Kind: `method`
 
@@ -977,7 +977,7 @@ The componentwise minimum.
 - `with`: The scalar compared with both components.
 
 <a id="member-bb11a3d796a3"></a>
-### MinAxisIndex
+### `MinAxisIndex()`
 
 Kind: `method`
 
@@ -994,7 +994,7 @@ Returns the axis containing the least component.
 Electron2D.Vector2.Axis.Y when components are equal; otherwise the least component's axis.
 
 <a id="member-ae7da6fe2a6a"></a>
-### MoveToward
+### `MoveToward(Electron2D.Vector2, System.Single)`
 
 Kind: `method`
 
@@ -1020,7 +1020,7 @@ The moved vector, or to when within the step or source proximity threshold.
 - `delta`: The signed distance to move. Negative values move away.
 
 <a id="member-296a13d620ad"></a>
-### Normalized
+### `Normalized()`
 
 Kind: `method`
 
@@ -1041,7 +1041,7 @@ Near-zero finite inputs can lose precision.
 A normalized vector, or Electron2D.Vector2.Zero when the input is zero or non-finite.
 
 <a id="member-fb32a0bf9666"></a>
-### Orthogonal
+### `Orthogonal()`
 
 Kind: `method`
 
@@ -1058,7 +1058,7 @@ Returns a perpendicular vector rotated 90 degrees counter-clockwise in screen sp
 `(Y, -X)` with the same length as this vector.
 
 <a id="member-01a1736c5d98"></a>
-### PosMod
+### `PosMod(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1079,7 +1079,7 @@ The componentwise canonical remainders using each divisor's sign.
 - `mod`: The component divisors.
 
 <a id="member-237bedc993e8"></a>
-### PosMod
+### `PosMod(System.Single)`
 
 Kind: `method`
 
@@ -1100,7 +1100,7 @@ The componentwise canonical remainder using the divisor's sign.
 - `mod`: The scalar divisor.
 
 <a id="member-8fcfb3128a04"></a>
-### Project
+### `Project(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1125,7 +1125,7 @@ A vector parallel to onNormal.
 - `onNormal`: The projection direction; it does not need to be normalized.
 
 <a id="member-273d8e30f61a"></a>
-### Reflect
+### `Reflect(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1150,7 +1150,7 @@ This line-reflection convention is the inverse sign of the plane-normal reflecti
 - `normal`: The normalized line normal.
 
 <a id="member-e193b551ec59"></a>
-### Rotated
+### `Rotated(System.Single)`
 
 Kind: `method`
 
@@ -1171,7 +1171,7 @@ The rotated vector.
 - `angle`: The clockwise screen-space angle in radians.
 
 <a id="member-812d5feb5a2e"></a>
-### Round
+### `Round()`
 
 Kind: `method`
 
@@ -1188,7 +1188,7 @@ Rounds both components to the nearest integer with midpoint-to-even behavior.
 The componentwise rounded vector.
 
 <a id="member-e364900aa052"></a>
-### Sign
+### `Sign()`
 
 Kind: `method`
 
@@ -1209,7 +1209,7 @@ Components containing negative one, zero, or positive one.
 - `T:System.ArithmeticException`: A component is NaN.
 
 <a id="member-0ddf26df324d"></a>
-### Slerp
+### `Slerp(Electron2D.Vector2, System.Single)`
 
 Kind: `method`
 
@@ -1231,7 +1231,7 @@ The spherical interpolation, or linear interpolation when either vector has zero
 - `weight`: The interpolation weight; values outside zero through one extrapolate.
 
 <a id="member-e27d19c0723d"></a>
-### Slide
+### `Slide(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1256,7 +1256,7 @@ The component perpendicular to normal.
 - `normal`: The normalized line normal.
 
 <a id="member-e36056fe0291"></a>
-### Snapped
+### `Snapped(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1277,7 +1277,7 @@ The snapped vector.
 - `step`: The componentwise step. A zero component leaves the corresponding value unchanged.
 
 <a id="member-e1094bb83005"></a>
-### Snapped
+### `Snapped(System.Single)`
 
 Kind: `method`
 
@@ -1298,7 +1298,7 @@ The snapped vector.
 - `step`: The scalar step. Zero leaves both values unchanged.
 
 <a id="member-b155b38d3cf3"></a>
-### ToString
+### `ToString()`
 
 Kind: `method`
 
@@ -1315,7 +1315,7 @@ Formats both components using invariant culture.
 A parenthesized component pair.
 
 <a id="member-0066fdb6a65b"></a>
-### ToString
+### `ToString(System.String)`
 
 Kind: `method`
 
@@ -1333,14 +1333,14 @@ A parenthesized component pair.
 
 #### Parameters
 
-- `format`: A standard or custom numeric format, or for the default format.
+- `format`: A standard or custom numeric format, or null for the default format.
 
 #### Exceptions
 
 - `T:System.FormatException`: format is invalid.
 
 <a id="member-eecd01084b65"></a>
-### op_Addition
+### `op_Addition(Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `operator`
 
@@ -1362,7 +1362,7 @@ The componentwise sum.
 - `right`: The second vector.
 
 <a id="member-ddc5eb0f24c6"></a>
-### op_Division
+### `op_Division(Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `operator`
 
@@ -1384,7 +1384,7 @@ The IEEE 754 componentwise quotient.
 - `right`: The component divisors.
 
 <a id="member-ddf2a334ed46"></a>
-### op_Division
+### `op_Division(Electron2D.Vector2, System.Single)`
 
 Kind: `operator`
 
@@ -1406,7 +1406,7 @@ The IEEE 754 componentwise quotient.
 - `divisor`: The scalar divisor.
 
 <a id="member-411f1732b685"></a>
-### op_Equality
+### `op_Equality(Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `operator`
 
@@ -1420,7 +1420,7 @@ Tests both components for exact equality.
 
 #### Returns
 
-when both corresponding components are exactly equal.
+true when both corresponding components are exactly equal.
 
 #### Parameters
 
@@ -1428,7 +1428,7 @@ when both corresponding components are exactly equal.
 - `right`: The second vector.
 
 <a id="member-f7b4611f6316"></a>
-### op_GreaterThan
+### `op_GreaterThan(Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `operator`
 
@@ -1442,7 +1442,7 @@ Compares vectors lexicographically by X and then Y.
 
 #### Returns
 
-when left sorts after right.
+true when left sorts after right.
 
 #### Parameters
 
@@ -1450,7 +1450,7 @@ when left sorts after right.
 - `right`: The second vector.
 
 <a id="member-62384ee41d63"></a>
-### op_GreaterThanOrEqual
+### `op_GreaterThanOrEqual(Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `operator`
 
@@ -1464,7 +1464,7 @@ Compares vectors lexicographically by X and then Y.
 
 #### Returns
 
-when left does not sort before right.
+true when left does not sort before right.
 
 #### Parameters
 
@@ -1472,7 +1472,7 @@ when left does not sort before right.
 - `right`: The second vector.
 
 <a id="member-318830a64806"></a>
-### op_Inequality
+### `op_Inequality(Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `operator`
 
@@ -1486,7 +1486,7 @@ Tests whether either component differs under exact equality.
 
 #### Returns
 
-when at least one corresponding component differs.
+true when at least one corresponding component differs.
 
 #### Parameters
 
@@ -1494,7 +1494,7 @@ when at least one corresponding component differs.
 - `right`: The second vector.
 
 <a id="member-8f3f13ce0578"></a>
-### op_LessThan
+### `op_LessThan(Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `operator`
 
@@ -1508,7 +1508,7 @@ Compares vectors lexicographically by X and then Y.
 
 #### Returns
 
-when left sorts before right.
+true when left sorts before right.
 
 #### Parameters
 
@@ -1516,7 +1516,7 @@ when left sorts before right.
 - `right`: The second vector.
 
 <a id="member-cf68e5097fb1"></a>
-### op_LessThanOrEqual
+### `op_LessThanOrEqual(Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `operator`
 
@@ -1530,7 +1530,7 @@ Compares vectors lexicographically by X and then Y.
 
 #### Returns
 
-when left does not sort after right.
+true when left does not sort after right.
 
 #### Parameters
 
@@ -1538,7 +1538,7 @@ when left does not sort after right.
 - `right`: The second vector.
 
 <a id="member-60041f7d6dd0"></a>
-### op_Modulus
+### `op_Modulus(Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `operator`
 
@@ -1560,7 +1560,7 @@ The componentwise remainder. Use Electron2D.Vector2.PosMod(Electron2D.Vector2) f
 - `right`: The component divisors.
 
 <a id="member-1f9453d59963"></a>
-### op_Modulus
+### `op_Modulus(Electron2D.Vector2, System.Single)`
 
 Kind: `operator`
 
@@ -1582,7 +1582,7 @@ The componentwise remainder. Use Electron2D.Vector2.PosMod(System.Single) for ca
 - `divisor`: The scalar divisor.
 
 <a id="member-6dad12bf71d7"></a>
-### op_Multiply
+### `op_Multiply(Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `operator`
 
@@ -1604,7 +1604,7 @@ The componentwise product.
 - `right`: The second vector.
 
 <a id="member-6a104eac27ef"></a>
-### op_Multiply
+### `op_Multiply(Electron2D.Vector2, System.Single)`
 
 Kind: `operator`
 
@@ -1626,7 +1626,7 @@ The componentwise product.
 - `scalar`: The scalar multiplier.
 
 <a id="member-b8da4795d6b9"></a>
-### op_Multiply
+### `op_Multiply(System.Single, Electron2D.Vector2)`
 
 Kind: `operator`
 
@@ -1648,7 +1648,7 @@ The componentwise product.
 - `vector`: The vector.
 
 <a id="member-c40ab9ff1bc8"></a>
-### op_Subtraction
+### `op_Subtraction(Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `operator`
 
@@ -1670,7 +1670,7 @@ The componentwise difference.
 - `right`: The subtrahend.
 
 <a id="member-302daba26f8e"></a>
-### op_UnaryNegation
+### `op_UnaryNegation(Electron2D.Vector2)`
 
 Kind: `operator`
 
@@ -1691,7 +1691,7 @@ The componentwise negation.
 - `value`: The vector to negate.
 
 <a id="member-edf1a7866141"></a>
-### op_UnaryPlus
+### `op_UnaryPlus(Electron2D.Vector2)`
 
 Kind: `operator`
 
@@ -1712,7 +1712,7 @@ value.
 - `value`: The vector.
 
 <a id="member-cd13577ddf37"></a>
-### Down
+### `Down`
 
 Kind: `property`
 
@@ -1729,7 +1729,7 @@ Gets the downward screen-space unit vector.
 `(0, 1)`.
 
 <a id="member-b9504034de8e"></a>
-### Inf
+### `Inf`
 
 Kind: `property`
 
@@ -1746,7 +1746,7 @@ Gets the vector whose components are both positive infinity.
 `(+Infinity, +Infinity)`.
 
 <a id="member-1df905588f07"></a>
-### Left
+### `Left`
 
 Kind: `property`
 
@@ -1763,7 +1763,7 @@ Gets the leftward unit vector.
 `(-1, 0)`.
 
 <a id="member-994b8cb1c747"></a>
-### One
+### `One`
 
 Kind: `property`
 
@@ -1780,7 +1780,7 @@ Gets the vector whose components are both one.
 `(1, 1)`.
 
 <a id="member-789b19ff86d7"></a>
-### Right
+### `Right`
 
 Kind: `property`
 
@@ -1797,7 +1797,7 @@ Gets the rightward unit vector.
 `(1, 0)`.
 
 <a id="member-6159a192c918"></a>
-### Up
+### `Up`
 
 Kind: `property`
 
@@ -1814,7 +1814,7 @@ Gets the upward screen-space unit vector.
 `(0, -1)`.
 
 <a id="member-2cf8bbc07c23"></a>
-### Zero
+### `Zero`
 
 Kind: `property`
 

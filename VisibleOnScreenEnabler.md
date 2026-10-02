@@ -42,7 +42,7 @@ Entry and path changes cache the target weakly. Off-screen targets use ProcessMo
 ## Member Details
 
 <a id="member-5905767fbe49"></a>
-### .ctor
+### `VisibleOnScreenEnabler()`
 
 Kind: `constructor`
 
@@ -55,7 +55,7 @@ public VisibleOnScreenEnabler()
 Creates an enabler targeting its parent with inherited processing when visible.
 
 <a id="member-5f35dfabfd8a"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -64,7 +64,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-d6fbcbd34410"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -73,7 +73,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-a91f9133bb85"></a>
-### EnableMode
+### `EnableMode`
 
 Kind: `property`
 
@@ -100,7 +100,7 @@ Inherit initially; Always and WhenPaused are also supported.
 - `T:System.ObjectDisposedException`: The enabler is disposed.
 
 <a id="member-9466a1b00ddc"></a>
-### EnableNodePath
+### `EnableNodePath`
 
 Kind: `property`
 

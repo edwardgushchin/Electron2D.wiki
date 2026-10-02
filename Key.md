@@ -228,7 +228,7 @@ Printable values use their Unicode scalar values. Special keys occupy the range 
 ## Member Details
 
 <a id="member-b25b4b9e26cc"></a>
-### A
+### `A`
 
 Kind: `enumValue`
 
@@ -241,7 +241,7 @@ public const Electron2D.Key A = 65
 Identifies Latin A.
 
 <a id="member-8c81ab30001c"></a>
-### Alt
+### `Alt`
 
 Kind: `enumValue`
 
@@ -254,7 +254,7 @@ public const Electron2D.Key Alt = 4194328
 Identifies Alt or Option.
 
 <a id="member-7af1e55364be"></a>
-### Ampersand
+### `Ampersand`
 
 Kind: `enumValue`
 
@@ -267,7 +267,7 @@ public const Electron2D.Key Ampersand = 38
 Identifies `&`.
 
 <a id="member-334aeae7065b"></a>
-### Apostrophe
+### `Apostrophe`
 
 Kind: `enumValue`
 
@@ -280,7 +280,7 @@ public const Electron2D.Key Apostrophe = 39
 Identifies an apostrophe.
 
 <a id="member-567893aae920"></a>
-### AsciiCircumflex
+### `AsciiCircumflex`
 
 Kind: `enumValue`
 
@@ -293,7 +293,7 @@ public const Electron2D.Key AsciiCircumflex = 94
 Identifies `^`.
 
 <a id="member-e7cb6d3cb0f6"></a>
-### AsciiTilde
+### `AsciiTilde`
 
 Kind: `enumValue`
 
@@ -306,7 +306,7 @@ public const Electron2D.Key AsciiTilde = 126
 Identifies `~`.
 
 <a id="member-edb205a0b18c"></a>
-### Asterisk
+### `Asterisk`
 
 Kind: `enumValue`
 
@@ -319,7 +319,7 @@ public const Electron2D.Key Asterisk = 42
 Identifies `*`.
 
 <a id="member-2b22bafb01a8"></a>
-### At
+### `At`
 
 Kind: `enumValue`
 
@@ -332,7 +332,7 @@ public const Electron2D.Key At = 64
 Identifies `@`.
 
 <a id="member-b717cc17db52"></a>
-### B
+### `B`
 
 Kind: `enumValue`
 
@@ -345,7 +345,7 @@ public const Electron2D.Key B = 66
 Identifies Latin B.
 
 <a id="member-20bb14ed0f1f"></a>
-### Back
+### `Back`
 
 Kind: `enumValue`
 
@@ -358,7 +358,7 @@ public const Electron2D.Key Back = 4194376
 Identifies browser Back.
 
 <a id="member-8fa9d5fdb158"></a>
-### Backslash
+### `Backslash`
 
 Kind: `enumValue`
 
@@ -371,7 +371,7 @@ public const Electron2D.Key Backslash = 92
 Identifies a backslash.
 
 <a id="member-44348a6e8c16"></a>
-### Backspace
+### `Backspace`
 
 Kind: `enumValue`
 
@@ -384,7 +384,7 @@ public const Electron2D.Key Backspace = 4194308
 Identifies Backspace.
 
 <a id="member-3a24e213df20"></a>
-### Backtab
+### `Backtab`
 
 Kind: `enumValue`
 
@@ -397,7 +397,7 @@ public const Electron2D.Key Backtab = 4194307
 Identifies reverse Tab.
 
 <a id="member-e5b9acb37572"></a>
-### Bar
+### `Bar`
 
 Kind: `enumValue`
 
@@ -410,7 +410,7 @@ public const Electron2D.Key Bar = 124
 Identifies `|`.
 
 <a id="member-69ef0d134b80"></a>
-### BraceLeft
+### `BraceLeft`
 
 Kind: `enumValue`
 
@@ -423,7 +423,7 @@ public const Electron2D.Key BraceLeft = 123
 Identifies `{`.
 
 <a id="member-600564bf4a4c"></a>
-### BraceRight
+### `BraceRight`
 
 Kind: `enumValue`
 
@@ -436,7 +436,7 @@ public const Electron2D.Key BraceRight = 125
 Identifies `}`.
 
 <a id="member-266dfdad2421"></a>
-### BracketLeft
+### `BracketLeft`
 
 Kind: `enumValue`
 
@@ -449,7 +449,7 @@ public const Electron2D.Key BracketLeft = 91
 Identifies `[`.
 
 <a id="member-b6ae3dc2cada"></a>
-### BracketRight
+### `BracketRight`
 
 Kind: `enumValue`
 
@@ -462,7 +462,7 @@ public const Electron2D.Key BracketRight = 93
 Identifies `]`.
 
 <a id="member-9786e64d1bca"></a>
-### C
+### `C`
 
 Kind: `enumValue`
 
@@ -475,7 +475,7 @@ public const Electron2D.Key C = 67
 Identifies Latin C.
 
 <a id="member-25f3f1d8a06d"></a>
-### CapsLock
+### `CapsLock`
 
 Kind: `enumValue`
 
@@ -488,7 +488,7 @@ public const Electron2D.Key CapsLock = 4194329
 Identifies Caps Lock.
 
 <a id="member-fc93cb43a482"></a>
-### Clear
+### `Clear`
 
 Kind: `enumValue`
 
@@ -501,7 +501,7 @@ public const Electron2D.Key Clear = 4194316
 Identifies Clear.
 
 <a id="member-e4099ccc0dbd"></a>
-### Colon
+### `Colon`
 
 Kind: `enumValue`
 
@@ -514,7 +514,7 @@ public const Electron2D.Key Colon = 58
 Identifies `:`.
 
 <a id="member-67c75334f3bf"></a>
-### Comma
+### `Comma`
 
 Kind: `enumValue`
 
@@ -527,7 +527,7 @@ public const Electron2D.Key Comma = 44
 Identifies `,`.
 
 <a id="member-fcffa9971dd6"></a>
-### Control
+### `Control`
 
 Kind: `enumValue`
 
@@ -540,7 +540,7 @@ public const Electron2D.Key Control = 4194326
 Identifies Control.
 
 <a id="member-64af8de2a75b"></a>
-### D
+### `D`
 
 Kind: `enumValue`
 
@@ -553,7 +553,7 @@ public const Electron2D.Key D = 68
 Identifies Latin D.
 
 <a id="member-958a459fb061"></a>
-### Delete
+### `Delete`
 
 Kind: `enumValue`
 
@@ -566,7 +566,7 @@ public const Electron2D.Key Delete = 4194312
 Identifies Delete.
 
 <a id="member-a6071525f74d"></a>
-### Dollar
+### `Dollar`
 
 Kind: `enumValue`
 
@@ -579,7 +579,7 @@ public const Electron2D.Key Dollar = 36
 Identifies `$`.
 
 <a id="member-b6d11a1b0df8"></a>
-### Down
+### `Down`
 
 Kind: `enumValue`
 
@@ -592,7 +592,7 @@ public const Electron2D.Key Down = 4194322
 Identifies the down arrow.
 
 <a id="member-f1ef2181be91"></a>
-### E
+### `E`
 
 Kind: `enumValue`
 
@@ -605,7 +605,7 @@ public const Electron2D.Key E = 69
 Identifies Latin E.
 
 <a id="member-07e00d5a9fe3"></a>
-### End
+### `End`
 
 Kind: `enumValue`
 
@@ -618,7 +618,7 @@ public const Electron2D.Key End = 4194318
 Identifies End.
 
 <a id="member-8f573c4a8ccc"></a>
-### Enter
+### `Enter`
 
 Kind: `enumValue`
 
@@ -631,7 +631,7 @@ public const Electron2D.Key Enter = 4194309
 Identifies Enter or Return.
 
 <a id="member-bb971ab63a4a"></a>
-### Equal
+### `Equal`
 
 Kind: `enumValue`
 
@@ -644,7 +644,7 @@ public const Electron2D.Key Equal = 61
 Identifies `=`.
 
 <a id="member-41eb1078c65e"></a>
-### Escape
+### `Escape`
 
 Kind: `enumValue`
 
@@ -657,7 +657,7 @@ public const Electron2D.Key Escape = 4194305
 Identifies Escape.
 
 <a id="member-17e81f2aa1c3"></a>
-### Exclamation
+### `Exclamation`
 
 Kind: `enumValue`
 
@@ -670,7 +670,7 @@ public const Electron2D.Key Exclamation = 33
 Identifies `!`.
 
 <a id="member-565fd91e01b8"></a>
-### F
+### `F`
 
 Kind: `enumValue`
 
@@ -683,7 +683,7 @@ public const Electron2D.Key F = 70
 Identifies Latin F.
 
 <a id="member-54c53b3f6c51"></a>
-### F1
+### `F1`
 
 Kind: `enumValue`
 
@@ -696,7 +696,7 @@ public const Electron2D.Key F1 = 4194332
 Identifies function key F1.
 
 <a id="member-64fce92d4aa7"></a>
-### F10
+### `F10`
 
 Kind: `enumValue`
 
@@ -709,7 +709,7 @@ public const Electron2D.Key F10 = 4194341
 Identifies function key F10.
 
 <a id="member-3184fdb9d749"></a>
-### F11
+### `F11`
 
 Kind: `enumValue`
 
@@ -722,7 +722,7 @@ public const Electron2D.Key F11 = 4194342
 Identifies function key F11.
 
 <a id="member-d0dd943667d2"></a>
-### F12
+### `F12`
 
 Kind: `enumValue`
 
@@ -735,7 +735,7 @@ public const Electron2D.Key F12 = 4194343
 Identifies function key F12.
 
 <a id="member-ebb39d9b079a"></a>
-### F13
+### `F13`
 
 Kind: `enumValue`
 
@@ -748,7 +748,7 @@ public const Electron2D.Key F13 = 4194344
 Identifies function key F13.
 
 <a id="member-79cecca95a12"></a>
-### F14
+### `F14`
 
 Kind: `enumValue`
 
@@ -761,7 +761,7 @@ public const Electron2D.Key F14 = 4194345
 Identifies function key F14.
 
 <a id="member-a5f0e9a604de"></a>
-### F15
+### `F15`
 
 Kind: `enumValue`
 
@@ -774,7 +774,7 @@ public const Electron2D.Key F15 = 4194346
 Identifies function key F15.
 
 <a id="member-ab0f75b13f2f"></a>
-### F16
+### `F16`
 
 Kind: `enumValue`
 
@@ -787,7 +787,7 @@ public const Electron2D.Key F16 = 4194347
 Identifies function key F16.
 
 <a id="member-c54e45b6c68d"></a>
-### F17
+### `F17`
 
 Kind: `enumValue`
 
@@ -800,7 +800,7 @@ public const Electron2D.Key F17 = 4194348
 Identifies function key F17.
 
 <a id="member-3b4b7ba7fdf0"></a>
-### F18
+### `F18`
 
 Kind: `enumValue`
 
@@ -813,7 +813,7 @@ public const Electron2D.Key F18 = 4194349
 Identifies function key F18.
 
 <a id="member-09212bb7ac02"></a>
-### F19
+### `F19`
 
 Kind: `enumValue`
 
@@ -826,7 +826,7 @@ public const Electron2D.Key F19 = 4194350
 Identifies function key F19.
 
 <a id="member-4f381de48e87"></a>
-### F2
+### `F2`
 
 Kind: `enumValue`
 
@@ -839,7 +839,7 @@ public const Electron2D.Key F2 = 4194333
 Identifies function key F2.
 
 <a id="member-e5774be118f0"></a>
-### F20
+### `F20`
 
 Kind: `enumValue`
 
@@ -852,7 +852,7 @@ public const Electron2D.Key F20 = 4194351
 Identifies function key F20.
 
 <a id="member-28fa955c395d"></a>
-### F21
+### `F21`
 
 Kind: `enumValue`
 
@@ -865,7 +865,7 @@ public const Electron2D.Key F21 = 4194352
 Identifies function key F21.
 
 <a id="member-ef84d5b528ad"></a>
-### F22
+### `F22`
 
 Kind: `enumValue`
 
@@ -878,7 +878,7 @@ public const Electron2D.Key F22 = 4194353
 Identifies function key F22.
 
 <a id="member-f9acb08c7362"></a>
-### F23
+### `F23`
 
 Kind: `enumValue`
 
@@ -891,7 +891,7 @@ public const Electron2D.Key F23 = 4194354
 Identifies function key F23.
 
 <a id="member-fa778a8edf0d"></a>
-### F24
+### `F24`
 
 Kind: `enumValue`
 
@@ -904,7 +904,7 @@ public const Electron2D.Key F24 = 4194355
 Identifies function key F24.
 
 <a id="member-a30870347918"></a>
-### F25
+### `F25`
 
 Kind: `enumValue`
 
@@ -917,7 +917,7 @@ public const Electron2D.Key F25 = 4194356
 Identifies function key F25.
 
 <a id="member-6e2f57d69f5c"></a>
-### F26
+### `F26`
 
 Kind: `enumValue`
 
@@ -930,7 +930,7 @@ public const Electron2D.Key F26 = 4194357
 Identifies function key F26.
 
 <a id="member-74de11b75dc1"></a>
-### F27
+### `F27`
 
 Kind: `enumValue`
 
@@ -943,7 +943,7 @@ public const Electron2D.Key F27 = 4194358
 Identifies function key F27.
 
 <a id="member-3849ec3f896a"></a>
-### F28
+### `F28`
 
 Kind: `enumValue`
 
@@ -956,7 +956,7 @@ public const Electron2D.Key F28 = 4194359
 Identifies function key F28.
 
 <a id="member-40a6478e0e7f"></a>
-### F29
+### `F29`
 
 Kind: `enumValue`
 
@@ -969,7 +969,7 @@ public const Electron2D.Key F29 = 4194360
 Identifies function key F29.
 
 <a id="member-9848aec88b9b"></a>
-### F3
+### `F3`
 
 Kind: `enumValue`
 
@@ -982,7 +982,7 @@ public const Electron2D.Key F3 = 4194334
 Identifies function key F3.
 
 <a id="member-07f8ff920b95"></a>
-### F30
+### `F30`
 
 Kind: `enumValue`
 
@@ -995,7 +995,7 @@ public const Electron2D.Key F30 = 4194361
 Identifies function key F30.
 
 <a id="member-401e87e0bff8"></a>
-### F31
+### `F31`
 
 Kind: `enumValue`
 
@@ -1008,7 +1008,7 @@ public const Electron2D.Key F31 = 4194362
 Identifies function key F31.
 
 <a id="member-25201ceee4aa"></a>
-### F32
+### `F32`
 
 Kind: `enumValue`
 
@@ -1021,7 +1021,7 @@ public const Electron2D.Key F32 = 4194363
 Identifies function key F32.
 
 <a id="member-3ec2a338641f"></a>
-### F33
+### `F33`
 
 Kind: `enumValue`
 
@@ -1034,7 +1034,7 @@ public const Electron2D.Key F33 = 4194364
 Identifies function key F33.
 
 <a id="member-b4d53e051c1f"></a>
-### F34
+### `F34`
 
 Kind: `enumValue`
 
@@ -1047,7 +1047,7 @@ public const Electron2D.Key F34 = 4194365
 Identifies function key F34.
 
 <a id="member-03af95319c76"></a>
-### F35
+### `F35`
 
 Kind: `enumValue`
 
@@ -1060,7 +1060,7 @@ public const Electron2D.Key F35 = 4194366
 Identifies function key F35.
 
 <a id="member-707ff8976411"></a>
-### F4
+### `F4`
 
 Kind: `enumValue`
 
@@ -1073,7 +1073,7 @@ public const Electron2D.Key F4 = 4194335
 Identifies function key F4.
 
 <a id="member-6de1097e43a3"></a>
-### F5
+### `F5`
 
 Kind: `enumValue`
 
@@ -1086,7 +1086,7 @@ public const Electron2D.Key F5 = 4194336
 Identifies function key F5.
 
 <a id="member-9a9675f7c9e5"></a>
-### F6
+### `F6`
 
 Kind: `enumValue`
 
@@ -1099,7 +1099,7 @@ public const Electron2D.Key F6 = 4194337
 Identifies function key F6.
 
 <a id="member-79b67055054a"></a>
-### F7
+### `F7`
 
 Kind: `enumValue`
 
@@ -1112,7 +1112,7 @@ public const Electron2D.Key F7 = 4194338
 Identifies function key F7.
 
 <a id="member-9da9d1e2ce49"></a>
-### F8
+### `F8`
 
 Kind: `enumValue`
 
@@ -1125,7 +1125,7 @@ public const Electron2D.Key F8 = 4194339
 Identifies function key F8.
 
 <a id="member-e6def35949dd"></a>
-### F9
+### `F9`
 
 Kind: `enumValue`
 
@@ -1138,7 +1138,7 @@ public const Electron2D.Key F9 = 4194340
 Identifies function key F9.
 
 <a id="member-8996444c4675"></a>
-### Favorites
+### `Favorites`
 
 Kind: `enumValue`
 
@@ -1151,7 +1151,7 @@ public const Electron2D.Key Favorites = 4194394
 Identifies favorites.
 
 <a id="member-97f588b991df"></a>
-### Forward
+### `Forward`
 
 Kind: `enumValue`
 
@@ -1164,7 +1164,7 @@ public const Electron2D.Key Forward = 4194377
 Identifies browser Forward.
 
 <a id="member-99e63a04b269"></a>
-### G
+### `G`
 
 Kind: `enumValue`
 
@@ -1177,7 +1177,7 @@ public const Electron2D.Key G = 71
 Identifies Latin G.
 
 <a id="member-69382a7482f9"></a>
-### Globe
+### `Globe`
 
 Kind: `enumValue`
 
@@ -1190,7 +1190,7 @@ public const Electron2D.Key Globe = 4194416
 Identifies the globe key.
 
 <a id="member-3e08c3017a63"></a>
-### Greater
+### `Greater`
 
 Kind: `enumValue`
 
@@ -1203,7 +1203,7 @@ public const Electron2D.Key Greater = 62
 Identifies `>`.
 
 <a id="member-8561ddb3a8ea"></a>
-### H
+### `H`
 
 Kind: `enumValue`
 
@@ -1216,7 +1216,7 @@ public const Electron2D.Key H = 72
 Identifies Latin H.
 
 <a id="member-e51c8d735ece"></a>
-### Help
+### `Help`
 
 Kind: `enumValue`
 
@@ -1229,7 +1229,7 @@ public const Electron2D.Key Help = 4194373
 Identifies Help.
 
 <a id="member-cf079465a4ac"></a>
-### Home
+### `Home`
 
 Kind: `enumValue`
 
@@ -1242,7 +1242,7 @@ public const Electron2D.Key Home = 4194317
 Identifies Home.
 
 <a id="member-152add452ad2"></a>
-### HomePage
+### `HomePage`
 
 Kind: `enumValue`
 
@@ -1255,7 +1255,7 @@ public const Electron2D.Key HomePage = 4194393
 Identifies the home-page key.
 
 <a id="member-b98e88d1a102"></a>
-### Hyper
+### `Hyper`
 
 Kind: `enumValue`
 
@@ -1268,7 +1268,7 @@ public const Electron2D.Key Hyper = 4194371
 Identifies Hyper.
 
 <a id="member-d8b58937f0af"></a>
-### I
+### `I`
 
 Kind: `enumValue`
 
@@ -1281,7 +1281,7 @@ public const Electron2D.Key I = 73
 Identifies Latin I.
 
 <a id="member-d50fa20ecb33"></a>
-### Insert
+### `Insert`
 
 Kind: `enumValue`
 
@@ -1294,7 +1294,7 @@ public const Electron2D.Key Insert = 4194311
 Identifies Insert.
 
 <a id="member-343040c64021"></a>
-### J
+### `J`
 
 Kind: `enumValue`
 
@@ -1307,7 +1307,7 @@ public const Electron2D.Key J = 74
 Identifies Latin J.
 
 <a id="member-09071937463f"></a>
-### JisEisu
+### `JisEisu`
 
 Kind: `enumValue`
 
@@ -1320,7 +1320,7 @@ public const Electron2D.Key JisEisu = 4194418
 Identifies the Japanese alphanumeric key.
 
 <a id="member-8257417fa0a2"></a>
-### JisKana
+### `JisKana`
 
 Kind: `enumValue`
 
@@ -1333,7 +1333,7 @@ public const Electron2D.Key JisKana = 4194419
 Identifies the Japanese kana key.
 
 <a id="member-a13d7060e8b6"></a>
-### K
+### `K`
 
 Kind: `enumValue`
 
@@ -1346,7 +1346,7 @@ public const Electron2D.Key K = 75
 Identifies Latin K.
 
 <a id="member-03d5e577b1e6"></a>
-### Key0
+### `Key0`
 
 Kind: `enumValue`
 
@@ -1359,7 +1359,7 @@ public const Electron2D.Key Key0 = 48
 Identifies digit zero.
 
 <a id="member-0f8b0b8e1000"></a>
-### Key1
+### `Key1`
 
 Kind: `enumValue`
 
@@ -1372,7 +1372,7 @@ public const Electron2D.Key Key1 = 49
 Identifies digit one.
 
 <a id="member-f1f89a2d4411"></a>
-### Key2
+### `Key2`
 
 Kind: `enumValue`
 
@@ -1385,7 +1385,7 @@ public const Electron2D.Key Key2 = 50
 Identifies digit two.
 
 <a id="member-afe5b1b8505d"></a>
-### Key3
+### `Key3`
 
 Kind: `enumValue`
 
@@ -1398,7 +1398,7 @@ public const Electron2D.Key Key3 = 51
 Identifies digit three.
 
 <a id="member-cb7584b4be17"></a>
-### Key4
+### `Key4`
 
 Kind: `enumValue`
 
@@ -1411,7 +1411,7 @@ public const Electron2D.Key Key4 = 52
 Identifies digit four.
 
 <a id="member-68dc965d4dd0"></a>
-### Key5
+### `Key5`
 
 Kind: `enumValue`
 
@@ -1424,7 +1424,7 @@ public const Electron2D.Key Key5 = 53
 Identifies digit five.
 
 <a id="member-417c95d4d992"></a>
-### Key6
+### `Key6`
 
 Kind: `enumValue`
 
@@ -1437,7 +1437,7 @@ public const Electron2D.Key Key6 = 54
 Identifies digit six.
 
 <a id="member-09e96399ee7a"></a>
-### Key7
+### `Key7`
 
 Kind: `enumValue`
 
@@ -1450,7 +1450,7 @@ public const Electron2D.Key Key7 = 55
 Identifies digit seven.
 
 <a id="member-4f6265d1e2a6"></a>
-### Key8
+### `Key8`
 
 Kind: `enumValue`
 
@@ -1463,7 +1463,7 @@ public const Electron2D.Key Key8 = 56
 Identifies digit eight.
 
 <a id="member-0f787e8dc3a7"></a>
-### Key9
+### `Key9`
 
 Kind: `enumValue`
 
@@ -1476,7 +1476,7 @@ public const Electron2D.Key Key9 = 57
 Identifies digit nine.
 
 <a id="member-4c2b0b942b4b"></a>
-### Keyboard
+### `Keyboard`
 
 Kind: `enumValue`
 
@@ -1489,7 +1489,7 @@ public const Electron2D.Key Keyboard = 4194417
 Identifies the on-screen-keyboard key.
 
 <a id="member-ea9aa7b5543e"></a>
-### Keypad0
+### `Keypad0`
 
 Kind: `enumValue`
 
@@ -1502,7 +1502,7 @@ public const Electron2D.Key Keypad0 = 4194438
 Identifies numeric-keypad zero.
 
 <a id="member-ab2b789fadd9"></a>
-### Keypad1
+### `Keypad1`
 
 Kind: `enumValue`
 
@@ -1515,7 +1515,7 @@ public const Electron2D.Key Keypad1 = 4194439
 Identifies numeric-keypad one.
 
 <a id="member-920a8782fc0f"></a>
-### Keypad2
+### `Keypad2`
 
 Kind: `enumValue`
 
@@ -1528,7 +1528,7 @@ public const Electron2D.Key Keypad2 = 4194440
 Identifies numeric-keypad two.
 
 <a id="member-93094e1dc004"></a>
-### Keypad3
+### `Keypad3`
 
 Kind: `enumValue`
 
@@ -1541,7 +1541,7 @@ public const Electron2D.Key Keypad3 = 4194441
 Identifies numeric-keypad three.
 
 <a id="member-aa84cf875223"></a>
-### Keypad4
+### `Keypad4`
 
 Kind: `enumValue`
 
@@ -1554,7 +1554,7 @@ public const Electron2D.Key Keypad4 = 4194442
 Identifies numeric-keypad four.
 
 <a id="member-5de4053d1885"></a>
-### Keypad5
+### `Keypad5`
 
 Kind: `enumValue`
 
@@ -1567,7 +1567,7 @@ public const Electron2D.Key Keypad5 = 4194443
 Identifies numeric-keypad five.
 
 <a id="member-fbf833fbd052"></a>
-### Keypad6
+### `Keypad6`
 
 Kind: `enumValue`
 
@@ -1580,7 +1580,7 @@ public const Electron2D.Key Keypad6 = 4194444
 Identifies numeric-keypad six.
 
 <a id="member-fe8c04d3189e"></a>
-### Keypad7
+### `Keypad7`
 
 Kind: `enumValue`
 
@@ -1593,7 +1593,7 @@ public const Electron2D.Key Keypad7 = 4194445
 Identifies numeric-keypad seven.
 
 <a id="member-e7583282e6c1"></a>
-### Keypad8
+### `Keypad8`
 
 Kind: `enumValue`
 
@@ -1606,7 +1606,7 @@ public const Electron2D.Key Keypad8 = 4194446
 Identifies numeric-keypad eight.
 
 <a id="member-e2f43df4a0c6"></a>
-### Keypad9
+### `Keypad9`
 
 Kind: `enumValue`
 
@@ -1619,7 +1619,7 @@ public const Electron2D.Key Keypad9 = 4194447
 Identifies numeric-keypad nine.
 
 <a id="member-b28a7f54ffc4"></a>
-### KeypadAdd
+### `KeypadAdd`
 
 Kind: `enumValue`
 
@@ -1632,7 +1632,7 @@ public const Electron2D.Key KeypadAdd = 4194437
 Identifies numeric-keypad addition.
 
 <a id="member-62fc5c122d42"></a>
-### KeypadDivide
+### `KeypadDivide`
 
 Kind: `enumValue`
 
@@ -1645,7 +1645,7 @@ public const Electron2D.Key KeypadDivide = 4194434
 Identifies numeric-keypad division.
 
 <a id="member-57a28a94ac23"></a>
-### KeypadEnter
+### `KeypadEnter`
 
 Kind: `enumValue`
 
@@ -1658,7 +1658,7 @@ public const Electron2D.Key KeypadEnter = 4194310
 Identifies the numeric-keypad Enter key.
 
 <a id="member-6c812d0c76f0"></a>
-### KeypadMultiply
+### `KeypadMultiply`
 
 Kind: `enumValue`
 
@@ -1671,7 +1671,7 @@ public const Electron2D.Key KeypadMultiply = 4194433
 Identifies numeric-keypad multiplication.
 
 <a id="member-ed9714546920"></a>
-### KeypadPeriod
+### `KeypadPeriod`
 
 Kind: `enumValue`
 
@@ -1684,7 +1684,7 @@ public const Electron2D.Key KeypadPeriod = 4194436
 Identifies the numeric-keypad decimal separator.
 
 <a id="member-2674b201aa0a"></a>
-### KeypadSubtract
+### `KeypadSubtract`
 
 Kind: `enumValue`
 
@@ -1697,7 +1697,7 @@ public const Electron2D.Key KeypadSubtract = 4194435
 Identifies numeric-keypad subtraction.
 
 <a id="member-56416c5eed52"></a>
-### L
+### `L`
 
 Kind: `enumValue`
 
@@ -1710,7 +1710,7 @@ public const Electron2D.Key L = 76
 Identifies Latin L.
 
 <a id="member-ac2144de8e5f"></a>
-### Launch0
+### `Launch0`
 
 Kind: `enumValue`
 
@@ -1723,7 +1723,7 @@ public const Electron2D.Key Launch0 = 4194400
 Identifies application-launch key zero.
 
 <a id="member-64c1e5439cc9"></a>
-### Launch1
+### `Launch1`
 
 Kind: `enumValue`
 
@@ -1736,7 +1736,7 @@ public const Electron2D.Key Launch1 = 4194401
 Identifies application-launch key one.
 
 <a id="member-4c37e507626c"></a>
-### Launch2
+### `Launch2`
 
 Kind: `enumValue`
 
@@ -1749,7 +1749,7 @@ public const Electron2D.Key Launch2 = 4194402
 Identifies application-launch key two.
 
 <a id="member-257b6781ea8f"></a>
-### Launch3
+### `Launch3`
 
 Kind: `enumValue`
 
@@ -1762,7 +1762,7 @@ public const Electron2D.Key Launch3 = 4194403
 Identifies application-launch key three.
 
 <a id="member-509437a5d313"></a>
-### Launch4
+### `Launch4`
 
 Kind: `enumValue`
 
@@ -1775,7 +1775,7 @@ public const Electron2D.Key Launch4 = 4194404
 Identifies application-launch key four.
 
 <a id="member-3349e203efde"></a>
-### Launch5
+### `Launch5`
 
 Kind: `enumValue`
 
@@ -1788,7 +1788,7 @@ public const Electron2D.Key Launch5 = 4194405
 Identifies application-launch key five.
 
 <a id="member-6ebbca097e70"></a>
-### Launch6
+### `Launch6`
 
 Kind: `enumValue`
 
@@ -1801,7 +1801,7 @@ public const Electron2D.Key Launch6 = 4194406
 Identifies application-launch key six.
 
 <a id="member-5895c615cba4"></a>
-### Launch7
+### `Launch7`
 
 Kind: `enumValue`
 
@@ -1814,7 +1814,7 @@ public const Electron2D.Key Launch7 = 4194407
 Identifies application-launch key seven.
 
 <a id="member-5f6575faf5f7"></a>
-### Launch8
+### `Launch8`
 
 Kind: `enumValue`
 
@@ -1827,7 +1827,7 @@ public const Electron2D.Key Launch8 = 4194408
 Identifies application-launch key eight.
 
 <a id="member-a7e13ba5e6fa"></a>
-### Launch9
+### `Launch9`
 
 Kind: `enumValue`
 
@@ -1840,7 +1840,7 @@ public const Electron2D.Key Launch9 = 4194409
 Identifies application-launch key nine.
 
 <a id="member-e56fe69f23d0"></a>
-### LaunchA
+### `LaunchA`
 
 Kind: `enumValue`
 
@@ -1853,7 +1853,7 @@ public const Electron2D.Key LaunchA = 4194410
 Identifies application-launch key A.
 
 <a id="member-cf1c57f36ceb"></a>
-### LaunchB
+### `LaunchB`
 
 Kind: `enumValue`
 
@@ -1866,7 +1866,7 @@ public const Electron2D.Key LaunchB = 4194411
 Identifies application-launch key B.
 
 <a id="member-cc7afb1d91cd"></a>
-### LaunchC
+### `LaunchC`
 
 Kind: `enumValue`
 
@@ -1879,7 +1879,7 @@ public const Electron2D.Key LaunchC = 4194412
 Identifies application-launch key C.
 
 <a id="member-1b73a057c846"></a>
-### LaunchD
+### `LaunchD`
 
 Kind: `enumValue`
 
@@ -1892,7 +1892,7 @@ public const Electron2D.Key LaunchD = 4194413
 Identifies application-launch key D.
 
 <a id="member-f6f202f4f831"></a>
-### LaunchE
+### `LaunchE`
 
 Kind: `enumValue`
 
@@ -1905,7 +1905,7 @@ public const Electron2D.Key LaunchE = 4194414
 Identifies application-launch key E.
 
 <a id="member-debb94ac8416"></a>
-### LaunchF
+### `LaunchF`
 
 Kind: `enumValue`
 
@@ -1918,7 +1918,7 @@ public const Electron2D.Key LaunchF = 4194415
 Identifies application-launch key F.
 
 <a id="member-09a87dfe54a7"></a>
-### LaunchMail
+### `LaunchMail`
 
 Kind: `enumValue`
 
@@ -1931,7 +1931,7 @@ public const Electron2D.Key LaunchMail = 4194398
 Identifies launch mail.
 
 <a id="member-b0f5005ccec7"></a>
-### LaunchMedia
+### `LaunchMedia`
 
 Kind: `enumValue`
 
@@ -1944,7 +1944,7 @@ public const Electron2D.Key LaunchMedia = 4194399
 Identifies launch media.
 
 <a id="member-fc109b7ef41d"></a>
-### Left
+### `Left`
 
 Kind: `enumValue`
 
@@ -1957,7 +1957,7 @@ public const Electron2D.Key Left = 4194319
 Identifies the left arrow.
 
 <a id="member-0c40db3fa1bf"></a>
-### Less
+### `Less`
 
 Kind: `enumValue`
 
@@ -1970,7 +1970,7 @@ public const Electron2D.Key Less = 60
 Identifies `<`.
 
 <a id="member-2a18ab3005e1"></a>
-### M
+### `M`
 
 Kind: `enumValue`
 
@@ -1983,7 +1983,7 @@ public const Electron2D.Key M = 77
 Identifies Latin M.
 
 <a id="member-82117e43002a"></a>
-### MediaNext
+### `MediaNext`
 
 Kind: `enumValue`
 
@@ -1996,7 +1996,7 @@ public const Electron2D.Key MediaNext = 4194391
 Identifies next media.
 
 <a id="member-39a79f08af6c"></a>
-### MediaPlay
+### `MediaPlay`
 
 Kind: `enumValue`
 
@@ -2009,7 +2009,7 @@ public const Electron2D.Key MediaPlay = 4194388
 Identifies media play.
 
 <a id="member-3d4128c2888d"></a>
-### MediaPrevious
+### `MediaPrevious`
 
 Kind: `enumValue`
 
@@ -2022,7 +2022,7 @@ public const Electron2D.Key MediaPrevious = 4194390
 Identifies previous media.
 
 <a id="member-57018b1d3de3"></a>
-### MediaRecord
+### `MediaRecord`
 
 Kind: `enumValue`
 
@@ -2035,7 +2035,7 @@ public const Electron2D.Key MediaRecord = 4194392
 Identifies media record.
 
 <a id="member-b66f63980d39"></a>
-### MediaStop
+### `MediaStop`
 
 Kind: `enumValue`
 
@@ -2048,7 +2048,7 @@ public const Electron2D.Key MediaStop = 4194389
 Identifies media stop.
 
 <a id="member-a7d47e1a6f13"></a>
-### Menu
+### `Menu`
 
 Kind: `enumValue`
 
@@ -2061,7 +2061,7 @@ public const Electron2D.Key Menu = 4194370
 Identifies the context-menu key.
 
 <a id="member-a43d27558c62"></a>
-### Meta
+### `Meta`
 
 Kind: `enumValue`
 
@@ -2074,7 +2074,7 @@ public const Electron2D.Key Meta = 4194327
 Identifies Meta, Command, Windows, or Super.
 
 <a id="member-921fe672a73c"></a>
-### Minus
+### `Minus`
 
 Kind: `enumValue`
 
@@ -2087,7 +2087,7 @@ public const Electron2D.Key Minus = 45
 Identifies `-`.
 
 <a id="member-ea7be0098c29"></a>
-### N
+### `N`
 
 Kind: `enumValue`
 
@@ -2100,7 +2100,7 @@ public const Electron2D.Key N = 78
 Identifies Latin N.
 
 <a id="member-9515481fe1f4"></a>
-### None
+### `None`
 
 Kind: `enumValue`
 
@@ -2113,7 +2113,7 @@ public const Electron2D.Key None = 0
 Identifies no key.
 
 <a id="member-04077f67abd1"></a>
-### NumLock
+### `NumLock`
 
 Kind: `enumValue`
 
@@ -2126,7 +2126,7 @@ public const Electron2D.Key NumLock = 4194330
 Identifies Num Lock.
 
 <a id="member-ea187a75fa1d"></a>
-### NumberSign
+### `NumberSign`
 
 Kind: `enumValue`
 
@@ -2139,7 +2139,7 @@ public const Electron2D.Key NumberSign = 35
 Identifies `#`.
 
 <a id="member-33c898032349"></a>
-### O
+### `O`
 
 Kind: `enumValue`
 
@@ -2152,7 +2152,7 @@ public const Electron2D.Key O = 79
 Identifies Latin O.
 
 <a id="member-d5fc3822ddbe"></a>
-### OpenUrl
+### `OpenUrl`
 
 Kind: `enumValue`
 
@@ -2165,7 +2165,7 @@ public const Electron2D.Key OpenUrl = 4194397
 Identifies open URL.
 
 <a id="member-200ed0107bb3"></a>
-### P
+### `P`
 
 Kind: `enumValue`
 
@@ -2178,7 +2178,7 @@ public const Electron2D.Key P = 80
 Identifies Latin P.
 
 <a id="member-57aac78e46e4"></a>
-### PageDown
+### `PageDown`
 
 Kind: `enumValue`
 
@@ -2191,7 +2191,7 @@ public const Electron2D.Key PageDown = 4194324
 Identifies Page Down.
 
 <a id="member-6d537444ccfd"></a>
-### PageUp
+### `PageUp`
 
 Kind: `enumValue`
 
@@ -2204,7 +2204,7 @@ public const Electron2D.Key PageUp = 4194323
 Identifies Page Up.
 
 <a id="member-e9c979fbff9c"></a>
-### ParenthesisLeft
+### `ParenthesisLeft`
 
 Kind: `enumValue`
 
@@ -2217,7 +2217,7 @@ public const Electron2D.Key ParenthesisLeft = 40
 Identifies `(`.
 
 <a id="member-cf3fa13d1bc7"></a>
-### ParenthesisRight
+### `ParenthesisRight`
 
 Kind: `enumValue`
 
@@ -2230,7 +2230,7 @@ public const Electron2D.Key ParenthesisRight = 41
 Identifies `)`.
 
 <a id="member-544824aef48f"></a>
-### Pause
+### `Pause`
 
 Kind: `enumValue`
 
@@ -2243,7 +2243,7 @@ public const Electron2D.Key Pause = 4194313
 Identifies Pause.
 
 <a id="member-a74b9ae0ce53"></a>
-### Percent
+### `Percent`
 
 Kind: `enumValue`
 
@@ -2256,7 +2256,7 @@ public const Electron2D.Key Percent = 37
 Identifies `%`.
 
 <a id="member-21905f1d0bac"></a>
-### Period
+### `Period`
 
 Kind: `enumValue`
 
@@ -2269,7 +2269,7 @@ public const Electron2D.Key Period = 46
 Identifies `.`.
 
 <a id="member-3708bec8c3f1"></a>
-### Plus
+### `Plus`
 
 Kind: `enumValue`
 
@@ -2282,7 +2282,7 @@ public const Electron2D.Key Plus = 43
 Identifies `+`.
 
 <a id="member-2eae557856db"></a>
-### Print
+### `Print`
 
 Kind: `enumValue`
 
@@ -2295,7 +2295,7 @@ public const Electron2D.Key Print = 4194314
 Identifies Print Screen.
 
 <a id="member-53bbe86e9ebe"></a>
-### Q
+### `Q`
 
 Kind: `enumValue`
 
@@ -2308,7 +2308,7 @@ public const Electron2D.Key Q = 81
 Identifies Latin Q.
 
 <a id="member-2613387f34af"></a>
-### Question
+### `Question`
 
 Kind: `enumValue`
 
@@ -2321,7 +2321,7 @@ public const Electron2D.Key Question = 63
 Identifies `?`.
 
 <a id="member-20e98b7841cf"></a>
-### QuoteDouble
+### `QuoteDouble`
 
 Kind: `enumValue`
 
@@ -2334,7 +2334,7 @@ public const Electron2D.Key QuoteDouble = 34
 Identifies a double quote.
 
 <a id="member-b3550e6c3f82"></a>
-### QuoteLeft
+### `QuoteLeft`
 
 Kind: `enumValue`
 
@@ -2347,7 +2347,7 @@ public const Electron2D.Key QuoteLeft = 96
 Identifies a grave accent.
 
 <a id="member-ed36c08b955a"></a>
-### R
+### `R`
 
 Kind: `enumValue`
 
@@ -2360,7 +2360,7 @@ public const Electron2D.Key R = 82
 Identifies Latin R.
 
 <a id="member-486fde0cda8a"></a>
-### Refresh
+### `Refresh`
 
 Kind: `enumValue`
 
@@ -2373,7 +2373,7 @@ public const Electron2D.Key Refresh = 4194379
 Identifies browser Refresh.
 
 <a id="member-f369a9174b59"></a>
-### Right
+### `Right`
 
 Kind: `enumValue`
 
@@ -2386,7 +2386,7 @@ public const Electron2D.Key Right = 4194321
 Identifies the right arrow.
 
 <a id="member-5a9809defc50"></a>
-### S
+### `S`
 
 Kind: `enumValue`
 
@@ -2399,7 +2399,7 @@ public const Electron2D.Key S = 83
 Identifies Latin S.
 
 <a id="member-2b31e728eb53"></a>
-### ScrollLock
+### `ScrollLock`
 
 Kind: `enumValue`
 
@@ -2412,7 +2412,7 @@ public const Electron2D.Key ScrollLock = 4194331
 Identifies Scroll Lock.
 
 <a id="member-5cc726513ab1"></a>
-### Search
+### `Search`
 
 Kind: `enumValue`
 
@@ -2425,7 +2425,7 @@ public const Electron2D.Key Search = 4194395
 Identifies search.
 
 <a id="member-235140cb2ed4"></a>
-### Section
+### `Section`
 
 Kind: `enumValue`
 
@@ -2438,7 +2438,7 @@ public const Electron2D.Key Section = 167
 Identifies the section sign.
 
 <a id="member-06c3f92c82db"></a>
-### Semicolon
+### `Semicolon`
 
 Kind: `enumValue`
 
@@ -2451,7 +2451,7 @@ public const Electron2D.Key Semicolon = 59
 Identifies `;`.
 
 <a id="member-07acd730af8e"></a>
-### Shift
+### `Shift`
 
 Kind: `enumValue`
 
@@ -2464,7 +2464,7 @@ public const Electron2D.Key Shift = 4194325
 Identifies Shift.
 
 <a id="member-5acf3c908d46"></a>
-### Slash
+### `Slash`
 
 Kind: `enumValue`
 
@@ -2477,7 +2477,7 @@ public const Electron2D.Key Slash = 47
 Identifies `/`.
 
 <a id="member-973c2b755bd7"></a>
-### Space
+### `Space`
 
 Kind: `enumValue`
 
@@ -2490,7 +2490,7 @@ public const Electron2D.Key Space = 32
 Identifies Space.
 
 <a id="member-23e83b233b49"></a>
-### Special
+### `Special`
 
 Kind: `enumValue`
 
@@ -2503,7 +2503,7 @@ public const Electron2D.Key Special = 4194304
 Marks the beginning of the non-Unicode special-key range.
 
 <a id="member-01fbdb7b660c"></a>
-### Standby
+### `Standby`
 
 Kind: `enumValue`
 
@@ -2516,7 +2516,7 @@ public const Electron2D.Key Standby = 4194396
 Identifies standby.
 
 <a id="member-b6ab30a7b9e7"></a>
-### Stop
+### `Stop`
 
 Kind: `enumValue`
 
@@ -2529,7 +2529,7 @@ public const Electron2D.Key Stop = 4194378
 Identifies browser Stop.
 
 <a id="member-eb5496a98b48"></a>
-### SystemRequest
+### `SystemRequest`
 
 Kind: `enumValue`
 
@@ -2542,7 +2542,7 @@ public const Electron2D.Key SystemRequest = 4194315
 Identifies System Request.
 
 <a id="member-fca18f37d5d3"></a>
-### T
+### `T`
 
 Kind: `enumValue`
 
@@ -2555,7 +2555,7 @@ public const Electron2D.Key T = 84
 Identifies Latin T.
 
 <a id="member-30bbde6fd54d"></a>
-### Tab
+### `Tab`
 
 Kind: `enumValue`
 
@@ -2568,7 +2568,7 @@ public const Electron2D.Key Tab = 4194306
 Identifies Tab.
 
 <a id="member-09035cef96a8"></a>
-### U
+### `U`
 
 Kind: `enumValue`
 
@@ -2581,7 +2581,7 @@ public const Electron2D.Key U = 85
 Identifies Latin U.
 
 <a id="member-788fb2edc655"></a>
-### Underscore
+### `Underscore`
 
 Kind: `enumValue`
 
@@ -2594,7 +2594,7 @@ public const Electron2D.Key Underscore = 95
 Identifies `_`.
 
 <a id="member-02c8c72863f8"></a>
-### Unknown
+### `Unknown`
 
 Kind: `enumValue`
 
@@ -2607,7 +2607,7 @@ public const Electron2D.Key Unknown = 8388607
 Identifies an unknown key.
 
 <a id="member-7c4538479bf0"></a>
-### Up
+### `Up`
 
 Kind: `enumValue`
 
@@ -2620,7 +2620,7 @@ public const Electron2D.Key Up = 4194320
 Identifies the up arrow.
 
 <a id="member-e744b42d7584"></a>
-### V
+### `V`
 
 Kind: `enumValue`
 
@@ -2633,7 +2633,7 @@ public const Electron2D.Key V = 86
 Identifies Latin V.
 
 <a id="member-2ce965680ae5"></a>
-### VolumeDown
+### `VolumeDown`
 
 Kind: `enumValue`
 
@@ -2646,7 +2646,7 @@ public const Electron2D.Key VolumeDown = 4194380
 Identifies volume down.
 
 <a id="member-5bd57ba6c2d5"></a>
-### VolumeMute
+### `VolumeMute`
 
 Kind: `enumValue`
 
@@ -2659,7 +2659,7 @@ public const Electron2D.Key VolumeMute = 4194381
 Identifies volume mute.
 
 <a id="member-0d5d7ff84e0e"></a>
-### VolumeUp
+### `VolumeUp`
 
 Kind: `enumValue`
 
@@ -2672,7 +2672,7 @@ public const Electron2D.Key VolumeUp = 4194382
 Identifies volume up.
 
 <a id="member-3f7c504aee36"></a>
-### W
+### `W`
 
 Kind: `enumValue`
 
@@ -2685,7 +2685,7 @@ public const Electron2D.Key W = 87
 Identifies Latin W.
 
 <a id="member-81a12a69b88b"></a>
-### X
+### `X`
 
 Kind: `enumValue`
 
@@ -2698,7 +2698,7 @@ public const Electron2D.Key X = 88
 Identifies Latin X.
 
 <a id="member-fc28eba736db"></a>
-### Y
+### `Y`
 
 Kind: `enumValue`
 
@@ -2711,7 +2711,7 @@ public const Electron2D.Key Y = 89
 Identifies Latin Y.
 
 <a id="member-dd8028537376"></a>
-### Yen
+### `Yen`
 
 Kind: `enumValue`
 
@@ -2724,7 +2724,7 @@ public const Electron2D.Key Yen = 165
 Identifies the yen sign.
 
 <a id="member-7ab303799237"></a>
-### Z
+### `Z`
 
 Kind: `enumValue`
 

@@ -43,7 +43,7 @@ A segment shorter than the backend's linear tolerance uses a point fixture while
 ## Member Details
 
 <a id="member-f7f21e0067ae"></a>
-### .ctor
+### `SegmentShape()`
 
 Kind: `constructor`
 
@@ -56,7 +56,7 @@ public SegmentShape()
 Creates a segment from the origin to (0, 10) in scene units.
 
 <a id="member-d3cad27c2416"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -65,7 +65,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-988d321ada8f"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -74,7 +74,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-4693aa8d2914"></a>
-### GetRect
+### `GetRect()`
 
 Kind: `method`
 
@@ -83,7 +83,7 @@ public override Electron2D.Rect2 GetRect()
 ```
 
 <a id="member-e8aff6f0fdc6"></a>
-### A
+### `A`
 
 Kind: `property`
 
@@ -104,7 +104,7 @@ Zero by default.
 - `T:System.ArgumentOutOfRangeException`: The endpoint is nonfinite or produces unrepresentable bounds.
 
 <a id="member-d4778de386fa"></a>
-### B
+### `B`
 
 Kind: `property`
 

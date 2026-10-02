@@ -35,7 +35,7 @@ public enum Electron2D.FontStyle
 ## Member Details
 
 <a id="member-44fa3fdc5c39"></a>
-### Bold
+### `Bold`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.FontStyle Bold = 1
 A bold face.
 
 <a id="member-c3d6ca1e30ef"></a>
-### FixedWidth
+### `FixedWidth`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.FontStyle FixedWidth = 4
 A monospaced face.
 
 <a id="member-35fb4413bbc5"></a>
-### Italic
+### `Italic`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.FontStyle Italic = 2
 An italic or oblique face.
 
 <a id="member-d4d28e48c804"></a>
-### None
+### `None`
 
 Kind: `enumValue`
 

@@ -37,7 +37,7 @@ public enum Electron2D.DisplayServer.MouseMode
 ## Member Details
 
 <a id="member-6a8fdcb0b42a"></a>
-### Captured
+### `Captured`
 
 Kind: `enumValue`
 
@@ -50,7 +50,7 @@ public const Electron2D.DisplayServer.MouseMode Captured = 2
 The pointer is hidden, captured, and reports relative motion.
 
 <a id="member-ab85c1a00e0b"></a>
-### Confined
+### `Confined`
 
 Kind: `enumValue`
 
@@ -63,7 +63,7 @@ public const Electron2D.DisplayServer.MouseMode Confined = 3
 The visible pointer is confined to the main window.
 
 <a id="member-dc9dd061d5ad"></a>
-### ConfinedHidden
+### `ConfinedHidden`
 
 Kind: `enumValue`
 
@@ -76,7 +76,7 @@ public const Electron2D.DisplayServer.MouseMode ConfinedHidden = 4
 The hidden pointer is confined to the main window.
 
 <a id="member-0afc75632a36"></a>
-### Hidden
+### `Hidden`
 
 Kind: `enumValue`
 
@@ -89,7 +89,7 @@ public const Electron2D.DisplayServer.MouseMode Hidden = 1
 The pointer is hidden and free to leave the window.
 
 <a id="member-2fe775200e8e"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -102,7 +102,7 @@ public const Electron2D.DisplayServer.MouseMode Max = 5
 The number of pointer modes; not a selectable mode.
 
 <a id="member-101757e07de5"></a>
-### Visible
+### `Visible`
 
 Kind: `enumValue`
 

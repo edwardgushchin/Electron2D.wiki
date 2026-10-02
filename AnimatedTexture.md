@@ -60,7 +60,7 @@ Playback advances on rendered frames using monotonic, unscaled time. Frame textu
 ## Member Details
 
 <a id="member-60bbbf650c4f"></a>
-### MaxFrames
+### `MaxFrames`
 
 Kind: `constant`
 
@@ -73,7 +73,7 @@ public const System.Int32 MaxFrames = 256
 The number of available frame slots.
 
 <a id="member-d7ab2bccee72"></a>
-### .ctor
+### `AnimatedTexture()`
 
 Kind: `constructor`
 
@@ -86,7 +86,7 @@ public AnimatedTexture()
 Creates one frame with a one-second duration.
 
 <a id="member-974a58b7be57"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -95,7 +95,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-efce77be7294"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -104,7 +104,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-d8944dd327ab"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -113,7 +113,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-462964ea3b2b"></a>
-### GetFrameDuration
+### `GetFrameDuration(System.Int32)`
 
 Kind: `method`
 
@@ -138,7 +138,7 @@ One second by default.
 - `T:System.ArgumentOutOfRangeException`: The slot is outside the supported range.
 
 <a id="member-46b9536b4878"></a>
-### GetFrameTexture
+### `GetFrameTexture(System.Int32)`
 
 Kind: `method`
 
@@ -163,7 +163,7 @@ The assigned texture, or null.
 - `T:System.ArgumentOutOfRangeException`: The slot is outside the supported range.
 
 <a id="member-5b1b3ce5ef18"></a>
-### GetHeight
+### `GetHeight()`
 
 Kind: `method`
 
@@ -172,7 +172,7 @@ public override System.Int32 GetHeight()
 ```
 
 <a id="member-02afc6b154f7"></a>
-### GetImage
+### `GetImage()`
 
 Kind: `method`
 
@@ -181,7 +181,7 @@ public override Electron2D.Image GetImage()
 ```
 
 <a id="member-14cf05c5cc07"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -190,7 +190,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-d6c994a9a4d1"></a>
-### GetWidth
+### `GetWidth()`
 
 Kind: `method`
 
@@ -199,7 +199,7 @@ public override System.Int32 GetWidth()
 ```
 
 <a id="member-c96f705a16c8"></a>
-### IsPixelOpaque
+### `IsPixelOpaque(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -208,7 +208,7 @@ public override System.Boolean IsPixelOpaque(System.Int32 x, System.Int32 y)
 ```
 
 <a id="member-afec110409aa"></a>
-### SetFrameDuration
+### `SetFrameDuration(System.Int32, System.Single)`
 
 Kind: `method`
 
@@ -230,7 +230,7 @@ Sets a slot's duration; zero skips that frame during playback.
 - `T:System.ArgumentOutOfRangeException`: The slot or duration is invalid.
 
 <a id="member-de9c38d3c43d"></a>
-### SetFrameTexture
+### `SetFrameTexture(System.Int32, Electron2D.Texture)`
 
 Kind: `method`
 
@@ -254,7 +254,7 @@ Assigns a borrowed texture to any frame slot.
 - `T:System.ArgumentException`: The texture is an atlas view or would create a cycle.
 
 <a id="member-06250bac2f26"></a>
-### CurrentFrame
+### `CurrentFrame`
 
 Kind: `property`
 
@@ -275,7 +275,7 @@ Zero by default; less than Frames.
 - `T:System.ArgumentOutOfRangeException`: The selected frame is not active.
 
 <a id="member-50c1ea9ab354"></a>
-### Frames
+### `Frames`
 
 Kind: `property`
 
@@ -296,7 +296,7 @@ One by default; the allowed range is 1 through MaxFrames.
 - `T:System.ArgumentOutOfRangeException`: The count is outside the allowed range.
 
 <a id="member-a6f687d99a4d"></a>
-### HasAlpha
+### `HasAlpha`
 
 Kind: `property`
 
@@ -305,7 +305,7 @@ public System.Boolean HasAlpha { get;  }
 ```
 
 <a id="member-5c552c974b0c"></a>
-### HasMipmaps
+### `HasMipmaps`
 
 Kind: `property`
 
@@ -314,7 +314,7 @@ public System.Boolean HasMipmaps { get;  }
 ```
 
 <a id="member-2a2477599ac9"></a>
-### MipmapCount
+### `MipmapCount`
 
 Kind: `property`
 
@@ -323,7 +323,7 @@ public System.Int32 MipmapCount { get;  }
 ```
 
 <a id="member-3ee6237fce5f"></a>
-### OneShot
+### `OneShot`
 
 Kind: `property`
 
@@ -336,7 +336,7 @@ public System.Boolean OneShot { get; set; }
 Gets or sets whether playback stops at its first or last frame instead of wrapping.
 
 <a id="member-7fbea8c14000"></a>
-### Pause
+### `Pause`
 
 Kind: `property`
 
@@ -349,7 +349,7 @@ public System.Boolean Pause { get; set; }
 Gets or sets whether playback holds its current frame and remaining duration.
 
 <a id="member-65c70264769a"></a>
-### PixelFormat
+### `PixelFormat`
 
 Kind: `property`
 
@@ -358,7 +358,7 @@ public Electron2D.Image.Format PixelFormat { get;  }
 ```
 
 <a id="member-0d92d4b8943c"></a>
-### SpeedScale
+### `SpeedScale`
 
 Kind: `property`
 

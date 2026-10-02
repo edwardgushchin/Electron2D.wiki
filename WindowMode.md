@@ -36,7 +36,7 @@ public enum Electron2D.WindowMode
 ## Member Details
 
 <a id="member-ebbe9fb2c5e3"></a>
-### ExclusiveFullscreen
+### `ExclusiveFullscreen`
 
 Kind: `enumValue`
 
@@ -53,7 +53,7 @@ A fullscreen window requesting a dedicated video mode where supported.
 Wayland uses ordinary fullscreen and reports Electron2D.WindowMode.Fullscreen.
 
 <a id="member-61119f7a8dd3"></a>
-### Fullscreen
+### `Fullscreen`
 
 Kind: `enumValue`
 
@@ -66,7 +66,7 @@ public const Electron2D.WindowMode Fullscreen = 3
 A borderless window covering its screen.
 
 <a id="member-96232580fed1"></a>
-### Maximized
+### `Maximized`
 
 Kind: `enumValue`
 
@@ -79,7 +79,7 @@ public const Electron2D.WindowMode Maximized = 2
 A window expanded to its screen's work area.
 
 <a id="member-b8174534ad77"></a>
-### Minimized
+### `Minimized`
 
 Kind: `enumValue`
 
@@ -92,7 +92,7 @@ public const Electron2D.WindowMode Minimized = 1
 A window minimized by the window manager.
 
 <a id="member-7dfb9cf74379"></a>
-### Windowed
+### `Windowed`
 
 Kind: `enumValue`
 

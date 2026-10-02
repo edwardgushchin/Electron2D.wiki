@@ -35,7 +35,7 @@ public enum Electron2D.Slider.TickPosition
 ## Member Details
 
 <a id="member-7fb8af12814b"></a>
-### Both
+### `Both`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.Slider.TickPosition Both = 2
 Draws ticks on both sides.
 
 <a id="member-05326a5f4988"></a>
-### BottomRight
+### `BottomRight`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.Slider.TickPosition BottomRight = 0
 Draws ticks below a horizontal track or right of a vertical track.
 
 <a id="member-6d5d9b9744a5"></a>
-### Center
+### `Center`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.Slider.TickPosition Center = 3
 Centers ticks across the track.
 
 <a id="member-25c5bedb9628"></a>
-### TopLeft
+### `TopLeft`
 
 Kind: `enumValue`
 

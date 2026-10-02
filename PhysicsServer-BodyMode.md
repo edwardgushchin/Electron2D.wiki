@@ -35,7 +35,7 @@ public enum Electron2D.PhysicsServer.BodyMode
 ## Member Details
 
 <a id="member-eb33117dcbc3"></a>
-### Kinematic
+### `Kinematic`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.PhysicsServer.BodyMode Kinematic = 1
 A manually moved body with contact velocity.
 
 <a id="member-a2547a2d7244"></a>
-### Rigid
+### `Rigid`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.PhysicsServer.BodyMode Rigid = 2
 A freely simulated rigid body.
 
 <a id="member-e79b7d6a548f"></a>
-### RigidLinear
+### `RigidLinear`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.PhysicsServer.BodyMode RigidLinear = 3
 A freely simulated body with rotation locked.
 
 <a id="member-3901ecf22323"></a>
-### Static
+### `Static`
 
 Kind: `enumValue`
 

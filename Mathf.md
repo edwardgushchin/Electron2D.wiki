@@ -169,7 +169,7 @@ Angles use radians unless a member explicitly names degrees. Single-precision ov
 ## Member Details
 
 <a id="member-3846e022b115"></a>
-### E
+### `E`
 
 Kind: `constant`
 
@@ -182,7 +182,7 @@ public const System.Single E = 2.7182817f
 The base of the natural logarithm.
 
 <a id="member-9e13a3c2737e"></a>
-### Epsilon
+### `Epsilon`
 
 Kind: `constant`
 
@@ -195,7 +195,7 @@ public const System.Single Epsilon = 1E-06f
 The default absolute single-precision comparison tolerance.
 
 <a id="member-44a6449c27dd"></a>
-### Inf
+### `Inf`
 
 Kind: `constant`
 
@@ -208,7 +208,7 @@ public const System.Single Inf = Infinityf
 Positive single-precision infinity.
 
 <a id="member-e8a898268b5b"></a>
-### NaN
+### `NaN`
 
 Kind: `constant`
 
@@ -225,7 +225,7 @@ A single-precision value that is not a number.
 This value is unequal to every value, including itself.
 
 <a id="member-f5932b459171"></a>
-### Pi
+### `Pi`
 
 Kind: `constant`
 
@@ -238,7 +238,7 @@ public const System.Single Pi = 3.1415927f
 The ratio of a circle's circumference to its diameter.
 
 <a id="member-21e5c0bed976"></a>
-### Sqrt2
+### `Sqrt2`
 
 Kind: `constant`
 
@@ -251,7 +251,7 @@ public const System.Single Sqrt2 = 1.4142135f
 The positive square root of two.
 
 <a id="member-1c205ea666d6"></a>
-### Tau
+### `Tau`
 
 Kind: `constant`
 
@@ -264,7 +264,7 @@ public const System.Single Tau = 6.2831855f
 The ratio of a circle's circumference to its radius.
 
 <a id="member-75c67586f33f"></a>
-### Abs
+### `Abs(System.Double)`
 
 Kind: `method`
 
@@ -285,7 +285,7 @@ The nonnegative magnitude, or NaN when the input is NaN.
 - `value`: The input value.
 
 <a id="member-eb1677be7102"></a>
-### Abs
+### `Abs(System.Int32)`
 
 Kind: `method`
 
@@ -310,7 +310,7 @@ The nonnegative magnitude.
 - `T:System.OverflowException`: value is System.Int32.MinValue.
 
 <a id="member-62f13f65baeb"></a>
-### Abs
+### `Abs(System.Single)`
 
 Kind: `method`
 
@@ -331,7 +331,7 @@ The nonnegative magnitude, or NaN when the input is NaN.
 - `value`: The input value.
 
 <a id="member-eac10d6ab3cd"></a>
-### Acos
+### `Acos(System.Double)`
 
 Kind: `method`
 
@@ -352,7 +352,7 @@ An angle from zero through pi, or NaN for an out-of-range input.
 - `value`: A cosine value in the inclusive range negative one through one.
 
 <a id="member-6db13e2bf2c9"></a>
-### Acos
+### `Acos(System.Single)`
 
 Kind: `method`
 
@@ -373,7 +373,7 @@ An angle from zero through Electron2D.Mathf.Pi, or NaN for an out-of-range input
 - `value`: A cosine value in the inclusive range negative one through one.
 
 <a id="member-f9134bc681e0"></a>
-### Acosh
+### `Acosh(System.Double)`
 
 Kind: `method`
 
@@ -394,7 +394,7 @@ The inverse hyperbolic cosine, or NaN for an input below one.
 - `value`: A value greater than or equal to one.
 
 <a id="member-b932a3b77e5a"></a>
-### Acosh
+### `Acosh(System.Single)`
 
 Kind: `method`
 
@@ -415,7 +415,7 @@ The inverse hyperbolic cosine, or NaN for an input below one.
 - `value`: A value greater than or equal to one.
 
 <a id="member-30ba97398cd8"></a>
-### AngleDifference
+### `AngleDifference(System.Double, System.Double)`
 
 Kind: `method`
 
@@ -437,7 +437,7 @@ A difference in the inclusive range negative pi through pi.
 - `to`: The destination angle in radians.
 
 <a id="member-541ac0f1d630"></a>
-### AngleDifference
+### `AngleDifference(System.Single, System.Single)`
 
 Kind: `method`
 
@@ -463,7 +463,7 @@ A difference in the inclusive range negative pi through pi.
 - `to`: The destination angle in radians.
 
 <a id="member-b564f7bb476e"></a>
-### Asin
+### `Asin(System.Double)`
 
 Kind: `method`
 
@@ -484,7 +484,7 @@ An angle from negative pi over two through positive pi over two, or NaN for an o
 - `value`: A sine value in the inclusive range negative one through one.
 
 <a id="member-90c0a4867195"></a>
-### Asin
+### `Asin(System.Single)`
 
 Kind: `method`
 
@@ -505,7 +505,7 @@ An angle from negative pi over two through positive pi over two, or NaN for an o
 - `value`: A sine value in the inclusive range negative one through one.
 
 <a id="member-372d49b1d4ad"></a>
-### Asinh
+### `Asinh(System.Double)`
 
 Kind: `method`
 
@@ -526,7 +526,7 @@ The inverse hyperbolic sine.
 - `value`: The input value.
 
 <a id="member-56bea52469f2"></a>
-### Asinh
+### `Asinh(System.Single)`
 
 Kind: `method`
 
@@ -547,7 +547,7 @@ The inverse hyperbolic sine.
 - `value`: The input value.
 
 <a id="member-92fde6f858e2"></a>
-### Atan
+### `Atan(System.Double)`
 
 Kind: `method`
 
@@ -568,7 +568,7 @@ An angle from negative pi over two through positive pi over two.
 - `value`: The tangent value.
 
 <a id="member-9e256df70538"></a>
-### Atan
+### `Atan(System.Single)`
 
 Kind: `method`
 
@@ -589,7 +589,7 @@ An angle from negative pi over two through positive pi over two.
 - `value`: The tangent value.
 
 <a id="member-8fb992a7eee4"></a>
-### Atan2
+### `Atan2(System.Double, System.Double)`
 
 Kind: `method`
 
@@ -611,7 +611,7 @@ The quadrant-aware angle from negative pi through positive pi.
 - `x`: The horizontal component.
 
 <a id="member-35e57a37992b"></a>
-### Atan2
+### `Atan2(System.Single, System.Single)`
 
 Kind: `method`
 
@@ -633,7 +633,7 @@ The quadrant-aware angle from negative pi through positive pi.
 - `x`: The horizontal component.
 
 <a id="member-fee4bb601a26"></a>
-### Atanh
+### `Atanh(System.Double)`
 
 Kind: `method`
 
@@ -654,7 +654,7 @@ The inverse hyperbolic tangent; the endpoints produce infinities and out-of-rang
 - `value`: A value in the inclusive range negative one through one.
 
 <a id="member-94df732bdf70"></a>
-### Atanh
+### `Atanh(System.Single)`
 
 Kind: `method`
 
@@ -675,7 +675,7 @@ The inverse hyperbolic tangent; the endpoints produce infinities and out-of-rang
 - `value`: A value in the inclusive range negative one through one.
 
 <a id="member-ddf8eb68df40"></a>
-### BezierDerivative
+### `BezierDerivative(System.Double, System.Double, System.Double, System.Double, System.Double)`
 
 Kind: `method`
 
@@ -700,7 +700,7 @@ The derivative at the parameter.
 - `weight`: The curve parameter.
 
 <a id="member-ff97f946be38"></a>
-### BezierDerivative
+### `BezierDerivative(System.Single, System.Single, System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -725,7 +725,7 @@ The derivative at the parameter.
 - `weight`: The curve parameter.
 
 <a id="member-fb28ad7c9760"></a>
-### BezierInterpolate
+### `BezierInterpolate(System.Double, System.Double, System.Double, System.Double, System.Double)`
 
 Kind: `method`
 
@@ -750,7 +750,7 @@ The curve value.
 - `weight`: The curve parameter; values outside zero through one extrapolate.
 
 <a id="member-308674c1d4b2"></a>
-### BezierInterpolate
+### `BezierInterpolate(System.Single, System.Single, System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -775,7 +775,7 @@ The curve value.
 - `weight`: The curve parameter; values outside zero through one extrapolate.
 
 <a id="member-685d66ecc9b6"></a>
-### Ceil
+### `Ceil(System.Double)`
 
 Kind: `method`
 
@@ -796,7 +796,7 @@ The smallest integral floating-point value not less than the input.
 - `value`: The input value.
 
 <a id="member-5a362bc36332"></a>
-### Ceil
+### `Ceil(System.Single)`
 
 Kind: `method`
 
@@ -817,7 +817,7 @@ The smallest integral floating-point value not less than the input.
 - `value`: The input value.
 
 <a id="member-58a24337d3b9"></a>
-### CeilToInt
+### `CeilToInt(System.Double)`
 
 Kind: `method`
 
@@ -842,7 +842,7 @@ The ceiling converted using unchecked managed numeric conversion semantics.
 - `value`: The input value.
 
 <a id="member-ce08ab727823"></a>
-### CeilToInt
+### `CeilToInt(System.Single)`
 
 Kind: `method`
 
@@ -867,7 +867,7 @@ The ceiling converted using unchecked managed numeric conversion semantics.
 - `value`: The input value.
 
 <a id="member-5d9d22830a3b"></a>
-### Clamp
+### `Clamp(System.Double, System.Double, System.Double)`
 
 Kind: `method`
 
@@ -894,7 +894,7 @@ The restricted value.
 - `T:System.ArgumentException`: min is greater than max.
 
 <a id="member-edba90ec568d"></a>
-### Clamp
+### `Clamp(System.Int32, System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -921,7 +921,7 @@ The restricted value.
 - `T:System.ArgumentException`: min is greater than max.
 
 <a id="member-9c5665cf5737"></a>
-### Clamp
+### `Clamp(System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -948,7 +948,7 @@ The restricted value.
 - `T:System.ArgumentException`: min is greater than max.
 
 <a id="member-c292c499000c"></a>
-### Cos
+### `Cos(System.Double)`
 
 Kind: `method`
 
@@ -969,7 +969,7 @@ The cosine.
 - `angle`: The angle in radians.
 
 <a id="member-10439a653af9"></a>
-### Cos
+### `Cos(System.Single)`
 
 Kind: `method`
 
@@ -990,7 +990,7 @@ The cosine.
 - `angle`: The angle in radians.
 
 <a id="member-f21523b79029"></a>
-### Cosh
+### `Cosh(System.Double)`
 
 Kind: `method`
 
@@ -1011,7 +1011,7 @@ The hyperbolic cosine.
 - `value`: The input value.
 
 <a id="member-3f9b349b80c4"></a>
-### Cosh
+### `Cosh(System.Single)`
 
 Kind: `method`
 
@@ -1032,7 +1032,7 @@ The hyperbolic cosine.
 - `value`: The input value.
 
 <a id="member-367b58e9c7dd"></a>
-### CubicInterpolate
+### `CubicInterpolate(System.Double, System.Double, System.Double, System.Double, System.Double)`
 
 Kind: `method`
 
@@ -1057,7 +1057,7 @@ The interpolated value.
 - `weight`: The interpolation weight; values outside zero through one extrapolate.
 
 <a id="member-9de0af114887"></a>
-### CubicInterpolate
+### `CubicInterpolate(System.Single, System.Single, System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -1082,7 +1082,7 @@ The interpolated value.
 - `weight`: The interpolation weight; values outside zero through one extrapolate.
 
 <a id="member-75ec4a6671d6"></a>
-### CubicInterpolateAngle
+### `CubicInterpolateAngle(System.Double, System.Double, System.Double, System.Double, System.Double)`
 
 Kind: `method`
 
@@ -1107,7 +1107,7 @@ The interpolated angle in radians.
 - `weight`: The interpolation weight.
 
 <a id="member-03ae6d66eb85"></a>
-### CubicInterpolateAngle
+### `CubicInterpolateAngle(System.Single, System.Single, System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -1132,7 +1132,7 @@ The interpolated angle in radians.
 - `weight`: The interpolation weight.
 
 <a id="member-95e753409fd7"></a>
-### CubicInterpolateAngleInTime
+### `CubicInterpolateAngleInTime(System.Double, System.Double, System.Double, System.Double, System.Double, System.Double, System.Double, System.Double)`
 
 Kind: `method`
 
@@ -1160,7 +1160,7 @@ The time-aware interpolated angle.
 - `postTime`: The following control time.
 
 <a id="member-3111043e747f"></a>
-### CubicInterpolateAngleInTime
+### `CubicInterpolateAngleInTime(System.Single, System.Single, System.Single, System.Single, System.Single, System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -1188,7 +1188,7 @@ The time-aware interpolated angle.
 - `postTime`: The following control time.
 
 <a id="member-e1cb7aabbf47"></a>
-### CubicInterpolateInTime
+### `CubicInterpolateInTime(System.Double, System.Double, System.Double, System.Double, System.Double, System.Double, System.Double, System.Double)`
 
 Kind: `method`
 
@@ -1216,7 +1216,7 @@ The time-aware interpolated value.
 - `postTime`: The following control time.
 
 <a id="member-fe8ca562bb10"></a>
-### CubicInterpolateInTime
+### `CubicInterpolateInTime(System.Single, System.Single, System.Single, System.Single, System.Single, System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -1244,7 +1244,7 @@ The time-aware interpolated value.
 - `postTime`: The following control time.
 
 <a id="member-d8dfbff7ea89"></a>
-### DBToLinear
+### `DBToLinear(System.Double)`
 
 Kind: `method`
 
@@ -1265,7 +1265,7 @@ The corresponding linear energy.
 - `decibels`: The decibel value.
 
 <a id="member-e4e6534bbefd"></a>
-### DBToLinear
+### `DBToLinear(System.Single)`
 
 Kind: `method`
 
@@ -1286,7 +1286,7 @@ The corresponding linear energy.
 - `decibels`: The decibel value.
 
 <a id="member-58390e3204ac"></a>
-### DecimalCount
+### `DecimalCount(System.Decimal)`
 
 Kind: `method`
 
@@ -1307,7 +1307,7 @@ The stored decimal scale from zero through twenty-eight.
 - `value`: The decimal value.
 
 <a id="member-c1eaac4e8938"></a>
-### DecimalCount
+### `DecimalCount(System.Double)`
 
 Kind: `method`
 
@@ -1332,7 +1332,7 @@ The scale retained by conversion to System.Decimal.
 - `T:System.OverflowException`: value is non-finite or outside the decimal range.
 
 <a id="member-dc8ff19cbc01"></a>
-### DegToRad
+### `DegToRad(System.Double)`
 
 Kind: `method`
 
@@ -1353,7 +1353,7 @@ The angle in radians.
 - `degrees`: The angle in degrees.
 
 <a id="member-7c3339ad8841"></a>
-### DegToRad
+### `DegToRad(System.Single)`
 
 Kind: `method`
 
@@ -1374,7 +1374,7 @@ The angle in radians.
 - `degrees`: The angle in degrees.
 
 <a id="member-0cf7909d51bc"></a>
-### Ease
+### `Ease(System.Double, System.Double)`
 
 Kind: `method`
 
@@ -1396,7 +1396,7 @@ The eased value.
 - `curve`: Zero for constant zero, one for linear, positive values for in or out easing, and negative values for in-out easing.
 
 <a id="member-9e4cfad24c2c"></a>
-### Ease
+### `Ease(System.Single, System.Single)`
 
 Kind: `method`
 
@@ -1418,7 +1418,7 @@ The eased value.
 - `curve`: Zero for constant zero, one for linear, positive values for in or out easing, and negative values for in-out easing.
 
 <a id="member-549e0580b107"></a>
-### Exp
+### `Exp(System.Double)`
 
 Kind: `method`
 
@@ -1439,7 +1439,7 @@ The natural exponential.
 - `value`: The exponent.
 
 <a id="member-a5b22ffea647"></a>
-### Exp
+### `Exp(System.Single)`
 
 Kind: `method`
 
@@ -1460,7 +1460,7 @@ The natural exponential.
 - `value`: The exponent.
 
 <a id="member-777497e098f6"></a>
-### Floor
+### `Floor(System.Double)`
 
 Kind: `method`
 
@@ -1481,7 +1481,7 @@ The greatest integral floating-point value not greater than the input.
 - `value`: The input value.
 
 <a id="member-87a15a92a982"></a>
-### Floor
+### `Floor(System.Single)`
 
 Kind: `method`
 
@@ -1502,7 +1502,7 @@ The greatest integral floating-point value not greater than the input.
 - `value`: The input value.
 
 <a id="member-2d3c6eb6570e"></a>
-### FloorToInt
+### `FloorToInt(System.Double)`
 
 Kind: `method`
 
@@ -1527,7 +1527,7 @@ The floor converted using unchecked managed numeric conversion semantics.
 - `value`: The input value.
 
 <a id="member-16b1bf16406e"></a>
-### FloorToInt
+### `FloorToInt(System.Single)`
 
 Kind: `method`
 
@@ -1552,7 +1552,7 @@ The floor converted using unchecked managed numeric conversion semantics.
 - `value`: The input value.
 
 <a id="member-7967fb8cbffc"></a>
-### InverseLerp
+### `InverseLerp(System.Double, System.Double, System.Double)`
 
 Kind: `method`
 
@@ -1575,7 +1575,7 @@ Returns the double-precision unbounded interpolation weight of a value within an
 - `value`: The value to locate.
 
 <a id="member-7f53c30961ed"></a>
-### InverseLerp
+### `InverseLerp(System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -1598,7 +1598,7 @@ Returns the unbounded interpolation weight of a value within an interval.
 - `value`: The value to locate.
 
 <a id="member-f425716e8621"></a>
-### IsEqualApprox
+### `IsEqualApprox(System.Double, System.Double)`
 
 Kind: `method`
 
@@ -1612,7 +1612,7 @@ Tests two double-precision values for scale-aware approximate equality.
 
 #### Returns
 
-for exact equality or a difference below the double-precision relative tolerance.
+true for exact equality or a difference below the double-precision relative tolerance.
 
 #### Parameters
 
@@ -1620,7 +1620,7 @@ for exact equality or a difference below the double-precision relative tolerance
 - `right`: The second value.
 
 <a id="member-00ef683064b8"></a>
-### IsEqualApprox
+### `IsEqualApprox(System.Double, System.Double, System.Double)`
 
 Kind: `method`
 
@@ -1638,7 +1638,7 @@ A negative or NaN tolerance only permits exact equality.
 
 #### Returns
 
-for exact equality or a difference strictly below tolerance.
+true for exact equality or a difference strictly below tolerance.
 
 #### Parameters
 
@@ -1647,7 +1647,7 @@ for exact equality or a difference strictly below tolerance.
 - `tolerance`: The strict upper bound for their absolute difference.
 
 <a id="member-5f0f6ce74b36"></a>
-### IsEqualApprox
+### `IsEqualApprox(System.Single, System.Single)`
 
 Kind: `method`
 
@@ -1661,7 +1661,7 @@ Tests two single-precision values for scale-aware approximate equality.
 
 #### Returns
 
-for exact equality or a difference below the larger of Electron2D.Mathf.Epsilon and `Epsilon * abs(left)`.
+true for exact equality or a difference below the larger of Electron2D.Mathf.Epsilon and `Epsilon * abs(left)`.
 
 #### Parameters
 
@@ -1669,7 +1669,7 @@ for exact equality or a difference below the larger of Electron2D.Mathf.Epsilon 
 - `right`: The second value.
 
 <a id="member-6d6a013db694"></a>
-### IsEqualApprox
+### `IsEqualApprox(System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -1687,7 +1687,7 @@ A negative or NaN tolerance only permits exact equality.
 
 #### Returns
 
-for exact equality or a difference strictly below tolerance.
+true for exact equality or a difference strictly below tolerance.
 
 #### Parameters
 
@@ -1696,7 +1696,7 @@ for exact equality or a difference strictly below tolerance.
 - `tolerance`: The strict upper bound for their absolute difference.
 
 <a id="member-c04b7b569b21"></a>
-### IsFinite
+### `IsFinite(System.Double)`
 
 Kind: `method`
 
@@ -1710,14 +1710,14 @@ Tests whether a double-precision value is neither NaN nor infinity.
 
 #### Returns
 
-for a finite value.
+true for a finite value.
 
 #### Parameters
 
 - `value`: The value to test.
 
 <a id="member-279dff849746"></a>
-### IsFinite
+### `IsFinite(System.Single)`
 
 Kind: `method`
 
@@ -1731,14 +1731,14 @@ Tests whether a single-precision value is neither NaN nor infinity.
 
 #### Returns
 
-for a finite value.
+true for a finite value.
 
 #### Parameters
 
 - `value`: The value to test.
 
 <a id="member-62764dba6363"></a>
-### IsInf
+### `IsInf(System.Double)`
 
 Kind: `method`
 
@@ -1752,14 +1752,14 @@ Tests whether a double-precision value is positive or negative infinity.
 
 #### Returns
 
-for either infinity.
+true for either infinity.
 
 #### Parameters
 
 - `value`: The value to test.
 
 <a id="member-7a3636882a35"></a>
-### IsInf
+### `IsInf(System.Single)`
 
 Kind: `method`
 
@@ -1773,14 +1773,14 @@ Tests whether a single-precision value is positive or negative infinity.
 
 #### Returns
 
-for either infinity.
+true for either infinity.
 
 #### Parameters
 
 - `value`: The value to test.
 
 <a id="member-acca640c29e9"></a>
-### IsNaN
+### `IsNaN(System.Double)`
 
 Kind: `method`
 
@@ -1794,14 +1794,14 @@ Tests whether a double-precision value is not a number.
 
 #### Returns
 
-for NaN.
+true for NaN.
 
 #### Parameters
 
 - `value`: The value to test.
 
 <a id="member-7f57e4c36faa"></a>
-### IsNaN
+### `IsNaN(System.Single)`
 
 Kind: `method`
 
@@ -1815,14 +1815,14 @@ Tests whether a single-precision value is not a number.
 
 #### Returns
 
-for NaN.
+true for NaN.
 
 #### Parameters
 
 - `value`: The value to test.
 
 <a id="member-008cd2967cae"></a>
-### IsZeroApprox
+### `IsZeroApprox(System.Double)`
 
 Kind: `method`
 
@@ -1836,14 +1836,14 @@ Tests whether a double-precision value's magnitude is strictly below the double-
 
 #### Returns
 
-when the value is approximately zero.
+true when the value is approximately zero.
 
 #### Parameters
 
 - `value`: The value to test.
 
 <a id="member-9e673a329359"></a>
-### IsZeroApprox
+### `IsZeroApprox(System.Single)`
 
 Kind: `method`
 
@@ -1857,14 +1857,14 @@ Tests whether a single-precision value's magnitude is strictly below Electron2D.
 
 #### Returns
 
-when the value is approximately zero.
+true when the value is approximately zero.
 
 #### Parameters
 
 - `value`: The value to test.
 
 <a id="member-d3af79af6188"></a>
-### Lerp
+### `Lerp(System.Double, System.Double, System.Double)`
 
 Kind: `method`
 
@@ -1887,7 +1887,7 @@ The interpolated or extrapolated value.
 - `weight`: The interpolation weight.
 
 <a id="member-c78571a4bb4e"></a>
-### Lerp
+### `Lerp(System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -1910,7 +1910,7 @@ The interpolated or extrapolated value.
 - `weight`: The interpolation weight.
 
 <a id="member-e871bf882ed4"></a>
-### LerpAngle
+### `LerpAngle(System.Double, System.Double, System.Double)`
 
 Kind: `method`
 
@@ -1933,7 +1933,7 @@ The interpolated angle.
 - `weight`: The unbounded interpolation weight.
 
 <a id="member-10978130c89a"></a>
-### LerpAngle
+### `LerpAngle(System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -1956,7 +1956,7 @@ The interpolated angle.
 - `weight`: The unbounded interpolation weight.
 
 <a id="member-8ea8e7a8c689"></a>
-### LinearToDB
+### `LinearToDB(System.Double)`
 
 Kind: `method`
 
@@ -1977,7 +1977,7 @@ The decibel value; zero produces negative infinity and negative input produces N
 - `linear`: The linear energy.
 
 <a id="member-22c4f68fa15b"></a>
-### LinearToDB
+### `LinearToDB(System.Single)`
 
 Kind: `method`
 
@@ -1998,7 +1998,7 @@ The decibel value; zero produces negative infinity and negative input produces N
 - `linear`: The linear energy.
 
 <a id="member-85ad2a013312"></a>
-### Log
+### `Log(System.Double)`
 
 Kind: `method`
 
@@ -2019,7 +2019,7 @@ The natural logarithm.
 - `value`: The input; zero produces negative infinity and negative input produces NaN.
 
 <a id="member-0cc658d52d45"></a>
-### Log
+### `Log(System.Single)`
 
 Kind: `method`
 
@@ -2040,7 +2040,7 @@ The natural logarithm.
 - `value`: The input; zero produces negative infinity and negative input produces NaN.
 
 <a id="member-aec08725ca92"></a>
-### Max
+### `Max(System.Double, System.Double)`
 
 Kind: `method`
 
@@ -2062,7 +2062,7 @@ The larger value, or NaN if either value is NaN.
 - `right`: The second value.
 
 <a id="member-ad701798b4da"></a>
-### Max
+### `Max(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -2084,7 +2084,7 @@ The larger value.
 - `right`: The second value.
 
 <a id="member-6b6899147ef0"></a>
-### Max
+### `Max(System.Single, System.Single)`
 
 Kind: `method`
 
@@ -2106,7 +2106,7 @@ The larger value, or NaN if either value is NaN.
 - `right`: The second value.
 
 <a id="member-64ff7ca075f1"></a>
-### Min
+### `Min(System.Double, System.Double)`
 
 Kind: `method`
 
@@ -2128,7 +2128,7 @@ The smaller value, or NaN if either value is NaN.
 - `right`: The second value.
 
 <a id="member-840cf2edd203"></a>
-### Min
+### `Min(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -2150,7 +2150,7 @@ The smaller value.
 - `right`: The second value.
 
 <a id="member-245e9bbb7064"></a>
-### Min
+### `Min(System.Single, System.Single)`
 
 Kind: `method`
 
@@ -2172,7 +2172,7 @@ The smaller value, or NaN if either value is NaN.
 - `right`: The second value.
 
 <a id="member-436d5d6b7c8a"></a>
-### MoveToward
+### `MoveToward(System.Double, System.Double, System.Double)`
 
 Kind: `method`
 
@@ -2199,7 +2199,7 @@ The destination when within the step, otherwise the stepped value.
 - `T:System.ArithmeticException`: from or to makes the signed difference NaN.
 
 <a id="member-499de82bbfbd"></a>
-### MoveToward
+### `MoveToward(System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -2226,7 +2226,7 @@ The destination when within the step, otherwise the stepped value.
 - `T:System.ArithmeticException`: from or to makes the signed difference NaN.
 
 <a id="member-9f90a7f32c84"></a>
-### NearestPo2
+### `NearestPo2(System.Int32)`
 
 Kind: `method`
 
@@ -2247,7 +2247,7 @@ Zero for ordinary nonpositive values, the input for a power of two, or the next 
 - `value`: The input value.
 
 <a id="member-5efd571cd653"></a>
-### PingPong
+### `PingPong(System.Double, System.Double)`
 
 Kind: `method`
 
@@ -2269,7 +2269,7 @@ The reflected periodic value, or zero when length is zero.
 - `length`: The endpoint magnitude; negative values behave like their positive magnitude.
 
 <a id="member-daa120eeaaff"></a>
-### PingPong
+### `PingPong(System.Single, System.Single)`
 
 Kind: `method`
 
@@ -2291,7 +2291,7 @@ The reflected periodic value, or zero when length is zero.
 - `length`: The endpoint magnitude; negative values behave like their positive magnitude.
 
 <a id="member-d3dd87b6014e"></a>
-### PosMod
+### `PosMod(System.Double, System.Double)`
 
 Kind: `method`
 
@@ -2313,7 +2313,7 @@ A remainder in the divisor's direction; a zero divisor produces NaN.
 - `divisor`: The divisor.
 
 <a id="member-d0921869625c"></a>
-### PosMod
+### `PosMod(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -2340,7 +2340,7 @@ A remainder between zero and the divisor in the divisor's direction.
 - `T:System.OverflowException`: value is System.Int32.MinValue and divisor is negative one.
 
 <a id="member-de8a771ccfba"></a>
-### PosMod
+### `PosMod(System.Single, System.Single)`
 
 Kind: `method`
 
@@ -2362,7 +2362,7 @@ A remainder in the divisor's direction; a zero divisor produces NaN.
 - `divisor`: The divisor.
 
 <a id="member-d68f8d95594d"></a>
-### Pow
+### `Pow(System.Double, System.Double)`
 
 Kind: `method`
 
@@ -2384,7 +2384,7 @@ The power result under IEEE 754 rules.
 - `power`: The exponent.
 
 <a id="member-43af42e4ebf6"></a>
-### Pow
+### `Pow(System.Single, System.Single)`
 
 Kind: `method`
 
@@ -2406,7 +2406,7 @@ The power result under IEEE 754 rules.
 - `power`: The exponent.
 
 <a id="member-d3ebbbd1b7b1"></a>
-### RadToDeg
+### `RadToDeg(System.Double)`
 
 Kind: `method`
 
@@ -2427,7 +2427,7 @@ The angle in degrees.
 - `radians`: The angle in radians.
 
 <a id="member-05ba668a24ae"></a>
-### RadToDeg
+### `RadToDeg(System.Single)`
 
 Kind: `method`
 
@@ -2448,7 +2448,7 @@ The angle in degrees.
 - `radians`: The angle in radians.
 
 <a id="member-753526a4cc1a"></a>
-### Remap
+### `Remap(System.Double, System.Double, System.Double, System.Double, System.Double)`
 
 Kind: `method`
 
@@ -2473,7 +2473,7 @@ The mapped value; equal input bounds follow IEEE 754 division behavior.
 - `outputTo`: The output interval end.
 
 <a id="member-43d52087516e"></a>
-### Remap
+### `Remap(System.Single, System.Single, System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -2498,7 +2498,7 @@ The mapped value; equal input bounds follow IEEE 754 division behavior.
 - `outputTo`: The output interval end.
 
 <a id="member-cb6a24e2e305"></a>
-### RotateToward
+### `RotateToward(System.Double, System.Double, System.Double)`
 
 Kind: `method`
 
@@ -2521,7 +2521,7 @@ The stepped angle.
 - `delta`: The step; a negative value rotates toward the opposite angle.
 
 <a id="member-b5b82cec19ca"></a>
-### RotateToward
+### `RotateToward(System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -2544,7 +2544,7 @@ The stepped angle.
 - `delta`: The step; a negative value rotates toward the opposite angle.
 
 <a id="member-0135668dc30c"></a>
-### Round
+### `Round(System.Double)`
 
 Kind: `method`
 
@@ -2565,7 +2565,7 @@ The rounded value.
 - `value`: The input value.
 
 <a id="member-02c36d0f55f4"></a>
-### Round
+### `Round(System.Single)`
 
 Kind: `method`
 
@@ -2586,7 +2586,7 @@ The rounded value.
 - `value`: The input value.
 
 <a id="member-33eca706547a"></a>
-### RoundToInt
+### `RoundToInt(System.Double)`
 
 Kind: `method`
 
@@ -2611,7 +2611,7 @@ The rounded value converted using unchecked managed numeric conversion semantics
 - `value`: The input value.
 
 <a id="member-48872e4a09a0"></a>
-### RoundToInt
+### `RoundToInt(System.Single)`
 
 Kind: `method`
 
@@ -2636,7 +2636,7 @@ The rounded value converted using unchecked managed numeric conversion semantics
 - `value`: The input value.
 
 <a id="member-9e805a3955b2"></a>
-### Sign
+### `Sign(System.Double)`
 
 Kind: `method`
 
@@ -2661,7 +2661,7 @@ The sign.
 - `T:System.ArithmeticException`: value is NaN.
 
 <a id="member-15cbbf125cde"></a>
-### Sign
+### `Sign(System.Int32)`
 
 Kind: `method`
 
@@ -2682,7 +2682,7 @@ The sign.
 - `value`: The input value.
 
 <a id="member-d0f4dc36bc20"></a>
-### Sign
+### `Sign(System.Single)`
 
 Kind: `method`
 
@@ -2707,7 +2707,7 @@ The sign.
 - `T:System.ArithmeticException`: value is NaN.
 
 <a id="member-5df0a2524c0b"></a>
-### Sin
+### `Sin(System.Double)`
 
 Kind: `method`
 
@@ -2728,7 +2728,7 @@ The sine.
 - `angle`: The angle in radians.
 
 <a id="member-bcb2282d1dc4"></a>
-### Sin
+### `Sin(System.Single)`
 
 Kind: `method`
 
@@ -2749,7 +2749,7 @@ The sine.
 - `angle`: The angle in radians.
 
 <a id="member-a689c5abff94"></a>
-### SinCos
+### `SinCos(System.Double)`
 
 Kind: `method`
 
@@ -2770,7 +2770,7 @@ A tuple containing sine followed by cosine.
 - `angle`: The angle in radians.
 
 <a id="member-2733d820187d"></a>
-### SinCos
+### `SinCos(System.Single)`
 
 Kind: `method`
 
@@ -2791,7 +2791,7 @@ A tuple containing sine followed by cosine.
 - `angle`: The angle in radians.
 
 <a id="member-657a1c40be95"></a>
-### Sinh
+### `Sinh(System.Double)`
 
 Kind: `method`
 
@@ -2812,7 +2812,7 @@ The hyperbolic sine.
 - `value`: The input value.
 
 <a id="member-5192d179270a"></a>
-### Sinh
+### `Sinh(System.Single)`
 
 Kind: `method`
 
@@ -2833,7 +2833,7 @@ The hyperbolic sine.
 - `value`: The input value.
 
 <a id="member-3c1175e49445"></a>
-### SmoothStep
+### `SmoothStep(System.Double, System.Double, System.Double)`
 
 Kind: `method`
 
@@ -2856,7 +2856,7 @@ A value from zero through one, or from when the edges are approximately equal.
 - `value`: The value to normalize between the edges.
 
 <a id="member-73df4e084e59"></a>
-### SmoothStep
+### `SmoothStep(System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -2879,7 +2879,7 @@ A value from zero through one, or from when the edges are approximately equal.
 - `value`: The value to normalize between the edges.
 
 <a id="member-01158db85557"></a>
-### Snapped
+### `Snapped(System.Double, System.Double)`
 
 Kind: `method`
 
@@ -2901,7 +2901,7 @@ Snaps a double-precision value to the nearest multiple of a step.
 - `step`: The grid step; zero returns value unchanged.
 
 <a id="member-a904879969b2"></a>
-### Snapped
+### `Snapped(System.Single, System.Single)`
 
 Kind: `method`
 
@@ -2923,7 +2923,7 @@ Snaps a value to the nearest multiple of a step.
 - `step`: The grid step; zero returns value unchanged.
 
 <a id="member-c8d08186c822"></a>
-### Sqrt
+### `Sqrt(System.Double)`
 
 Kind: `method`
 
@@ -2944,7 +2944,7 @@ The square root, or NaN for a negative input.
 - `value`: A nonnegative value.
 
 <a id="member-98030baabc29"></a>
-### Sqrt
+### `Sqrt(System.Single)`
 
 Kind: `method`
 
@@ -2965,7 +2965,7 @@ The square root, or NaN for a negative input.
 - `value`: A nonnegative value.
 
 <a id="member-6b70ab1d8c3d"></a>
-### StepDecimals
+### `StepDecimals(System.Double)`
 
 Kind: `method`
 
@@ -2986,7 +2986,7 @@ An index from zero through eight; integer and very small fractional inputs retur
 - `step`: The input step.
 
 <a id="member-6e441e28f2cb"></a>
-### Tan
+### `Tan(System.Double)`
 
 Kind: `method`
 
@@ -3007,7 +3007,7 @@ The tangent.
 - `angle`: The angle in radians.
 
 <a id="member-f35f5f36f249"></a>
-### Tan
+### `Tan(System.Single)`
 
 Kind: `method`
 
@@ -3028,7 +3028,7 @@ The tangent.
 - `angle`: The angle in radians.
 
 <a id="member-4cc2500cb60d"></a>
-### Tanh
+### `Tanh(System.Double)`
 
 Kind: `method`
 
@@ -3049,7 +3049,7 @@ The hyperbolic tangent.
 - `value`: The input value.
 
 <a id="member-8451cc6bcb9b"></a>
-### Tanh
+### `Tanh(System.Single)`
 
 Kind: `method`
 
@@ -3070,7 +3070,7 @@ The hyperbolic tangent.
 - `value`: The input value.
 
 <a id="member-89a5a468e245"></a>
-### Wrap
+### `Wrap(System.Double, System.Double, System.Double)`
 
 Kind: `method`
 
@@ -3093,7 +3093,7 @@ The wrapped value, or min when the interval width is approximately zero.
 - `max`: The exclusive upper bound.
 
 <a id="member-1e15a501171a"></a>
-### Wrap
+### `Wrap(System.Int32, System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -3124,7 +3124,7 @@ The wrapped value, or min when both bounds are equal.
 - `T:System.OverflowException`: Unchecked bound arithmetic produces the exceptional System.Int32.MinValue remainder by negative one.
 
 <a id="member-e3f6f9707544"></a>
-### Wrap
+### `Wrap(System.Single, System.Single, System.Single)`
 
 Kind: `method`
 

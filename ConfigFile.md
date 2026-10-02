@@ -58,7 +58,7 @@ Values use compact JSON tokens inside an INI-style section layout. Keys remain s
 ## Member Details
 
 <a id="member-cdf789e1236d"></a>
-### .ctor
+### `ConfigFile()`
 
 Kind: `constructor`
 
@@ -71,7 +71,7 @@ public ConfigFile()
 Initializes an empty configuration document.
 
 <a id="member-47ee484eb325"></a>
-### Clear
+### `Clear()`
 
 Kind: `method`
 
@@ -92,7 +92,7 @@ This method does not modify any file previously loaded or saved.
 - `T:System.ObjectDisposedException`: The configuration file is disposing or disposed.
 
 <a id="member-0259a1b7ffa3"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -101,7 +101,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-922f6be3334c"></a>
-### EncodeToText
+### `EncodeToText()`
 
 Kind: `method`
 
@@ -126,7 +126,7 @@ A snapshot using LF line endings. Values are compact JSON tokens; unsafe section
 - `T:System.ObjectDisposedException`: The configuration file is disposing or disposed.
 
 <a id="member-ca986221fbda"></a>
-### EraseSection
+### `EraseSection(System.String)`
 
 Kind: `method`
 
@@ -144,12 +144,12 @@ Removes an existing section and all entries that it contains.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: section is .
+- `T:System.ArgumentNullException`: section is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The section does not exist.
 - `T:System.ObjectDisposedException`: The configuration file is disposing or disposed.
 
 <a id="member-8cf4fc52072c"></a>
-### EraseSectionKey
+### `EraseSectionKey(ConfigKey<T>)`
 
 Kind: `method`
 
@@ -158,7 +158,7 @@ public System.Void EraseSectionKey<T>(ConfigKey<T> key)
 ```
 
 <a id="member-9ed60779a321"></a>
-### GetSectionKeys
+### `GetSectionKeys(System.String)`
 
 Kind: `method`
 
@@ -180,12 +180,12 @@ A read-only insertion-order snapshot of the entry names.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: section is .
+- `T:System.ArgumentNullException`: section is null.
 - `T:System.Collections.Generic.KeyNotFoundException`: The section does not exist.
 - `T:System.ObjectDisposedException`: The configuration file is disposing or disposed.
 
 <a id="member-5d4b65d7c93e"></a>
-### GetSections
+### `GetSections()`
 
 Kind: `method`
 
@@ -206,7 +206,7 @@ A read-only insertion-order snapshot. The empty section, when present, is always
 - `T:System.ObjectDisposedException`: The configuration file is disposing or disposed.
 
 <a id="member-6910bae4bee4"></a>
-### GetValue
+### `GetValue(ConfigKey<T>)`
 
 Kind: `method`
 
@@ -215,7 +215,7 @@ public T GetValue<T>(ConfigKey<T> key)
 ```
 
 <a id="member-c7d4d661268a"></a>
-### GetValue
+### `GetValue(ConfigKey<T>, T)`
 
 Kind: `method`
 
@@ -224,7 +224,7 @@ public T GetValue<T>(ConfigKey<T> key, T defaultValue)
 ```
 
 <a id="member-250a010656ea"></a>
-### HasSection
+### `HasSection(System.String)`
 
 Kind: `method`
 
@@ -238,7 +238,7 @@ Determines whether a section exists.
 
 #### Returns
 
-when the section contains at least one entry; otherwise .
+true when the section contains at least one entry; otherwise false.
 
 #### Parameters
 
@@ -246,11 +246,11 @@ when the section contains at least one entry; otherwise .
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: section is .
+- `T:System.ArgumentNullException`: section is null.
 - `T:System.ObjectDisposedException`: The configuration file is disposing or disposed.
 
 <a id="member-b0b595a4cf66"></a>
-### HasSectionKey
+### `HasSectionKey(ConfigKey<T>)`
 
 Kind: `method`
 
@@ -259,7 +259,7 @@ public System.Boolean HasSectionKey<T>(ConfigKey<T> key)
 ```
 
 <a id="member-eea640e19705"></a>
-### Load
+### `Load(System.String)`
 
 Kind: `method`
 
@@ -281,7 +281,7 @@ Strict UTF-8, an optional BOM and ordinary line endings are accepted. Parsing is
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.IOException`: The file cannot be read.
 - `T:System.UnauthorizedAccessException`: The caller cannot read the file.
@@ -290,7 +290,7 @@ Strict UTF-8, an optional BOM and ordinary line endings are accepted. Parsing is
 - `T:System.ObjectDisposedException`: The configuration file is disposing or disposed.
 
 <a id="member-b368fc44302b"></a>
-### LoadEncrypted
+### `LoadEncrypted(System.String, System.ReadOnlySpan<System.Byte>)`
 
 Kind: `method`
 
@@ -313,7 +313,7 @@ The authenticated encryption envelope must have been produced by Electron2D.Conf
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid, or key is not 32 bytes.
 - `T:System.IO.IOException`: The file cannot be read.
 - `T:System.UnauthorizedAccessException`: The caller cannot read the file.
@@ -324,7 +324,7 @@ The authenticated encryption envelope must have been produced by Electron2D.Conf
 - `T:System.ObjectDisposedException`: The configuration file is disposing or disposed.
 
 <a id="member-187f70c4e600"></a>
-### LoadEncryptedPass
+### `LoadEncryptedPass(System.String, System.String)`
 
 Kind: `method`
 
@@ -347,7 +347,7 @@ The authenticated envelope must have been produced by Electron2D.ConfigFile.Save
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path or password is .
+- `T:System.ArgumentNullException`: path or password is null.
 - `T:System.ArgumentException`: path or password is empty, or the path is invalid.
 - `T:System.IO.IOException`: The file cannot be read.
 - `T:System.UnauthorizedAccessException`: The caller cannot read the file.
@@ -358,7 +358,7 @@ The authenticated envelope must have been produced by Electron2D.ConfigFile.Save
 - `T:System.ObjectDisposedException`: The configuration file is disposing or disposed.
 
 <a id="member-4e9d51f4aade"></a>
-### Parse
+### `Parse(System.String)`
 
 Kind: `method`
 
@@ -380,12 +380,12 @@ A leading BOM, CRLF, blank lines and lines whose first non-whitespace character 
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: data is .
+- `T:System.ArgumentNullException`: data is null.
 - `T:System.FormatException`: A section, assignment, identifier, or JSON value is malformed.
 - `T:System.ObjectDisposedException`: The configuration file is disposing or disposed.
 
 <a id="member-56b1adc7390a"></a>
-### Save
+### `Save(System.String)`
 
 Kind: `method`
 
@@ -407,14 +407,14 @@ A strict UTF-8 snapshot without a BOM is written to a uniquely named file in the
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.IOException`: The temporary or destination file cannot be written or replaced.
 - `T:System.UnauthorizedAccessException`: The caller cannot write the destination.
 - `T:System.ObjectDisposedException`: The configuration file is disposing or disposed.
 
 <a id="member-479a4377a16c"></a>
-### SaveEncrypted
+### `SaveEncrypted(System.String, System.ReadOnlySpan<System.Byte>)`
 
 Kind: `method`
 
@@ -437,7 +437,7 @@ A fresh random nonce is generated for every save. The binary envelope is Electro
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid, or key is not 32 bytes.
 - `T:System.IO.IOException`: The temporary or destination file cannot be written or replaced.
 - `T:System.UnauthorizedAccessException`: The caller cannot write the destination.
@@ -446,7 +446,7 @@ A fresh random nonce is generated for every save. The binary envelope is Electro
 - `T:System.ObjectDisposedException`: The configuration file is disposing or disposed.
 
 <a id="member-d4916016c8fc"></a>
-### SaveEncryptedPass
+### `SaveEncryptedPass(System.String, System.String)`
 
 Kind: `method`
 
@@ -469,7 +469,7 @@ A fresh random salt and nonce are generated for every save. PBKDF2-HMAC-SHA-256 
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path or password is .
+- `T:System.ArgumentNullException`: path or password is null.
 - `T:System.ArgumentException`: path or password is empty, or the path is invalid.
 - `T:System.IO.IOException`: The temporary or destination file cannot be written or replaced.
 - `T:System.UnauthorizedAccessException`: The caller cannot write the destination.
@@ -478,7 +478,7 @@ A fresh random salt and nonce are generated for every save. PBKDF2-HMAC-SHA-256 
 - `T:System.ObjectDisposedException`: The configuration file is disposing or disposed.
 
 <a id="member-0aa3dfb3095e"></a>
-### SetValue
+### `SetValue(ConfigKey<T>, T)`
 
 Kind: `method`
 
@@ -487,7 +487,7 @@ public System.Void SetValue<T>(ConfigKey<T> key, T value)
 ```
 
 <a id="member-cafea2edb90d"></a>
-### TryGetValue
+### `TryGetValue(ConfigKey<T>, ref T)`
 
 Kind: `method`
 

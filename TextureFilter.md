@@ -39,7 +39,7 @@ public enum Electron2D.TextureFilter
 ## Member Details
 
 <a id="member-8d4b37356f98"></a>
-### Linear
+### `Linear`
 
 Kind: `enumValue`
 
@@ -52,7 +52,7 @@ public const Electron2D.TextureFilter Linear = 2
 Interpolates neighboring base-level texels.
 
 <a id="member-9cb69437dd7f"></a>
-### LinearWithMipmaps
+### `LinearWithMipmaps`
 
 Kind: `enumValue`
 
@@ -65,7 +65,7 @@ public const Electron2D.TextureFilter LinearWithMipmaps = 4
 Uses linear texel filtering with mip levels for minification.
 
 <a id="member-244f0d7ee271"></a>
-### LinearWithMipmapsAnisotropic
+### `LinearWithMipmapsAnisotropic`
 
 Kind: `enumValue`
 
@@ -78,7 +78,7 @@ public const Electron2D.TextureFilter LinearWithMipmapsAnisotropic = 6
 Uses linear texel filtering, mip levels and viewport-controlled anisotropy.
 
 <a id="member-7aebb3df6cd2"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -91,7 +91,7 @@ public const Electron2D.TextureFilter Max = 7
 Sentinel; not a valid filtering choice.
 
 <a id="member-c9038ee40545"></a>
-### Nearest
+### `Nearest`
 
 Kind: `enumValue`
 
@@ -104,7 +104,7 @@ public const Electron2D.TextureFilter Nearest = 1
 Samples the nearest base-level texel.
 
 <a id="member-5d5e0d9d4f7d"></a>
-### NearestWithMipmaps
+### `NearestWithMipmaps`
 
 Kind: `enumValue`
 
@@ -117,7 +117,7 @@ public const Electron2D.TextureFilter NearestWithMipmaps = 3
 Uses nearest texels with mip levels for minification.
 
 <a id="member-b926862d007a"></a>
-### NearestWithMipmapsAnisotropic
+### `NearestWithMipmapsAnisotropic`
 
 Kind: `enumValue`
 
@@ -130,7 +130,7 @@ public const Electron2D.TextureFilter NearestWithMipmapsAnisotropic = 5
 Uses nearest texels, mip levels and viewport-controlled anisotropy.
 
 <a id="member-8d477796ec39"></a>
-### ParentNode
+### `ParentNode`
 
 Kind: `enumValue`
 

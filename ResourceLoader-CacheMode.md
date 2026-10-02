@@ -40,7 +40,7 @@ Deep modes equal their ordinary counterparts for dependency-free image and font 
 ## Member Details
 
 <a id="member-996284d1fdfc"></a>
-### Ignore
+### `Ignore`
 
 Kind: `enumValue`
 
@@ -53,7 +53,7 @@ public const Electron2D.ResourceLoader.CacheMode Ignore = 0
 Load an independent resource without registering it.
 
 <a id="member-01b1d7534128"></a>
-### IgnoreDeep
+### `IgnoreDeep`
 
 Kind: `enumValue`
 
@@ -66,7 +66,7 @@ public const Electron2D.ResourceLoader.CacheMode IgnoreDeep = 3
 Ignore recursively; equivalent to Ignore for dependency-free images and fonts.
 
 <a id="member-ccc5417d17d1"></a>
-### Replace
+### `Replace`
 
 Kind: `enumValue`
 
@@ -79,7 +79,7 @@ public const Electron2D.ResourceLoader.CacheMode Replace = 2
 Reload into a live cached resource, or load and register a new one.
 
 <a id="member-41dc2a7acfbc"></a>
-### ReplaceDeep
+### `ReplaceDeep`
 
 Kind: `enumValue`
 
@@ -92,7 +92,7 @@ public const Electron2D.ResourceLoader.CacheMode ReplaceDeep = 4
 Replace recursively; equivalent to Replace for dependency-free images and fonts.
 
 <a id="member-09863aef36e3"></a>
-### Reuse
+### `Reuse`
 
 Kind: `enumValue`
 

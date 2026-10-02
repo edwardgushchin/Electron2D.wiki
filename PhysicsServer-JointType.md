@@ -35,7 +35,7 @@ public enum Electron2D.PhysicsServer.JointType
 ## Member Details
 
 <a id="member-460bf27fcab3"></a>
-### DampedSpring
+### `DampedSpring`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.PhysicsServer.JointType DampedSpring = 2
 Hooke force and axial drag between two anchors.
 
 <a id="member-c0fa4e7d121b"></a>
-### Empty
+### `Empty`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.PhysicsServer.JointType Empty = 3
 An allocated or cleared joint with no body connection.
 
 <a id="member-54a0fbca8504"></a>
-### Groove
+### `Groove`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.PhysicsServer.JointType Groove = 1
 An anchor sliding along a finite groove with free rotation.
 
 <a id="member-15f9e54a4fb1"></a>
-### Pin
+### `Pin`
 
 Kind: `enumValue`
 

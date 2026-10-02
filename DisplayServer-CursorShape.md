@@ -49,7 +49,7 @@ public enum Electron2D.DisplayServer.CursorShape
 ## Member Details
 
 <a id="member-f73c6c292aef"></a>
-### Arrow
+### `Arrow`
 
 Kind: `enumValue`
 
@@ -62,7 +62,7 @@ public const Electron2D.DisplayServer.CursorShape Arrow = 0
 The default pointer arrow.
 
 <a id="member-88f262980777"></a>
-### BDiagSize
+### `BDiagSize`
 
 Kind: `enumValue`
 
@@ -75,7 +75,7 @@ public const Electron2D.DisplayServer.CursorShape BDiagSize = 11
 The northeast-southwest diagonal-resize pointer.
 
 <a id="member-0454da325076"></a>
-### Busy
+### `Busy`
 
 Kind: `enumValue`
 
@@ -88,7 +88,7 @@ public const Electron2D.DisplayServer.CursorShape Busy = 5
 The blocking wait indicator, usually replacing the arrow.
 
 <a id="member-c7ddfdf2751f"></a>
-### CanDrop
+### `CanDrop`
 
 Kind: `enumValue`
 
@@ -101,7 +101,7 @@ public const Electron2D.DisplayServer.CursorShape CanDrop = 7
 The pointer indicating that a dragged item can be dropped.
 
 <a id="member-b7e723407e63"></a>
-### Cross
+### `Cross`
 
 Kind: `enumValue`
 
@@ -114,7 +114,7 @@ public const Electron2D.DisplayServer.CursorShape Cross = 3
 The crosshair for precise positioning.
 
 <a id="member-c1dfde0ac660"></a>
-### Drag
+### `Drag`
 
 Kind: `enumValue`
 
@@ -127,7 +127,7 @@ public const Electron2D.DisplayServer.CursorShape Drag = 6
 The dragging hand pointer.
 
 <a id="member-df212bc9f80b"></a>
-### FDiagSize
+### `FDiagSize`
 
 Kind: `enumValue`
 
@@ -140,7 +140,7 @@ public const Electron2D.DisplayServer.CursorShape FDiagSize = 12
 The northwest-southeast diagonal-resize pointer.
 
 <a id="member-9c78e638b0ee"></a>
-### Forbidden
+### `Forbidden`
 
 Kind: `enumValue`
 
@@ -153,7 +153,7 @@ public const Electron2D.DisplayServer.CursorShape Forbidden = 8
 The pointer indicating that a dragged item cannot be dropped.
 
 <a id="member-fdaa6daeddfb"></a>
-### HSize
+### `HSize`
 
 Kind: `enumValue`
 
@@ -166,7 +166,7 @@ public const Electron2D.DisplayServer.CursorShape HSize = 10
 The horizontal-resize pointer.
 
 <a id="member-65f797e18bb7"></a>
-### HSplit
+### `HSplit`
 
 Kind: `enumValue`
 
@@ -179,7 +179,7 @@ public const Electron2D.DisplayServer.CursorShape HSplit = 15
 The horizontal split-resize pointer.
 
 <a id="member-2d699a19ba33"></a>
-### Help
+### `Help`
 
 Kind: `enumValue`
 
@@ -192,7 +192,7 @@ public const Electron2D.DisplayServer.CursorShape Help = 16
 The help pointer.
 
 <a id="member-c107faa13964"></a>
-### IBeam
+### `IBeam`
 
 Kind: `enumValue`
 
@@ -205,7 +205,7 @@ public const Electron2D.DisplayServer.CursorShape IBeam = 1
 The text-selection I-beam.
 
 <a id="member-3eb679c79092"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -218,7 +218,7 @@ public const Electron2D.DisplayServer.CursorShape Max = 17
 The number of pointer shapes; not a selectable shape.
 
 <a id="member-47c554339eab"></a>
-### Move
+### `Move`
 
 Kind: `enumValue`
 
@@ -231,7 +231,7 @@ public const Electron2D.DisplayServer.CursorShape Move = 13
 The four-direction move pointer.
 
 <a id="member-560901710935"></a>
-### PointingHand
+### `PointingHand`
 
 Kind: `enumValue`
 
@@ -244,7 +244,7 @@ public const Electron2D.DisplayServer.CursorShape PointingHand = 2
 The pointing hand for links.
 
 <a id="member-991f822e1600"></a>
-### VSize
+### `VSize`
 
 Kind: `enumValue`
 
@@ -257,7 +257,7 @@ public const Electron2D.DisplayServer.CursorShape VSize = 9
 The vertical-resize pointer.
 
 <a id="member-bd70e8079c1c"></a>
-### VSplit
+### `VSplit`
 
 Kind: `enumValue`
 
@@ -270,7 +270,7 @@ public const Electron2D.DisplayServer.CursorShape VSplit = 14
 The vertical split-resize pointer.
 
 <a id="member-da6a7274f9e3"></a>
-### Wait
+### `Wait`
 
 Kind: `enumValue`
 

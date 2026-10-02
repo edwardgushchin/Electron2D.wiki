@@ -37,7 +37,7 @@ public struct Electron2D.PhysicsRayResult2D
 ## Member Details
 
 <a id="member-9ee52fa889ad"></a>
-### Collider
+### `Collider`
 
 Kind: `property`
 
@@ -54,7 +54,7 @@ Gets the scene collider, or null for a server-only collider.
 The scene object when one exists.
 
 <a id="member-a3e8157dedfc"></a>
-### ColliderID
+### `ColliderID`
 
 Kind: `property`
 
@@ -71,7 +71,7 @@ Gets the scene object's instance ID, or zero for a server-only collider.
 A managed scene instance ID or zero.
 
 <a id="member-45f51cbafb6f"></a>
-### ColliderRID
+### `ColliderRID`
 
 Kind: `property`
 
@@ -88,7 +88,7 @@ Gets the stable identity of the collider, including server-only colliders.
 A nonempty RID from the owning physics server.
 
 <a id="member-6f51ad41f08b"></a>
-### Normal
+### `Normal`
 
 Kind: `property`
 
@@ -105,7 +105,7 @@ Gets the outward contact normal, or zero when hit from inside.
 A world-space direction or zero.
 
 <a id="member-89ffbac398d1"></a>
-### Position
+### `Position`
 
 Kind: `property`
 
@@ -122,7 +122,7 @@ Gets the hit position in global scene units.
 The first eligible contact point along the ray.
 
 <a id="member-db9b86240ad4"></a>
-### ShapeIndex
+### `ShapeIndex`
 
 Kind: `property`
 

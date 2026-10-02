@@ -33,7 +33,7 @@ public enum Electron2D.CurveTexture.TextureModeEnum
 ## Member Details
 
 <a id="member-9e6c817918dc"></a>
-### RGB
+### `RGB`
 
 Kind: `enumValue`
 
@@ -46,7 +46,7 @@ public const Electron2D.CurveTexture.TextureModeEnum RGB = 0
 Repeats the scalar value in red, green and blue.
 
 <a id="member-95ea60da8cf2"></a>
-### Red
+### `Red`
 
 Kind: `enumValue`
 

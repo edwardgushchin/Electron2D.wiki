@@ -35,7 +35,7 @@ public enum Electron2D.AudioServer.PlaybackType
 ## Member Details
 
 <a id="member-a563106147f4"></a>
-### Default
+### `Default`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.AudioServer.PlaybackType Default = 0
 Use the configured default.
 
 <a id="member-31732f8e6217"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.AudioServer.PlaybackType Max = 3
 Exclusive upper selector bound.
 
 <a id="member-cb02159b4995"></a>
-### Sample
+### `Sample`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.AudioServer.PlaybackType Sample = 2
 Use prepared native samples where available.
 
 <a id="member-754cfbd59bc5"></a>
-### Stream
+### `Stream`
 
 Kind: `enumValue`
 

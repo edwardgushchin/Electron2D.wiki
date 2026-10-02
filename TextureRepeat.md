@@ -36,7 +36,7 @@ public enum Electron2D.TextureRepeat
 ## Member Details
 
 <a id="member-440b441979db"></a>
-### Disabled
+### `Disabled`
 
 Kind: `enumValue`
 
@@ -49,7 +49,7 @@ public const Electron2D.TextureRepeat Disabled = 1
 Clamps sampling to the texture edge.
 
 <a id="member-8f99ed167198"></a>
-### Enabled
+### `Enabled`
 
 Kind: `enumValue`
 
@@ -62,7 +62,7 @@ public const Electron2D.TextureRepeat Enabled = 2
 Repeats the texture.
 
 <a id="member-77600c0af244"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -75,7 +75,7 @@ public const Electron2D.TextureRepeat Max = 4
 Sentinel; not a valid repeat choice.
 
 <a id="member-d9bd5535ff39"></a>
-### Mirror
+### `Mirror`
 
 Kind: `enumValue`
 
@@ -88,7 +88,7 @@ public const Electron2D.TextureRepeat Mirror = 3
 Repeats, reflecting alternate tiles.
 
 <a id="member-82acf08d06cd"></a>
-### ParentNode
+### `ParentNode`
 
 Kind: `enumValue`
 

@@ -45,7 +45,7 @@ public enum Electron2D.DisplayServer.WindowFlag
 ## Member Details
 
 <a id="member-a36c926b8fda"></a>
-### AlwaysOnTop
+### `AlwaysOnTop`
 
 Kind: `enumValue`
 
@@ -62,7 +62,7 @@ Whether the window stays above ordinary windows.
 The ordinary Wayland top-level window cannot apply this policy.
 
 <a id="member-d6ee08284b9e"></a>
-### Borderless
+### `Borderless`
 
 Kind: `enumValue`
 
@@ -75,7 +75,7 @@ public const Electron2D.DisplayServer.WindowFlag Borderless = 1
 Whether the window has no native border and title bar.
 
 <a id="member-8c39e22e1c4c"></a>
-### ExcludeFromCapture
+### `ExcludeFromCapture`
 
 Kind: `enumValue`
 
@@ -88,7 +88,7 @@ public const Electron2D.DisplayServer.WindowFlag ExcludeFromCapture = 9
 Whether ordinary screen capture excludes the window; requires platform capture-policy integration.
 
 <a id="member-cfe4439043da"></a>
-### ExtendToTitle
+### `ExtendToTitle`
 
 Kind: `enumValue`
 
@@ -101,7 +101,7 @@ public const Electron2D.DisplayServer.WindowFlag ExtendToTitle = 6
 Whether content extends under the native title bar; requires platform title-bar integration.
 
 <a id="member-7be26683c287"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -114,7 +114,7 @@ public const Electron2D.DisplayServer.WindowFlag Max = 13
 The number of defined policy identifiers; not a window policy.
 
 <a id="member-5c864642191a"></a>
-### MaximizeDisabled
+### `MaximizeDisabled`
 
 Kind: `enumValue`
 
@@ -127,7 +127,7 @@ public const Electron2D.DisplayServer.WindowFlag MaximizeDisabled = 12
 Whether native maximization controls are disabled; requires platform window-style integration.
 
 <a id="member-91bf284fffac"></a>
-### MinimizeDisabled
+### `MinimizeDisabled`
 
 Kind: `enumValue`
 
@@ -140,7 +140,7 @@ public const Electron2D.DisplayServer.WindowFlag MinimizeDisabled = 11
 Whether native minimization controls are disabled; requires platform window-style integration.
 
 <a id="member-694ab0a4131e"></a>
-### MousePassthrough
+### `MousePassthrough`
 
 Kind: `enumValue`
 
@@ -153,7 +153,7 @@ public const Electron2D.DisplayServer.WindowFlag MousePassthrough = 7
 Whether mouse input passes to an underlying application window; requires native hit-test integration.
 
 <a id="member-07a8dd77c3a7"></a>
-### NoFocus
+### `NoFocus`
 
 Kind: `enumValue`
 
@@ -170,7 +170,7 @@ Whether the window is prevented from receiving keyboard focus.
 SDL supports changing this policy only for Wayland popup-menu windows, which the main window is not.
 
 <a id="member-1feba5b9daa9"></a>
-### Popup
+### `Popup`
 
 Kind: `enumValue`
 
@@ -183,7 +183,7 @@ public const Electron2D.DisplayServer.WindowFlag Popup = 5
 Whether the window is a transient menu popup; requires multiple-window ownership.
 
 <a id="member-35df9479b04e"></a>
-### PopupWmHint
+### `PopupWmHint`
 
 Kind: `enumValue`
 
@@ -196,7 +196,7 @@ public const Electron2D.DisplayServer.WindowFlag PopupWmHint = 10
 Whether the window manager treats the window as a popup; requires multiple-window ownership.
 
 <a id="member-d08f54b72992"></a>
-### ResizeDisabled
+### `ResizeDisabled`
 
 Kind: `enumValue`
 
@@ -209,7 +209,7 @@ public const Electron2D.DisplayServer.WindowFlag ResizeDisabled = 0
 Whether dragging the window border is prevented from resizing it.
 
 <a id="member-b999a595ec8b"></a>
-### SharpCorners
+### `SharpCorners`
 
 Kind: `enumValue`
 
@@ -222,7 +222,7 @@ public const Electron2D.DisplayServer.WindowFlag SharpCorners = 8
 Whether native rounded window corners are suppressed; requires platform window-style integration.
 
 <a id="member-e575f798ab78"></a>
-### Transparent
+### `Transparent`
 
 Kind: `enumValue`
 

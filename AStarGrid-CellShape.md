@@ -35,7 +35,7 @@ public enum Electron2D.AStarGrid.CellShape
 ## Member Details
 
 <a id="member-c414637ba81a"></a>
-### IsometricDown
+### `IsometricDown`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.AStarGrid.CellShape IsometricDown = 2
 Down-facing isometric grid positions.
 
 <a id="member-e62840e3d68c"></a>
-### IsometricRight
+### `IsometricRight`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.AStarGrid.CellShape IsometricRight = 1
 Right-facing isometric grid positions.
 
 <a id="member-ae2642bd43bb"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.AStarGrid.CellShape Max = 3
 Exclusive upper bound for valid shapes.
 
 <a id="member-e3872e2b1867"></a>
-### Square
+### `Square`
 
 Kind: `enumValue`
 

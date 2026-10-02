@@ -34,7 +34,7 @@ public enum Electron2D.AudioStreamPlayer.MixTarget
 ## Member Details
 
 <a id="member-ad817068f406"></a>
-### Center
+### `Center`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.AudioStreamPlayer.MixTarget Center = 2
 Route the left input to center and right input to low-frequency output when present.
 
 <a id="member-8d1092ea3a40"></a>
-### Stereo
+### `Stereo`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.AudioStreamPlayer.MixTarget Stereo = 0
 Route to left/right.
 
 <a id="member-46271f993507"></a>
-### Surround
+### `Surround`
 
 Kind: `enumValue`
 

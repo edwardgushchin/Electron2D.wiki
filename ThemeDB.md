@@ -46,7 +46,7 @@ The singleton and its built-in resources are borrowed. Project theme-file loadin
 ## Member Details
 
 <a id="member-cc7e4fcd692d"></a>
-### FallbackChanged
+### `FallbackChanged`
 
 Kind: `event`
 
@@ -59,7 +59,7 @@ public event System.Action FallbackChanged
 Occurs after a universal fallback assignment changes its value.
 
 <a id="member-9e9ecdd97399"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -68,7 +68,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-0d879c81807c"></a>
-### GetDefaultTheme
+### `GetDefaultTheme()`
 
 Kind: `method`
 
@@ -89,7 +89,7 @@ The borrowed mutable theme, with the embedded font, Label/panel/tooltip styles, 
 - `T:System.ObjectDisposedException`: The service or its theme is disposed.
 
 <a id="member-21346ac2323a"></a>
-### FallbackBaseScale
+### `FallbackBaseScale`
 
 Kind: `property`
 
@@ -111,7 +111,7 @@ One initially; finite signed values are preserved.
 - `T:System.ObjectDisposedException`: The service is disposed.
 
 <a id="member-cf81af681a7c"></a>
-### FallbackFont
+### `FallbackFont`
 
 Kind: `property`
 
@@ -136,7 +136,7 @@ The embedded Open Sans SemiBold resource initially. Null is an explicit empty fa
 - `T:System.ObjectDisposedException`: The service or assigned font is disposed.
 
 <a id="member-36acd2c7030a"></a>
-### FallbackFontSize
+### `FallbackFontSize`
 
 Kind: `property`
 
@@ -157,7 +157,7 @@ Sixteen initially; signed values are preserved.
 - `T:System.ObjectDisposedException`: The service is disposed.
 
 <a id="member-6758fd02c139"></a>
-### FallbackIcon
+### `FallbackIcon`
 
 Kind: `property`
 
@@ -178,7 +178,7 @@ A lazily decoded sixteen-pixel error icon initially; null is an explicit empty f
 - `T:System.ObjectDisposedException`: The service or assigned icon is disposed.
 
 <a id="member-15bbd299c0f5"></a>
-### FallbackStyleBox
+### `FallbackStyleBox`
 
 Kind: `property`
 
@@ -199,7 +199,7 @@ A hollow two-unit border with four-unit content margins initially. Null is allow
 - `T:System.ObjectDisposedException`: The service or assigned style is disposed.
 
 <a id="member-199a5ffd3379"></a>
-### Instance
+### `Instance`
 
 Kind: `property`
 

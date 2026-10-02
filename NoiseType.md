@@ -37,7 +37,7 @@ public enum Electron2D.NoiseType
 ## Member Details
 
 <a id="member-86f945175a90"></a>
-### Cellular
+### `Cellular`
 
 Kind: `enumValue`
 
@@ -50,7 +50,7 @@ public const Electron2D.NoiseType Cellular = 2
 Cellular mode.
 
 <a id="member-ad8a62eb77f9"></a>
-### Perlin
+### `Perlin`
 
 Kind: `enumValue`
 
@@ -63,7 +63,7 @@ public const Electron2D.NoiseType Perlin = 3
 Perlin mode.
 
 <a id="member-f7e3693fa4f7"></a>
-### Simplex
+### `Simplex`
 
 Kind: `enumValue`
 
@@ -76,7 +76,7 @@ public const Electron2D.NoiseType Simplex = 0
 Simplex mode.
 
 <a id="member-7dca80bbe636"></a>
-### SimplexSmooth
+### `SimplexSmooth`
 
 Kind: `enumValue`
 
@@ -89,7 +89,7 @@ public const Electron2D.NoiseType SimplexSmooth = 1
 SimplexSmooth mode.
 
 <a id="member-c1884482f59a"></a>
-### Value
+### `Value`
 
 Kind: `enumValue`
 
@@ -102,7 +102,7 @@ public const Electron2D.NoiseType Value = 5
 Value mode.
 
 <a id="member-fa1fa832ebcd"></a>
-### ValueCubic
+### `ValueCubic`
 
 Kind: `enumValue`
 

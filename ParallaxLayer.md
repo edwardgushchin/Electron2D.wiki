@@ -44,7 +44,7 @@ Only a direct Electron2D.ParallaxBackground parent drives this layer. Position a
 ## Member Details
 
 <a id="member-37fabca13b63"></a>
-### .ctor
+### `ParallaxLayer()`
 
 Kind: `constructor`
 
@@ -57,7 +57,7 @@ public ParallaxLayer()
 Creates a layer with unit motion scale and no offset or repetition.
 
 <a id="member-ecb33db5b0a3"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -66,7 +66,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-b72255fcf342"></a>
-### GetConfigurationWarnings
+### `GetConfigurationWarnings()`
 
 Kind: `method`
 
@@ -75,7 +75,7 @@ public override System.String[] GetConfigurationWarnings()
 ```
 
 <a id="member-66c8cbb51063"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -84,7 +84,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-528b589c3974"></a>
-### MotionMirroring
+### `MotionMirroring`
 
 Kind: `property`
 
@@ -105,7 +105,7 @@ Zero initially. Negative components clamp to zero; repetition is unavailable on 
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite.
 
 <a id="member-5a8d2ebfbc09"></a>
-### MotionOffset
+### `MotionOffset`
 
 Kind: `property`
 
@@ -126,7 +126,7 @@ Zero initially.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite.
 
 <a id="member-cead37662b40"></a>
-### MotionScale
+### `MotionScale`
 
 Kind: `property`
 

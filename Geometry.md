@@ -23,7 +23,7 @@ public static class Electron2D.Geometry
 
 ### Remarks
 
-Methods are stateless. Intersection queries return when no unique intersection exists.
+Methods are stateless. Intersection queries return null when no unique intersection exists.
 
 [Detailed engine reference](https://github.com/edwardgushchin/Electron2D/blob/main/docs/classes/Geometry.md)
 
@@ -59,7 +59,7 @@ Methods are stateless. Intersection queries return when no unique intersection e
 ## Member Details
 
 <a id="member-ff1548f09f63"></a>
-### BresenhamLine
+### `BresenhamLine(Electron2D.Vector2i, Electron2D.Vector2i)`
 
 Kind: `method`
 
@@ -85,7 +85,7 @@ The ordered grid points.
 - `T:System.ArgumentOutOfRangeException`: The line would require more than System.Int32.MaxValue points.
 
 <a id="member-f4120a6eba43"></a>
-### ClipPolygons
+### `ClipPolygons(System.ReadOnlySpan<Electron2D.Vector2>, System.ReadOnlySpan<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -116,7 +116,7 @@ Boundary and hole contours of the remaining region.
 - `T:System.InvalidOperationException`: The clipping backend fails.
 
 <a id="member-b2a6741794c0"></a>
-### ClipPolylineWithPolygon
+### `ClipPolylineWithPolygon(System.ReadOnlySpan<Electron2D.Vector2>, System.ReadOnlySpan<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -143,7 +143,7 @@ The portions of the line outside the polygon.
 - `T:System.InvalidOperationException`: The clipping backend fails.
 
 <a id="member-af360b79b916"></a>
-### ConvexHull
+### `ConvexHull(System.ReadOnlySpan<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -168,7 +168,7 @@ Hull vertices in counterclockwise Cartesian order, with the first vertex repeate
 - `points`: The input points; the input is not reordered.
 
 <a id="member-17987cc88246"></a>
-### DecomposePolygonInConvex
+### `DecomposePolygonInConvex(System.ReadOnlySpan<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -193,7 +193,7 @@ Caller-owned counterclockwise convex contours, or an empty array when decomposit
 - `polygon`: The input contour in perimeter order, in either winding direction.
 
 <a id="member-d763da436728"></a>
-### ExcludePolygons
+### `ExcludePolygons(System.ReadOnlySpan<Electron2D.Vector2>, System.ReadOnlySpan<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -220,7 +220,7 @@ Boundary and hole contours of the exclusive regions.
 - `T:System.InvalidOperationException`: The clipping backend fails.
 
 <a id="member-8856a3dc69b8"></a>
-### GetClosestPointToSegment
+### `GetClosestPointToSegment(Electron2D.Vector2, Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -243,7 +243,7 @@ The nearest point, or s1 for a degenerate segment.
 - `s2`: The second endpoint.
 
 <a id="member-621b2235d7a1"></a>
-### GetClosestPointToSegmentUncapped
+### `GetClosestPointToSegmentUncapped(Electron2D.Vector2, Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -266,7 +266,7 @@ The projection, or s1 if both endpoints coincide.
 - `s2`: The second point on the line.
 
 <a id="member-2f6327d827f0"></a>
-### GetClosestPointsBetweenSegments
+### `GetClosestPointsBetweenSegments(Electron2D.Vector2, Electron2D.Vector2, Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -290,7 +290,7 @@ Two points: first on p1–q1, then on p2–q2.
 - `q2`: The end of the second segment.
 
 <a id="member-9648a189cecd"></a>
-### IntersectPolygons
+### `IntersectPolygons(System.ReadOnlySpan<Electron2D.Vector2>, System.ReadOnlySpan<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -317,7 +317,7 @@ Boundary and hole contours of the intersection.
 - `T:System.InvalidOperationException`: The clipping backend fails.
 
 <a id="member-79db1d882146"></a>
-### IntersectPolylineWithPolygon
+### `IntersectPolylineWithPolygon(System.ReadOnlySpan<Electron2D.Vector2>, System.ReadOnlySpan<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -344,7 +344,7 @@ The portions of the line inside the polygon.
 - `T:System.InvalidOperationException`: The clipping backend fails.
 
 <a id="member-010230b2e068"></a>
-### IsPointInCircle
+### `IsPointInCircle(Electron2D.Vector2, Electron2D.Vector2, System.Single)`
 
 Kind: `method`
 
@@ -358,7 +358,7 @@ Tests whether a point lies inside or on a circle.
 
 #### Returns
 
-when the squared distance is no greater than the squared radius.
+true when the squared distance is no greater than the squared radius.
 
 #### Parameters
 
@@ -367,7 +367,7 @@ when the squared distance is no greater than the squared radius.
 - `circleRadius`: The radius; its sign does not affect this squared-distance test.
 
 <a id="member-3d1ade68e8a5"></a>
-### IsPointInPolygon
+### `IsPointInPolygon(Electron2D.Vector2, System.ReadOnlySpan<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -385,7 +385,7 @@ Uses an odd-even crossing rule, so self-intersecting polygons follow that fill r
 
 #### Returns
 
-for interior and boundary points; for fewer than three vertices.
+true for interior and boundary points; false for fewer than three vertices.
 
 #### Parameters
 
@@ -393,7 +393,7 @@ for interior and boundary points; for fewer than three vertices.
 - `polygon`: The polygon vertices in perimeter order.
 
 <a id="member-b0b1aaa3c4ad"></a>
-### IsPolygonClockwise
+### `IsPolygonClockwise(System.ReadOnlySpan<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -411,14 +411,14 @@ Screen coordinates normally have positive Y down; there, a true result appears c
 
 #### Returns
 
-for clockwise winding with positive Y up; for fewer than three vertices or zero signed area.
+true for clockwise winding with positive Y up; false for fewer than three vertices or zero signed area.
 
 #### Parameters
 
 - `polygon`: The perimeter vertices.
 
 <a id="member-58921a3908f3"></a>
-### LineIntersectsLine
+### `LineIntersectsLine(Electron2D.Vector2, Electron2D.Vector2, Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -432,7 +432,7 @@ Returns the unique intersection of two infinite lines.
 
 #### Returns
 
-The intersection or for parallel or coincident lines.
+The intersection or null for parallel or coincident lines.
 
 #### Parameters
 
@@ -442,7 +442,7 @@ The intersection or for parallel or coincident lines.
 - `dirB`: The second line's direction.
 
 <a id="member-e9802e2b7e9d"></a>
-### MakeAtlas
+### `MakeAtlas(System.ReadOnlySpan<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -472,7 +472,7 @@ Tile origins in input order and the unrounded bounding size of the atlas.
 - `T:System.ArgumentOutOfRangeException`: A truncated size is nonpositive, a width exceeds 4096 pixels, or no layout fits a 32-bit integer atlas height.
 
 <a id="member-c883b3810ee7"></a>
-### MergePolygons
+### `MergePolygons(System.ReadOnlySpan<Electron2D.Vector2>, System.ReadOnlySpan<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -499,7 +499,7 @@ Boundary and hole contours of the union.
 - `T:System.InvalidOperationException`: The clipping backend fails.
 
 <a id="member-28e36930d57f"></a>
-### OffsetPolygon
+### `OffsetPolygon(System.ReadOnlySpan<Electron2D.Vector2>, System.Single, Electron2D.Geometry.PolyJoinType)`
 
 Kind: `method`
 
@@ -526,7 +526,7 @@ Boundary and hole contours after offsetting.
 - `T:System.ArgumentOutOfRangeException`: A coordinate, distance or join choice is invalid for clipping.
 
 <a id="member-ba2cdf037c3c"></a>
-### OffsetPolyline
+### `OffsetPolyline(System.ReadOnlySpan<Electron2D.Vector2>, System.Single, Electron2D.Geometry.PolyJoinType, Electron2D.Geometry.PolyEndType)`
 
 Kind: `method`
 
@@ -554,7 +554,7 @@ Offset polygon contours; negative distances return an empty array.
 - `T:System.ArgumentOutOfRangeException`: A coordinate, distance, join or end choice is invalid for clipping.
 
 <a id="member-7f8b0f80c31c"></a>
-### PointIsInsideTriangle
+### `PointIsInsideTriangle(Electron2D.Vector2, Electron2D.Vector2, Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -572,7 +572,7 @@ Boundary and degenerate-triangle behavior follows strict signed-crossing tests; 
 
 #### Returns
 
-when the three oriented edge tests agree.
+true when the three oriented edge tests agree.
 
 #### Parameters
 
@@ -582,7 +582,7 @@ when the three oriented edge tests agree.
 - `c`: The third vertex.
 
 <a id="member-a5dc1585a13f"></a>
-### SegmentIntersectsCircle
+### `SegmentIntersectsCircle(Electron2D.Vector2, Electron2D.Vector2, Electron2D.Vector2, System.Single)`
 
 Kind: `method`
 
@@ -610,7 +610,7 @@ A fraction in the closed interval zero to one, or -1 when there is no crossing o
 - `circleRadius`: The radius; its sign does not affect this squared-radius calculation.
 
 <a id="member-8d297a7d6248"></a>
-### SegmentIntersectsSegment
+### `SegmentIntersectsSegment(Electron2D.Vector2, Electron2D.Vector2, Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -624,7 +624,7 @@ Returns the unique intersection of two finite segments.
 
 #### Returns
 
-The intersection or for disjoint, parallel, collinear, or degenerate segments.
+The intersection or null for disjoint, parallel, collinear, or degenerate segments.
 
 #### Parameters
 
@@ -634,7 +634,7 @@ The intersection or for disjoint, parallel, collinear, or degenerate segments.
 - `toB`: The second segment's end.
 
 <a id="member-13ea3519e8d8"></a>
-### TriangulateDelaunay
+### `TriangulateDelaunay(System.ReadOnlySpan<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -659,7 +659,7 @@ Consecutive triples of input indices, or an empty array if no triangles can be f
 - `points`: Input points; the returned indices refer to their original order.
 
 <a id="member-a3367d721b9b"></a>
-### TriangulatePolygon
+### `TriangulatePolygon(System.ReadOnlySpan<Electron2D.Vector2>)`
 
 Kind: `method`
 

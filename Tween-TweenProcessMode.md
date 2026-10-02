@@ -33,7 +33,7 @@ public enum Electron2D.Tween.TweenProcessMode
 ## Member Details
 
 <a id="member-81c0ac9e477a"></a>
-### Idle
+### `Idle`
 
 Kind: `enumValue`
 
@@ -46,7 +46,7 @@ public const Electron2D.Tween.TweenProcessMode Idle = 1
 Advances after process-frame node callbacks and timers.
 
 <a id="member-dd4155b586fb"></a>
-### Physics
+### `Physics`
 
 Kind: `enumValue`
 

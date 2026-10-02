@@ -61,7 +61,7 @@ Native texture sizes are used unless nine-patch stretching is enabled. Linear, c
 ## Member Details
 
 <a id="member-9c2016705a91"></a>
-### .ctor
+### `TextureProgressBar()`
 
 Kind: `constructor`
 
@@ -74,7 +74,7 @@ public TextureProgressBar()
 Creates an empty progress control with integer step, vertical Fill and pass-through pointer input.
 
 <a id="member-5a6baa0f81cd"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -83,7 +83,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-664fe5bbb6cb"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -92,7 +92,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-8dc176cb8f55"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -101,7 +101,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-2fb3dbaf976a"></a>
-### GetStretchMargin
+### `GetStretchMargin(Electron2D.Side)`
 
 Kind: `method`
 
@@ -127,7 +127,7 @@ The stored pixel width.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-24cb1e902867"></a>
-### OnDraw
+### `OnDraw()`
 
 Kind: `method`
 
@@ -136,7 +136,7 @@ protected override System.Void OnDraw()
 ```
 
 <a id="member-b27d90426215"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -145,7 +145,7 @@ protected override Electron2D.Vector2 OnGetMinimumSize()
 ```
 
 <a id="member-69970633ac7c"></a>
-### SetStretchMargin
+### `SetStretchMargin(Electron2D.Side, System.Int32)`
 
 Kind: `method`
 
@@ -168,7 +168,7 @@ Sets a signed margin and invalidates drawing/minimum size.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-0186e5058d4b"></a>
-### FillMode
+### `FillMode`
 
 Kind: `property`
 
@@ -191,7 +191,7 @@ LeftToRight initially.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-f530cdf249ce"></a>
-### NinePatchStretch
+### `NinePatchStretch`
 
 Kind: `property`
 
@@ -213,7 +213,7 @@ False initially; radial progress uses stretched polygon geometry instead of nine
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-f2041f977092"></a>
-### RadialCenterOffset
+### `RadialCenterOffset`
 
 Kind: `property`
 
@@ -236,7 +236,7 @@ Zero initially.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-8a7b9b4d6415"></a>
-### RadialFillDegrees
+### `RadialFillDegrees`
 
 Kind: `property`
 
@@ -258,7 +258,7 @@ Gets or sets the finite total radial sweep in degrees.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-15dbc2d991e2"></a>
-### RadialInitialAngle
+### `RadialInitialAngle`
 
 Kind: `property`
 
@@ -280,7 +280,7 @@ Zero initially; values outside [0,360] wrap while exactly 360 is retained.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-b247284af4ab"></a>
-### StretchMarginBottom
+### `StretchMarginBottom`
 
 Kind: `property`
 
@@ -302,7 +302,7 @@ Zero initially.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-2e43978dd631"></a>
-### StretchMarginLeft
+### `StretchMarginLeft`
 
 Kind: `property`
 
@@ -324,7 +324,7 @@ Zero initially.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-ace851a63c2f"></a>
-### StretchMarginRight
+### `StretchMarginRight`
 
 Kind: `property`
 
@@ -346,7 +346,7 @@ Zero initially.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-25bef8f613db"></a>
-### StretchMarginTop
+### `StretchMarginTop`
 
 Kind: `property`
 
@@ -368,7 +368,7 @@ Zero initially.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-a60bc9a87570"></a>
-### TextureOver
+### `TextureOver`
 
 Kind: `property`
 
@@ -390,7 +390,7 @@ Null initially.
 - `T:System.InvalidOperationException`: Attached access is off-owner, mutation is capture-owned, or a shared peer cannot be mutated.
 
 <a id="member-f211cf509c89"></a>
-### TextureProgress
+### `TextureProgress`
 
 Kind: `property`
 
@@ -412,7 +412,7 @@ Null initially.
 - `T:System.InvalidOperationException`: Attached access is off-owner, mutation is capture-owned, or a shared peer cannot be mutated.
 
 <a id="member-8c574518ad0f"></a>
-### TextureProgressOffset
+### `TextureProgressOffset`
 
 Kind: `property`
 
@@ -435,7 +435,7 @@ Zero initially.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-97127df64709"></a>
-### TextureUnder
+### `TextureUnder`
 
 Kind: `property`
 
@@ -457,7 +457,7 @@ Null initially.
 - `T:System.InvalidOperationException`: Attached access is off-owner, mutation is capture-owned, or a shared peer cannot be mutated.
 
 <a id="member-d21ad1d10a24"></a>
-### TintOver
+### `TintOver`
 
 Kind: `property`
 
@@ -480,7 +480,7 @@ Opaque white initially.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-70ef7c8bfd6b"></a>
-### TintProgress
+### `TintProgress`
 
 Kind: `property`
 
@@ -503,7 +503,7 @@ Opaque white initially.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-c0d3c0593369"></a>
-### TintUnder
+### `TintUnder`
 
 Kind: `property`
 

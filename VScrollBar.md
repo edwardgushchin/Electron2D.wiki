@@ -35,7 +35,7 @@ public class Electron2D.VScrollBar
 ## Member Details
 
 <a id="member-d05b12391a86"></a>
-### .ctor
+### `VScrollBar()`
 
 Kind: `constructor`
 
@@ -48,7 +48,7 @@ public VScrollBar()
 Creates a vertical bar with horizontal ShrinkBegin and vertical Fill sizing.
 
 <a id="member-e843676147a3"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 

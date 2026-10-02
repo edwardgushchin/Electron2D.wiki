@@ -67,7 +67,7 @@ SpriteFrames and textures are borrowed. Internal processing is independent of Pr
 ## Member Details
 
 <a id="member-5ae0b2869cc4"></a>
-### .ctor
+### `AnimatedSprite()`
 
 Kind: `constructor`
 
@@ -80,7 +80,7 @@ public AnimatedSprite()
 Creates a centered, stopped sprite with no frame library and the default animation selected.
 
 <a id="member-7eecf9c09556"></a>
-### AnimationChanged
+### `AnimationChanged`
 
 Kind: `event`
 
@@ -93,7 +93,7 @@ public event System.Action AnimationChanged
 Occurs when the selected animation name changes.
 
 <a id="member-26587bd71e6f"></a>
-### AnimationFinished
+### `AnimationFinished`
 
 Kind: `event`
 
@@ -106,7 +106,7 @@ public event System.Action AnimationFinished
 Occurs after non-looping playback pauses at an endpoint.
 
 <a id="member-ff889bdf62f1"></a>
-### AnimationLooped
+### `AnimationLooped`
 
 Kind: `event`
 
@@ -119,7 +119,7 @@ public event System.Action AnimationLooped
 Occurs at a wrap or direction reversal, before the following FrameChanged event.
 
 <a id="member-d4b460805aa5"></a>
-### FrameChanged
+### `FrameChanged`
 
 Kind: `event`
 
@@ -136,7 +136,7 @@ Occurs on a frame transition or an explicit requested index different from the p
 A clamped assignment may emit even if the resulting index stays equal. Automatic transitions do not emit ItemRectChanged.
 
 <a id="member-c5c53afcdd43"></a>
-### SpriteFramesChanged
+### `SpriteFramesChanged`
 
 Kind: `event`
 
@@ -149,7 +149,7 @@ public event System.Action SpriteFramesChanged
 Occurs after library replacement and its stop/property-list/redraw stages.
 
 <a id="member-a61a0cfdde35"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -158,7 +158,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-901ecd3317f1"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -167,7 +167,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-6a92262e3dc8"></a>
-### GetConfigurationWarnings
+### `GetConfigurationWarnings()`
 
 Kind: `method`
 
@@ -180,7 +180,7 @@ public override System.String[] GetConfigurationWarnings()
 Appends a warning when SpriteFrames is null, including hidden or detached nodes. An empty nonnull library is valid. Replacing the library requests refresh before SpriteFramesChanged.
 
 <a id="member-6ed47361ad48"></a>
-### GetPlayingSpeed
+### `GetPlayingSpeed()`
 
 Kind: `method`
 
@@ -201,7 +201,7 @@ Zero when paused; otherwise the multiplier, excluding animation FPS and relative
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-f0ccba36c590"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -210,7 +210,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-fc60ff1d4397"></a>
-### IsPlaying
+### `IsPlaying()`
 
 Kind: `method`
 
@@ -231,7 +231,7 @@ The playback flag.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-90f522c33a91"></a>
-### OnDraw
+### `OnDraw()`
 
 Kind: `method`
 
@@ -244,7 +244,7 @@ protected override System.Void OnDraw()
 Draws the current non-null frame through its texture's virtual region hook. Calls to base.OnDraw preserve the animation image in derived classes. Transform snapping rounds only the local drawing offset.
 
 <a id="member-47004b2502db"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -257,7 +257,7 @@ protected override System.Void OnNotification(System.Int32 what)
 Handles resource reconciliation, ready-time autoplay and internal idle playback after inherited handling.
 
 <a id="member-2486713d72eb"></a>
-### Pause
+### `Pause()`
 
 Kind: `method`
 
@@ -280,7 +280,7 @@ Notifies the property list before disabling internal processing.
 - `T:System.Exception`: A property-list subscriber fails after commitment.
 
 <a id="member-f496e28c9f30"></a>
-### Play
+### `Play(System.String, System.Single, System.Boolean)`
 
 Kind: `method`
 
@@ -312,7 +312,7 @@ An empty animation is a no-op. The same animation resumes, except at the corresp
 - `T:System.Exception`: A callback fails after commitment.
 
 <a id="member-d1e121481dd3"></a>
-### PlayBackwards
+### `PlayBackwards(System.String)`
 
 Kind: `method`
 
@@ -333,7 +333,7 @@ Shares all Play validation, events and lifetime rules.
 - `name`: The animation name, or empty for the current selection.
 
 <a id="member-188e6284ba94"></a>
-### SetFrameAndProgress
+### `SetFrameAndProgress(System.Int32, System.Single)`
 
 Kind: `method`
 
@@ -362,7 +362,7 @@ Without a library this is a no-op. If the selected animation is absent, positive
 - `T:System.Exception`: A frame subscriber fails after commitment.
 
 <a id="member-2f2566a182b8"></a>
-### Stop
+### `Stop()`
 
 Kind: `method`
 
@@ -385,7 +385,7 @@ Notifies the property list before disabling internal processing.
 - `T:System.Exception`: A subscriber fails after commitment.
 
 <a id="member-d570cbdbe6a6"></a>
-### ValidateProperty
+### `ValidateProperty(Electron2D.PropertyDescriptor)`
 
 Kind: `method`
 
@@ -398,7 +398,7 @@ protected override Electron2D.PropertyDescriptor ValidateProperty(Electron2D.Pro
 During playback, tooling exposes Frame as read-only and does not store its transient value.
 
 <a id="member-fd5942c81176"></a>
-### Animation
+### `Animation`
 
 Kind: `property`
 
@@ -427,7 +427,7 @@ The default name initially.
 - `T:System.Exception`: An event handler fails after commitment.
 
 <a id="member-d5746bf0c176"></a>
-### Autoplay
+### `Autoplay`
 
 Kind: `property`
 
@@ -454,7 +454,7 @@ Empty by default. An absent name has no ready-time effect.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-b68c7e56f99a"></a>
-### Centered
+### `Centered`
 
 Kind: `property`
 
@@ -481,7 +481,7 @@ True initially.
 - `T:System.Exception`: An ItemRectChanged subscriber fails after commitment.
 
 <a id="member-9d58cf5e8784"></a>
-### FlipH
+### `FlipH`
 
 Kind: `property`
 
@@ -503,7 +503,7 @@ False initially.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-7613b8b25528"></a>
-### FlipV
+### `FlipV`
 
 Kind: `property`
 
@@ -525,7 +525,7 @@ False initially.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-ee50893cc87b"></a>
-### Frame
+### `Frame`
 
 Kind: `property`
 
@@ -552,7 +552,7 @@ Zero initially.
 - `T:System.Exception`: A frame or property-list subscriber fails after commitment.
 
 <a id="member-d2de66a4ab8b"></a>
-### FrameProgress
+### `FrameProgress`
 
 Kind: `property`
 
@@ -579,7 +579,7 @@ Zero initially; ordinary playback moves between zero and one.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-0f7baf7a482a"></a>
-### Offset
+### `Offset`
 
 Kind: `property`
 
@@ -607,7 +607,7 @@ Zero initially.
 - `T:System.Exception`: An ItemRectChanged subscriber fails after commitment.
 
 <a id="member-5c9ea3869ca7"></a>
-### SpeedScale
+### `SpeedScale`
 
 Kind: `property`
 
@@ -630,7 +630,7 @@ One initially. Zero freezes advancement while IsPlaying stays true.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-308324b252b8"></a>
-### SpriteFrames
+### `SpriteFrames`
 
 Kind: `property`
 

@@ -65,7 +65,7 @@ Use this node as an empty spatial parent or derive a drawable game object from i
 ## Member Details
 
 <a id="member-a43dc29504b2"></a>
-### .ctor
+### `Entity()`
 
 Kind: `constructor`
 
@@ -78,7 +78,7 @@ public Entity()
 Creates a detached spatial node with an identity transform.
 
 <a id="member-9af33f873d0e"></a>
-### ApplyScale
+### `ApplyScale(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -102,7 +102,7 @@ Component-multiplies the local scale by a ratio.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the scale changes.
 
 <a id="member-f2dcc38ff2c3"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -111,7 +111,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-14b02d7403d1"></a>
-### GetAngleTo
+### `GetAngleTo(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -138,7 +138,7 @@ The angle of the inverse-transformed point multiplied by local scale, in radians
 - `T:System.ObjectDisposedException`: This node or an ancestor is disposing on another thread, or has finished disposing.
 
 <a id="member-7a561d5b3d5e"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -147,7 +147,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-1a024ce9ff1d"></a>
-### GetRelativeTransformToParent
+### `GetRelativeTransformToParent(Electron2D.Node)`
 
 Kind: `method`
 
@@ -173,13 +173,13 @@ Identity for this node; otherwise the ordered product of local spatial transform
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: parent is .
+- `T:System.ArgumentNullException`: parent is null.
 - `T:System.ArgumentException`: parent is not connected by an uninterrupted spatial-parent chain.
 - `T:System.InvalidOperationException`: An attached node is queried off the scene owner thread.
 - `T:System.ObjectDisposedException`: This node, parent, or a queried ancestor is disposing on another thread or has finished disposing.
 
 <a id="member-8ac6179f93f9"></a>
-### GetTransform
+### `GetTransform()`
 
 Kind: `method`
 
@@ -188,7 +188,7 @@ public override Electron2D.Transform GetTransform()
 ```
 
 <a id="member-3781e1f1622a"></a>
-### GlobalTranslate
+### `GlobalTranslate(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -212,7 +212,7 @@ Moves this node by a hierarchy-global offset.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the position changes.
 
 <a id="member-752a3ae68815"></a>
-### LookAt
+### `LookAt(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -240,7 +240,7 @@ A target equal to Electron2D.Entity.GlobalPosition adds a zero angle and leaves 
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the rotation changes.
 
 <a id="member-604153a3d54f"></a>
-### MoveLocalX
+### `MoveLocalX(System.Single, System.Boolean)`
 
 Kind: `method`
 
@@ -269,7 +269,7 @@ An exactly zero or underflowed normalized axis causes no displacement, but still
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the position changes.
 
 <a id="member-4b983e305247"></a>
-### MoveLocalY
+### `MoveLocalY(System.Single, System.Boolean)`
 
 Kind: `method`
 
@@ -298,7 +298,7 @@ An exactly zero or underflowed normalized axis causes no displacement, but still
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the position changes.
 
 <a id="member-2db4ec79cafc"></a>
-### Reparent
+### `Reparent(Electron2D.Node, System.Boolean)`
 
 Kind: `method`
 
@@ -307,7 +307,7 @@ public override System.Void Reparent(Electron2D.Node newParent, System.Boolean k
 ```
 
 <a id="member-2295eae6a87c"></a>
-### Rotate
+### `Rotate(System.Single)`
 
 Kind: `method`
 
@@ -331,7 +331,7 @@ Adds an angle to the local rotation.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the rotation changes.
 
 <a id="member-f86c065d06bb"></a>
-### ToGlobal
+### `ToGlobal(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -358,7 +358,7 @@ The point transformed by Electron2D.Entity.GlobalTransform.
 - `T:System.ObjectDisposedException`: This node or an ancestor is disposing on another thread, or has finished disposing.
 
 <a id="member-b1684a50de12"></a>
-### ToLocal
+### `ToLocal(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -385,7 +385,7 @@ The point transformed by the inverse global transform.
 - `T:System.ObjectDisposedException`: This node or an ancestor is disposing on another thread, or has finished disposing.
 
 <a id="member-cc3fc9c67f3d"></a>
-### Translate
+### `Translate(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -413,7 +413,7 @@ Scale and skew do not affect the offset.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the position changes.
 
 <a id="member-1aa9cfdaccec"></a>
-### GlobalPosition
+### `GlobalPosition`
 
 Kind: `property`
 
@@ -441,7 +441,7 @@ The translation component of Electron2D.Entity.GlobalTransform.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the position changes.
 
 <a id="member-9500e703a0d9"></a>
-### GlobalRotation
+### `GlobalRotation`
 
 Kind: `property`
 
@@ -469,7 +469,7 @@ The canonical rotation decomposed from Electron2D.Entity.GlobalTransform.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the rotation changes.
 
 <a id="member-041a02583fa0"></a>
-### GlobalRotationDegrees
+### `GlobalRotationDegrees`
 
 Kind: `property`
 
@@ -493,7 +493,7 @@ Electron2D.Entity.GlobalRotation converted between radians and degrees.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the rotation changes.
 
 <a id="member-9c53fd053c54"></a>
-### GlobalScale
+### `GlobalScale`
 
 Kind: `property`
 
@@ -521,7 +521,7 @@ The canonical scale decomposed from Electron2D.Entity.GlobalTransform.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the scale changes.
 
 <a id="member-9373760575a3"></a>
-### GlobalSkew
+### `GlobalSkew`
 
 Kind: `property`
 
@@ -549,7 +549,7 @@ The canonical skew decomposed from Electron2D.Entity.GlobalTransform.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the skew changes.
 
 <a id="member-36c2c85f41dc"></a>
-### GlobalTransform
+### `GlobalTransform`
 
 Kind: `property`
 
@@ -573,7 +573,7 @@ The local transform composed with non-top-level ancestors.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the transform changes.
 
 <a id="member-3255d21eb1f2"></a>
-### Position
+### `Position`
 
 Kind: `property`
 
@@ -597,7 +597,7 @@ The translation component of Electron2D.Entity.Transform.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the position changes.
 
 <a id="member-f5951c4aa160"></a>
-### Rotation
+### `Rotation`
 
 Kind: `property`
 
@@ -621,7 +621,7 @@ The canonical rotation decomposed from Electron2D.Entity.Transform.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the rotation changes.
 
 <a id="member-e330ae77fc1c"></a>
-### RotationDegrees
+### `RotationDegrees`
 
 Kind: `property`
 
@@ -645,7 +645,7 @@ Electron2D.Entity.Rotation converted between radians and degrees.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the rotation changes.
 
 <a id="member-187139de4b87"></a>
-### Scale
+### `Scale`
 
 Kind: `property`
 
@@ -673,7 +673,7 @@ The canonical scale decomposed from Electron2D.Entity.Transform.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the scale changes.
 
 <a id="member-07a997dd3a7a"></a>
-### Skew
+### `Skew`
 
 Kind: `property`
 
@@ -697,7 +697,7 @@ The canonical angle between the transformed basis axes relative to an unskewed b
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the skew changes.
 
 <a id="member-0ae63936de2b"></a>
-### Transform
+### `Transform`
 
 Kind: `property`
 

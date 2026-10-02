@@ -33,7 +33,7 @@ public enum Electron2D.ClockDirection
 ## Member Details
 
 <a id="member-7b7f6c70dbba"></a>
-### Clockwise
+### `Clockwise`
 
 Kind: `enumValue`
 
@@ -46,7 +46,7 @@ public const Electron2D.ClockDirection Clockwise = 0
 Rotates in the clockwise direction.
 
 <a id="member-6ef65477c958"></a>
-### CounterClockwise
+### `CounterClockwise`
 
 Kind: `enumValue`
 

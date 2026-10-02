@@ -36,7 +36,7 @@ public enum Electron2D.DisplayServer.WindowMode
 ## Member Details
 
 <a id="member-b568c2331c16"></a>
-### ExclusiveFullscreen
+### `ExclusiveFullscreen`
 
 Kind: `enumValue`
 
@@ -53,7 +53,7 @@ An exclusive fullscreen mode selected from the current display's available video
 Wayland uses ordinary compositor fullscreen for this request and reports Electron2D.DisplayServer.WindowMode.Fullscreen.
 
 <a id="member-0e692573a961"></a>
-### Fullscreen
+### `Fullscreen`
 
 Kind: `enumValue`
 
@@ -66,7 +66,7 @@ public const Electron2D.DisplayServer.WindowMode Fullscreen = 3
 A borderless window covering its current display without a video-mode change.
 
 <a id="member-da964f0c1aeb"></a>
-### Maximized
+### `Maximized`
 
 Kind: `enumValue`
 
@@ -79,7 +79,7 @@ public const Electron2D.DisplayServer.WindowMode Maximized = 2
 A window expanded to the work area with its border retained.
 
 <a id="member-b1d03d7ea561"></a>
-### Minimized
+### `Minimized`
 
 Kind: `enumValue`
 
@@ -92,7 +92,7 @@ public const Electron2D.DisplayServer.WindowMode Minimized = 1
 A window hidden by the window manager and represented in its task list.
 
 <a id="member-1393cac8d23d"></a>
-### Windowed
+### `Windowed`
 
 Kind: `enumValue`
 

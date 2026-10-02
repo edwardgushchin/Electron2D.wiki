@@ -35,7 +35,7 @@ public enum Electron2D.TextDirection
 ## Member Details
 
 <a id="member-30fc833f4b76"></a>
-### Auto
+### `Auto`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.TextDirection Auto = 0
 Uses the first strong directional character, falling back to the text consumer's language policy when none is present.
 
 <a id="member-85b63a602c96"></a>
-### Inherited
+### `Inherited`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.TextDirection Inherited = 3
 Uses the consumer's inherited direction, or automatic direction without a consumer.
 
 <a id="member-c28762abcf17"></a>
-### LTR
+### `LTR`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.TextDirection LTR = 1
 Uses left-to-right paragraph order.
 
 <a id="member-f24bfb452b0b"></a>
-### RTL
+### `RTL`
 
 Kind: `enumValue`
 

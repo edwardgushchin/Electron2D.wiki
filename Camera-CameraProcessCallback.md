@@ -33,7 +33,7 @@ public enum Electron2D.Camera.CameraProcessCallback
 ## Member Details
 
 <a id="member-2f0e2710070f"></a>
-### Idle
+### `Idle`
 
 Kind: `enumValue`
 
@@ -46,7 +46,7 @@ public const Electron2D.Camera.CameraProcessCallback Idle = 1
 Updates on process frames.
 
 <a id="member-feb90251de3b"></a>
-### Physics
+### `Physics`
 
 Kind: `enumValue`
 

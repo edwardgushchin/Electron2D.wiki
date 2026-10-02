@@ -70,7 +70,7 @@ Scalar and layer-value assignments suppress equal writes. Structural layer chang
 ## Member Details
 
 <a id="member-dd93602cbbf0"></a>
-### .ctor
+### `LabelSettings()`
 
 Kind: `constructor`
 
@@ -83,7 +83,7 @@ public LabelSettings()
 Creates default sixteen-unit white text settings with no stacked effects.
 
 <a id="member-37bcd63a84bc"></a>
-### AddStackedOutline
+### `AddStackedOutline(System.Int32)`
 
 Kind: `method`
 
@@ -105,7 +105,7 @@ Inserts a default outline layer and emits structural notifications.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-db2b5878924f"></a>
-### AddStackedShadow
+### `AddStackedShadow(System.Int32)`
 
 Kind: `method`
 
@@ -127,7 +127,7 @@ Inserts a default shadow layer and emits structural notifications.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-bd71a50e207d"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -136,7 +136,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-55c9ecc43503"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -145,7 +145,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-9aea5c1bd353"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -154,7 +154,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-0bf426fb383a"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -163,7 +163,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-74653c29d3b9"></a>
-### GetStackedOutlineColor
+### `GetStackedOutlineColor(System.Int32)`
 
 Kind: `method`
 
@@ -189,7 +189,7 @@ The stored color.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-f20724f5e926"></a>
-### GetStackedOutlineSize
+### `GetStackedOutlineSize(System.Int32)`
 
 Kind: `method`
 
@@ -215,7 +215,7 @@ The stored size.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-17b0a0f26377"></a>
-### GetStackedShadowColor
+### `GetStackedShadowColor(System.Int32)`
 
 Kind: `method`
 
@@ -241,7 +241,7 @@ The stored color.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-efe7b9be8663"></a>
-### GetStackedShadowOffset
+### `GetStackedShadowOffset(System.Int32)`
 
 Kind: `method`
 
@@ -267,7 +267,7 @@ The stored offset.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-5b4c93122847"></a>
-### GetStackedShadowOutlineSize
+### `GetStackedShadowOutlineSize(System.Int32)`
 
 Kind: `method`
 
@@ -293,7 +293,7 @@ The stored signed size.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-818af7e80c7b"></a>
-### MoveStackedOutline
+### `MoveStackedOutline(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -316,7 +316,7 @@ Moves an outline to an insertion position and notifies even when the resulting o
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-fc48d94661d0"></a>
-### MoveStackedShadow
+### `MoveStackedShadow(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -339,7 +339,7 @@ Moves a shadow to an insertion position and notifies even when the resulting ord
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-e4e1168742d2"></a>
-### RemoveStackedOutline
+### `RemoveStackedOutline(System.Int32)`
 
 Kind: `method`
 
@@ -361,7 +361,7 @@ Removes an outline layer and emits structural notifications.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-ffd42bf04d85"></a>
-### RemoveStackedShadow
+### `RemoveStackedShadow(System.Int32)`
 
 Kind: `method`
 
@@ -383,7 +383,7 @@ Removes a shadow layer and emits structural notifications.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-0ce5578353f8"></a>
-### SetStackedOutlineColor
+### `SetStackedOutlineColor(System.Int32, Electron2D.Color)`
 
 Kind: `method`
 
@@ -407,7 +407,7 @@ Sets a stacked outline's finite color, suppressing equal writes.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-14684b483d75"></a>
-### SetStackedOutlineSize
+### `SetStackedOutlineSize(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -430,7 +430,7 @@ Sets a stacked outline's signed size, suppressing equal writes.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-bb189e05ab4e"></a>
-### SetStackedShadowColor
+### `SetStackedShadowColor(System.Int32, Electron2D.Color)`
 
 Kind: `method`
 
@@ -454,7 +454,7 @@ Sets a stacked shadow's finite color, suppressing equal writes.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-7a3cbff68082"></a>
-### SetStackedShadowOffset
+### `SetStackedShadowOffset(System.Int32, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -478,7 +478,7 @@ Sets a stacked shadow's finite offset, suppressing equal writes.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-230e5209dccd"></a>
-### SetStackedShadowOutlineSize
+### `SetStackedShadowOutlineSize(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -501,7 +501,7 @@ Sets a stacked shadow's signed outline size, suppressing equal writes.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-f4b9c488fe7e"></a>
-### Font
+### `Font`
 
 Kind: `property`
 
@@ -522,7 +522,7 @@ Null initially. Equal identities are silent; replacing the font updates subscrip
 - `T:System.ObjectDisposedException`: These settings or the assigned font are disposed.
 
 <a id="member-2686d6280a4e"></a>
-### FontColor
+### `FontColor`
 
 Kind: `property`
 
@@ -544,7 +544,7 @@ Opaque white initially.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-b33aa12254ec"></a>
-### FontSize
+### `FontSize`
 
 Kind: `property`
 
@@ -565,7 +565,7 @@ Sixteen initially; equal writes are silent.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-1468d147c662"></a>
-### LineSpacing
+### `LineSpacing`
 
 Kind: `property`
 
@@ -587,7 +587,7 @@ Three initially; equal writes are silent.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-60b654ba9eb8"></a>
-### OutlineColor
+### `OutlineColor`
 
 Kind: `property`
 
@@ -609,7 +609,7 @@ Opaque white initially.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-787b7b38bcae"></a>
-### OutlineSize
+### `OutlineSize`
 
 Kind: `property`
 
@@ -630,7 +630,7 @@ Zero initially.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-949f9d3e2dc6"></a>
-### ParagraphSpacing
+### `ParagraphSpacing`
 
 Kind: `property`
 
@@ -652,7 +652,7 @@ Zero initially; equal writes are silent.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-aa966a66d71d"></a>
-### ShadowColor
+### `ShadowColor`
 
 Kind: `property`
 
@@ -674,7 +674,7 @@ Transparent black initially.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-c23721105fb7"></a>
-### ShadowOffset
+### `ShadowOffset`
 
 Kind: `property`
 
@@ -696,7 +696,7 @@ One unit on each axis initially.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-84e49002a65c"></a>
-### ShadowSize
+### `ShadowSize`
 
 Kind: `property`
 
@@ -717,7 +717,7 @@ One initially.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-e13b76d2075c"></a>
-### StackedOutlineCount
+### `StackedOutlineCount`
 
 Kind: `property`
 
@@ -739,7 +739,7 @@ Zero initially; equal counts are silent. Shrinking discards removed layers.
 - `T:System.ObjectDisposedException`: The settings are disposed.
 
 <a id="member-36e1bc0c8653"></a>
-### StackedShadowCount
+### `StackedShadowCount`
 
 Kind: `property`
 

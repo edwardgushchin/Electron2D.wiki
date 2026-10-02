@@ -44,7 +44,7 @@ public sealed class Electron2D.RegExMatch
 ## Member Details
 
 <a id="member-f3018b91b883"></a>
-### .ctor
+### `RegExMatch()`
 
 Kind: `constructor`
 
@@ -57,7 +57,7 @@ public RegExMatch()
 Creates an empty match result.
 
 <a id="member-812cf68361b9"></a>
-### GetEnd
+### `GetEnd(System.Int32)`
 
 Kind: `method`
 
@@ -82,7 +82,7 @@ The end position in Electron2D.RegExMatch.Subject, or -1.
 - `T:System.ObjectDisposedException`: The result has been disposed.
 
 <a id="member-c9a955e33088"></a>
-### GetEnd
+### `GetEnd(System.String)`
 
 Kind: `method`
 
@@ -108,7 +108,7 @@ The end position in Electron2D.RegExMatch.Subject, or -1.
 - `T:System.ObjectDisposedException`: The result has been disposed.
 
 <a id="member-ad6e663f4718"></a>
-### GetStart
+### `GetStart(System.Int32)`
 
 Kind: `method`
 
@@ -133,7 +133,7 @@ The start position in Electron2D.RegExMatch.Subject, or -1.
 - `T:System.ObjectDisposedException`: The result has been disposed.
 
 <a id="member-9e533642adb0"></a>
-### GetStart
+### `GetStart(System.String)`
 
 Kind: `method`
 
@@ -159,7 +159,7 @@ The start position in Electron2D.RegExMatch.Subject, or -1.
 - `T:System.ObjectDisposedException`: The result has been disposed.
 
 <a id="member-8b93772f1a87"></a>
-### GetString
+### `GetString(System.Int32)`
 
 Kind: `method`
 
@@ -184,7 +184,7 @@ The captured text.
 - `T:System.ObjectDisposedException`: The result has been disposed.
 
 <a id="member-d30d11242c3a"></a>
-### GetString
+### `GetString(System.String)`
 
 Kind: `method`
 
@@ -210,7 +210,7 @@ The captured text.
 - `T:System.ObjectDisposedException`: The result has been disposed.
 
 <a id="member-49f07d105806"></a>
-### GroupCount
+### `GroupCount`
 
 Kind: `property`
 
@@ -231,7 +231,7 @@ The fixed group count of this result.
 - `T:System.ObjectDisposedException`: The result has been disposed.
 
 <a id="member-25d8a1ff03e7"></a>
-### Names
+### `Names`
 
 Kind: `property`
 
@@ -252,7 +252,7 @@ Only successfully matched names, in a read-only snapshot.
 - `T:System.ObjectDisposedException`: The result has been disposed.
 
 <a id="member-5ea77beea1c1"></a>
-### Strings
+### `Strings`
 
 Kind: `property`
 
@@ -273,7 +273,7 @@ A fresh array; unmatched groups are empty strings.
 - `T:System.ObjectDisposedException`: The result has been disposed.
 
 <a id="member-97e9a11f1965"></a>
-### Subject
+### `Subject`
 
 Kind: `property`
 

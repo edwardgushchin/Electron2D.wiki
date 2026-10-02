@@ -52,7 +52,7 @@ Created by AudioStreamGenerator. X is left, Y is right. Producer/control/mix ope
 ## Member Details
 
 <a id="member-b5b39fd409e2"></a>
-### CanPushBuffer
+### `CanPushBuffer(System.Int32)`
 
 Kind: `method`
 
@@ -78,7 +78,7 @@ True when amount does not exceed current free slots.
 - `T:System.ObjectDisposedException`: The playback or source is disposed.
 
 <a id="member-36699805a34e"></a>
-### ClearBuffer
+### `ClearBuffer()`
 
 Kind: `method`
 
@@ -100,7 +100,7 @@ Does not reset skips. The next Start resets interpolation history; active clear 
 - `T:System.ObjectDisposedException`: The playback or source is disposed.
 
 <a id="member-d4357b370e89"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -109,7 +109,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-7355b1c2011a"></a>
-### GetFramesAvailable
+### `GetFramesAvailable()`
 
 Kind: `method`
 
@@ -130,7 +130,7 @@ Free slots; zero when full. Prefetched resampling history is outside this queue.
 - `T:System.ObjectDisposedException`: The playback or source is disposed.
 
 <a id="member-3eda21997670"></a>
-### GetSkips
+### `GetSkips()`
 
 Kind: `method`
 
@@ -151,7 +151,7 @@ A nonnegative counter saturated at Int32.MaxValue.
 - `T:System.ObjectDisposedException`: The playback or source is disposed.
 
 <a id="member-7946bf5306ca"></a>
-### OnGetPlaybackPosition
+### `OnGetPlaybackPosition()`
 
 Kind: `method`
 
@@ -160,7 +160,7 @@ protected override System.Double OnGetPlaybackPosition()
 ```
 
 <a id="member-f244e0684598"></a>
-### OnGetStreamSamplingRate
+### `OnGetStreamSamplingRate()`
 
 Kind: `method`
 
@@ -169,7 +169,7 @@ protected override System.Single OnGetStreamSamplingRate()
 ```
 
 <a id="member-6222f674125c"></a>
-### OnIsPlaying
+### `OnIsPlaying()`
 
 Kind: `method`
 
@@ -178,7 +178,7 @@ protected override System.Boolean OnIsPlaying()
 ```
 
 <a id="member-35ed5a7932be"></a>
-### OnMix
+### `OnMix(System.Span<Electron2D.Vector2>, System.Single)`
 
 Kind: `method`
 
@@ -187,7 +187,7 @@ protected override System.Int32 OnMix(System.Span<Electron2D.Vector2> buffer, Sy
 ```
 
 <a id="member-e12ea7a6d42f"></a>
-### OnMixResampled
+### `OnMixResampled(System.Span<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -196,7 +196,7 @@ protected override System.Int32 OnMixResampled(System.Span<Electron2D.Vector2> b
 ```
 
 <a id="member-51acb2273005"></a>
-### OnSeek
+### `OnSeek(System.Double)`
 
 Kind: `method`
 
@@ -205,7 +205,7 @@ protected override System.Void OnSeek(System.Double time)
 ```
 
 <a id="member-8e9f58978cc2"></a>
-### OnStart
+### `OnStart(System.Double)`
 
 Kind: `method`
 
@@ -214,7 +214,7 @@ protected override System.Void OnStart(System.Double fromPosition)
 ```
 
 <a id="member-ca0656c3d643"></a>
-### OnStop
+### `OnStop()`
 
 Kind: `method`
 
@@ -223,7 +223,7 @@ protected override System.Void OnStop()
 ```
 
 <a id="member-4128966c3780"></a>
-### PushBuffer
+### `PushBuffer(System.ReadOnlySpan<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -249,7 +249,7 @@ False when the whole buffer does not fit, with no partial write; true for an emp
 - `T:System.ObjectDisposedException`: The playback or source is disposed.
 
 <a id="member-432a42d5602d"></a>
-### PushFrame
+### `PushFrame(Electron2D.Vector2)`
 
 Kind: `method`
 

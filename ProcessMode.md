@@ -40,7 +40,7 @@ The values affect Electron2D's explicitly enabled host-driven process, physics-p
 ## Member Details
 
 <a id="member-89c64d94b74a"></a>
-### Always
+### `Always`
 
 Kind: `enumValue`
 
@@ -53,7 +53,7 @@ public const Electron2D.ProcessMode Always = 3
 Runs regardless of the scene tree pause state.
 
 <a id="member-fe8845a5447f"></a>
-### Disabled
+### `Disabled`
 
 Kind: `enumValue`
 
@@ -66,7 +66,7 @@ public const Electron2D.ProcessMode Disabled = 4
 Never runs and disables descendants that inherit this mode.
 
 <a id="member-3fcd3d0633b3"></a>
-### Inherit
+### `Inherit`
 
 Kind: `enumValue`
 
@@ -79,7 +79,7 @@ public const Electron2D.ProcessMode Inherit = 0
 Uses the nearest ancestor's resolved mode; hierarchy roots resolve to Electron2D.ProcessMode.Pausable.
 
 <a id="member-2caf40cbfce6"></a>
-### Pausable
+### `Pausable`
 
 Kind: `enumValue`
 
@@ -92,7 +92,7 @@ public const Electron2D.ProcessMode Pausable = 1
 Runs only while the scene tree is not paused.
 
 <a id="member-162058350256"></a>
-### WhenPaused
+### `WhenPaused`
 
 Kind: `enumValue`
 

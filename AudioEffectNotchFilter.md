@@ -35,7 +35,7 @@ public sealed class Electron2D.AudioEffectNotchFilter
 ## Member Details
 
 <a id="member-6ee5ed011c8e"></a>
-### .ctor
+### `AudioEffectNotchFilter()`
 
 Kind: `constructor`
 
@@ -48,7 +48,7 @@ public AudioEffectNotchFilter()
 Creates the default notch response.
 
 <a id="member-9df3460e34a0"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 

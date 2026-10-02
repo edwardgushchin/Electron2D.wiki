@@ -33,7 +33,7 @@ public enum Electron2D.RigidBody.DampMode
 ## Member Details
 
 <a id="member-2053c213b78b"></a>
-### Combine
+### `Combine`
 
 Kind: `enumValue`
 
@@ -46,7 +46,7 @@ public const Electron2D.RigidBody.DampMode Combine = 0
 Adds body damping to area and world damping.
 
 <a id="member-5e51cd96b33a"></a>
-### Replace
+### `Replace`
 
 Kind: `enumValue`
 

@@ -35,7 +35,7 @@ public enum Electron2D.Corner
 ## Member Details
 
 <a id="member-d66d7d0d759d"></a>
-### BottomLeft
+### `BottomLeft`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.Corner BottomLeft = 3
 The bottom-left corner.
 
 <a id="member-ba238517e70f"></a>
-### BottomRight
+### `BottomRight`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.Corner BottomRight = 2
 The bottom-right corner.
 
 <a id="member-03ddadaa3e53"></a>
-### TopLeft
+### `TopLeft`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.Corner TopLeft = 0
 The top-left corner.
 
 <a id="member-4054456b50e2"></a>
-### TopRight
+### `TopRight`
 
 Kind: `enumValue`
 

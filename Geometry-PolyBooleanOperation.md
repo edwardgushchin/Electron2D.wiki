@@ -33,7 +33,7 @@ public enum Electron2D.Geometry.PolyBooleanOperation
 ## Member Details
 
 <a id="member-9d189d5bc82a"></a>
-### Difference
+### `Difference`
 
 Kind: `enumValue`
 
@@ -46,7 +46,7 @@ public const Electron2D.Geometry.PolyBooleanOperation Difference = 1
 Removes the second region from the first.
 
 <a id="member-ee5ada326633"></a>
-### Intersection
+### `Intersection`
 
 Kind: `enumValue`
 
@@ -59,7 +59,7 @@ public const Electron2D.Geometry.PolyBooleanOperation Intersection = 2
 Keeps only the common region.
 
 <a id="member-8ada5f85e127"></a>
-### Union
+### `Union`
 
 Kind: `enumValue`
 
@@ -72,7 +72,7 @@ public const Electron2D.Geometry.PolyBooleanOperation Union = 0
 Combines both regions.
 
 <a id="member-0097a03cc563"></a>
-### XOR
+### `XOR`
 
 Kind: `enumValue`
 

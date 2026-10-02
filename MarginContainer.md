@@ -44,7 +44,7 @@ Locally visible children contribute to minimum size; visible-in-tree children ar
 ## Member Details
 
 <a id="member-e7fa194407df"></a>
-### .ctor
+### `MarginContainer()`
 
 Kind: `constructor`
 
@@ -57,7 +57,7 @@ public MarginContainer()
 Creates an empty container with four zero-valued theme margins.
 
 <a id="member-7d8d8b3a3d1d"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -66,7 +66,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-43c8e9917638"></a>
-### GetAllowedSizeFlagsHorizontal
+### `GetAllowedSizeFlagsHorizontal()`
 
 Kind: `method`
 
@@ -75,7 +75,7 @@ protected override Electron2D.Control.SizeFlags[] GetAllowedSizeFlagsHorizontal(
 ```
 
 <a id="member-1a5972e90b78"></a>
-### GetAllowedSizeFlagsVertical
+### `GetAllowedSizeFlagsVertical()`
 
 Kind: `method`
 
@@ -84,7 +84,7 @@ protected override Electron2D.Control.SizeFlags[] GetAllowedSizeFlagsVertical()
 ```
 
 <a id="member-ba2a2dc70b04"></a>
-### GetMarginSize
+### `GetMarginSize(Electron2D.Side)`
 
 Kind: `method`
 
@@ -109,7 +109,7 @@ The themed margin in logical pixels.
 - `T:System.ArgumentOutOfRangeException`: The side is undefined.
 
 <a id="member-ffa0d0ded41f"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -118,7 +118,7 @@ protected override Electron2D.Vector2 OnGetMinimumSize()
 ```
 
 <a id="member-f4d8b7214fc7"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 

@@ -45,7 +45,7 @@ Buttons and arrow keys use CustomStep when nonnegative, otherwise Step. Wheel, p
 ## Member Details
 
 <a id="member-a30a7f07e1b3"></a>
-### .ctor
+### `ScrollBar(System.Boolean)`
 
 Kind: `constructor`
 
@@ -62,7 +62,7 @@ Creates a fixed-orientation scroll bar with continuous range values and accessib
 - `vertical`: True for top-to-bottom scrolling; false for left-to-right scrolling.
 
 <a id="member-f032cc2f79df"></a>
-### Scrolling
+### `Scrolling`
 
 Kind: `event`
 
@@ -79,7 +79,7 @@ Occurs after a scrolling operation changes the final value by more than the appr
 Inherited ValueChanged runs first. Programmatic Value assignment does not emit Scrolling. Callback errors do not suppress the remaining current phases; they are aggregated after committed state.
 
 <a id="member-458f575f84f1"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -88,7 +88,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-143593f5e8e4"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -97,7 +97,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-add44a38f148"></a>
-### OnGUIInput
+### `OnGUIInput(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -113,7 +113,7 @@ protected override System.Void OnGUIInput(Electron2D.InputEvent inputEvent)
 - `T:System.AggregateException`: A scrolling callback fails after the committed change.
 
 <a id="member-62cb92fcb87e"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -127,7 +127,7 @@ protected override Electron2D.Vector2 OnGetMinimumSize()
 - `T:System.ObjectDisposedException`: A borrowed theme resource is disposed.
 
 <a id="member-a82d53b9e420"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -141,7 +141,7 @@ protected override System.Void OnNotification(System.Int32 what)
 - `T:System.AggregateException`: Inherited notifications or required lifecycle phases fail.
 
 <a id="member-e32c93a49b5d"></a>
-### CustomStep
+### `CustomStep`
 
 Kind: `property`
 

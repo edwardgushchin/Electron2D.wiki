@@ -34,7 +34,7 @@ public enum Electron2D.LineCapMode
 ## Member Details
 
 <a id="member-c73d3d71287b"></a>
-### Box
+### `Box`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.LineCapMode Box = 1
 A square cap.
 
 <a id="member-c97f7723bd2a"></a>
-### None
+### `None`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.LineCapMode None = 0
 No cap.
 
 <a id="member-d28d622a965b"></a>
-### Round
+### `Round`
 
 Kind: `enumValue`
 

@@ -38,7 +38,7 @@ public enum Electron2D.CellularReturnType
 ## Member Details
 
 <a id="member-3b6982e15249"></a>
-### CellValue
+### `CellValue`
 
 Kind: `enumValue`
 
@@ -51,7 +51,7 @@ public const Electron2D.CellularReturnType CellValue = 0
 CellValue mode.
 
 <a id="member-0fb086bf852a"></a>
-### Distance
+### `Distance`
 
 Kind: `enumValue`
 
@@ -64,7 +64,7 @@ public const Electron2D.CellularReturnType Distance = 1
 Distance mode.
 
 <a id="member-2617b6b6f5b3"></a>
-### Distance2
+### `Distance2`
 
 Kind: `enumValue`
 
@@ -77,7 +77,7 @@ public const Electron2D.CellularReturnType Distance2 = 2
 Distance2 mode.
 
 <a id="member-fe73678adbdd"></a>
-### Distance2Add
+### `Distance2Add`
 
 Kind: `enumValue`
 
@@ -90,7 +90,7 @@ public const Electron2D.CellularReturnType Distance2Add = 3
 Distance2Add mode.
 
 <a id="member-e5c98cada08c"></a>
-### Distance2Div
+### `Distance2Div`
 
 Kind: `enumValue`
 
@@ -103,7 +103,7 @@ public const Electron2D.CellularReturnType Distance2Div = 6
 Distance2Div mode.
 
 <a id="member-ae5a22f30083"></a>
-### Distance2Mul
+### `Distance2Mul`
 
 Kind: `enumValue`
 
@@ -116,7 +116,7 @@ public const Electron2D.CellularReturnType Distance2Mul = 5
 Distance2Mul mode.
 
 <a id="member-0662afaf86d0"></a>
-### Distance2Sub
+### `Distance2Sub`
 
 Kind: `enumValue`
 

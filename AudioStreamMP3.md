@@ -57,7 +57,7 @@ Data replacement validates/decodes before committing. Prepared PCM snapshots are
 ## Member Details
 
 <a id="member-196e9d7d6b1a"></a>
-### .ctor
+### `AudioStreamMP3()`
 
 Kind: `constructor`
 
@@ -70,7 +70,7 @@ public AudioStreamMP3()
 Creates empty data, disabled looping, zero tempo/beat count and four beats per bar.
 
 <a id="member-d212c219a82d"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -79,7 +79,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-5f4723df3aac"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -88,7 +88,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-0c5d6aabc309"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -97,7 +97,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-13cb5b85746f"></a>
-### LoadFromBuffer
+### `LoadFromBuffer(System.ReadOnlySpan<System.Byte>)`
 
 Kind: `method`
 
@@ -122,7 +122,7 @@ A caller-owned independent audio resource.
 - `T:System.FormatException`: The encoded data is invalid.
 
 <a id="member-e7855d2df803"></a>
-### LoadFromFile
+### `LoadFromFile(System.String)`
 
 Kind: `method`
 
@@ -143,7 +143,7 @@ A caller-owned independent audio resource.
 - `path`: Filesystem, resource or user path.
 
 <a id="member-95aeeb766a03"></a>
-### OnGetBPM
+### `OnGetBPM()`
 
 Kind: `method`
 
@@ -152,7 +152,7 @@ protected override System.Double OnGetBPM()
 ```
 
 <a id="member-2b19e539b1ac"></a>
-### OnGetBarBeats
+### `OnGetBarBeats()`
 
 Kind: `method`
 
@@ -161,7 +161,7 @@ protected override System.Int32 OnGetBarBeats()
 ```
 
 <a id="member-81e66faf4e9d"></a>
-### OnGetBeatCount
+### `OnGetBeatCount()`
 
 Kind: `method`
 
@@ -170,7 +170,7 @@ protected override System.Int32 OnGetBeatCount()
 ```
 
 <a id="member-00b8fd7480c4"></a>
-### OnGetLength
+### `OnGetLength()`
 
 Kind: `method`
 
@@ -179,7 +179,7 @@ protected override System.Double OnGetLength()
 ```
 
 <a id="member-3ae6c043c751"></a>
-### OnGetParameterList
+### `OnGetParameterList()`
 
 Kind: `method`
 
@@ -188,7 +188,7 @@ protected override Electron2D.PropertyDescriptor[] OnGetParameterList()
 ```
 
 <a id="member-50b8556cd387"></a>
-### OnHasLoop
+### `OnHasLoop()`
 
 Kind: `method`
 
@@ -197,7 +197,7 @@ protected override System.Boolean OnHasLoop()
 ```
 
 <a id="member-58bf48c800fe"></a>
-### OnInstantiatePlayback
+### `OnInstantiatePlayback()`
 
 Kind: `method`
 
@@ -206,7 +206,7 @@ protected override Electron2D.AudioStreamPlayback OnInstantiatePlayback()
 ```
 
 <a id="member-e536f55de2c3"></a>
-### OnIsMonophonic
+### `OnIsMonophonic()`
 
 Kind: `method`
 
@@ -215,7 +215,7 @@ protected override System.Boolean OnIsMonophonic()
 ```
 
 <a id="member-b1823c0737ed"></a>
-### BPM
+### `BPM`
 
 Kind: `property`
 
@@ -237,7 +237,7 @@ Nonnegative finite beats per minute.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-ebad9a632ab1"></a>
-### BarBeats
+### `BarBeats`
 
 Kind: `property`
 
@@ -259,7 +259,7 @@ Nonnegative beats per bar; four initially.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-24fd4a327bc9"></a>
-### BeatCount
+### `BeatCount`
 
 Kind: `property`
 
@@ -281,7 +281,7 @@ Nonnegative total musical beats.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-4109952377f0"></a>
-### Data
+### `Data`
 
 Kind: `property`
 
@@ -303,7 +303,7 @@ Empty initially; invalid replacement throws before changing resource state.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-1fbdf7d0eadb"></a>
-### Loop
+### `Loop`
 
 Kind: `property`
 
@@ -324,7 +324,7 @@ False initially; enabled EOF or beat loops restart at LoopOffset.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-bf379088ab55"></a>
-### LoopOffset
+### `LoopOffset`
 
 Kind: `property`
 

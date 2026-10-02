@@ -37,7 +37,7 @@ public class Electron2D.StaticBody
 ## Member Details
 
 <a id="member-377836293023"></a>
-### .ctor
+### `StaticBody()`
 
 Kind: `constructor`
 
@@ -50,7 +50,7 @@ public StaticBody()
 Creates a detached static body with no collision shapes.
 
 <a id="member-d885ffdcbb80"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -59,7 +59,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-b4c49749d494"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -68,7 +68,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-413a0fc0006d"></a>
-### PhysicsMaterialOverride
+### `PhysicsMaterialOverride`
 
 Kind: `property`
 

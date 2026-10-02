@@ -34,7 +34,7 @@ public enum Electron2D.FontHinting
 ## Member Details
 
 <a id="member-1058d1d0aedb"></a>
-### Light
+### `Light`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.FontHinting Light = 1
 Uses light vertical hinting.
 
 <a id="member-442f2be10393"></a>
-### None
+### `None`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.FontHinting None = 0
 Does not hint glyph outlines.
 
 <a id="member-be3622779cd6"></a>
-### Normal
+### `Normal`
 
 Kind: `enumValue`
 

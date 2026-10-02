@@ -55,7 +55,7 @@ The texture is borrowed. Vertex and contour arrays are copied in both directions
 ## Member Details
 
 <a id="member-ffb7d328da96"></a>
-### .ctor
+### `Polygon()`
 
 Kind: `constructor`
 
@@ -68,7 +68,7 @@ public Polygon()
 Creates an empty white polygon.
 
 <a id="member-50b9dd79596f"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -77,7 +77,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-9f9f23252297"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -86,7 +86,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-59689e4276e2"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -95,7 +95,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-6444f57ec3d8"></a>
-### OnDraw
+### `OnDraw()`
 
 Kind: `method`
 
@@ -104,7 +104,7 @@ protected override System.Void OnDraw()
 ```
 
 <a id="member-86b533b71c21"></a>
-### Color
+### `Color`
 
 Kind: `property`
 
@@ -125,7 +125,7 @@ Opaque white by default.
 - `T:System.ArgumentException`: The assigned color is nonfinite.
 
 <a id="member-49995f4ebc1c"></a>
-### InternalVertexCount
+### `InternalVertexCount`
 
 Kind: `property`
 
@@ -146,7 +146,7 @@ Zero by default. Explicit contours may reference the trailing vertices.
 - `T:System.ArgumentOutOfRangeException`: The assigned count is negative.
 
 <a id="member-1ca30566960a"></a>
-### InvertBorder
+### `InvertBorder`
 
 Kind: `property`
 
@@ -167,7 +167,7 @@ Gets or sets the finite padding of the bounding rectangle used for inverted fill
 - `T:System.ArgumentOutOfRangeException`: The assigned border is nonfinite.
 
 <a id="member-96dce6586d53"></a>
-### InvertEnabled
+### `InvertEnabled`
 
 Kind: `property`
 
@@ -184,7 +184,7 @@ Gets or sets whether the filled region extends outside the vertex contour to its
 False by default. Explicit Polygons are ignored while inversion is enabled.
 
 <a id="member-17d2994752c6"></a>
-### Offset
+### `Offset`
 
 Kind: `property`
 
@@ -205,7 +205,7 @@ Zero by default.
 - `T:System.ArgumentException`: The assigned offset is nonfinite.
 
 <a id="member-a45aeb2add6d"></a>
-### Polygons
+### `Polygons`
 
 Kind: `property`
 
@@ -227,7 +227,7 @@ Empty by default, meaning one contour in vertex order. Contours with fewer than 
 - `T:System.ArgumentOutOfRangeException`: A contour index is negative.
 
 <a id="member-28d2e8ce4253"></a>
-### Texture
+### `Texture`
 
 Kind: `property`
 
@@ -248,7 +248,7 @@ Null by default.
 - `T:System.ObjectDisposedException`: The assigned texture is disposed.
 
 <a id="member-a87779c1b412"></a>
-### TextureOffset
+### `TextureOffset`
 
 Kind: `property`
 
@@ -269,7 +269,7 @@ Zero by default.
 - `T:System.ArgumentException`: The assigned offset is nonfinite.
 
 <a id="member-4b7669ae3480"></a>
-### TextureRotation
+### `TextureRotation`
 
 Kind: `property`
 
@@ -290,7 +290,7 @@ Zero by default.
 - `T:System.ArgumentOutOfRangeException`: The assigned rotation is nonfinite.
 
 <a id="member-1be9fef2fca5"></a>
-### TextureScale
+### `TextureScale`
 
 Kind: `property`
 
@@ -311,7 +311,7 @@ One on each axis by default.
 - `T:System.ArgumentException`: The assigned scale is nonfinite.
 
 <a id="member-289910cef5dc"></a>
-### UV
+### `UV`
 
 Kind: `property`
 
@@ -333,7 +333,7 @@ An empty array by default.
 - `T:System.ArgumentException`: A coordinate is nonfinite.
 
 <a id="member-f3cd2347f3d8"></a>
-### VertexColors
+### `VertexColors`
 
 Kind: `property`
 
@@ -355,7 +355,7 @@ An empty array by default.
 - `T:System.ArgumentException`: A color is nonfinite.
 
 <a id="member-d663e6bd2624"></a>
-### Vertices
+### `Vertices`
 
 Kind: `property`
 

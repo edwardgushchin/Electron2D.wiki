@@ -56,7 +56,7 @@ This is a forward-only, permissive token reader. It does not validate document s
 ## Member Details
 
 <a id="member-62271a6fe857"></a>
-### .ctor
+### `XMLParser()`
 
 Kind: `constructor`
 
@@ -69,7 +69,7 @@ public XMLParser()
 Creates an unopened parser.
 
 <a id="member-657ba10d8762"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -78,7 +78,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-01cc41f0ff64"></a>
-### GetAttributeCount
+### `GetAttributeCount()`
 
 Kind: `method`
 
@@ -99,7 +99,7 @@ Text, comment, CDATA and unknown tokens retain the last element's attribute list
 The attribute count.
 
 <a id="member-86e8a15b6bfc"></a>
-### GetAttributeName
+### `GetAttributeName(System.Int32)`
 
 Kind: `method`
 
@@ -120,7 +120,7 @@ The attribute name, or empty text with a trace diagnostic for an invalid index.
 - `index`: Zero-based attribute index.
 
 <a id="member-4395d25e634e"></a>
-### GetAttributeValue
+### `GetAttributeValue(System.Int32)`
 
 Kind: `method`
 
@@ -141,7 +141,7 @@ The decoded attribute value, or empty text with a trace diagnostic for an invali
 - `index`: Zero-based attribute index.
 
 <a id="member-e0e738268d89"></a>
-### GetCurrentLine
+### `GetCurrentLine()`
 
 Kind: `method`
 
@@ -158,7 +158,7 @@ Gets the zero-based count of consumed newline bytes.
 The number of newline bytes consumed since opening.
 
 <a id="member-d84229c911ef"></a>
-### GetNamedAttributeValue
+### `GetNamedAttributeValue(System.String)`
 
 Kind: `method`
 
@@ -179,7 +179,7 @@ The first value with the supplied name, or empty text with a trace diagnostic wh
 - `name`: Case-sensitive attribute name.
 
 <a id="member-da4dd69d0ff5"></a>
-### GetNamedAttributeValueSafe
+### `GetNamedAttributeValueSafe(System.String)`
 
 Kind: `method`
 
@@ -200,7 +200,7 @@ The first value with the supplied name, or empty text.
 - `name`: Case-sensitive attribute name.
 
 <a id="member-e4bd5859f9ba"></a>
-### GetNodeData
+### `GetNodeData()`
 
 Kind: `method`
 
@@ -217,7 +217,7 @@ Gets the current text content; reports an error and returns empty for other toke
 Decoded text, or an empty string for another token type.
 
 <a id="member-155bea75a258"></a>
-### GetNodeName
+### `GetNodeName()`
 
 Kind: `method`
 
@@ -234,7 +234,7 @@ Gets the current name or markup content; reports an error and returns empty for 
 The node name or content, or empty text for a text token.
 
 <a id="member-8da9f22c0400"></a>
-### GetNodeOffset
+### `GetNodeOffset()`
 
 Kind: `method`
 
@@ -251,7 +251,7 @@ Gets the byte offset at which the current read started.
 A zero-based byte offset.
 
 <a id="member-495a27512b3c"></a>
-### GetNodeType
+### `GetNodeType()`
 
 Kind: `method`
 
@@ -268,7 +268,7 @@ Gets the current token type.
 The current token identity, or None on a new parser before its first read.
 
 <a id="member-022102d40f7d"></a>
-### HasAttribute
+### `HasAttribute(System.String)`
 
 Kind: `method`
 
@@ -289,7 +289,7 @@ True if an attribute with this exact name exists.
 - `name`: Case-sensitive attribute name.
 
 <a id="member-89da818603dc"></a>
-### IsEmpty
+### `IsEmpty()`
 
 Kind: `method`
 
@@ -310,7 +310,7 @@ Text, comment, CDATA and unknown tokens can retain the preceding element's flag.
 True for a self-closing opening element, or a retained value on a later non-element token.
 
 <a id="member-a97e7a509936"></a>
-### Open
+### `Open(System.String)`
 
 Kind: `method`
 
@@ -337,7 +337,7 @@ A failed open preserves the previous source and token. A successful open retains
 - `T:System.ObjectDisposedException`: The parser is disposed.
 
 <a id="member-48db0f7a33af"></a>
-### OpenBuffer
+### `OpenBuffer(System.Byte[])`
 
 Kind: `method`
 
@@ -364,7 +364,7 @@ The last token and attributes remain observable immediately after opening, befor
 - `T:System.ObjectDisposedException`: The parser is disposed.
 
 <a id="member-0de789f792f6"></a>
-### Read
+### `Read()`
 
 Kind: `method`
 
@@ -390,7 +390,7 @@ True when scanning was performed; false at the input boundary. A short trailing 
 - `T:System.ObjectDisposedException`: The parser is disposed.
 
 <a id="member-8a03584f5480"></a>
-### Seek
+### `Seek(System.Int64)`
 
 Kind: `method`
 
@@ -421,7 +421,7 @@ The result of one Electron2D.XMLParser.Read at the requested offset; the final b
 - `T:System.ObjectDisposedException`: The parser is disposed.
 
 <a id="member-bea8bdf88b6a"></a>
-### SkipSection
+### `SkipSection()`
 
 Kind: `method`
 

@@ -36,7 +36,7 @@ public enum Electron2D.AStarGrid.Heuristic
 ## Member Details
 
 <a id="member-d296b65784a3"></a>
-### Chebyshev
+### `Chebyshev`
 
 Kind: `enumValue`
 
@@ -49,7 +49,7 @@ public const Electron2D.AStarGrid.Heuristic Chebyshev = 3
 Maximum of horizontal and vertical distance.
 
 <a id="member-76feb69276e6"></a>
-### Euclidean
+### `Euclidean`
 
 Kind: `enumValue`
 
@@ -62,7 +62,7 @@ public const Electron2D.AStarGrid.Heuristic Euclidean = 0
 Straight-line distance.
 
 <a id="member-d629720cbaa1"></a>
-### Manhattan
+### `Manhattan`
 
 Kind: `enumValue`
 
@@ -75,7 +75,7 @@ public const Electron2D.AStarGrid.Heuristic Manhattan = 1
 Sum of horizontal and vertical distance.
 
 <a id="member-52fb17aa5d36"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -88,7 +88,7 @@ public const Electron2D.AStarGrid.Heuristic Max = 4
 Exclusive upper bound for valid heuristics.
 
 <a id="member-ea40b18e4df5"></a>
-### Octile
+### `Octile`
 
 Kind: `enumValue`
 

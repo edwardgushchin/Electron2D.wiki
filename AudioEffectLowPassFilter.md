@@ -35,7 +35,7 @@ public sealed class Electron2D.AudioEffectLowPassFilter
 ## Member Details
 
 <a id="member-18279f3ef434"></a>
-### .ctor
+### `AudioEffectLowPassFilter()`
 
 Kind: `constructor`
 
@@ -48,7 +48,7 @@ public AudioEffectLowPassFilter()
 Creates the default low-pass response.
 
 <a id="member-8627a516c0d5"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 

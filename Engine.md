@@ -63,7 +63,7 @@ Electron2D.Engine.Instance is created once for the process and cannot be dispose
 ## Member Details
 
 <a id="member-423ca24728f7"></a>
-### AdvanceFrame
+### `AdvanceFrame(System.Double)`
 
 Kind: `method`
 
@@ -81,7 +81,7 @@ Fixed steps run before the process callback. If a fixed callback requests a stop
 
 #### Returns
 
-if either callback lane asks the host to stop; otherwise .
+true if either callback lane asks the host to stop; otherwise false.
 
 #### Parameters
 
@@ -94,7 +94,7 @@ if either callback lane asks the host to stop; otherwise .
 - `T:System.Exception`: A loop callback or project-settings event handler throws.
 
 <a id="member-ffc0226eaa75"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -103,7 +103,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-8240a5445753"></a>
-### GetSingleton
+### `GetSingleton(System.String)`
 
 Kind: `method`
 
@@ -125,12 +125,12 @@ The registered object. Ownership remains with the registering component.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: name is .
+- `T:System.ArgumentNullException`: name is null.
 - `T:System.ArgumentException`: name is empty or consists only of whitespace.
 - `T:System.Collections.Generic.KeyNotFoundException`: No singleton has the supplied name.
 
 <a id="member-48f3caa58888"></a>
-### GetSingleton
+### `GetSingleton(System.String)`
 
 Kind: `method`
 
@@ -139,7 +139,7 @@ public T GetSingleton<T>(System.String name)
 ```
 
 <a id="member-e772c4bff712"></a>
-### GetSingletonList
+### `GetSingletonList()`
 
 Kind: `method`
 
@@ -156,7 +156,7 @@ Gets the current engine-singleton names in registration order.
 An immutable snapshot using ordinal, case-sensitive names.
 
 <a id="member-6e64b5a59699"></a>
-### HasSingleton
+### `HasSingleton(System.String)`
 
 Kind: `method`
 
@@ -170,7 +170,7 @@ Reports whether a named engine singleton is registered.
 
 #### Returns
 
-when the name is registered; otherwise .
+true when the name is registered; otherwise false.
 
 #### Parameters
 
@@ -178,11 +178,11 @@ when the name is registered; otherwise .
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: name is .
+- `T:System.ArgumentNullException`: name is null.
 - `T:System.ArgumentException`: name is empty or consists only of whitespace.
 
 <a id="member-f0c8ecfb725f"></a>
-### RegisterSingleton
+### `RegisterSingleton(System.String, Electron2D.ElectronObject)`
 
 Kind: `method`
 
@@ -205,13 +205,13 @@ Registration retains a managed reference but does not transfer disposal ownershi
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: name or instance is .
+- `T:System.ArgumentNullException`: name or instance is null.
 - `T:System.ArgumentException`: name is empty or consists only of whitespace.
 - `T:System.ObjectDisposedException`: instance is disposing or disposed.
 - `T:System.InvalidOperationException`: The name is already registered.
 
 <a id="member-a3717a617cde"></a>
-### Run
+### `Run(Electron2D.Window)`
 
 Kind: `method`
 
@@ -244,7 +244,7 @@ The exit code supplied by SceneTree.Quit, or zero for an automatically accepted 
 - `T:System.Exception`: A callback or platform operation fails. All owned cleanup stages are attempted before the error escapes.
 
 <a id="member-c3d396a19eaf"></a>
-### Start
+### `Start(Electron2D.MainLoop)`
 
 Kind: `method`
 
@@ -266,13 +266,13 @@ The calling thread becomes the runtime owner. An uninitialized loop is initializ
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: mainLoop is .
+- `T:System.ArgumentNullException`: mainLoop is null.
 - `T:System.InvalidOperationException`: A runtime is already starting, running, iterating, or stopping; the loop is in an incompatible state; or the caller does not own the loop.
 - `T:System.ObjectDisposedException`: The loop is disposing or disposed.
 - `T:System.Exception`: Loop initialization throws. The engine returns to its idle state.
 
 <a id="member-30ecbe7da7a1"></a>
-### Stop
+### `Stop()`
 
 Kind: `method`
 
@@ -295,7 +295,7 @@ The loop becomes unavailable through Electron2D.Engine.MainLoop after finalizati
 - `T:System.AggregateException`: Several finalization or cleanup operations fail.
 
 <a id="member-de750d5d6898"></a>
-### UnregisterSingleton
+### `UnregisterSingleton(System.String)`
 
 Kind: `method`
 
@@ -313,13 +313,13 @@ Unregisters a named engine singleton without disposing it.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: name is .
+- `T:System.ArgumentNullException`: name is null.
 - `T:System.ArgumentException`: name is empty or consists only of whitespace.
 - `T:System.Collections.Generic.KeyNotFoundException`: No singleton has the supplied name.
 - `T:System.InvalidOperationException`: name identifies a built-in singleton.
 
 <a id="member-4fc852121951"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 
@@ -336,7 +336,7 @@ The process-wide engine instance cannot be disposed.
 - `T:System.InvalidOperationException`: Always thrown because the singleton has process lifetime.
 
 <a id="member-ccb76dddc118"></a>
-### ArchitectureName
+### `ArchitectureName`
 
 Kind: `property`
 
@@ -353,7 +353,7 @@ Gets the architecture targeted by the current Electron2D process.
 A stable lowercase architecture name such as `x86_64`, `x86_32`, `arm64`, or `arm32`.
 
 <a id="member-69cd6e0add53"></a>
-### FramesPerSecond
+### `FramesPerSecond`
 
 Kind: `property`
 
@@ -370,7 +370,7 @@ Gets the most recently measured process-frame rate.
 Completed process frames per unscaled host second, updated after each accumulated second. The value is zero until the first measurement window completes and is reset by Electron2D.Engine.Start(Electron2D.MainLoop).
 
 <a id="member-fe2187b3a460"></a>
-### Instance
+### `Instance`
 
 Kind: `property`
 
@@ -387,7 +387,7 @@ Gets the process-wide engine instance.
 The same non-disposable instance for the lifetime of the process.
 
 <a id="member-a7e3e7f880a7"></a>
-### IsInPhysicsFrame
+### `IsInPhysicsFrame`
 
 Kind: `property`
 
@@ -401,10 +401,10 @@ Gets whether the current thread is executing a fixed-step callback.
 
 #### Value
 
-only during a call to Electron2D.MainLoop.PhysicsProcess(System.Double).
+true only during a call to Electron2D.MainLoop.PhysicsProcess(System.Double).
 
 <a id="member-fa80492d26a7"></a>
-### MainLoop
+### `MainLoop`
 
 Kind: `property`
 
@@ -418,10 +418,10 @@ Gets the currently attached application loop.
 
 #### Value
 
-The loop visible during startup, frames, and shutdown; otherwise .
+The loop visible during startup, frames, and shutdown; otherwise null.
 
 <a id="member-0ae53df15e0b"></a>
-### MaxFPS
+### `MaxFPS`
 
 Kind: `property`
 
@@ -446,7 +446,7 @@ Zero, meaning unlimited, by default; otherwise a positive number of frames per s
 - `T:System.ArgumentOutOfRangeException`: The limit is negative.
 
 <a id="member-fb938081e18e"></a>
-### MaxPhysicsStepsPerFrame
+### `MaxPhysicsStepsPerFrame`
 
 Kind: `property`
 
@@ -471,7 +471,7 @@ A positive callback limit. The default is `8`.
 - `T:System.ArgumentOutOfRangeException`: The assigned value is less than or equal to zero.
 
 <a id="member-dab68839d402"></a>
-### PhysicsFrames
+### `PhysicsFrames`
 
 Kind: `property`
 
@@ -488,7 +488,7 @@ Gets the number of fixed-step callbacks started since the process-wide engine wa
 A monotonically increasing process-lifetime count, including a callback that throws.
 
 <a id="member-cef72bf4d0b3"></a>
-### PhysicsInterpolationFraction
+### `PhysicsInterpolationFraction`
 
 Kind: `property`
 
@@ -509,7 +509,7 @@ The active 2D renderer uses this fraction for eligible canvas and camera present
 A value from `0` through `1`, where zero is exactly on a fixed-step boundary.
 
 <a id="member-5b0d158a8983"></a>
-### PhysicsJitterFix
+### `PhysicsJitterFix`
 
 Kind: `property`
 
@@ -534,7 +534,7 @@ A finite non-negative multiple of one fixed step. The default is `0.5`.
 - `T:System.ArgumentOutOfRangeException`: The assigned value is NaN or infinite.
 
 <a id="member-6fb1d8bbbe55"></a>
-### PhysicsTicksPerSecond
+### `PhysicsTicksPerSecond`
 
 Kind: `property`
 
@@ -559,7 +559,7 @@ The number of physics callback opportunities per unscaled second. The default is
 - `T:System.ArgumentOutOfRangeException`: The assigned value is less than or equal to zero.
 
 <a id="member-55c8f1c9b74a"></a>
-### ProcessFrames
+### `ProcessFrames`
 
 Kind: `property`
 
@@ -576,7 +576,7 @@ Gets the number of process callbacks completed since the process-wide engine was
 A monotonically increasing process-lifetime count. A callback that throws is not counted.
 
 <a id="member-6cb52c736a24"></a>
-### TimeScale
+### `TimeScale`
 
 Kind: `property`
 
@@ -601,7 +601,7 @@ A finite non-negative multiplier. The default is `1`; zero freezes callback delt
 - `T:System.ArgumentOutOfRangeException`: The assigned value is negative, NaN, or infinite.
 
 <a id="member-fdfcdeea2f72"></a>
-### VersionInfo
+### `VersionInfo`
 
 Kind: `property`
 

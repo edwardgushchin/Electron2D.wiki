@@ -32,7 +32,7 @@ public enum Electron2D.Shader.Mode
 ## Member Details
 
 <a id="member-c7af0643f7cd"></a>
-### CanvasItem
+### `CanvasItem`
 
 Kind: `enumValue`
 

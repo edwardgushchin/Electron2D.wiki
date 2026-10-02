@@ -59,7 +59,7 @@ Views can be nested without copying GPU pixels. Drawing uses the region; materia
 ## Member Details
 
 <a id="member-05eb6a51692a"></a>
-### .ctor
+### `AtlasTexture()`
 
 Kind: `constructor`
 
@@ -72,7 +72,7 @@ public AtlasTexture()
 Creates an empty view with a logical size of one pixel on each axis.
 
 <a id="member-42a9ee60410d"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -81,7 +81,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-b1f6f79c20d8"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -90,7 +90,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-24caa3d0cee2"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -99,7 +99,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-c13363e830f7"></a>
-### Draw
+### `Draw(Electron2D.CanvasItem, Electron2D.Vector2, System.Nullable<Electron2D.Color>, System.Boolean)`
 
 Kind: `method`
 
@@ -112,7 +112,7 @@ public override System.Void Draw(Electron2D.CanvasItem canvasItem, Electron2D.Ve
 Draws the effective source region offset by Margin.Position; Margin.Size does not stretch it.
 
 <a id="member-5e30bd148dab"></a>
-### DrawRect
+### `DrawRect(Electron2D.CanvasItem, Electron2D.Rect2, System.Boolean, System.Nullable<Electron2D.Color>, System.Boolean)`
 
 Kind: `method`
 
@@ -125,7 +125,7 @@ public override System.Void DrawRect(Electron2D.CanvasItem canvasItem, Electron2
 Scales the region and margins into the destination. Atlas views ignore tile and always stretch.
 
 <a id="member-37fde81c41bc"></a>
-### DrawRectRegion
+### `DrawRectRegion(Electron2D.CanvasItem, Electron2D.Rect2, Electron2D.Rect2, System.Nullable<Electron2D.Color>, System.Boolean, System.Boolean)`
 
 Kind: `method`
 
@@ -138,7 +138,7 @@ public override System.Void DrawRectRegion(Electron2D.CanvasItem canvasItem, Ele
 Clips geometry to the effective region after translating source coordinates by region position minus margin position. Both zero source dimensions select the rounded region size, then the atlas size if both remain zero. A remaining zero axis draws nothing. FilterClip overrides clipUV.
 
 <a id="member-a28878df9ace"></a>
-### GetHeight
+### `GetHeight()`
 
 Kind: `method`
 
@@ -151,7 +151,7 @@ public override System.Int32 GetHeight()
 Uses the same zero-axis fallback and checked integer conversion as GetWidth.
 
 <a id="member-e3703946830c"></a>
-### GetImage
+### `GetImage()`
 
 Kind: `method`
 
@@ -164,7 +164,7 @@ public override Electron2D.Image GetImage()
 Returns only the effective source region, with integer truncation and image-bound clipping, without margin padding or mipmaps. Nested views crop the image returned by their immediate source. Coordinates outside the integer range throw OverflowException.
 
 <a id="member-d996b336022a"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -173,7 +173,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-761bff47694b"></a>
-### GetRID
+### `GetRID()`
 
 Kind: `method`
 
@@ -198,7 +198,7 @@ The source's RID, or an empty RID when no source is assigned.
 - `T:System.ObjectDisposedException`: This view or its source is disposed.
 
 <a id="member-e423b1d10bf7"></a>
-### GetSize
+### `GetSize()`
 
 Kind: `method`
 
@@ -207,7 +207,7 @@ public override Electron2D.Vector2 GetSize()
 ```
 
 <a id="member-4cb31fed36f0"></a>
-### GetWidth
+### `GetWidth()`
 
 Kind: `method`
 
@@ -220,7 +220,7 @@ public override System.Int32 GetWidth()
 A zero region width uses the source width, or one without a source. Otherwise returns the floored region width plus the margin width, truncated to an integer. Unrepresentable sums throw OverflowException.
 
 <a id="member-c3a22e5e5169"></a>
-### IsPixelOpaque
+### `IsPixelOpaque(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -233,7 +233,7 @@ public override System.Boolean IsPixelOpaque(System.Int32 x, System.Int32 y)
 Translates by region position minus margin position and truncates the resulting coordinate. Tests the full immediate source bounds, not the view's region: margins can therefore sample neighboring pixels. Returns false outside the source bounds and true when no source is assigned.
 
 <a id="member-6ae8ea276522"></a>
-### Atlas
+### `Atlas`
 
 Kind: `property`
 
@@ -259,7 +259,7 @@ Null by default. An empty source draws nothing.
 - `T:System.ObjectDisposedException`: This view or a supplied source is disposed.
 
 <a id="member-5d406ceac4f9"></a>
-### FilterClip
+### `FilterClip`
 
 Kind: `property`
 
@@ -284,7 +284,7 @@ False by default.
 - `T:System.ObjectDisposedException`: This view is disposed.
 
 <a id="member-71fca5f18796"></a>
-### HasAlpha
+### `HasAlpha`
 
 Kind: `property`
 
@@ -293,7 +293,7 @@ public System.Boolean HasAlpha { get;  }
 ```
 
 <a id="member-5be031268ce3"></a>
-### HasMipmaps
+### `HasMipmaps`
 
 Kind: `property`
 
@@ -306,7 +306,7 @@ public System.Boolean HasMipmaps { get;  }
 Always false: this view owns no mipmap chain. Rendering can still sample the source's mipmaps.
 
 <a id="member-dc951655ed20"></a>
-### Margin
+### `Margin`
 
 Kind: `property`
 
@@ -332,7 +332,7 @@ An empty rectangle by default; Position offsets the drawing and Size adds to non
 - `T:System.ObjectDisposedException`: This view is disposed.
 
 <a id="member-b2ac3bea6e47"></a>
-### MipmapCount
+### `MipmapCount`
 
 Kind: `property`
 
@@ -345,7 +345,7 @@ public System.Int32 MipmapCount { get;  }
 Always zero for the view, independently of the source's rendered mip levels.
 
 <a id="member-9cad1316b855"></a>
-### PixelFormat
+### `PixelFormat`
 
 Kind: `property`
 
@@ -358,7 +358,7 @@ public Electron2D.Image.Format PixelFormat { get;  }
 An atlas view does not declare its own image format and returns Image.Format.Max. The returned image describes the crop format; Atlas.PixelFormat describes the immediate source.
 
 <a id="member-674d862b0afa"></a>
-### Region
+### `Region`
 
 Kind: `property`
 

@@ -47,7 +47,7 @@ public enum Electron2D.LayoutPreset
 ## Member Details
 
 <a id="member-77e231e4ce91"></a>
-### BottomLeft
+### `BottomLeft`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.LayoutPreset BottomLeft = 2
 All anchors at the lower-left corner.
 
 <a id="member-417d8c79d727"></a>
-### BottomRight
+### `BottomRight`
 
 Kind: `enumValue`
 
@@ -73,7 +73,7 @@ public const Electron2D.LayoutPreset BottomRight = 3
 All anchors at the lower-right corner.
 
 <a id="member-56264e9b6463"></a>
-### BottomWide
+### `BottomWide`
 
 Kind: `enumValue`
 
@@ -86,7 +86,7 @@ public const Electron2D.LayoutPreset BottomWide = 12
 Anchors span the width of the lower edge.
 
 <a id="member-d6a7219ebce6"></a>
-### Center
+### `Center`
 
 Kind: `enumValue`
 
@@ -99,7 +99,7 @@ public const Electron2D.LayoutPreset Center = 8
 All anchors at the center of the parent area.
 
 <a id="member-6c0a236c1e3a"></a>
-### CenterBottom
+### `CenterBottom`
 
 Kind: `enumValue`
 
@@ -112,7 +112,7 @@ public const Electron2D.LayoutPreset CenterBottom = 7
 All anchors at the center of the lower edge.
 
 <a id="member-63f902eb5598"></a>
-### CenterLeft
+### `CenterLeft`
 
 Kind: `enumValue`
 
@@ -125,7 +125,7 @@ public const Electron2D.LayoutPreset CenterLeft = 4
 All anchors at the center of the left edge.
 
 <a id="member-1b27e8f4a999"></a>
-### CenterRight
+### `CenterRight`
 
 Kind: `enumValue`
 
@@ -138,7 +138,7 @@ public const Electron2D.LayoutPreset CenterRight = 6
 All anchors at the center of the right edge.
 
 <a id="member-dc62e60f8fe1"></a>
-### CenterTop
+### `CenterTop`
 
 Kind: `enumValue`
 
@@ -151,7 +151,7 @@ public const Electron2D.LayoutPreset CenterTop = 5
 All anchors at the center of the upper edge.
 
 <a id="member-e53b99459216"></a>
-### FullRect
+### `FullRect`
 
 Kind: `enumValue`
 
@@ -164,7 +164,7 @@ public const Electron2D.LayoutPreset FullRect = 15
 Anchors follow all four edges of the parent area.
 
 <a id="member-c5b7bc72e8f2"></a>
-### HCenterWide
+### `HCenterWide`
 
 Kind: `enumValue`
 
@@ -177,7 +177,7 @@ public const Electron2D.LayoutPreset HCenterWide = 14
 Anchors span the width of the horizontal center.
 
 <a id="member-9b7dace2dbda"></a>
-### LeftWide
+### `LeftWide`
 
 Kind: `enumValue`
 
@@ -190,7 +190,7 @@ public const Electron2D.LayoutPreset LeftWide = 9
 Anchors span the height of the left edge.
 
 <a id="member-979c2bebcc61"></a>
-### RightWide
+### `RightWide`
 
 Kind: `enumValue`
 
@@ -203,7 +203,7 @@ public const Electron2D.LayoutPreset RightWide = 11
 Anchors span the height of the right edge.
 
 <a id="member-5a0fdb5ffbf6"></a>
-### TopLeft
+### `TopLeft`
 
 Kind: `enumValue`
 
@@ -216,7 +216,7 @@ public const Electron2D.LayoutPreset TopLeft = 0
 All anchors at the upper-left corner.
 
 <a id="member-bc028a8d09c3"></a>
-### TopRight
+### `TopRight`
 
 Kind: `enumValue`
 
@@ -229,7 +229,7 @@ public const Electron2D.LayoutPreset TopRight = 1
 All anchors at the upper-right corner.
 
 <a id="member-5042a584fd70"></a>
-### TopWide
+### `TopWide`
 
 Kind: `enumValue`
 
@@ -242,7 +242,7 @@ public const Electron2D.LayoutPreset TopWide = 10
 Anchors span the width of the upper edge.
 
 <a id="member-c6f2a4fc7cdc"></a>
-### VCenterWide
+### `VCenterWide`
 
 Kind: `enumValue`
 

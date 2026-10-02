@@ -67,7 +67,7 @@ The graph is independent of SceneTree and rendering. Calls are not synchronized;
 ## Member Details
 
 <a id="member-a668fe09ad1b"></a>
-### .ctor
+### `AStar()`
 
 Kind: `constructor`
 
@@ -80,7 +80,7 @@ public AStar()
 Creates an empty graph with the reference's initial sixteen-slot reported capacity.
 
 <a id="member-962d50a48b6a"></a>
-### AddPoint
+### `AddPoint(System.Int64, Electron2D.Vector2, System.Single)`
 
 Kind: `method`
 
@@ -105,7 +105,7 @@ Adds a point or replaces an existing point's position and weight without changin
 - `T:System.InvalidOperationException`: A search callback attempts mutation.
 
 <a id="member-7a4584cd848a"></a>
-### ArePointsConnected
+### `ArePointsConnected(System.Int64, System.Int64, System.Boolean)`
 
 Kind: `method`
 
@@ -128,7 +128,7 @@ True when the requested connection exists.
 - `bidirectional`: True checks either direction; false checks travel from source to destination.
 
 <a id="member-423382bc3794"></a>
-### Clear
+### `Clear()`
 
 Kind: `method`
 
@@ -141,7 +141,7 @@ public System.Void Clear()
 Removes every point and connection, preserving allocated capacity.
 
 <a id="member-02e0fa5d5561"></a>
-### ConnectPoints
+### `ConnectPoints(System.Int64, System.Int64, System.Boolean)`
 
 Kind: `method`
 
@@ -165,7 +165,7 @@ Adds an outgoing edge and optionally its reverse edge.
 - `T:System.Collections.Generic.KeyNotFoundException`: Either point is absent.
 
 <a id="member-0ffbb04bcde9"></a>
-### DisconnectPoints
+### `DisconnectPoints(System.Int64, System.Int64, System.Boolean)`
 
 Kind: `method`
 
@@ -188,7 +188,7 @@ Removes an outgoing edge and optionally its reverse edge.
 - `T:System.Collections.Generic.KeyNotFoundException`: Either point is absent.
 
 <a id="member-51e5c6d0c0ce"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -197,7 +197,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-34025c189255"></a>
-### GetAvailablePointID
+### `GetAvailablePointID()`
 
 Kind: `method`
 
@@ -219,7 +219,7 @@ The available ID.
 - `T:System.ObjectDisposedException`: The graph is disposed.
 
 <a id="member-2f4f9ff91064"></a>
-### GetClosestPoint
+### `GetClosestPoint(Electron2D.Vector2, System.Boolean)`
 
 Kind: `method`
 
@@ -245,7 +245,7 @@ The lowest ID among points below the pinned 1e20 squared-distance bound, or minu
 - `T:System.ArgumentException`: The query position is nonfinite.
 
 <a id="member-1e7a0bc52970"></a>
-### GetClosestPositionInSegment
+### `GetClosestPositionInSegment(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -270,7 +270,7 @@ The closest segment position, or zero when no segment qualifies.
 - `T:System.ArgumentException`: The query position is nonfinite.
 
 <a id="member-c6582a5833bc"></a>
-### GetIDPath
+### `GetIDPath(System.Int64, System.Int64, System.Boolean)`
 
 Kind: `method`
 
@@ -298,7 +298,7 @@ An ordered path including endpoints, or an empty array when no route qualifies.
 - `T:System.InvalidOperationException`: A search is re-entered or a cost callback returns an invalid value.
 
 <a id="member-ca809f9056e3"></a>
-### GetPointCapacity
+### `GetPointCapacity()`
 
 Kind: `method`
 
@@ -315,7 +315,7 @@ Gets the reported backing point-map capacity.
 A power of two, initially sixteen; clear and removal preserve it.
 
 <a id="member-5284bcf0aa84"></a>
-### GetPointConnections
+### `GetPointConnections(System.Int64)`
 
 Kind: `method`
 
@@ -340,7 +340,7 @@ A fresh array in graph storage order.
 - `T:System.Collections.Generic.KeyNotFoundException`: The point is absent.
 
 <a id="member-962b93bdbba9"></a>
-### GetPointCount
+### `GetPointCount()`
 
 Kind: `method`
 
@@ -357,7 +357,7 @@ Gets the number of registered points.
 Point count.
 
 <a id="member-3842700cca82"></a>
-### GetPointIDs
+### `GetPointIDs()`
 
 Kind: `method`
 
@@ -374,7 +374,7 @@ Gets caller-owned point IDs in graph storage order.
 A fresh array; removing a point may swap the final ID into its position.
 
 <a id="member-70a602e16425"></a>
-### GetPointPath
+### `GetPointPath(System.Int64, System.Int64, System.Boolean)`
 
 Kind: `method`
 
@@ -402,7 +402,7 @@ Current positions along the ordered path, or an empty array when no route qualif
 - `T:System.InvalidOperationException`: A search is re-entered or a cost callback returns an invalid value.
 
 <a id="member-a6a0296dcadb"></a>
-### GetPointPosition
+### `GetPointPosition(System.Int64)`
 
 Kind: `method`
 
@@ -427,7 +427,7 @@ The stored position.
 - `T:System.Collections.Generic.KeyNotFoundException`: The point is absent.
 
 <a id="member-ecfde0b40da2"></a>
-### GetPointWeightScale
+### `GetPointWeightScale(System.Int64)`
 
 Kind: `method`
 
@@ -452,7 +452,7 @@ The stored weight.
 - `T:System.Collections.Generic.KeyNotFoundException`: The point is absent.
 
 <a id="member-8dd0479fc44f"></a>
-### HasPoint
+### `HasPoint(System.Int64)`
 
 Kind: `method`
 
@@ -473,7 +473,7 @@ True for a registered point.
 - `id`: Point ID to inspect.
 
 <a id="member-58537a658708"></a>
-### IsPointDisabled
+### `IsPointDisabled(System.Int64)`
 
 Kind: `method`
 
@@ -498,7 +498,7 @@ True when paths skip this point.
 - `T:System.Collections.Generic.KeyNotFoundException`: The point is absent.
 
 <a id="member-35b4b89e538e"></a>
-### OnComputeCost
+### `OnComputeCost(System.Int64, System.Int64)`
 
 Kind: `method`
 
@@ -520,7 +520,7 @@ The Euclidean distance by default. Overrides must return a finite nonnegative va
 - `toID`: Destination point ID.
 
 <a id="member-ee3297d3d74f"></a>
-### OnEstimateCost
+### `OnEstimateCost(System.Int64, System.Int64)`
 
 Kind: `method`
 
@@ -542,7 +542,7 @@ The Euclidean distance by default. Overrides must return a finite nonnegative va
 - `endID`: Target point ID.
 
 <a id="member-54976e9b176c"></a>
-### OnFilterNeighbor
+### `OnFilterNeighbor(System.Int64, System.Int64)`
 
 Kind: `method`
 
@@ -564,7 +564,7 @@ False by default; called only while NeighborFilterEnabled is true.
 - `neighborID`: Neighbor point ID.
 
 <a id="member-95b3bffd9528"></a>
-### RemovePoint
+### `RemovePoint(System.Int64)`
 
 Kind: `method`
 
@@ -585,7 +585,7 @@ Removes a point and every incoming or outgoing connection to it.
 - `T:System.Collections.Generic.KeyNotFoundException`: The point is absent.
 
 <a id="member-f5e632479da7"></a>
-### ReserveSpace
+### `ReserveSpace(System.Int64)`
 
 Kind: `method`
 
@@ -606,7 +606,7 @@ Reserves backing storage for a positive number of points.
 - `T:System.ArgumentOutOfRangeException`: The request is nonpositive or exceeds supported capacity.
 
 <a id="member-ff6314c61f7b"></a>
-### SetPointDisabled
+### `SetPointDisabled(System.Int64, System.Boolean)`
 
 Kind: `method`
 
@@ -628,7 +628,7 @@ Enables or disables a registered point for pathfinding.
 - `T:System.Collections.Generic.KeyNotFoundException`: The point is absent.
 
 <a id="member-c9419485eba6"></a>
-### SetPointPosition
+### `SetPointPosition(System.Int64, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -651,7 +651,7 @@ Changes a registered point's position.
 - `T:System.ArgumentException`: The position is nonfinite.
 
 <a id="member-05ab97df39b9"></a>
-### SetPointWeightScale
+### `SetPointWeightScale(System.Int64, System.Single)`
 
 Kind: `method`
 
@@ -674,7 +674,7 @@ Changes the cost multiplier paid when entering a registered point.
 - `T:System.ArgumentOutOfRangeException`: The weight is invalid.
 
 <a id="member-b231434bfed7"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 
@@ -683,7 +683,7 @@ protected override System.Void ValidateDisposal()
 ```
 
 <a id="member-2c3a64bf60e4"></a>
-### NeighborFilterEnabled
+### `NeighborFilterEnabled`
 
 Kind: `property`
 

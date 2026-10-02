@@ -181,7 +181,7 @@ Properties return values and own no resources. Several historical names are alia
 ## Member Details
 
 <a id="member-10ae71de3379"></a>
-### AliceBlue
+### `AliceBlue`
 
 Kind: `property`
 
@@ -198,7 +198,7 @@ Gets the standard AliceBlue color.
 `#f0f8ffff`.
 
 <a id="member-845ccc511e16"></a>
-### AntiqueWhite
+### `AntiqueWhite`
 
 Kind: `property`
 
@@ -215,7 +215,7 @@ Gets the standard AntiqueWhite color.
 `#faebd7ff`.
 
 <a id="member-06be46229e40"></a>
-### Aqua
+### `Aqua`
 
 Kind: `property`
 
@@ -232,7 +232,7 @@ Gets the standard Aqua color.
 `#00ffffff`.
 
 <a id="member-1ec32d5afb1d"></a>
-### Aquamarine
+### `Aquamarine`
 
 Kind: `property`
 
@@ -249,7 +249,7 @@ Gets the standard Aquamarine color.
 `#7fffd4ff`.
 
 <a id="member-ca583c8e7c41"></a>
-### Azure
+### `Azure`
 
 Kind: `property`
 
@@ -266,7 +266,7 @@ Gets the standard Azure color.
 `#f0ffffff`.
 
 <a id="member-e5056d12107e"></a>
-### Beige
+### `Beige`
 
 Kind: `property`
 
@@ -283,7 +283,7 @@ Gets the standard Beige color.
 `#f5f5dcff`.
 
 <a id="member-ecbccab98090"></a>
-### Bisque
+### `Bisque`
 
 Kind: `property`
 
@@ -300,7 +300,7 @@ Gets the standard Bisque color.
 `#ffe4c4ff`.
 
 <a id="member-46ac17f9817e"></a>
-### Black
+### `Black`
 
 Kind: `property`
 
@@ -317,7 +317,7 @@ Gets the standard Black color.
 `#000000ff`.
 
 <a id="member-84ccec9eb942"></a>
-### BlanchedAlmond
+### `BlanchedAlmond`
 
 Kind: `property`
 
@@ -334,7 +334,7 @@ Gets the standard BlanchedAlmond color.
 `#ffebcdff`.
 
 <a id="member-8a6ac467dfb0"></a>
-### Blue
+### `Blue`
 
 Kind: `property`
 
@@ -351,7 +351,7 @@ Gets the standard Blue color.
 `#0000ffff`.
 
 <a id="member-397d60282418"></a>
-### BlueViolet
+### `BlueViolet`
 
 Kind: `property`
 
@@ -368,7 +368,7 @@ Gets the standard BlueViolet color.
 `#8a2be2ff`.
 
 <a id="member-c95856cf148e"></a>
-### Brown
+### `Brown`
 
 Kind: `property`
 
@@ -385,7 +385,7 @@ Gets the standard Brown color.
 `#a52a2aff`.
 
 <a id="member-487f3e6f30f0"></a>
-### Burlywood
+### `Burlywood`
 
 Kind: `property`
 
@@ -402,7 +402,7 @@ Gets the standard Burlywood color.
 `#deb887ff`.
 
 <a id="member-287d9e7aafab"></a>
-### CadetBlue
+### `CadetBlue`
 
 Kind: `property`
 
@@ -419,7 +419,7 @@ Gets the standard CadetBlue color.
 `#5f9ea0ff`.
 
 <a id="member-2a3dca892adb"></a>
-### Chartreuse
+### `Chartreuse`
 
 Kind: `property`
 
@@ -436,7 +436,7 @@ Gets the standard Chartreuse color.
 `#7fff00ff`.
 
 <a id="member-06fdcabbff09"></a>
-### Chocolate
+### `Chocolate`
 
 Kind: `property`
 
@@ -453,7 +453,7 @@ Gets the standard Chocolate color.
 `#d2691eff`.
 
 <a id="member-0477c4aecdae"></a>
-### Coral
+### `Coral`
 
 Kind: `property`
 
@@ -470,7 +470,7 @@ Gets the standard Coral color.
 `#ff7f50ff`.
 
 <a id="member-895e48755133"></a>
-### CornflowerBlue
+### `CornflowerBlue`
 
 Kind: `property`
 
@@ -487,7 +487,7 @@ Gets the standard CornflowerBlue color.
 `#6495edff`.
 
 <a id="member-757eebfd4914"></a>
-### Cornsilk
+### `Cornsilk`
 
 Kind: `property`
 
@@ -504,7 +504,7 @@ Gets the standard Cornsilk color.
 `#fff8dcff`.
 
 <a id="member-9d118b3d7a3c"></a>
-### Crimson
+### `Crimson`
 
 Kind: `property`
 
@@ -521,7 +521,7 @@ Gets the standard Crimson color.
 `#dc143cff`.
 
 <a id="member-661645609784"></a>
-### Cyan
+### `Cyan`
 
 Kind: `property`
 
@@ -538,7 +538,7 @@ Gets the standard Cyan color.
 `#00ffffff`.
 
 <a id="member-373db2d17c23"></a>
-### DarkBlue
+### `DarkBlue`
 
 Kind: `property`
 
@@ -555,7 +555,7 @@ Gets the standard DarkBlue color.
 `#00008bff`.
 
 <a id="member-70aee23a1228"></a>
-### DarkCyan
+### `DarkCyan`
 
 Kind: `property`
 
@@ -572,7 +572,7 @@ Gets the standard DarkCyan color.
 `#008b8bff`.
 
 <a id="member-927bd119fe62"></a>
-### DarkGoldenrod
+### `DarkGoldenrod`
 
 Kind: `property`
 
@@ -589,7 +589,7 @@ Gets the standard DarkGoldenrod color.
 `#b8860bff`.
 
 <a id="member-deeaf7192949"></a>
-### DarkGray
+### `DarkGray`
 
 Kind: `property`
 
@@ -606,7 +606,7 @@ Gets the standard DarkGray color.
 `#a9a9a9ff`.
 
 <a id="member-7c55d5ef8335"></a>
-### DarkGreen
+### `DarkGreen`
 
 Kind: `property`
 
@@ -623,7 +623,7 @@ Gets the standard DarkGreen color.
 `#006400ff`.
 
 <a id="member-2cc5046884a4"></a>
-### DarkKhaki
+### `DarkKhaki`
 
 Kind: `property`
 
@@ -640,7 +640,7 @@ Gets the standard DarkKhaki color.
 `#bdb76bff`.
 
 <a id="member-f97daaa41aa9"></a>
-### DarkMagenta
+### `DarkMagenta`
 
 Kind: `property`
 
@@ -657,7 +657,7 @@ Gets the standard DarkMagenta color.
 `#8b008bff`.
 
 <a id="member-169a8332111c"></a>
-### DarkOliveGreen
+### `DarkOliveGreen`
 
 Kind: `property`
 
@@ -674,7 +674,7 @@ Gets the standard DarkOliveGreen color.
 `#556b2fff`.
 
 <a id="member-1f3938ab9f2e"></a>
-### DarkOrange
+### `DarkOrange`
 
 Kind: `property`
 
@@ -691,7 +691,7 @@ Gets the standard DarkOrange color.
 `#ff8c00ff`.
 
 <a id="member-2eeef482bd25"></a>
-### DarkOrchid
+### `DarkOrchid`
 
 Kind: `property`
 
@@ -708,7 +708,7 @@ Gets the standard DarkOrchid color.
 `#9932ccff`.
 
 <a id="member-9fbcef37497b"></a>
-### DarkRed
+### `DarkRed`
 
 Kind: `property`
 
@@ -725,7 +725,7 @@ Gets the standard DarkRed color.
 `#8b0000ff`.
 
 <a id="member-dfe9cd48aeb3"></a>
-### DarkSalmon
+### `DarkSalmon`
 
 Kind: `property`
 
@@ -742,7 +742,7 @@ Gets the standard DarkSalmon color.
 `#e9967aff`.
 
 <a id="member-fc97069c8860"></a>
-### DarkSeaGreen
+### `DarkSeaGreen`
 
 Kind: `property`
 
@@ -759,7 +759,7 @@ Gets the standard DarkSeaGreen color.
 `#8fbc8fff`.
 
 <a id="member-a6d5061378c0"></a>
-### DarkSlateBlue
+### `DarkSlateBlue`
 
 Kind: `property`
 
@@ -776,7 +776,7 @@ Gets the standard DarkSlateBlue color.
 `#483d8bff`.
 
 <a id="member-11261c343c3f"></a>
-### DarkSlateGray
+### `DarkSlateGray`
 
 Kind: `property`
 
@@ -793,7 +793,7 @@ Gets the standard DarkSlateGray color.
 `#2f4f4fff`.
 
 <a id="member-5432ae747a62"></a>
-### DarkTurquoise
+### `DarkTurquoise`
 
 Kind: `property`
 
@@ -810,7 +810,7 @@ Gets the standard DarkTurquoise color.
 `#00ced1ff`.
 
 <a id="member-dd6fa0b9b0b5"></a>
-### DarkViolet
+### `DarkViolet`
 
 Kind: `property`
 
@@ -827,7 +827,7 @@ Gets the standard DarkViolet color.
 `#9400d3ff`.
 
 <a id="member-a99780cf7213"></a>
-### DeepPink
+### `DeepPink`
 
 Kind: `property`
 
@@ -844,7 +844,7 @@ Gets the standard DeepPink color.
 `#ff1493ff`.
 
 <a id="member-aacce050d227"></a>
-### DeepSkyBlue
+### `DeepSkyBlue`
 
 Kind: `property`
 
@@ -861,7 +861,7 @@ Gets the standard DeepSkyBlue color.
 `#00bfffff`.
 
 <a id="member-195cea2a766b"></a>
-### DimGray
+### `DimGray`
 
 Kind: `property`
 
@@ -878,7 +878,7 @@ Gets the standard DimGray color.
 `#696969ff`.
 
 <a id="member-bc107e37514a"></a>
-### DodgerBlue
+### `DodgerBlue`
 
 Kind: `property`
 
@@ -895,7 +895,7 @@ Gets the standard DodgerBlue color.
 `#1e90ffff`.
 
 <a id="member-2b9acb0fbe3d"></a>
-### Firebrick
+### `Firebrick`
 
 Kind: `property`
 
@@ -912,7 +912,7 @@ Gets the standard Firebrick color.
 `#b22222ff`.
 
 <a id="member-e6647e51e990"></a>
-### FloralWhite
+### `FloralWhite`
 
 Kind: `property`
 
@@ -929,7 +929,7 @@ Gets the standard FloralWhite color.
 `#fffaf0ff`.
 
 <a id="member-15481542b94b"></a>
-### ForestGreen
+### `ForestGreen`
 
 Kind: `property`
 
@@ -946,7 +946,7 @@ Gets the standard ForestGreen color.
 `#228b22ff`.
 
 <a id="member-79f9e2ff0e85"></a>
-### Fuchsia
+### `Fuchsia`
 
 Kind: `property`
 
@@ -963,7 +963,7 @@ Gets the standard Fuchsia color.
 `#ff00ffff`.
 
 <a id="member-fc30267248e2"></a>
-### Gainsboro
+### `Gainsboro`
 
 Kind: `property`
 
@@ -980,7 +980,7 @@ Gets the standard Gainsboro color.
 `#dcdcdcff`.
 
 <a id="member-fd08c50dfd6f"></a>
-### GhostWhite
+### `GhostWhite`
 
 Kind: `property`
 
@@ -997,7 +997,7 @@ Gets the standard GhostWhite color.
 `#f8f8ffff`.
 
 <a id="member-4a699bc35af9"></a>
-### Gold
+### `Gold`
 
 Kind: `property`
 
@@ -1014,7 +1014,7 @@ Gets the standard Gold color.
 `#ffd700ff`.
 
 <a id="member-52cc8f91122c"></a>
-### Goldenrod
+### `Goldenrod`
 
 Kind: `property`
 
@@ -1031,7 +1031,7 @@ Gets the standard Goldenrod color.
 `#daa520ff`.
 
 <a id="member-27f310e2a44c"></a>
-### Gray
+### `Gray`
 
 Kind: `property`
 
@@ -1048,7 +1048,7 @@ Gets the standard Gray color.
 `#bebebeff`.
 
 <a id="member-fdf37d912aa9"></a>
-### Green
+### `Green`
 
 Kind: `property`
 
@@ -1065,7 +1065,7 @@ Gets the standard Green color.
 `#00ff00ff`.
 
 <a id="member-66fc64aa80f7"></a>
-### GreenYellow
+### `GreenYellow`
 
 Kind: `property`
 
@@ -1082,7 +1082,7 @@ Gets the standard GreenYellow color.
 `#adff2fff`.
 
 <a id="member-e943b78e7434"></a>
-### Honeydew
+### `Honeydew`
 
 Kind: `property`
 
@@ -1099,7 +1099,7 @@ Gets the standard Honeydew color.
 `#f0fff0ff`.
 
 <a id="member-42db8766facb"></a>
-### HotPink
+### `HotPink`
 
 Kind: `property`
 
@@ -1116,7 +1116,7 @@ Gets the standard HotPink color.
 `#ff69b4ff`.
 
 <a id="member-86297b9261fa"></a>
-### IndianRed
+### `IndianRed`
 
 Kind: `property`
 
@@ -1133,7 +1133,7 @@ Gets the standard IndianRed color.
 `#cd5c5cff`.
 
 <a id="member-b9afb3a1b139"></a>
-### Indigo
+### `Indigo`
 
 Kind: `property`
 
@@ -1150,7 +1150,7 @@ Gets the standard Indigo color.
 `#4b0082ff`.
 
 <a id="member-5bbc69d765e7"></a>
-### Ivory
+### `Ivory`
 
 Kind: `property`
 
@@ -1167,7 +1167,7 @@ Gets the standard Ivory color.
 `#fffff0ff`.
 
 <a id="member-7faf43fc0e66"></a>
-### Khaki
+### `Khaki`
 
 Kind: `property`
 
@@ -1184,7 +1184,7 @@ Gets the standard Khaki color.
 `#f0e68cff`.
 
 <a id="member-842559bce8ec"></a>
-### Lavender
+### `Lavender`
 
 Kind: `property`
 
@@ -1201,7 +1201,7 @@ Gets the standard Lavender color.
 `#e6e6faff`.
 
 <a id="member-2be419a09a44"></a>
-### LavenderBlush
+### `LavenderBlush`
 
 Kind: `property`
 
@@ -1218,7 +1218,7 @@ Gets the standard LavenderBlush color.
 `#fff0f5ff`.
 
 <a id="member-27367e512cec"></a>
-### LawnGreen
+### `LawnGreen`
 
 Kind: `property`
 
@@ -1235,7 +1235,7 @@ Gets the standard LawnGreen color.
 `#7cfc00ff`.
 
 <a id="member-89a108214054"></a>
-### LemonChiffon
+### `LemonChiffon`
 
 Kind: `property`
 
@@ -1252,7 +1252,7 @@ Gets the standard LemonChiffon color.
 `#fffacdff`.
 
 <a id="member-91a6d003ff60"></a>
-### LightBlue
+### `LightBlue`
 
 Kind: `property`
 
@@ -1269,7 +1269,7 @@ Gets the standard LightBlue color.
 `#add8e6ff`.
 
 <a id="member-93439cfa2c78"></a>
-### LightCoral
+### `LightCoral`
 
 Kind: `property`
 
@@ -1286,7 +1286,7 @@ Gets the standard LightCoral color.
 `#f08080ff`.
 
 <a id="member-35139f601108"></a>
-### LightCyan
+### `LightCyan`
 
 Kind: `property`
 
@@ -1303,7 +1303,7 @@ Gets the standard LightCyan color.
 `#e0ffffff`.
 
 <a id="member-949582dd50c8"></a>
-### LightGoldenrod
+### `LightGoldenrod`
 
 Kind: `property`
 
@@ -1320,7 +1320,7 @@ Gets the standard LightGoldenrod color.
 `#fafad2ff`.
 
 <a id="member-e3a00404b3d3"></a>
-### LightGray
+### `LightGray`
 
 Kind: `property`
 
@@ -1337,7 +1337,7 @@ Gets the standard LightGray color.
 `#d3d3d3ff`.
 
 <a id="member-e72d10a135a4"></a>
-### LightGreen
+### `LightGreen`
 
 Kind: `property`
 
@@ -1354,7 +1354,7 @@ Gets the standard LightGreen color.
 `#90ee90ff`.
 
 <a id="member-479e4502ae92"></a>
-### LightPink
+### `LightPink`
 
 Kind: `property`
 
@@ -1371,7 +1371,7 @@ Gets the standard LightPink color.
 `#ffb6c1ff`.
 
 <a id="member-2275d6a66085"></a>
-### LightSalmon
+### `LightSalmon`
 
 Kind: `property`
 
@@ -1388,7 +1388,7 @@ Gets the standard LightSalmon color.
 `#ffa07aff`.
 
 <a id="member-318282defbc3"></a>
-### LightSeaGreen
+### `LightSeaGreen`
 
 Kind: `property`
 
@@ -1405,7 +1405,7 @@ Gets the standard LightSeaGreen color.
 `#20b2aaff`.
 
 <a id="member-717371e23143"></a>
-### LightSkyBlue
+### `LightSkyBlue`
 
 Kind: `property`
 
@@ -1422,7 +1422,7 @@ Gets the standard LightSkyBlue color.
 `#87cefaff`.
 
 <a id="member-cfdf2fa5ab91"></a>
-### LightSlateGray
+### `LightSlateGray`
 
 Kind: `property`
 
@@ -1439,7 +1439,7 @@ Gets the standard LightSlateGray color.
 `#778899ff`.
 
 <a id="member-538d36d4f101"></a>
-### LightSteelBlue
+### `LightSteelBlue`
 
 Kind: `property`
 
@@ -1456,7 +1456,7 @@ Gets the standard LightSteelBlue color.
 `#b0c4deff`.
 
 <a id="member-47f9287ee403"></a>
-### LightYellow
+### `LightYellow`
 
 Kind: `property`
 
@@ -1473,7 +1473,7 @@ Gets the standard LightYellow color.
 `#ffffe0ff`.
 
 <a id="member-e117eff12c19"></a>
-### Lime
+### `Lime`
 
 Kind: `property`
 
@@ -1490,7 +1490,7 @@ Gets the standard Lime color.
 `#00ff00ff`.
 
 <a id="member-3c265a9bc773"></a>
-### LimeGreen
+### `LimeGreen`
 
 Kind: `property`
 
@@ -1507,7 +1507,7 @@ Gets the standard LimeGreen color.
 `#32cd32ff`.
 
 <a id="member-89945927c656"></a>
-### Linen
+### `Linen`
 
 Kind: `property`
 
@@ -1524,7 +1524,7 @@ Gets the standard Linen color.
 `#faf0e6ff`.
 
 <a id="member-9dd8b4fa485e"></a>
-### Magenta
+### `Magenta`
 
 Kind: `property`
 
@@ -1541,7 +1541,7 @@ Gets the standard Magenta color.
 `#ff00ffff`.
 
 <a id="member-59cdf2f9e4cb"></a>
-### Maroon
+### `Maroon`
 
 Kind: `property`
 
@@ -1558,7 +1558,7 @@ Gets the standard Maroon color.
 `#b03060ff`.
 
 <a id="member-3db6beef4075"></a>
-### MediumAquamarine
+### `MediumAquamarine`
 
 Kind: `property`
 
@@ -1575,7 +1575,7 @@ Gets the standard MediumAquamarine color.
 `#66cdaaff`.
 
 <a id="member-d0fb18d3b0f4"></a>
-### MediumBlue
+### `MediumBlue`
 
 Kind: `property`
 
@@ -1592,7 +1592,7 @@ Gets the standard MediumBlue color.
 `#0000cdff`.
 
 <a id="member-5d8ee16113d1"></a>
-### MediumOrchid
+### `MediumOrchid`
 
 Kind: `property`
 
@@ -1609,7 +1609,7 @@ Gets the standard MediumOrchid color.
 `#ba55d3ff`.
 
 <a id="member-456ccccf45e0"></a>
-### MediumPurple
+### `MediumPurple`
 
 Kind: `property`
 
@@ -1626,7 +1626,7 @@ Gets the standard MediumPurple color.
 `#9370dbff`.
 
 <a id="member-5d3e5df283b7"></a>
-### MediumSeaGreen
+### `MediumSeaGreen`
 
 Kind: `property`
 
@@ -1643,7 +1643,7 @@ Gets the standard MediumSeaGreen color.
 `#3cb371ff`.
 
 <a id="member-d288dc32d26d"></a>
-### MediumSlateBlue
+### `MediumSlateBlue`
 
 Kind: `property`
 
@@ -1660,7 +1660,7 @@ Gets the standard MediumSlateBlue color.
 `#7b68eeff`.
 
 <a id="member-fb5f896fff6d"></a>
-### MediumSpringGreen
+### `MediumSpringGreen`
 
 Kind: `property`
 
@@ -1677,7 +1677,7 @@ Gets the standard MediumSpringGreen color.
 `#00fa9aff`.
 
 <a id="member-cd50d8ea0931"></a>
-### MediumTurquoise
+### `MediumTurquoise`
 
 Kind: `property`
 
@@ -1694,7 +1694,7 @@ Gets the standard MediumTurquoise color.
 `#48d1ccff`.
 
 <a id="member-a05c314e3817"></a>
-### MediumVioletRed
+### `MediumVioletRed`
 
 Kind: `property`
 
@@ -1711,7 +1711,7 @@ Gets the standard MediumVioletRed color.
 `#c71585ff`.
 
 <a id="member-6d0f113bfbb9"></a>
-### MidnightBlue
+### `MidnightBlue`
 
 Kind: `property`
 
@@ -1728,7 +1728,7 @@ Gets the standard MidnightBlue color.
 `#191970ff`.
 
 <a id="member-89013ab339e7"></a>
-### MintCream
+### `MintCream`
 
 Kind: `property`
 
@@ -1745,7 +1745,7 @@ Gets the standard MintCream color.
 `#f5fffaff`.
 
 <a id="member-04e4b48cc6e8"></a>
-### MistyRose
+### `MistyRose`
 
 Kind: `property`
 
@@ -1762,7 +1762,7 @@ Gets the standard MistyRose color.
 `#ffe4e1ff`.
 
 <a id="member-138999bb244c"></a>
-### Moccasin
+### `Moccasin`
 
 Kind: `property`
 
@@ -1779,7 +1779,7 @@ Gets the standard Moccasin color.
 `#ffe4b5ff`.
 
 <a id="member-6716f1ab4170"></a>
-### NavajoWhite
+### `NavajoWhite`
 
 Kind: `property`
 
@@ -1796,7 +1796,7 @@ Gets the standard NavajoWhite color.
 `#ffdeadff`.
 
 <a id="member-bd5bfba64010"></a>
-### NavyBlue
+### `NavyBlue`
 
 Kind: `property`
 
@@ -1813,7 +1813,7 @@ Gets the standard NavyBlue color.
 `#000080ff`.
 
 <a id="member-3d87eefa0b60"></a>
-### OldLace
+### `OldLace`
 
 Kind: `property`
 
@@ -1830,7 +1830,7 @@ Gets the standard OldLace color.
 `#fdf5e6ff`.
 
 <a id="member-ce6108491ee6"></a>
-### Olive
+### `Olive`
 
 Kind: `property`
 
@@ -1847,7 +1847,7 @@ Gets the standard Olive color.
 `#808000ff`.
 
 <a id="member-34b4bc9f6c7e"></a>
-### OliveDrab
+### `OliveDrab`
 
 Kind: `property`
 
@@ -1864,7 +1864,7 @@ Gets the standard OliveDrab color.
 `#6b8e23ff`.
 
 <a id="member-4f5fde0dd071"></a>
-### Orange
+### `Orange`
 
 Kind: `property`
 
@@ -1881,7 +1881,7 @@ Gets the standard Orange color.
 `#ffa500ff`.
 
 <a id="member-66b0d3fefaa3"></a>
-### OrangeRed
+### `OrangeRed`
 
 Kind: `property`
 
@@ -1898,7 +1898,7 @@ Gets the standard OrangeRed color.
 `#ff4500ff`.
 
 <a id="member-14c55986ddf0"></a>
-### Orchid
+### `Orchid`
 
 Kind: `property`
 
@@ -1915,7 +1915,7 @@ Gets the standard Orchid color.
 `#da70d6ff`.
 
 <a id="member-38e9c1e2a8e2"></a>
-### PaleGoldenrod
+### `PaleGoldenrod`
 
 Kind: `property`
 
@@ -1932,7 +1932,7 @@ Gets the standard PaleGoldenrod color.
 `#eee8aaff`.
 
 <a id="member-3280aecded7a"></a>
-### PaleGreen
+### `PaleGreen`
 
 Kind: `property`
 
@@ -1949,7 +1949,7 @@ Gets the standard PaleGreen color.
 `#98fb98ff`.
 
 <a id="member-fd85a5d745b1"></a>
-### PaleTurquoise
+### `PaleTurquoise`
 
 Kind: `property`
 
@@ -1966,7 +1966,7 @@ Gets the standard PaleTurquoise color.
 `#afeeeeff`.
 
 <a id="member-b72f7797c0d0"></a>
-### PaleVioletRed
+### `PaleVioletRed`
 
 Kind: `property`
 
@@ -1983,7 +1983,7 @@ Gets the standard PaleVioletRed color.
 `#db7093ff`.
 
 <a id="member-f32340894403"></a>
-### PapayaWhip
+### `PapayaWhip`
 
 Kind: `property`
 
@@ -2000,7 +2000,7 @@ Gets the standard PapayaWhip color.
 `#ffefd5ff`.
 
 <a id="member-7c573a89e2b8"></a>
-### PeachPuff
+### `PeachPuff`
 
 Kind: `property`
 
@@ -2017,7 +2017,7 @@ Gets the standard PeachPuff color.
 `#ffdab9ff`.
 
 <a id="member-823c7477fe42"></a>
-### Peru
+### `Peru`
 
 Kind: `property`
 
@@ -2034,7 +2034,7 @@ Gets the standard Peru color.
 `#cd853fff`.
 
 <a id="member-c0c0460be9fe"></a>
-### Pink
+### `Pink`
 
 Kind: `property`
 
@@ -2051,7 +2051,7 @@ Gets the standard Pink color.
 `#ffc0cbff`.
 
 <a id="member-5616bd704fc8"></a>
-### Plum
+### `Plum`
 
 Kind: `property`
 
@@ -2068,7 +2068,7 @@ Gets the standard Plum color.
 `#dda0ddff`.
 
 <a id="member-b159ae5e4aca"></a>
-### PowderBlue
+### `PowderBlue`
 
 Kind: `property`
 
@@ -2085,7 +2085,7 @@ Gets the standard PowderBlue color.
 `#b0e0e6ff`.
 
 <a id="member-973006283078"></a>
-### Purple
+### `Purple`
 
 Kind: `property`
 
@@ -2102,7 +2102,7 @@ Gets the standard Purple color.
 `#a020f0ff`.
 
 <a id="member-02be65d0c28d"></a>
-### RebeccaPurple
+### `RebeccaPurple`
 
 Kind: `property`
 
@@ -2119,7 +2119,7 @@ Gets the standard RebeccaPurple color.
 `#663399ff`.
 
 <a id="member-f305710423ca"></a>
-### Red
+### `Red`
 
 Kind: `property`
 
@@ -2136,7 +2136,7 @@ Gets the standard Red color.
 `#ff0000ff`.
 
 <a id="member-f1fcc110de47"></a>
-### RosyBrown
+### `RosyBrown`
 
 Kind: `property`
 
@@ -2153,7 +2153,7 @@ Gets the standard RosyBrown color.
 `#bc8f8fff`.
 
 <a id="member-259b9a5e94a6"></a>
-### RoyalBlue
+### `RoyalBlue`
 
 Kind: `property`
 
@@ -2170,7 +2170,7 @@ Gets the standard RoyalBlue color.
 `#4169e1ff`.
 
 <a id="member-aa55e2a5d181"></a>
-### SaddleBrown
+### `SaddleBrown`
 
 Kind: `property`
 
@@ -2187,7 +2187,7 @@ Gets the standard SaddleBrown color.
 `#8b4513ff`.
 
 <a id="member-74086bbcfbf4"></a>
-### Salmon
+### `Salmon`
 
 Kind: `property`
 
@@ -2204,7 +2204,7 @@ Gets the standard Salmon color.
 `#fa8072ff`.
 
 <a id="member-d7dcf89ce0fe"></a>
-### SandyBrown
+### `SandyBrown`
 
 Kind: `property`
 
@@ -2221,7 +2221,7 @@ Gets the standard SandyBrown color.
 `#f4a460ff`.
 
 <a id="member-bc92e8541da1"></a>
-### SeaGreen
+### `SeaGreen`
 
 Kind: `property`
 
@@ -2238,7 +2238,7 @@ Gets the standard SeaGreen color.
 `#2e8b57ff`.
 
 <a id="member-888c4f125c12"></a>
-### Seashell
+### `Seashell`
 
 Kind: `property`
 
@@ -2255,7 +2255,7 @@ Gets the standard Seashell color.
 `#fff5eeff`.
 
 <a id="member-de18baa73430"></a>
-### Sienna
+### `Sienna`
 
 Kind: `property`
 
@@ -2272,7 +2272,7 @@ Gets the standard Sienna color.
 `#a0522dff`.
 
 <a id="member-16fa6f273304"></a>
-### Silver
+### `Silver`
 
 Kind: `property`
 
@@ -2289,7 +2289,7 @@ Gets the standard Silver color.
 `#c0c0c0ff`.
 
 <a id="member-3bb647f363e7"></a>
-### SkyBlue
+### `SkyBlue`
 
 Kind: `property`
 
@@ -2306,7 +2306,7 @@ Gets the standard SkyBlue color.
 `#87ceebff`.
 
 <a id="member-8b156b0446f9"></a>
-### SlateBlue
+### `SlateBlue`
 
 Kind: `property`
 
@@ -2323,7 +2323,7 @@ Gets the standard SlateBlue color.
 `#6a5acdff`.
 
 <a id="member-dcda28e82b46"></a>
-### SlateGray
+### `SlateGray`
 
 Kind: `property`
 
@@ -2340,7 +2340,7 @@ Gets the standard SlateGray color.
 `#708090ff`.
 
 <a id="member-5058a611456f"></a>
-### Snow
+### `Snow`
 
 Kind: `property`
 
@@ -2357,7 +2357,7 @@ Gets the standard Snow color.
 `#fffafaff`.
 
 <a id="member-a2a44fb67ade"></a>
-### SpringGreen
+### `SpringGreen`
 
 Kind: `property`
 
@@ -2374,7 +2374,7 @@ Gets the standard SpringGreen color.
 `#00ff7fff`.
 
 <a id="member-f52cd4c137f6"></a>
-### SteelBlue
+### `SteelBlue`
 
 Kind: `property`
 
@@ -2391,7 +2391,7 @@ Gets the standard SteelBlue color.
 `#4682b4ff`.
 
 <a id="member-0a394de7a917"></a>
-### Tan
+### `Tan`
 
 Kind: `property`
 
@@ -2408,7 +2408,7 @@ Gets the standard Tan color.
 `#d2b48cff`.
 
 <a id="member-f8f395085503"></a>
-### Teal
+### `Teal`
 
 Kind: `property`
 
@@ -2425,7 +2425,7 @@ Gets the standard Teal color.
 `#008080ff`.
 
 <a id="member-313a7a7e26fc"></a>
-### Thistle
+### `Thistle`
 
 Kind: `property`
 
@@ -2442,7 +2442,7 @@ Gets the standard Thistle color.
 `#d8bfd8ff`.
 
 <a id="member-a93140d2347d"></a>
-### Tomato
+### `Tomato`
 
 Kind: `property`
 
@@ -2459,7 +2459,7 @@ Gets the standard Tomato color.
 `#ff6347ff`.
 
 <a id="member-185e475d8ee8"></a>
-### Transparent
+### `Transparent`
 
 Kind: `property`
 
@@ -2476,7 +2476,7 @@ Gets the standard Transparent color.
 `#ffffff00`.
 
 <a id="member-21d6be2f56a3"></a>
-### Turquoise
+### `Turquoise`
 
 Kind: `property`
 
@@ -2493,7 +2493,7 @@ Gets the standard Turquoise color.
 `#40e0d0ff`.
 
 <a id="member-cebcfe8a0352"></a>
-### Violet
+### `Violet`
 
 Kind: `property`
 
@@ -2510,7 +2510,7 @@ Gets the standard Violet color.
 `#ee82eeff`.
 
 <a id="member-2d7314400c66"></a>
-### WebGray
+### `WebGray`
 
 Kind: `property`
 
@@ -2527,7 +2527,7 @@ Gets the standard WebGray color.
 `#808080ff`.
 
 <a id="member-3a50cfac796d"></a>
-### WebGreen
+### `WebGreen`
 
 Kind: `property`
 
@@ -2544,7 +2544,7 @@ Gets the standard WebGreen color.
 `#008000ff`.
 
 <a id="member-678e396f1a3f"></a>
-### WebMaroon
+### `WebMaroon`
 
 Kind: `property`
 
@@ -2561,7 +2561,7 @@ Gets the standard WebMaroon color.
 `#800000ff`.
 
 <a id="member-8c902e052c24"></a>
-### WebPurple
+### `WebPurple`
 
 Kind: `property`
 
@@ -2578,7 +2578,7 @@ Gets the standard WebPurple color.
 `#800080ff`.
 
 <a id="member-e53ab65454c0"></a>
-### Wheat
+### `Wheat`
 
 Kind: `property`
 
@@ -2595,7 +2595,7 @@ Gets the standard Wheat color.
 `#f5deb3ff`.
 
 <a id="member-740511dab112"></a>
-### White
+### `White`
 
 Kind: `property`
 
@@ -2612,7 +2612,7 @@ Gets the standard White color.
 `#ffffffff`.
 
 <a id="member-53b2079255a5"></a>
-### WhiteSmoke
+### `WhiteSmoke`
 
 Kind: `property`
 
@@ -2629,7 +2629,7 @@ Gets the standard WhiteSmoke color.
 `#f5f5f5ff`.
 
 <a id="member-0dd9b3436639"></a>
-### Yellow
+### `Yellow`
 
 Kind: `property`
 
@@ -2646,7 +2646,7 @@ Gets the standard Yellow color.
 `#ffff00ff`.
 
 <a id="member-5c5c0a5fb5e0"></a>
-### YellowGreen
+### `YellowGreen`
 
 Kind: `property`
 

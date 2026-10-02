@@ -65,7 +65,7 @@ The rectangle is defined by a position and size and is commonly used for fast ov
 ## Member Details
 
 <a id="member-29a7dc32016b"></a>
-### .ctor
+### `Rect2(Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `constructor`
 
@@ -83,7 +83,7 @@ Initializes a rectangle from a position and size.
 - `size`: The width and height.
 
 <a id="member-a786dd2478c4"></a>
-### .ctor
+### `Rect2(Electron2D.Vector2, System.Single, System.Single)`
 
 Kind: `constructor`
 
@@ -102,7 +102,7 @@ Initializes a rectangle from a position, width, and height.
 - `height`: The height.
 
 <a id="member-79a744d629ae"></a>
-### .ctor
+### `Rect2(System.Single, System.Single, Electron2D.Vector2)`
 
 Kind: `constructor`
 
@@ -121,7 +121,7 @@ Initializes a rectangle from position coordinates and a size.
 - `size`: The width and height.
 
 <a id="member-1defe6ce52fe"></a>
-### .ctor
+### `Rect2(System.Single, System.Single, System.Single, System.Single)`
 
 Kind: `constructor`
 
@@ -141,7 +141,7 @@ Initializes a rectangle from position coordinates, width, and height.
 - `height`: The height.
 
 <a id="member-71af36463ea8"></a>
-### Abs
+### `Abs()`
 
 Kind: `method`
 
@@ -162,7 +162,7 @@ The position adds the negative part of each size component before the size is ma
 The normalized rectangle.
 
 <a id="member-bfe177312a40"></a>
-### Encloses
+### `Encloses(Electron2D.Rect2)`
 
 Kind: `method`
 
@@ -180,14 +180,14 @@ Negative size components are unsupported; normalize either rectangle with Electr
 
 #### Returns
 
-when both edges of other lie within or on this rectangle.
+true when both edges of other lie within or on this rectangle.
 
 #### Parameters
 
 - `other`: The candidate enclosed rectangle.
 
 <a id="member-745981df64a5"></a>
-### Equals
+### `Equals(Electron2D.Rect2)`
 
 Kind: `method`
 
@@ -201,14 +201,14 @@ Tests position and size for exact component equality.
 
 #### Returns
 
-when all four components are exactly equal.
+true when all four components are exactly equal.
 
 #### Parameters
 
 - `other`: The other rectangle.
 
 <a id="member-a9c28c6cbb37"></a>
-### Equals
+### `Equals(System.Object)`
 
 Kind: `method`
 
@@ -222,14 +222,14 @@ Tests whether another object is an exactly equal rectangle.
 
 #### Returns
 
-when obj is a rectangle with exactly equal components.
+true when obj is a rectangle with exactly equal components.
 
 #### Parameters
 
 - `obj`: The object to compare.
 
 <a id="member-4ee12845af33"></a>
-### Expand
+### `Expand(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -254,7 +254,7 @@ The expanded rectangle.
 - `point`: The point to include.
 
 <a id="member-07c0559bc0a7"></a>
-### GetCenter
+### `GetCenter()`
 
 Kind: `method`
 
@@ -271,7 +271,7 @@ Gets the center point.
 `Position + Size / 2`.
 
 <a id="member-18f179c7323f"></a>
-### GetHashCode
+### `GetHashCode()`
 
 Kind: `method`
 
@@ -288,7 +288,7 @@ Returns a hash code based on position and size.
 The component hash code.
 
 <a id="member-8ec6d94e381a"></a>
-### GetSupport
+### `GetSupport(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -313,7 +313,7 @@ The selected vertex. A zero direction component selects the position edge for th
 - `direction`: The support direction.
 
 <a id="member-e402d186a688"></a>
-### Grow
+### `Grow(System.Single)`
 
 Kind: `method`
 
@@ -338,7 +338,7 @@ The grown or shrunk rectangle.
 - `amount`: The amount added outward on each side; negative values shrink the rectangle.
 
 <a id="member-21b5d397e1d5"></a>
-### GrowIndividual
+### `GrowIndividual(System.Single, System.Single, System.Single, System.Single)`
 
 Kind: `method`
 
@@ -366,7 +366,7 @@ The grown or shrunk rectangle.
 - `bottom`: The amount added outward on the bottom.
 
 <a id="member-380aa3489216"></a>
-### GrowSide
+### `GrowSide(Electron2D.Side, System.Single)`
 
 Kind: `method`
 
@@ -388,7 +388,7 @@ The grown or shrunk rectangle. An undefined side leaves the rectangle unchanged.
 - `amount`: The amount added outward; a negative value shrinks that side.
 
 <a id="member-2c40b5814ede"></a>
-### HasArea
+### `HasArea()`
 
 Kind: `method`
 
@@ -402,10 +402,10 @@ Tests whether both size components are strictly positive.
 
 #### Returns
 
-when width and height are greater than zero.
+true when width and height are greater than zero.
 
 <a id="member-a4af9333b652"></a>
-### HasPoint
+### `HasPoint(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -423,14 +423,14 @@ Negative size components are unsupported; normalize with Electron2D.Rect2.Abs fi
 
 #### Returns
 
-when the point is on or after the left/top edges and strictly before the right/bottom edges.
+true when the point is on or after the left/top edges and strictly before the right/bottom edges.
 
 #### Parameters
 
 - `point`: The point to test.
 
 <a id="member-0e07067d96c1"></a>
-### Intersection
+### `Intersection(Electron2D.Rect2)`
 
 Kind: `method`
 
@@ -444,18 +444,18 @@ Returns the intersection with another rectangle.
 
 #### Remarks
 
-Touching outer borders alone return . A zero-size rectangle strictly inside another rectangle is considered intersecting and produces a zero-size result at its own position. Negative size components are unsupported.
+Touching outer borders alone return default. A zero-size rectangle strictly inside another rectangle is considered intersecting and produces a zero-size result at its own position. Negative size components are unsupported.
 
 #### Returns
 
-The intersection, or when the rectangles do not intersect.
+The intersection, or default when the rectangles do not intersect.
 
 #### Parameters
 
 - `other`: The other rectangle.
 
 <a id="member-5af686a4a226"></a>
-### Intersects
+### `Intersects(Electron2D.Rect2, System.Boolean)`
 
 Kind: `method`
 
@@ -473,7 +473,7 @@ Negative size components are unsupported; normalize either rectangle with Electr
 
 #### Returns
 
-when the rectangles overlap under the selected border rule.
+true when the rectangles overlap under the selected border rule.
 
 #### Parameters
 
@@ -481,7 +481,7 @@ when the rectangles overlap under the selected border rule.
 - `includeBorders`: Whether touching borders count as an intersection.
 
 <a id="member-3a31f9b72de7"></a>
-### IsEqualApprox
+### `IsEqualApprox(Electron2D.Rect2)`
 
 Kind: `method`
 
@@ -495,14 +495,14 @@ Tests position and size for scale-aware approximate equality.
 
 #### Returns
 
-when every component is approximately equal.
+true when every component is approximately equal.
 
 #### Parameters
 
 - `other`: The other rectangle.
 
 <a id="member-234b7b287bbc"></a>
-### IsFinite
+### `IsFinite()`
 
 Kind: `method`
 
@@ -516,10 +516,10 @@ Tests whether all position and size components are finite.
 
 #### Returns
 
-when no component is NaN or infinity.
+true when no component is NaN or infinity.
 
 <a id="member-36d0c47a4793"></a>
-### Merge
+### `Merge(Electron2D.Rect2)`
 
 Kind: `method`
 
@@ -544,7 +544,7 @@ The merged rectangle.
 - `other`: The other rectangle.
 
 <a id="member-9b7be107c141"></a>
-### ToString
+### `ToString()`
 
 Kind: `method`
 
@@ -561,7 +561,7 @@ Formats position and size using invariant culture.
 A string containing the position followed by the size.
 
 <a id="member-2477c452c78e"></a>
-### ToString
+### `ToString(System.String)`
 
 Kind: `method`
 
@@ -579,14 +579,14 @@ A string containing the position followed by the size.
 
 #### Parameters
 
-- `format`: A standard or custom numeric format, or for the default format.
+- `format`: A standard or custom numeric format, or null for the default format.
 
 #### Exceptions
 
 - `T:System.FormatException`: format is invalid.
 
 <a id="member-2965e2399e55"></a>
-### op_Equality
+### `op_Equality(Electron2D.Rect2, Electron2D.Rect2)`
 
 Kind: `operator`
 
@@ -600,7 +600,7 @@ Tests both position and size for exact component equality.
 
 #### Returns
 
-when all four components are exactly equal.
+true when all four components are exactly equal.
 
 #### Parameters
 
@@ -608,7 +608,7 @@ when all four components are exactly equal.
 - `right`: The second rectangle.
 
 <a id="member-5972a0220749"></a>
-### op_Inequality
+### `op_Inequality(Electron2D.Rect2, Electron2D.Rect2)`
 
 Kind: `operator`
 
@@ -622,7 +622,7 @@ Tests whether either position or size differs under exact component equality.
 
 #### Returns
 
-when at least one component differs.
+true when at least one component differs.
 
 #### Parameters
 
@@ -630,7 +630,7 @@ when at least one component differs.
 - `right`: The second rectangle.
 
 <a id="member-8c85e6a4d9b1"></a>
-### Area
+### `Area`
 
 Kind: `property`
 
@@ -651,7 +651,7 @@ A positive product does not replace Electron2D.Rect2.HasArea because two negativ
 `Size.X * Size.Y`.
 
 <a id="member-db0d68d1f2fb"></a>
-### End
+### `End`
 
 Kind: `property`
 
@@ -672,7 +672,7 @@ Assignment changes Electron2D.Rect2.Size while preserving Electron2D.Rect2.Posit
 Electron2D.Rect2.Position plus Electron2D.Rect2.Size.
 
 <a id="member-78e0b3e10756"></a>
-### Position
+### `Position`
 
 Kind: `property`
 
@@ -689,7 +689,7 @@ Gets or sets the beginning corner, usually the top-left point.
 The rectangle origin. It is normally componentwise less than or equal to Electron2D.Rect2.End.
 
 <a id="member-1551134be65a"></a>
-### Size
+### `Size`
 
 Kind: `property`
 

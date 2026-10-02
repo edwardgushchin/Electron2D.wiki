@@ -42,7 +42,7 @@ The tweener completes without writing when its target has been disposed. Continu
 ## Member Details
 
 <a id="member-754339b86bef"></a>
-### AsRelative
+### `AsRelative()`
 
 Kind: `method`
 
@@ -64,12 +64,12 @@ This tweener.
 
 #### Exceptions
 
-- `T:System.NotSupportedException`: has no built-in addition contract.
+- `T:System.NotSupportedException`: TValue has no built-in addition contract.
 - `T:System.InvalidOperationException`: The call is off the owner thread.
 - `T:System.ObjectDisposedException`: The tweener is disposing or disposed.
 
 <a id="member-cbe4dd883206"></a>
-### From
+### `From(TValue)`
 
 Kind: `method`
 
@@ -78,7 +78,7 @@ public Electron2D.PropertyTweener<TValue> From(TValue value)
 ```
 
 <a id="member-773024970f71"></a>
-### FromCurrent
+### `FromCurrent()`
 
 Kind: `method`
 
@@ -104,7 +104,7 @@ This tweener.
 - `T:System.ObjectDisposedException`: The tweener is disposing or disposed.
 
 <a id="member-22f6b3acc832"></a>
-### SetCustomInterpolator
+### `SetCustomInterpolator(System.Func<System.Double, System.Double>)`
 
 Kind: `method`
 
@@ -130,12 +130,12 @@ This tweener.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: interpolator is .
+- `T:System.ArgumentNullException`: interpolator is null.
 - `T:System.InvalidOperationException`: The call is off the owner thread.
 - `T:System.ObjectDisposedException`: The tweener is disposing or disposed.
 
 <a id="member-64db001a73a2"></a>
-### SetDelay
+### `SetDelay(System.Double)`
 
 Kind: `method`
 
@@ -162,7 +162,7 @@ This tweener.
 - `T:System.ObjectDisposedException`: The tweener is disposing or disposed.
 
 <a id="member-4bb2febde823"></a>
-### SetEase
+### `SetEase(Electron2D.Tween.EaseType)`
 
 Kind: `method`
 
@@ -189,7 +189,7 @@ This tweener.
 - `T:System.ObjectDisposedException`: The tweener is disposing or disposed.
 
 <a id="member-c1fa80522c6a"></a>
-### SetTrans
+### `SetTrans(Electron2D.Tween.TransitionType)`
 
 Kind: `method`
 

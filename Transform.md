@@ -83,7 +83,7 @@ Electron2D.Transform.X and Electron2D.Transform.Y form the two-by-two basis; Ele
 ## Member Details
 
 <a id="member-11433749c13c"></a>
-### .ctor
+### `Transform(Electron2D.Vector2, Electron2D.Vector2, Electron2D.Vector2)`
 
 Kind: `constructor`
 
@@ -102,7 +102,7 @@ Initializes a transform from its three matrix columns.
 - `origin`: The translation offset.
 
 <a id="member-ec1b67467251"></a>
-### .ctor
+### `Transform(System.Single, Electron2D.Vector2)`
 
 Kind: `constructor`
 
@@ -120,7 +120,7 @@ Initializes a rotation and translation transform.
 - `origin`: The translation offset.
 
 <a id="member-d650b51d4515"></a>
-### .ctor
+### `Transform(System.Single, Electron2D.Vector2, System.Single, Electron2D.Vector2)`
 
 Kind: `constructor`
 
@@ -140,7 +140,7 @@ Initializes a transform from rotation, scale, skew, and translation.
 - `origin`: The translation offset.
 
 <a id="member-2777331ac283"></a>
-### .ctor
+### `Transform(System.Single, System.Single, System.Single, System.Single, System.Single, System.Single)`
 
 Kind: `constructor`
 
@@ -162,7 +162,7 @@ Initializes a transform from six column-major components.
 - `oy`: The Y component of Electron2D.Transform.Origin.
 
 <a id="member-d06359c045f9"></a>
-### Origin
+### `Origin`
 
 Kind: `field`
 
@@ -175,7 +175,7 @@ public Electron2D.Vector2 Origin
 Gets or sets the translation offset, which is matrix column two.
 
 <a id="member-10ac193e9d89"></a>
-### X
+### `X`
 
 Kind: `field`
 
@@ -192,7 +192,7 @@ Gets or sets the basis X axis, which is matrix column zero.
 Its length contributes the horizontal scale and its direction defines the transform rotation.
 
 <a id="member-c39ae098cdf7"></a>
-### Y
+### `Y`
 
 Kind: `field`
 
@@ -209,7 +209,7 @@ Gets or sets the basis Y axis, which is matrix column one.
 Its length contributes the vertical scale and its direction relative to Electron2D.Transform.X defines skew.
 
 <a id="member-82bce257aa85"></a>
-### Item
+### `Item(System.Int32)`
 
 Kind: `indexer`
 
@@ -234,7 +234,7 @@ The selected column.
 - `T:System.ArgumentOutOfRangeException`: column is outside zero through two.
 
 <a id="member-b5c9d461c918"></a>
-### Item
+### `Item(System.Int32, System.Int32)`
 
 Kind: `indexer`
 
@@ -260,7 +260,7 @@ The selected floating-point component.
 - `T:System.ArgumentOutOfRangeException`: column is outside zero through two, or row is outside zero through one.
 
 <a id="member-c1f4fbb6afcc"></a>
-### AffineInverse
+### `AffineInverse()`
 
 Kind: `method`
 
@@ -281,7 +281,7 @@ A transform that composes with this transform to produce the identity, within fl
 - `T:System.InvalidOperationException`: The basis determinant is exactly zero.
 
 <a id="member-8ec11d9db942"></a>
-### BasisXform
+### `BasisXform(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -302,7 +302,7 @@ The vector multiplied by the two-by-two basis.
 - `vector`: The vector to transform.
 
 <a id="member-9e23afcefb7a"></a>
-### BasisXformInv
+### `BasisXformInv(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -327,7 +327,7 @@ The vector multiplied by the transposed basis.
 - `vector`: The vector to transform.
 
 <a id="member-5376fc735acb"></a>
-### Determinant
+### `Determinant()`
 
 Kind: `method`
 
@@ -344,7 +344,7 @@ Returns the determinant of the two-by-two basis.
 Zero for a singular basis, a negative value for a reflected basis, or a positive value otherwise.
 
 <a id="member-3d8d092c4604"></a>
-### Equals
+### `Equals(Electron2D.Transform)`
 
 Kind: `method`
 
@@ -358,14 +358,14 @@ Tests all matrix components for exact equality.
 
 #### Returns
 
-when every corresponding component is exactly equal.
+true when every corresponding component is exactly equal.
 
 #### Parameters
 
 - `other`: The transform to compare.
 
 <a id="member-5991a0cd424a"></a>
-### Equals
+### `Equals(System.Object)`
 
 Kind: `method`
 
@@ -379,14 +379,14 @@ Tests whether another object is an exactly equal transform.
 
 #### Returns
 
-when obj is a transform with equal components.
+true when obj is a transform with equal components.
 
 #### Parameters
 
 - `obj`: The object to compare.
 
 <a id="member-e969ba268db1"></a>
-### GetHashCode
+### `GetHashCode()`
 
 Kind: `method`
 
@@ -403,7 +403,7 @@ Returns a hash code based on all three columns.
 The component hash code.
 
 <a id="member-3f15b604a6ec"></a>
-### InterpolateWith
+### `InterpolateWith(Electron2D.Transform, System.Single)`
 
 Kind: `method`
 
@@ -425,7 +425,7 @@ A transform built from shortest-path angle interpolation, linear scale, skew, an
 - `weight`: The interpolation weight; values outside zero through one extrapolate.
 
 <a id="member-0cde5fdc1ced"></a>
-### Inverse
+### `Inverse()`
 
 Kind: `method`
 
@@ -446,7 +446,7 @@ This method assumes rotation or reflection without scale or skew and does not va
 The transposed basis and corresponding inverse translation.
 
 <a id="member-40cd0bc08113"></a>
-### IsConformal
+### `IsConformal()`
 
 Kind: `method`
 
@@ -460,10 +460,10 @@ Tests whether the basis preserves angles up to uniform scale and optional reflec
 
 #### Returns
 
-for approximately orthogonal axes of approximately equal length.
+true for approximately orthogonal axes of approximately equal length.
 
 <a id="member-dc318974c55c"></a>
-### IsEqualApprox
+### `IsEqualApprox(Electron2D.Transform)`
 
 Kind: `method`
 
@@ -477,14 +477,14 @@ Tests all three columns for scale-aware approximate equality.
 
 #### Returns
 
-when every corresponding component is approximately equal.
+true when every corresponding component is approximately equal.
 
 #### Parameters
 
 - `other`: The transform to compare.
 
 <a id="member-4ad176b26904"></a>
-### IsFinite
+### `IsFinite()`
 
 Kind: `method`
 
@@ -498,10 +498,10 @@ Tests whether every matrix component is finite.
 
 #### Returns
 
-when no component is NaN or infinity.
+true when no component is NaN or infinity.
 
 <a id="member-ece0332eda9b"></a>
-### LookingAt
+### `LookingAt(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -530,7 +530,7 @@ A transform with the same origin and adjusted rotation; scale and skew are remov
 - `T:System.InvalidOperationException`: The basis determinant is exactly zero.
 
 <a id="member-02563942d735"></a>
-### Orthonormalized
+### `Orthonormalized()`
 
 Kind: `method`
 
@@ -551,7 +551,7 @@ A zero or linearly dependent axis normalizes to zero instead of producing non-fi
 A copy with unit perpendicular axes and the original origin.
 
 <a id="member-f14b714525b7"></a>
-### Rotated
+### `Rotated(System.Single)`
 
 Kind: `method`
 
@@ -572,7 +572,7 @@ The rotation transform multiplied on the left of this transform.
 - `angle`: The clockwise screen-space angle in radians.
 
 <a id="member-c8fbb668abd3"></a>
-### RotatedLocal
+### `RotatedLocal(System.Single)`
 
 Kind: `method`
 
@@ -593,7 +593,7 @@ The rotation transform multiplied on the right of this transform.
 - `angle`: The clockwise screen-space angle in radians.
 
 <a id="member-e9ee2409ec97"></a>
-### Scaled
+### `Scaled(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -614,7 +614,7 @@ A copy whose basis rows and origin are scaled componentwise.
 - `scale`: The scale along global X and Y.
 
 <a id="member-4d37a843bc5d"></a>
-### ScaledLocal
+### `ScaledLocal(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -635,7 +635,7 @@ A copy whose X and Y columns are multiplied by their corresponding factors.
 - `scale`: The scale along the local basis axes.
 
 <a id="member-cec002d8ca76"></a>
-### ToString
+### `ToString()`
 
 Kind: `method`
 
@@ -652,7 +652,7 @@ Formats the three columns using invariant culture.
 A string containing the X axis, Y axis, and origin.
 
 <a id="member-a030048d331e"></a>
-### ToString
+### `ToString(System.String)`
 
 Kind: `method`
 
@@ -670,14 +670,14 @@ A string containing the X axis, Y axis, and origin.
 
 #### Parameters
 
-- `format`: A standard or custom numeric format, or for the default format.
+- `format`: A standard or custom numeric format, or null for the default format.
 
 #### Exceptions
 
 - `T:System.FormatException`: format is invalid.
 
 <a id="member-8eebf96cd2e2"></a>
-### Translated
+### `Translated(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -698,7 +698,7 @@ A copy with the offset added directly to its origin.
 - `offset`: The global offset.
 
 <a id="member-83893ab3c835"></a>
-### TranslatedLocal
+### `TranslatedLocal(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -719,7 +719,7 @@ A copy with the basis-transformed offset added to its origin.
 - `offset`: The offset expressed in the current basis.
 
 <a id="member-d62e9a72b1f9"></a>
-### op_Division
+### `op_Division(Electron2D.Transform, System.Single)`
 
 Kind: `operator`
 
@@ -741,7 +741,7 @@ The IEEE 754 componentwise quotient.
 - `scalar`: The scalar divisor.
 
 <a id="member-18ff84585464"></a>
-### op_Equality
+### `op_Equality(Electron2D.Transform, Electron2D.Transform)`
 
 Kind: `operator`
 
@@ -755,7 +755,7 @@ Tests all matrix components for exact equality.
 
 #### Returns
 
-when every corresponding component is exactly equal.
+true when every corresponding component is exactly equal.
 
 #### Parameters
 
@@ -763,7 +763,7 @@ when every corresponding component is exactly equal.
 - `right`: The second transform.
 
 <a id="member-16441c12433c"></a>
-### op_Inequality
+### `op_Inequality(Electron2D.Transform, Electron2D.Transform)`
 
 Kind: `operator`
 
@@ -777,7 +777,7 @@ Tests whether any matrix component differs under exact equality.
 
 #### Returns
 
-when at least one corresponding component differs.
+true when at least one corresponding component differs.
 
 #### Parameters
 
@@ -785,7 +785,7 @@ when at least one corresponding component differs.
 - `right`: The second transform.
 
 <a id="member-ef5ade736ee5"></a>
-### op_Multiply
+### `op_Multiply(Electron2D.Rect2, Electron2D.Transform)`
 
 Kind: `operator`
 
@@ -811,7 +811,7 @@ The axis-aligned bounds of the inverse-transformed rectangle corners.
 - `transform`: The orthonormal transform to invert.
 
 <a id="member-92350766727f"></a>
-### op_Multiply
+### `op_Multiply(Electron2D.Transform, Electron2D.Rect2)`
 
 Kind: `operator`
 
@@ -837,7 +837,7 @@ The smallest axis-aligned rectangle enclosing all four transformed corners.
 - `rectangle`: The rectangle to transform.
 
 <a id="member-435f261f708c"></a>
-### op_Multiply
+### `op_Multiply(Electron2D.Transform, Electron2D.Transform)`
 
 Kind: `operator`
 
@@ -859,7 +859,7 @@ The composed transform.
 - `right`: The child transform applied first.
 
 <a id="member-5be49a506ee3"></a>
-### op_Multiply
+### `op_Multiply(Electron2D.Transform, Electron2D.Vector2)`
 
 Kind: `operator`
 
@@ -881,7 +881,7 @@ The transformed point.
 - `point`: The point in local coordinates.
 
 <a id="member-083ec673ad0b"></a>
-### op_Multiply
+### `op_Multiply(Electron2D.Transform, Electron2D.Vector2[])`
 
 Kind: `operator`
 
@@ -904,10 +904,10 @@ A new array containing transformed points in the original order.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: points is .
+- `T:System.ArgumentNullException`: points is null.
 
 <a id="member-945ac6a3737d"></a>
-### op_Multiply
+### `op_Multiply(Electron2D.Transform, System.Single)`
 
 Kind: `operator`
 
@@ -929,7 +929,7 @@ The componentwise product.
 - `scalar`: The scalar multiplier.
 
 <a id="member-2aea28770e37"></a>
-### op_Multiply
+### `op_Multiply(Electron2D.Vector2, Electron2D.Transform)`
 
 Kind: `operator`
 
@@ -955,7 +955,7 @@ The point expressed in the transform's local coordinates.
 - `transform`: The orthonormal transform to invert.
 
 <a id="member-07233721540c"></a>
-### op_Multiply
+### `op_Multiply(Electron2D.Vector2[], Electron2D.Transform)`
 
 Kind: `operator`
 
@@ -982,10 +982,10 @@ A new array containing inverse-transformed points in the original order.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: points is .
+- `T:System.ArgumentNullException`: points is null.
 
 <a id="member-96125323565c"></a>
-### FlipX
+### `FlipX`
 
 Kind: `property`
 
@@ -1002,7 +1002,7 @@ Gets a transform that reflects across the vertical axis by negating horizontal c
 A transform with basis axes `(-1, 0)` and `(0, 1)`.
 
 <a id="member-3879acdb5790"></a>
-### FlipY
+### `FlipY`
 
 Kind: `property`
 
@@ -1019,7 +1019,7 @@ Gets a transform that reflects across the horizontal axis by negating vertical c
 A transform with basis axes `(1, 0)` and `(0, -1)`.
 
 <a id="member-3a1e662e791f"></a>
-### Identity
+### `Identity`
 
 Kind: `property`
 
@@ -1036,7 +1036,7 @@ Gets the identity transform.
 A transform with unit basis axes and zero origin.
 
 <a id="member-e3c437f4cc8f"></a>
-### Rotation
+### `Rotation`
 
 Kind: `property`
 
@@ -1053,7 +1053,7 @@ Gets the clockwise screen-space rotation in radians.
 The angle of Electron2D.Transform.X, measured from positive X toward positive Y.
 
 <a id="member-56640fca65b3"></a>
-### Scale
+### `Scale`
 
 Kind: `property`
 
@@ -1070,7 +1070,7 @@ Gets the lengths of the basis axes with reflection encoded in the vertical compo
 Electron2D.Transform.X length and signed Electron2D.Transform.Y length. A negative determinant makes the vertical component negative; a zero or unordered determinant makes it zero.
 
 <a id="member-f2bb2ee39733"></a>
-### Skew
+### `Skew`
 
 Kind: `property`
 

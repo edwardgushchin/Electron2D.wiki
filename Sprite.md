@@ -58,7 +58,7 @@ Textures are borrowed. Mutations use the scene owner thread while attached. Text
 ## Member Details
 
 <a id="member-1cb0a7cf9382"></a>
-### .ctor
+### `Sprite()`
 
 Kind: `constructor`
 
@@ -71,7 +71,7 @@ public Sprite()
 Creates a centered sprite with no texture and a one-by-one frame grid.
 
 <a id="member-0b8fb7d9ad8e"></a>
-### FrameChanged
+### `FrameChanged`
 
 Kind: `event`
 
@@ -88,7 +88,7 @@ Occurs after an explicit Frame or FrameCoords assignment changes the frame index
 Delivery follows ItemRectChanged. A throwing subscriber stops later subscribers; state and redraw remain committed.
 
 <a id="member-c1b14ad98133"></a>
-### TextureChanged
+### `TextureChanged`
 
 Kind: `event`
 
@@ -105,7 +105,7 @@ Occurs after the texture reference changes, including assignment to null.
 Delivery precedes ItemRectChanged. A throwing subscriber stops later subscribers and the rectangle event. Resource content changes do not emit either event.
 
 <a id="member-1099d5e59a31"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -114,7 +114,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-c212072bf26e"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -123,7 +123,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-9d725c5e442c"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -132,7 +132,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-0b853b05b9a3"></a>
-### GetRect
+### `GetRect()`
 
 Kind: `method`
 
@@ -158,7 +158,7 @@ A one-by-one rectangle at zero without a texture. Otherwise the frame size and c
 - `T:System.InvalidOperationException`: Texture dimensions or derived geometry are invalid.
 
 <a id="member-ed2e7b894811"></a>
-### IsPixelOpaque
+### `IsPixelOpaque(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -189,7 +189,7 @@ False without a nonempty texture or outside the drawn frame; otherwise the textu
 - `T:System.InvalidOperationException`: Texture dimensions or derived geometry are invalid.
 
 <a id="member-7fd00c00624d"></a>
-### OnDraw
+### `OnDraw()`
 
 Kind: `method`
 
@@ -202,7 +202,7 @@ protected override System.Void OnDraw()
 Records the current frame through the texture's virtual drawing method. Derived overrides should call base.OnDraw to retain the sprite image before adding their own drawing commands.
 
 <a id="member-535a94d1c721"></a>
-### Centered
+### `Centered`
 
 Kind: `property`
 
@@ -229,7 +229,7 @@ True by default; otherwise Offset is its top-left corner.
 - `T:System.ObjectDisposedException`: The sprite is disposed.
 
 <a id="member-d4196546b9d1"></a>
-### FlipH
+### `FlipH`
 
 Kind: `property`
 
@@ -251,7 +251,7 @@ False by default.
 - `T:System.ObjectDisposedException`: The sprite is disposed.
 
 <a id="member-1f0df63511a2"></a>
-### FlipV
+### `FlipV`
 
 Kind: `property`
 
@@ -273,7 +273,7 @@ False by default.
 - `T:System.ObjectDisposedException`: The sprite is disposed.
 
 <a id="member-9e1997f928c0"></a>
-### Frame
+### `Frame`
 
 Kind: `property`
 
@@ -301,7 +301,7 @@ Zero by default; less than HFrames multiplied by VFrames.
 - `T:System.ObjectDisposedException`: The sprite is disposed.
 
 <a id="member-7a47191f0e0f"></a>
-### FrameCoords
+### `FrameCoords`
 
 Kind: `property`
 
@@ -329,7 +329,7 @@ Zero by default.
 - `T:System.ObjectDisposedException`: The sprite is disposed.
 
 <a id="member-a0716f1eb282"></a>
-### HFrames
+### `HFrames`
 
 Kind: `property`
 
@@ -357,7 +357,7 @@ One by default; always positive.
 - `T:System.ObjectDisposedException`: The sprite is disposed.
 
 <a id="member-9f174a2635fd"></a>
-### Offset
+### `Offset`
 
 Kind: `property`
 
@@ -385,7 +385,7 @@ Zero by default; positive Y points down.
 - `T:System.ObjectDisposedException`: The sprite is disposed.
 
 <a id="member-55efc188d461"></a>
-### RegionEnabled
+### `RegionEnabled`
 
 Kind: `property`
 
@@ -407,7 +407,7 @@ False by default.
 - `T:System.ObjectDisposedException`: The sprite is disposed.
 
 <a id="member-c642760f564e"></a>
-### RegionFilterClipEnabled
+### `RegionFilterClipEnabled`
 
 Kind: `property`
 
@@ -429,7 +429,7 @@ False by default. This has no effect while RegionEnabled is false.
 - `T:System.ObjectDisposedException`: The sprite is disposed.
 
 <a id="member-46a23bc28863"></a>
-### RegionRect
+### `RegionRect`
 
 Kind: `property`
 
@@ -457,7 +457,7 @@ A zero rectangle by default. It is divided by HFrames and VFrames when enabled.
 - `T:System.ObjectDisposedException`: The sprite is disposed.
 
 <a id="member-d5e86a4e1d66"></a>
-### Texture
+### `Texture`
 
 Kind: `property`
 
@@ -484,7 +484,7 @@ Null by default. Reassigning the same resource does nothing.
 - `T:System.Exception`: A TextureChanged or ItemRectChanged subscriber throws after the new value is committed.
 
 <a id="member-aac67639fce0"></a>
-### VFrames
+### `VFrames`
 
 Kind: `property`
 

@@ -44,7 +44,7 @@ The event is pressed initially and is not an action-binding event. It borrows it
 ## Member Details
 
 <a id="member-d1822df9ed34"></a>
-### .ctor
+### `InputEventShortcut()`
 
 Kind: `constructor`
 
@@ -57,7 +57,7 @@ public InputEventShortcut()
 Creates a pressed shortcut event with no assigned resource.
 
 <a id="member-5bb172ea301a"></a>
-### AsText
+### `AsText()`
 
 Kind: `method`
 
@@ -78,7 +78,7 @@ Input Event with Shortcut followed by the shortcut description, or None for a mi
 - `T:System.ObjectDisposedException`: The event is disposed.
 
 <a id="member-927fdbc235e8"></a>
-### CopyEventStateTo
+### `CopyEventStateTo(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -87,7 +87,7 @@ protected override System.Void CopyEventStateTo(Electron2D.InputEvent target)
 ```
 
 <a id="member-3a4a72c222bb"></a>
-### CreateEventInstance
+### `CreateEventInstance()`
 
 Kind: `method`
 
@@ -96,7 +96,7 @@ protected override Electron2D.InputEvent CreateEventInstance()
 ```
 
 <a id="member-aa2180f78010"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -105,7 +105,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-f1e354922a70"></a>
-### ToString
+### `ToString()`
 
 Kind: `method`
 
@@ -126,7 +126,7 @@ The event type and shortcut description, or None when no live shortcut is assign
 - `T:System.ObjectDisposedException`: The event is disposed.
 
 <a id="member-1fd7e21a9633"></a>
-### Shortcut
+### `Shortcut`
 
 Kind: `property`
 

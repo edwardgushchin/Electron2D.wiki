@@ -77,7 +77,7 @@ Instances retain one current directory and one access scope. Relative paths reso
 ## Member Details
 
 <a id="member-ffdbb4b2751a"></a>
-### ChangeDir
+### `ChangeDir(System.String)`
 
 Kind: `method`
 
@@ -99,7 +99,7 @@ A successful change closes an active listing.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.DirectoryNotFoundException`: The resolved directory does not exist.
 - `T:System.IO.IOException`: The directory metadata cannot be read.
@@ -109,7 +109,7 @@ A successful change closes an active listing.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-0c19806755a9"></a>
-### Copy
+### `Copy(System.String, System.String, System.Nullable<Electron2D.UnixPermissionFlags>)`
 
 Kind: `method`
 
@@ -133,7 +133,7 @@ The destination file is overwritten. Its parent directory is never created impli
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: A path is .
+- `T:System.ArgumentNullException`: A path is null.
 - `T:System.ArgumentException`: A path is empty, invalid, or resolves to the same path as the other argument.
 - `T:System.IO.FileNotFoundException`: The source file does not exist.
 - `T:System.IO.DirectoryNotFoundException`: A destination parent does not exist.
@@ -146,7 +146,7 @@ The destination file is overwritten. Its parent directory is never created impli
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-f934352cbc14"></a>
-### CopyAbsolute
+### `CopyAbsolute(System.String, System.String, System.Nullable<Electron2D.UnixPermissionFlags>)`
 
 Kind: `method`
 
@@ -170,7 +170,7 @@ The two paths may belong to different virtual scopes. The destination parent is 
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: A path is .
+- `T:System.ArgumentNullException`: A path is null.
 - `T:System.ArgumentException`: A path is empty, invalid, relative, or resolves to the same path as the other argument.
 - `T:System.IO.FileNotFoundException`: The source file does not exist.
 - `T:System.IO.DirectoryNotFoundException`: A destination parent does not exist.
@@ -181,7 +181,7 @@ The two paths may belong to different virtual scopes. The destination parent is 
 - `T:System.ArgumentOutOfRangeException`: permissions contains unknown mode bits.
 
 <a id="member-4dce41584d84"></a>
-### CreateLink
+### `CreateLink(System.String, System.String)`
 
 Kind: `method`
 
@@ -204,7 +204,7 @@ Relative source paths remain relative and may be dangling. Virtual and absolute 
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: A path is .
+- `T:System.ArgumentNullException`: A path is null.
 - `T:System.ArgumentException`: A path is empty or invalid.
 - `T:System.IO.IOException`: The target exists or link creation fails.
 - `T:System.UnauthorizedAccessException`: A path escapes a virtual root or access is denied.
@@ -214,7 +214,7 @@ Relative source paths remain relative and may be dangling. Virtual and absolute 
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-439e18b6132a"></a>
-### CreateTemp
+### `CreateTemp(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -241,13 +241,13 @@ An owner positioned at the new temporary directory.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: prefix is .
+- `T:System.ArgumentNullException`: prefix is null.
 - `T:System.ArgumentException`: prefix is not a portable filename prefix.
 - `T:System.IO.IOException`: The temporary directory cannot be created.
 - `T:System.UnauthorizedAccessException`: The caller lacks access to the system temporary directory.
 
 <a id="member-9fb7d0295f48"></a>
-### CurrentIsDir
+### `CurrentIsDir()`
 
 Kind: `method`
 
@@ -261,18 +261,18 @@ Reports whether the entry returned by the last successful Electron2D.DirAccess.G
 
 #### Remarks
 
-Returns before the first entry and after listing exhaustion or closure.
+Returns false before the first entry and after listing exhaustion or closure.
 
 #### Returns
 
-for a directory, including `.` and `..`; otherwise .
+true for a directory, including `.` and `..`; otherwise false.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-30ded2609417"></a>
-### DirExists
+### `DirExists(System.String)`
 
 Kind: `method`
 
@@ -286,7 +286,7 @@ Reports whether a directory exists at a relative or in-scope absolute path.
 
 #### Returns
 
-only when the resolved path identifies an existing directory.
+true only when the resolved path identifies an existing directory.
 
 #### Parameters
 
@@ -294,7 +294,7 @@ only when the resolved path identifies an existing directory.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.IOException`: The entry metadata cannot be read.
 - `T:System.UnauthorizedAccessException`: The path escapes a virtual root or access is denied.
@@ -303,7 +303,7 @@ only when the resolved path identifies an existing directory.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-229c7fd3b352"></a>
-### DirExistsAbsolute
+### `DirExistsAbsolute(System.String)`
 
 Kind: `method`
 
@@ -317,7 +317,7 @@ Reports whether an absolute native or virtual path identifies an existing direct
 
 #### Returns
 
-only when the resolved directory exists.
+true only when the resolved directory exists.
 
 #### Parameters
 
@@ -325,14 +325,14 @@ only when the resolved directory exists.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty, invalid, or relative.
 - `T:System.IO.IOException`: The entry metadata cannot be read.
 - `T:System.UnauthorizedAccessException`: The virtual path escapes its root or access is denied.
 - `T:System.NotSupportedException`: path uses an unsupported virtual scheme.
 
 <a id="member-531f9d32bf00"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -341,7 +341,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-861657e3a442"></a>
-### FileExists
+### `FileExists(System.String)`
 
 Kind: `method`
 
@@ -355,7 +355,7 @@ Reports whether a file exists at a relative or in-scope absolute path.
 
 #### Returns
 
-only when the resolved path identifies an existing file.
+true only when the resolved path identifies an existing file.
 
 #### Parameters
 
@@ -363,7 +363,7 @@ only when the resolved path identifies an existing file.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.IOException`: The entry metadata cannot be read.
 - `T:System.UnauthorizedAccessException`: The path escapes a virtual root or access is denied.
@@ -372,7 +372,7 @@ only when the resolved path identifies an existing file.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-27f537bf19f3"></a>
-### GetCurrentDir
+### `GetCurrentDir(System.Boolean)`
 
 Kind: `method`
 
@@ -401,7 +401,7 @@ A `res://` or `user://` path for virtual scopes, otherwise a normalized native p
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-9303ff559512"></a>
-### GetCurrentDrive
+### `GetCurrentDrive()`
 
 Kind: `method`
 
@@ -425,7 +425,7 @@ The zero-based matching drive index, or `-1` if no drive root contains the curre
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-f47a9b26a6da"></a>
-### GetDirectories
+### `GetDirectories()`
 
 Kind: `method`
 
@@ -449,7 +449,7 @@ An ordinally sorted read-only snapshot containing names without parent paths.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-a8636c3cd4ac"></a>
-### GetDirectoriesAt
+### `GetDirectoriesAt(System.String)`
 
 Kind: `method`
 
@@ -471,7 +471,7 @@ An ordinally sorted read-only snapshot containing names without parent paths.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty, invalid, or relative.
 - `T:System.IO.DirectoryNotFoundException`: The resolved directory does not exist.
 - `T:System.IO.IOException`: The directory cannot be enumerated.
@@ -479,7 +479,7 @@ An ordinally sorted read-only snapshot containing names without parent paths.
 - `T:System.NotSupportedException`: path uses an unsupported virtual scheme.
 
 <a id="member-4b0bd2db40ef"></a>
-### GetDriveCount
+### `GetDriveCount()`
 
 Kind: `method`
 
@@ -506,7 +506,7 @@ The current platform snapshot length.
 - `T:System.PlatformNotSupportedException`: The target has no integrated storage-volume enumerator.
 
 <a id="member-bcd036876392"></a>
-### GetDriveLabel
+### `GetDriveLabel(System.Int32)`
 
 Kind: `method`
 
@@ -534,7 +534,7 @@ The Windows volume label or `<network>` for a remote drive; empty on other platf
 - `T:System.PlatformNotSupportedException`: The target has no integrated storage-volume enumerator.
 
 <a id="member-544b931543a6"></a>
-### GetDriveName
+### `GetDriveName(System.Int32)`
 
 Kind: `method`
 
@@ -562,7 +562,7 @@ A Windows drive name such as `C:`, or an absolute mounted-volume or shortcut pat
 - `T:System.PlatformNotSupportedException`: The target has no integrated storage-volume enumerator.
 
 <a id="member-d894735a695e"></a>
-### GetFiles
+### `GetFiles()`
 
 Kind: `method`
 
@@ -586,7 +586,7 @@ An ordinally sorted read-only snapshot containing names without parent paths.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-14e5e212bd8e"></a>
-### GetFilesAt
+### `GetFilesAt(System.String)`
 
 Kind: `method`
 
@@ -608,7 +608,7 @@ An ordinally sorted read-only snapshot containing names without parent paths.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty, invalid, or relative.
 - `T:System.IO.DirectoryNotFoundException`: The resolved directory does not exist.
 - `T:System.IO.IOException`: The directory cannot be enumerated.
@@ -616,7 +616,7 @@ An ordinally sorted read-only snapshot containing names without parent paths.
 - `T:System.NotSupportedException`: path uses an unsupported virtual scheme.
 
 <a id="member-40cbeae1d81c"></a>
-### GetFilesystemType
+### `GetFilesystemType()`
 
 Kind: `method`
 
@@ -639,7 +639,7 @@ An uppercase filesystem identifier when supplied by the operating system, or `Ne
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-7913e577537d"></a>
-### GetNext
+### `GetNext()`
 
 Kind: `method`
 
@@ -664,7 +664,7 @@ The entry name without its parent path, or an empty string after the listing is 
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-5cb676d7ba28"></a>
-### GetSpaceLeft
+### `GetSpaceLeft()`
 
 Kind: `method`
 
@@ -687,7 +687,7 @@ The space available to the current user.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-89f99ad8e1f7"></a>
-### IsBundle
+### `IsBundle(System.String)`
 
 Kind: `method`
 
@@ -701,7 +701,7 @@ Reports whether a directory is a macOS-style bundle.
 
 #### Returns
 
-when the native macOS workspace classifies the existing directory as a file package.
+true when the native macOS workspace classifies the existing directory as a file package.
 
 #### Parameters
 
@@ -710,7 +710,7 @@ when the native macOS workspace classifies the existing directory as a file pack
 #### Exceptions
 
 - `T:System.PlatformNotSupportedException`: The current platform is not macOS.
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.IOException`: The directory metadata cannot be read.
 - `T:System.UnauthorizedAccessException`: The path escapes a virtual root or access is denied.
@@ -719,7 +719,7 @@ when the native macOS workspace classifies the existing directory as a file pack
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-27940e3e2a69"></a>
-### IsCaseSensitive
+### `IsCaseSensitive(System.String)`
 
 Kind: `method`
 
@@ -737,7 +737,7 @@ The query reads platform filesystem metadata and never creates an entry. Linux r
 
 #### Returns
 
-when two names differing only by case identify distinct entries.
+true when two names differing only by case identify distinct entries.
 
 #### Parameters
 
@@ -745,7 +745,7 @@ when two names differing only by case identify distinct entries.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.FileNotFoundException`: The path does not identify an existing file or directory.
 - `T:System.IO.IOException`: The entry metadata cannot be read.
@@ -755,7 +755,7 @@ when two names differing only by case identify distinct entries.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-eb15b56fa03b"></a>
-### IsEquivalent
+### `IsEquivalent(System.String, System.String)`
 
 Kind: `method`
 
@@ -773,7 +773,7 @@ Symbolic links are followed. Distinct hard-link names are therefore equivalent.
 
 #### Returns
 
-when both paths have the same volume/device and file identity.
+true when both paths have the same volume/device and file identity.
 
 #### Parameters
 
@@ -782,7 +782,7 @@ when both paths have the same volume/device and file identity.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: A path is .
+- `T:System.ArgumentNullException`: A path is null.
 - `T:System.ArgumentException`: A path is empty or invalid.
 - `T:System.IO.IOException`: A symbolic-link chain cannot be resolved.
 - `T:System.UnauthorizedAccessException`: A path escapes a virtual root or access is denied.
@@ -792,7 +792,7 @@ when both paths have the same volume/device and file identity.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-01ef497a537b"></a>
-### IsLink
+### `IsLink(System.String)`
 
 Kind: `method`
 
@@ -806,7 +806,7 @@ Reports whether a path identifies a symbolic link or platform reparse point.
 
 #### Returns
 
-for a Windows reparse point or a symbolic link on other supported platforms.
+true for a Windows reparse point or a symbolic link on other supported platforms.
 
 #### Parameters
 
@@ -814,7 +814,7 @@ for a Windows reparse point or a symbolic link on other supported platforms.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.UnauthorizedAccessException`: The path escapes a virtual root or access is denied.
 - `T:System.InvalidOperationException`: path belongs to another access scope.
@@ -823,7 +823,7 @@ for a Windows reparse point or a symbolic link on other supported platforms.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-6cb01d6063cb"></a>
-### ListDirBegin
+### `ListDirBegin()`
 
 Kind: `method`
 
@@ -847,7 +847,7 @@ The visible entry metadata is captured when this method returns. Entries can sub
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-bbf00079ffc9"></a>
-### ListDirEnd
+### `ListDirEnd()`
 
 Kind: `method`
 
@@ -868,7 +868,7 @@ The method is idempotent.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-c903d9168f37"></a>
-### MakeDir
+### `MakeDir(System.String)`
 
 Kind: `method`
 
@@ -886,7 +886,7 @@ Creates one directory whose parent already exists.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.IOException`: The entry already exists or the directory cannot be created.
 - `T:System.IO.DirectoryNotFoundException`: The parent directory does not exist.
@@ -896,7 +896,7 @@ Creates one directory whose parent already exists.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-2ba5bb401e86"></a>
-### MakeDirAbsolute
+### `MakeDirAbsolute(System.String)`
 
 Kind: `method`
 
@@ -914,7 +914,7 @@ Creates one directory at an absolute native or virtual path.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty, invalid, or relative.
 - `T:System.IO.IOException`: The entry already exists or the directory cannot be created.
 - `T:System.IO.DirectoryNotFoundException`: The parent directory does not exist.
@@ -922,7 +922,7 @@ Creates one directory at an absolute native or virtual path.
 - `T:System.NotSupportedException`: path uses an unsupported virtual scheme.
 
 <a id="member-941e02788257"></a>
-### MakeDirRecursive
+### `MakeDirRecursive(System.String)`
 
 Kind: `method`
 
@@ -940,7 +940,7 @@ Creates a directory and every missing parent in its path.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.IOException`: The directory tree cannot be created.
 - `T:System.UnauthorizedAccessException`: The path escapes a virtual root or access is denied.
@@ -949,7 +949,7 @@ Creates a directory and every missing parent in its path.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-c2b99472d0e6"></a>
-### MakeDirRecursiveAbsolute
+### `MakeDirRecursiveAbsolute(System.String)`
 
 Kind: `method`
 
@@ -967,14 +967,14 @@ Creates an absolute directory and every missing parent in its path.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty, invalid, or relative.
 - `T:System.IO.IOException`: The directory tree cannot be created.
 - `T:System.UnauthorizedAccessException`: The virtual path escapes its root or access is denied.
 - `T:System.NotSupportedException`: path uses an unsupported virtual scheme.
 
 <a id="member-23f763cebff6"></a>
-### Open
+### `Open(System.String)`
 
 Kind: `method`
 
@@ -996,7 +996,7 @@ A new directory owner positioned at path.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.DirectoryNotFoundException`: The resolved directory does not exist.
 - `T:System.IO.IOException`: The directory metadata cannot be read.
@@ -1004,7 +1004,7 @@ A new directory owner positioned at path.
 - `T:System.NotSupportedException`: path uses an unsupported virtual scheme.
 
 <a id="member-04f971529c08"></a>
-### ReadLink
+### `ReadLink(System.String)`
 
 Kind: `method`
 
@@ -1026,7 +1026,7 @@ The target stored in the link, which can be relative.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.FileNotFoundException`: The entry does not exist or is not a symbolic link.
 - `T:System.IO.IOException`: The link cannot be read.
@@ -1037,7 +1037,7 @@ The target stored in the link, which can be relative.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-7ce927a4449c"></a>
-### Remove
+### `Remove(System.String)`
 
 Kind: `method`
 
@@ -1055,7 +1055,7 @@ Permanently removes a file, symbolic link, or empty directory.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty or invalid.
 - `T:System.IO.FileNotFoundException`: The entry does not exist.
 - `T:System.IO.IOException`: A directory is nonempty or removal otherwise fails.
@@ -1065,7 +1065,7 @@ Permanently removes a file, symbolic link, or empty directory.
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-8bd9614f65c5"></a>
-### RemoveAbsolute
+### `RemoveAbsolute(System.String)`
 
 Kind: `method`
 
@@ -1083,7 +1083,7 @@ Permanently removes a file, symbolic link, or empty directory at an absolute pat
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: path is empty, invalid, or relative.
 - `T:System.IO.FileNotFoundException`: The entry does not exist.
 - `T:System.IO.IOException`: A directory is nonempty or removal otherwise fails.
@@ -1091,7 +1091,7 @@ Permanently removes a file, symbolic link, or empty directory at an absolute pat
 - `T:System.NotSupportedException`: path uses an unsupported virtual scheme.
 
 <a id="member-5b173fe46ed3"></a>
-### Rename
+### `Rename(System.String, System.String)`
 
 Kind: `method`
 
@@ -1114,7 +1114,7 @@ Files replace existing files. Directories may replace only an existing empty dir
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: A path is .
+- `T:System.ArgumentNullException`: A path is null.
 - `T:System.ArgumentException`: A path is empty, invalid, or resolves to the same path as the other argument.
 - `T:System.IO.FileNotFoundException`: The source entry does not exist.
 - `T:System.IO.IOException`: The move fails, crosses filesystems, or would replace a nonempty directory.
@@ -1124,7 +1124,7 @@ Files replace existing files. Directories may replace only an existing empty dir
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-e48e84dda1fa"></a>
-### RenameAbsolute
+### `RenameAbsolute(System.String, System.String)`
 
 Kind: `method`
 
@@ -1147,7 +1147,7 @@ Files replace existing files. Directories may replace only an existing empty dir
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: A path is .
+- `T:System.ArgumentNullException`: A path is null.
 - `T:System.ArgumentException`: A path is empty, invalid, relative, or resolves to the same path as the other argument.
 - `T:System.IO.FileNotFoundException`: The source entry does not exist.
 - `T:System.IO.IOException`: The move fails, crosses filesystems, or would replace a nonempty directory.
@@ -1155,7 +1155,7 @@ Files replace existing files. Directories may replace only an existing empty dir
 - `T:System.NotSupportedException`: A path uses an unsupported virtual scheme.
 
 <a id="member-e429370c282d"></a>
-### IncludeHidden
+### `IncludeHidden`
 
 Kind: `property`
 
@@ -1173,14 +1173,14 @@ The value affects subsequent Electron2D.DirAccess.GetNext calls in an active lis
 
 #### Value
 
-by default. Dot-prefixed names are hidden on Unix-family platforms; the hidden filesystem attribute is honored on every platform.
+false by default. Dot-prefixed names are hidden on Unix-family platforms; the hidden filesystem attribute is honored on every platform.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The instance is disposing or disposed.
 
 <a id="member-28946136c7b9"></a>
-### IncludeNavigational
+### `IncludeNavigational`
 
 Kind: `property`
 
@@ -1198,7 +1198,7 @@ The value affects subsequent Electron2D.DirAccess.GetNext calls in an active lis
 
 #### Value
 
-by default.
+false by default.
 
 #### Exceptions
 

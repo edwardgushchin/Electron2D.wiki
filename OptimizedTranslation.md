@@ -47,7 +47,7 @@ The source texts are not retained. Generation is an asset-authoring operation; l
 ## Member Details
 
 <a id="member-a1b405364571"></a>
-### .ctor
+### `OptimizedTranslation()`
 
 Kind: `constructor`
 
@@ -60,7 +60,7 @@ public OptimizedTranslation()
 Creates an empty optimized translation catalog.
 
 <a id="member-197d209cf996"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -69,7 +69,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-88643ed0d296"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -78,7 +78,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-a0571826aab3"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -87,7 +87,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-68eda8a9bae0"></a>
-### Generate
+### `Generate(Electron2D.Translation)`
 
 Kind: `method`
 
@@ -117,7 +117,7 @@ True when at least one message was generated; otherwise false.
 - `T:System.Exception`: Source lookup or a change observer fails; a failed observer does not roll back generated content.
 
 <a id="member-6bddbca3746d"></a>
-### GetMessageCount
+### `GetMessageCount()`
 
 Kind: `method`
 
@@ -126,7 +126,7 @@ public override System.Int32 GetMessageCount()
 ```
 
 <a id="member-14bd1f6445f4"></a>
-### GetMessageList
+### `GetMessageList()`
 
 Kind: `method`
 
@@ -135,7 +135,7 @@ public override System.String[] GetMessageList()
 ```
 
 <a id="member-f2a2a430f4b7"></a>
-### GetTranslatedMessageList
+### `GetTranslatedMessageList()`
 
 Kind: `method`
 
@@ -144,7 +144,7 @@ public override System.String[] GetTranslatedMessageList()
 ```
 
 <a id="member-a2007287d9dd"></a>
-### OnGetMessage
+### `OnGetMessage(System.String, System.String)`
 
 Kind: `method`
 
@@ -153,7 +153,7 @@ protected override System.String OnGetMessage(System.String source, System.Strin
 ```
 
 <a id="member-0c97e1bb60e0"></a>
-### OnGetPluralMessage
+### `OnGetPluralMessage(System.String, System.String, System.Int64, System.String)`
 
 Kind: `method`
 

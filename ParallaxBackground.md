@@ -46,7 +46,7 @@ Direct Electron2D.ParallaxLayer children receive camera-relative offsets on the 
 ## Member Details
 
 <a id="member-c40ffd2d80d8"></a>
-### .ctor
+### `ParallaxBackground()`
 
 Kind: `constructor`
 
@@ -59,7 +59,7 @@ public ParallaxBackground()
 Creates a background at layer minus one hundred, behind the default canvas.
 
 <a id="member-293419a74376"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -68,7 +68,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-533fec2793d3"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -77,7 +77,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-7746ba64cc24"></a>
-### ScrollBaseOffset
+### `ScrollBaseOffset`
 
 Kind: `property`
 
@@ -98,7 +98,7 @@ Zero initially, in canvas units.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite.
 
 <a id="member-a6f9a8c31763"></a>
-### ScrollBaseScale
+### `ScrollBaseScale`
 
 Kind: `property`
 
@@ -119,7 +119,7 @@ One on each axis initially.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite.
 
 <a id="member-c7dfc74be3ca"></a>
-### ScrollIgnoreCameraZoom
+### `ScrollIgnoreCameraZoom`
 
 Kind: `property`
 
@@ -136,7 +136,7 @@ Gets or sets whether camera zoom is removed from child layer positions and scale
 False initially. A changed policy applies at the next scroll update.
 
 <a id="member-97348c15827f"></a>
-### ScrollLimitBegin
+### `ScrollLimitBegin`
 
 Kind: `property`
 
@@ -157,7 +157,7 @@ Zero initially, in canvas units.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite.
 
 <a id="member-57e96aaef4a6"></a>
-### ScrollLimitEnd
+### `ScrollLimitEnd`
 
 Kind: `property`
 
@@ -178,7 +178,7 @@ Zero initially, disabling both axes.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite.
 
 <a id="member-e625d31edaf3"></a>
-### ScrollOffset
+### `ScrollOffset`
 
 Kind: `property`
 

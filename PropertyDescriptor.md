@@ -43,7 +43,7 @@ This is the non-generic discovery surface used in property lists. It contains im
 ## Member Details
 
 <a id="member-4b81f51a8cbe"></a>
-### .ctor
+### `PropertyDescriptor(System.String, System.Type, System.Type, System.Boolean, System.Boolean)`
 
 Kind: `constructor`
 
@@ -66,10 +66,10 @@ Initializes immutable metadata for a tooling property.
 #### Exceptions
 
 - `T:System.ArgumentException`: name is empty or consists only of whitespace.
-- `T:System.ArgumentNullException`: name, ownerType, or valueType is .
+- `T:System.ArgumentNullException`: name, ownerType, or valueType is null.
 
 <a id="member-75ff2dfa4e36"></a>
-### CanRevert
+### `CanRevert(Electron2D.ElectronObject)`
 
 Kind: `method`
 
@@ -83,7 +83,7 @@ Determines whether a compatible live owner's value currently differs from its re
 
 #### Returns
 
-when the property can currently be reverted; otherwise .
+true when the property can currently be reverted; otherwise false.
 
 #### Parameters
 
@@ -91,13 +91,13 @@ when the property can currently be reverted; otherwise .
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: owner is .
+- `T:System.ArgumentNullException`: owner is null.
 - `T:System.ArgumentException`: owner is not assignable to Electron2D.PropertyDescriptor.OwnerType.
 - `T:System.ObjectDisposedException`: Disposal of owner has started.
 - `T:System.Exception`: A configured getter or revert-value delegate throws.
 
 <a id="member-829b7ffd84b9"></a>
-### Revert
+### `Revert(Electron2D.ElectronObject)`
 
 Kind: `method`
 
@@ -115,14 +115,14 @@ Restores a compatible live owner's property to its current revert value.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: owner is .
+- `T:System.ArgumentNullException`: owner is null.
 - `T:System.ArgumentException`: owner is not assignable to Electron2D.PropertyDescriptor.OwnerType.
 - `T:System.InvalidOperationException`: The descriptor has no writable revert value.
 - `T:System.ObjectDisposedException`: Disposal of owner has started.
 - `T:System.Exception`: A configured getter, revert-value, validator, or setter delegate throws.
 
 <a id="member-b67a70611f8e"></a>
-### IsReadOnly
+### `IsReadOnly`
 
 Kind: `property`
 
@@ -136,10 +136,10 @@ Gets whether the property has no setter.
 
 #### Value
 
-for a read-only descriptor; otherwise .
+true for a read-only descriptor; otherwise false.
 
 <a id="member-61b8000c189d"></a>
-### IsStored
+### `IsStored`
 
 Kind: `property`
 
@@ -153,10 +153,10 @@ Gets whether packed scenes should store this property when its owner is a node.
 
 #### Value
 
-only for an explicitly storage-enabled writable descriptor.
+true only for an explicitly storage-enabled writable descriptor.
 
 <a id="member-35467744da28"></a>
-### Name
+### `Name`
 
 Kind: `property`
 
@@ -173,7 +173,7 @@ Gets the property name.
 A nonblank name that is immutable for the descriptor's lifetime.
 
 <a id="member-efae05807449"></a>
-### OwnerType
+### `OwnerType`
 
 Kind: `property`
 
@@ -190,7 +190,7 @@ Gets the runtime owner type accepted by this descriptor.
 The required owner type. Electron2D.PropertyDescriptor`2 always supplies an Electron2D.ElectronObject subtype; the protected base constructor does not enforce that constraint.
 
 <a id="member-6f9bcf7fdad2"></a>
-### ValueType
+### `ValueType`
 
 Kind: `property`
 

@@ -79,7 +79,7 @@ One camera is current per viewport. The first enabled camera becomes current on 
 ## Member Details
 
 <a id="member-403d62b1cb82"></a>
-### .ctor
+### `Camera()`
 
 Kind: `constructor`
 
@@ -96,7 +96,7 @@ Creates an enabled, centered camera with unit zoom, ignored rotation, default li
 Enables inherited transform notifications. The camera remains detached until added to a viewport scene.
 
 <a id="member-df9d956c79db"></a>
-### Align
+### `Align()`
 
 Kind: `method`
 
@@ -118,7 +118,7 @@ Requires viewport membership. Smoothing still applies; the node's own transform 
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-e3bc93cd296c"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -127,7 +127,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-7d4d462abb45"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -140,7 +140,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 Inherited disposal releases viewport selection and owned children; finally drops borrowed viewport references.
 
 <a id="member-cdb77d1ce93e"></a>
-### ForceUpdateScroll
+### `ForceUpdateScroll()`
 
 Kind: `method`
 
@@ -162,7 +162,7 @@ Detached or noncurrent cameras do nothing. Uses the last selected frame delta, s
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-8d060fa7c827"></a>
-### GetDragMargin
+### `GetDragMargin(Electron2D.Side)`
 
 Kind: `method`
 
@@ -189,7 +189,7 @@ The fraction of the corresponding half-screen extent.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-262208d59a2b"></a>
-### GetLimit
+### `GetLimit(Electron2D.Side)`
 
 Kind: `method`
 
@@ -216,7 +216,7 @@ The configured integer limit, in canvas units.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-d8fa065d4488"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -229,7 +229,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 Appends stored camera configuration and the non-stored custom viewport reference.
 
 <a id="member-d16b39e47a95"></a>
-### GetScreenCenterPosition
+### `GetScreenCenterPosition()`
 
 Kind: `method`
 
@@ -251,7 +251,7 @@ The last successfully calculated center, including limits, smoothing, zoom, rota
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-16709b327cad"></a>
-### GetScreenRotation
+### `GetScreenRotation()`
 
 Kind: `method`
 
@@ -273,7 +273,7 @@ Zero while rotation is ignored; otherwise the last updated, possibly smoothed ro
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-7f16ade3f983"></a>
-### GetTargetPosition
+### `GetTargetPosition()`
 
 Kind: `method`
 
@@ -295,7 +295,7 @@ Canvas coordinates; zero before the first tracking update.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-8101d9949e50"></a>
-### IsCurrent
+### `IsCurrent()`
 
 Kind: `method`
 
@@ -317,7 +317,7 @@ False while detached or when another camera is current.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-b307885d4fac"></a>
-### MakeCurrent
+### `MakeCurrent()`
 
 Kind: `method`
 
@@ -335,7 +335,7 @@ Selects this enabled camera and immediately updates the viewport canvas.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-664381d3e8b4"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -348,7 +348,7 @@ protected override System.Void OnNotification(System.Int32 what)
 Updates the current view on the selected internal frame lane and unsmoothed transform notifications. Physics interpolation samples camera scroll on physics ticks even when the configured callback lane is Idle; the renderer presents interpolated viewport history. Actual membership, not manually delivered enter/exit notifications, owns viewport registration.
 
 <a id="member-41fe11f788ce"></a>
-### ResetSmoothing
+### `ResetSmoothing()`
 
 Kind: `method`
 
@@ -370,7 +370,7 @@ The next scroll update uses the reset position. Rotation smoothing is unchanged.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-c9bce5680cb6"></a>
-### SetDragMargin
+### `SetDragMargin(Electron2D.Side, System.Single)`
 
 Kind: `method`
 
@@ -394,7 +394,7 @@ Changes a drag margin for subsequent tracking updates.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-3055f40dccaf"></a>
-### SetLimit
+### `SetLimit(Electron2D.Side, System.Int32)`
 
 Kind: `method`
 
@@ -418,7 +418,7 @@ Changes a scroll limit and refreshes the current view without advancing stored p
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-580fe703288d"></a>
-### AnchorMode
+### `AnchorMode`
 
 Kind: `property`
 
@@ -445,7 +445,7 @@ AnchorMode.DragCenter initially.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-365198ba267c"></a>
-### CustomViewport
+### `CustomViewport`
 
 Kind: `property`
 
@@ -472,7 +472,7 @@ Null initially. Null or a non-viewport Node selects the containing viewport.
 - `T:System.ObjectDisposedException`: The camera or assigned node is disposed.
 
 <a id="member-72b6fcf6eaf2"></a>
-### DragBottomMargin
+### `DragBottomMargin`
 
 Kind: `property`
 
@@ -495,7 +495,7 @@ Gets or sets the bottom drag margin as a fraction of the half-screen extent.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-09e415d0b605"></a>
-### DragHorizontalEnabled
+### `DragHorizontalEnabled`
 
 Kind: `property`
 
@@ -521,7 +521,7 @@ false initially.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-277ba8ee6757"></a>
-### DragHorizontalOffset
+### `DragHorizontalOffset`
 
 Kind: `property`
 
@@ -548,7 +548,7 @@ Finite relative horizontal bias; negative uses the right margin, positive the le
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-1ac99e59e007"></a>
-### DragLeftMargin
+### `DragLeftMargin`
 
 Kind: `property`
 
@@ -571,7 +571,7 @@ Gets or sets the left drag margin as a fraction of the half-screen extent.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-8ad5ee4b2658"></a>
-### DragRightMargin
+### `DragRightMargin`
 
 Kind: `property`
 
@@ -594,7 +594,7 @@ Gets or sets the right drag margin as a fraction of the half-screen extent.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-aadbf54753d7"></a>
-### DragTopMargin
+### `DragTopMargin`
 
 Kind: `property`
 
@@ -617,7 +617,7 @@ Gets or sets the top drag margin as a fraction of the half-screen extent.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-af34e02d694a"></a>
-### DragVerticalEnabled
+### `DragVerticalEnabled`
 
 Kind: `property`
 
@@ -643,7 +643,7 @@ false initially.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-67501c452b6c"></a>
-### DragVerticalOffset
+### `DragVerticalOffset`
 
 Kind: `property`
 
@@ -670,7 +670,7 @@ Finite relative vertical bias; negative uses the bottom margin, positive the top
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-76242d22056a"></a>
-### Enabled
+### `Enabled`
 
 Kind: `property`
 
@@ -696,7 +696,7 @@ true initially.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-e86175ef2d77"></a>
-### IgnoreRotation
+### `IgnoreRotation`
 
 Kind: `property`
 
@@ -722,7 +722,7 @@ true initially.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-acac1548f2cf"></a>
-### LimitBottom
+### `LimitBottom`
 
 Kind: `property`
 
@@ -748,7 +748,7 @@ Offset is applied after limiting. Delegates to GetLimit and SetLimit.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-7daead3664a0"></a>
-### LimitEnabled
+### `LimitEnabled`
 
 Kind: `property`
 
@@ -774,7 +774,7 @@ true initially.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-f117176a3297"></a>
-### LimitLeft
+### `LimitLeft`
 
 Kind: `property`
 
@@ -800,7 +800,7 @@ Offset is applied after limiting. Delegates to GetLimit and SetLimit.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-769078f4c072"></a>
-### LimitRight
+### `LimitRight`
 
 Kind: `property`
 
@@ -826,7 +826,7 @@ Offset is applied after limiting. Delegates to GetLimit and SetLimit.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-f4df38ca08b6"></a>
-### LimitSmoothed
+### `LimitSmoothed`
 
 Kind: `property`
 
@@ -852,7 +852,7 @@ false initially.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-1dfea823e38b"></a>
-### LimitTop
+### `LimitTop`
 
 Kind: `property`
 
@@ -878,7 +878,7 @@ Offset is applied after limiting. Delegates to GetLimit and SetLimit.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-f341e272e1c5"></a>
-### Offset
+### `Offset`
 
 Kind: `property`
 
@@ -905,7 +905,7 @@ Vector2.Zero initially.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-682f8ab34df9"></a>
-### PositionSmoothingEnabled
+### `PositionSmoothingEnabled`
 
 Kind: `property`
 
@@ -931,7 +931,7 @@ false initially.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-7eee0270ee74"></a>
-### PositionSmoothingSpeed
+### `PositionSmoothingSpeed`
 
 Kind: `property`
 
@@ -958,7 +958,7 @@ Nonnegative position smoothing coefficient. Negative finite assignments clamp to
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-3890a4a236b1"></a>
-### ProcessCallback
+### `ProcessCallback`
 
 Kind: `property`
 
@@ -985,7 +985,7 @@ CameraProcessCallback.Idle initially.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-23eb1a3313f0"></a>
-### RotationSmoothingEnabled
+### `RotationSmoothingEnabled`
 
 Kind: `property`
 
@@ -1011,7 +1011,7 @@ false initially.
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-438d436bff85"></a>
-### RotationSmoothingSpeed
+### `RotationSmoothingSpeed`
 
 Kind: `property`
 
@@ -1038,7 +1038,7 @@ Nonnegative angular smoothing coefficient. Negative finite assignments clamp to 
 - `T:System.ObjectDisposedException`: The camera is disposed.
 
 <a id="member-49ba77136aa3"></a>
-### Zoom
+### `Zoom`
 
 Kind: `property`
 

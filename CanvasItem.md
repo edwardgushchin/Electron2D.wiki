@@ -96,7 +96,7 @@ Only direct canvas children inherit canvas state. Derived types define their own
 | [`public Electron2D.Transform GetViewportTransform()`](#member-b39ede279397) | method | Returns the transform from this item's canvas to the containing window's client coordinates. |
 | [`public System.Boolean GetVisibilityLayerBit(System.Int32 layer)`](#member-71b8f88272e4) | method | Returns whether a zero-based rendering visibility bit is enabled. |
 | [`public Electron2D.World2D GetWorld2D()`](#member-a03ca745e6e2) | method | Gets the two-dimensional physics world of this item's scene tree. |
-| [`public System.Void Hide()`](#member-9ee6628fed19) | method | Sets Electron2D.CanvasItem.Visible to . |
+| [`public System.Void Hide()`](#member-9ee6628fed19) | method | Sets Electron2D.CanvasItem.Visible to false. |
 | [`public Electron2D.Vector2 MakeCanvasPositionLocal(Electron2D.Vector2 viewportPoint)`](#member-7b633454efb1) | method | Converts a point in viewport coordinates to this item's local coordinates. |
 | [`public Electron2D.InputEvent MakeInputLocal(Electron2D.InputEvent inputEvent)`](#member-e92df6209c85) | method | Converts a viewport input event to this item's local coordinates. |
 | [`public System.Void MoveToFront()`](#member-593e6c0fe838) | method | Moves this node to the last position among its siblings. |
@@ -106,7 +106,7 @@ Only direct canvas children inherit canvas state. Derived types define their own
 | [`protected override System.Void OnNotification(System.Int32 what)`](#member-f4ea5058b3cc) | method |  |
 | [`public System.Void QueueRedraw()`](#member-6b6972154d29) | method | Requests regeneration of this node's retained drawing commands before a later visible frame. |
 | [`public System.Void SetVisibilityLayerBit(System.Int32 layer, System.Boolean enabled)`](#member-711ecc1cdb44) | method | Changes one rendering visibility bit without changing the other bits. |
-| [`public System.Void Show()`](#member-6c77724c278d) | method | Sets Electron2D.CanvasItem.Visible to . |
+| [`public System.Void Show()`](#member-6c77724c278d) | method | Sets Electron2D.CanvasItem.Visible to true. |
 | [`public System.Boolean IsVisibleInTree { get;  }`](#member-88dd8bb519c0) | property | Gets whether this node is active and locally visible through its direct canvas ancestor chain. |
 | [`public Electron2D.Material Material { get; set; }`](#member-6511a0ef52f1) | property | Gets or sets the borrowed material for this node's canvas commands. |
 | [`public Electron2D.Color Modulate { get; set; }`](#member-2000b7ad83fa) | property | Gets or sets the color multiplier inherited by this node's descendants. |
@@ -127,7 +127,7 @@ Only direct canvas children inherit canvas state. Derived types define their own
 ## Member Details
 
 <a id="member-2e1ac0042db0"></a>
-### MaximumZIndex
+### `MaximumZIndex`
 
 Kind: `constant`
 
@@ -140,7 +140,7 @@ public const System.Int32 MaximumZIndex = 4096
 Specifies the largest supported local or effective Z index.
 
 <a id="member-22d926a20cfd"></a>
-### MinimumZIndex
+### `MinimumZIndex`
 
 Kind: `constant`
 
@@ -153,7 +153,7 @@ public const System.Int32 MinimumZIndex = -4096
 Specifies the smallest supported local or effective Z index.
 
 <a id="member-ad23af8df23e"></a>
-### NotificationDraw
+### `NotificationDraw`
 
 Kind: `constant`
 
@@ -166,7 +166,7 @@ public const System.Int32 NotificationDraw = 30
 Identifies the drawing notification delivered before Draw and OnDraw.
 
 <a id="member-dde999e6b87f"></a>
-### NotificationEnterCanvas
+### `NotificationEnterCanvas`
 
 Kind: `constant`
 
@@ -179,7 +179,7 @@ public const System.Int32 NotificationEnterCanvas = 32
 Identifies canvas attachment, delivered parent-first during tree entry and after TopLevel rebinding.
 
 <a id="member-060bb06eb367"></a>
-### NotificationExitCanvas
+### `NotificationExitCanvas`
 
 Kind: `constant`
 
@@ -196,7 +196,7 @@ Identifies canvas detachment, delivered child-first during tree exit and before 
 Overrides use ordinary C# virtual/base dispatch; no automatic reverse inheritance dispatch is performed.
 
 <a id="member-39037b055261"></a>
-### NotificationLocalTransformChanged
+### `NotificationLocalTransformChanged`
 
 Kind: `constant`
 
@@ -209,7 +209,7 @@ public const System.Int32 NotificationLocalTransformChanged = 35
 Identifies a local-transform change notification when local notification delivery is enabled.
 
 <a id="member-d796203e6f80"></a>
-### NotificationTransformChanged
+### `NotificationTransformChanged`
 
 Kind: `constant`
 
@@ -222,7 +222,7 @@ public const System.Int32 NotificationTransformChanged = 2000
 Identifies a global-transform notification queued on tree entry or on enabled global invalidation.
 
 <a id="member-4de8cdfbf241"></a>
-### NotificationVisibilityChanged
+### `NotificationVisibilityChanged`
 
 Kind: `constant`
 
@@ -235,7 +235,7 @@ public const System.Int32 NotificationVisibilityChanged = 31
 Identifies the notification propagated after local or inherited visibility changes.
 
 <a id="member-a23389c8fe68"></a>
-### .ctor
+### `CanvasItem()`
 
 Kind: `constructor`
 
@@ -248,7 +248,7 @@ protected CanvasItem()
 Initializes a detached canvas item with visibility enabled, white modulation and no material.
 
 <a id="member-bb6082b6d30a"></a>
-### Draw
+### `Draw`
 
 Kind: `event`
 
@@ -265,7 +265,7 @@ Occurs during recording, after NotificationDraw and before OnDraw.
 Handlers run synchronously on the scene owner thread and may issue drawing commands for this item. Deferred handlers run outside the recording scope and cannot draw. A handler failure aborts recording.
 
 <a id="member-86f48f896f03"></a>
-### Hidden
+### `Hidden`
 
 Kind: `event`
 
@@ -282,7 +282,7 @@ Occurs after visibility delivery when this item becomes hidden in its tree.
 Explicit changes below a hidden parent and tree exit do not raise this event. Delivery is synchronous.
 
 <a id="member-523d349b1ae3"></a>
-### ItemRectChanged
+### `ItemRectChanged`
 
 Kind: `event`
 
@@ -299,7 +299,7 @@ Occurs when an operation may change this item's local drawing bounds.
 Derived geometry setters report this independently of transform notifications. Delivery is synchronous on the mutating thread, restricted to the scene owner while attached, including while hidden.
 
 <a id="member-2820b92797f3"></a>
-### LocalTransformChanged
+### `LocalTransformChanged`
 
 Kind: `event`
 
@@ -316,7 +316,7 @@ Projects the local-transform notification with this item as sender.
 Automatic delivery is synchronous, attached-only and controlled by NotifyLocalTransformChanges. Manual notifications also deliver it.
 
 <a id="member-19580f8c3ba5"></a>
-### TransformChanged
+### `TransformChanged`
 
 Kind: `event`
 
@@ -333,7 +333,7 @@ Projects the global-transform notification with this item as sender.
 Automatic delivery uses the scene queue or ForceUpdateTransform. It follows the numeric notification, including initial entry and manual notifications.
 
 <a id="member-3b33270f3c40"></a>
-### VisibilityChanged
+### `VisibilityChanged`
 
 Kind: `event`
 
@@ -350,7 +350,7 @@ Occurs after local or inherited logical visibility is propagated to this node.
 The base notification handler raises this event, including manual visibility notifications. Effective changes propagate through locally visible direct canvas descendants; visible tree entry also delivers it.
 
 <a id="member-bd52bee6c124"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -359,7 +359,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-0b2dce700315"></a>
-### DrawAnimationSlice
+### `DrawAnimationSlice(System.Double, System.Double, System.Double, System.Double)`
 
 Kind: `method`
 
@@ -389,7 +389,7 @@ The interval is tested every submitted frame without rerecording. It replaces th
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-5d5892a3b410"></a>
-### DrawArc
+### `DrawArc(Electron2D.Vector2, System.Single, System.Single, System.Single, System.Int32, Electron2D.Color, System.Single, System.Boolean)`
 
 Kind: `method`
 
@@ -424,7 +424,7 @@ Uses the same joined strip contract as DrawPolyline; clockwise and counterclockw
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-ca4f282e01a5"></a>
-### DrawChar
+### `DrawChar(Electron2D.Font, Electron2D.Vector2, System.String, System.Int32, System.Nullable<Electron2D.Color>, System.Single)`
 
 Kind: `method`
 
@@ -453,7 +453,7 @@ Draws one unshaped Unicode character during this item's recording.
 - `T:System.ObjectDisposedException`: The node or required resource is disposed.
 
 <a id="member-6d345e387929"></a>
-### DrawCharOutline
+### `DrawCharOutline(Electron2D.Font, Electron2D.Vector2, System.String, System.Int32, System.Int32, System.Nullable<Electron2D.Color>, System.Single)`
 
 Kind: `method`
 
@@ -483,7 +483,7 @@ Draws the outline of one unshaped Unicode character during this item's recording
 - `T:System.ObjectDisposedException`: The node or required resource is disposed.
 
 <a id="member-11df78f33e64"></a>
-### DrawCircle
+### `DrawCircle(Electron2D.Vector2, System.Single, Electron2D.Color, System.Boolean, System.Single, System.Boolean)`
 
 Kind: `method`
 
@@ -515,7 +515,7 @@ Uses 64 segments. Filled geometry ignores width. An outline wider than its diame
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-95fdf66af39f"></a>
-### DrawColoredPolygon
+### `DrawColoredPolygon(System.ReadOnlySpan<Electron2D.Vector2>, Electron2D.Color, System.ReadOnlySpan<Electron2D.Vector2>, Electron2D.Texture)`
 
 Kind: `method`
 
@@ -545,7 +545,7 @@ Copies the input data and triangulates when recording. Later input edits need a 
 - `T:System.ObjectDisposedException`: The item or texture is disposed.
 
 <a id="member-d407be8fc53d"></a>
-### DrawDashedLine
+### `DrawDashedLine(Electron2D.Vector2, Electron2D.Vector2, Electron2D.Color, System.Single, System.Single, System.Boolean, System.Boolean)`
 
 Kind: `method`
 
@@ -579,7 +579,7 @@ An unaligned line may leave an undrawn tail. A line shorter than dash uses DrawL
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-c9fb3e6b03b7"></a>
-### DrawEllipse
+### `DrawEllipse(Electron2D.Vector2, System.Single, System.Single, Electron2D.Color, System.Boolean, System.Single, System.Boolean)`
 
 Kind: `method`
 
@@ -612,7 +612,7 @@ Uses 64 segments. Filled geometry ignores width. An outline at least as wide as 
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-cba2e1422f62"></a>
-### DrawEllipseArc
+### `DrawEllipseArc(Electron2D.Vector2, System.Single, System.Single, System.Single, System.Single, System.Int32, Electron2D.Color, System.Single, System.Boolean)`
 
 Kind: `method`
 
@@ -648,7 +648,7 @@ Sample positions are retained until redraw. Width, joins and feathering follow D
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-2e2d78152643"></a>
-### DrawEndAnimation
+### `DrawEndAnimation()`
 
 Kind: `method`
 
@@ -670,7 +670,7 @@ Does not reset the last executed drawing transform. Interval state resets before
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-07a7c5fdbd91"></a>
-### DrawLine
+### `DrawLine(Electron2D.Vector2, Electron2D.Vector2, Electron2D.Color, System.Single, System.Boolean)`
 
 Kind: `method`
 
@@ -701,7 +701,7 @@ Lines use flat caps. Coincident endpoints or zero width draw nothing. Feather wi
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-d44bff25971b"></a>
-### DrawMesh
+### `DrawMesh(Electron2D.Mesh, Electron2D.Texture, System.Nullable<Electron2D.Transform>, System.Nullable<Electron2D.Color>)`
 
 Kind: `method`
 
@@ -732,7 +732,7 @@ Retained draws observe surface edits without rerecording. Per-surface materials 
 - `T:System.InvalidOperationException`: Called outside this item's recording scope.
 
 <a id="member-8e3aab3c8678"></a>
-### DrawMesh
+### `DrawMesh(Electron2D.RID, Electron2D.RID, System.Nullable<Electron2D.Transform>, System.Nullable<Electron2D.Color>)`
 
 Kind: `method`
 
@@ -756,7 +756,7 @@ Records a borrowed mesh identity through the same typed canvas path.
 - `T:System.ArgumentException`: A supplied identity is absent or disposed.
 
 <a id="member-2c30c8b0d747"></a>
-### DrawMultiline
+### `DrawMultiline(System.ReadOnlySpan<Electron2D.Vector2>, Electron2D.Color, System.Single, System.Boolean)`
 
 Kind: `method`
 
@@ -786,7 +786,7 @@ Each pair is independent and has flat caps. Colors belong to segments, not endpo
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-dfa46202d511"></a>
-### DrawMultilineColors
+### `DrawMultilineColors(System.ReadOnlySpan<Electron2D.Vector2>, System.ReadOnlySpan<Electron2D.Color>, System.Single, System.Boolean)`
 
 Kind: `method`
 
@@ -816,7 +816,7 @@ Each pair is independent and has flat caps. Colors belong to segments, not endpo
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-c495ff41b2f9"></a>
-### DrawMultilineString
+### `DrawMultilineString(Electron2D.Font, Electron2D.Vector2, System.String, Electron2D.HorizontalAlignment, System.Single, System.Int32, System.Int32, System.Nullable<Electron2D.Color>, Electron2D.TextLineBreakFlags, Electron2D.TextJustificationFlags, Electron2D.TextDirection, Electron2D.TextOrientation, System.Single)`
 
 Kind: `method`
 
@@ -852,7 +852,7 @@ Draws a shaped Unicode paragraph during this item's recording.
 - `T:System.ObjectDisposedException`: The node or required resource is disposed.
 
 <a id="member-47613d18c59c"></a>
-### DrawMultilineStringOutline
+### `DrawMultilineStringOutline(Electron2D.Font, Electron2D.Vector2, System.String, Electron2D.HorizontalAlignment, System.Single, System.Int32, System.Int32, System.Int32, System.Nullable<Electron2D.Color>, Electron2D.TextLineBreakFlags, Electron2D.TextJustificationFlags, Electron2D.TextDirection, Electron2D.TextOrientation, System.Single)`
 
 Kind: `method`
 
@@ -889,7 +889,7 @@ Draws the outline of a shaped Unicode paragraph during this item's recording.
 - `T:System.ObjectDisposedException`: The node or required resource is disposed.
 
 <a id="member-243f889e6b0d"></a>
-### DrawPolygon
+### `DrawPolygon(System.ReadOnlySpan<Electron2D.Vector2>, System.ReadOnlySpan<Electron2D.Color>, System.ReadOnlySpan<Electron2D.Vector2>, Electron2D.Texture)`
 
 Kind: `method`
 
@@ -919,7 +919,7 @@ Input arrays are copied. Retained triangles obey transforms, ordering, material,
 - `T:System.ObjectDisposedException`: The item or texture is disposed.
 
 <a id="member-ce6a8951cad8"></a>
-### DrawPolyline
+### `DrawPolyline(System.ReadOnlySpan<Electron2D.Vector2>, Electron2D.Color, System.Single, System.Boolean)`
 
 Kind: `method`
 
@@ -949,7 +949,7 @@ Input values are copied. Positive-width joins use a bisector limited to three ha
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-b29c3b7eef3c"></a>
-### DrawPolylineColors
+### `DrawPolylineColors(System.ReadOnlySpan<Electron2D.Vector2>, System.ReadOnlySpan<Electron2D.Color>, System.Single, System.Boolean)`
 
 Kind: `method`
 
@@ -979,7 +979,7 @@ Input values are copied. Positive-width joins use a bisector limited to three ha
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-28b17cde15c4"></a>
-### DrawPrimitive
+### `DrawPrimitive(System.ReadOnlySpan<Electron2D.Vector2>, System.ReadOnlySpan<Electron2D.Color>, System.ReadOnlySpan<Electron2D.Vector2>, Electron2D.Texture)`
 
 Kind: `method`
 
@@ -1009,7 +1009,7 @@ Copies supplied data. Points and lines remain one framebuffer pixel wide under s
 - `T:System.ObjectDisposedException`: The item or texture is disposed.
 
 <a id="member-49ba55a09e22"></a>
-### DrawRect
+### `DrawRect(Electron2D.Rect2, Electron2D.Color, System.Boolean, System.Single, System.Boolean)`
 
 Kind: `method`
 
@@ -1040,7 +1040,7 @@ Negative sizes are normalized. Outlines at least as wide as either dimension bec
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-634800ce8290"></a>
-### DrawSetTransform
+### `DrawSetTransform(Electron2D.Vector2, System.Single, System.Nullable<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -1065,7 +1065,7 @@ Sets an additional transform for subsequent commands in this canvas recording.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-1853f9a77639"></a>
-### DrawSetTransformMatrix
+### `DrawSetTransformMatrix(Electron2D.Transform)`
 
 Kind: `method`
 
@@ -1092,7 +1092,7 @@ Recorded as a state command; ignored during frames where its animation interval 
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-17b26317bbb1"></a>
-### DrawString
+### `DrawString(Electron2D.Font, Electron2D.Vector2, System.String, Electron2D.HorizontalAlignment, System.Single, System.Int32, System.Nullable<Electron2D.Color>, Electron2D.TextJustificationFlags, Electron2D.TextDirection, Electron2D.TextOrientation, System.Single)`
 
 Kind: `method`
 
@@ -1126,7 +1126,7 @@ Draws one shaped line during this item's recording.
 - `T:System.ObjectDisposedException`: The node or required resource is disposed.
 
 <a id="member-649729ad53f8"></a>
-### DrawStringOutline
+### `DrawStringOutline(Electron2D.Font, Electron2D.Vector2, System.String, Electron2D.HorizontalAlignment, System.Single, System.Int32, System.Int32, System.Nullable<Electron2D.Color>, Electron2D.TextJustificationFlags, Electron2D.TextDirection, Electron2D.TextOrientation, System.Single)`
 
 Kind: `method`
 
@@ -1161,7 +1161,7 @@ Draws the outline of one shaped line during this item's recording.
 - `T:System.ObjectDisposedException`: The node or required resource is disposed.
 
 <a id="member-d7d82e0d7126"></a>
-### DrawStyleBox
+### `DrawStyleBox(Electron2D.StyleBox, Electron2D.Rect2)`
 
 Kind: `method`
 
@@ -1190,7 +1190,7 @@ Style changes require QueueRedraw from the owning control. Commands capture geom
 - `T:System.ObjectDisposedException`: The item, style or drawing resource is disposed.
 
 <a id="member-6138d7e6ee7b"></a>
-### DrawTexture
+### `DrawTexture(Electron2D.RID, Electron2D.Vector2, System.Nullable<Electron2D.Color>)`
 
 Kind: `method`
 
@@ -1215,7 +1215,7 @@ Draws a rendering texture RID during this item's canvas recording scope.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-b9f3f3f75f0d"></a>
-### DrawTexture
+### `DrawTexture(Electron2D.Texture, Electron2D.Vector2, System.Nullable<Electron2D.Color>)`
 
 Kind: `method`
 
@@ -1241,7 +1241,7 @@ Draws a borrowed texture at its logical size during this item's canvas recording
 - `T:System.ObjectDisposedException`: The node or texture is disposed.
 
 <a id="member-33143e3c535d"></a>
-### DrawTextureRect
+### `DrawTextureRect(Electron2D.RID, Electron2D.Rect2, System.Boolean, System.Nullable<Electron2D.Color>, System.Boolean)`
 
 Kind: `method`
 
@@ -1268,7 +1268,7 @@ Stretches or tiles a rendering texture identity over a local rectangle.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-9d93f7d88d47"></a>
-### DrawTextureRect
+### `DrawTextureRect(Electron2D.Texture, Electron2D.Rect2, System.Boolean, System.Nullable<Electron2D.Color>, System.Boolean)`
 
 Kind: `method`
 
@@ -1296,7 +1296,7 @@ Stretches or repeats a borrowed texture over a local rectangle during canvas rec
 - `T:System.ObjectDisposedException`: The node or texture is disposed.
 
 <a id="member-61d52496b3c2"></a>
-### DrawTextureRectRegion
+### `DrawTextureRectRegion(Electron2D.RID, Electron2D.Rect2, Electron2D.Rect2, System.Nullable<Electron2D.Color>, System.Boolean, System.Boolean)`
 
 Kind: `method`
 
@@ -1324,7 +1324,7 @@ Draws a source region from a rendering texture identity.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-5c0c5f4773da"></a>
-### DrawTextureRectRegion
+### `DrawTextureRectRegion(Electron2D.Texture, Electron2D.Rect2, Electron2D.Rect2, System.Nullable<Electron2D.Color>, System.Boolean, System.Boolean)`
 
 Kind: `method`
 
@@ -1353,7 +1353,7 @@ Stretches a source region of a borrowed texture over a local rectangle during ca
 - `T:System.ObjectDisposedException`: The node or texture is disposed.
 
 <a id="member-1a1fd75bc8ba"></a>
-### ForceUpdateTransform
+### `ForceUpdateTransform()`
 
 Kind: `method`
 
@@ -1376,7 +1376,7 @@ Requires active tree membership. Removes the pending entry before calling user c
 - `T:System.Exception`: A transform notification callback throws.
 
 <a id="member-847c9fd77001"></a>
-### GetCanvasLayerNode
+### `GetCanvasLayerNode()`
 
 Kind: `method`
 
@@ -1402,7 +1402,7 @@ A borrowed CanvasLayer, or null for the default canvas and detached items.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-b75adc7955df"></a>
-### GetCanvasTransform
+### `GetCanvasTransform()`
 
 Kind: `method`
 
@@ -1428,7 +1428,7 @@ The associated CanvasLayer.GetFinalTransform, or the containing viewport's Canva
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-0b47f511e75c"></a>
-### GetGlobalMousePosition
+### `GetGlobalMousePosition()`
 
 Kind: `method`
 
@@ -1450,7 +1450,7 @@ The viewport pointer transformed by the inverse canvas transform.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-3797e254829b"></a>
-### GetGlobalTransform
+### `GetGlobalTransform()`
 
 Kind: `method`
 
@@ -1476,7 +1476,7 @@ The local transform when the parent is non-canvas or TopLevel is enabled.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-404ce9942918"></a>
-### GetGlobalTransformWithCanvas
+### `GetGlobalTransformWithCanvas()`
 
 Kind: `method`
 
@@ -1502,7 +1502,7 @@ CanvasTransform times GetGlobalTransform while attached; otherwise the logical g
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-381b07864387"></a>
-### GetLocalMousePosition
+### `GetLocalMousePosition()`
 
 Kind: `method`
 
@@ -1524,7 +1524,7 @@ The inverse logical global transform applied to GetGlobalMousePosition.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-685aa53d3996"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -1533,7 +1533,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-d1e03628f459"></a>
-### GetScreenTransform
+### `GetScreenTransform()`
 
 Kind: `method`
 
@@ -1560,7 +1560,7 @@ The native client origin, viewport final transform and local-to-canvas transform
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-0ae9cf68a898"></a>
-### GetTransform
+### `GetTransform()`
 
 Kind: `method`
 
@@ -1582,7 +1582,7 @@ The transform relative to the direct canvas parent.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-aa0e0fbe0690"></a>
-### GetViewportRect
+### `GetViewportRect()`
 
 Kind: `method`
 
@@ -1604,7 +1604,7 @@ A rectangle in viewport coordinates, independent of canvas and node transforms.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-b39ede279397"></a>
-### GetViewportTransform
+### `GetViewportTransform()`
 
 Kind: `method`
 
@@ -1630,7 +1630,7 @@ The viewport final transform times this item's canvas transform.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-71b8f88272e4"></a>
-### GetVisibilityLayerBit
+### `GetVisibilityLayerBit(System.Int32)`
 
 Kind: `method`
 
@@ -1657,7 +1657,7 @@ True when the selected bit in VisibilityLayer is set.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-a03ca745e6e2"></a>
-### GetWorld2D
+### `GetWorld2D()`
 
 Kind: `method`
 
@@ -1679,7 +1679,7 @@ The tree's shared world, or null while this item is detached.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-9ee6628fed19"></a>
-### Hide
+### `Hide()`
 
 Kind: `method`
 
@@ -1689,7 +1689,7 @@ public System.Void Hide()
 
 #### Summary
 
-Sets Electron2D.CanvasItem.Visible to .
+Sets Electron2D.CanvasItem.Visible to false.
 
 #### Exceptions
 
@@ -1698,7 +1698,7 @@ Sets Electron2D.CanvasItem.Visible to .
 - `T:System.Exception`: A visibility notification or event handler throws after visibility changes.
 
 <a id="member-7b633454efb1"></a>
-### MakeCanvasPositionLocal
+### `MakeCanvasPositionLocal(Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -1729,7 +1729,7 @@ The inverse canvas-and-node transform applied to the point.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-e92df6209c85"></a>
-### MakeInputLocal
+### `MakeInputLocal(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -1761,7 +1761,7 @@ A caller-owned copy for positional events, or the same borrowed object for non-p
 - `T:System.ObjectDisposedException`: The item or event is disposed.
 
 <a id="member-593e6c0fe838"></a>
-### MoveToFront
+### `MoveToFront()`
 
 Kind: `method`
 
@@ -1784,7 +1784,7 @@ A detached or hierarchy-root node is left unchanged.
 - `T:System.AggregateException`: One or more child-order or tree-change callbacks fail after the order changes.
 
 <a id="member-4676a9ed4683"></a>
-### NotifyItemRectChanged
+### `NotifyItemRectChanged(System.Boolean)`
 
 Kind: `method`
 
@@ -1811,7 +1811,7 @@ Commit the geometry first. Delivery is synchronous, including while hidden or de
 - `T:System.Exception`: An ItemRectChanged subscriber throws.
 
 <a id="member-bc86cd916c97"></a>
-### NotifyLocalTransformChanged
+### `NotifyLocalTransformChanged()`
 
 Kind: `method`
 
@@ -1834,7 +1834,7 @@ Commit the local transform first. Global invalidation stops at neutral and TopLe
 - `T:System.Exception`: A local notification callback throws after global invalidation.
 
 <a id="member-b17a3eae0e05"></a>
-### OnDraw
+### `OnDraw()`
 
 Kind: `method`
 
@@ -1851,7 +1851,7 @@ Records this node's retained canvas commands before its first visible frame and 
 Runs on the scene owner thread during rendering. Geometry, texture and drawing-transform calls are valid during NotificationDraw, synchronous Draw handlers and this callback. The command list is cleared before entry. Transform and interval state start fresh on each replay.
 
 <a id="member-f4ea5058b3cc"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -1860,7 +1860,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-6b6972154d29"></a>
-### QueueRedraw
+### `QueueRedraw()`
 
 Kind: `method`
 
@@ -1882,7 +1882,7 @@ Detached calls do nothing. Requests coalesce. Hidden nodes retain the request un
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-711ecc1cdb44"></a>
-### SetVisibilityLayerBit
+### `SetVisibilityLayerBit(System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -1910,7 +1910,7 @@ Does not request redraw or emit visibility events.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-6c77724c278d"></a>
-### Show
+### `Show()`
 
 Kind: `method`
 
@@ -1920,7 +1920,7 @@ public System.Void Show()
 
 #### Summary
 
-Sets Electron2D.CanvasItem.Visible to .
+Sets Electron2D.CanvasItem.Visible to true.
 
 #### Exceptions
 
@@ -1929,7 +1929,7 @@ Sets Electron2D.CanvasItem.Visible to .
 - `T:System.Exception`: A visibility notification or event handler throws after visibility changes.
 
 <a id="member-88dd8bb519c0"></a>
-### IsVisibleInTree
+### `IsVisibleInTree`
 
 Kind: `property`
 
@@ -1947,14 +1947,14 @@ This logical query does not account for VisibilityLayer or Viewport.CanvasCullMa
 
 #### Value
 
-only inside a tree when this node and its direct canvas visibility chain are visible. A direct CanvasLayer parent supplies its own visibility; other non-canvas boundaries use the containing window.
+true only inside a tree when this node and its direct canvas visibility chain are visible. A direct CanvasLayer parent supplies its own visibility; other non-canvas boundaries use the containing window.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: This node or a queried ancestor is disposing on another thread, or has finished disposing.
 
 <a id="member-6511a0ef52f1"></a>
-### Material
+### `Material`
 
 Kind: `property`
 
@@ -1981,7 +1981,7 @@ Null uses ordinary source-alpha color drawing.
 - `T:System.Exception`: A property-list subscriber throws after the material changes.
 
 <a id="member-2000b7ad83fa"></a>
-### Modulate
+### `Modulate`
 
 Kind: `property`
 
@@ -2004,7 +2004,7 @@ Opaque white by default.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-440b43021dfb"></a>
-### NotifyLocalTransformChanges
+### `NotifyLocalTransformChanges`
 
 Kind: `property`
 
@@ -2026,7 +2026,7 @@ False by default. Enables both the numeric local notification and its typed even
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 
 <a id="member-1ab500f83f01"></a>
-### NotifyTransformChanges
+### `NotifyTransformChanges`
 
 Kind: `property`
 
@@ -2052,7 +2052,7 @@ False by default. Enables queuing on global invalidation; initial tree entry alw
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 
 <a id="member-3b348fa93a40"></a>
-### SelfModulate
+### `SelfModulate`
 
 Kind: `property`
 
@@ -2075,7 +2075,7 @@ Opaque white by default.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-5c12dc4cf990"></a>
-### ShowBehindParent
+### `ShowBehindParent`
 
 Kind: `property`
 
@@ -2101,7 +2101,7 @@ False by default.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-0b278e903a0f"></a>
-### TextureFilter
+### `TextureFilter`
 
 Kind: `property`
 
@@ -2129,7 +2129,7 @@ ParentNode by default. Neutral parents and TopLevel end canvas inheritance.
 - `T:System.Exception`: A property-list subscriber throws after the change is committed.
 
 <a id="member-902ef1584334"></a>
-### TextureRepeat
+### `TextureRepeat`
 
 Kind: `property`
 
@@ -2157,7 +2157,7 @@ ParentNode by default. Tiled drawing commands override this with Enabled.
 - `T:System.Exception`: A property-list subscriber throws after the change is committed.
 
 <a id="member-87b62c63f858"></a>
-### TopLevel
+### `TopLevel`
 
 Kind: `property`
 
@@ -2175,7 +2175,7 @@ The local transform stays unchanged; global coordinates are recomputed against t
 
 #### Value
 
-by default.
+false by default.
 
 #### Exceptions
 
@@ -2184,7 +2184,7 @@ by default.
 - `T:System.AggregateException`: A canvas or transform callback fails; the mode transition still completes.
 
 <a id="member-d139dc726842"></a>
-### UseParentMaterial
+### `UseParentMaterial`
 
 Kind: `property`
 
@@ -2206,7 +2206,7 @@ False by default. A root using its parent material uses ordinary color drawing.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-02f8aef8bc5d"></a>
-### VisibilityLayer
+### `VisibilityLayer`
 
 Kind: `property`
 
@@ -2232,7 +2232,7 @@ One initially; all 32 bits are available. Zero excludes this item's canvas subtr
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-72b6d37ab173"></a>
-### Visible
+### `Visible`
 
 Kind: `property`
 
@@ -2250,7 +2250,7 @@ An actual local change notifies this item. Effective tree-visibility changes pro
 
 #### Value
 
-by default.
+true by default.
 
 #### Exceptions
 
@@ -2259,7 +2259,7 @@ by default.
 - `T:System.Exception`: A visibility notification or event handler throws after visibility changes.
 
 <a id="member-c8bdde9012ef"></a>
-### YSortEnabled
+### `YSortEnabled`
 
 Kind: `property`
 
@@ -2285,7 +2285,7 @@ False by default.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-3486ca44ebe2"></a>
-### ZAsRelative
+### `ZAsRelative`
 
 Kind: `property`
 
@@ -2299,7 +2299,7 @@ Gets or sets whether effective Z order accumulates ancestor Z values.
 
 #### Value
 
-by default.
+true by default.
 
 #### Exceptions
 
@@ -2307,7 +2307,7 @@ by default.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 
 <a id="member-bcc73c8cb71a"></a>
-### ZIndex
+### `ZIndex`
 
 Kind: `property`
 

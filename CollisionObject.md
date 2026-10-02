@@ -66,7 +66,7 @@ public abstract class Electron2D.CollisionObject
 ## Member Details
 
 <a id="member-51709426c611"></a>
-### .ctor
+### `CollisionObject()`
 
 Kind: `constructor`
 
@@ -79,7 +79,7 @@ protected CollisionObject()
 Creates an object in collision layer one with mask one.
 
 <a id="member-82110d15cf3d"></a>
-### CreateShapeOwner
+### `CreateShapeOwner(Electron2D.ElectronObject)`
 
 Kind: `method`
 
@@ -104,7 +104,7 @@ Zero when the registry is empty, otherwise one above its largest current owner I
 - `owner`: Owner object, or null; its lifetime does not control the group's shapes.
 
 <a id="member-2bd2162e4a00"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -113,7 +113,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-4a9be56fc753"></a>
-### GetCollisionLayerValue
+### `GetCollisionLayerValue(System.Int32)`
 
 Kind: `method`
 
@@ -134,7 +134,7 @@ Whether the bit is set.
 - `layerNumber`: A bit number from one through 32.
 
 <a id="member-760b905e00bf"></a>
-### GetCollisionMaskValue
+### `GetCollisionMaskValue(System.Int32)`
 
 Kind: `method`
 
@@ -155,7 +155,7 @@ Whether the bit is set.
 - `layerNumber`: A bit number from one through 32.
 
 <a id="member-cc7dabca913b"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -164,7 +164,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-4a87741a1030"></a>
-### GetRID
+### `GetRID()`
 
 Kind: `method`
 
@@ -181,7 +181,7 @@ Gets the stable server identity of this collision object.
 A nonempty RID unchanged by fixture rebuilds or scene attachment.
 
 <a id="member-8f1e94cacef8"></a>
-### GetShapeOwnerOneWayCollisionDirection
+### `GetShapeOwnerOneWayCollisionDirection(System.UInt32)`
 
 Kind: `method`
 
@@ -202,7 +202,7 @@ Down by default, before group rotation.
 - `ownerID`: A current owner ID.
 
 <a id="member-e5c170704c01"></a>
-### GetShapeOwnerOneWayCollisionMargin
+### `GetShapeOwnerOneWayCollisionMargin(System.UInt32)`
 
 Kind: `method`
 
@@ -223,7 +223,7 @@ Scene units; zero for a new manual group.
 - `ownerID`: A current owner ID.
 
 <a id="member-5b67c7b1fbc8"></a>
-### GetShapeOwners
+### `GetShapeOwners()`
 
 Kind: `method`
 
@@ -240,7 +240,7 @@ Returns a caller-owned array of current owner IDs in ascending order.
 Includes empty and disabled groups.
 
 <a id="member-32672f6985a9"></a>
-### IsShapeOwnerDisabled
+### `IsShapeOwnerDisabled(System.UInt32)`
 
 Kind: `method`
 
@@ -261,7 +261,7 @@ The stored disabled flag.
 - `ownerID`: A current owner ID.
 
 <a id="member-c29d7eb9aea5"></a>
-### IsShapeOwnerOneWayCollisionEnabled
+### `IsShapeOwnerOneWayCollisionEnabled(System.UInt32)`
 
 Kind: `method`
 
@@ -282,7 +282,7 @@ False for unconfigured groups and Area groups.
 - `ownerID`: A current owner ID.
 
 <a id="member-e75f598f8458"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -291,7 +291,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-4f1b44598e88"></a>
-### RemoveShapeOwner
+### `RemoveShapeOwner(System.UInt32)`
 
 Kind: `method`
 
@@ -308,7 +308,7 @@ Removes an owner group and all its shapes, renumbering later global indices.
 - `ownerID`: A current owner ID.
 
 <a id="member-f2c526b3b8d8"></a>
-### SetCollisionLayerValue
+### `SetCollisionLayerValue(System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -326,7 +326,7 @@ Changes a one-based collision-layer bit.
 - `value`: Whether the bit should be set.
 
 <a id="member-6f5e610b1691"></a>
-### SetCollisionMaskValue
+### `SetCollisionMaskValue(System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -344,7 +344,7 @@ Changes a one-based collision-mask bit.
 - `value`: Whether the bit should be set.
 
 <a id="member-36b02c55d9a5"></a>
-### ShapeFindOwner
+### `ShapeFindOwner(System.Int32)`
 
 Kind: `method`
 
@@ -369,7 +369,7 @@ The owner ID of that logical slot.
 - `T:System.ArgumentOutOfRangeException`: The global index is absent.
 
 <a id="member-b1fcf6870779"></a>
-### ShapeOwnerAddShape
+### `ShapeOwnerAddShape(System.UInt32, Electron2D.Shape)`
 
 Kind: `method`
 
@@ -392,7 +392,7 @@ Adds a borrowed shape to an owner and appends one global collision slot.
 - `T:System.ObjectDisposedException`: The shape is disposed.
 
 <a id="member-7b3397af23e9"></a>
-### ShapeOwnerClearShapes
+### `ShapeOwnerClearShapes(System.UInt32)`
 
 Kind: `method`
 
@@ -409,7 +409,7 @@ Removes all shapes from a group without removing its identity or configuration.
 - `ownerID`: A current owner ID.
 
 <a id="member-a6179dd4a43f"></a>
-### ShapeOwnerGetOwner
+### `ShapeOwnerGetOwner(System.UInt32)`
 
 Kind: `method`
 
@@ -430,7 +430,7 @@ The live object, or null when absent, collected or disposed.
 - `ownerID`: A current owner ID.
 
 <a id="member-747f6336625e"></a>
-### ShapeOwnerGetShape
+### `ShapeOwnerGetShape(System.UInt32, System.Int32)`
 
 Kind: `method`
 
@@ -456,7 +456,7 @@ The current borrowed resource identity; server-backed geometry belongs to its se
 - `shapeIndex`: Zero-based group-local index.
 
 <a id="member-0cc8e7a1a755"></a>
-### ShapeOwnerGetShapeCount
+### `ShapeOwnerGetShapeCount(System.UInt32)`
 
 Kind: `method`
 
@@ -477,7 +477,7 @@ The logical shape count, independent of compound native fixtures.
 - `ownerID`: A current owner ID.
 
 <a id="member-5f90ff73a385"></a>
-### ShapeOwnerGetShapeIndex
+### `ShapeOwnerGetShapeIndex(System.UInt32, System.Int32)`
 
 Kind: `method`
 
@@ -499,7 +499,7 @@ An append-order global index; later indices shift when any shape is removed.
 - `shapeIndex`: Zero-based group-local index.
 
 <a id="member-076cb0c30b7d"></a>
-### ShapeOwnerGetTransform
+### `ShapeOwnerGetTransform(System.UInt32)`
 
 Kind: `method`
 
@@ -520,7 +520,7 @@ The configured local pose.
 - `ownerID`: A current owner ID.
 
 <a id="member-debae93821d7"></a>
-### ShapeOwnerRemoveShape
+### `ShapeOwnerRemoveShape(System.UInt32, System.Int32)`
 
 Kind: `method`
 
@@ -538,7 +538,7 @@ Removes one group-local shape and renumbers later global indices.
 - `shapeIndex`: Zero-based group-local index.
 
 <a id="member-05771dbf4c83"></a>
-### ShapeOwnerSetDisabled
+### `ShapeOwnerSetDisabled(System.UInt32, System.Boolean)`
 
 Kind: `method`
 
@@ -556,7 +556,7 @@ Sets whether a group contributes active collision fixtures.
 - `disabled`: True removes active response/sensing without removing indexed shapes.
 
 <a id="member-f01ff3cb668a"></a>
-### ShapeOwnerSetOneWayCollision
+### `ShapeOwnerSetOneWayCollision(System.UInt32, System.Boolean)`
 
 Kind: `method`
 
@@ -574,7 +574,7 @@ Sets one-way response on a body group; Area setters have no effect.
 - `enable`: Whether response uses the configured pass-through direction.
 
 <a id="member-2c068d633abb"></a>
-### ShapeOwnerSetOneWayCollisionDirection
+### `ShapeOwnerSetOneWayCollisionDirection(System.UInt32, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -596,7 +596,7 @@ Sets the normalized local pass-through direction; Area setters have no effect.
 - `T:System.ArgumentException`: The vector is nonfinite.
 
 <a id="member-a3582b9930e6"></a>
-### ShapeOwnerSetOneWayCollisionMargin
+### `ShapeOwnerSetOneWayCollisionMargin(System.UInt32, System.Single)`
 
 Kind: `method`
 
@@ -618,7 +618,7 @@ Sets finite nonnegative one-way recovery margin in scene units; Area setters hav
 - `T:System.ArgumentOutOfRangeException`: The value is negative or nonfinite.
 
 <a id="member-a8f655b2976b"></a>
-### ShapeOwnerSetTransform
+### `ShapeOwnerSetTransform(System.UInt32, Electron2D.Transform)`
 
 Kind: `method`
 
@@ -640,7 +640,7 @@ Sets a finite translated/rotated unit-scale local pose for all group shapes.
 - `T:System.ArgumentException`: The transform is nonfinite, scaled or skewed.
 
 <a id="member-5e5bdb62b975"></a>
-### CollisionLayer
+### `CollisionLayer`
 
 Kind: `property`
 
@@ -657,7 +657,7 @@ Gets or sets the 32-bit collision category mask.
 One by default.
 
 <a id="member-c3b5f4c26abb"></a>
-### CollisionMask
+### `CollisionMask`
 
 Kind: `property`
 
@@ -674,7 +674,7 @@ Gets or sets the 32-bit categories accepted for collision.
 One by default.
 
 <a id="member-1bdb9af977fd"></a>
-### DisableMode
+### `DisableMode`
 
 Kind: `property`
 

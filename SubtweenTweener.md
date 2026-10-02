@@ -38,7 +38,7 @@ On completion, unused child time advances the parent's next step. A disposed chi
 ## Member Details
 
 <a id="member-1d9e08731391"></a>
-### SetDelay
+### `SetDelay(System.Double)`
 
 Kind: `method`
 

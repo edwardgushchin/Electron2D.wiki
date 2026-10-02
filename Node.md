@@ -170,7 +170,7 @@ Children may be any Node subtype. Spatial and drawing behavior belongs to Canvas
 ## Member Details
 
 <a id="member-f737ded1b64a"></a>
-### NotificationApplicationFocusIn
+### `NotificationApplicationFocusIn`
 
 Kind: `constant`
 
@@ -183,7 +183,7 @@ public const System.Int32 NotificationApplicationFocusIn = 2016
 Identifies that the application received keyboard focus.
 
 <a id="member-bec961b2f6a4"></a>
-### NotificationApplicationFocusOut
+### `NotificationApplicationFocusOut`
 
 Kind: `constant`
 
@@ -196,7 +196,7 @@ public const System.Int32 NotificationApplicationFocusOut = 2017
 Identifies that the application lost keyboard focus.
 
 <a id="member-3053505e8268"></a>
-### NotificationApplicationPaused
+### `NotificationApplicationPaused`
 
 Kind: `constant`
 
@@ -209,7 +209,7 @@ public const System.Int32 NotificationApplicationPaused = 2015
 Identifies that the application is about to be suspended.
 
 <a id="member-6b4b29c59e96"></a>
-### NotificationApplicationPipModeEntered
+### `NotificationApplicationPipModeEntered`
 
 Kind: `constant`
 
@@ -222,7 +222,7 @@ public const System.Int32 NotificationApplicationPipModeEntered = 2019
 Identifies that the application entered picture-in-picture mode.
 
 <a id="member-c1c4ce336e2c"></a>
-### NotificationApplicationPipModeExited
+### `NotificationApplicationPipModeExited`
 
 Kind: `constant`
 
@@ -235,7 +235,7 @@ public const System.Int32 NotificationApplicationPipModeExited = 2020
 Identifies that the application exited picture-in-picture mode.
 
 <a id="member-b4880ccf90b7"></a>
-### NotificationApplicationResumed
+### `NotificationApplicationResumed`
 
 Kind: `constant`
 
@@ -248,7 +248,7 @@ public const System.Int32 NotificationApplicationResumed = 2014
 Identifies that the application resumed after suspension.
 
 <a id="member-130eaded9ea3"></a>
-### NotificationChildOrderChanged
+### `NotificationChildOrderChanged`
 
 Kind: `constant`
 
@@ -261,7 +261,7 @@ public const System.Int32 NotificationChildOrderChanged = 24
 Identifies the notification sent after the direct child order changes.
 
 <a id="member-8da99adec32a"></a>
-### NotificationCrash
+### `NotificationCrash`
 
 Kind: `constant`
 
@@ -274,7 +274,7 @@ public const System.Int32 NotificationCrash = 2012
 Identifies a notification delivered immediately before an unrecoverable crash.
 
 <a id="member-111f8f3c3039"></a>
-### NotificationDisabled
+### `NotificationDisabled`
 
 Kind: `constant`
 
@@ -287,7 +287,7 @@ public const System.Int32 NotificationDisabled = 28
 Identifies the notification sent when the effective process mode becomes disabled.
 
 <a id="member-75afa6f0e243"></a>
-### NotificationDragBegin
+### `NotificationDragBegin`
 
 Kind: `constant`
 
@@ -300,7 +300,7 @@ public const System.Int32 NotificationDragBegin = 21
 Identifies the notification after a GUI drag payload becomes active.
 
 <a id="member-2e65790392fc"></a>
-### NotificationDragEnd
+### `NotificationDragEnd`
 
 Kind: `constant`
 
@@ -313,7 +313,7 @@ public const System.Int32 NotificationDragEnd = 22
 Identifies the notification after a GUI drag ends and its result commits.
 
 <a id="member-a3b6361466b1"></a>
-### NotificationEnabled
+### `NotificationEnabled`
 
 Kind: `constant`
 
@@ -326,7 +326,7 @@ public const System.Int32 NotificationEnabled = 29
 Identifies the notification sent when the effective process mode stops being disabled.
 
 <a id="member-a2af5bdcd1a6"></a>
-### NotificationEnterTree
+### `NotificationEnterTree`
 
 Kind: `constant`
 
@@ -339,7 +339,7 @@ public const System.Int32 NotificationEnterTree = 10
 Identifies the notification sent when a node enters an active Electron2D.SceneTree.
 
 <a id="member-7ff294953e86"></a>
-### NotificationExitTree
+### `NotificationExitTree`
 
 Kind: `constant`
 
@@ -352,7 +352,7 @@ public const System.Int32 NotificationExitTree = 11
 Identifies the notification sent after descendants exit and before this node leaves its tree.
 
 <a id="member-2e1b76c56ad4"></a>
-### NotificationInternalPhysicsProcess
+### `NotificationInternalPhysicsProcess`
 
 Kind: `constant`
 
@@ -369,7 +369,7 @@ Identifies an engine-internal physics-process callback notification.
 Built-in node logic uses this lane independently of Electron2D.Node.PhysicsProcessEnabled.
 
 <a id="member-4dd1be1a23ee"></a>
-### NotificationInternalProcess
+### `NotificationInternalProcess`
 
 Kind: `constant`
 
@@ -386,7 +386,7 @@ Identifies an engine-internal process callback notification.
 Built-in node logic uses this lane independently of Electron2D.Node.ProcessEnabled.
 
 <a id="member-38a27eccfc42"></a>
-### NotificationOsImeUpdate
+### `NotificationOsImeUpdate`
 
 Kind: `constant`
 
@@ -399,7 +399,7 @@ public const System.Int32 NotificationOsImeUpdate = 2013
 Identifies an input-method composition update supplied by the operating system.
 
 <a id="member-2f190370e01d"></a>
-### NotificationOsMemoryWarning
+### `NotificationOsMemoryWarning`
 
 Kind: `constant`
 
@@ -412,7 +412,7 @@ public const System.Int32 NotificationOsMemoryWarning = 2009
 Identifies an operating-system low-memory warning propagated by the active scene tree.
 
 <a id="member-e77360759a57"></a>
-### NotificationParented
+### `NotificationParented`
 
 Kind: `constant`
 
@@ -425,7 +425,7 @@ public const System.Int32 NotificationParented = 18
 Identifies the notification sent after a parent reference is assigned.
 
 <a id="member-2cb4fe9032b6"></a>
-### NotificationPathRenamed
+### `NotificationPathRenamed`
 
 Kind: `constant`
 
@@ -438,7 +438,7 @@ public const System.Int32 NotificationPathRenamed = 23
 Identifies the notification propagated when this node's path changes.
 
 <a id="member-f185831ae130"></a>
-### NotificationPaused
+### `NotificationPaused`
 
 Kind: `constant`
 
@@ -451,7 +451,7 @@ public const System.Int32 NotificationPaused = 14
 Identifies the notification sent when the owning tree becomes paused.
 
 <a id="member-6af6de8f822d"></a>
-### NotificationPhysicsProcess
+### `NotificationPhysicsProcess`
 
 Kind: `constant`
 
@@ -464,7 +464,7 @@ public const System.Int32 NotificationPhysicsProcess = 16
 Identifies a physics-process callback notification.
 
 <a id="member-c48d4ecdebc0"></a>
-### NotificationPostEnterTree
+### `NotificationPostEnterTree`
 
 Kind: `constant`
 
@@ -477,7 +477,7 @@ public const System.Int32 NotificationPostEnterTree = 27
 Identifies the notification sent after this node and its descendants finish entering a tree.
 
 <a id="member-6f6c56b482ea"></a>
-### NotificationProcess
+### `NotificationProcess`
 
 Kind: `constant`
 
@@ -490,7 +490,7 @@ public const System.Int32 NotificationProcess = 17
 Identifies a process callback notification.
 
 <a id="member-44a7354eac49"></a>
-### NotificationReady
+### `NotificationReady`
 
 Kind: `constant`
 
@@ -503,7 +503,7 @@ public const System.Int32 NotificationReady = 13
 Identifies the child-first notification sent when a node becomes ready.
 
 <a id="member-edc625b8e2ee"></a>
-### NotificationResetPhysicsInterpolation
+### `NotificationResetPhysicsInterpolation`
 
 Kind: `constant`
 
@@ -516,7 +516,7 @@ public const System.Int32 NotificationResetPhysicsInterpolation = 2001
 Identifies a recursive request to reset the displayed physics transform to the current logical transform.
 
 <a id="member-ebca225b443a"></a>
-### NotificationSceneInstantiated
+### `NotificationSceneInstantiated`
 
 Kind: `constant`
 
@@ -529,7 +529,7 @@ public const System.Int32 NotificationSceneInstantiated = 20
 Identifies the notification sent to the root after a packed scene is completely instantiated.
 
 <a id="member-5ee2d21a7bc3"></a>
-### NotificationTextServerChanged
+### `NotificationTextServerChanged`
 
 Kind: `constant`
 
@@ -542,7 +542,7 @@ public const System.Int32 NotificationTextServerChanged = 2018
 Identifies that the active text service changed.
 
 <a id="member-3d52c116bda3"></a>
-### NotificationTranslationChanged
+### `NotificationTranslationChanged`
 
 Kind: `constant`
 
@@ -555,7 +555,7 @@ public const System.Int32 NotificationTranslationChanged = 2010
 Identifies a notification that translated messages may have changed.
 
 <a id="member-33ae447fa069"></a>
-### NotificationUnparented
+### `NotificationUnparented`
 
 Kind: `constant`
 
@@ -568,7 +568,7 @@ public const System.Int32 NotificationUnparented = 19
 Identifies the notification sent after a parent reference is cleared.
 
 <a id="member-51774c359beb"></a>
-### NotificationUnpaused
+### `NotificationUnpaused`
 
 Kind: `constant`
 
@@ -581,7 +581,7 @@ public const System.Int32 NotificationUnpaused = 15
 Identifies the notification sent when the owning tree resumes from pause.
 
 <a id="member-ee42992c3653"></a>
-### NotificationWmAbout
+### `NotificationWmAbout`
 
 Kind: `constant`
 
@@ -594,7 +594,7 @@ public const System.Int32 NotificationWmAbout = 2011
 Identifies an operating-system request to show application information.
 
 <a id="member-fef6cd6c6311"></a>
-### .ctor
+### `Node()`
 
 Kind: `constructor`
 
@@ -607,7 +607,7 @@ public Node()
 Initializes a detached node with its runtime class name and no parent.
 
 <a id="member-83800f4c8bf8"></a>
-### ChildAdded
+### `ChildAdded`
 
 Kind: `event`
 
@@ -624,7 +624,7 @@ Occurs on the parent after a direct child is structurally attached and child ord
 The first argument is the publishing parent and the second is the child. Delivery is synchronous and precedes active-tree attachment of the child's subtree.
 
 <a id="member-a90f278dff4b"></a>
-### ChildEnteredTree
+### `ChildEnteredTree`
 
 Kind: `event`
 
@@ -641,7 +641,7 @@ Occurs on the direct parent when a child enters the active tree.
 The first argument is the publishing parent and the second is the entering child. Delivery follows that child's enter notification and event.
 
 <a id="member-6aeafc2f2878"></a>
-### ChildExitingTree
+### `ChildExitingTree`
 
 Kind: `event`
 
@@ -658,7 +658,7 @@ Occurs on the direct parent while a child is exiting the active tree.
 The first argument is the publishing parent and the second is the exiting child. Descendants have already exited, and the child's Electron2D.Node.Tree is still set.
 
 <a id="member-87b5fa96ac79"></a>
-### ChildOrderChanged
+### `ChildOrderChanged`
 
 Kind: `event`
 
@@ -675,7 +675,7 @@ Occurs after the order or membership of direct children changes.
 The argument is this parent node. Delivery is synchronous after Electron2D.Node.NotificationChildOrderChanged.
 
 <a id="member-337bbc019b81"></a>
-### ChildRemoved
+### `ChildRemoved`
 
 Kind: `event`
 
@@ -692,7 +692,7 @@ Occurs on the former parent after a direct child is detached and child order is 
 The first argument is the publishing former parent and the second is the removed child. Delivery is synchronous, and structural changes are not rolled back if a handler throws.
 
 <a id="member-5e2421a4f946"></a>
-### Ready
+### `Ready`
 
 Kind: `event`
 
@@ -709,7 +709,7 @@ Occurs after child-first ready notification delivery.
 SceneTree-managed delivery occurs once until Electron2D.Node.RequestReady resets the ready state.
 
 <a id="member-314b2c1666f8"></a>
-### Renamed
+### `Renamed`
 
 Kind: `event`
 
@@ -726,7 +726,7 @@ Occurs after an active node's own name changes and path notifications propagate.
 The argument is this node. Detached-node renames do not raise the event.
 
 <a id="member-8f5b3d0e223b"></a>
-### ReplacingBy
+### `ReplacingBy`
 
 Kind: `event`
 
@@ -743,7 +743,7 @@ Occurs after a replacement enters the former parent and before this node's child
 The argument is the live replacement. This node has already left its parent. A callback failure is collected while replacement continues.
 
 <a id="member-dd17e4946d82"></a>
-### TreeEntered
+### `TreeEntered`
 
 Kind: `event`
 
@@ -760,7 +760,7 @@ Occurs when this node enters an active scene tree.
 Delivery follows Electron2D.Node.NotificationEnterTree and precedes descendant entry.
 
 <a id="member-ee3471566dca"></a>
-### TreeExited
+### `TreeExited`
 
 Kind: `event`
 
@@ -774,10 +774,10 @@ Occurs after this node has left its scene tree.
 
 #### Remarks
 
-Electron2D.Node.Tree is already when handlers run.
+Electron2D.Node.Tree is already null when handlers run.
 
 <a id="member-ef555910a169"></a>
-### TreeExiting
+### `TreeExiting`
 
 Kind: `event`
 
@@ -794,7 +794,7 @@ Occurs while this node is exiting its active scene tree.
 Descendants have exited, Electron2D.Node.NotificationExitTree has run, and Electron2D.Node.Tree remains available.
 
 <a id="member-47177ec076bd"></a>
-### AddChild
+### `AddChild(Electron2D.Node, Electron2D.Node.InternalMode)`
 
 Kind: `method`
 
@@ -817,7 +817,7 @@ If this node is active, the child's subtree enters immediately and receives read
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: child is .
+- `T:System.ArgumentNullException`: child is null.
 - `T:System.ArgumentException`: child is this node.
 - `T:System.InvalidOperationException`: The operation would create a cycle, the child already has a parent or tree, a sibling name conflicts, or mutation occurs off the owner thread, or child order is blocked during notification propagation.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing, or disposal of child has started.
@@ -825,7 +825,7 @@ If this node is active, the child's subtree enters immediately and receives read
 - `T:System.ArgumentOutOfRangeException`: The internal mode is not defined.
 
 <a id="member-57ae0fac42ab"></a>
-### AddSibling
+### `AddSibling(Electron2D.Node)`
 
 Kind: `method`
 
@@ -843,14 +843,14 @@ Inserts a detached node immediately after this node in its parent's child order.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: sibling is .
+- `T:System.ArgumentNullException`: sibling is null.
 - `T:System.ArgumentException`: sibling is the destination parent.
 - `T:System.InvalidOperationException`: This node has no parent, insertion would create a cycle, the sibling is already attached, a name conflicts, or mutation occurs off the owner thread, or child order is blocked during notification propagation.
 - `T:System.ObjectDisposedException`: This node or its parent is disposing on another thread or has finished disposing, or disposal of sibling has started.
 - `T:System.AggregateException`: One or more structural, lifecycle, notification, or event callbacks fail after insertion begins.
 
 <a id="member-7aa2cbfce52c"></a>
-### AddToGroup
+### `AddToGroup(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -874,12 +874,12 @@ Adding an existing membership keeps it persistent once persistence has been requ
 #### Exceptions
 
 - `T:System.ArgumentException`: group is empty or whitespace.
-- `T:System.ArgumentNullException`: group is .
+- `T:System.ArgumentNullException`: group is null.
 - `T:System.InvalidOperationException`: An attached node is mutated off the owner thread.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-83bea4d06736"></a>
-### Atr
+### `Atr(System.String, System.String)`
 
 Kind: `method`
 
@@ -907,7 +907,7 @@ The resolved translation or the source message.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-36be09bd6c4a"></a>
-### AtrN
+### `AtrN(System.String, System.String, System.Int64, System.String)`
 
 Kind: `method`
 
@@ -937,7 +937,7 @@ The resolved form or the source form for the quantity.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-87508d0df826"></a>
-### CanAutoTranslate
+### `CanAutoTranslate()`
 
 Kind: `method`
 
@@ -959,7 +959,7 @@ True for the nearest ancestor's Always mode, or for a parentless inherited node.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-53efa402eb8a"></a>
-### CanProcess
+### `CanProcess()`
 
 Kind: `method`
 
@@ -973,7 +973,7 @@ Determines whether the resolved process mode allows callbacks in the current tre
 
 #### Returns
 
-while detached or disabled; otherwise the result of the resolved pause policy.
+false while detached or disabled; otherwise the result of the resolved pause policy.
 
 #### Exceptions
 
@@ -981,7 +981,7 @@ while detached or disabled; otherwise the result of the resolved pause policy.
 - `T:System.ObjectDisposedException`: This node or its tree is disposing on another thread, or has finished disposing.
 
 <a id="member-db55e4fadb3a"></a>
-### CancelFree
+### `CancelFree()`
 
 Kind: `method`
 
@@ -999,14 +999,14 @@ A stale queue entry may remain, but the tree ignores it when flushing.
 
 #### Returns
 
-when a request was pending; otherwise .
+true when a request was pending; otherwise false.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-01d5f058bda7"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -1031,7 +1031,7 @@ A non-null factory that creates a fresh node of the exact same runtime type.
 - `T:System.NotSupportedException`: A derived node has not explicitly supplied an instancing factory.
 
 <a id="member-5e2c52db06a9"></a>
-### CreateTween
+### `CreateTween()`
 
 Kind: `method`
 
@@ -1057,7 +1057,7 @@ A running empty tween that halts while this node is detached and is killed when 
 - `T:System.ObjectDisposedException`: The node or its tree is disposing or disposed.
 
 <a id="member-2682c14989a3"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -1070,7 +1070,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 Cancels queued deletion, detaches this node, recursively disposes every owned child, clears groups and event subscribers, and then calls the base implementation. Every teardown stage is attempted before failures are reported together.
 
 <a id="member-d9daec3de5a5"></a>
-### EnsureMutable
+### `EnsureMutable()`
 
 Kind: `method`
 
@@ -1092,7 +1092,7 @@ Derived node property setters should call this before changing state that can be
 - `T:System.ObjectDisposedException`: Disposal has started.
 
 <a id="member-af733cc3a4a4"></a>
-### FindChild
+### `FindChild(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -1106,7 +1106,7 @@ Finds the first descendant whose name matches a wildcard pattern.
 
 #### Returns
 
-The first matching node in depth-first pre-order, or .
+The first matching node in depth-first pre-order, or null.
 
 #### Parameters
 
@@ -1116,11 +1116,11 @@ The first matching node in depth-first pre-order, or .
 #### Exceptions
 
 - `T:System.ArgumentException`: pattern is empty or whitespace.
-- `T:System.ArgumentNullException`: pattern is .
+- `T:System.ArgumentNullException`: pattern is null.
 - `T:System.ObjectDisposedException`: This node or a recursively searched node is disposing on another thread, or has finished disposing.
 
 <a id="member-7e25dc332f04"></a>
-### FindChild
+### `FindChild(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -1129,7 +1129,7 @@ public TNode FindChild<TNode>(System.String pattern = "*", System.Boolean recurs
 ```
 
 <a id="member-59d4996a5b5e"></a>
-### FindChildren
+### `FindChildren(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -1153,11 +1153,11 @@ A read-only snapshot in depth-first pre-order.
 #### Exceptions
 
 - `T:System.ArgumentException`: pattern is empty or whitespace.
-- `T:System.ArgumentNullException`: pattern is .
+- `T:System.ArgumentNullException`: pattern is null.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-664cd7a8b418"></a>
-### FindChildren
+### `FindChildren(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -1166,7 +1166,7 @@ public IReadOnlyList<TNode> FindChildren<TNode>(System.String pattern = "*", Sys
 ```
 
 <a id="member-f6cba2111af1"></a>
-### FindParent
+### `FindParent(System.String)`
 
 Kind: `method`
 
@@ -1180,7 +1180,7 @@ Finds the nearest ancestor whose name matches a wildcard pattern.
 
 #### Returns
 
-The nearest matching ancestor, or .
+The nearest matching ancestor, or null.
 
 #### Parameters
 
@@ -1189,11 +1189,11 @@ The nearest matching ancestor, or .
 #### Exceptions
 
 - `T:System.ArgumentException`: pattern is empty or whitespace.
-- `T:System.ArgumentNullException`: pattern is .
+- `T:System.ArgumentNullException`: pattern is null.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-c7010cd8e0dd"></a>
-### GetChild
+### `GetChild(System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -1220,7 +1220,7 @@ The selected direct child.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-aa614277e4b8"></a>
-### GetChildCount
+### `GetChildCount(System.Boolean)`
 
 Kind: `method`
 
@@ -1245,7 +1245,7 @@ The ordinary child count or complete child count.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-134f94b6d49c"></a>
-### GetChildren
+### `GetChildren(System.Boolean)`
 
 Kind: `method`
 
@@ -1270,7 +1270,7 @@ A new array containing borrowed node identities.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-50b69ec0baa8"></a>
-### GetConfigurationWarnings
+### `GetConfigurationWarnings()`
 
 Kind: `method`
 
@@ -1296,7 +1296,7 @@ An empty array by default. Overrides return ordered warning messages and should 
 - `T:System.ObjectDisposedException`: This node is disposed.
 
 <a id="member-ed6185a1a43c"></a>
-### GetGroups
+### `GetGroups()`
 
 Kind: `method`
 
@@ -1317,7 +1317,7 @@ A read-only snapshot sorted using ordinal string order.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-1b4572288bba"></a>
-### GetIndex
+### `GetIndex(System.Boolean)`
 
 Kind: `method`
 
@@ -1343,7 +1343,7 @@ The zero-based sibling index, or `-1` when this node has no parent.
 - `T:System.InvalidOperationException`: An internal node is queried without including internal children.
 
 <a id="member-0473df766f06"></a>
-### GetNode
+### `GetNode(System.String)`
 
 Kind: `method`
 
@@ -1370,13 +1370,13 @@ The resolved node.
 #### Exceptions
 
 - `T:System.ArgumentException`: path is empty or whitespace.
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.InvalidOperationException`: An attached lookup runs off the scene owner thread.
 - `T:System.Collections.Generic.KeyNotFoundException`: No node exists at the requested path.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-abb3383a93af"></a>
-### GetNode
+### `GetNode(System.String)`
 
 Kind: `method`
 
@@ -1385,7 +1385,7 @@ public TNode GetNode<TNode>(System.String path)
 ```
 
 <a id="member-f6ad3947b18a"></a>
-### GetNodeOrNull
+### `GetNodeOrNull(System.String)`
 
 Kind: `method`
 
@@ -1403,7 +1403,7 @@ Absolute paths require active scene membership and start with the scene root's n
 
 #### Returns
 
-The resolved node, or when traversal cannot continue.
+The resolved node, or null when traversal cannot continue.
 
 #### Parameters
 
@@ -1412,12 +1412,12 @@ The resolved node, or when traversal cannot continue.
 #### Exceptions
 
 - `T:System.ArgumentException`: path is empty or whitespace.
-- `T:System.ArgumentNullException`: path is .
+- `T:System.ArgumentNullException`: path is null.
 - `T:System.InvalidOperationException`: An attached lookup runs off the scene owner thread.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-636551b6a73a"></a>
-### GetPath
+### `GetPath()`
 
 Kind: `method`
 
@@ -1442,7 +1442,7 @@ A slash-prefixed path that includes the hierarchy root name.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-2d490051864a"></a>
-### GetPathTo
+### `GetPathTo(Electron2D.Node, System.Boolean)`
 
 Kind: `method`
 
@@ -1469,12 +1469,12 @@ With useUniquePath, the first eligible unique node on the target side replaces t
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: node is .
+- `T:System.ArgumentNullException`: node is null.
 - `T:System.InvalidOperationException`: The nodes do not share a hierarchy root.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing, or disposal of node has started.
 
 <a id="member-055c0a172e58"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -1487,7 +1487,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 Appends this class's typed hierarchy, ownership, processing, and automatic translation descriptors to the inherited descriptors.
 
 <a id="member-cbd3bfba08c2"></a>
-### GetTreeString
+### `GetTreeString()`
 
 Kind: `method`
 
@@ -1513,7 +1513,7 @@ One path per line, starting with a dot for this node, with a trailing newline.
 - `T:System.ObjectDisposedException`: This node is disposed.
 
 <a id="member-f72eada194bc"></a>
-### GetTreeStringPretty
+### `GetTreeStringPretty()`
 
 Kind: `method`
 
@@ -1539,7 +1539,7 @@ A tree starting with this node's name and ending in a newline.
 - `T:System.ObjectDisposedException`: This node is disposed.
 
 <a id="member-412653cf5b5e"></a>
-### GetViewport
+### `GetViewport()`
 
 Kind: `method`
 
@@ -1560,7 +1560,7 @@ The nearest viewport ancestor, or null in a hierarchy without a viewport.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-ead483f71dde"></a>
-### GetWindow
+### `GetWindow()`
 
 Kind: `method`
 
@@ -1581,7 +1581,7 @@ The nearest window ancestor, or null in a hierarchy without a window.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-a2da17102ca1"></a>
-### HasNode
+### `HasNode(System.String)`
 
 Kind: `method`
 
@@ -1609,7 +1609,7 @@ True when the target node exists; false when traversal cannot continue.
 - `T:System.ObjectDisposedException`: This node is disposed.
 
 <a id="member-58af6c59aa93"></a>
-### IsAncestorOf
+### `IsAncestorOf(Electron2D.Node)`
 
 Kind: `method`
 
@@ -1623,7 +1623,7 @@ Determines whether this node is a strict ancestor of another node.
 
 #### Returns
 
-when this node appears in the parent chain; otherwise .
+true when this node appears in the parent chain; otherwise false.
 
 #### Parameters
 
@@ -1631,11 +1631,11 @@ when this node appears in the parent chain; otherwise .
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: node is .
+- `T:System.ArgumentNullException`: node is null.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-da7e33b03a5e"></a>
-### IsGreaterThan
+### `IsGreaterThan(Electron2D.Node)`
 
 Kind: `method`
 
@@ -1662,7 +1662,7 @@ True when this node is later; descendants follow their ancestors.
 - `T:System.ObjectDisposedException`: Either node is disposed.
 
 <a id="member-c2977f93f2bd"></a>
-### IsInGroup
+### `IsInGroup(System.String)`
 
 Kind: `method`
 
@@ -1676,7 +1676,7 @@ Determines whether this node belongs to a case-sensitive group.
 
 #### Returns
 
-when this node is a member; otherwise .
+true when this node is a member; otherwise false.
 
 #### Parameters
 
@@ -1685,11 +1685,11 @@ when this node is a member; otherwise .
 #### Exceptions
 
 - `T:System.ArgumentException`: group is empty or whitespace.
-- `T:System.ArgumentNullException`: group is .
+- `T:System.ArgumentNullException`: group is null.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-1dc6cf46f8bb"></a>
-### IsPhysicsInterpolated
+### `IsPhysicsInterpolated()`
 
 Kind: `method`
 
@@ -1711,7 +1711,7 @@ True when this node selects On or inherits an enabled ancestor; a root inherits 
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-f4952107143d"></a>
-### IsPhysicsInterpolatedAndEnabled
+### `IsPhysicsInterpolatedAndEnabled()`
 
 Kind: `method`
 
@@ -1733,7 +1733,7 @@ False while detached or when the scene-wide setting or inherited policy is off.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-07af456041bd"></a>
-### MoveChild
+### `MoveChild(Electron2D.Node, System.Int32)`
 
 Kind: `method`
 
@@ -1752,7 +1752,7 @@ Moves a direct child to another sibling index.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: child is .
+- `T:System.ArgumentNullException`: child is null.
 - `T:System.ArgumentException`: child is not a direct child.
 - `T:System.ArgumentOutOfRangeException`: index does not resolve to an existing child position.
 - `T:System.InvalidOperationException`: An attached node is mutated off the owner thread or its child order is blocked during notification propagation.
@@ -1760,7 +1760,7 @@ Moves a direct child to another sibling index.
 - `T:System.AggregateException`: One or more child-order or tree-change callbacks fail after the order changes.
 
 <a id="member-7bfb81e7ce49"></a>
-### OnEnterTree
+### `OnEnterTree()`
 
 Kind: `method`
 
@@ -1777,7 +1777,7 @@ Called synchronously when this node enters an active scene tree.
 Electron2D.Node.Tree is already assigned. The callback runs parent-first, before Electron2D.Node.TreeEntered, before descendants enter, and on the tree owner thread during SceneTree-managed lifecycle.
 
 <a id="member-6dcbdbcdf88c"></a>
-### OnExitTree
+### `OnExitTree()`
 
 Kind: `method`
 
@@ -1794,7 +1794,7 @@ Called synchronously when this node exits an active scene tree.
 Descendants have already exited and Electron2D.Node.Tree remains assigned. The callback precedes Electron2D.Node.TreeExiting and runs on the tree owner thread during SceneTree-managed lifecycle.
 
 <a id="member-2650110e5641"></a>
-### OnInput
+### `OnInput(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -1815,7 +1815,7 @@ The callback runs synchronously on the scene-tree owner thread when Electron2D.N
 - `event`: The live caller-owned event being dispatched.
 
 <a id="member-a7a67965cc9d"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -1828,7 +1828,7 @@ protected override System.Void OnNotification(System.Int32 what)
 Calls the base implementation, then maps enter, exit, ready, process, and physics-process notification IDs to the corresponding typed virtual callbacks. Pause and application-suspend notifications reset eligible physics presentation history. Manual Electron2D.ElectronObject.Notify(System.Int32) calls invoke callbacks but do not mutate tree membership, ready state, or delta values.
 
 <a id="member-c212a7ebeb61"></a>
-### OnPhysicsProcess
+### `OnPhysicsProcess(System.Double)`
 
 Kind: `method`
 
@@ -1849,7 +1849,7 @@ The callback is not auto-enabled by overriding it; Electron2D.Node.PhysicsProces
 - `delta`: The finite non-negative physics-step delta in seconds.
 
 <a id="member-c7f9b3f0b439"></a>
-### OnProcess
+### `OnProcess(System.Double)`
 
 Kind: `method`
 
@@ -1870,7 +1870,7 @@ The callback is not auto-enabled by overriding it; Electron2D.Node.ProcessEnable
 - `delta`: The finite non-negative frame delta in seconds.
 
 <a id="member-c81fc9e20eaa"></a>
-### OnReady
+### `OnReady()`
 
 Kind: `method`
 
@@ -1887,7 +1887,7 @@ Called synchronously when this node receives SceneTree-managed ready delivery.
 Children are ready first. The callback precedes Electron2D.Node.Ready, is one-shot until Electron2D.Node.RequestReady, and runs on the owner thread during SceneTree-managed delivery. Manual notification runs on its caller's thread.
 
 <a id="member-76e1ce25ab4f"></a>
-### OnShortcutInput
+### `OnShortcutInput(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -1908,7 +1908,7 @@ Enable Electron2D.Node.ShortcutInputEnabled to participate. Delivery is pause-aw
 - `event`: The live borrowed event; do not retain or dispose it.
 
 <a id="member-f0ca20e67820"></a>
-### OnUnhandledInput
+### `OnUnhandledInput(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -1929,7 +1929,7 @@ The callback runs synchronously on the scene-tree owner thread when Electron2D.N
 - `event`: The live caller-owned event being dispatched.
 
 <a id="member-f3740890b465"></a>
-### OnUnhandledKeyInput
+### `OnUnhandledKeyInput(Electron2D.InputEventKey)`
 
 Kind: `method`
 
@@ -1950,7 +1950,7 @@ The callback runs synchronously on the scene-tree owner thread when Electron2D.N
 - `event`: The live caller-owned keyboard event being dispatched.
 
 <a id="member-15f0a3fa312f"></a>
-### PrintTree
+### `PrintTree()`
 
 Kind: `method`
 
@@ -1967,7 +1967,7 @@ Writes the relative tree string to standard output.
 The tree string already ends in a newline; printing adds another, matching the reference diagnostic.
 
 <a id="member-abfa031d799a"></a>
-### PrintTreePretty
+### `PrintTreePretty()`
 
 Kind: `method`
 
@@ -1984,7 +1984,7 @@ Writes the indented tree string to standard output.
 The tree string already ends in a newline; printing adds another.
 
 <a id="member-2f8477075432"></a>
-### PropagateNotification
+### `PropagateNotification(System.Int32)`
 
 Kind: `method`
 
@@ -2011,7 +2011,7 @@ Direct child insertion, removal and reordering are rejected while this node is b
 - `T:System.AggregateException`: One or more callbacks fail after traversal continues.
 
 <a id="member-10e2cc36dbba"></a>
-### QueueFree
+### `QueueFree()`
 
 Kind: `method`
 
@@ -2033,7 +2033,7 @@ A request made while already detached is queued if the node later enters a tree.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-e1dfdb50e32a"></a>
-### RemoveChild
+### `RemoveChild(Electron2D.Node)`
 
 Kind: `method`
 
@@ -2051,7 +2051,7 @@ An active subtree exits its tree child-first before the parent reference is clea
 
 #### Returns
 
-when the node was a direct child and was detached; otherwise .
+true when the node was a direct child and was detached; otherwise false.
 
 #### Parameters
 
@@ -2059,13 +2059,13 @@ when the node was a direct child and was detached; otherwise .
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: child is .
+- `T:System.ArgumentNullException`: child is null.
 - `T:System.InvalidOperationException`: An attached node is mutated off the owner thread, this parent is exiting or propagating a notification, or the child is in tree lifecycle delivery.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 - `T:System.AggregateException`: One or more lifecycle, notification, or event callbacks fail after removal begins.
 
 <a id="member-c64b893b1ee2"></a>
-### RemoveFromGroup
+### `RemoveFromGroup(System.String)`
 
 Kind: `method`
 
@@ -2079,7 +2079,7 @@ Removes this node from a case-sensitive group.
 
 #### Returns
 
-when membership existed and was removed; otherwise .
+true when membership existed and was removed; otherwise false.
 
 #### Parameters
 
@@ -2088,12 +2088,12 @@ when membership existed and was removed; otherwise .
 #### Exceptions
 
 - `T:System.ArgumentException`: group is empty or whitespace.
-- `T:System.ArgumentNullException`: group is .
+- `T:System.ArgumentNullException`: group is null.
 - `T:System.InvalidOperationException`: An attached node is mutated off the owner thread.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-f9e0c8499b87"></a>
-### Reparent
+### `Reparent(Electron2D.Node, System.Boolean)`
 
 Kind: `method`
 
@@ -2116,14 +2116,14 @@ The operation detaches first and then appends to newParent; callback failures ar
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: newParent is .
+- `T:System.ArgumentNullException`: newParent is null.
 - `T:System.ArgumentException`: The destination validation rejects this node as its own child.
 - `T:System.InvalidOperationException`: This node has no parent, the move creates a cycle, a destination child name conflicts, either attached hierarchy is accessed off its owner thread, this node or its current parent is in protected tree lifecycle delivery, or a derived placement model rejects its destination.
 - `T:System.ObjectDisposedException`: This node or newParent is disposing on another thread or has finished disposing.
 - `T:System.AggregateException`: One or more structural, lifecycle, notification, or event callbacks fail after reparenting begins.
 
 <a id="member-7e8c5c04c20b"></a>
-### ReplaceBy
+### `ReplaceBy(Electron2D.Node, System.Boolean)`
 
 Kind: `method`
 
@@ -2153,7 +2153,7 @@ This node remains alive and detached. The replacement keeps its existing childre
 - `T:System.AggregateException`: One or more structural or lifecycle callbacks failed after mutation began.
 
 <a id="member-0ec97b28ea69"></a>
-### RequestReady
+### `RequestReady()`
 
 Kind: `method`
 
@@ -2175,7 +2175,7 @@ The method only resets stored ready state; it never delivers ready immediately.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-cf88b3336c0a"></a>
-### ResetPhysicsInterpolation
+### `ResetPhysicsInterpolation()`
 
 Kind: `method`
 
@@ -2197,7 +2197,7 @@ While interpolation is enabled, delivers Electron2D.Node.NotificationResetPhysic
 - `T:System.AggregateException`: A notification callback failed after later descendants were attempted.
 
 <a id="member-19b9404f3c61"></a>
-### SetTranslationDomainInherited
+### `SetTranslationDomainInherited()`
 
 Kind: `method`
 
@@ -2215,7 +2215,7 @@ Restores inheritance of the parent's translation domain, or the main domain with
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-50d286eed940"></a>
-### UpdateConfigurationWarnings
+### `UpdateConfigurationWarnings()`
 
 Kind: `method`
 
@@ -2238,7 +2238,7 @@ Emits SceneTree.NodeConfigurationWarningChanged synchronously only when this nod
 - `T:System.Exception`: A warning-change subscriber fails.
 
 <a id="member-05cacb2d32f4"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 
@@ -2255,7 +2255,7 @@ Rejects disposal during tree lifecycle or notification delivery, or of an active
 - `T:System.InvalidOperationException`: This node is in lifecycle or notification delivery, its parent is exiting or propagating a notification, it is an active tree root, or disposal is attempted off the owner thread.
 
 <a id="member-cf912e4b74a9"></a>
-### ValidateMutation
+### `ValidateMutation()`
 
 Kind: `method`
 
@@ -2264,7 +2264,7 @@ protected override System.Void ValidateMutation()
 ```
 
 <a id="member-cc71eac0e990"></a>
-### AutoTranslateMode
+### `AutoTranslateMode`
 
 Kind: `property`
 
@@ -2287,7 +2287,7 @@ Electron2D.NodeAutoTranslateMode.Inherit by default; a scene root resolves it fr
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-91ced3b2ed57"></a>
-### ChildCount
+### `ChildCount`
 
 Kind: `property`
 
@@ -2308,7 +2308,7 @@ The current child count.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 
 <a id="member-65a26ff32a29"></a>
-### Children
+### `Children`
 
 Kind: `property`
 
@@ -2325,7 +2325,7 @@ Gets a live read-only view of the ordered ordinary direct children.
 A view excluding internal children; later hierarchy changes are visible through it.
 
 <a id="member-8f21432d4657"></a>
-### InputEnabled
+### `InputEnabled`
 
 Kind: `property`
 
@@ -2343,7 +2343,7 @@ Eligible nodes are visited in reverse depth-first order before unhandled-input s
 
 #### Value
 
-by default.
+false by default.
 
 #### Exceptions
 
@@ -2351,7 +2351,7 @@ by default.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 
 <a id="member-61f4f8aa8e8c"></a>
-### IsInsideTree
+### `IsInsideTree`
 
 Kind: `property`
 
@@ -2365,10 +2365,10 @@ Gets whether this node currently belongs to a scene tree.
 
 #### Value
 
-when Electron2D.Node.Tree is non-null.
+true when Electron2D.Node.Tree is non-null.
 
 <a id="member-c937918a0926"></a>
-### IsNodeReady
+### `IsNodeReady`
 
 Kind: `property`
 
@@ -2389,7 +2389,7 @@ Manual Electron2D.ElectronObject.Notify(System.Int32) delivery of Electron2D.Nod
 The stored ready state. It remains true after detachment until Electron2D.Node.RequestReady is called.
 
 <a id="member-ee8113a1676a"></a>
-### IsQueuedForDeletion
+### `IsQueuedForDeletion`
 
 Kind: `property`
 
@@ -2406,7 +2406,7 @@ Gets whether deletion has been requested through Electron2D.Node.QueueFree.
 An atomic snapshot of the deletion-request flag.
 
 <a id="member-6d0d5b170a03"></a>
-### Name
+### `Name`
 
 Kind: `property`
 
@@ -2434,7 +2434,7 @@ The nonblank name, initialized to Electron2D.ElectronObject.ClassName.
 - `T:System.AggregateException`: One or more path, node-renamed, or tree-renamed callbacks fail after the name changes.
 
 <a id="member-81cc2050e729"></a>
-### Owner
+### `Owner`
 
 Kind: `property`
 
@@ -2452,7 +2452,7 @@ A scene root does not own itself. Removing or reparenting a subtree automaticall
 
 #### Value
 
-An ancestor node, or when this node is not stored by an ancestor scene root.
+An ancestor node, or null when this node is not stored by an ancestor scene root.
 
 #### Exceptions
 
@@ -2461,7 +2461,7 @@ An ancestor node, or when this node is not stored by an ancestor scene root.
 - `T:System.ObjectDisposedException`: This node or the assigned owner is disposing or disposed.
 
 <a id="member-5a515b47c6fb"></a>
-### Parent
+### `Parent`
 
 Kind: `property`
 
@@ -2475,10 +2475,10 @@ Gets the direct parent.
 
 #### Value
 
-The owning parent, or while detached.
+The owning parent, or null while detached.
 
 <a id="member-0b1f80c66499"></a>
-### PhysicsInterpolationMode
+### `PhysicsInterpolationMode`
 
 Kind: `property`
 
@@ -2505,7 +2505,7 @@ Inherit for ordinary nodes; Control starts Off.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-6c8837426c28"></a>
-### PhysicsProcessDeltaTime
+### `PhysicsProcessDeltaTime`
 
 Kind: `property`
 
@@ -2526,7 +2526,7 @@ Electron2D.Engine applies Electron2D.Engine.TimeScale before an Engine-driven de
 The last delivered physics-process delta in seconds, or zero before the first managed delivery.
 
 <a id="member-feebdbce2139"></a>
-### PhysicsProcessEnabled
+### `PhysicsProcessEnabled`
 
 Kind: `property`
 
@@ -2540,7 +2540,7 @@ Gets or sets whether this node participates in host-driven physics-process frame
 
 #### Value
 
-by default.
+false by default.
 
 #### Exceptions
 
@@ -2548,7 +2548,7 @@ by default.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 
 <a id="member-68ae99e190fe"></a>
-### PhysicsProcessPriority
+### `PhysicsProcessPriority`
 
 Kind: `property`
 
@@ -2570,7 +2570,7 @@ Any integer; the default is zero. Equal priorities retain captured tree order.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 
 <a id="member-d9966fb88479"></a>
-### ProcessDeltaTime
+### `ProcessDeltaTime`
 
 Kind: `property`
 
@@ -2591,7 +2591,7 @@ Electron2D.Engine applies Electron2D.Engine.TimeScale before an Engine-driven de
 The last delivered process delta in seconds, or zero before the first managed delivery.
 
 <a id="member-bcbc7fdb44e5"></a>
-### ProcessEnabled
+### `ProcessEnabled`
 
 Kind: `property`
 
@@ -2605,7 +2605,7 @@ Gets or sets whether this node participates in host-driven process frames.
 
 #### Value
 
-by default.
+false by default.
 
 #### Exceptions
 
@@ -2613,7 +2613,7 @@ by default.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 
 <a id="member-a022e2df2445"></a>
-### ProcessMode
+### `ProcessMode`
 
 Kind: `property`
 
@@ -2641,7 +2641,7 @@ Electron2D.ProcessMode.Inherit by default.
 - `T:System.AggregateException`: Enabled or disabled notification callbacks throw after all affected nodes are notified.
 
 <a id="member-8c6e2096dfa0"></a>
-### ProcessPriority
+### `ProcessPriority`
 
 Kind: `property`
 
@@ -2663,7 +2663,7 @@ Any integer; the default is zero. Equal priorities retain captured tree order.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 
 <a id="member-7d19ce2cd8ce"></a>
-### SceneFilePath
+### `SceneFilePath`
 
 Kind: `property`
 
@@ -2684,7 +2684,7 @@ The value is assigned by packed-scene instantiation and is not inherited by desc
 The packed-scene path for an instantiated external scene root; otherwise an empty string.
 
 <a id="member-ea3452e5f967"></a>
-### ShortcutInputEnabled
+### `ShortcutInputEnabled`
 
 Kind: `property`
 
@@ -2710,7 +2710,7 @@ False initially; overriding the callback does not enable it automatically.
 - `T:System.ObjectDisposedException`: The node has finished disposing.
 
 <a id="member-318cb0d5ddc4"></a>
-### TranslationDomain
+### `TranslationDomain`
 
 Kind: `property`
 
@@ -2737,7 +2737,7 @@ The effective domain, or the empty main domain for a parentless node without an 
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-dec55797e68a"></a>
-### Tree
+### `Tree`
 
 Kind: `property`
 
@@ -2751,10 +2751,10 @@ Gets the active scene tree containing this node.
 
 #### Value
 
-The owning tree, or while detached.
+The owning tree, or null while detached.
 
 <a id="member-1a382d735587"></a>
-### UnhandledInputEnabled
+### `UnhandledInputEnabled`
 
 Kind: `property`
 
@@ -2772,7 +2772,7 @@ This final stage runs for every event that remains unhandled.
 
 #### Value
 
-by default.
+false by default.
 
 #### Exceptions
 
@@ -2780,7 +2780,7 @@ by default.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 
 <a id="member-3cb90e6b23dc"></a>
-### UnhandledKeyInputEnabled
+### `UnhandledKeyInputEnabled`
 
 Kind: `property`
 
@@ -2798,7 +2798,7 @@ The stage is skipped for non-keyboard events and after Electron2D.SceneTree.SetI
 
 #### Value
 
-by default.
+false by default.
 
 #### Exceptions
 
@@ -2806,7 +2806,7 @@ by default.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 
 <a id="member-4dd46924827d"></a>
-### UniqueNameInOwner
+### `UniqueNameInOwner`
 
 Kind: `property`
 

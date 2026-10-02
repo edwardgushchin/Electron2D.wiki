@@ -36,7 +36,7 @@ public enum Electron2D.DisplayServer.FileDialogMode
 ## Member Details
 
 <a id="member-5f12a7f5de2a"></a>
-### OpenAny
+### `OpenAny`
 
 Kind: `enumValue`
 
@@ -49,7 +49,7 @@ public const Electron2D.DisplayServer.FileDialogMode OpenAny = 3
 Selects either a file or a directory; unavailable in the current native backend.
 
 <a id="member-ab6e15954116"></a>
-### OpenDirectory
+### `OpenDirectory`
 
 Kind: `enumValue`
 
@@ -62,7 +62,7 @@ public const Electron2D.DisplayServer.FileDialogMode OpenDirectory = 2
 Selects one directory.
 
 <a id="member-02aba1b2d492"></a>
-### OpenFile
+### `OpenFile`
 
 Kind: `enumValue`
 
@@ -75,7 +75,7 @@ public const Electron2D.DisplayServer.FileDialogMode OpenFile = 0
 Selects one existing file.
 
 <a id="member-60c945c355d4"></a>
-### OpenFiles
+### `OpenFiles`
 
 Kind: `enumValue`
 
@@ -88,7 +88,7 @@ public const Electron2D.DisplayServer.FileDialogMode OpenFiles = 1
 Selects multiple existing files.
 
 <a id="member-08ec513c494b"></a>
-### SaveFile
+### `SaveFile`
 
 Kind: `enumValue`
 

@@ -37,7 +37,7 @@ public enum Electron2D.TextureRectExpandMode
 ## Member Details
 
 <a id="member-44203c69783b"></a>
-### FitHeight
+### `FitHeight`
 
 Kind: `enumValue`
 
@@ -50,7 +50,7 @@ public const Electron2D.TextureRectExpandMode FitHeight = 4
 Uses current control width as minimum height.
 
 <a id="member-5ee05dc087b0"></a>
-### FitHeightProportional
+### `FitHeightProportional`
 
 Kind: `enumValue`
 
@@ -63,7 +63,7 @@ public const Electron2D.TextureRectExpandMode FitHeightProportional = 5
 Derives minimum height from current width and texture aspect.
 
 <a id="member-a24bf018d761"></a>
-### FitWidth
+### `FitWidth`
 
 Kind: `enumValue`
 
@@ -76,7 +76,7 @@ public const Electron2D.TextureRectExpandMode FitWidth = 2
 Uses current control height as minimum width.
 
 <a id="member-c377f0cb8d32"></a>
-### FitWidthProportional
+### `FitWidthProportional`
 
 Kind: `enumValue`
 
@@ -89,7 +89,7 @@ public const Electron2D.TextureRectExpandMode FitWidthProportional = 3
 Derives minimum width from current height and texture aspect.
 
 <a id="member-d1f83e231847"></a>
-### IgnoreSize
+### `IgnoreSize`
 
 Kind: `enumValue`
 
@@ -102,7 +102,7 @@ public const Electron2D.TextureRectExpandMode IgnoreSize = 1
 Contributes no texture minimum.
 
 <a id="member-886db0bdfd4f"></a>
-### KeepSize
+### `KeepSize`
 
 Kind: `enumValue`
 

@@ -37,7 +37,7 @@ public enum Electron2D.Viewport.AnisotropicFiltering
 ## Member Details
 
 <a id="member-ba163812a57e"></a>
-### Anisotropy16X
+### `Anisotropy16X`
 
 Kind: `enumValue`
 
@@ -50,7 +50,7 @@ public const Electron2D.Viewport.AnisotropicFiltering Anisotropy16X = 4
 At most sixteen samples.
 
 <a id="member-43aa7b380ff8"></a>
-### Anisotropy2X
+### `Anisotropy2X`
 
 Kind: `enumValue`
 
@@ -63,7 +63,7 @@ public const Electron2D.Viewport.AnisotropicFiltering Anisotropy2X = 1
 At most two samples.
 
 <a id="member-5e7b3a1ca8d5"></a>
-### Anisotropy4X
+### `Anisotropy4X`
 
 Kind: `enumValue`
 
@@ -76,7 +76,7 @@ public const Electron2D.Viewport.AnisotropicFiltering Anisotropy4X = 2
 At most four samples; the default.
 
 <a id="member-93fb177905e5"></a>
-### Anisotropy8X
+### `Anisotropy8X`
 
 Kind: `enumValue`
 
@@ -89,7 +89,7 @@ public const Electron2D.Viewport.AnisotropicFiltering Anisotropy8X = 3
 At most eight samples.
 
 <a id="member-3ebabe4a7ff1"></a>
-### Disabled
+### `Disabled`
 
 Kind: `enumValue`
 
@@ -102,7 +102,7 @@ public const Electron2D.Viewport.AnisotropicFiltering Disabled = 0
 Disables anisotropy.
 
 <a id="member-180fd9188e29"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 

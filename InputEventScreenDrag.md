@@ -49,7 +49,7 @@ public sealed class Electron2D.InputEventScreenDrag
 ## Member Details
 
 <a id="member-e2bc11aecc22"></a>
-### .ctor
+### `InputEventScreenDrag()`
 
 Kind: `constructor`
 
@@ -58,7 +58,7 @@ public InputEventScreenDrag()
 ```
 
 <a id="member-2edf3c779162"></a>
-### Accumulate
+### `Accumulate(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -71,7 +71,7 @@ public override System.Boolean Accumulate(Electron2D.InputEvent withEvent)
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the complete accumulated state is assigned.
 
 <a id="member-ce2309e979c9"></a>
-### AsText
+### `AsText()`
 
 Kind: `method`
 
@@ -96,7 +96,7 @@ The signed contact index, local position and local velocity.
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-c0d45a056022"></a>
-### CopyEventStateTo
+### `CopyEventStateTo(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -105,7 +105,7 @@ protected override System.Void CopyEventStateTo(Electron2D.InputEvent target)
 ```
 
 <a id="member-1abd3e7298dd"></a>
-### CreateEventInstance
+### `CreateEventInstance()`
 
 Kind: `method`
 
@@ -114,7 +114,7 @@ protected override Electron2D.InputEvent CreateEventInstance()
 ```
 
 <a id="member-1bd22d1216a2"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -123,7 +123,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-e628e6d0dd83"></a>
-### XformedBy
+### `XformedBy(Electron2D.Transform, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -136,7 +136,7 @@ public override Electron2D.InputEvent XformedBy(Electron2D.Transform transform, 
 - `T:System.ArgumentOutOfRangeException`: transform or localOffset is nonfinite, or transformed coordinates overflow; rejected before copying.
 
 <a id="member-fbfd4fb4e8ae"></a>
-### Index
+### `Index`
 
 Kind: `property`
 
@@ -158,7 +158,7 @@ A signed identifier matching the corresponding touch event.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-7b2ab4f30533"></a>
-### PenInverted
+### `PenInverted`
 
 Kind: `property`
 
@@ -172,7 +172,7 @@ Gets or sets whether the eraser end of a stylus generated the event.
 
 #### Value
 
-by default.
+false by default.
 
 #### Exceptions
 
@@ -180,7 +180,7 @@ by default.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-200ba76de5cc"></a>
-### Position
+### `Position`
 
 Kind: `property`
 
@@ -202,7 +202,7 @@ The source position in pixels, retained without normalization.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-ae7c9fb3dd1e"></a>
-### Pressure
+### `Pressure`
 
 Kind: `property`
 
@@ -224,7 +224,7 @@ The source pressure, normally from zero through one; arbitrary values are retain
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-6ae64ae856f5"></a>
-### Relative
+### `Relative`
 
 Kind: `property`
 
@@ -246,7 +246,7 @@ The source content-scaled delta in pixels.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-f5b66c989411"></a>
-### ScreenRelative
+### `ScreenRelative`
 
 Kind: `property`
 
@@ -268,7 +268,7 @@ The source delta in screen pixels that is not transformed.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-611713140a5b"></a>
-### ScreenVelocity
+### `ScreenVelocity`
 
 Kind: `property`
 
@@ -290,7 +290,7 @@ The source velocity in screen pixels per second that is not transformed.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-cd993d0205af"></a>
-### Tilt
+### `Tilt`
 
 Kind: `property`
 
@@ -312,7 +312,7 @@ The source tilt components, normally from minus one through one; arbitrary value
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-b1778a57d489"></a>
-### Velocity
+### `Velocity`
 
 Kind: `property`
 

@@ -57,7 +57,7 @@ Lookups use exact, case-sensitive domain, context, and source-message keys, then
 ## Member Details
 
 <a id="member-b0637be17397"></a>
-### AddPluralTranslation
+### `AddPluralTranslation(System.Globalization.CultureInfo, System.String, System.String, System.String, System.Func<System.Int64, System.String>, System.String)`
 
 Kind: `method`
 
@@ -80,10 +80,10 @@ Adds or replaces one plural translation selector.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: culture, domain, singular, plural, or selector is .
+- `T:System.ArgumentNullException`: culture, domain, singular, plural, or selector is null.
 
 <a id="member-6e2f5dfef3ee"></a>
-### AddTranslation
+### `AddTranslation(Electron2D.Translation, System.String)`
 
 Kind: `method`
 
@@ -110,7 +110,7 @@ The most recently registered resource wins within one locale. Disposing the reso
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-127587bc74bc"></a>
-### AddTranslation
+### `AddTranslation(System.Globalization.CultureInfo, System.String, System.String, System.String, System.String)`
 
 Kind: `method`
 
@@ -132,10 +132,10 @@ Adds or replaces one singular translation.
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: culture, domain, message, or translation is .
+- `T:System.ArgumentNullException`: culture, domain, message, or translation is null.
 
 <a id="member-504f1932ac98"></a>
-### Clear
+### `Clear()`
 
 Kind: `method`
 
@@ -152,7 +152,7 @@ Removes all direct translations and borrowed resource registrations without disp
 The selected Electron2D.TranslationServer.Culture and Electron2D.TranslationServer.Enabled state are not changed.
 
 <a id="member-6530246c68ec"></a>
-### CompareLocales
+### `CompareLocales(System.String, System.String)`
 
 Kind: `method`
 
@@ -179,7 +179,7 @@ Ten for the same normalized locale, zero for different languages, or a score aro
 - `T:System.Globalization.CultureNotFoundException`: A nonidentical locale is not supported by .NET globalization.
 
 <a id="member-761e82fafcb6"></a>
-### FindTranslations
+### `FindTranslations(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -201,7 +201,7 @@ An independent array of borrowed resources.
 - `exact`: Whether to require an exact normalized match.
 
 <a id="member-4af294f4a7bd"></a>
-### GetLoadedLocales
+### `GetLoadedLocales()`
 
 Kind: `method`
 
@@ -218,7 +218,7 @@ Gets distinct locale names of live resources in the main domain.
 An independent array of locale names.
 
 <a id="member-109d1381e0a6"></a>
-### GetOrAddDomain
+### `GetOrAddDomain(System.String)`
 
 Kind: `method`
 
@@ -239,7 +239,7 @@ A caller-visible borrowed domain; disposing it removes its registration.
 - `name`: The exact case-sensitive domain name; empty selects the main domain.
 
 <a id="member-0572a30abcb7"></a>
-### GetToolLocale
+### `GetToolLocale()`
 
 Kind: `method`
 
@@ -260,7 +260,7 @@ Reuses the domain's internal catalog snapshot and compares already normalized lo
 The matching catalog locale, the current culture for an exact match, or the fallback locale.
 
 <a id="member-b3067de8ae6b"></a>
-### GetTranslationObject
+### `GetTranslationObject(System.String)`
 
 Kind: `method`
 
@@ -281,7 +281,7 @@ A borrowed resource, or null.
 - `locale`: The requested culture name.
 
 <a id="member-5b4e2a713dc7"></a>
-### GetTranslations
+### `GetTranslations()`
 
 Kind: `method`
 
@@ -298,7 +298,7 @@ Gets a snapshot of resources in the main domain.
 Registered resources in registration order.
 
 <a id="member-aa1e12c2c294"></a>
-### HasDomain
+### `HasDomain(System.String)`
 
 Kind: `method`
 
@@ -319,7 +319,7 @@ True for the main domain or a live custom domain.
 - `name`: The exact domain name.
 
 <a id="member-1c7471b802bb"></a>
-### HasTranslation
+### `HasTranslation(Electron2D.Translation)`
 
 Kind: `method`
 
@@ -340,7 +340,7 @@ True when registered.
 - `translation`: The resource to inspect.
 
 <a id="member-719ae96a831a"></a>
-### HasTranslationForLocale
+### `HasTranslationForLocale(System.String, System.Boolean)`
 
 Kind: `method`
 
@@ -362,7 +362,7 @@ True when a matching resource exists.
 - `exact`: Whether to require an exact normalized match.
 
 <a id="member-514e3285abd8"></a>
-### Pseudolocalize
+### `Pseudolocalize(System.String)`
 
 Kind: `method`
 
@@ -383,7 +383,7 @@ The transformed text.
 - `message`: The source text.
 
 <a id="member-bbff432cdd9c"></a>
-### ReloadPseudolocalization
+### `ReloadPseudolocalization()`
 
 Kind: `method`
 
@@ -400,7 +400,7 @@ Reloads the main domain's pseudolocalization transforms from active project sett
 The runtime enablement switch is unchanged; the project switch is sampled when an Engine run starts. This managed reload does not reload asset remaps or notify an active scene of a translation change.
 
 <a id="member-9b154270c20f"></a>
-### RemoveDomain
+### `RemoveDomain(System.String)`
 
 Kind: `method`
 
@@ -417,7 +417,7 @@ Removes a custom domain and its direct entries without disposing the domain or i
 - `name`: A nonempty exact domain name.
 
 <a id="member-131d1a514783"></a>
-### RemoveTranslation
+### `RemoveTranslation(Electron2D.Translation, System.String)`
 
 Kind: `method`
 
@@ -439,7 +439,7 @@ Unregisters a translation resource from a domain without disposing it.
 - `T:System.ArgumentNullException`: An argument is null.
 
 <a id="member-7ae1c8e10285"></a>
-### Translate
+### `Translate(System.String, System.String, System.String)`
 
 Kind: `method`
 
@@ -463,10 +463,10 @@ The first matching direct or resource translation, or message when none exists o
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: domain or message is .
+- `T:System.ArgumentNullException`: domain or message is null.
 
 <a id="member-0c3efe4fc3a2"></a>
-### TranslatePlural
+### `TranslatePlural(System.String, System.String, System.String, System.Int64, System.String)`
 
 Kind: `method`
 
@@ -496,12 +496,12 @@ The selected translation. Without a matching entry, singular is returned only wh
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: domain, singular, or plural is .
+- `T:System.ArgumentNullException`: domain, singular, or plural is null.
 - `T:System.InvalidOperationException`: A direct selector returns null, or a resource cannot select a valid plural form.
 - `T:System.Exception`: A matching plural selector throws.
 
 <a id="member-a7721e8ce0e8"></a>
-### Culture
+### `Culture`
 
 Kind: `property`
 
@@ -519,10 +519,10 @@ The process-wide lookup culture, initialized from System.Globalization.CultureIn
 
 #### Exceptions
 
-- `T:System.ArgumentNullException`: The assigned value is .
+- `T:System.ArgumentNullException`: The assigned value is null.
 
 <a id="member-8e5f9fb8e2e1"></a>
-### PseudolocalizationEnabled
+### `PseudolocalizationEnabled`
 
 Kind: `property`
 

@@ -39,7 +39,7 @@ Use this as the value of a Electron2D.ProjectSetting`1 named `input/<action>`. V
 ## Member Details
 
 <a id="member-8c5b6e79910c"></a>
-### .ctor
+### `InputActionSettings()`
 
 Kind: `constructor`
 
@@ -52,7 +52,7 @@ public InputActionSettings()
 Creates an empty version-one input action.
 
 <a id="member-67fab7b064f3"></a>
-### Bindings
+### `Bindings`
 
 Kind: `property`
 
@@ -69,7 +69,7 @@ Gets the ordered typed bindings. The project setting stores a serialized snapsho
 At most 32 bindings; validated when the map loads.
 
 <a id="member-9cf42295e747"></a>
-### Deadzone
+### `Deadzone`
 
 Kind: `property`
 
@@ -86,7 +86,7 @@ Gets the analog threshold in the closed range zero through one.
 The requested deadzone; validated when the map loads.
 
 <a id="member-804bc5160e22"></a>
-### Version
+### `Version`
 
 Kind: `property`
 

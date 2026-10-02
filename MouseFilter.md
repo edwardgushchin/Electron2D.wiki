@@ -34,7 +34,7 @@ public enum Electron2D.MouseFilter
 ## Member Details
 
 <a id="member-191fe5e70dd3"></a>
-### Ignore
+### `Ignore`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.MouseFilter Ignore = 2
 Do not receive pointer input or obstruct controls behind this one.
 
 <a id="member-12e7c5fa6aae"></a>
-### Pass
+### `Pass`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.MouseFilter Pass = 1
 Receive pointer input and pass an unhandled event to a parent control.
 
 <a id="member-68cd4dd53d37"></a>
-### Stop
+### `Stop`
 
 Kind: `enumValue`
 

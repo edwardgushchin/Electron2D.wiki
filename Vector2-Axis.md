@@ -31,7 +31,7 @@ public enum Electron2D.Vector2.Axis
 ## Member Details
 
 <a id="member-c5e157ec1e03"></a>
-### X
+### `X`
 
 Kind: `enumValue`
 
@@ -44,7 +44,7 @@ public const Electron2D.Vector2.Axis X = 0
 Identifies the horizontal X component.
 
 <a id="member-46e1ce5f2e6a"></a>
-### Y
+### `Y`
 
 Kind: `enumValue`
 

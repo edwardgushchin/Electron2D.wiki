@@ -43,7 +43,7 @@ Standalone instances are caller-owned. Instances obtained from AudioServer are b
 ## Member Details
 
 <a id="member-6318431f5dce"></a>
-### .ctor
+### `AudioEffectInstance()`
 
 Kind: `constructor`
 
@@ -56,7 +56,7 @@ protected AudioEffectInstance()
 Initializes independent processing state.
 
 <a id="member-5874949b6d1e"></a>
-### OnProcess
+### `OnProcess(System.ReadOnlySpan<Electron2D.Vector2>, System.Span<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -74,7 +74,7 @@ Transforms a complete stereo block, including aliased input and output.
 - `destination`: Same-length output; write every frame.
 
 <a id="member-194673409c4e"></a>
-### OnProcessSilence
+### `OnProcessSilence()`
 
 Kind: `method`
 
@@ -91,7 +91,7 @@ Selects processing while the bus input is silent.
 False by default; true for capture and effects with silent-input output.
 
 <a id="member-5ce25f122558"></a>
-### Process
+### `Process(System.ReadOnlySpan<Electron2D.Vector2>, System.Span<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -115,7 +115,7 @@ Processes a complete standalone stereo block into caller-provided storage.
 - `T:System.ObjectDisposedException`: The instance is disposed.
 
 <a id="member-56025ffc2b9e"></a>
-### ProcessSilence
+### `ProcessSilence()`
 
 Kind: `method`
 
@@ -136,7 +136,7 @@ False unless the concrete hook opts in.
 - `T:System.ObjectDisposedException`: The instance is disposed.
 
 <a id="member-582e218d21f5"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 

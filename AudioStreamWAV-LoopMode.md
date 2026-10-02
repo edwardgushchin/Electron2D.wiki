@@ -35,7 +35,7 @@ public enum Electron2D.AudioStreamWAV.LoopMode
 ## Member Details
 
 <a id="member-2bda66e1f058"></a>
-### Backward
+### `Backward`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.AudioStreamWAV.LoopMode Backward = 3
 Traverse the loop backward.
 
 <a id="member-12a3cbc9969d"></a>
-### Disabled
+### `Disabled`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.AudioStreamWAV.LoopMode Disabled = 0
 Play once.
 
 <a id="member-8b3df8e8416b"></a>
-### Forward
+### `Forward`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.AudioStreamWAV.LoopMode Forward = 1
 Wrap forward at the loop boundary.
 
 <a id="member-745bcc013835"></a>
-### PingPong
+### `PingPong`
 
 Kind: `enumValue`
 

@@ -119,7 +119,7 @@ Pass a detached window to Electron2D.Engine.Run(Electron2D.Window). The runtime 
 ## Member Details
 
 <a id="member-89e13e890c7d"></a>
-### NotificationThemeChanged
+### `NotificationThemeChanged`
 
 Kind: `constant`
 
@@ -132,7 +132,7 @@ public const System.Int32 NotificationThemeChanged = 32
 Identifies a theme refresh before cached values are invalidated and dependent state is updated.
 
 <a id="member-3cd754a1aa2c"></a>
-### .ctor
+### `Window()`
 
 Kind: `constructor`
 
@@ -149,7 +149,7 @@ Creates a detached visible window with an empty title and a 100 by 100 client ar
 Initial pixel-snapping choices read active project settings. No native resources are acquired until Electron2D.Engine.Run(Electron2D.Window).
 
 <a id="member-0dd08d188794"></a>
-### CloseRequested
+### `CloseRequested`
 
 Kind: `event`
 
@@ -166,7 +166,7 @@ Occurs when the system requests closure of this root window.
 Handlers may disable SceneTree.AutoAcceptQuit to keep running, or call SceneTree.Quit with an exit code. The default quit decision follows the signal. Handler failures terminate Engine.Run with cleanup.
 
 <a id="member-ce4c678a3598"></a>
-### DpiChanged
+### `DpiChanged`
 
 Kind: `event`
 
@@ -183,7 +183,7 @@ Occurs when the native window's display content scale changes.
 Delivered in native order on the owner thread; this is not a physical-DPI measurement.
 
 <a id="member-ef26e3af23f4"></a>
-### FilesDropped
+### `FilesDropped`
 
 Kind: `event`
 
@@ -200,7 +200,7 @@ Occurs when a native file drop completes, with paths in arrival order.
 The managed snapshot remains valid after delivery. Subscribers run on the owner thread before subsequent frame callbacks. Failing subscribers do not prevent later queued native events; Run reports callback failures and releases its resources after the queue drains.
 
 <a id="member-ad53a80cf21c"></a>
-### FocusEntered
+### `FocusEntered`
 
 Kind: `event`
 
@@ -213,7 +213,7 @@ public event System.Action FocusEntered
 Occurs when the window gains native keyboard focus.
 
 <a id="member-e3965abef584"></a>
-### FocusExited
+### `FocusExited`
 
 Kind: `event`
 
@@ -226,7 +226,7 @@ public event System.Action FocusExited
 Occurs when the window loses native keyboard focus, before pressed input is released.
 
 <a id="member-612cb66ae9ae"></a>
-### MouseEntered
+### `MouseEntered`
 
 Kind: `event`
 
@@ -243,7 +243,7 @@ Occurs on an effective native pointer entry before subsequent frame callbacks.
 Delivered synchronously on the owner thread. GUI occlusion and embedded viewports are absent.
 
 <a id="member-a522da368876"></a>
-### MouseExited
+### `MouseExited`
 
 Kind: `event`
 
@@ -260,7 +260,7 @@ Occurs on an effective native pointer exit before subsequent frame callbacks.
 Delivered synchronously on the owner thread. GUI occlusion and embedded viewports are absent.
 
 <a id="member-c29aeef0b413"></a>
-### ThemeChanged
+### `ThemeChanged`
 
 Kind: `event`
 
@@ -277,7 +277,7 @@ Occurs during a theme refresh, before the previous lookup cache is cleared.
 Resource changes are deferred to the scene owner. Local overrides refresh synchronously unless bulk editing is active. Required invalidation continues after a subscriber fails.
 
 <a id="member-37c827f65e31"></a>
-### TitleChanged
+### `TitleChanged`
 
 Kind: `event`
 
@@ -290,7 +290,7 @@ public event System.Action TitleChanged
 Occurs after Title commits a different value.
 
 <a id="member-8f1af6f7ad2e"></a>
-### VisibilityChanged
+### `VisibilityChanged`
 
 Kind: `event`
 
@@ -307,7 +307,7 @@ Occurs synchronously after this window's visibility changes.
 Runs on the owner thread before canvas visibility propagation. Callback failures are aggregated after canvas roots are attempted.
 
 <a id="member-4eca19c121a7"></a>
-### AddThemeColorOverride
+### `AddThemeColorOverride(System.String, Electron2D.Color)`
 
 Kind: `method`
 
@@ -335,7 +335,7 @@ Equal assignments still refresh. Overrides apply only to implicit, own-class or 
 - `T:System.ObjectDisposedException`: The node or assigned resource is disposed.
 
 <a id="member-85cd6896f345"></a>
-### AddThemeConstantOverride
+### `AddThemeConstantOverride(System.String, System.Int32)`
 
 Kind: `method`
 
@@ -363,7 +363,7 @@ Equal assignments still refresh. Overrides apply only to implicit, own-class or 
 - `T:System.ObjectDisposedException`: The node or assigned resource is disposed.
 
 <a id="member-d10d75ca9a2e"></a>
-### AddThemeFontOverride
+### `AddThemeFontOverride(System.String, Electron2D.Font)`
 
 Kind: `method`
 
@@ -391,7 +391,7 @@ Equal assignments still refresh. Overrides apply only to implicit, own-class or 
 - `T:System.ObjectDisposedException`: The node or assigned resource is disposed.
 
 <a id="member-60c7e52dbf57"></a>
-### AddThemeFontSizeOverride
+### `AddThemeFontSizeOverride(System.String, System.Int32)`
 
 Kind: `method`
 
@@ -419,7 +419,7 @@ Equal assignments still refresh. Overrides apply only to implicit, own-class or 
 - `T:System.ObjectDisposedException`: The node or assigned resource is disposed.
 
 <a id="member-238b302e5042"></a>
-### AddThemeIconOverride
+### `AddThemeIconOverride(System.String, Electron2D.Texture)`
 
 Kind: `method`
 
@@ -447,7 +447,7 @@ Equal assignments still refresh. Overrides apply only to implicit, own-class or 
 - `T:System.ObjectDisposedException`: The node or assigned resource is disposed.
 
 <a id="member-0bc0195ee3ce"></a>
-### AddThemeStyleBoxOverride
+### `AddThemeStyleBoxOverride(System.String, Electron2D.StyleBox)`
 
 Kind: `method`
 
@@ -475,7 +475,7 @@ Equal assignments still refresh. Overrides apply only to implicit, own-class or 
 - `T:System.ObjectDisposedException`: The node or assigned resource is disposed.
 
 <a id="member-32969867d98d"></a>
-### BeginBulkThemeOverride
+### `BeginBulkThemeOverride()`
 
 Kind: `method`
 
@@ -488,7 +488,7 @@ public System.Void BeginBulkThemeOverride()
 Suppresses local override notifications until EndBulkThemeOverride. Repeated begins do not nest.
 
 <a id="member-727737c91311"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -497,7 +497,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-2ee8e0768d80"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -506,7 +506,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-9e1af39b649d"></a>
-### EndBulkThemeOverride
+### `EndBulkThemeOverride()`
 
 Kind: `method`
 
@@ -523,7 +523,7 @@ Ends local override batching and emits one refresh while attached, even when no 
 - `T:System.InvalidOperationException`: No batch is active, or mutation is off-owner/capture-owned.
 
 <a id="member-a5c6f45311d6"></a>
-### GetFlag
+### `GetFlag(Electron2D.Window.Flags)`
 
 Kind: `method`
 
@@ -550,7 +550,7 @@ The last accepted request, initially false; native window-manager overrides do n
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-1bfe1647136d"></a>
-### GetPositionWithDecorations
+### `GetPositionWithDecorations()`
 
 Kind: `method`
 
@@ -574,7 +574,7 @@ Desktop coordinates; Position while hidden or detached.
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-8f2fc74c90e0"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -583,7 +583,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-37bef7a96435"></a>
-### GetSizeWithDecorations
+### `GetSizeWithDecorations()`
 
 Kind: `method`
 
@@ -606,7 +606,7 @@ Native window units; on Wayland, client pixels because decoration extents are un
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-281bb2136723"></a>
-### GetThemeColor
+### `GetThemeColor(System.String, System.String)`
 
 Kind: `method`
 
@@ -634,7 +634,7 @@ The resolved value; resources are borrowed.
 - `T:System.ObjectDisposedException`: The node or queried service is disposed.
 
 <a id="member-33035e98ce17"></a>
-### GetThemeConstant
+### `GetThemeConstant(System.String, System.String)`
 
 Kind: `method`
 
@@ -662,7 +662,7 @@ The resolved value; resources are borrowed.
 - `T:System.ObjectDisposedException`: The node or queried service is disposed.
 
 <a id="member-27b6953973a7"></a>
-### GetThemeDefaultBaseScale
+### `GetThemeDefaultBaseScale()`
 
 Kind: `method`
 
@@ -679,7 +679,7 @@ Gets the first positive branch/default theme scale, or the universal scale fallb
 The resolved scale.
 
 <a id="member-db4e73b8fff7"></a>
-### GetThemeDefaultFont
+### `GetThemeDefaultFont()`
 
 Kind: `method`
 
@@ -696,7 +696,7 @@ Gets the first nonnull branch/default theme font, or the universal font fallback
 The borrowed font, which may be null when no fallback exists.
 
 <a id="member-00b589b1a336"></a>
-### GetThemeDefaultFontSize
+### `GetThemeDefaultFontSize()`
 
 Kind: `method`
 
@@ -713,7 +713,7 @@ Gets the first positive branch/default font-size value, or the universal integer
 The resolved font size.
 
 <a id="member-e169f8be133f"></a>
-### GetThemeFont
+### `GetThemeFont(System.String, System.String)`
 
 Kind: `method`
 
@@ -741,7 +741,7 @@ The resolved value; resources are borrowed.
 - `T:System.ObjectDisposedException`: The node or queried service is disposed.
 
 <a id="member-1cb86005036f"></a>
-### GetThemeFontSize
+### `GetThemeFontSize(System.String, System.String)`
 
 Kind: `method`
 
@@ -769,7 +769,7 @@ The resolved value; resources are borrowed.
 - `T:System.ObjectDisposedException`: The node or queried service is disposed.
 
 <a id="member-b43fb2e5c060"></a>
-### GetThemeIcon
+### `GetThemeIcon(System.String, System.String)`
 
 Kind: `method`
 
@@ -797,7 +797,7 @@ The resolved value; resources are borrowed.
 - `T:System.ObjectDisposedException`: The node or queried service is disposed.
 
 <a id="member-cd8e030f0d76"></a>
-### GetThemeStyleBox
+### `GetThemeStyleBox(System.String, System.String)`
 
 Kind: `method`
 
@@ -825,7 +825,7 @@ The resolved value; resources are borrowed.
 - `T:System.ObjectDisposedException`: The node or queried service is disposed.
 
 <a id="member-dc0b4fde6a89"></a>
-### GetVisibleRect
+### `GetVisibleRect()`
 
 Kind: `method`
 
@@ -834,7 +834,7 @@ public override Electron2D.Rect2 GetVisibleRect()
 ```
 
 <a id="member-02aaccaa6a72"></a>
-### GetWindowID
+### `GetWindowID()`
 
 Kind: `method`
 
@@ -855,7 +855,7 @@ Zero for the active root window; minus one while detached.
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-d4296186f6a0"></a>
-### GrabFocus
+### `GrabFocus()`
 
 Kind: `method`
 
@@ -877,7 +877,7 @@ The operating system may deny focus. Wayland submits no foreground activation re
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-2d16d3d21ac2"></a>
-### HasFocus
+### `HasFocus()`
 
 Kind: `method`
 
@@ -899,7 +899,7 @@ The platform's current focus observation.
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-ee081b664e97"></a>
-### HasThemeColor
+### `HasThemeColor(System.String, System.String)`
 
 Kind: `method`
 
@@ -921,7 +921,7 @@ True when lookup finds a defined value.
 - `themeType`: An explicit type, or empty for this node and its variation.
 
 <a id="member-417ac7da807c"></a>
-### HasThemeColorOverride
+### `HasThemeColorOverride(System.String)`
 
 Kind: `method`
 
@@ -942,7 +942,7 @@ True when an override slot exists.
 - `name`: The item key.
 
 <a id="member-adfccec0a2bb"></a>
-### HasThemeConstant
+### `HasThemeConstant(System.String, System.String)`
 
 Kind: `method`
 
@@ -964,7 +964,7 @@ True when lookup finds a defined value.
 - `themeType`: An explicit type, or empty for this node and its variation.
 
 <a id="member-090246dd2e0b"></a>
-### HasThemeConstantOverride
+### `HasThemeConstantOverride(System.String)`
 
 Kind: `method`
 
@@ -985,7 +985,7 @@ True when an override slot exists.
 - `name`: The item key.
 
 <a id="member-82b118196f40"></a>
-### HasThemeFont
+### `HasThemeFont(System.String, System.String)`
 
 Kind: `method`
 
@@ -1007,7 +1007,7 @@ True when lookup finds a defined value.
 - `themeType`: An explicit type, or empty for this node and its variation.
 
 <a id="member-2f0e09b761df"></a>
-### HasThemeFontOverride
+### `HasThemeFontOverride(System.String)`
 
 Kind: `method`
 
@@ -1028,7 +1028,7 @@ True when an override slot exists.
 - `name`: The item key.
 
 <a id="member-ddeb82069eda"></a>
-### HasThemeFontSize
+### `HasThemeFontSize(System.String, System.String)`
 
 Kind: `method`
 
@@ -1050,7 +1050,7 @@ True when lookup finds a defined value.
 - `themeType`: An explicit type, or empty for this node and its variation.
 
 <a id="member-d5fa5c1a0ccd"></a>
-### HasThemeFontSizeOverride
+### `HasThemeFontSizeOverride(System.String)`
 
 Kind: `method`
 
@@ -1071,7 +1071,7 @@ True when an override slot exists.
 - `name`: The item key.
 
 <a id="member-74e1e280d1f3"></a>
-### HasThemeIcon
+### `HasThemeIcon(System.String, System.String)`
 
 Kind: `method`
 
@@ -1093,7 +1093,7 @@ True when lookup finds a defined value.
 - `themeType`: An explicit type, or empty for this node and its variation.
 
 <a id="member-49568e0153f6"></a>
-### HasThemeIconOverride
+### `HasThemeIconOverride(System.String)`
 
 Kind: `method`
 
@@ -1114,7 +1114,7 @@ True when an override slot exists.
 - `name`: The item key.
 
 <a id="member-c7d311e58fe2"></a>
-### HasThemeStyleBox
+### `HasThemeStyleBox(System.String, System.String)`
 
 Kind: `method`
 
@@ -1136,7 +1136,7 @@ True when lookup finds a defined value.
 - `themeType`: An explicit type, or empty for this node and its variation.
 
 <a id="member-b2309efaf503"></a>
-### HasThemeStyleBoxOverride
+### `HasThemeStyleBoxOverride(System.String)`
 
 Kind: `method`
 
@@ -1157,7 +1157,7 @@ True when an override slot exists.
 - `name`: The item key.
 
 <a id="member-901940110e88"></a>
-### Hide
+### `Hide()`
 
 Kind: `method`
 
@@ -1176,7 +1176,7 @@ Hides this window without disposing it or its scene.
 - `T:System.AggregateException`: Visibility callbacks fail after the new visibility commits.
 
 <a id="member-5e374d448d10"></a>
-### IsMaximizeAllowed
+### `IsMaximizeAllowed()`
 
 Kind: `method`
 
@@ -1198,7 +1198,7 @@ Whether resizing is allowed; the compositor may impose further restrictions.
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-307ce9d0de54"></a>
-### MoveToCenter
+### `MoveToCenter()`
 
 Kind: `method`
 
@@ -1222,7 +1222,7 @@ Requires global positioning. Wayland rejects the request.
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-e0c4a192a618"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -1231,7 +1231,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-af25a69bfff0"></a>
-### RemoveThemeColorOverride
+### `RemoveThemeColorOverride(System.String)`
 
 Kind: `method`
 
@@ -1252,7 +1252,7 @@ Removes a local color override and refreshes even when the key was absent.
 - `T:System.InvalidOperationException`: Mutation is off-owner or capture-owned.
 
 <a id="member-ebe7b33d6206"></a>
-### RemoveThemeConstantOverride
+### `RemoveThemeConstantOverride(System.String)`
 
 Kind: `method`
 
@@ -1273,7 +1273,7 @@ Removes a local constant override and refreshes even when the key was absent.
 - `T:System.InvalidOperationException`: Mutation is off-owner or capture-owned.
 
 <a id="member-2662dcb63166"></a>
-### RemoveThemeFontOverride
+### `RemoveThemeFontOverride(System.String)`
 
 Kind: `method`
 
@@ -1294,7 +1294,7 @@ Removes a local font override and refreshes even when the key was absent.
 - `T:System.InvalidOperationException`: Mutation is off-owner or capture-owned.
 
 <a id="member-4a1dbc2c7445"></a>
-### RemoveThemeFontSizeOverride
+### `RemoveThemeFontSizeOverride(System.String)`
 
 Kind: `method`
 
@@ -1315,7 +1315,7 @@ Removes a local font size override and refreshes even when the key was absent.
 - `T:System.InvalidOperationException`: Mutation is off-owner or capture-owned.
 
 <a id="member-45c22ac52dbe"></a>
-### RemoveThemeIconOverride
+### `RemoveThemeIconOverride(System.String)`
 
 Kind: `method`
 
@@ -1336,7 +1336,7 @@ Removes a local icon override and refreshes even when the key was absent.
 - `T:System.InvalidOperationException`: Mutation is off-owner or capture-owned.
 
 <a id="member-89236cb8d34f"></a>
-### RemoveThemeStyleBoxOverride
+### `RemoveThemeStyleBoxOverride(System.String)`
 
 Kind: `method`
 
@@ -1357,7 +1357,7 @@ Removes a local style box override and refreshes even when the key was absent.
 - `T:System.InvalidOperationException`: Mutation is off-owner or capture-owned.
 
 <a id="member-83cee095d693"></a>
-### RequestAttention
+### `RequestAttention()`
 
 Kind: `method`
 
@@ -1375,7 +1375,7 @@ Requests a platform attention indication until this window is focused.
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-7b375d74ee80"></a>
-### SetFlag
+### `SetFlag(Electron2D.Window.Flags, System.Boolean)`
 
 Kind: `method`
 
@@ -1404,7 +1404,7 @@ An unchanged request does nothing. Failed native requests do not commit the conf
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-54774b0482ac"></a>
-### SetIMEActive
+### `SetIMEActive(System.Boolean)`
 
 Kind: `method`
 
@@ -1430,7 +1430,7 @@ Enable while a text field owns focus. During Engine.Run, committed text and comp
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-26a4eac27b31"></a>
-### SetIMEPosition
+### `SetIMEPosition(Electron2D.Vector2i)`
 
 Kind: `method`
 
@@ -1457,7 +1457,7 @@ The native candidate area is one by ten logical units with zero cursor offset. T
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-c66d757df7cc"></a>
-### SetTaskbarProgressState
+### `SetTaskbarProgressState(Electron2D.DisplayServer.ProgressState)`
 
 Kind: `method`
 
@@ -1481,7 +1481,7 @@ Requests a native taskbar progress indication for the active window.
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-6795d4c92e73"></a>
-### SetTaskbarProgressValue
+### `SetTaskbarProgressValue(System.Single)`
 
 Kind: `method`
 
@@ -1505,7 +1505,7 @@ Requests a native taskbar progress fraction for the active window.
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-1dc820e0906c"></a>
-### Show
+### `Show()`
 
 Kind: `method`
 
@@ -1524,7 +1524,7 @@ Shows this window, acquiring no native resources before Engine.Run.
 - `T:System.AggregateException`: Visibility callbacks fail after the new visibility commits.
 
 <a id="member-59f29152cd01"></a>
-### AlwaysOnTop
+### `AlwaysOnTop`
 
 Kind: `property`
 
@@ -1545,7 +1545,7 @@ Uses GetFlag and SetFlag. Enabling it fails for an active Wayland top-level wind
 False by default.
 
 <a id="member-af0a162f6a77"></a>
-### Borderless
+### `Borderless`
 
 Kind: `property`
 
@@ -1566,7 +1566,7 @@ Uses GetFlag and SetFlag, including their lifecycle and failure contract.
 False by default.
 
 <a id="member-180d4a6b065c"></a>
-### CurrentScreen
+### `CurrentScreen`
 
 Kind: `property`
 
@@ -1595,7 +1595,7 @@ The requested index while detached, or zero before configuration. No startup mov
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-8ed4318c10a9"></a>
-### MaxSize
+### `MaxSize`
 
 Kind: `property`
 
@@ -1619,7 +1619,7 @@ Zero by default.
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-8c535fc13617"></a>
-### MinSize
+### `MinSize`
 
 Kind: `property`
 
@@ -1643,7 +1643,7 @@ Zero by default.
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-d2f2918a9fc2"></a>
-### Mode
+### `Mode`
 
 Kind: `property`
 
@@ -1670,7 +1670,7 @@ Windowed by default; the configured request while detached.
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-ebd1f5f5716f"></a>
-### Position
+### `Position`
 
 Kind: `property`
 
@@ -1697,7 +1697,7 @@ The configured position before startup, or zero if no position was requested.
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-2fd21d5209e5"></a>
-### Size
+### `Size`
 
 Kind: `property`
 
@@ -1724,7 +1724,7 @@ Native changes may be asynchronous or constrained by the compositor and size lim
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-aa113a0af7db"></a>
-### Theme
+### `Theme`
 
 Kind: `property`
 
@@ -1746,7 +1746,7 @@ Null initially; lookup continues through consecutive Control/Window ancestors an
 - `T:System.InvalidOperationException`: Mutation is capture-owned or access is off the scene owner.
 
 <a id="member-7f33c9d86f3b"></a>
-### ThemeTypeVariation
+### `ThemeTypeVariation`
 
 Kind: `property`
 
@@ -1769,7 +1769,7 @@ Empty initially. The nearest theme defining its base supplies the variation chai
 - `T:System.InvalidOperationException`: Mutation is capture-owned or access is off the scene owner.
 
 <a id="member-0294a1f88ca3"></a>
-### Title
+### `Title`
 
 Kind: `property`
 
@@ -1798,7 +1798,7 @@ An empty string by default.
 - `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-613f16077538"></a>
-### Unfocusable
+### `Unfocusable`
 
 Kind: `property`
 
@@ -1819,7 +1819,7 @@ Uses GetFlag and SetFlag. Enabling it fails for an active Wayland top-level wind
 False by default.
 
 <a id="member-539e1cac0cb0"></a>
-### Unresizable
+### `Unresizable`
 
 Kind: `property`
 
@@ -1840,7 +1840,7 @@ Uses GetFlag and SetFlag, including their lifecycle and failure contract.
 False by default. Programmatic Size requests remain allowed.
 
 <a id="member-79b8dd780262"></a>
-### Visible
+### `Visible`
 
 Kind: `property`
 

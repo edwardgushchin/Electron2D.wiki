@@ -34,7 +34,7 @@ public enum Electron2D.Gradient.ColorSpace
 ## Member Details
 
 <a id="member-30ac185afffc"></a>
-### LinearSRGB
+### `LinearSRGB`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.Gradient.ColorSpace LinearSRGB = 1
 Interpolate linear RGB before returning to sRGB.
 
 <a id="member-5f0ef75a766c"></a>
-### OKLAB
+### `OKLAB`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.Gradient.ColorSpace OKLAB = 2
 Interpolate perceptual lightness and opponent components.
 
 <a id="member-059832307b73"></a>
-### SRGB
+### `SRGB`
 
 Kind: `enumValue`
 

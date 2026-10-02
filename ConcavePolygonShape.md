@@ -42,7 +42,7 @@ Each consecutive pair of Electron2D.ConcavePolygonShape.Segments forms one fixtu
 ## Member Details
 
 <a id="member-6bedb1d707b2"></a>
-### .ctor
+### `ConcavePolygonShape()`
 
 Kind: `constructor`
 
@@ -55,7 +55,7 @@ public ConcavePolygonShape()
 Creates an empty segment collection with no collision fixtures.
 
 <a id="member-2b30ca4658a6"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -64,7 +64,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-e126af7e4d1d"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -73,7 +73,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-c806d48f3fa3"></a>
-### GetRect
+### `GetRect()`
 
 Kind: `method`
 
@@ -82,7 +82,7 @@ public override Electron2D.Rect2 GetRect()
 ```
 
 <a id="member-8dcfc893f9a3"></a>
-### Segments
+### `Segments`
 
 Kind: `property`
 

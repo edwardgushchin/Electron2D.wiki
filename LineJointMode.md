@@ -34,7 +34,7 @@ public enum Electron2D.LineJointMode
 ## Member Details
 
 <a id="member-6cecf145b933"></a>
-### Bevel
+### `Bevel`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.LineJointMode Bevel = 1
 A beveled joint.
 
 <a id="member-0b9764e7cbfa"></a>
-### Round
+### `Round`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.LineJointMode Round = 2
 A rounded joint.
 
 <a id="member-c52e360bc247"></a>
-### Sharp
+### `Sharp`
 
 Kind: `enumValue`
 

@@ -43,7 +43,7 @@ The caller owns this resource. Body motion and sensing use directed separation c
 ## Member Details
 
 <a id="member-69bd12a73a1e"></a>
-### .ctor
+### `SeparationRayShape()`
 
 Kind: `constructor`
 
@@ -56,7 +56,7 @@ public SeparationRayShape()
 Creates a twenty-unit downward separation ray.
 
 <a id="member-203daf628972"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -65,7 +65,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-17577ead27a7"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -74,7 +74,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-53201e2fc001"></a>
-### GetRect
+### `GetRect()`
 
 Kind: `method`
 
@@ -95,7 +95,7 @@ The zero-width ray bounds grown on each side by four times the square root of on
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-7409199bc94b"></a>
-### Length
+### `Length`
 
 Kind: `property`
 
@@ -116,7 +116,7 @@ Twenty by default; zero contributes no separation contact.
 - `T:System.ArgumentOutOfRangeException`: The value is negative, nonfinite or exceeds the squared backend geometry range.
 
 <a id="member-b15293058202"></a>
-### SlideOnSlope
+### `SlideOnSlope`
 
 Kind: `property`
 

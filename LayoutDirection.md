@@ -38,7 +38,7 @@ public enum Electron2D.LayoutDirection
 ## Member Details
 
 <a id="member-8c915dace4e3"></a>
-### ApplicationLocale
+### `ApplicationLocale`
 
 Kind: `enumValue`
 
@@ -51,7 +51,7 @@ public const Electron2D.LayoutDirection ApplicationLocale = 1
 Use the active application translation locale.
 
 <a id="member-ad394f96d099"></a>
-### Inherited
+### `Inherited`
 
 Kind: `enumValue`
 
@@ -64,7 +64,7 @@ public const Electron2D.LayoutDirection Inherited = 0
 Inherit from the nearest control in the same translation domain.
 
 <a id="member-9f4646737903"></a>
-### LTR
+### `LTR`
 
 Kind: `enumValue`
 
@@ -77,7 +77,7 @@ public const Electron2D.LayoutDirection LTR = 2
 Resolve from left to right.
 
 <a id="member-91d64b638fc9"></a>
-### Locale
+### `Locale`
 
 Kind: `enumValue`
 
@@ -90,7 +90,7 @@ public const Electron2D.LayoutDirection Locale = 1
 Deprecated alias for Electron2D.LayoutDirection.ApplicationLocale.
 
 <a id="member-2002160504e6"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -103,7 +103,7 @@ public const Electron2D.LayoutDirection Max = 5
 Sentinel above the valid selectable directions.
 
 <a id="member-f0c7ee6f7c70"></a>
-### RTL
+### `RTL`
 
 Kind: `enumValue`
 
@@ -116,7 +116,7 @@ public const Electron2D.LayoutDirection RTL = 3
 Resolve from right to left.
 
 <a id="member-13f9b5ab83cf"></a>
-### SystemLocale
+### `SystemLocale`
 
 Kind: `enumValue`
 

@@ -40,7 +40,7 @@ public enum Electron2D.JoyAxis
 ## Member Details
 
 <a id="member-8a08596d7c83"></a>
-### Invalid
+### `Invalid`
 
 Kind: `enumValue`
 
@@ -53,7 +53,7 @@ public const Electron2D.JoyAxis Invalid = -1
 Identifies an invalid axis.
 
 <a id="member-53bfecba98ff"></a>
-### LeftX
+### `LeftX`
 
 Kind: `enumValue`
 
@@ -66,7 +66,7 @@ public const Electron2D.JoyAxis LeftX = 0
 Identifies the left stick horizontal axis.
 
 <a id="member-9d1c27e171f1"></a>
-### LeftY
+### `LeftY`
 
 Kind: `enumValue`
 
@@ -79,7 +79,7 @@ public const Electron2D.JoyAxis LeftY = 1
 Identifies the left stick vertical axis.
 
 <a id="member-12034247dd07"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -92,7 +92,7 @@ public const Electron2D.JoyAxis Max = 10
 Marks the conventional raw axis count and an accepted event-axis sentinel.
 
 <a id="member-b8d3aad1c934"></a>
-### RightX
+### `RightX`
 
 Kind: `enumValue`
 
@@ -105,7 +105,7 @@ public const Electron2D.JoyAxis RightX = 2
 Identifies the right stick horizontal axis.
 
 <a id="member-b39ef7d8104c"></a>
-### RightY
+### `RightY`
 
 Kind: `enumValue`
 
@@ -118,7 +118,7 @@ public const Electron2D.JoyAxis RightY = 3
 Identifies the right stick vertical axis.
 
 <a id="member-17c9cb1195c6"></a>
-### SdlMax
+### `SdlMax`
 
 Kind: `enumValue`
 
@@ -131,7 +131,7 @@ public const Electron2D.JoyAxis SdlMax = 6
 Marks the count of standardized SDL controller axes.
 
 <a id="member-53f9cf052aa3"></a>
-### TriggerLeft
+### `TriggerLeft`
 
 Kind: `enumValue`
 
@@ -144,7 +144,7 @@ public const Electron2D.JoyAxis TriggerLeft = 4
 Identifies the left trigger axis.
 
 <a id="member-7fa28b9ded60"></a>
-### TriggerRight
+### `TriggerRight`
 
 Kind: `enumValue`
 

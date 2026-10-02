@@ -49,7 +49,7 @@ Mouse input passes through by default. Texture assignment is stored; resources r
 ## Member Details
 
 <a id="member-90a18047c4fa"></a>
-### .ctor
+### `TextureRect()`
 
 Kind: `constructor`
 
@@ -62,7 +62,7 @@ public TextureRect()
 Creates an empty KeepSize/Scale image control with passing pointer input.
 
 <a id="member-9a2e06475c0a"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -71,7 +71,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-082384a7e188"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -80,7 +80,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-77cd831cc757"></a>
-### GetConfigurationWarnings
+### `GetConfigurationWarnings()`
 
 Kind: `method`
 
@@ -97,7 +97,7 @@ Any nonzero margin in the nested atlas chain makes Tile unsupported. Other modes
 A caller-owned array with inherited warnings and one warning for tiled atlas margins.
 
 <a id="member-7f8a44f4789a"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -106,7 +106,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-788b9605a182"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -123,7 +123,7 @@ The current texture-derived intrinsic minimum; proportional modes return zero fo
 - `T:System.InvalidOperationException`: Texture dimensions or derived geometry are invalid, or size callbacks do not settle.
 
 <a id="member-4a4c5a047344"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -132,7 +132,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-49a41e33dff9"></a>
-### ExpandMode
+### `ExpandMode`
 
 Kind: `property`
 
@@ -155,7 +155,7 @@ KeepSize initially. Changes redraw and refresh minimum size.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-39a764ab721c"></a>
-### FlipH
+### `FlipH`
 
 Kind: `property`
 
@@ -177,7 +177,7 @@ False initially.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-d3e332ca70a2"></a>
-### FlipV
+### `FlipV`
 
 Kind: `property`
 
@@ -199,7 +199,7 @@ False initially.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-d3d22591356d"></a>
-### StretchMode
+### `StretchMode`
 
 Kind: `property`
 
@@ -222,7 +222,7 @@ Scale initially; changing the mode redraws and refreshes configuration warnings.
 - `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-3d1a23759b8b"></a>
-### Texture
+### `Texture`
 
 Kind: `property`
 

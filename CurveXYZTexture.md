@@ -49,7 +49,7 @@ X, Y and Z name the red, green and blue channels, not spatial coordinates. Texel
 ## Member Details
 
 <a id="member-614a2a3c37d9"></a>
-### .ctor
+### `CurveXYZTexture()`
 
 Kind: `constructor`
 
@@ -62,7 +62,7 @@ public CurveXYZTexture()
 Creates an uninitialized 256-by-1 RGB texture with no curves or image.
 
 <a id="member-6185a1a65079"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -71,7 +71,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-ca20083ce297"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -80,7 +80,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-6cc3b03672c4"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -89,7 +89,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-0694a4362509"></a>
-### GetHeight
+### `GetHeight()`
 
 Kind: `method`
 
@@ -98,7 +98,7 @@ public override System.Int32 GetHeight()
 ```
 
 <a id="member-f57a9ce3e08e"></a>
-### GetImage
+### `GetImage()`
 
 Kind: `method`
 
@@ -107,7 +107,7 @@ public override Electron2D.Image GetImage()
 ```
 
 <a id="member-bff5979c6b3e"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -116,7 +116,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-137609d31500"></a>
-### GetWidth
+### `GetWidth()`
 
 Kind: `method`
 
@@ -125,7 +125,7 @@ public override System.Int32 GetWidth()
 ```
 
 <a id="member-8bef33e6176c"></a>
-### CurveX
+### `CurveX`
 
 Kind: `property`
 
@@ -150,7 +150,7 @@ Null by default, supplying zero when initialized.
 - `T:System.ObjectDisposedException`: This texture or a supplied curve is disposed.
 
 <a id="member-4f58138ff537"></a>
-### CurveY
+### `CurveY`
 
 Kind: `property`
 
@@ -175,7 +175,7 @@ Null by default, supplying zero when initialized.
 - `T:System.ObjectDisposedException`: This texture or a supplied curve is disposed.
 
 <a id="member-eb292ebead41"></a>
-### CurveZ
+### `CurveZ`
 
 Kind: `property`
 
@@ -200,7 +200,7 @@ Null by default, supplying zero when initialized.
 - `T:System.ObjectDisposedException`: This texture or a supplied curve is disposed.
 
 <a id="member-6adf7425fa6d"></a>
-### Width
+### `Width`
 
 Kind: `property`
 

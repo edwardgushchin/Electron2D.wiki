@@ -70,7 +70,7 @@ public class Electron2D.CharacterBody
 ## Member Details
 
 <a id="member-58bf2848a849"></a>
-### .ctor
+### `CharacterBody()`
 
 Kind: `constructor`
 
@@ -83,7 +83,7 @@ public CharacterBody()
 Creates a grounded character with zero velocity and four permitted slides.
 
 <a id="member-2b687833aa08"></a>
-### ApplyFloorSnap
+### `ApplyFloorSnap()`
 
 Kind: `method`
 
@@ -100,7 +100,7 @@ Snaps this character toward a qualifying floor if it is not already on one.
 - `T:System.InvalidOperationException`: The body is detached or is called off the scene owner thread.
 
 <a id="member-3de22fe761d7"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -109,7 +109,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-b19bafea4902"></a>
-### GetFloorAngle
+### `GetFloorAngle(System.Nullable<Electron2D.Vector2>)`
 
 Kind: `method`
 
@@ -134,7 +134,7 @@ An angle in radians.
 - `T:System.ArgumentOutOfRangeException`: The supplied direction is nonfinite.
 
 <a id="member-10779d1537f1"></a>
-### GetFloorNormal
+### `GetFloorNormal()`
 
 Kind: `method`
 
@@ -151,7 +151,7 @@ Returns the last classified floor normal in global coordinates.
 The copied normal, or zero before floor contact.
 
 <a id="member-ca369dc5058a"></a>
-### GetLastMotion
+### `GetLastMotion()`
 
 Kind: `method`
 
@@ -168,7 +168,7 @@ Returns the travel of the last slide in scene units.
 Last slide travel, or zero before movement.
 
 <a id="member-fd03c971bbfe"></a>
-### GetLastSlideCollision
+### `GetLastSlideCollision()`
 
 Kind: `method`
 
@@ -185,7 +185,7 @@ Returns a caller-owned copy of the final slide contact.
 Null when no collision was recorded.
 
 <a id="member-a25999a0aa86"></a>
-### GetPlatformVelocity
+### `GetPlatformVelocity()`
 
 Kind: `method`
 
@@ -202,7 +202,7 @@ Returns the last contacted platform's point velocity in scene units per second.
 The copied velocity, or zero when no platform was recorded.
 
 <a id="member-1692e17a0716"></a>
-### GetPositionDelta
+### `GetPositionDelta()`
 
 Kind: `method`
 
@@ -219,7 +219,7 @@ Returns global translation since the start of the last MoveAndSlide.
 Current global position minus the last movement's start position.
 
 <a id="member-6a593b1e81ed"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -228,7 +228,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-eb51d7a45fff"></a>
-### GetRealVelocity
+### `GetRealVelocity()`
 
 Kind: `method`
 
@@ -245,7 +245,7 @@ Returns realized velocity from the last MoveAndSlide in scene units per second.
 Last actual displacement divided by its frame delta.
 
 <a id="member-180cfc7438cf"></a>
-### GetSlideCollision
+### `GetSlideCollision(System.Int32)`
 
 Kind: `method`
 
@@ -270,7 +270,7 @@ The contact snapshot.
 - `T:System.ArgumentOutOfRangeException`: The index is outside the last slide list.
 
 <a id="member-3afcbced81b1"></a>
-### GetSlideCollisionCount
+### `GetSlideCollisionCount()`
 
 Kind: `method`
 
@@ -287,7 +287,7 @@ Returns the number of contacts recorded by the last MoveAndSlide.
 A count from zero through the configured slide limit, plus any platform carry contact.
 
 <a id="member-a6f4d2d50952"></a>
-### GetWallNormal
+### `GetWallNormal()`
 
 Kind: `method`
 
@@ -304,7 +304,7 @@ Returns the last classified wall normal in global coordinates.
 The copied normal, or zero before wall contact.
 
 <a id="member-362b2d84b2a3"></a>
-### IsOnCeiling
+### `IsOnCeiling()`
 
 Kind: `method`
 
@@ -321,7 +321,7 @@ Returns whether the last MoveAndSlide touched a ceiling.
 True after a classified ceiling contact.
 
 <a id="member-84f02c1dfe84"></a>
-### IsOnCeilingOnly
+### `IsOnCeilingOnly()`
 
 Kind: `method`
 
@@ -338,7 +338,7 @@ Returns whether only a ceiling was touched.
 True when no floor or wall was also touched.
 
 <a id="member-17e3cd24ccf8"></a>
-### IsOnFloor
+### `IsOnFloor()`
 
 Kind: `method`
 
@@ -355,7 +355,7 @@ Returns whether the last MoveAndSlide touched a floor.
 True after a classified floor contact or snap.
 
 <a id="member-40b77186476a"></a>
-### IsOnFloorOnly
+### `IsOnFloorOnly()`
 
 Kind: `method`
 
@@ -372,7 +372,7 @@ Returns whether only a floor was touched.
 True when no wall or ceiling was also touched.
 
 <a id="member-ab4194884325"></a>
-### IsOnWall
+### `IsOnWall()`
 
 Kind: `method`
 
@@ -389,7 +389,7 @@ Returns whether the last MoveAndSlide touched a wall.
 True after a classified wall contact.
 
 <a id="member-cfb28cfc52e2"></a>
-### IsOnWallOnly
+### `IsOnWallOnly()`
 
 Kind: `method`
 
@@ -406,7 +406,7 @@ Returns whether only a wall was touched.
 True when no floor or ceiling was also touched.
 
 <a id="member-eecdd463e571"></a>
-### MoveAndSlide
+### `MoveAndSlide()`
 
 Kind: `method`
 
@@ -428,7 +428,7 @@ True when this movement recorded at least one body contact.
 - `T:System.ArgumentOutOfRangeException`: Velocity times frame delta exceeds the finite physics range.
 
 <a id="member-bb386641ed74"></a>
-### OnEnterTree
+### `OnEnterTree()`
 
 Kind: `method`
 
@@ -437,7 +437,7 @@ protected override System.Void OnEnterTree()
 ```
 
 <a id="member-9445dc9d49a3"></a>
-### FloorBlockOnWall
+### `FloorBlockOnWall`
 
 Kind: `property`
 
@@ -454,7 +454,7 @@ Gets or sets whether a wall blocks forward floor motion.
 True by default.
 
 <a id="member-dcf796fb001b"></a>
-### FloorConstantSpeed
+### `FloorConstantSpeed`
 
 Kind: `property`
 
@@ -471,7 +471,7 @@ Gets or sets constant horizontal speed while traversing floor slopes.
 False by default.
 
 <a id="member-bae6813f92b9"></a>
-### FloorMaxAngle
+### `FloorMaxAngle`
 
 Kind: `property`
 
@@ -488,7 +488,7 @@ Gets or sets the finite maximum floor angle in radians.
 Pi divided by four by default.
 
 <a id="member-18d1bd0ad56e"></a>
-### FloorSnapLength
+### `FloorSnapLength`
 
 Kind: `property`
 
@@ -505,7 +505,7 @@ Gets or sets finite nonnegative snap distance toward the floor.
 One scene unit by default.
 
 <a id="member-d83111c690e8"></a>
-### FloorStopOnSlope
+### `FloorStopOnSlope`
 
 Kind: `property`
 
@@ -522,7 +522,7 @@ Gets or sets whether downward movement stops on a floor slope.
 True by default.
 
 <a id="member-0f28b23739e0"></a>
-### MaxSlides
+### `MaxSlides`
 
 Kind: `property`
 
@@ -543,7 +543,7 @@ Four by default.
 - `T:System.ArgumentOutOfRangeException`: The value is below one.
 
 <a id="member-d52e94ac0e1f"></a>
-### MotionMode
+### `MotionMode`
 
 Kind: `property`
 
@@ -560,7 +560,7 @@ Gets or sets grounded or floating collision classification.
 Grounded by default.
 
 <a id="member-2f69bc02a25d"></a>
-### PlatformFloorLayers
+### `PlatformFloorLayers`
 
 Kind: `property`
 
@@ -577,7 +577,7 @@ Gets or sets accepted floor-platform collision layers.
 All 32 bits by default.
 
 <a id="member-94ae8a6af2e2"></a>
-### PlatformOnLeave
+### `PlatformOnLeave`
 
 Kind: `property`
 
@@ -594,7 +594,7 @@ Gets or sets how departing platform velocity changes Velocity.
 AddVelocity by default.
 
 <a id="member-ba2a1c770921"></a>
-### PlatformWallLayers
+### `PlatformWallLayers`
 
 Kind: `property`
 
@@ -611,7 +611,7 @@ Gets or sets accepted wall-platform collision layers.
 Zero by default.
 
 <a id="member-4084d374f77e"></a>
-### SafeMargin
+### `SafeMargin`
 
 Kind: `property`
 
@@ -628,7 +628,7 @@ Gets or sets finite nonnegative recovery margin in scene units.
 0.08 by default.
 
 <a id="member-5a46099662da"></a>
-### SlideOnCeiling
+### `SlideOnCeiling`
 
 Kind: `property`
 
@@ -645,7 +645,7 @@ Gets or sets whether upward motion slides along ceiling contact.
 True by default.
 
 <a id="member-a38389f7fc98"></a>
-### UpDirection
+### `UpDirection`
 
 Kind: `property`
 
@@ -666,7 +666,7 @@ Gets or sets the finite nonzero normalized grounded up direction.
 - `T:System.ArgumentOutOfRangeException`: The value is zero or nonfinite.
 
 <a id="member-65b74385cdae"></a>
-### Velocity
+### `Velocity`
 
 Kind: `property`
 
@@ -687,7 +687,7 @@ Zero by default; MoveAndSlide can update this value after floor or ceiling conta
 - `T:System.ArgumentOutOfRangeException`: A component or vector length is nonfinite.
 
 <a id="member-dd54dc71be4f"></a>
-### WallMinSlideAngle
+### `WallMinSlideAngle`
 
 Kind: `property`
 

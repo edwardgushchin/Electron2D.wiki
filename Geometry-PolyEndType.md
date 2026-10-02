@@ -34,7 +34,7 @@ public enum Electron2D.Geometry.PolyEndType
 ## Member Details
 
 <a id="member-f1a89bab8984"></a>
-### Butt
+### `Butt`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.Geometry.PolyEndType Butt = 2
 Stops at the line endpoints.
 
 <a id="member-5b343863c0c7"></a>
-### Joined
+### `Joined`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.Geometry.PolyEndType Joined = 1
 Joins both ends of a closed line.
 
 <a id="member-2b81b84daadc"></a>
-### Polygon
+### `Polygon`
 
 Kind: `enumValue`
 
@@ -73,7 +73,7 @@ public const Electron2D.Geometry.PolyEndType Polygon = 0
 Closes the input as a polygon; use Electron2D.Geometry.OffsetPolygon(System.ReadOnlySpan{Electron2D.Vector2},System.Single,Electron2D.Geometry.PolyJoinType) for this shape.
 
 <a id="member-5d8860110758"></a>
-### Round
+### `Round`
 
 Kind: `enumValue`
 
@@ -86,7 +86,7 @@ public const Electron2D.Geometry.PolyEndType Round = 4
 Adds round endpoint caps.
 
 <a id="member-b665b9ddb792"></a>
-### Square
+### `Square`
 
 Kind: `enumValue`
 

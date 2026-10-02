@@ -36,7 +36,7 @@ public enum Electron2D.XMLParser.NodeType
 ## Member Details
 
 <a id="member-7ba81fce451f"></a>
-### CDATA
+### `CDATA`
 
 Kind: `enumValue`
 
@@ -49,7 +49,7 @@ public const Electron2D.XMLParser.NodeType CDATA = 5
 A CDATA section.
 
 <a id="member-9c777e585860"></a>
-### Comment
+### `Comment`
 
 Kind: `enumValue`
 
@@ -62,7 +62,7 @@ public const Electron2D.XMLParser.NodeType Comment = 4
 A comment or declaration beginning with an exclamation mark.
 
 <a id="member-1714a5dfe120"></a>
-### Element
+### `Element`
 
 Kind: `enumValue`
 
@@ -75,7 +75,7 @@ public const Electron2D.XMLParser.NodeType Element = 1
 An opening element.
 
 <a id="member-22af34ee9a2d"></a>
-### ElementEnd
+### `ElementEnd`
 
 Kind: `enumValue`
 
@@ -88,7 +88,7 @@ public const Electron2D.XMLParser.NodeType ElementEnd = 2
 A closing element.
 
 <a id="member-dc34c29fa32e"></a>
-### None
+### `None`
 
 Kind: `enumValue`
 
@@ -101,7 +101,7 @@ public const Electron2D.XMLParser.NodeType None = 0
 No token has been read.
 
 <a id="member-25251bcedc52"></a>
-### Text
+### `Text`
 
 Kind: `enumValue`
 
@@ -114,7 +114,7 @@ public const Electron2D.XMLParser.NodeType Text = 3
 Text between elements.
 
 <a id="member-3289c8444407"></a>
-### Unknown
+### `Unknown`
 
 Kind: `enumValue`
 

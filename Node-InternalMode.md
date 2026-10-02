@@ -34,7 +34,7 @@ public enum Electron2D.Node.InternalMode
 ## Member Details
 
 <a id="member-d4081cd2e769"></a>
-### Back
+### `Back`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.Node.InternalMode Back = 2
 Places a hidden implementation child after ordinary children.
 
 <a id="member-f896ff3ff7be"></a>
-### Disabled
+### `Disabled`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.Node.InternalMode Disabled = 0
 Includes the child in ordinary child queries and scene capture.
 
 <a id="member-4e46cf7ed97c"></a>
-### Front
+### `Front`
 
 Kind: `enumValue`
 

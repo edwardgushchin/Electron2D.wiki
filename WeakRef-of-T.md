@@ -37,7 +37,7 @@ The wrapper does not keep its target alive or own its disposal. A disposed targe
 ## Member Details
 
 <a id="member-a2596e4b34ad"></a>
-### .ctor
+### `WeakRef<T>(T)`
 
 Kind: `constructor`
 
@@ -46,7 +46,7 @@ public WeakRef`1(T target)
 ```
 
 <a id="member-51dad99b1f3c"></a>
-### GetRef
+### `GetRef()`
 
 Kind: `method`
 

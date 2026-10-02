@@ -35,7 +35,7 @@ public struct Electron2D.JoypadInfo
 ## Member Details
 
 <a id="member-3fb0d5c17c51"></a>
-### ProductID
+### `ProductID`
 
 Kind: `property`
 
@@ -48,7 +48,7 @@ public System.UInt16 ProductID { get;  }
 Gets the USB product identifier, or zero when unavailable.
 
 <a id="member-1105c8e242f3"></a>
-### RawName
+### `RawName`
 
 Kind: `property`
 
@@ -61,7 +61,7 @@ public System.String RawName { get;  }
 Gets the name reported by the operating system before mapping.
 
 <a id="member-ba3b2d1f575a"></a>
-### SerialNumber
+### `SerialNumber`
 
 Kind: `property`
 
@@ -74,7 +74,7 @@ public System.String SerialNumber { get;  }
 Gets the serial number when the native backend provides one.
 
 <a id="member-4a9678331b31"></a>
-### VendorID
+### `VendorID`
 
 Kind: `property`
 

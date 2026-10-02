@@ -34,7 +34,7 @@ public enum Electron2D.Tween.TweenPauseMode
 ## Member Details
 
 <a id="member-91fe522c03d3"></a>
-### Bound
+### `Bound`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.Tween.TweenPauseMode Bound = 0
 Uses the bound node's effective process policy, or stops with the tree when no node is bound.
 
 <a id="member-80a80402794c"></a>
-### Process
+### `Process`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.Tween.TweenPauseMode Process = 2
 Continues regardless of the owning scene tree's pause state.
 
 <a id="member-c5717cbcf960"></a>
-### Stop
+### `Stop`
 
 Kind: `enumValue`
 

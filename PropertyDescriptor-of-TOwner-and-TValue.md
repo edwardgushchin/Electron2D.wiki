@@ -41,7 +41,7 @@ Delegate execution is synchronous on the caller's thread. The descriptor is immu
 ## Member Details
 
 <a id="member-d0dc8f95a532"></a>
-### .ctor
+### `PropertyDescriptor<TOwner, TValue>(System.String, Func<TOwner, TValue>, Action<TOwner, TValue>, Func<TOwner, TValue>, Func<TOwner, TValue, System.Boolean>, System.Boolean)`
 
 Kind: `constructor`
 
@@ -50,7 +50,7 @@ public PropertyDescriptor`2(System.String name, Func<TOwner, TValue> getter, Act
 ```
 
 <a id="member-b75d60ebd47d"></a>
-### CanRevert
+### `CanRevert(Electron2D.ElectronObject)`
 
 Kind: `method`
 
@@ -59,7 +59,7 @@ public override System.Boolean CanRevert(Electron2D.ElectronObject owner)
 ```
 
 <a id="member-68f249ac27c5"></a>
-### GetValue
+### `GetValue(TOwner)`
 
 Kind: `method`
 
@@ -68,7 +68,7 @@ public TValue GetValue(TOwner owner)
 ```
 
 <a id="member-1d0a8169ef2a"></a>
-### Revert
+### `Revert(Electron2D.ElectronObject)`
 
 Kind: `method`
 
@@ -77,7 +77,7 @@ public override System.Void Revert(Electron2D.ElectronObject owner)
 ```
 
 <a id="member-40b33cfacd58"></a>
-### SetValue
+### `SetValue(TOwner, TValue)`
 
 Kind: `method`
 
@@ -86,7 +86,7 @@ public System.Void SetValue(TOwner owner, TValue value)
 ```
 
 <a id="member-1750d57da43e"></a>
-### TryGetRevertValue
+### `TryGetRevertValue(TOwner, ref TValue)`
 
 Kind: `method`
 

@@ -70,7 +70,7 @@ Attach direct Electron2D.CollisionShape children and add the area to a scene tre
 ## Member Details
 
 <a id="member-c63aeefc0c92"></a>
-### .ctor
+### `Area()`
 
 Kind: `constructor`
 
@@ -83,7 +83,7 @@ public Area()
 Creates a detached area that monitors bodies and is monitorable by other areas.
 
 <a id="member-ac0cf2e3f65a"></a>
-### AreaEntered
+### `AreaEntered`
 
 Kind: `event`
 
@@ -96,7 +96,7 @@ public event System.Action<Electron2D.Area> AreaEntered
 Occurs after a fixed step when another area begins overlapping this area.
 
 <a id="member-7c8cc10d114a"></a>
-### AreaExited
+### `AreaExited`
 
 Kind: `event`
 
@@ -109,7 +109,7 @@ public event System.Action<Electron2D.Area> AreaExited
 Occurs after a fixed step when another area stops overlapping this area.
 
 <a id="member-709e16c9ebec"></a>
-### AreaShapeEntered
+### `AreaShapeEntered`
 
 Kind: `event`
 
@@ -126,7 +126,7 @@ Occurs when a logical Area shape pair starts overlapping.
 Arguments are collider RID, nullable scene Area, collider global shape index and local global shape index. Server-only colliders have a null scene object. Monitoring must be enabled.
 
 <a id="member-3d00fc2b0b9e"></a>
-### AreaShapeExited
+### `AreaShapeExited`
 
 Kind: `event`
 
@@ -143,7 +143,7 @@ Occurs when a retained logical Area shape pair stops overlapping.
 Arguments preserve the departed RID and both sampled global shape indices.
 
 <a id="member-d609038542c8"></a>
-### BodyEntered
+### `BodyEntered`
 
 Kind: `event`
 
@@ -156,7 +156,7 @@ public event System.Action<Electron2D.Entity> BodyEntered
 Occurs after a fixed step when a physics body begins overlapping this area.
 
 <a id="member-022aa23d2752"></a>
-### BodyExited
+### `BodyExited`
 
 Kind: `event`
 
@@ -169,7 +169,7 @@ public event System.Action<Electron2D.Entity> BodyExited
 Occurs after a fixed step when a physics body stops overlapping this area.
 
 <a id="member-085dc281915b"></a>
-### BodyShapeEntered
+### `BodyShapeEntered`
 
 Kind: `event`
 
@@ -186,7 +186,7 @@ Occurs when a logical body/Area shape pair starts overlapping.
 Arguments are body RID, nullable spatial body, body global shape index and local global shape index.
 
 <a id="member-c774989bcf80"></a>
-### BodyShapeExited
+### `BodyShapeExited`
 
 Kind: `event`
 
@@ -203,7 +203,7 @@ Occurs when a retained logical body/Area shape pair stops overlapping.
 Server-only bodies have a null scene object; departure preserves sampled indices.
 
 <a id="member-7743665693b1"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -212,7 +212,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-1128736052f3"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -221,7 +221,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-caaeb1c9080f"></a>
-### GetOverlappingAreas
+### `GetOverlappingAreas()`
 
 Kind: `method`
 
@@ -243,7 +243,7 @@ A caller-owned array updated from the last nonzero fixed step.
 - `T:System.ObjectDisposedException`: The area has been disposed.
 
 <a id="member-69d4d7dac35c"></a>
-### GetOverlappingBodies
+### `GetOverlappingBodies()`
 
 Kind: `method`
 
@@ -265,7 +265,7 @@ A caller-owned array of spatial bodies updated from the last nonzero fixed step.
 - `T:System.ObjectDisposedException`: The area has been disposed.
 
 <a id="member-761243bd88e1"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -274,7 +274,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-81e41ed16429"></a>
-### HasOverlappingAreas
+### `HasOverlappingAreas()`
 
 Kind: `method`
 
@@ -296,7 +296,7 @@ True when at least one monitorable area is in the snapshot.
 - `T:System.ObjectDisposedException`: The area has been disposed.
 
 <a id="member-697472c120e0"></a>
-### HasOverlappingBodies
+### `HasOverlappingBodies()`
 
 Kind: `method`
 
@@ -318,7 +318,7 @@ True when at least one physics body is in the snapshot.
 - `T:System.ObjectDisposedException`: The area has been disposed.
 
 <a id="member-3b012f65da28"></a>
-### OnEnterTree
+### `OnEnterTree()`
 
 Kind: `method`
 
@@ -327,7 +327,7 @@ protected override System.Void OnEnterTree()
 ```
 
 <a id="member-afba828db078"></a>
-### OnExitTree
+### `OnExitTree()`
 
 Kind: `method`
 
@@ -336,7 +336,7 @@ protected override System.Void OnExitTree()
 ```
 
 <a id="member-d12338ffcc39"></a>
-### OverlapsArea
+### `OverlapsArea(Electron2D.Node)`
 
 Kind: `method`
 
@@ -362,7 +362,7 @@ False for null, foreign, detached or nonarea nodes.
 - `T:System.ObjectDisposedException`: The area has been disposed.
 
 <a id="member-36855c67ce8d"></a>
-### OverlapsBody
+### `OverlapsBody(Electron2D.Node)`
 
 Kind: `method`
 
@@ -388,7 +388,7 @@ False for null, foreign, detached or nonbody nodes.
 - `T:System.ObjectDisposedException`: The area has been disposed.
 
 <a id="member-5a477d0b5e5c"></a>
-### AngularDamp
+### `AngularDamp`
 
 Kind: `property`
 
@@ -411,7 +411,7 @@ One by default; signed values are allowed.
 - `T:System.ObjectDisposedException`: The area has been disposed.
 
 <a id="member-fb919c6e8a77"></a>
-### AngularDampSpaceOverride
+### `AngularDampSpaceOverride`
 
 Kind: `property`
 
@@ -434,7 +434,7 @@ Electron2D.Area.SpaceOverride.Disabled by default.
 - `T:System.ObjectDisposedException`: The area has been disposed.
 
 <a id="member-016cbc5990d2"></a>
-### Gravity
+### `Gravity`
 
 Kind: `property`
 
@@ -457,7 +457,7 @@ Gets or sets the finite gravity strength in scene units per second squared.
 - `T:System.ObjectDisposedException`: The area has been disposed.
 
 <a id="member-fbcf337ac863"></a>
-### GravityDirection
+### `GravityDirection`
 
 Kind: `property`
 
@@ -480,7 +480,7 @@ Gets or sets the local gravity direction without normalizing it.
 - `T:System.ObjectDisposedException`: The area has been disposed.
 
 <a id="member-2efc27d3655f"></a>
-### GravityPoint
+### `GravityPoint`
 
 Kind: `property`
 
@@ -502,7 +502,7 @@ False by default.
 - `T:System.ObjectDisposedException`: The area has been disposed.
 
 <a id="member-5ff160ec2a6a"></a>
-### GravityPointCenter
+### `GravityPointCenter`
 
 Kind: `property`
 
@@ -525,7 +525,7 @@ Gets or sets the local attraction point used when Electron2D.Area.GravityPoint i
 - `T:System.ObjectDisposedException`: The area has been disposed.
 
 <a id="member-1347841ee119"></a>
-### GravityPointUnitDistance
+### `GravityPointUnitDistance`
 
 Kind: `property`
 
@@ -548,7 +548,7 @@ Zero by default for distance-independent point gravity; positive values use inve
 - `T:System.ObjectDisposedException`: The area has been disposed.
 
 <a id="member-621426697c85"></a>
-### GravitySpaceOverride
+### `GravitySpaceOverride`
 
 Kind: `property`
 
@@ -571,7 +571,7 @@ Electron2D.Area.SpaceOverride.Disabled by default.
 - `T:System.ObjectDisposedException`: The area has been disposed.
 
 <a id="member-f6950cafb05b"></a>
-### LinearDamp
+### `LinearDamp`
 
 Kind: `property`
 
@@ -594,7 +594,7 @@ Gets or sets the finite linear damping rate per second.
 - `T:System.ObjectDisposedException`: The area has been disposed.
 
 <a id="member-2f10ed467673"></a>
-### LinearDampSpaceOverride
+### `LinearDampSpaceOverride`
 
 Kind: `property`
 
@@ -617,7 +617,7 @@ Electron2D.Area.SpaceOverride.Disabled by default.
 - `T:System.ObjectDisposedException`: The area has been disposed.
 
 <a id="member-0d245c197a4d"></a>
-### Monitorable
+### `Monitorable`
 
 Kind: `property`
 
@@ -639,7 +639,7 @@ True by default. Disabling takes effect on their next physics step.
 - `T:System.ObjectDisposedException`: The area has been disposed.
 
 <a id="member-4aeb9a3964a1"></a>
-### Monitoring
+### `Monitoring`
 
 Kind: `property`
 
@@ -661,7 +661,7 @@ True by default. Disabling takes effect on the next physics step.
 - `T:System.ObjectDisposedException`: The area has been disposed.
 
 <a id="member-8a8b6d131c10"></a>
-### Priority
+### `Priority`
 
 Kind: `property`
 

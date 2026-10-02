@@ -42,7 +42,7 @@ public sealed class Electron2D.AudioWAVImportOptions
 ## Member Details
 
 <a id="member-6c63c3b59372"></a>
-### .ctor
+### `AudioWAVImportOptions()`
 
 Kind: `constructor`
 
@@ -55,7 +55,7 @@ public AudioWAVImportOptions()
 Creates import edits with source-width PCM and detected loop metadata.
 
 <a id="member-b8c9b9d6b29f"></a>
-### Compression
+### `Compression`
 
 Kind: `property`
 
@@ -72,7 +72,7 @@ Gets the internal compressed representation, or null for ordinary source-width P
 Only IMAADPCM/QOA select compression.
 
 <a id="member-1459375fe908"></a>
-### Force8Bit
+### `Force8Bit`
 
 Kind: `property`
 
@@ -89,7 +89,7 @@ Gets whether to force eight-bit internal PCM when compression is disabled.
 False by default.
 
 <a id="member-25ae5703b7c8"></a>
-### ForceMono
+### `ForceMono`
 
 Kind: `property`
 
@@ -106,7 +106,7 @@ Gets whether to average stereo input into one channel.
 False by default.
 
 <a id="member-55dfd6a928de"></a>
-### LimitRate
+### `LimitRate`
 
 Kind: `property`
 
@@ -123,7 +123,7 @@ Gets whether to limit the imported sample rate.
 False by default.
 
 <a id="member-9fd6b528c095"></a>
-### Loop
+### `Loop`
 
 Kind: `property`
 
@@ -140,7 +140,7 @@ Gets the import loop policy: null detects RIFF metadata; Disabled discards it.
 Null by default; detects source loop metadata.
 
 <a id="member-73ae75b501c1"></a>
-### LoopBegin
+### `LoopBegin`
 
 Kind: `property`
 
@@ -157,7 +157,7 @@ Gets the explicit loop-begin frame; negative values count back from the imported
 Zero by default; interpreted only with an explicit enabled Loop.
 
 <a id="member-1818699eebe5"></a>
-### LoopEnd
+### `LoopEnd`
 
 Kind: `property`
 
@@ -174,7 +174,7 @@ Gets the explicit loop-end frame; negative values count back from the imported e
 Zero by default; interpreted only with an explicit enabled Loop.
 
 <a id="member-9a1d161e24e0"></a>
-### MaxRate
+### `MaxRate`
 
 Kind: `property`
 
@@ -191,7 +191,7 @@ Gets the requested maximum frequency in Hz.
 Zero by default; must be positive when LimitRate is true.
 
 <a id="member-1440c996bec1"></a>
-### Normalize
+### `Normalize`
 
 Kind: `property`
 
@@ -208,7 +208,7 @@ Gets whether to normalize the largest absolute sample to unity.
 False by default.
 
 <a id="member-e446cefb8f1a"></a>
-### Trim
+### `Trim`
 
 Kind: `property`
 

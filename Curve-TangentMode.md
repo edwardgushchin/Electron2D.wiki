@@ -34,7 +34,7 @@ public enum Electron2D.Curve.TangentMode
 ## Member Details
 
 <a id="member-8f8ead0c399f"></a>
-### Count
+### `Count`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.Curve.TangentMode Count = 2
 Number of modes; not a valid mode for a point.
 
 <a id="member-e9ab2a17cede"></a>
-### Free
+### `Free`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.Curve.TangentMode Free = 0
 A caller-supplied slope.
 
 <a id="member-26182be43ec6"></a>
-### Linear
+### `Linear`
 
 Kind: `enumValue`
 

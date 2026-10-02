@@ -33,7 +33,7 @@ public enum Electron2D.Vector4.Axis
 ## Member Details
 
 <a id="member-de7c09b6fb69"></a>
-### W
+### `W`
 
 Kind: `enumValue`
 
@@ -46,7 +46,7 @@ public const Electron2D.Vector4.Axis W = 3
 Identifies the W component.
 
 <a id="member-914f8bc88679"></a>
-### X
+### `X`
 
 Kind: `enumValue`
 
@@ -59,7 +59,7 @@ public const Electron2D.Vector4.Axis X = 0
 Identifies the X component.
 
 <a id="member-6dd93e0045d2"></a>
-### Y
+### `Y`
 
 Kind: `enumValue`
 
@@ -72,7 +72,7 @@ public const Electron2D.Vector4.Axis Y = 1
 Identifies the Y component.
 
 <a id="member-1d55f262fb3c"></a>
-### Z
+### `Z`
 
 Kind: `enumValue`
 

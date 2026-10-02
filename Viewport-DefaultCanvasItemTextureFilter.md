@@ -37,7 +37,7 @@ public enum Electron2D.Viewport.DefaultCanvasItemTextureFilter
 ## Member Details
 
 <a id="member-7b083a0f11d4"></a>
-### Linear
+### `Linear`
 
 Kind: `enumValue`
 
@@ -50,7 +50,7 @@ public const Electron2D.Viewport.DefaultCanvasItemTextureFilter Linear = 1
 Linear base-level texels; the default.
 
 <a id="member-72b7c649330f"></a>
-### LinearWithMipmaps
+### `LinearWithMipmaps`
 
 Kind: `enumValue`
 
@@ -63,7 +63,7 @@ public const Electron2D.Viewport.DefaultCanvasItemTextureFilter LinearWithMipmap
 Linear texels with mip levels.
 
 <a id="member-e5936c3c659c"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -76,7 +76,7 @@ public const Electron2D.Viewport.DefaultCanvasItemTextureFilter Max = 5
 Sentinel; not a valid choice.
 
 <a id="member-2276d8aa0b1a"></a>
-### Nearest
+### `Nearest`
 
 Kind: `enumValue`
 
@@ -89,7 +89,7 @@ public const Electron2D.Viewport.DefaultCanvasItemTextureFilter Nearest = 0
 Nearest base-level texels.
 
 <a id="member-b58aa823cde3"></a>
-### NearestWithMipmaps
+### `NearestWithMipmaps`
 
 Kind: `enumValue`
 
@@ -102,7 +102,7 @@ public const Electron2D.Viewport.DefaultCanvasItemTextureFilter NearestWithMipma
 Nearest texels with mip levels.
 
 <a id="member-2c1f55435de7"></a>
-### ParentNode
+### `ParentNode`
 
 Kind: `enumValue`
 

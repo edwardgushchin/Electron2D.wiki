@@ -36,7 +36,7 @@ public enum Electron2D.Viewport.DefaultCanvasItemTextureRepeat
 ## Member Details
 
 <a id="member-efb276ad93b0"></a>
-### Disabled
+### `Disabled`
 
 Kind: `enumValue`
 
@@ -49,7 +49,7 @@ public const Electron2D.Viewport.DefaultCanvasItemTextureRepeat Disabled = 0
 Clamps to texture edges; the default.
 
 <a id="member-b22dc28f95e1"></a>
-### Enabled
+### `Enabled`
 
 Kind: `enumValue`
 
@@ -62,7 +62,7 @@ public const Electron2D.Viewport.DefaultCanvasItemTextureRepeat Enabled = 1
 Repeats the texture.
 
 <a id="member-071e481919c6"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -75,7 +75,7 @@ public const Electron2D.Viewport.DefaultCanvasItemTextureRepeat Max = 4
 Sentinel; not a valid choice.
 
 <a id="member-53e3d9c12a57"></a>
-### Mirror
+### `Mirror`
 
 Kind: `enumValue`
 
@@ -88,7 +88,7 @@ public const Electron2D.Viewport.DefaultCanvasItemTextureRepeat Mirror = 2
 Reflects alternate repeated tiles.
 
 <a id="member-1d0a3ab03da4"></a>
-### ParentNode
+### `ParentNode`
 
 Kind: `enumValue`
 

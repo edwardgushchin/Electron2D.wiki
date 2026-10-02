@@ -34,7 +34,7 @@ public enum Electron2D.InterpolationMode
 ## Member Details
 
 <a id="member-3cc46542d072"></a>
-### Constant
+### `Constant`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.InterpolationMode Constant = 1
 Holds the preceding point's color until the next point.
 
 <a id="member-a538e6b670ee"></a>
-### Cubic
+### `Cubic`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.InterpolationMode Cubic = 2
 Cubic interpolation using neighboring colors; may overshoot.
 
 <a id="member-c305a954c1d1"></a>
-### Linear
+### `Linear`
 
 Kind: `enumValue`
 

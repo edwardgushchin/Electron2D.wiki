@@ -41,7 +41,7 @@ The Enum suffix avoids a C# name collision with the MouseMode property.
 ## Member Details
 
 <a id="member-aeceb6d86113"></a>
-### Captured
+### `Captured`
 
 Kind: `enumValue`
 
@@ -54,7 +54,7 @@ public const Electron2D.Input.MouseModeEnum Captured = 2
 Hidden pointer with relative motion.
 
 <a id="member-bc2f3cafcb65"></a>
-### Confined
+### `Confined`
 
 Kind: `enumValue`
 
@@ -67,7 +67,7 @@ public const Electron2D.Input.MouseModeEnum Confined = 3
 Visible pointer confined to the window.
 
 <a id="member-14c001f1c526"></a>
-### ConfinedHidden
+### `ConfinedHidden`
 
 Kind: `enumValue`
 
@@ -80,7 +80,7 @@ public const Electron2D.Input.MouseModeEnum ConfinedHidden = 4
 Hidden pointer confined to the window.
 
 <a id="member-53e337a23eff"></a>
-### Hidden
+### `Hidden`
 
 Kind: `enumValue`
 
@@ -93,7 +93,7 @@ public const Electron2D.Input.MouseModeEnum Hidden = 1
 Hidden, unrestricted pointer.
 
 <a id="member-6a9404922a66"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -106,7 +106,7 @@ public const Electron2D.Input.MouseModeEnum Max = 5
 Number of modes; not selectable.
 
 <a id="member-473b00dbd8a9"></a>
-### Visible
+### `Visible`
 
 Kind: `enumValue`
 

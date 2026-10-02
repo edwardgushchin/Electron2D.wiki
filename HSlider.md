@@ -35,7 +35,7 @@ public class Electron2D.HSlider
 ## Member Details
 
 <a id="member-7eec64327c75"></a>
-### .ctor
+### `HSlider()`
 
 Kind: `constructor`
 
@@ -48,7 +48,7 @@ public HSlider()
 Creates a horizontal slider with unit step and full keyboard/controller focus.
 
 <a id="member-c9d8d7319d7d"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 

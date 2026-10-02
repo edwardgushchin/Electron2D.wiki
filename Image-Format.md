@@ -79,7 +79,7 @@ public enum Electron2D.Image.Format
 ## Member Details
 
 <a id="member-f6329a734e58"></a>
-### Astc4X4
+### `Astc4X4`
 
 Kind: `enumValue`
 
@@ -92,7 +92,7 @@ public const Electron2D.Image.Format Astc4X4 = 35
 ASTC data using 4-by-4 pixel blocks.
 
 <a id="member-c9931244f1ed"></a>
-### Astc4X4Hdr
+### `Astc4X4Hdr`
 
 Kind: `enumValue`
 
@@ -105,7 +105,7 @@ public const Electron2D.Image.Format Astc4X4Hdr = 36
 HDR ASTC data using 4-by-4 pixel blocks.
 
 <a id="member-af8219c53bf9"></a>
-### Astc8X8
+### `Astc8X8`
 
 Kind: `enumValue`
 
@@ -118,7 +118,7 @@ public const Electron2D.Image.Format Astc8X8 = 37
 ASTC data using 8-by-8 pixel blocks.
 
 <a id="member-72420283da7e"></a>
-### Astc8X8Hdr
+### `Astc8X8Hdr`
 
 Kind: `enumValue`
 
@@ -131,7 +131,7 @@ public const Electron2D.Image.Format Astc8X8Hdr = 38
 HDR ASTC data using 8-by-8 pixel blocks.
 
 <a id="member-a543e94c9119"></a>
-### BptcRgba
+### `BptcRgba`
 
 Kind: `enumValue`
 
@@ -144,7 +144,7 @@ public const Electron2D.Image.Format BptcRgba = 22
 BC7 block-compressed RGBA data.
 
 <a id="member-aa56afb8a296"></a>
-### BptcRgbf
+### `BptcRgbf`
 
 Kind: `enumValue`
 
@@ -157,7 +157,7 @@ public const Electron2D.Image.Format BptcRgbf = 23
 Signed BC6 block-compressed RGB floating-point data.
 
 <a id="member-1b7213687435"></a>
-### BptcRgbfu
+### `BptcRgbfu`
 
 Kind: `enumValue`
 
@@ -170,7 +170,7 @@ public const Electron2D.Image.Format BptcRgbfu = 24
 Unsigned BC6 block-compressed RGB floating-point data.
 
 <a id="member-9b4c0a935b9c"></a>
-### Dxt1
+### `Dxt1`
 
 Kind: `enumValue`
 
@@ -183,7 +183,7 @@ public const Electron2D.Image.Format Dxt1 = 17
 BC1/DXT1 block-compressed RGB data.
 
 <a id="member-dbce23ddcba3"></a>
-### Dxt3
+### `Dxt3`
 
 Kind: `enumValue`
 
@@ -196,7 +196,7 @@ public const Electron2D.Image.Format Dxt3 = 18
 BC2/DXT3 block-compressed RGBA data.
 
 <a id="member-7860002ec52c"></a>
-### Dxt5
+### `Dxt5`
 
 Kind: `enumValue`
 
@@ -209,7 +209,7 @@ public const Electron2D.Image.Format Dxt5 = 19
 BC3/DXT5 block-compressed RGBA data.
 
 <a id="member-da3abfeb578e"></a>
-### Dxt5RaAsRg
+### `Dxt5RaAsRg`
 
 Kind: `enumValue`
 
@@ -222,7 +222,7 @@ public const Electron2D.Image.Format Dxt5RaAsRg = 34
 BC3 RGBA data interpreted as red and green channels.
 
 <a id="member-8ce3c74ec659"></a>
-### Etc
+### `Etc`
 
 Kind: `enumValue`
 
@@ -235,7 +235,7 @@ public const Electron2D.Image.Format Etc = 25
 ETC1 block-compressed RGB data.
 
 <a id="member-3f8e8d7814ba"></a>
-### Etc2R11
+### `Etc2R11`
 
 Kind: `enumValue`
 
@@ -248,7 +248,7 @@ public const Electron2D.Image.Format Etc2R11 = 26
 Unsigned ETC2 block-compressed red data.
 
 <a id="member-79434adeba6a"></a>
-### Etc2R11S
+### `Etc2R11S`
 
 Kind: `enumValue`
 
@@ -261,7 +261,7 @@ public const Electron2D.Image.Format Etc2R11S = 27
 Signed ETC2 block-compressed red data.
 
 <a id="member-bc4f24a30dc6"></a>
-### Etc2RaAsRg
+### `Etc2RaAsRg`
 
 Kind: `enumValue`
 
@@ -274,7 +274,7 @@ public const Electron2D.Image.Format Etc2RaAsRg = 33
 ETC2 RGBA data interpreted as red and green channels.
 
 <a id="member-0f7ccc89a9b7"></a>
-### Etc2Rg11
+### `Etc2Rg11`
 
 Kind: `enumValue`
 
@@ -287,7 +287,7 @@ public const Electron2D.Image.Format Etc2Rg11 = 28
 Unsigned ETC2 block-compressed red and green data.
 
 <a id="member-871df26e63fd"></a>
-### Etc2Rg11S
+### `Etc2Rg11S`
 
 Kind: `enumValue`
 
@@ -300,7 +300,7 @@ public const Electron2D.Image.Format Etc2Rg11S = 29
 Signed ETC2 block-compressed red and green data.
 
 <a id="member-1fe62bdc83cf"></a>
-### Etc2Rgb8
+### `Etc2Rgb8`
 
 Kind: `enumValue`
 
@@ -313,7 +313,7 @@ public const Electron2D.Image.Format Etc2Rgb8 = 30
 ETC2 block-compressed RGB data.
 
 <a id="member-3a4080d3d58e"></a>
-### Etc2Rgb8A1
+### `Etc2Rgb8A1`
 
 Kind: `enumValue`
 
@@ -326,7 +326,7 @@ public const Electron2D.Image.Format Etc2Rgb8A1 = 32
 ETC2 block-compressed RGB data with one-bit alpha.
 
 <a id="member-8b7d52ac7f07"></a>
-### Etc2Rgba8
+### `Etc2Rgba8`
 
 Kind: `enumValue`
 
@@ -339,7 +339,7 @@ public const Electron2D.Image.Format Etc2Rgba8 = 31
 ETC2 block-compressed RGBA data.
 
 <a id="member-843ba83b4cc8"></a>
-### L8
+### `L8`
 
 Kind: `enumValue`
 
@@ -352,7 +352,7 @@ public const Electron2D.Image.Format L8 = 0
 One normalized 8-bit luminance component.
 
 <a id="member-56ea5481df78"></a>
-### La8
+### `La8`
 
 Kind: `enumValue`
 
@@ -365,7 +365,7 @@ public const Electron2D.Image.Format La8 = 1
 Normalized 8-bit luminance and alpha components.
 
 <a id="member-57689c2d5ad4"></a>
-### Max
+### `Max`
 
 Kind: `enumValue`
 
@@ -378,7 +378,7 @@ public const Electron2D.Image.Format Max = 47
 Marks the number of defined storage formats and is not a valid image format.
 
 <a id="member-61257ee8f90a"></a>
-### R16
+### `R16`
 
 Kind: `enumValue`
 
@@ -391,7 +391,7 @@ public const Electron2D.Image.Format R16 = 39
 One normalized unsigned 16-bit red component.
 
 <a id="member-afd419184141"></a>
-### R16I
+### `R16I`
 
 Kind: `enumValue`
 
@@ -404,7 +404,7 @@ public const Electron2D.Image.Format R16I = 43
 One unsigned 16-bit integer red component.
 
 <a id="member-93f9a5912a21"></a>
-### R8
+### `R8`
 
 Kind: `enumValue`
 
@@ -417,7 +417,7 @@ public const Electron2D.Image.Format R8 = 2
 One normalized 8-bit red component.
 
 <a id="member-a7c3b27e2aee"></a>
-### Rf
+### `Rf`
 
 Kind: `enumValue`
 
@@ -430,7 +430,7 @@ public const Electron2D.Image.Format Rf = 8
 One 32-bit floating-point red component.
 
 <a id="member-c788e1fd245b"></a>
-### Rg16
+### `Rg16`
 
 Kind: `enumValue`
 
@@ -443,7 +443,7 @@ public const Electron2D.Image.Format Rg16 = 40
 Normalized unsigned 16-bit red and green components.
 
 <a id="member-ac8351d69896"></a>
-### Rg16I
+### `Rg16I`
 
 Kind: `enumValue`
 
@@ -456,7 +456,7 @@ public const Electron2D.Image.Format Rg16I = 44
 Unsigned 16-bit integer red and green components.
 
 <a id="member-b6343a268d2d"></a>
-### Rg8
+### `Rg8`
 
 Kind: `enumValue`
 
@@ -469,7 +469,7 @@ public const Electron2D.Image.Format Rg8 = 3
 Normalized 8-bit red and green components.
 
 <a id="member-2e9d1f03f8ed"></a>
-### Rgb16
+### `Rgb16`
 
 Kind: `enumValue`
 
@@ -482,7 +482,7 @@ public const Electron2D.Image.Format Rgb16 = 41
 Normalized unsigned 16-bit red, green, and blue components.
 
 <a id="member-888178cb6ffc"></a>
-### Rgb16I
+### `Rgb16I`
 
 Kind: `enumValue`
 
@@ -495,7 +495,7 @@ public const Electron2D.Image.Format Rgb16I = 45
 Unsigned 16-bit integer red, green, and blue components.
 
 <a id="member-05aa30a31a94"></a>
-### Rgb565
+### `Rgb565`
 
 Kind: `enumValue`
 
@@ -508,7 +508,7 @@ public const Electron2D.Image.Format Rgb565 = 7
 Packed normalized 5-bit red, 6-bit green, and 5-bit blue components.
 
 <a id="member-410131d782ff"></a>
-### Rgb8
+### `Rgb8`
 
 Kind: `enumValue`
 
@@ -521,7 +521,7 @@ public const Electron2D.Image.Format Rgb8 = 4
 Normalized 8-bit red, green, and blue components.
 
 <a id="member-11fe5c43c405"></a>
-### Rgba16
+### `Rgba16`
 
 Kind: `enumValue`
 
@@ -534,7 +534,7 @@ public const Electron2D.Image.Format Rgba16 = 42
 Normalized unsigned 16-bit red, green, blue, and alpha components.
 
 <a id="member-75616284752b"></a>
-### Rgba16I
+### `Rgba16I`
 
 Kind: `enumValue`
 
@@ -547,7 +547,7 @@ public const Electron2D.Image.Format Rgba16I = 46
 Unsigned 16-bit integer red, green, blue, and alpha components.
 
 <a id="member-ea5eb6391215"></a>
-### Rgba4444
+### `Rgba4444`
 
 Kind: `enumValue`
 
@@ -560,7 +560,7 @@ public const Electron2D.Image.Format Rgba4444 = 6
 Packed normalized 4-bit red, green, blue, and alpha components.
 
 <a id="member-cb6012e58fe7"></a>
-### Rgba8
+### `Rgba8`
 
 Kind: `enumValue`
 
@@ -573,7 +573,7 @@ public const Electron2D.Image.Format Rgba8 = 5
 Normalized 8-bit red, green, blue, and alpha components.
 
 <a id="member-801ea9840674"></a>
-### Rgbaf
+### `Rgbaf`
 
 Kind: `enumValue`
 
@@ -586,7 +586,7 @@ public const Electron2D.Image.Format Rgbaf = 11
 32-bit floating-point red, green, blue, and alpha components.
 
 <a id="member-3cbe166dda84"></a>
-### Rgbah
+### `Rgbah`
 
 Kind: `enumValue`
 
@@ -599,7 +599,7 @@ public const Electron2D.Image.Format Rgbah = 15
 16-bit floating-point red, green, blue, and alpha components.
 
 <a id="member-42c3cb5fc8db"></a>
-### Rgbe9995
+### `Rgbe9995`
 
 Kind: `enumValue`
 
@@ -612,7 +612,7 @@ public const Electron2D.Image.Format Rgbe9995 = 16
 Packed positive RGB values with three 9-bit mantissas and a shared 5-bit exponent.
 
 <a id="member-6ca485cdcd46"></a>
-### Rgbf
+### `Rgbf`
 
 Kind: `enumValue`
 
@@ -625,7 +625,7 @@ public const Electron2D.Image.Format Rgbf = 10
 32-bit floating-point red, green, and blue components.
 
 <a id="member-bee0bfecc3ed"></a>
-### Rgbh
+### `Rgbh`
 
 Kind: `enumValue`
 
@@ -638,7 +638,7 @@ public const Electron2D.Image.Format Rgbh = 14
 16-bit floating-point red, green, and blue components.
 
 <a id="member-cab053e4f6fe"></a>
-### Rgf
+### `Rgf`
 
 Kind: `enumValue`
 
@@ -651,7 +651,7 @@ public const Electron2D.Image.Format Rgf = 9
 32-bit floating-point red and green components.
 
 <a id="member-40b02301b965"></a>
-### Rgh
+### `Rgh`
 
 Kind: `enumValue`
 
@@ -664,7 +664,7 @@ public const Electron2D.Image.Format Rgh = 13
 16-bit floating-point red and green components.
 
 <a id="member-76707ec22019"></a>
-### RgtcR
+### `RgtcR`
 
 Kind: `enumValue`
 
@@ -677,7 +677,7 @@ public const Electron2D.Image.Format RgtcR = 20
 BC4 block-compressed red data.
 
 <a id="member-67d2c68daec3"></a>
-### RgtcRg
+### `RgtcRg`
 
 Kind: `enumValue`
 
@@ -690,7 +690,7 @@ public const Electron2D.Image.Format RgtcRg = 21
 BC5 block-compressed red and green data.
 
 <a id="member-4594e7f4d42a"></a>
-### Rh
+### `Rh`
 
 Kind: `enumValue`
 

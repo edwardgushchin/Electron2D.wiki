@@ -55,7 +55,7 @@ The timer advances at most once in its selected frame lane, emits Electron2D.Tim
 ## Member Details
 
 <a id="member-44edbeb1056c"></a>
-### .ctor
+### `Timer()`
 
 Kind: `constructor`
 
@@ -68,7 +68,7 @@ public Timer()
 Initializes a stopped timer with a one-second wait in the process-frame lane.
 
 <a id="member-f20f55252109"></a>
-### Timeout
+### `Timeout`
 
 Kind: `event`
 
@@ -85,7 +85,7 @@ Occurs when the countdown passes below zero.
 Delivery is synchronous on the scene-tree owner thread. One-shot timers stop before delivery; repeating timers reload first. At most one timeout is emitted per matching frame. Handler exceptions propagate through the frame after the remaining callback phases are attempted.
 
 <a id="member-302a59deb357"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -98,7 +98,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 Returns a static factory for exact Electron2D.Timer instances.
 
 <a id="member-e3a6af9ac535"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -111,7 +111,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 Clears timeout subscribers before releasing inherited node state.
 
 <a id="member-ec03ce9e5f8c"></a>
-### GetConfigurationWarnings
+### `GetConfigurationWarnings()`
 
 Kind: `method`
 
@@ -124,7 +124,7 @@ public override System.String[] GetConfigurationWarnings()
 Appends a warning when WaitTime is less than 0.05 minus Mathf.Epsilon seconds, since frame cadence controls delivered timeouts. The warning is available even when detached or stopped.
 
 <a id="member-e6d5f5be985c"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -137,7 +137,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 Appends countdown configuration, runtime pause, remaining-time, and frame-lane descriptors. Runtime pause and remaining time are not stored by packed scenes.
 
 <a id="member-6a33a2037a87"></a>
-### IsStopped
+### `IsStopped()`
 
 Kind: `method`
 
@@ -151,18 +151,18 @@ Gets whether the timer is stopped or has not started.
 
 #### Remarks
 
-At exact zero this returns , although the internal lane continues until the countdown becomes negative and emits Electron2D.Timer.Timeout.
+At exact zero this returns true, although the internal lane continues until the countdown becomes negative and emits Electron2D.Timer.Timeout.
 
 #### Returns
 
-when no positive remaining time is observable; otherwise .
+true when no positive remaining time is observable; otherwise false.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The timer is disposing on another thread or has finished disposing.
 
 <a id="member-e106433df669"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -175,7 +175,7 @@ protected override System.Void OnNotification(System.Int32 what)
 Runs autostart after inherited ready handling and consumes internal process notifications.
 
 <a id="member-442379e137ea"></a>
-### Start
+### `Start()`
 
 Kind: `method`
 
@@ -197,7 +197,7 @@ Calling this method does not clear Electron2D.Timer.Paused.
 - `T:System.ObjectDisposedException`: The timer is disposing on another thread or has finished disposing.
 
 <a id="member-e83f7d918282"></a>
-### Start
+### `Start(System.Double)`
 
 Kind: `method`
 
@@ -225,7 +225,7 @@ This typed overload replaces sentinel duration values. Calling it does not clear
 - `T:System.ObjectDisposedException`: The timer is disposing on another thread or has finished disposing.
 
 <a id="member-2819280c0b85"></a>
-### Stop
+### `Stop()`
 
 Kind: `method`
 
@@ -247,7 +247,7 @@ The method is valid while detached and also clears Electron2D.Timer.Autostart.
 - `T:System.ObjectDisposedException`: The timer is disposing on another thread or has finished disposing.
 
 <a id="member-ea26491b1920"></a>
-### Autostart
+### `Autostart`
 
 Kind: `property`
 
@@ -261,11 +261,11 @@ Gets or sets whether ready delivery starts the timer automatically.
 
 #### Remarks
 
-A successful automatic start resets this property to . Setting it after ready delivery does not start immediately; call Electron2D.Timer.Start or request another ready cycle before reattachment.
+A successful automatic start resets this property to false. Setting it after ready delivery does not start immediately; call Electron2D.Timer.Start or request another ready cycle before reattachment.
 
 #### Value
 
-by default.
+false by default.
 
 #### Exceptions
 
@@ -273,7 +273,7 @@ by default.
 - `T:System.ObjectDisposedException`: The timer is disposing on another thread or has finished disposing.
 
 <a id="member-1ebda74a88a8"></a>
-### IgnoreTimeScale
+### `IgnoreTimeScale`
 
 Kind: `property`
 
@@ -291,7 +291,7 @@ Engine-driven frames use the original process-frame step in both frame lanes whe
 
 #### Value
 
-by default.
+false by default.
 
 #### Exceptions
 
@@ -299,7 +299,7 @@ by default.
 - `T:System.ObjectDisposedException`: The timer is disposing on another thread or has finished disposing.
 
 <a id="member-7f263dcdc8fe"></a>
-### OneShot
+### `OneShot`
 
 Kind: `property`
 
@@ -313,7 +313,7 @@ Gets or sets whether the timer stops after its next timeout.
 
 #### Value
 
-by default, causing automatic restart after each timeout.
+false by default, causing automatic restart after each timeout.
 
 #### Exceptions
 
@@ -321,7 +321,7 @@ by default, causing automatic restart after each timeout.
 - `T:System.ObjectDisposedException`: The timer is disposing on another thread or has finished disposing.
 
 <a id="member-9c4abc4bdb33"></a>
-### Paused
+### `Paused`
 
 Kind: `property`
 
@@ -339,7 +339,7 @@ Pausing preserves the remaining time. Starting a paused timer resets its countdo
 
 #### Value
 
-by default.
+false by default.
 
 #### Exceptions
 
@@ -347,7 +347,7 @@ by default.
 - `T:System.ObjectDisposedException`: The timer is disposing on another thread or has finished disposing.
 
 <a id="member-07d020495a59"></a>
-### ProcessCallback
+### `ProcessCallback`
 
 Kind: `property`
 
@@ -374,7 +374,7 @@ Electron2D.TimerProcessCallback.Idle by default.
 - `T:System.ObjectDisposedException`: The timer is disposing on another thread or has finished disposing.
 
 <a id="member-449d11d20ddf"></a>
-### TimeLeft
+### `TimeLeft`
 
 Kind: `property`
 
@@ -399,7 +399,7 @@ The non-negative remaining time, or zero while stopped or after an overshooting 
 - `T:System.ObjectDisposedException`: The timer is disposing on another thread or has finished disposing.
 
 <a id="member-ae9b02985786"></a>
-### WaitTime
+### `WaitTime`
 
 Kind: `property`
 

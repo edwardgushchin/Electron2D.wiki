@@ -34,7 +34,7 @@ public enum Electron2D.ItemList.SelectMode
 ## Member Details
 
 <a id="member-ac2b1a3445ef"></a>
-### Multi
+### `Multi`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.ItemList.SelectMode Multi = 1
 Multiple items can be selected.
 
 <a id="member-f0d168418735"></a>
-### Single
+### `Single`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.ItemList.SelectMode Single = 0
 Only one item can be selected.
 
 <a id="member-4803bd516d61"></a>
-### Toggle
+### `Toggle`
 
 Kind: `enumValue`
 

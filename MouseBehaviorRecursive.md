@@ -34,7 +34,7 @@ public enum Electron2D.MouseBehaviorRecursive
 ## Member Details
 
 <a id="member-2758b73cbe31"></a>
-### Disabled
+### `Disabled`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.MouseBehaviorRecursive Disabled = 1
 Ignore pointer input unless a descendant explicitly enables it.
 
 <a id="member-73f5cc34ecd2"></a>
-### Enabled
+### `Enabled`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.MouseBehaviorRecursive Enabled = 2
 Allow pointer input regardless of the parent control's policy.
 
 <a id="member-a645c90a50cd"></a>
-### Inherited
+### `Inherited`
 
 Kind: `enumValue`
 

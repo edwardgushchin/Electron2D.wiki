@@ -54,7 +54,7 @@ MixAudio allocates a caller-owned result. Engine mixing reuses prepared spans th
 ## Member Details
 
 <a id="member-7c406f520f57"></a>
-### .ctor
+### `AudioStreamPlayback()`
 
 Kind: `constructor`
 
@@ -67,7 +67,7 @@ protected AudioStreamPlayback()
 Initializes the independent playback extension state.
 
 <a id="member-1d5405977555"></a>
-### GetLoopCount
+### `GetLoopCount()`
 
 Kind: `method`
 
@@ -84,7 +84,7 @@ Gets the concrete loop counter.
 The number reported by this playback implementation.
 
 <a id="member-5431ba82e5b5"></a>
-### GetPlaybackPosition
+### `GetPlaybackPosition()`
 
 Kind: `method`
 
@@ -101,7 +101,7 @@ Gets the current stream position in seconds.
 The concrete playback cursor, which can include resampling prefetch.
 
 <a id="member-7f8719bbe119"></a>
-### IsPlaying
+### `IsPlaying()`
 
 Kind: `method`
 
@@ -118,7 +118,7 @@ Gets whether playback is currently active.
 The concrete active state.
 
 <a id="member-67398736e1dc"></a>
-### MixAudio
+### `MixAudio(System.Single, System.Int32)`
 
 Kind: `method`
 
@@ -145,7 +145,7 @@ A caller-owned array containing only the frames reported mixed.
 - `T:System.ObjectDisposedException`: The playback is disposed.
 
 <a id="member-26bb32af4bb2"></a>
-### OnGetLoopCount
+### `OnGetLoopCount()`
 
 Kind: `method`
 
@@ -162,7 +162,7 @@ Supplies the loop counter.
 Zero by default.
 
 <a id="member-15d55261bffc"></a>
-### OnGetPlaybackPosition
+### `OnGetPlaybackPosition()`
 
 Kind: `method`
 
@@ -179,7 +179,7 @@ Supplies the playback cursor.
 Position in seconds.
 
 <a id="member-73d030544894"></a>
-### OnIsPlaying
+### `OnIsPlaying()`
 
 Kind: `method`
 
@@ -196,7 +196,7 @@ Supplies the active state.
 The concrete active state.
 
 <a id="member-5f44fb405a74"></a>
-### OnMix
+### `OnMix(System.Span<Electron2D.Vector2>, System.Single)`
 
 Kind: `method`
 
@@ -218,7 +218,7 @@ Mixed frame count, between zero and buffer.Length.
 - `rateScale`: Finite nonnegative playback-rate multiplier.
 
 <a id="member-711b339cd334"></a>
-### OnSeek
+### `OnSeek(System.Double)`
 
 Kind: `method`
 
@@ -235,7 +235,7 @@ Moves the concrete cursor.
 - `time`: Finite time in seconds.
 
 <a id="member-23e6fb0d4236"></a>
-### OnStart
+### `OnStart(System.Double)`
 
 Kind: `method`
 
@@ -252,7 +252,7 @@ Starts the concrete playback.
 - `fromPosition`: Finite requested time in seconds.
 
 <a id="member-8376bb9cd887"></a>
-### OnStop
+### `OnStop()`
 
 Kind: `method`
 
@@ -265,7 +265,7 @@ protected abstract System.Void OnStop()
 Stops the concrete playback.
 
 <a id="member-30556be7821c"></a>
-### Seek
+### `Seek(System.Double)`
 
 Kind: `method`
 
@@ -287,7 +287,7 @@ Seeks the concrete playback.
 - `T:System.ObjectDisposedException`: The playback or its stream is disposed.
 
 <a id="member-b157e118f254"></a>
-### Start
+### `Start(System.Double)`
 
 Kind: `method`
 
@@ -309,7 +309,7 @@ Starts playback from a position in seconds.
 - `T:System.ObjectDisposedException`: The playback or its stream is disposed.
 
 <a id="member-e5aa46dcd6d6"></a>
-### Stop
+### `Stop()`
 
 Kind: `method`
 
@@ -326,7 +326,7 @@ Stops playback.
 - `T:System.ObjectDisposedException`: The playback is disposed.
 
 <a id="member-91bad0c668b9"></a>
-### LoopingOverride
+### `LoopingOverride`
 
 Kind: `property`
 
@@ -347,7 +347,7 @@ Null initially; updates are atomic across owner/audio threads. Parameterless str
 - `T:System.ObjectDisposedException`: The playback is disposed.
 
 <a id="member-dee131d45a98"></a>
-### LoopingParameter
+### `LoopingParameter`
 
 Kind: `property`
 

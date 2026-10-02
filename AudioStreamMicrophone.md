@@ -42,7 +42,7 @@ Set ProjectSettings.AudioDriverEnableInput before Start or player Play. The reso
 ## Member Details
 
 <a id="member-7afdd2d60dea"></a>
-### .ctor
+### `AudioStreamMicrophone()`
 
 Kind: `constructor`
 
@@ -55,7 +55,7 @@ public AudioStreamMicrophone()
 Creates a monophonic microphone resource with unknown duration.
 
 <a id="member-9381ae3feb31"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -68,7 +68,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 Only inherited resource metadata is copied; input devices and cursors belong to playbacks/server.
 
 <a id="member-08cbfb28250e"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -77,7 +77,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-eb614e5d65ae"></a>
-### OnGetStreamName
+### `OnGetStreamName()`
 
 Kind: `method`
 
@@ -86,7 +86,7 @@ protected override System.String OnGetStreamName()
 ```
 
 <a id="member-f585cf45c568"></a>
-### OnInstantiatePlayback
+### `OnInstantiatePlayback()`
 
 Kind: `method`
 

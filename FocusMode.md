@@ -35,7 +35,7 @@ public enum Electron2D.FocusMode
 ## Member Details
 
 <a id="member-89d0d11c381f"></a>
-### Accessibility
+### `Accessibility`
 
 Kind: `enumValue`
 
@@ -52,7 +52,7 @@ Receives focus only while a screen reader is active.
 The current runtime has no accessibility service, so this value is retained but cannot take focus.
 
 <a id="member-48cfc21e30d8"></a>
-### All
+### `All`
 
 Kind: `enumValue`
 
@@ -65,7 +65,7 @@ public const Electron2D.FocusMode All = 2
 Can also receive focus through keyboard or controller navigation.
 
 <a id="member-2fc5d6c60c3b"></a>
-### Click
+### `Click`
 
 Kind: `enumValue`
 
@@ -78,7 +78,7 @@ public const Electron2D.FocusMode Click = 1
 Can receive focus by pointer press or an explicit request.
 
 <a id="member-27c2ddb0c821"></a>
-### None
+### `None`
 
 Kind: `enumValue`
 

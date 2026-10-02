@@ -36,7 +36,7 @@ public enum Electron2D.TextVisibleCharactersBehavior
 ## Member Details
 
 <a id="member-b80e405bcf00"></a>
-### CharsAfterShaping
+### `CharsAfterShaping`
 
 Kind: `enumValue`
 
@@ -49,7 +49,7 @@ public const Electron2D.TextVisibleCharactersBehavior CharsAfterShaping = 1
 Shapes complete text, then hides clusters beyond the logical character limit.
 
 <a id="member-ef7e05c4409f"></a>
-### CharsBeforeShaping
+### `CharsBeforeShaping`
 
 Kind: `enumValue`
 
@@ -62,7 +62,7 @@ public const Electron2D.TextVisibleCharactersBehavior CharsBeforeShaping = 0
 Shapes only the visible logical characters.
 
 <a id="member-e13cf2349852"></a>
-### GlyphsAuto
+### `GlyphsAuto`
 
 Kind: `enumValue`
 
@@ -75,7 +75,7 @@ public const Electron2D.TextVisibleCharactersBehavior GlyphsAuto = 2
 Shows a proportion of glyphs in the control's layout direction.
 
 <a id="member-20b28b1a008b"></a>
-### GlyphsLTR
+### `GlyphsLTR`
 
 Kind: `enumValue`
 
@@ -88,7 +88,7 @@ public const Electron2D.TextVisibleCharactersBehavior GlyphsLTR = 3
 Shows glyphs from left to right.
 
 <a id="member-d8813fd30fdb"></a>
-### GlyphsRTL
+### `GlyphsRTL`
 
 Kind: `enumValue`
 

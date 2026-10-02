@@ -33,7 +33,7 @@ public enum Electron2D.AnchorMode
 ## Member Details
 
 <a id="member-490a85d74da2"></a>
-### DragCenter
+### `DragCenter`
 
 Kind: `enumValue`
 
@@ -46,7 +46,7 @@ public const Electron2D.AnchorMode DragCenter = 1
 Centers the visible area and applies drag margins and offsets.
 
 <a id="member-7e01a337a8ae"></a>
-### FixedTopLeft
+### `FixedTopLeft`
 
 Kind: `enumValue`
 

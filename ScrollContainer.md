@@ -62,7 +62,7 @@ Five implementation controls are real internal children. Ordinary child queries 
 ## Member Details
 
 <a id="member-a106fc18cf2d"></a>
-### .ctor
+### `ScrollContainer()`
 
 Kind: `constructor`
 
@@ -75,7 +75,7 @@ public ScrollContainer()
 Creates a clipped container with five themed implementation children.
 
 <a id="member-6b7c9d66f87e"></a>
-### ScrollEnded
+### `ScrollEnded`
 
 Kind: `event`
 
@@ -88,7 +88,7 @@ public event System.Action ScrollEnded
 Occurs when a begun touch drag and its inertia finish or are cancelled.
 
 <a id="member-2538087cf00b"></a>
-### ScrollStarted
+### `ScrollStarted`
 
 Kind: `event`
 
@@ -101,7 +101,7 @@ public event System.Action ScrollStarted
 Occurs when a touch drag first exceeds the configured deadzone.
 
 <a id="member-98a045daf01c"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -110,7 +110,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-889df437711b"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -119,7 +119,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-804215a0edb2"></a>
-### EnsureControlVisible
+### `EnsureControlVisible(Electron2D.Control)`
 
 Kind: `method`
 
@@ -140,7 +140,7 @@ Scrolls just enough to bring a descendant control into view.
 - `T:System.ArgumentException`: The control is not a descendant.
 
 <a id="member-29ef662ac46e"></a>
-### GetConfigurationWarnings
+### `GetConfigurationWarnings()`
 
 Kind: `method`
 
@@ -157,7 +157,7 @@ Warns when the ordinary content has zero or multiple locally visible direct cont
 The inherited warnings followed by the single-content recommendation, when needed.
 
 <a id="member-60f092a0ae33"></a>
-### GetHScrollBar
+### `GetHScrollBar()`
 
 Kind: `method`
 
@@ -174,7 +174,7 @@ Gets the owned horizontal scroll bar.
 The live internal bar; callers may customize its range theme.
 
 <a id="member-4d69562552bb"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -183,7 +183,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-5eb86abbca13"></a>
-### GetVScrollBar
+### `GetVScrollBar()`
 
 Kind: `method`
 
@@ -200,7 +200,7 @@ Gets the owned vertical scroll bar.
 The live internal bar; callers may customize its range theme.
 
 <a id="member-789efd9dca2f"></a>
-### OnGUIInput
+### `OnGUIInput(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -209,7 +209,7 @@ protected override System.Void OnGUIInput(Electron2D.InputEvent inputEvent)
 ```
 
 <a id="member-d3af83fe07d4"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -218,7 +218,7 @@ protected override Electron2D.Vector2 OnGetMinimumSize()
 ```
 
 <a id="member-f7641d983696"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -227,7 +227,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-a0134fe26942"></a>
-### DrawFocusBorder
+### `DrawFocusBorder`
 
 Kind: `property`
 
@@ -244,7 +244,7 @@ Gets or sets whether focused content receives a separate border overlay.
 False initially; the focus style's expanded drawing bounds are kept inside the clip.
 
 <a id="member-ca8682d1aa5b"></a>
-### FollowFocus
+### `FollowFocus`
 
 Kind: `property`
 
@@ -261,7 +261,7 @@ Gets or sets automatic scrolling to a newly focused descendant.
 False initially; focus events from the containing viewport drive this policy.
 
 <a id="member-067e23c70c81"></a>
-### HintMode
+### `HintMode`
 
 Kind: `property`
 
@@ -282,7 +282,7 @@ Disabled initially; undefined enum values are rejected.
 - `T:System.ArgumentOutOfRangeException`: The requested mode is undefined.
 
 <a id="member-a3db8dd0643e"></a>
-### HorizontalScrollMode
+### `HorizontalScrollMode`
 
 Kind: `property`
 
@@ -303,7 +303,7 @@ Auto initially. Undefined enum values are rejected.
 - `T:System.ArgumentOutOfRangeException`: The requested mode is undefined.
 
 <a id="member-bac7dd00f171"></a>
-### ScrollDeadzone
+### `ScrollDeadzone`
 
 Kind: `property`
 
@@ -320,7 +320,7 @@ Gets or sets the signed touch-drag deadzone in logical pixels.
 Sampled from Electron2D.ProjectSettings.DefaultScrollDeadzone at construction; later project changes do not change this instance.
 
 <a id="member-6be062ea9ac4"></a>
-### ScrollHorizontal
+### `ScrollHorizontal`
 
 Kind: `property`
 
@@ -337,7 +337,7 @@ Gets or sets the horizontal scroll offset in integer logical pixels.
 Truncates the live bar value toward zero on read; assignment clamps through its inherited range.
 
 <a id="member-f42d269540c8"></a>
-### ScrollHorizontalByDefault
+### `ScrollHorizontalByDefault`
 
 Kind: `property`
 
@@ -354,7 +354,7 @@ Gets or sets whether an unmodified vertical wheel scrolls horizontally.
 False initially; Shift reverses the choice for one event.
 
 <a id="member-c96038d1e634"></a>
-### ScrollHorizontalCustomStep
+### `ScrollHorizontalCustomStep`
 
 Kind: `property`
 
@@ -371,7 +371,7 @@ Gets or sets the horizontal bar's custom arrow step.
 Minus one initially; nonnegative values override the bar's Step.
 
 <a id="member-23106480c959"></a>
-### ScrollVertical
+### `ScrollVertical`
 
 Kind: `property`
 
@@ -388,7 +388,7 @@ Gets or sets the vertical scroll offset in integer logical pixels.
 Truncates the live bar value toward zero on read; assignment clamps through its inherited range.
 
 <a id="member-07b724a95b72"></a>
-### ScrollVerticalCustomStep
+### `ScrollVerticalCustomStep`
 
 Kind: `property`
 
@@ -405,7 +405,7 @@ Gets or sets the vertical bar's custom arrow step.
 Minus one initially; nonnegative values override the bar's Step.
 
 <a id="member-aa4021066198"></a>
-### TileScrollHint
+### `TileScrollHint`
 
 Kind: `property`
 
@@ -422,7 +422,7 @@ Gets or sets whether hint textures tile instead of stretch.
 False initially. Only the two hint controls are affected.
 
 <a id="member-0390b906fab4"></a>
-### VerticalScrollMode
+### `VerticalScrollMode`
 
 Kind: `property`
 

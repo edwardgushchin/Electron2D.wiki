@@ -37,7 +37,7 @@ public enum Electron2D.Image.UsedChannels
 ## Member Details
 
 <a id="member-8d7c4e86d8e6"></a>
-### Luminance
+### `Luminance`
 
 Kind: `enumValue`
 
@@ -50,7 +50,7 @@ public const Electron2D.Image.UsedChannels Luminance = 0
 Only luminance is required.
 
 <a id="member-683906920e7e"></a>
-### LuminanceAlpha
+### `LuminanceAlpha`
 
 Kind: `enumValue`
 
@@ -63,7 +63,7 @@ public const Electron2D.Image.UsedChannels LuminanceAlpha = 1
 Luminance and alpha are required.
 
 <a id="member-ffc7e8983f4a"></a>
-### Red
+### `Red`
 
 Kind: `enumValue`
 
@@ -76,7 +76,7 @@ public const Electron2D.Image.UsedChannels Red = 2
 Only red is required.
 
 <a id="member-dd43e8de55c6"></a>
-### RedGreen
+### `RedGreen`
 
 Kind: `enumValue`
 
@@ -89,7 +89,7 @@ public const Electron2D.Image.UsedChannels RedGreen = 3
 Red and green are required.
 
 <a id="member-2ba68d573743"></a>
-### Rgb
+### `Rgb`
 
 Kind: `enumValue`
 
@@ -102,7 +102,7 @@ public const Electron2D.Image.UsedChannels Rgb = 4
 Red, green, and blue are required.
 
 <a id="member-a9db6150de7c"></a>
-### Rgba
+### `Rgba`
 
 Kind: `enumValue`
 

@@ -33,7 +33,7 @@ public sealed class Electron2D.DragPayload<T>
 ## Member Details
 
 <a id="member-9b6c1c41aec4"></a>
-### .ctor
+### `DragPayload<T>(T)`
 
 Kind: `constructor`
 
@@ -42,7 +42,7 @@ public DragPayload`1(T value)
 ```
 
 <a id="member-0a1d25e73ba6"></a>
-### Value
+### `Value`
 
 Kind: `property`
 

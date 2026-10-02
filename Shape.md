@@ -46,7 +46,7 @@ A Electron2D.CollisionShape borrows caller-owned geometry. Geometry obtained fro
 ## Member Details
 
 <a id="member-d45804a0c768"></a>
-### .ctor
+### `Shape()`
 
 Kind: `constructor`
 
@@ -55,7 +55,7 @@ protected Shape()
 ```
 
 <a id="member-b912f5958b2d"></a>
-### Collide
+### `Collide(Electron2D.Transform, Electron2D.Shape, Electron2D.Transform)`
 
 Kind: `method`
 
@@ -85,7 +85,7 @@ True when an applicable shape pair intersects, including exact touching.
 - `T:System.ArgumentOutOfRangeException`: Transformed geometry exceeds the finite calculation range.
 
 <a id="member-bcdbf1ce86a1"></a>
-### CollideAndGetContacts
+### `CollideAndGetContacts(Electron2D.Transform, Electron2D.Shape, Electron2D.Transform)`
 
 Kind: `method`
 
@@ -119,7 +119,7 @@ A caller-owned array alternating this shape's point and the other shape's point;
 - `T:System.ArgumentOutOfRangeException`: Transformed geometry exceeds the finite calculation range.
 
 <a id="member-6c8622217df2"></a>
-### CollideWithMotion
+### `CollideWithMotion(Electron2D.Transform, Electron2D.Vector2, Electron2D.Shape, Electron2D.Transform, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -155,7 +155,7 @@ True when the applicable swept regions intersect.
 - `T:System.ArgumentOutOfRangeException`: Motion or transformed geometry exceeds the finite calculation range.
 
 <a id="member-c7f86ae241ae"></a>
-### CollideWithMotionAndGetContacts
+### `CollideWithMotionAndGetContacts(Electron2D.Transform, Electron2D.Vector2, Electron2D.Shape, Electron2D.Transform, Electron2D.Vector2)`
 
 Kind: `method`
 
@@ -191,7 +191,7 @@ A caller-owned even array, this region's point followed by the other region's po
 - `T:System.ArgumentOutOfRangeException`: Motion or transformed geometry exceeds the finite calculation range.
 
 <a id="member-075c1f3b6706"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -200,7 +200,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-e0a9f0c1de3a"></a>
-### GetRID
+### `GetRID()`
 
 Kind: `method`
 
@@ -221,7 +221,7 @@ A borrowed shape RID retained across edits until resource disposal; server-owned
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-b6d9aa5e7996"></a>
-### GetRect
+### `GetRect()`
 
 Kind: `method`
 
@@ -238,7 +238,7 @@ Gets the local bounding rectangle of the shape.
 The local-axis bounds, including drawing padding for a separation ray; a shape need not be centered on its origin.
 
 <a id="member-2e9beb8df06a"></a>
-### ValidateDisposal
+### `ValidateDisposal()`
 
 Kind: `method`
 

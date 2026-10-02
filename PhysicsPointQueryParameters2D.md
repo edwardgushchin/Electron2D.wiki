@@ -39,7 +39,7 @@ public sealed class Electron2D.PhysicsPointQueryParameters2D
 ## Member Details
 
 <a id="member-fd9b8bcbf537"></a>
-### .ctor
+### `PhysicsPointQueryParameters2D()`
 
 Kind: `constructor`
 
@@ -52,7 +52,7 @@ public PhysicsPointQueryParameters2D()
 Creates a point query at the world origin with all layers enabled.
 
 <a id="member-52b204814380"></a>
-### CollideWithAreas
+### `CollideWithAreas`
 
 Kind: `property`
 
@@ -69,7 +69,7 @@ Gets or sets whether Area sensors are eligible.
 False by default.
 
 <a id="member-37fcbb4615ea"></a>
-### CollideWithBodies
+### `CollideWithBodies`
 
 Kind: `property`
 
@@ -86,7 +86,7 @@ Gets or sets whether physics bodies are eligible.
 True by default.
 
 <a id="member-3cecea1c081b"></a>
-### CollisionMask
+### `CollisionMask`
 
 Kind: `property`
 
@@ -103,7 +103,7 @@ Gets or sets accepted collision-layer bits.
 All 32 layers by default.
 
 <a id="member-622744a81dbf"></a>
-### Exclude
+### `Exclude`
 
 Kind: `property`
 
@@ -124,7 +124,7 @@ Empty by default.
 - `T:System.ArgumentNullException`: The assigned array is null.
 
 <a id="member-1449db8b7f06"></a>
-### Position
+### `Position`
 
 Kind: `property`
 

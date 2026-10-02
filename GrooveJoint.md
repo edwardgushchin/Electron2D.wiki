@@ -42,7 +42,7 @@ The groove extends along this node's local Y axis from zero to Electron2D.Groove
 ## Member Details
 
 <a id="member-49f075e3a8d1"></a>
-### .ctor
+### `GrooveJoint()`
 
 Kind: `constructor`
 
@@ -55,7 +55,7 @@ public GrooveJoint()
 Creates a detached groove with a 50-unit length and 25-unit second-body offset.
 
 <a id="member-cbde2f149d19"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -64,7 +64,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-bf2e2b69f2a5"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -73,7 +73,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-5d130f4c39ed"></a>
-### InitialOffset
+### `InitialOffset`
 
 Kind: `property`
 
@@ -98,7 +98,7 @@ An attached change rebuilds the constraint before the next fixed step.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite or exceeds the solver's extent range.
 
 <a id="member-6ec204d29e3b"></a>
-### Length
+### `Length`
 
 Kind: `property`
 

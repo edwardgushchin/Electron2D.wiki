@@ -39,7 +39,7 @@ Public group methods reject unknown bits and require Electron2D.GroupCallFlags.U
 ## Member Details
 
 <a id="member-3a1d62d635ef"></a>
-### Default
+### `Default`
 
 Kind: `enumValue`
 
@@ -52,7 +52,7 @@ public const Electron2D.GroupCallFlags Default = 0
 Executes immediately in hierarchy order.
 
 <a id="member-7866e4c391b4"></a>
-### Deferred
+### `Deferred`
 
 Kind: `enumValue`
 
@@ -65,7 +65,7 @@ public const Electron2D.GroupCallFlags Deferred = 2
 Queues the operation for a future deferred flush instead of executing it immediately.
 
 <a id="member-d5c9208230e4"></a>
-### Reverse
+### `Reverse`
 
 Kind: `enumValue`
 
@@ -78,7 +78,7 @@ public const Electron2D.GroupCallFlags Reverse = 1
 Visits descendants before their ancestors by reversing hierarchy order.
 
 <a id="member-afe8fde892fa"></a>
-### Unique
+### `Unique`
 
 Kind: `enumValue`
 

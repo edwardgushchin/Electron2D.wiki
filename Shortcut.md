@@ -46,7 +46,7 @@ Event references are borrowed. The array is copied on assignment and retrieval; 
 ## Member Details
 
 <a id="member-ae1c882c8c04"></a>
-### .ctor
+### `Shortcut()`
 
 Kind: `constructor`
 
@@ -59,7 +59,7 @@ public Shortcut()
 Creates an empty shortcut with no input alternatives.
 
 <a id="member-9cf9c289d25c"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -68,7 +68,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-d1949ba79cde"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -77,7 +77,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-fbc9082e1232"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -86,7 +86,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-849e80e725c7"></a>
-### GetAsText
+### `GetAsText()`
 
 Kind: `method`
 
@@ -108,7 +108,7 @@ The first event's text, including an empty description, or the literal None when
 - `T:System.Exception`: The selected event's description hook throws.
 
 <a id="member-dfad72b27372"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -117,7 +117,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-331799b786c8"></a>
-### HasValidEvent
+### `HasValidEvent()`
 
 Kind: `method`
 
@@ -138,7 +138,7 @@ True for any live event, including an event with no configured key or action.
 - `T:System.ObjectDisposedException`: The shortcut is disposed.
 
 <a id="member-9fdb12b7e008"></a>
-### MatchesEvent
+### `MatchesEvent(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -165,7 +165,7 @@ True for a shortcut event referring to this resource or a matching alternative.
 - `T:System.Exception`: An event comparison hook throws.
 
 <a id="member-360c320e7b13"></a>
-### Events
+### `Events`
 
 Kind: `property`
 

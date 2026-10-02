@@ -44,7 +44,7 @@ public class Electron2D.AspectRatioContainer
 ## Member Details
 
 <a id="member-45524f5f9f9c"></a>
-### .ctor
+### `AspectRatioContainer()`
 
 Kind: `constructor`
 
@@ -57,7 +57,7 @@ public AspectRatioContainer()
 Creates a centered, fitting square-ratio container.
 
 <a id="member-f19afb824ac7"></a>
-### CreateSceneInstanceFactory
+### `CreateSceneInstanceFactory()`
 
 Kind: `method`
 
@@ -66,7 +66,7 @@ protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 ```
 
 <a id="member-f6457f9f6b8c"></a>
-### GetAllowedSizeFlagsHorizontal
+### `GetAllowedSizeFlagsHorizontal()`
 
 Kind: `method`
 
@@ -75,7 +75,7 @@ protected override Electron2D.Control.SizeFlags[] GetAllowedSizeFlagsHorizontal(
 ```
 
 <a id="member-161c5bfff85d"></a>
-### GetAllowedSizeFlagsVertical
+### `GetAllowedSizeFlagsVertical()`
 
 Kind: `method`
 
@@ -84,7 +84,7 @@ protected override Electron2D.Control.SizeFlags[] GetAllowedSizeFlagsVertical()
 ```
 
 <a id="member-215198d12cd4"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -93,7 +93,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-d3934fdc7b4a"></a>
-### OnGetMinimumSize
+### `OnGetMinimumSize()`
 
 Kind: `method`
 
@@ -102,7 +102,7 @@ protected override Electron2D.Vector2 OnGetMinimumSize()
 ```
 
 <a id="member-9224bfdb4ff5"></a>
-### OnNotification
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
@@ -111,7 +111,7 @@ protected override System.Void OnNotification(System.Int32 what)
 ```
 
 <a id="member-6dc4dfe5189b"></a>
-### AlignmentHorizontal
+### `AlignmentHorizontal`
 
 Kind: `property`
 
@@ -132,7 +132,7 @@ Center initially; RTL mirrors the result.
 - `T:System.ArgumentOutOfRangeException`: The alignment is undefined.
 
 <a id="member-60352bfc4eb7"></a>
-### AlignmentVertical
+### `AlignmentVertical`
 
 Kind: `property`
 
@@ -153,7 +153,7 @@ Center initially.
 - `T:System.ArgumentOutOfRangeException`: The alignment is undefined.
 
 <a id="member-3d43a47052d3"></a>
-### Ratio
+### `Ratio`
 
 Kind: `property`
 
@@ -174,7 +174,7 @@ One initially.
 - `T:System.ArgumentOutOfRangeException`: The ratio is not finite and positive.
 
 <a id="member-b17f8ec974be"></a>
-### Stretch
+### `Stretch`
 
 Kind: `property`
 

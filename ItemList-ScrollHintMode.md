@@ -35,7 +35,7 @@ public enum Electron2D.ItemList.ScrollHintMode
 ## Member Details
 
 <a id="member-b17bada37e0f"></a>
-### Both
+### `Both`
 
 Kind: `enumValue`
 
@@ -48,7 +48,7 @@ public const Electron2D.ItemList.ScrollHintMode Both = 1
 Allows hints at both reachable vertical edges.
 
 <a id="member-f9257ca3e5ff"></a>
-### Bottom
+### `Bottom`
 
 Kind: `enumValue`
 
@@ -61,7 +61,7 @@ public const Electron2D.ItemList.ScrollHintMode Bottom = 3
 Allows the bottom hint only.
 
 <a id="member-a6e80df989e8"></a>
-### Disabled
+### `Disabled`
 
 Kind: `enumValue`
 
@@ -74,7 +74,7 @@ public const Electron2D.ItemList.ScrollHintMode Disabled = 0
 Hides directional hints.
 
 <a id="member-6213cb836136"></a>
-### Top
+### `Top`
 
 Kind: `enumValue`
 

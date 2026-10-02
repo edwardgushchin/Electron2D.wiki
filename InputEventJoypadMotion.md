@@ -41,7 +41,7 @@ public sealed class Electron2D.InputEventJoypadMotion
 ## Member Details
 
 <a id="member-7faca228d756"></a>
-### .ctor
+### `InputEventJoypadMotion()`
 
 Kind: `constructor`
 
@@ -50,7 +50,7 @@ public InputEventJoypadMotion()
 ```
 
 <a id="member-015698565d0e"></a>
-### AsText
+### `AsText()`
 
 Kind: `method`
 
@@ -75,7 +75,7 @@ The axis number, a known or unknown control description, and a value with two de
 - `T:System.ObjectDisposedException`: The event is disposing or disposed.
 
 <a id="member-253da3ccac58"></a>
-### CopyEventStateTo
+### `CopyEventStateTo(Electron2D.InputEvent)`
 
 Kind: `method`
 
@@ -84,7 +84,7 @@ protected override System.Void CopyEventStateTo(Electron2D.InputEvent target)
 ```
 
 <a id="member-41c4b9b94aff"></a>
-### CreateEventInstance
+### `CreateEventInstance()`
 
 Kind: `method`
 
@@ -93,7 +93,7 @@ protected override Electron2D.InputEvent CreateEventInstance()
 ```
 
 <a id="member-62d8b19db58e"></a>
-### GetPropertyDescriptors
+### `GetPropertyDescriptors()`
 
 Kind: `method`
 
@@ -102,7 +102,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 ```
 
 <a id="member-2e96ffcc1e43"></a>
-### IsMatch
+### `IsMatch(Electron2D.InputEvent, System.Boolean)`
 
 Kind: `method`
 
@@ -111,7 +111,7 @@ public override System.Boolean IsMatch(Electron2D.InputEvent event, System.Boole
 ```
 
 <a id="member-0915cf607ae1"></a>
-### Axis
+### `Axis`
 
 Kind: `property`
 
@@ -134,7 +134,7 @@ An axis index from Electron2D.JoyAxis.Invalid through Electron2D.JoyAxis.Max.
 - `T:System.Exception`: A Electron2D.Resource.Changed handler throws after the value is assigned.
 
 <a id="member-0295ea6bfb7d"></a>
-### AxisValue
+### `AxisValue`
 
 Kind: `property`
 

@@ -39,7 +39,7 @@ Processing preserves the bandwidth denominator and uses its complementary band-r
 ## Member Details
 
 <a id="member-2cca3c071c78"></a>
-### .ctor
+### `AudioEffectBandLimitFilter()`
 
 Kind: `constructor`
 
@@ -52,7 +52,7 @@ public AudioEffectBandLimitFilter()
 Creates the default broad band-rejection response.
 
 <a id="member-00e870a05ab0"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 

@@ -54,7 +54,7 @@ Coordinates are zero based. Mutations are serialized per instance and raise Elec
 ## Member Details
 
 <a id="member-159827868749"></a>
-### .ctor
+### `BitMap()`
 
 Kind: `constructor`
 
@@ -67,7 +67,7 @@ public BitMap()
 Creates an empty, zero-sized mask.
 
 <a id="member-43ca024826bc"></a>
-### ConvertToImage
+### `ConvertToImage()`
 
 Kind: `method`
 
@@ -84,7 +84,7 @@ Returns an L8 image with white true pixels and black false pixels.
 An independent image, or an empty image when the mask has not been created.
 
 <a id="member-b555fe5408d7"></a>
-### CopyCustomStateTo
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
 Kind: `method`
 
@@ -93,7 +93,7 @@ protected override System.Void CopyCustomStateTo(Electron2D.Resource target, Sys
 ```
 
 <a id="member-0c7db82ec755"></a>
-### Create
+### `Create(Electron2D.Vector2i)`
 
 Kind: `method`
 
@@ -114,7 +114,7 @@ Replaces the mask with unset bits of the requested positive size.
 - `T:System.ArgumentOutOfRangeException`: A dimension is nonpositive or the bit count exceeds the supported range.
 
 <a id="member-0279c5224036"></a>
-### CreateDuplicateInstance
+### `CreateDuplicateInstance()`
 
 Kind: `method`
 
@@ -123,7 +123,7 @@ protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
 <a id="member-70d69342bb50"></a>
-### CreateFromImageAlpha
+### `CreateFromImageAlpha(Electron2D.Image, System.Single)`
 
 Kind: `method`
 
@@ -146,7 +146,7 @@ Sets bits where the image alpha strictly exceeds the threshold.
 - `T:System.InvalidOperationException`: The image is empty or cannot be converted to uncompressed pixels.
 
 <a id="member-ebf3ac198b8b"></a>
-### Dispose
+### `Dispose(System.Boolean)`
 
 Kind: `method`
 
@@ -155,7 +155,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 ```
 
 <a id="member-52d6d5f33343"></a>
-### GetBit
+### `GetBit(System.Int32, System.Int32)`
 
 Kind: `method`
 
@@ -181,7 +181,7 @@ Whether the bit is set.
 - `T:System.ArgumentOutOfRangeException`: A coordinate lies outside the mask.
 
 <a id="member-baadb0382a6e"></a>
-### GetBitv
+### `GetBitv(Electron2D.Vector2i)`
 
 Kind: `method`
 
@@ -202,7 +202,7 @@ Whether the bit is set.
 - `position`: The pixel coordinate.
 
 <a id="member-b4d51af572d9"></a>
-### GetSize
+### `GetSize()`
 
 Kind: `method`
 
@@ -219,7 +219,7 @@ Returns the mask dimensions.
 The width and height in pixels.
 
 <a id="member-f6e9dc067d82"></a>
-### GetTrueBitCount
+### `GetTrueBitCount()`
 
 Kind: `method`
 
@@ -236,7 +236,7 @@ Counts set bits.
 The number of true pixels.
 
 <a id="member-401c2048931d"></a>
-### GrowMask
+### `GrowMask(System.Int32, Electron2D.Rect2i)`
 
 Kind: `method`
 
@@ -254,7 +254,7 @@ Dilates a mask for positive pixels or erodes it for negative pixels within a reg
 - `rect`: Half-open affected region; pixels outside it stay unchanged and count as unset during erosion.
 
 <a id="member-63bbce4410c6"></a>
-### OpaqueToPolygons
+### `OpaqueToPolygons(Electron2D.Rect2i, System.Single)`
 
 Kind: `method`
 
@@ -276,7 +276,7 @@ Polygons with points relative to the clipped rectangle's origin.
 - `epsilon`: Nonnegative Ramer-Douglas-Peucker reduction tolerance.
 
 <a id="member-589412bd1f4c"></a>
-### Resize
+### `Resize(Electron2D.Vector2i)`
 
 Kind: `method`
 
@@ -293,7 +293,7 @@ Resizes with nearest-neighbor sampling; a default empty mask becomes all false.
 - `newSize`: Positive destination dimensions.
 
 <a id="member-0542afb77d4e"></a>
-### SetBit
+### `SetBit(System.Int32, System.Int32, System.Boolean)`
 
 Kind: `method`
 
@@ -316,7 +316,7 @@ Sets one bit.
 - `T:System.ArgumentOutOfRangeException`: A coordinate lies outside the mask.
 
 <a id="member-65e4b87d1614"></a>
-### SetBitRect
+### `SetBitRect(Electron2D.Rect2i, System.Boolean)`
 
 Kind: `method`
 
@@ -334,7 +334,7 @@ Sets all bits in the clipped half-open rectangle.
 - `bit`: The new value.
 
 <a id="member-c31e66ad5e79"></a>
-### SetBitv
+### `SetBitv(Electron2D.Vector2i, System.Boolean)`
 
 Kind: `method`
 

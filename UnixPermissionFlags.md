@@ -44,7 +44,7 @@ public enum Electron2D.UnixPermissionFlags
 ## Member Details
 
 <a id="member-cac019108be1"></a>
-### ExecuteGroup
+### `ExecuteGroup`
 
 Kind: `enumValue`
 
@@ -57,7 +57,7 @@ public const Electron2D.UnixPermissionFlags ExecuteGroup = 8
 Group members may execute the file or search the directory.
 
 <a id="member-97518d745716"></a>
-### ExecuteOther
+### `ExecuteOther`
 
 Kind: `enumValue`
 
@@ -70,7 +70,7 @@ public const Electron2D.UnixPermissionFlags ExecuteOther = 1
 Other users may execute the file or search the directory.
 
 <a id="member-ce064ed125cf"></a>
-### ExecuteOwner
+### `ExecuteOwner`
 
 Kind: `enumValue`
 
@@ -83,7 +83,7 @@ public const Electron2D.UnixPermissionFlags ExecuteOwner = 64
 The owner may execute the file or search the directory.
 
 <a id="member-9c59488c69c5"></a>
-### None
+### `None`
 
 Kind: `enumValue`
 
@@ -96,7 +96,7 @@ public const Electron2D.UnixPermissionFlags None = 0
 No permission bits are set.
 
 <a id="member-17c5254a775f"></a>
-### ReadGroup
+### `ReadGroup`
 
 Kind: `enumValue`
 
@@ -109,7 +109,7 @@ public const Electron2D.UnixPermissionFlags ReadGroup = 32
 Group members may read the file or directory.
 
 <a id="member-999c3a8bc61b"></a>
-### ReadOther
+### `ReadOther`
 
 Kind: `enumValue`
 
@@ -122,7 +122,7 @@ public const Electron2D.UnixPermissionFlags ReadOther = 4
 Other users may read the file or directory.
 
 <a id="member-206ddb294195"></a>
-### ReadOwner
+### `ReadOwner`
 
 Kind: `enumValue`
 
@@ -135,7 +135,7 @@ public const Electron2D.UnixPermissionFlags ReadOwner = 256
 The owner may read the file or directory.
 
 <a id="member-65668a2c7d03"></a>
-### RestrictedDelete
+### `RestrictedDelete`
 
 Kind: `enumValue`
 
@@ -148,7 +148,7 @@ public const Electron2D.UnixPermissionFlags RestrictedDelete = 512
 Restricts deletion or renaming in a directory to owners and privileged users.
 
 <a id="member-f00e9edf5d40"></a>
-### SetGroupId
+### `SetGroupId`
 
 Kind: `enumValue`
 
@@ -161,7 +161,7 @@ public const Electron2D.UnixPermissionFlags SetGroupId = 1024
 Uses the directory group for new entries or applies the file group identity on execution.
 
 <a id="member-97f5bcb32cea"></a>
-### SetUserId
+### `SetUserId`
 
 Kind: `enumValue`
 
@@ -174,7 +174,7 @@ public const Electron2D.UnixPermissionFlags SetUserId = 2048
 Applies the file owner identity on execution.
 
 <a id="member-2793268ca567"></a>
-### WriteGroup
+### `WriteGroup`
 
 Kind: `enumValue`
 
@@ -187,7 +187,7 @@ public const Electron2D.UnixPermissionFlags WriteGroup = 16
 Group members may write the file or directory.
 
 <a id="member-f2f31b48079f"></a>
-### WriteOther
+### `WriteOther`
 
 Kind: `enumValue`
 
@@ -200,7 +200,7 @@ public const Electron2D.UnixPermissionFlags WriteOther = 2
 Other users may write the file or directory.
 
 <a id="member-aee956f7b19a"></a>
-### WriteOwner
+### `WriteOwner`
 
 Kind: `enumValue`
 

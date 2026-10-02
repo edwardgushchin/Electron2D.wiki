@@ -34,7 +34,7 @@ public enum Electron2D.NodeAutoTranslateMode
 ## Member Details
 
 <a id="member-caf729b9e560"></a>
-### Always
+### `Always`
 
 Kind: `enumValue`
 
@@ -47,7 +47,7 @@ public const Electron2D.NodeAutoTranslateMode Always = 1
 Enables automatic translation for this node and inheriting descendants.
 
 <a id="member-6e6e5cf92844"></a>
-### Disabled
+### `Disabled`
 
 Kind: `enumValue`
 
@@ -60,7 +60,7 @@ public const Electron2D.NodeAutoTranslateMode Disabled = 2
 Disables automatic translation for this node and inheriting descendants.
 
 <a id="member-e9034ed0b207"></a>
-### Inherit
+### `Inherit`
 
 Kind: `enumValue`
 
