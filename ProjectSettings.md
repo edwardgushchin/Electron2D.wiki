@@ -23,9 +23,9 @@ public sealed class Electron2D.ProjectSettings
 
 ### Remarks
 
-Electron2D.ProjectSettings.Instance is the process-wide runtime registry. Additional instances may be created for isolated tooling, tests, or multiple unopened projects. All public operations are thread-safe; disk and serialization operations are not suitable for real-time callbacks. Settings must be registered before typed access. Unknown values loaded from disk remain preserved and become available when a matching typed setting is later registered. The registry never exposes an untyped value API.
+Static operations address the permanent runtime registry. Use Electron2D.ProjectSettingsRegistry for isolated tooling, tests, or multiple unopened projects. All public operations are thread-safe; disk and serialization operations are not suitable for real-time callbacks. Settings must be registered before typed access. Unknown values loaded from disk remain preserved and become available when a matching typed setting is later registered. The registry never exposes an untyped value API.
 
-**Inherits:** [ElectronObject](ElectronObject)
+**Inherits:** [ProjectSettingsRegistry](ProjectSettingsRegistry)
 
 [Detailed engine reference](https://github.com/edwardgushchin/Electron2D/blob/main/docs/classes/ProjectSettings.md)
 
@@ -36,54 +36,51 @@ Electron2D.ProjectSettings.Instance is the process-wide runtime registry. Additi
 | [`public const System.String OverrideFileName = "override.cfg"`](#member-4350c1668770) | constant | Gets the conventional optional runtime override file name. |
 | [`public const System.String ProjectDataDirectoryName = ".electron2d"`](#member-c94b841dde81) | constant | Gets the project-local directory name reserved for generated engine data. |
 | [`public const System.String ProjectFileName = "project.e2d"`](#member-4abe4b650134) | constant | Gets the conventional project settings file name. |
-| [`public ProjectSettings(System.String projectRoot)`](#member-d5d16485cffd) | constructor | Initializes an isolated registry using a platform-appropriate user-data directory. |
-| [`public ProjectSettings(System.String projectRoot, System.String userDataRoot)`](#member-72cbce7a067c) | constructor | Initializes an isolated registry with explicit project and user-data directories. |
-| [`public event System.Action<Electron2D.ProjectSettings> SettingsChanged`](#member-3c4c81ddcf3b) | event | Occurs after one or more settings change and Electron2D.ProjectSettings.FlushChanges is called. |
-| [`public System.Boolean AddCustomFeature(System.String feature)`](#member-bcbc4e816db2) | method | Adds a custom feature to the process feature set. |
-| [`public System.Boolean CheckChangedSettingsInGroup(System.String prefix)`](#member-d6337bdd19a6) | method | Checks whether any changed setting starts with a category prefix. |
-| [`public System.Boolean ClearFeatureOverride<T>(ProjectSetting<T> setting, System.String feature)`](#member-d9e1e87c1ed1) | method |  |
-| [`public System.Void ConfigurePaths(System.String projectRoot, System.String userDataRoot)`](#member-cac3f97a0d44) | method | Changes the project and user-data roots and clears all loaded or explicitly stored values. |
-| [`protected override System.Void Dispose(System.Boolean disposing)`](#member-fbfb2e0cffe3) | method |  |
+| [`public static event System.Action<Electron2D.ProjectSettingsRegistry> SettingsChanged`](#member-3c4c81ddcf3b) | event | Occurs after one or more settings change and Electron2D.ProjectSettings.FlushChanges is called. |
+| [`public static System.Boolean AddCustomFeature(System.String feature)`](#member-bcbc4e816db2) | method | Adds a custom feature to the process feature set. |
+| [`public static System.Boolean CheckChangedSettingsInGroup(System.String prefix)`](#member-d6337bdd19a6) | method | Checks whether any changed setting starts with a category prefix. |
+| [`public static System.Boolean ClearFeatureOverride<T>(ProjectSetting<T> setting, System.String feature)`](#member-d9e1e87c1ed1) | method | Removes one stored feature override. |
+| [`public static System.Void ConfigurePaths(System.String projectRoot, System.String userDataRoot)`](#member-cac3f97a0d44) | method | Changes the project and user-data roots and clears all loaded or explicitly stored values. |
 | [`public static System.String FindProjectRoot(System.String startPath)`](#member-80c1ba96c298) | method | Searches an existing directory and its parents for Electron2D.ProjectSettings.ProjectFileName. |
-| [`public System.Boolean FlushChanges()`](#member-3b20da7009b9) | method | Raises one coalesced Electron2D.ProjectSettings.SettingsChanged notification when changes are pending. |
-| [`public T Get<T>(ProjectSetting<T> setting)`](#member-e54742b99da2) | method |  |
-| [`public System.Collections.Generic.IReadOnlyList<System.String> GetActiveFeatures()`](#member-14192afdbe5c) | method | Gets all active platform, build, architecture, and custom features. |
-| [`public System.Collections.Generic.IReadOnlyList<System.String> GetChangedSettings()`](#member-ad07ea82cde1) | method | Gets setting names included in the pending or currently delivered change notification. |
-| [`public System.Collections.Generic.IReadOnlyList<System.String> GetFeatureOverrides<T>(ProjectSetting<T> setting)`](#member-c71bf134ac30) | method |  |
-| [`public System.Int32 GetOrder<T>(ProjectSetting<T> setting)`](#member-dd8aff80b3fe) | method |  |
-| [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-cd52233e6e77) | method |  |
-| [`public System.Collections.Generic.IReadOnlyList<System.String> GetSettingNames(System.Boolean includeInternal = true)`](#member-42920a3becfc) | method | Gets registered setting names ordered by explicit order and then by name. |
-| [`public T GetWithOverride<T>(ProjectSetting<T> setting)`](#member-53d7b555c7fe) | method |  |
-| [`public T GetWithOverride<T>(ProjectSetting<T> setting, System.Collections.Generic.IEnumerable<System.String> features)`](#member-ae4151b9e59e) | method |  |
-| [`public System.String GlobalizePath(System.String path)`](#member-033c9456cce2) | method | Converts a virtual or ordinary path to an absolute native operating-system path. |
-| [`public System.Boolean HasFeature(System.String feature)`](#member-6fc790710f36) | method | Determines whether a platform, build, architecture, or custom feature is active. |
-| [`public System.Boolean HasSetting<T>(ProjectSetting<T> setting)`](#member-8de8a54bd556) | method |  |
-| [`public System.Boolean IsBasic<T>(ProjectSetting<T> setting)`](#member-6d80b19f73ec) | method |  |
-| [`public System.Boolean IsInternal<T>(ProjectSetting<T> setting)`](#member-3fa56713c982) | method |  |
-| [`public System.Boolean IsRestartRequired<T>(ProjectSetting<T> setting)`](#member-30cb6ad73757) | method |  |
-| [`public System.Void Load()`](#member-f5b9d8a035fc) | method | Loads the project file and then merges the conventional override file when it exists. |
-| [`public System.Void LoadCustom(System.String path)`](#member-4ae5e8e88c0c) | method | Merges a custom configuration file into the current settings after full validation. |
-| [`public System.String LocalizePath(System.String path)`](#member-4ff5ffd9f83a) | method | Converts an ordinary path inside a configured root to a virtual project or user path. |
-| [`public System.Void Register<T>(ProjectSetting<T> setting)`](#member-5e18c52e5911) | method |  |
-| [`public System.Boolean RemoveCustomFeature(System.String feature)`](#member-35f35f658abe) | method | Removes a custom feature from the process feature set. |
-| [`public System.Void Reset<T>(ProjectSetting<T> setting)`](#member-1c99e4aaf7dd) | method |  |
-| [`public System.Void Save()`](#member-04a211d645b1) | method | Saves the current document to Electron2D.ProjectSettings.ProjectFilePath using atomic replacement. |
-| [`public System.Void SaveCustom(System.String path)`](#member-684981076919) | method | Saves the current document to an explicit file using atomic replacement. |
-| [`public System.Void Set<T>(ProjectSetting<T> setting, T value)`](#member-7fe3254f15ed) | method |  |
-| [`public System.Void SetAsBasic<T>(ProjectSetting<T> setting, System.Boolean basic)`](#member-0fa3a6dcb4a9) | method |  |
-| [`public System.Void SetAsInternal<T>(ProjectSetting<T> setting, System.Boolean internalSetting)`](#member-38c6e70398c5) | method |  |
-| [`public System.Void SetFeatureOverride<T>(ProjectSetting<T> setting, System.String feature, T value)`](#member-67973e3a7523) | method |  |
-| [`public System.Void SetInitialValue<T>(ProjectSetting<T> setting, T value)`](#member-653db7807b60) | method |  |
-| [`public System.Void SetOrder<T>(ProjectSetting<T> setting, System.Int32 order)`](#member-11a03b0cf647) | method |  |
-| [`public System.Void SetRestartIfChanged<T>(ProjectSetting<T> setting, System.Boolean restart)`](#member-1396f8374a4b) | method |  |
-| [`public System.Void Unregister<T>(ProjectSetting<T> setting)`](#member-1939d73259e5) | method |  |
-| [`protected override System.Void ValidateDisposal()`](#member-6ed6ce1c9d0d) | method |  |
+| [`public static System.Boolean FlushChanges()`](#member-3b20da7009b9) | method | Raises one coalesced Electron2D.ProjectSettings.SettingsChanged notification when changes are pending. |
+| [`public static T Get<T>(ProjectSetting<T> setting)`](#member-e54742b99da2) | method | Gets a setting value without applying feature overrides. |
+| [`public static System.Collections.Generic.IReadOnlyList<System.String> GetActiveFeatures()`](#member-14192afdbe5c) | method | Gets all active platform, build, architecture, and custom features. |
+| [`public static System.Collections.Generic.IReadOnlyList<System.String> GetChangedSettings()`](#member-ad07ea82cde1) | method | Gets setting names included in the pending or currently delivered change notification. |
+| [`public static System.Collections.Generic.IReadOnlyList<System.String> GetFeatureOverrides<T>(ProjectSetting<T> setting)`](#member-c71bf134ac30) | method | Gets the stored feature tags for one setting in override precedence order. |
+| [`public static System.Int32 GetOrder<T>(ProjectSetting<T> setting)`](#member-dd8aff80b3fe) | method | Gets the persistence order assigned to a registered setting. |
+| [`public static System.Collections.Generic.IReadOnlyList<System.String> GetSettingNames(System.Boolean includeInternal = true)`](#member-42920a3becfc) | method | Gets registered setting names ordered by explicit order and then by name. |
+| [`public static T GetWithOverride<T>(ProjectSetting<T> setting)`](#member-53d7b555c7fe) | method | Gets a setting after applying the first override matching an active platform, build, or custom feature. |
+| [`public static T GetWithOverride<T>(ProjectSetting<T> setting, System.Collections.Generic.IEnumerable<System.String> features)`](#member-ae4151b9e59e) | method | Gets a setting after applying overrides against caller-supplied feature tags. |
+| [`public static System.String GlobalizePath(System.String path)`](#member-033c9456cce2) | method | Converts a virtual or ordinary path to an absolute native operating-system path. |
+| [`public static System.Boolean HasFeature(System.String feature)`](#member-6fc790710f36) | method | Determines whether a platform, build, architecture, or custom feature is active. |
+| [`public static System.Boolean HasSetting<T>(ProjectSetting<T> setting)`](#member-8de8a54bd556) | method | Determines whether the exact setting definition is registered. |
+| [`public static System.Boolean IsBasic<T>(ProjectSetting<T> setting)`](#member-6d80b19f73ec) | method | Gets whether a setting should appear in a reduced basic-settings view. |
+| [`public static System.Boolean IsInternal<T>(ProjectSetting<T> setting)`](#member-3fa56713c982) | method | Gets whether a setting is hidden from ordinary tooling discovery. |
+| [`public static System.Boolean IsRestartRequired<T>(ProjectSetting<T> setting)`](#member-30cb6ad73757) | method | Gets whether changing a setting requires the host application to restart. |
+| [`public static System.Void Load()`](#member-f5b9d8a035fc) | method | Loads the project file and then merges the conventional override file when it exists. |
+| [`public static System.Void LoadCustom(System.String path)`](#member-4ae5e8e88c0c) | method | Merges a custom configuration file into the current settings after full validation. |
+| [`public static System.String LocalizePath(System.String path)`](#member-4ff5ffd9f83a) | method | Converts an ordinary path inside a configured root to a virtual project or user path. |
+| [`public static System.Void Register<T>(ProjectSetting<T> setting)`](#member-5e18c52e5911) | method | Registers a setting definition for typed access and tooling discovery. |
+| [`public static System.Boolean RemoveCustomFeature(System.String feature)`](#member-35f35f658abe) | method | Removes a custom feature from the process feature set. |
+| [`public static System.Void Reset<T>(ProjectSetting<T> setting)`](#member-1c99e4aaf7dd) | method | Removes an explicit base value so the setting returns its current initial value. |
+| [`public static System.Void Save()`](#member-04a211d645b1) | method | Saves the current document to Electron2D.ProjectSettings.ProjectFilePath using atomic replacement. |
+| [`public static System.Void SaveCustom(System.String path)`](#member-684981076919) | method | Saves the current document to an explicit file using atomic replacement. |
+| [`public static System.Void Set<T>(ProjectSetting<T> setting, T value)`](#member-7fe3254f15ed) | method | Stores a base value for a registered setting. |
+| [`public static System.Void SetAsBasic<T>(ProjectSetting<T> setting, System.Boolean basic)`](#member-0fa3a6dcb4a9) | method | Sets whether a setting should appear in a reduced basic-settings view. |
+| [`public static System.Void SetAsInternal<T>(ProjectSetting<T> setting, System.Boolean internalSetting)`](#member-38c6e70398c5) | method | Sets whether a setting is hidden from ordinary tooling discovery. |
+| [`public static System.Void SetFeatureOverride<T>(ProjectSetting<T> setting, System.String feature, T value)`](#member-67973e3a7523) | method | Stores a value selected when the named feature is active. |
+| [`public static System.Void SetInitialValue<T>(ProjectSetting<T> setting, T value)`](#member-653db7807b60) | method | Changes the value used by Electron2D.ProjectSettings.Reset``1(Electron2D.ProjectSetting{``0}) and typed property reversion. |
+| [`public static System.Void SetOrder<T>(ProjectSetting<T> setting, System.Int32 order)`](#member-11a03b0cf647) | method | Changes the persistence and tooling order of a registered setting. |
+| [`public static System.Void SetRestartIfChanged<T>(ProjectSetting<T> setting, System.Boolean restart)`](#member-1396f8374a4b) | method | Sets whether changing a setting requires the host application to restart. |
+| [`public static System.Void Unregister<T>(ProjectSetting<T> setting)`](#member-1939d73259e5) | method | Unregisters a setting and removes its stored base value and feature overrides. |
 | [`public static Electron2D.ProjectSetting<System.Int32> AnisotropicFilteringLevel { get;  }`](#member-bfc76d5e6198) | property | Defines the initial viewport anisotropy limit as a power of two. |
 | [`public static Electron2D.ProjectSetting<System.String> ApplicationName { get;  }`](#member-69436740a226) | property | Defines the human-readable application name. |
 | [`public static Electron2D.ProjectSetting<System.String> ApplicationVersion { get;  }`](#member-2ea69c369e04) | property | Defines the application version string. |
 | [`public static Electron2D.ProjectSetting<System.Single> AudioBusesChannelDisableThresholdDB { get;  }`](#member-c6e8215dff60) | property | Gets the threshold below which unused bus stereo pairs become inactive after their timeout. |
 | [`public static Electron2D.ProjectSetting<System.Single> AudioBusesChannelDisableTime { get;  }`](#member-980c343d3800) | property | Gets the silent unused-bus activity timeout in seconds. |
 | [`public static Electron2D.ProjectSetting<System.Boolean> AudioDriverEnableInput { get;  }`](#member-30f6bc51cfc7) | property | Allows recording-device activation by AudioServer and microphone playbacks. |
+| [`public static Electron2D.ProjectSetting<System.Single> AudioGeneral2DPanningStrength { get;  }`](#member-e3ebb8d382bd) | property | Sets the global width of two-dimensional spatial audio panning. |
+| [`public static Electron2D.ProjectSetting<Electron2D.AudioDefaultPlaybackType> AudioGeneralDefaultPlaybackType { get;  }`](#member-8533155b1561) | property | Selects streaming or native sampling for scene players using Default playback type. |
 | [`public static Electron2D.ProjectSetting<System.Double> ButtonShortcutFeedbackHighlightTime { get;  }`](#member-1ddf2cda9fc8) | property | Defines the shortcut feedback highlight duration sampled when a button first activates a shortcut. |
 | [`public static Electron2D.ProjectSetting<Electron2D.Color> DebugPathsColor { get;  }`](#member-1faa3909b592) | property | Defines the color of path curves and tangent markers when scene path diagnostics are enabled. |
 | [`public static Electron2D.ProjectSetting<Electron2D.Color> DefaultClearColor { get;  }`](#member-06605e1192f9) | property | Defines the finite initial root-framebuffer clear color. |
@@ -93,6 +90,8 @@ Electron2D.ProjectSettings.Instance is the process-wide runtime registry. Additi
 | [`public static Electron2D.ProjectSetting<System.Int32> IncrementalSearchMaxIntervalMsec { get;  }`](#member-c9985c323fd2) | property | Defines the maximum pause between ItemList incremental-search characters. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIAccept { get;  }`](#member-6ae58ec89ae7) | property | Defines Enter, keypad Enter, Space and gamepad A activation of a focused GUI control. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUICancel { get;  }`](#member-97beda2530f8) | property | Defines Escape and gamepad B cancellation of transient GUI interactions. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUICopy { get;  }`](#member-a7a4cea58b71) | property | Defines the default keyboard binding for ui_copy. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUICut { get;  }`](#member-d1bd356388ec) | property | Defines the default keyboard binding for ui_cut. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIDown { get;  }`](#member-30b0e18827f7) | property | Defines down-arrow, D-pad down, and left-stick-down GUI navigation. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIEnd { get;  }`](#member-a2f10f6dd29d) | property | Defines the default End binding for moving a GUI value or caret to its end. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIFocusNext { get;  }`](#member-3ab18c7b39bf) | property | Defines the default Tab binding for moving GUI focus forward. |
@@ -102,14 +101,35 @@ Electron2D.ProjectSettings.Instance is the process-wide runtime registry. Additi
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIMenu { get;  }`](#member-10ae8a8ac37b) | property | Defines the keyboard Menu key for focused list context input. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIPageDown { get;  }`](#member-ad1e1b2d83c5) | property | Defines Page Down for moving a focused list by one visible page. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIPageUp { get;  }`](#member-420e53e79167) | property | Defines Page Up for moving a focused list by one visible page. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIPaste { get;  }`](#member-c40be5076e96) | property | Defines the default keyboard binding for ui_paste. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIRedo { get;  }`](#member-70bed7d2c39d) | property | Defines the default keyboard binding for ui_redo. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIRight { get;  }`](#member-47a49745baea) | property | Defines right-arrow, D-pad right, and left-stick-right GUI navigation. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUISelect { get;  }`](#member-128a841e0a77) | property | Defines Space and any controller's Y button for focused list selection. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUISwapInputDirection { get;  }`](#member-a27057971180) | property | Defines the default keyboard binding for ui_swap_input_direction. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextBackspace { get;  }`](#member-ac41079f88cc) | property | Defines the default keyboard binding for ui_text_backspace. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextBackspaceAllToLeft { get;  }`](#member-d0f7833c231f) | property | Defines the default keyboard binding for ui_text_backspace_all_to_left. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextBackspaceWord { get;  }`](#member-aeadc141229f) | property | Defines the default keyboard binding for ui_text_backspace_word. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretDown { get;  }`](#member-a7dcb5f41da0) | property | Defines the default keyboard binding for ui_text_caret_down. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretLeft { get;  }`](#member-9fb4dbd129c8) | property | Defines the default keyboard binding for ui_text_caret_left. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretLineEnd { get;  }`](#member-e72bb02e5b85) | property | Defines the default keyboard binding for ui_text_caret_line_end. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretLineStart { get;  }`](#member-786518aa6f4c) | property | Defines the default keyboard binding for ui_text_caret_line_start. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretPageDown { get;  }`](#member-f8d1bd4e6ffb) | property | Defines the default keyboard binding for ui_text_caret_page_down. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretPageUp { get;  }`](#member-8d1c861352b9) | property | Defines the default keyboard binding for ui_text_caret_page_up. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretRight { get;  }`](#member-cde65f704820) | property | Defines the default keyboard binding for ui_text_caret_right. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretUp { get;  }`](#member-9a8f991a183f) | property | Defines the default keyboard binding for ui_text_caret_up. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretWordLeft { get;  }`](#member-dcf0db9f5b0d) | property | Defines the default keyboard binding for ui_text_caret_word_left. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretWordRight { get;  }`](#member-bd8b458383fc) | property | Defines the default keyboard binding for ui_text_caret_word_right. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextDelete { get;  }`](#member-4583812d09be) | property | Defines the default keyboard binding for ui_text_delete. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextDeleteAllToRight { get;  }`](#member-40059db9a0aa) | property | Defines the default keyboard binding for ui_text_delete_all_to_right. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextDeleteWord { get;  }`](#member-dd71f27789b7) | property | Defines the default keyboard binding for ui_text_delete_word. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextSelectAll { get;  }`](#member-473e6f7c7098) | property | Defines the default keyboard binding for ui_text_select_all. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextSubmit { get;  }`](#member-e145b8de1501) | property | Defines the default keyboard binding for ui_text_submit. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIUndo { get;  }`](#member-649092b6f02e) | property | Defines the default keyboard binding for ui_undo. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIUp { get;  }`](#member-04dad96aa460) | property | Defines up-arrow, D-pad up, and left-stick-up GUI navigation. |
-| [`public static Electron2D.ProjectSettings Instance { get;  }`](#member-645d30820dd5) | property | Gets the process-wide project settings registry. |
 | [`public static Electron2D.ProjectSetting<System.String> LocaleFallback { get;  }`](#member-59982dcef107) | property | Defines the catalog locale consulted after the selected locale has no translation. |
 | [`public static Electron2D.ProjectSetting<System.String> LocaleTest { get;  }`](#member-282cbdb39430) | property | Defines an optional locale used instead of the process UI culture when an application loop starts. |
 | [`public static Electron2D.ProjectSetting<System.Int32> MaxPhysicsStepsPerFrame { get;  }`](#member-9a35ebf2201e) | property | Defines the maximum fixed-step callbacks processed during one frame. |
-| [`public System.String OverrideFilePath { get;  }`](#member-c1abe754fc6d) | property | Gets the absolute path of the optional runtime override file. |
+| [`public static System.String OverrideFilePath { get;  }`](#member-c1abe754fc6d) | property | Gets the absolute path of the optional runtime override file. |
 | [`public static Electron2D.ProjectSetting<System.Single> Physics2DDefaultAngularDamp { get;  }`](#member-a3d851f5c7df) | property | Defines the two-dimensional world's default angular damping per second. |
 | [`public static Electron2D.ProjectSetting<System.Single> Physics2DDefaultGravity { get;  }`](#member-7395b16d69b2) | property | Defines the two-dimensional world's default gravity strength in scene units per second squared. |
 | [`public static Electron2D.ProjectSetting<Electron2D.Vector2> Physics2DDefaultGravityVector { get;  }`](#member-b5cf16989a26) | property | Defines the two-dimensional world's default gravity direction without implicit normalization. |
@@ -117,9 +137,9 @@ Electron2D.ProjectSettings.Instance is the process-wide runtime registry. Additi
 | [`public static Electron2D.ProjectSetting<System.Boolean> PhysicsInterpolation { get;  }`](#member-3ac14f21698e) | property | Determines whether new scene trees interpolate 2D canvas transforms between physics ticks. |
 | [`public static Electron2D.ProjectSetting<System.Double> PhysicsJitterFix { get;  }`](#member-09275117db03) | property | Defines the finite non-negative fixed-step boundary tolerance. |
 | [`public static Electron2D.ProjectSetting<System.Int32> PhysicsTicksPerSecond { get;  }`](#member-f1c190d8d81b) | property | Defines the fixed-step callback frequency used by Electron2D.Engine. |
-| [`public System.String ProjectDataPath { get;  }`](#member-c93b35b4717c) | property | Gets the absolute path reserved for generated project-local engine data. |
-| [`public System.String ProjectFilePath { get;  }`](#member-e2c7ca638b94) | property | Gets the absolute path of the current project settings file. |
-| [`public System.String ProjectRoot { get;  }`](#member-97e32a0232d8) | property | Gets the current absolute project resource directory. |
+| [`public static System.String ProjectDataPath { get;  }`](#member-c93b35b4717c) | property | Gets the absolute path reserved for generated project-local engine data. |
+| [`public static System.String ProjectFilePath { get;  }`](#member-e2c7ca638b94) | property | Gets the absolute path of the current project settings file. |
+| [`public static System.String ProjectRoot { get;  }`](#member-97e32a0232d8) | property | Gets the current absolute project resource directory. |
 | [`public static Electron2D.ProjectSetting<System.Boolean> PseudolocalizationDoubleVowels { get;  }`](#member-71c2bce8f7ec) | property | Doubles unprotected vowels during pseudolocalization. |
 | [`public static Electron2D.ProjectSetting<System.Boolean> PseudolocalizationEnabled { get;  }`](#member-4f5a48ed49ec) | property | Enables pseudolocalization when an application loop starts. |
 | [`public static Electron2D.ProjectSetting<System.Single> PseudolocalizationExpansionRatio { get;  }`](#member-4f16153d9764) | property | Defines the finite, non-negative text expansion ratio. |
@@ -135,11 +155,13 @@ Electron2D.ProjectSettings.Instance is the process-wide runtime registry. Additi
 | [`public static Electron2D.ProjectSetting<System.Boolean> RootNodeAutoTranslate { get;  }`](#member-6ad55090355c) | property | Determines whether a newly activated scene root automatically translates messages. |
 | [`public static Electron2D.ProjectSetting<System.Boolean> SnapTransformsToPixel { get;  }`](#member-6912b37b4ffe) | property | Defines the initial canvas transform snapping choice for newly constructed windows. |
 | [`public static Electron2D.ProjectSetting<System.Boolean> SnapVerticesToPixel { get;  }`](#member-1db11cf94751) | property | Defines the initial canvas vertex snapping choice for newly constructed windows. |
+| [`public static Electron2D.ProjectSetting<System.Int32> TCPConnectTimeoutSeconds { get;  }`](#member-b84eee04c37b) | property | Defines the connection timeout for new TCP stream attempts. |
 | [`public static Electron2D.ProjectSetting<System.Double> TooltipDelaySeconds { get;  }`](#member-3e03bde5d5ab) | property | Defines the pointer tooltip delay in unscaled seconds. |
 | [`public static Electron2D.ProjectSetting<Electron2D.Vector2> TooltipPositionOffset { get;  }`](#member-19cf0433918f) | property | Defines the tooltip offset from the pointer in viewport pixels. |
+| [`public static Electron2D.ProjectSetting<System.Int32> UDSConnectTimeoutSeconds { get;  }`](#member-b1d6b9ece998) | property | Defines the connection timeout for new UDS stream attempts. |
 | [`public static Electron2D.ProjectSetting<System.Boolean> UseNearestMipmapFilter { get;  }`](#member-60d196ae6c48) | property | Selects nearest rather than linear interpolation between canvas mip levels. |
-| [`public System.String UserDataRoot { get;  }`](#member-eb76bb76739e) | property | Gets the current absolute user-data directory. |
-| [`public System.UInt64 Version { get;  }`](#member-0dd04769c8a9) | property | Gets a monotonically increasing in-process registry version. |
+| [`public static System.String UserDataRoot { get;  }`](#member-eb76bb76739e) | property | Gets the current absolute user-data directory. |
+| [`public static System.UInt64 Version { get;  }`](#member-0dd04769c8a9) | property | Gets a monotonically increasing in-process registry version. |
 
 ## Member Details
 
@@ -182,60 +204,13 @@ public const System.String ProjectFileName = "project.e2d"
 
 Gets the conventional project settings file name.
 
-<a id="member-d5d16485cffd"></a>
-### `ProjectSettings(System.String)`
-
-Kind: `constructor`
-
-```csharp
-public ProjectSettings(System.String projectRoot)
-```
-
-#### Summary
-
-Initializes an isolated registry using a platform-appropriate user-data directory.
-
-#### Parameters
-
-- `projectRoot`: An existing project directory.
-
-#### Exceptions
-
-- `T:System.ArgumentNullException`: projectRoot is null.
-- `T:System.ArgumentException`: projectRoot is empty or invalid.
-- `T:System.IO.DirectoryNotFoundException`: projectRoot does not exist.
-
-<a id="member-72cbce7a067c"></a>
-### `ProjectSettings(System.String, System.String)`
-
-Kind: `constructor`
-
-```csharp
-public ProjectSettings(System.String projectRoot, System.String userDataRoot)
-```
-
-#### Summary
-
-Initializes an isolated registry with explicit project and user-data directories.
-
-#### Parameters
-
-- `projectRoot`: An existing project directory.
-- `userDataRoot`: The user-writable data directory; it is not created automatically.
-
-#### Exceptions
-
-- `T:System.ArgumentNullException`: projectRoot or userDataRoot is null.
-- `T:System.ArgumentException`: A path is empty or invalid, or both paths resolve to the same directory.
-- `T:System.IO.DirectoryNotFoundException`: projectRoot does not exist.
-
 <a id="member-3c4c81ddcf3b"></a>
 ### `SettingsChanged`
 
 Kind: `event`
 
 ```csharp
-public event System.Action<Electron2D.ProjectSettings> SettingsChanged
+public static event System.Action<Electron2D.ProjectSettingsRegistry> SettingsChanged
 ```
 
 #### Summary
@@ -252,7 +227,7 @@ Delivery is synchronous on the flushing thread and is coalesced to one invocatio
 Kind: `method`
 
 ```csharp
-public System.Boolean AddCustomFeature(System.String feature)
+public static System.Boolean AddCustomFeature(System.String feature)
 ```
 
 #### Summary
@@ -280,7 +255,7 @@ true when the active set changed; otherwise false.
 Kind: `method`
 
 ```csharp
-public System.Boolean CheckChangedSettingsInGroup(System.String prefix)
+public static System.Boolean CheckChangedSettingsInGroup(System.String prefix)
 ```
 
 #### Summary
@@ -306,8 +281,29 @@ true when at least one changed setting starts with prefix.
 Kind: `method`
 
 ```csharp
-public System.Boolean ClearFeatureOverride<T>(ProjectSetting<T> setting, System.String feature)
+public static System.Boolean ClearFeatureOverride<T>(ProjectSetting<T> setting, System.String feature)
 ```
+
+#### Summary
+
+Removes one stored feature override.
+
+#### Returns
+
+true when an override was removed; otherwise false.
+
+#### Parameters
+
+- `setting`: The exact registered definition.
+- `feature`: The feature tag to remove.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: setting or feature is null.
+- `T:System.ArgumentException`: feature is invalid.
+- `T:System.Collections.Generic.KeyNotFoundException`: setting is not registered.
+- `T:System.InvalidOperationException`: A different definition owns the same name or a load is running.
+- `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-cac3f97a0d44"></a>
 ### `ConfigurePaths(System.String, System.String)`
@@ -315,7 +311,7 @@ public System.Boolean ClearFeatureOverride<T>(ProjectSetting<T> setting, System.
 Kind: `method`
 
 ```csharp
-public System.Void ConfigurePaths(System.String projectRoot, System.String userDataRoot)
+public static System.Void ConfigurePaths(System.String projectRoot, System.String userDataRoot)
 ```
 
 #### Summary
@@ -338,15 +334,6 @@ Registered setting definitions and metadata are retained. Call this during host 
 - `T:System.IO.DirectoryNotFoundException`: projectRoot does not exist.
 - `T:System.InvalidOperationException`: Unsaved setting changes exist or a load is already running.
 - `T:System.ObjectDisposedException`: The registry is disposing or disposed.
-
-<a id="member-fbfb2e0cffe3"></a>
-### `Dispose(System.Boolean)`
-
-Kind: `method`
-
-```csharp
-protected override System.Void Dispose(System.Boolean disposing)
-```
 
 <a id="member-80c1ba96c298"></a>
 ### `FindProjectRoot(System.String)`
@@ -382,7 +369,7 @@ The absolute directory containing the nearest project file.
 Kind: `method`
 
 ```csharp
-public System.Boolean FlushChanges()
+public static System.Boolean FlushChanges()
 ```
 
 #### Summary
@@ -408,8 +395,27 @@ true when an event invocation was consumed; otherwise false.
 Kind: `method`
 
 ```csharp
-public T Get<T>(ProjectSetting<T> setting)
+public static T Get<T>(ProjectSetting<T> setting)
 ```
+
+#### Summary
+
+Gets a setting value without applying feature overrides.
+
+#### Returns
+
+An independent snapshot of the explicit value, or the current initial value when no explicit value exists.
+
+#### Parameters
+
+- `setting`: The exact registered definition.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: setting is null.
+- `T:System.Collections.Generic.KeyNotFoundException`: setting is not registered.
+- `T:System.InvalidOperationException`: A different definition owns the same name.
+- `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-14192afdbe5c"></a>
 ### `GetActiveFeatures()`
@@ -417,7 +423,7 @@ public T Get<T>(ProjectSetting<T> setting)
 Kind: `method`
 
 ```csharp
-public System.Collections.Generic.IReadOnlyList<System.String> GetActiveFeatures()
+public static System.Collections.Generic.IReadOnlyList<System.String> GetActiveFeatures()
 ```
 
 #### Summary
@@ -438,7 +444,7 @@ An immutable ordinally sorted snapshot of normalized feature tags.
 Kind: `method`
 
 ```csharp
-public System.Collections.Generic.IReadOnlyList<System.String> GetChangedSettings()
+public static System.Collections.Generic.IReadOnlyList<System.String> GetChangedSettings()
 ```
 
 #### Summary
@@ -459,8 +465,27 @@ An immutable ordinally sorted snapshot, cleared after the notification finishes.
 Kind: `method`
 
 ```csharp
-public System.Collections.Generic.IReadOnlyList<System.String> GetFeatureOverrides<T>(ProjectSetting<T> setting)
+public static System.Collections.Generic.IReadOnlyList<System.String> GetFeatureOverrides<T>(ProjectSetting<T> setting)
 ```
+
+#### Summary
+
+Gets the stored feature tags for one setting in override precedence order.
+
+#### Returns
+
+An immutable snapshot of normalized feature tags.
+
+#### Parameters
+
+- `setting`: The exact registered definition.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: setting is null.
+- `T:System.Collections.Generic.KeyNotFoundException`: setting is not registered.
+- `T:System.InvalidOperationException`: A different definition owns the same name.
+- `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-dd8aff80b3fe"></a>
 ### `GetOrder(ProjectSetting<T>)`
@@ -468,17 +493,27 @@ public System.Collections.Generic.IReadOnlyList<System.String> GetFeatureOverrid
 Kind: `method`
 
 ```csharp
-public System.Int32 GetOrder<T>(ProjectSetting<T> setting)
+public static System.Int32 GetOrder<T>(ProjectSetting<T> setting)
 ```
 
-<a id="member-cd52233e6e77"></a>
-### `GetPropertyDescriptors()`
+#### Summary
 
-Kind: `method`
+Gets the persistence order assigned to a registered setting.
 
-```csharp
-protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()
-```
+#### Returns
+
+The signed ordering value; lower values appear first.
+
+#### Parameters
+
+- `setting`: The exact registered definition.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: setting is null.
+- `T:System.Collections.Generic.KeyNotFoundException`: setting is not registered.
+- `T:System.InvalidOperationException`: A different definition owns the same name.
+- `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-42920a3becfc"></a>
 ### `GetSettingNames(System.Boolean)`
@@ -486,7 +521,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 Kind: `method`
 
 ```csharp
-public System.Collections.Generic.IReadOnlyList<System.String> GetSettingNames(System.Boolean includeInternal = true)
+public static System.Collections.Generic.IReadOnlyList<System.String> GetSettingNames(System.Boolean includeInternal = true)
 ```
 
 #### Summary
@@ -511,8 +546,31 @@ An immutable snapshot of full case-sensitive setting paths.
 Kind: `method`
 
 ```csharp
-public T GetWithOverride<T>(ProjectSetting<T> setting)
+public static T GetWithOverride<T>(ProjectSetting<T> setting)
 ```
+
+#### Summary
+
+Gets a setting after applying the first override matching an active platform, build, or custom feature.
+
+#### Remarks
+
+Override precedence follows the insertion order of override entries in the loaded or modified document.
+
+#### Returns
+
+An independent value snapshot.
+
+#### Parameters
+
+- `setting`: The exact registered definition.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: setting is null.
+- `T:System.Collections.Generic.KeyNotFoundException`: setting is not registered.
+- `T:System.InvalidOperationException`: A different definition owns the same name.
+- `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-ae4151b9e59e"></a>
 ### `GetWithOverride(ProjectSetting<T>, System.Collections.Generic.IEnumerable<System.String>)`
@@ -520,8 +578,33 @@ public T GetWithOverride<T>(ProjectSetting<T> setting)
 Kind: `method`
 
 ```csharp
-public T GetWithOverride<T>(ProjectSetting<T> setting, System.Collections.Generic.IEnumerable<System.String> features)
+public static T GetWithOverride<T>(ProjectSetting<T> setting, System.Collections.Generic.IEnumerable<System.String> features)
 ```
+
+#### Summary
+
+Gets a setting after applying overrides against caller-supplied feature tags.
+
+#### Remarks
+
+Tags are normalized to lowercase. Override precedence follows stored override insertion order.
+
+#### Returns
+
+An independent value snapshot.
+
+#### Parameters
+
+- `setting`: The exact registered definition.
+- `features`: Feature tags replacing the registry's current active feature set for this lookup.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: setting, features, or one of its items is null.
+- `T:System.ArgumentException`: A feature tag is invalid.
+- `T:System.Collections.Generic.KeyNotFoundException`: setting is not registered.
+- `T:System.InvalidOperationException`: A different definition owns the same name.
+- `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-033c9456cce2"></a>
 ### `GlobalizePath(System.String)`
@@ -529,7 +612,7 @@ public T GetWithOverride<T>(ProjectSetting<T> setting, System.Collections.Generi
 Kind: `method`
 
 ```csharp
-public System.String GlobalizePath(System.String path)
+public static System.String GlobalizePath(System.String path)
 ```
 
 #### Summary
@@ -562,7 +645,7 @@ An absolute normalized path.
 Kind: `method`
 
 ```csharp
-public System.Boolean HasFeature(System.String feature)
+public static System.Boolean HasFeature(System.String feature)
 ```
 
 #### Summary
@@ -589,8 +672,25 @@ true when the normalized feature is active.
 Kind: `method`
 
 ```csharp
-public System.Boolean HasSetting<T>(ProjectSetting<T> setting)
+public static System.Boolean HasSetting<T>(ProjectSetting<T> setting)
 ```
+
+#### Summary
+
+Determines whether the exact setting definition is registered.
+
+#### Returns
+
+true only when this exact definition owns its name in this registry.
+
+#### Parameters
+
+- `setting`: The definition to inspect.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: setting is null.
+- `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-6d80b19f73ec"></a>
 ### `IsBasic(ProjectSetting<T>)`
@@ -598,8 +698,27 @@ public System.Boolean HasSetting<T>(ProjectSetting<T> setting)
 Kind: `method`
 
 ```csharp
-public System.Boolean IsBasic<T>(ProjectSetting<T> setting)
+public static System.Boolean IsBasic<T>(ProjectSetting<T> setting)
 ```
+
+#### Summary
+
+Gets whether a setting should appear in a reduced basic-settings view.
+
+#### Returns
+
+The current basic-view flag.
+
+#### Parameters
+
+- `setting`: The exact registered definition.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: setting is null.
+- `T:System.Collections.Generic.KeyNotFoundException`: setting is not registered.
+- `T:System.InvalidOperationException`: A different definition owns the same name.
+- `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-3fa56713c982"></a>
 ### `IsInternal(ProjectSetting<T>)`
@@ -607,8 +726,27 @@ public System.Boolean IsBasic<T>(ProjectSetting<T> setting)
 Kind: `method`
 
 ```csharp
-public System.Boolean IsInternal<T>(ProjectSetting<T> setting)
+public static System.Boolean IsInternal<T>(ProjectSetting<T> setting)
 ```
+
+#### Summary
+
+Gets whether a setting is hidden from ordinary tooling discovery.
+
+#### Returns
+
+The current internal flag.
+
+#### Parameters
+
+- `setting`: The exact registered definition.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: setting is null.
+- `T:System.Collections.Generic.KeyNotFoundException`: setting is not registered.
+- `T:System.InvalidOperationException`: A different definition owns the same name.
+- `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-30cb6ad73757"></a>
 ### `IsRestartRequired(ProjectSetting<T>)`
@@ -616,8 +754,27 @@ public System.Boolean IsInternal<T>(ProjectSetting<T> setting)
 Kind: `method`
 
 ```csharp
-public System.Boolean IsRestartRequired<T>(ProjectSetting<T> setting)
+public static System.Boolean IsRestartRequired<T>(ProjectSetting<T> setting)
 ```
+
+#### Summary
+
+Gets whether changing a setting requires the host application to restart.
+
+#### Returns
+
+The current restart-required flag.
+
+#### Parameters
+
+- `setting`: The exact registered definition.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: setting is null.
+- `T:System.Collections.Generic.KeyNotFoundException`: setting is not registered.
+- `T:System.InvalidOperationException`: A different definition owns the same name.
+- `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-f5b9d8a035fc"></a>
 ### `Load()`
@@ -625,7 +782,7 @@ public System.Boolean IsRestartRequired<T>(ProjectSetting<T> setting)
 Kind: `method`
 
 ```csharp
-public System.Void Load()
+public static System.Void Load()
 ```
 
 #### Summary
@@ -653,7 +810,7 @@ The complete candidate document and every registered typed value are validated b
 Kind: `method`
 
 ```csharp
-public System.Void LoadCustom(System.String path)
+public static System.Void LoadCustom(System.String path)
 ```
 
 #### Summary
@@ -686,7 +843,7 @@ Values already unsaved before the merge remain unsaved because loading another d
 Kind: `method`
 
 ```csharp
-public System.String LocalizePath(System.String path)
+public static System.String LocalizePath(System.String path)
 ```
 
 #### Summary
@@ -714,8 +871,29 @@ A `res://` or `user://` path when contained by a configured root; otherwise an a
 Kind: `method`
 
 ```csharp
-public System.Void Register<T>(ProjectSetting<T> setting)
+public static System.Void Register<T>(ProjectSetting<T> setting)
 ```
+
+#### Summary
+
+Registers a setting definition for typed access and tooling discovery.
+
+#### Remarks
+
+If a matching value was loaded before registration, it and all matching feature overrides are validated before the registry changes. Registration does not mark the setting as modified.
+
+#### Parameters
+
+- `setting`: The definition to register.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: setting is null.
+- `T:System.InvalidOperationException`: The name is already registered or a load is running.
+- `T:System.IO.InvalidDataException`: A loaded value cannot be decoded as T.
+- `T:System.ArgumentOutOfRangeException`: The setting validator rejects a loaded value.
+- `T:System.ObjectDisposedException`: The registry is disposing or disposed.
+- `T:System.Exception`: A property-list listener throws after registration has completed.
 
 <a id="member-35f35f658abe"></a>
 ### `RemoveCustomFeature(System.String)`
@@ -723,7 +901,7 @@ public System.Void Register<T>(ProjectSetting<T> setting)
 Kind: `method`
 
 ```csharp
-public System.Boolean RemoveCustomFeature(System.String feature)
+public static System.Boolean RemoveCustomFeature(System.String feature)
 ```
 
 #### Summary
@@ -751,8 +929,27 @@ true when the active set changed; otherwise false.
 Kind: `method`
 
 ```csharp
-public System.Void Reset<T>(ProjectSetting<T> setting)
+public static System.Void Reset<T>(ProjectSetting<T> setting)
 ```
+
+#### Summary
+
+Removes an explicit base value so the setting returns its current initial value.
+
+#### Remarks
+
+Feature overrides are retained. The initial value becomes implicit and is not persisted.
+
+#### Parameters
+
+- `setting`: The exact registered definition.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: setting is null.
+- `T:System.Collections.Generic.KeyNotFoundException`: setting is not registered.
+- `T:System.InvalidOperationException`: A different definition owns the same name or a load is running.
+- `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-04a211d645b1"></a>
 ### `Save()`
@@ -760,7 +957,7 @@ public System.Void Reset<T>(ProjectSetting<T> setting)
 Kind: `method`
 
 ```csharp
-public System.Void Save()
+public static System.Void Save()
 ```
 
 #### Summary
@@ -784,7 +981,7 @@ A successful save clears internal unsaved-value tracking. Change-notification na
 Kind: `method`
 
 ```csharp
-public System.Void SaveCustom(System.String path)
+public static System.Void SaveCustom(System.String path)
 ```
 
 #### Summary
@@ -814,8 +1011,30 @@ A successful save clears internal unsaved-value tracking. Change-notification na
 Kind: `method`
 
 ```csharp
-public System.Void Set<T>(ProjectSetting<T> setting, T value)
+public static System.Void Set<T>(ProjectSetting<T> setting, T value)
 ```
+
+#### Summary
+
+Stores a base value for a registered setting.
+
+#### Remarks
+
+An equal serialized value is a no-op and does not update change tracking or Electron2D.ProjectSettings.Version.
+
+#### Parameters
+
+- `setting`: The exact registered definition.
+- `value`: The non-null value to validate and snapshot.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: setting or value is null.
+- `T:System.ArgumentOutOfRangeException`: The setting validator rejects value.
+- `T:System.Collections.Generic.KeyNotFoundException`: setting is not registered.
+- `T:System.InvalidOperationException`: A different definition owns the same name or a load is running.
+- `T:System.Text.Json.JsonException`: value cannot be serialized.
+- `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-0fa3a6dcb4a9"></a>
 ### `SetAsBasic(ProjectSetting<T>, System.Boolean)`
@@ -823,8 +1042,25 @@ public System.Void Set<T>(ProjectSetting<T> setting, T value)
 Kind: `method`
 
 ```csharp
-public System.Void SetAsBasic<T>(ProjectSetting<T> setting, System.Boolean basic)
+public static System.Void SetAsBasic<T>(ProjectSetting<T> setting, System.Boolean basic)
 ```
+
+#### Summary
+
+Sets whether a setting should appear in a reduced basic-settings view.
+
+#### Parameters
+
+- `setting`: The exact registered definition.
+- `basic`: The new basic-view flag.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: setting is null.
+- `T:System.Collections.Generic.KeyNotFoundException`: setting is not registered.
+- `T:System.InvalidOperationException`: A different definition owns the same name or a load is running.
+- `T:System.ObjectDisposedException`: The registry is disposing or disposed.
+- `T:System.Exception`: A property-list listener throws after the flag has changed.
 
 <a id="member-38c6e70398c5"></a>
 ### `SetAsInternal(ProjectSetting<T>, System.Boolean)`
@@ -832,8 +1068,25 @@ public System.Void SetAsBasic<T>(ProjectSetting<T> setting, System.Boolean basic
 Kind: `method`
 
 ```csharp
-public System.Void SetAsInternal<T>(ProjectSetting<T> setting, System.Boolean internalSetting)
+public static System.Void SetAsInternal<T>(ProjectSetting<T> setting, System.Boolean internalSetting)
 ```
+
+#### Summary
+
+Sets whether a setting is hidden from ordinary tooling discovery.
+
+#### Parameters
+
+- `setting`: The exact registered definition.
+- `internalSetting`: The new internal flag.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: setting is null.
+- `T:System.Collections.Generic.KeyNotFoundException`: setting is not registered.
+- `T:System.InvalidOperationException`: A different definition owns the same name or a load is running.
+- `T:System.ObjectDisposedException`: The registry is disposing or disposed.
+- `T:System.Exception`: A property-list listener throws after the flag has changed.
 
 <a id="member-67973e3a7523"></a>
 ### `SetFeatureOverride(ProjectSetting<T>, System.String, T)`
@@ -841,8 +1094,31 @@ public System.Void SetAsInternal<T>(ProjectSetting<T> setting, System.Boolean in
 Kind: `method`
 
 ```csharp
-public System.Void SetFeatureOverride<T>(ProjectSetting<T> setting, System.String feature, T value)
+public static System.Void SetFeatureOverride<T>(ProjectSetting<T> setting, System.String feature, T value)
 ```
+
+#### Summary
+
+Stores a value selected when the named feature is active.
+
+#### Remarks
+
+New overrides have lower priority than existing overrides for the same setting.
+
+#### Parameters
+
+- `setting`: The exact registered definition.
+- `feature`: The platform, build, architecture, or custom feature tag.
+- `value`: The non-null value to validate and snapshot.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: An argument is null.
+- `T:System.ArgumentException`: feature is invalid.
+- `T:System.ArgumentOutOfRangeException`: The setting validator rejects value.
+- `T:System.Collections.Generic.KeyNotFoundException`: setting is not registered.
+- `T:System.InvalidOperationException`: A different definition owns the same name or a load is running.
+- `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-653db7807b60"></a>
 ### `SetInitialValue(ProjectSetting<T>, T)`
@@ -850,8 +1126,29 @@ public System.Void SetFeatureOverride<T>(ProjectSetting<T> setting, System.Strin
 Kind: `method`
 
 ```csharp
-public System.Void SetInitialValue<T>(ProjectSetting<T> setting, T value)
+public static System.Void SetInitialValue<T>(ProjectSetting<T> setting, T value)
 ```
+
+#### Summary
+
+Changes the value used by Electron2D.ProjectSettings.Reset``1(Electron2D.ProjectSetting{``0}) and typed property reversion.
+
+#### Remarks
+
+The current value and unsaved state do not change. If necessary, the previous current value becomes explicit so changing the implicit value cannot change what callers observe.
+
+#### Parameters
+
+- `setting`: The exact registered definition.
+- `value`: The new non-null validated initial value.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: setting or value is null.
+- `T:System.ArgumentOutOfRangeException`: The setting validator rejects value.
+- `T:System.Collections.Generic.KeyNotFoundException`: setting is not registered.
+- `T:System.InvalidOperationException`: A different definition owns the same name or a load is running.
+- `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
 <a id="member-11a03b0cf647"></a>
 ### `SetOrder(ProjectSetting<T>, System.Int32)`
@@ -859,8 +1156,25 @@ public System.Void SetInitialValue<T>(ProjectSetting<T> setting, T value)
 Kind: `method`
 
 ```csharp
-public System.Void SetOrder<T>(ProjectSetting<T> setting, System.Int32 order)
+public static System.Void SetOrder<T>(ProjectSetting<T> setting, System.Int32 order)
 ```
+
+#### Summary
+
+Changes the persistence and tooling order of a registered setting.
+
+#### Parameters
+
+- `setting`: The exact registered definition.
+- `order`: The signed ordering value.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: setting is null.
+- `T:System.Collections.Generic.KeyNotFoundException`: setting is not registered.
+- `T:System.InvalidOperationException`: A different definition owns the same name or a load is running.
+- `T:System.ObjectDisposedException`: The registry is disposing or disposed.
+- `T:System.Exception`: A property-list listener throws after the order has changed.
 
 <a id="member-1396f8374a4b"></a>
 ### `SetRestartIfChanged(ProjectSetting<T>, System.Boolean)`
@@ -868,8 +1182,25 @@ public System.Void SetOrder<T>(ProjectSetting<T> setting, System.Int32 order)
 Kind: `method`
 
 ```csharp
-public System.Void SetRestartIfChanged<T>(ProjectSetting<T> setting, System.Boolean restart)
+public static System.Void SetRestartIfChanged<T>(ProjectSetting<T> setting, System.Boolean restart)
 ```
+
+#### Summary
+
+Sets whether changing a setting requires the host application to restart.
+
+#### Parameters
+
+- `setting`: The exact registered definition.
+- `restart`: The new restart-required flag.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: setting is null.
+- `T:System.Collections.Generic.KeyNotFoundException`: setting is not registered.
+- `T:System.InvalidOperationException`: A different definition owns the same name or a load is running.
+- `T:System.ObjectDisposedException`: The registry is disposing or disposed.
+- `T:System.Exception`: A property-list listener throws after the flag has changed.
 
 <a id="member-1939d73259e5"></a>
 ### `Unregister(ProjectSetting<T>)`
@@ -877,17 +1208,28 @@ public System.Void SetRestartIfChanged<T>(ProjectSetting<T> setting, System.Bool
 Kind: `method`
 
 ```csharp
-public System.Void Unregister<T>(ProjectSetting<T> setting)
+public static System.Void Unregister<T>(ProjectSetting<T> setting)
 ```
 
-<a id="member-6ed6ce1c9d0d"></a>
-### `ValidateDisposal()`
+#### Summary
 
-Kind: `method`
+Unregisters a setting and removes its stored base value and feature overrides.
 
-```csharp
-protected override System.Void ValidateDisposal()
-```
+#### Remarks
+
+Built-in settings cannot be unregistered. The removal is tracked as an unsaved change.
+
+#### Parameters
+
+- `setting`: The exact registered definition.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: setting is null.
+- `T:System.Collections.Generic.KeyNotFoundException`: setting is not registered.
+- `T:System.InvalidOperationException`: The setting is built in, a different definition owns its name, or a load is running.
+- `T:System.ObjectDisposedException`: The registry is disposing or disposed.
+- `T:System.Exception`: A property-list listener throws after removal has completed.
 
 <a id="member-bfc76d5e6198"></a>
 ### `AnisotropicFilteringLevel`
@@ -982,6 +1324,40 @@ Allows recording-device activation by AudioServer and microphone playbacks.
 #### Value
 
 The typed audio/driver/enable_input setting, false initially; checked before each new capture request.
+
+<a id="member-e3ebb8d382bd"></a>
+### `AudioGeneral2DPanningStrength`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Single> AudioGeneral2DPanningStrength { get;  }
+```
+
+#### Summary
+
+Sets the global width of two-dimensional spatial audio panning.
+
+#### Value
+
+audio/general/2d_panning_strength; 0.5 initially, read by new spatial players.
+
+<a id="member-8533155b1561"></a>
+### `AudioGeneralDefaultPlaybackType`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.AudioDefaultPlaybackType> AudioGeneralDefaultPlaybackType { get;  }
+```
+
+#### Summary
+
+Selects streaming or native sampling for scene players using Default playback type.
+
+#### Value
+
+audio/general/default_playback_type; Stream (zero) initially, Sample is one.
 
 <a id="member-1ddf2cda9fc8"></a>
 ### `ButtonShortcutFeedbackHighlightTime`
@@ -1131,6 +1507,40 @@ Defines Escape and gamepad B cancellation of transient GUI interactions.
 #### Value
 
 The permanent typed input/ui_cancel setting with the standard action deadzone.
+
+<a id="member-a7a4cea58b71"></a>
+### `InputUICopy`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUICopy { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_copy.
+
+#### Value
+
+The permanent typed input/ui_copy setting; projects may override its bindings.
+
+<a id="member-d1bd356388ec"></a>
+### `InputUICut`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUICut { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_cut.
+
+#### Value
+
+The permanent typed input/ui_cut setting; projects may override its bindings.
 
 <a id="member-30b0e18827f7"></a>
 ### `InputUIDown`
@@ -1285,6 +1695,40 @@ Defines Page Up for moving a focused list by one visible page.
 
 The permanent typed `input/ui_page_up` setting.
 
+<a id="member-c40be5076e96"></a>
+### `InputUIPaste`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIPaste { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_paste.
+
+#### Value
+
+The permanent typed input/ui_paste setting; projects may override its bindings.
+
+<a id="member-70bed7d2c39d"></a>
+### `InputUIRedo`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIRedo { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_redo.
+
+#### Value
+
+The permanent typed input/ui_redo setting; projects may override its bindings.
+
 <a id="member-47a49745baea"></a>
 ### `InputUIRight`
 
@@ -1319,6 +1763,346 @@ Defines Space and any controller's Y button for focused list selection.
 
 The permanent typed `input/ui_select` setting.
 
+<a id="member-a27057971180"></a>
+### `InputUISwapInputDirection`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUISwapInputDirection { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_swap_input_direction.
+
+#### Value
+
+The permanent typed input/ui_swap_input_direction setting; projects may override its bindings.
+
+<a id="member-ac41079f88cc"></a>
+### `InputUITextBackspace`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextBackspace { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_text_backspace.
+
+#### Value
+
+The permanent typed input/ui_text_backspace setting; projects may override its bindings.
+
+<a id="member-d0f7833c231f"></a>
+### `InputUITextBackspaceAllToLeft`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextBackspaceAllToLeft { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_text_backspace_all_to_left.
+
+#### Value
+
+The permanent typed input/ui_text_backspace_all_to_left setting; projects may override its bindings.
+
+<a id="member-aeadc141229f"></a>
+### `InputUITextBackspaceWord`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextBackspaceWord { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_text_backspace_word.
+
+#### Value
+
+The permanent typed input/ui_text_backspace_word setting; projects may override its bindings.
+
+<a id="member-a7dcb5f41da0"></a>
+### `InputUITextCaretDown`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretDown { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_text_caret_down.
+
+#### Value
+
+The permanent typed input/ui_text_caret_down setting; projects may override its bindings.
+
+<a id="member-9fb4dbd129c8"></a>
+### `InputUITextCaretLeft`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretLeft { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_text_caret_left.
+
+#### Value
+
+The permanent typed input/ui_text_caret_left setting; projects may override its bindings.
+
+<a id="member-e72bb02e5b85"></a>
+### `InputUITextCaretLineEnd`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretLineEnd { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_text_caret_line_end.
+
+#### Value
+
+The permanent typed input/ui_text_caret_line_end setting; projects may override its bindings.
+
+<a id="member-786518aa6f4c"></a>
+### `InputUITextCaretLineStart`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretLineStart { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_text_caret_line_start.
+
+#### Value
+
+The permanent typed input/ui_text_caret_line_start setting; projects may override its bindings.
+
+<a id="member-f8d1bd4e6ffb"></a>
+### `InputUITextCaretPageDown`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretPageDown { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_text_caret_page_down.
+
+#### Value
+
+The permanent typed input/ui_text_caret_page_down setting; projects may override its bindings.
+
+<a id="member-8d1c861352b9"></a>
+### `InputUITextCaretPageUp`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretPageUp { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_text_caret_page_up.
+
+#### Value
+
+The permanent typed input/ui_text_caret_page_up setting; projects may override its bindings.
+
+<a id="member-cde65f704820"></a>
+### `InputUITextCaretRight`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretRight { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_text_caret_right.
+
+#### Value
+
+The permanent typed input/ui_text_caret_right setting; projects may override its bindings.
+
+<a id="member-9a8f991a183f"></a>
+### `InputUITextCaretUp`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretUp { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_text_caret_up.
+
+#### Value
+
+The permanent typed input/ui_text_caret_up setting; projects may override its bindings.
+
+<a id="member-dcf0db9f5b0d"></a>
+### `InputUITextCaretWordLeft`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretWordLeft { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_text_caret_word_left.
+
+#### Value
+
+The permanent typed input/ui_text_caret_word_left setting; projects may override its bindings.
+
+<a id="member-bd8b458383fc"></a>
+### `InputUITextCaretWordRight`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretWordRight { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_text_caret_word_right.
+
+#### Value
+
+The permanent typed input/ui_text_caret_word_right setting; projects may override its bindings.
+
+<a id="member-4583812d09be"></a>
+### `InputUITextDelete`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextDelete { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_text_delete.
+
+#### Value
+
+The permanent typed input/ui_text_delete setting; projects may override its bindings.
+
+<a id="member-40059db9a0aa"></a>
+### `InputUITextDeleteAllToRight`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextDeleteAllToRight { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_text_delete_all_to_right.
+
+#### Value
+
+The permanent typed input/ui_text_delete_all_to_right setting; projects may override its bindings.
+
+<a id="member-dd71f27789b7"></a>
+### `InputUITextDeleteWord`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextDeleteWord { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_text_delete_word.
+
+#### Value
+
+The permanent typed input/ui_text_delete_word setting; projects may override its bindings.
+
+<a id="member-473e6f7c7098"></a>
+### `InputUITextSelectAll`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextSelectAll { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_text_select_all.
+
+#### Value
+
+The permanent typed input/ui_text_select_all setting; projects may override its bindings.
+
+<a id="member-e145b8de1501"></a>
+### `InputUITextSubmit`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextSubmit { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_text_submit.
+
+#### Value
+
+The permanent typed input/ui_text_submit setting; projects may override its bindings.
+
+<a id="member-649092b6f02e"></a>
+### `InputUIUndo`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIUndo { get;  }
+```
+
+#### Summary
+
+Defines the default keyboard binding for ui_undo.
+
+#### Value
+
+The permanent typed input/ui_undo setting; projects may override its bindings.
+
 <a id="member-04dad96aa460"></a>
 ### `InputUIUp`
 
@@ -1335,23 +2119,6 @@ Defines up-arrow, D-pad up, and left-stick-up GUI navigation.
 #### Value
 
 The permanent typed `input/ui_up` setting.
-
-<a id="member-645d30820dd5"></a>
-### `Instance`
-
-Kind: `property`
-
-```csharp
-public static Electron2D.ProjectSettings Instance { get;  }
-```
-
-#### Summary
-
-Gets the process-wide project settings registry.
-
-#### Value
-
-The same non-disposable instance for the lifetime of the process.
 
 <a id="member-59982dcef107"></a>
 ### `LocaleFallback`
@@ -1406,7 +2173,7 @@ Defines the maximum fixed-step callbacks processed during one frame.
 Kind: `property`
 
 ```csharp
-public System.String OverrideFilePath { get;  }
+public static System.String OverrideFilePath { get;  }
 ```
 
 #### Summary
@@ -1534,7 +2301,7 @@ Defines the fixed-step callback frequency used by Electron2D.Engine.
 Kind: `property`
 
 ```csharp
-public System.String ProjectDataPath { get;  }
+public static System.String ProjectDataPath { get;  }
 ```
 
 #### Summary
@@ -1551,7 +2318,7 @@ Electron2D.ProjectSettings.ProjectDataDirectoryName inside Electron2D.ProjectSet
 Kind: `property`
 
 ```csharp
-public System.String ProjectFilePath { get;  }
+public static System.String ProjectFilePath { get;  }
 ```
 
 #### Summary
@@ -1568,7 +2335,7 @@ Electron2D.ProjectSettings.ProjectFileName inside Electron2D.ProjectSettings.Pro
 Kind: `property`
 
 ```csharp
-public System.String ProjectRoot { get;  }
+public static System.String ProjectRoot { get;  }
 ```
 
 #### Summary
@@ -1830,6 +2597,23 @@ Defines the initial canvas vertex snapping choice for newly constructed windows.
 
 False by default. Active feature overrides apply; existing windows keep their own property value.
 
+<a id="member-b84eee04c37b"></a>
+### `TCPConnectTimeoutSeconds`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Int32> TCPConnectTimeoutSeconds { get;  }
+```
+
+#### Summary
+
+Defines the connection timeout for new TCP stream attempts.
+
+#### Value
+
+Thirty nonnegative seconds initially; sampled on ConnectToHost.
+
 <a id="member-3e03bde5d5ab"></a>
 ### `TooltipDelaySeconds`
 
@@ -1864,6 +2648,23 @@ Defines the tooltip offset from the pointer in viewport pixels.
 
 A finite vector, (10,10) initially. Presentation flips it near viewport edges.
 
+<a id="member-b1d6b9ece998"></a>
+### `UDSConnectTimeoutSeconds`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Int32> UDSConnectTimeoutSeconds { get;  }
+```
+
+#### Summary
+
+Defines the connection timeout for new UDS stream attempts.
+
+#### Value
+
+Thirty nonnegative seconds initially; sampled on ConnectToHost.
+
 <a id="member-60d196ae6c48"></a>
 ### `UseNearestMipmapFilter`
 
@@ -1887,7 +2688,7 @@ False by default. Sampled when the GPU renderer opens.
 Kind: `property`
 
 ```csharp
-public System.String UserDataRoot { get;  }
+public static System.String UserDataRoot { get;  }
 ```
 
 #### Summary
@@ -1904,7 +2705,7 @@ The directory to which `user://` resolves. The directory may not exist yet.
 Kind: `property`
 
 ```csharp
-public System.UInt64 Version { get;  }
+public static System.UInt64 Version { get;  }
 ```
 
 #### Summary

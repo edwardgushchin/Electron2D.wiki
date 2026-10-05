@@ -31,12 +31,12 @@ Delegate execution is synchronous on the caller's thread. The descriptor is immu
 
 | Member | Kind | Summary |
 | --- | --- | --- |
-| [`public PropertyDescriptor'2(System.String name, Func<TOwner, TValue> getter, Action<TOwner, TValue> setter = null, Func<TOwner, TValue> revertValue = null, Func<TOwner, TValue, System.Boolean> validator = null, System.Boolean stored = false)`](#member-d0dc8f95a532) | constructor |  |
+| [`public PropertyDescriptor(System.String name, Func<TOwner, TValue> getter, Action<TOwner, TValue> setter = null, Func<TOwner, TValue> revertValue = null, Func<TOwner, TValue, System.Boolean> validator = null, System.Boolean stored = false)`](#member-d0dc8f95a532) | constructor | Initializes a strongly typed tooling property descriptor. |
 | [`public override System.Boolean CanRevert(Electron2D.ElectronObject owner)`](#member-b75d60ebd47d) | method |  |
-| [`public TValue GetValue(TOwner owner)`](#member-68f249ac27c5) | method |  |
+| [`public TValue GetValue(TOwner owner)`](#member-68f249ac27c5) | method | Reads the property's current value from a compatible live owner. |
 | [`public override System.Void Revert(Electron2D.ElectronObject owner)`](#member-1d0a8169ef2a) | method |  |
-| [`public System.Void SetValue(TOwner owner, TValue value)`](#member-40b33cfacd58) | method |  |
-| [`public System.Boolean TryGetRevertValue(TOwner owner, out TValue value)`](#member-1750d57da43e) | method |  |
+| [`public System.Void SetValue(TOwner owner, TValue value)`](#member-40b33cfacd58) | method | Validates and writes a property value to a compatible live owner. |
+| [`public System.Boolean TryGetRevertValue(TOwner owner, out TValue value)`](#member-1750d57da43e) | method | Attempts to compute the property's current revert value. |
 
 ## Member Details
 
@@ -46,8 +46,26 @@ Delegate execution is synchronous on the caller's thread. The descriptor is immu
 Kind: `constructor`
 
 ```csharp
-public PropertyDescriptor`2(System.String name, Func<TOwner, TValue> getter, Action<TOwner, TValue> setter = null, Func<TOwner, TValue> revertValue = null, Func<TOwner, TValue, System.Boolean> validator = null, System.Boolean stored = false)
+public PropertyDescriptor(System.String name, Func<TOwner, TValue> getter, Action<TOwner, TValue> setter = null, Func<TOwner, TValue> revertValue = null, Func<TOwner, TValue, System.Boolean> validator = null, System.Boolean stored = false)
 ```
+
+#### Summary
+
+Initializes a strongly typed tooling property descriptor.
+
+#### Parameters
+
+- `name`: The nonblank property name.
+- `getter`: The required value reader.
+- `setter`: An optional value writer. Omit it to create a read-only descriptor.
+- `revertValue`: An optional factory for the current revert value.
+- `validator`: An optional predicate evaluated before each write.
+- `stored`: Whether packed scenes should capture this property from node owners.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: name is blank, or revertValue is supplied without a setter, or stored is true without a setter.
+- `T:System.ArgumentNullException`: name or getter is null.
 
 <a id="member-b75d60ebd47d"></a>
 ### `CanRevert(Electron2D.ElectronObject)`
@@ -67,6 +85,24 @@ Kind: `method`
 public TValue GetValue(TOwner owner)
 ```
 
+#### Summary
+
+Reads the property's current value from a compatible live owner.
+
+#### Returns
+
+The current property value.
+
+#### Parameters
+
+- `owner`: The owner passed to the configured getter.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: owner is null.
+- `T:System.ObjectDisposedException`: Disposal of owner has started.
+- `T:System.Exception`: The configured getter throws.
+
 <a id="member-1d0a8169ef2a"></a>
 ### `Revert(Electron2D.ElectronObject)`
 
@@ -85,6 +121,23 @@ Kind: `method`
 public System.Void SetValue(TOwner owner, TValue value)
 ```
 
+#### Summary
+
+Validates and writes a property value to a compatible live owner.
+
+#### Parameters
+
+- `owner`: The owner passed to the configured validator and setter.
+- `value`: The value to validate and write.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: owner is null.
+- `T:System.ArgumentOutOfRangeException`: The configured validator rejects value.
+- `T:System.InvalidOperationException`: The descriptor is read-only.
+- `T:System.ObjectDisposedException`: Disposal of owner has started.
+- `T:System.Exception`: The configured validator or setter throws.
+
 <a id="member-1750d57da43e"></a>
 ### `TryGetRevertValue(TOwner, ref TValue)`
 
@@ -93,3 +146,22 @@ Kind: `method`
 ```csharp
 public System.Boolean TryGetRevertValue(TOwner owner, out TValue value)
 ```
+
+#### Summary
+
+Attempts to compute the property's current revert value.
+
+#### Returns
+
+true when a revert-value factory exists; otherwise false.
+
+#### Parameters
+
+- `owner`: The owner passed to the configured revert-value factory.
+- `value`: Receives the revert value, or default when no factory exists.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: owner is null.
+- `T:System.ObjectDisposedException`: Disposal of owner has started.
+- `T:System.Exception`: The configured revert-value factory throws.

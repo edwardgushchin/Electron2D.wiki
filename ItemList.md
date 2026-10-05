@@ -48,7 +48,7 @@ The two owned bars are internal scene children. Item metadata uses typed generic
 | [`public System.Void DeselectAll()`](#member-5f4550291495) | method | Clears every selected item and the current navigation index. |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-356b6d45beea) | method |  |
 | [`public System.Void EnsureCurrentIsVisible()`](#member-08d55e52bad4) | method | Queues a scroll adjustment that reveals the current item on the next layout/draw pass. |
-| [`public System.Int32 FindMetadata<T>(T value)`](#member-1907498ba4f8) | method |  |
+| [`public System.Int32 FindMetadata<T>(T value)`](#member-1907498ba4f8) | method | Finds the first item whose metadata has the requested type and equal value. |
 | [`public System.Void ForceUpdateListSize()`](#member-c6fa5cf1853e) | method | Synchronously refreshes item rectangles, measured minima and both scroll ranges. |
 | [`public Electron2D.HScrollBar GetHScrollBar()`](#member-b83aafeb51da) | method | Gets the owned horizontal bar. |
 | [`public System.Int32 GetItemAtPosition(Electron2D.Vector2 position, System.Boolean exact = false)`](#member-e413872aa2c8) | method | Finds the item containing a local point, or the nearest item when exact matching is disabled. |
@@ -59,7 +59,7 @@ The two owned bars are internal scene children. Item metadata uses typed generic
 | [`public Electron2D.Color GetItemIconModulate(System.Int32 index)`](#member-08ec63a840de) | method | Gets the color multiplied into one item's icon. |
 | [`public Electron2D.Rect2 GetItemIconRegion(System.Int32 index)`](#member-8620bed64f87) | method | Gets an item's source icon rectangle. |
 | [`public System.String GetItemLanguage(System.Int32 index)`](#member-c1b245f62b51) | method | Gets one item's language tag used for shaping. |
-| [`public T GetItemMetadata<T>(System.Int32 index)`](#member-12e2475fe447) | method |  |
+| [`public T GetItemMetadata<T>(System.Int32 index)`](#member-12e2475fe447) | method | Reads an item's runtime-only metadata using its exact stored type. |
 | [`public Electron2D.Rect2 GetItemRect(System.Int32 index, System.Boolean expand = true)`](#member-72a64b4df30d) | method | Gets the layout rectangle for an item in control-local coordinates. |
 | [`public System.String GetItemText(System.Int32 index)`](#member-e700500279f5) | method | Gets an item's source text. |
 | [`public Electron2D.TextDirection GetItemTextDirection(System.Int32 index)`](#member-a4c63b170ffc) | method | Gets one item's text direction policy. |
@@ -90,14 +90,14 @@ The two owned bars are internal scene children. Item metadata uses typed generic
 | [`public System.Void SetItemIconRegion(System.Int32 index, Electron2D.Rect2 region)`](#member-e1b29fc8365a) | method | Changes the source icon rectangle. |
 | [`public System.Void SetItemIconTransposed(System.Int32 index, System.Boolean transposed)`](#member-576761c2dda4) | method | Changes whether an item's icon exchanges its axes while drawing. |
 | [`public System.Void SetItemLanguage(System.Int32 index, System.String language)`](#member-26ca625cd895) | method | Changes one item's shaping language tag. |
-| [`public System.Void SetItemMetadata<T>(System.Int32 index, T value)`](#member-66e8704447aa) | method |  |
+| [`public System.Void SetItemMetadata<T>(System.Int32 index, T value)`](#member-66e8704447aa) | method | Stores a runtime-only typed value for one item. |
 | [`public System.Void SetItemSelectable(System.Int32 index, System.Boolean selectable)`](#member-5094410e0b93) | method | Changes whether an item may be newly selected. |
 | [`public System.Void SetItemText(System.Int32 index, System.String text)`](#member-344a469511c6) | method | Changes an item's source text. |
 | [`public System.Void SetItemTextDirection(System.Int32 index, Electron2D.TextDirection direction)`](#member-7bb53c3b5ae2) | method | Changes one item's text direction and rebuilds its shaped text. |
 | [`public System.Void SetItemTooltip(System.Int32 index, System.String tooltip)`](#member-0100494e6d20) | method | Changes one item's explicit tooltip text. |
 | [`public System.Void SetItemTooltipEnabled(System.Int32 index, System.Boolean enabled)`](#member-07d0181b0e08) | method | Changes whether one item may show a tooltip. |
 | [`public System.Void SortItemsByText()`](#member-49696a8aa16e) | method | Sorts items by source text using ordinal string order, carrying their state with them. |
-| [`public System.Boolean TryGetItemMetadata<T>(System.Int32 index, out T value)`](#member-2a8d8c6196e2) | method |  |
+| [`public System.Boolean TryGetItemMetadata<T>(System.Int32 index, out T value)`](#member-2a8d8c6196e2) | method | Tries to read an item's runtime-only metadata using its exact stored type. |
 | [`public System.Boolean AllowRMBSelect { get; set; }`](#member-67d3e235828f) | property | Gets or sets whether right-click can select an item. |
 | [`public System.Boolean AllowReselect { get; set; }`](#member-20fccb7e5c0e) | property | Gets or sets whether clicking an already selected item repeats selection notification. |
 | [`public System.Boolean AllowSearch { get; set; }`](#member-98762226e1d7) | property | Gets or sets whether typed Unicode keys incrementally find items by text prefix. |
@@ -348,6 +348,18 @@ Kind: `method`
 public System.Int32 FindMetadata<T>(T value)
 ```
 
+#### Summary
+
+Finds the first item whose metadata has the requested type and equal value.
+
+#### Returns
+
+The first matching index, or minus one.
+
+#### Parameters
+
+- `value`: The value compared using EqualityComparer<T>.Default.
+
 <a id="member-c6fa5cf1853e"></a>
 ### `ForceUpdateListSize()`
 
@@ -559,6 +571,22 @@ Kind: `method`
 ```csharp
 public T GetItemMetadata<T>(System.Int32 index)
 ```
+
+#### Summary
+
+Reads an item's runtime-only metadata using its exact stored type.
+
+#### Returns
+
+The stored value, including null when that is the stored value.
+
+#### Parameters
+
+- `index`: A valid zero-based item index.
+
+#### Exceptions
+
+- `T:System.Collections.Generic.KeyNotFoundException`: No metadata of the requested type is present.
 
 <a id="member-72a64b4df30d"></a>
 ### `GetItemRect(System.Int32, System.Boolean)`
@@ -1091,6 +1119,15 @@ Kind: `method`
 public System.Void SetItemMetadata<T>(System.Int32 index, T value)
 ```
 
+#### Summary
+
+Stores a runtime-only typed value for one item.
+
+#### Parameters
+
+- `index`: An index; negative values count from the end.
+- `value`: The borrowed value; reference values are not copied or disposed.
+
 <a id="member-5094410e0b93"></a>
 ### `SetItemSelectable(System.Int32, System.Boolean)`
 
@@ -1202,6 +1239,19 @@ Kind: `method`
 ```csharp
 public System.Boolean TryGetItemMetadata<T>(System.Int32 index, out T value)
 ```
+
+#### Summary
+
+Tries to read an item's runtime-only metadata using its exact stored type.
+
+#### Returns
+
+True when the requested type was stored, even if its value is null.
+
+#### Parameters
+
+- `index`: A valid zero-based item index.
+- `value`: The stored value on success, otherwise the default of T.
 
 <a id="member-67d3e235828f"></a>
 ### `AllowRMBSelect`

@@ -42,7 +42,7 @@ Weighted expansion is constrained by child min/max bounds; residual space follow
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-fe56797b3d47) | method |  |
 | [`protected override Electron2D.Vector2 OnGetMinimumSize()`](#member-b9d8aae3d8eb) | method |  |
 | [`protected override System.Void OnNotification(System.Int32 what)`](#member-df662e1d0eb2) | method |  |
-| [`public Electron2D.BoxContainer.AlignmentMode Alignment { get; set; }`](#member-66b6662dcc0c) | property | Gets or sets the group's leading/center/trailing alignment. |
+| [`public Electron2D.AlignmentMode Alignment { get; set; }`](#member-66b6662dcc0c) | property | Gets or sets the group's leading/center/trailing alignment. |
 | [`public System.Int32 Separation { get; set; }`](#member-4bb9a547dd2f) | property | Gets or sets the local signed pixel separation between child allocations. |
 | [`public System.Boolean Vertical { get; set; }`](#member-ad305764576f) | property | Gets or sets the primary layout orientation. |
 
@@ -165,7 +165,7 @@ protected override System.Void OnNotification(System.Int32 what)
 Kind: `property`
 
 ```csharp
-public Electron2D.BoxContainer.AlignmentMode Alignment { get; set; }
+public Electron2D.AlignmentMode Alignment { get; set; }
 ```
 
 #### Summary

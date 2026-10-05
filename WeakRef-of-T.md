@@ -31,7 +31,7 @@ The wrapper does not keep its target alive or own its disposal. A disposed targe
 
 | Member | Kind | Summary |
 | --- | --- | --- |
-| [`public WeakRef'1(T target)`](#member-a2596e4b34ad) | constructor |  |
+| [`public WeakRef(T target)`](#member-a2596e4b34ad) | constructor | Creates a weak reference to a live object, or an empty reference for null or a disposed object. |
 | [`public T GetRef()`](#member-51dad99b1f3c) | method | Gets the live target when it still exists and has not begun disposal. |
 
 ## Member Details
@@ -42,8 +42,16 @@ The wrapper does not keep its target alive or own its disposal. A disposed targe
 Kind: `constructor`
 
 ```csharp
-public WeakRef`1(T target)
+public WeakRef(T target)
 ```
+
+#### Summary
+
+Creates a weak reference to a live object, or an empty reference for null or a disposed object.
+
+#### Parameters
+
+- `target`: The object to observe without extending its lifetime.
 
 <a id="member-51dad99b1f3c"></a>
 ### `GetRef()`

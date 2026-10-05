@@ -13,7 +13,7 @@
 
 ## Overview
 
-Provides the root window's client rectangle and scene input boundary.
+Provides a window or offscreen canvas rectangle and scene input boundary.
 
 ## Syntax
 
@@ -23,7 +23,7 @@ public abstract class Electron2D.Viewport
 
 ### Remarks
 
-Only a root Electron2D.Window is currently supported. Offscreen render targets, content scaling, and embedded viewports are not implemented. Canvas transforms, sampling and pixel-snapping policies apply to the root renderer. Window input is localized through the inverse final transform.
+A root Electron2D.Window owns native presentation; Electron2D.SubViewport supplies independent canvas targets and optional logical stretch. Canvas transforms, sampling and pixel-snapping policies apply to each target. Window input is localized through the inverse final transform.
 
 **Inherits:** [Node](Node)
 
@@ -33,39 +33,50 @@ Only a root Electron2D.Window is currently supported. Offscreen render targets, 
 
 | Member | Kind | Summary |
 | --- | --- | --- |
-| [`public event System.Action<Electron2D.Control> GUIFocusChanged`](#member-8bd68fb9ebe4) | event | Occurs when this root viewport gives keyboard focus to a control. |
+| [`public event System.Action<Electron2D.Control> GUIFocusChanged`](#member-8bd68fb9ebe4) | event | Occurs when this viewport gives keyboard focus to a control. |
 | [`public event System.Action SizeChanged`](#member-603163e8ed10) | event | Occurs after the client size changes, before subsequent frame callbacks. |
-| [`public System.Void CancelGUIDrag()`](#member-c262a30d0a1b) | method | Cancels this root viewport's active drag, destroying its preview. |
+| [`public System.Void CancelGUIDrag()`](#member-c262a30d0a1b) | method | Cancels this connected viewport section's active drag, destroying its preview. |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-4308ea230379) | method |  |
+| [`public Electron2D.Control GUIGetHoveredControl()`](#member-ff418be6d4c0) | method | Returns this viewport's currently hovered control. |
+| [`public Electron2D.AudioListener GetAudioListener2D()`](#member-e897f11b1884) | method | Returns the active explicit two-dimensional listener, if any. |
 | [`public Electron2D.Camera GetCamera()`](#member-6a50262d3eaa) | method | Returns the active camera for this viewport's default canvas. |
 | [`public System.Boolean GetCanvasCullMaskBit(System.Int32 layer)`](#member-eed37875e2e2) | method | Returns whether a zero-based canvas cull-mask bit is enabled. |
 | [`public Electron2D.Transform GetFinalTransform()`](#member-0d971d727518) | method | Returns the transform from viewport coordinates to the containing client area. |
 | [`public Electron2D.DragPayload GetGUIDragData()`](#member-7ca7d8af5168) | method | Gets the active borrowed drag payload, or null. |
 | [`public System.String GetGUIDragDescription()`](#member-a6ae52b18d6f) | method | Gets a description of the active drag for a host accessibility layer. |
-| [`public Electron2D.Control GetGUIFocusOwner()`](#member-1c4eb777b697) | method | Returns the control with keyboard focus in this root viewport, or null. |
+| [`public Electron2D.Control GetGUIFocusOwner()`](#member-1c4eb777b697) | method | Returns the control with keyboard focus in this viewport, or null. |
 | [`public Electron2D.Vector2 GetMousePosition()`](#member-9fc9944903fc) | method | Returns the current pointer position in viewport coordinates. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-117612d9c27b) | method |  |
 | [`public Electron2D.Transform GetScreenTransform()`](#member-0b561d0d86c3) | method | Returns the transform from viewport coordinates to its containing window. |
+| [`public Electron2D.ViewportTexture GetTexture()`](#member-c2c7c0066a04) | method | Returns this viewport's live scene-local texture view. |
+| [`public Electron2D.RID GetViewportRID()`](#member-f48ca651b666) | method | Returns this viewport's stable borrowed logical rendering identity. |
 | [`public abstract Electron2D.Rect2 GetVisibleRect()`](#member-fe5f14fd89e4) | method | Returns the client rectangle in viewport coordinates. |
 | [`public System.Boolean IsGUIDragSuccessful()`](#member-8d05221d5af7) | method | Reports whether the most recent GUI drag completed on an accepting target. |
-| [`public System.Boolean IsGUIDragging()`](#member-e380083d7d64) | method | Reports whether this root viewport is preparing or carrying a GUI drag. |
+| [`public System.Boolean IsGUIDragging()`](#member-e380083d7d64) | method | Reports whether this connected viewport section is preparing or carrying a GUI drag. |
 | [`public System.Boolean IsInputHandled()`](#member-927bb5224f51) | method | Reports whether the current scene input event has been handled. |
+| [`public System.Void NotifyMouseEntered()`](#member-1c90a117f24f) | method | Notifies this viewport that its pointer entered the displayed area. |
+| [`public System.Void NotifyMouseExited()`](#member-b5fad30a8f78) | method | Notifies this viewport that its pointer left, clearing embedded hover and tooltips. |
 | [`protected override System.Void OnNotification(System.Int32 what)`](#member-fe518ad1d106) | method |  |
 | [`public System.Void PushInput(Electron2D.InputEvent inputEvent, System.Boolean inLocalCoordinates = false)`](#member-e4c6daafb189) | method | Delivers a borrowed input event directly to this viewport's scene. |
-| [`public System.Void ReleaseGUIFocus()`](#member-af077f7fc3a0) | method | Releases keyboard focus from this root viewport's control, if any. |
+| [`public System.Void ReleaseGUIFocus()`](#member-af077f7fc3a0) | method | Releases keyboard focus from this viewport's control, if any. |
 | [`public System.Void SetCanvasCullMaskBit(System.Int32 layer, System.Boolean enable)`](#member-ca3808cbd78f) | method | Changes one canvas cull-mask bit without changing the other bits. |
 | [`public System.Void SetGUIDragDescription(System.String description)`](#member-4050a87617f2) | method | Sets an active drag's host-facing description. |
 | [`public System.Void SetInputAsHandled()`](#member-811ecdeeb859) | method | Marks the scene input event currently being dispatched as handled. |
+| [`protected override System.Void ValidateDisposal()`](#member-a10f3b2ea84c) | method |  |
 | [`public System.Void WarpMouse(Electron2D.Vector2 position)`](#member-41b412ddec02) | method | Requests a pointer move to a position in viewport coordinates. |
 | [`public Electron2D.Viewport.AnisotropicFiltering AnisotropicFilteringLevel { get; set; }`](#member-74df7b059aef) | property | Gets or sets the anisotropy limit used by anisotropic canvas filters. |
+| [`public System.Boolean AudioListenerEnable2D { get; set; }`](#member-c4bc52b419d5) | property | Gets or sets whether this viewport participates in two-dimensional audio listening. |
 | [`public System.UInt32 CanvasCullMask { get; set; }`](#member-6610d35fc837) | property | Gets or sets the 32-bit mask selecting canvas items for this viewport's rendering. |
 | [`public Electron2D.Viewport.DefaultCanvasItemTextureFilter CanvasItemDefaultTextureFilter { get; set; }`](#member-8561a3e2a307) | property | Gets or sets filtering used when no canvas ancestor selects an explicit filter. |
 | [`public Electron2D.Viewport.DefaultCanvasItemTextureRepeat CanvasItemDefaultTextureRepeat { get; set; }`](#member-459ffa14a499) | property | Gets or sets addressing used when no canvas ancestor selects explicit repeat behavior. |
 | [`public Electron2D.Transform CanvasTransform { get; set; }`](#member-d2c3179709f1) | property | Gets or sets the transform from the default canvas to viewport coordinates. |
+| [`public System.Boolean GUIDisableInput { get; set; }`](#member-c337292ff1b5) | property | Gets or sets whether this viewport ignores input dispatch. |
 | [`public System.Int32 GUIDragThreshold { get; set; }`](#member-5f0212742915) | property | Gets or sets the pointer travel required before an automatic GUI drag is attempted. |
 | [`public Electron2D.Transform GlobalCanvasTransform { get; set; }`](#member-27a81bc906a3) | property | Gets or sets the outer transform from viewport coordinates to the window's client coordinates. |
+| [`public System.Boolean HandleInputLocally { get; set; }`](#member-60fb342693f1) | property | Gets or sets whether handled input belongs to this viewport instead of its containing window or topmost viewport. |
 | [`public System.Boolean SnapTransformsToPixel { get; set; }`](#member-53abff467f08) | property | Gets or sets whether canvas transform translations round to whole pixels during rendering. |
 | [`public System.Boolean SnapVerticesToPixel { get; set; }`](#member-4573250bc33b) | property | Gets or sets whether final canvas primitive vertices round to framebuffer pixels. |
+| [`public System.Boolean TransparentBG { get; set; }`](#member-7c84db03f95f) | property | Gets or sets whether this viewport clears to transparent black instead of opaque clear color. |
 
 ## Member Details
 
@@ -80,7 +91,7 @@ public event System.Action<Electron2D.Control> GUIFocusChanged
 
 #### Summary
 
-Occurs when this root viewport gives keyboard focus to a control.
+Occurs when this viewport gives keyboard focus to a control.
 
 #### Remarks
 
@@ -114,7 +125,7 @@ public System.Void CancelGUIDrag()
 
 #### Summary
 
-Cancels this root viewport's active drag, destroying its preview.
+Cancels this connected viewport section's active drag, destroying its preview.
 
 <a id="member-4308ea230379"></a>
 ### `Dispose(System.Boolean)`
@@ -124,6 +135,50 @@ Kind: `method`
 ```csharp
 protected override System.Void Dispose(System.Boolean disposing)
 ```
+
+<a id="member-ff418be6d4c0"></a>
+### `GUIGetHoveredControl()`
+
+Kind: `method`
+
+```csharp
+public Electron2D.Control GUIGetHoveredControl()
+```
+
+#### Summary
+
+Returns this viewport's currently hovered control.
+
+#### Returns
+
+A borrowed control, or null when detached or outside its canvas.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The attached scene is queried off-owner.
+- `T:System.ObjectDisposedException`: This viewport is disposed.
+
+<a id="member-e897f11b1884"></a>
+### `GetAudioListener2D()`
+
+Kind: `method`
+
+```csharp
+public Electron2D.AudioListener GetAudioListener2D()
+```
+
+#### Summary
+
+Returns the active explicit two-dimensional listener, if any.
+
+#### Returns
+
+A borrowed listener, or null when the viewport uses its client center.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: An attached viewport is queried off its scene owner thread.
+- `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-6a50262d3eaa"></a>
 ### `GetCamera()`
@@ -197,7 +252,7 @@ Does not include CanvasTransform, native desktop placement or framebuffer pixel 
 
 #### Returns
 
-GlobalCanvasTransform for the current root-window runtime, whose content stretch is identity.
+StretchTransform followed by GlobalCanvasTransform; native root content stretch is identity.
 
 #### Exceptions
 
@@ -236,7 +291,7 @@ Gets a description of the active drag for a host accessibility layer.
 
 #### Returns
 
-The explicit description, or a localized generic drag label when empty.
+The connected section root's description, or a localized generic drag label when empty.
 
 <a id="member-1c4eb777b697"></a>
 ### `GetGUIFocusOwner()`
@@ -249,7 +304,7 @@ public Electron2D.Control GetGUIFocusOwner()
 
 #### Summary
 
-Returns the control with keyboard focus in this root viewport, or null.
+Returns the control with keyboard focus in this viewport, or null.
 
 #### Returns
 
@@ -275,7 +330,7 @@ Returns the current pointer position in viewport coordinates.
 
 #### Remarks
 
-Requires a native root Window. Does not alter input polling or use the last event supplied to PushInput. Fractional client coordinates are retained. CanvasTransform is not removed by this query.
+Requires a containing native Window. Does not alter input polling or use the last event supplied to PushInput. Fractional client coordinates are retained. CanvasTransform is not removed by this query.
 
 #### Returns
 
@@ -283,7 +338,7 @@ The native client pointer transformed by the inverse final transform; zero when 
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: No native root window is active, or the caller is not its owner.
+- `T:System.InvalidOperationException`: No containing native window is active, or the caller is not its owner.
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-117612d9c27b"></a>
@@ -310,16 +365,68 @@ Returns the transform from viewport coordinates to its containing window.
 
 #### Remarks
 
-The native root's desktop position is not part of this query. Embedded and offscreen viewports are not supported.
+The native root's desktop position is not part of this query. A standalone offscreen viewport returns its final transform without a native desktop position; embedded transforms include container placement and StretchShrink.
 
 #### Returns
 
-GetFinalTransform for the supported native root window.
+GetFinalTransform for a root/standalone viewport, or the complete embedded container chain to the containing client area.
 
 #### Exceptions
 
 - `T:System.InvalidOperationException`: An attached viewport is queried off-owner.
 - `T:System.ObjectDisposedException`: The viewport is disposed.
+
+<a id="member-c2c7c0066a04"></a>
+### `GetTexture()`
+
+Kind: `method`
+
+```csharp
+public Electron2D.ViewportTexture GetTexture()
+```
+
+#### Summary
+
+Returns this viewport's live scene-local texture view.
+
+#### Remarks
+
+The view remains independent of native target allocation. Ordinary drawing samples native images; GetImage explicitly synchronizes and copies completed pixels. Target loss makes the view unresolved.
+
+#### Returns
+
+A borrowed resource retaining stable RID identity while the target image changes.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The viewport is disposed.
+- `T:System.InvalidOperationException`: The attached scene is queried off-owner.
+
+<a id="member-f48ca651b666"></a>
+### `GetViewportRID()`
+
+Kind: `method`
+
+```csharp
+public Electron2D.RID GetViewportRID()
+```
+
+#### Summary
+
+Returns this viewport's stable borrowed logical rendering identity.
+
+#### Remarks
+
+RenderingServer.ViewportGetTexture resolves its live texture. Node disposal releases the identity; caller-side server FreeRID does not own the viewport.
+
+#### Returns
+
+An identity independent of native target resize/recreation.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The viewport is disposed.
+- `T:System.InvalidOperationException`: The attached scene is queried off-owner.
 
 <a id="member-fe5f14fd89e4"></a>
 ### `GetVisibleRect()`
@@ -370,7 +477,7 @@ public System.Boolean IsGUIDragging()
 
 #### Summary
 
-Reports whether this root viewport is preparing or carrying a GUI drag.
+Reports whether this connected viewport section is preparing or carrying a GUI drag.
 
 #### Returns
 
@@ -397,6 +504,46 @@ The active event's handled state; the state resets for each event.
 
 - `T:System.InvalidOperationException`: The viewport is detached, no input is being dispatched, or the caller is not the owner.
 - `T:System.ObjectDisposedException`: The viewport or scene tree is disposed.
+
+<a id="member-1c90a117f24f"></a>
+### `NotifyMouseEntered()`
+
+Kind: `method`
+
+```csharp
+public System.Void NotifyMouseEntered()
+```
+
+#### Summary
+
+Notifies this viewport that its pointer entered the displayed area.
+
+#### Remarks
+
+Equal entry notifications are silent. The notification records entry even while detached; embedded containers also refresh hover at transformed positions.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The scene is accessed off-owner.
+- `T:System.ObjectDisposedException`: This viewport is disposed.
+
+<a id="member-b5fad30a8f78"></a>
+### `NotifyMouseExited()`
+
+Kind: `method`
+
+```csharp
+public System.Void NotifyMouseExited()
+```
+
+#### Summary
+
+Notifies this viewport that its pointer left, clearing embedded hover and tooltips.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The scene is accessed off-owner.
+- `T:System.ObjectDisposedException`: This viewport is disposed.
 
 <a id="member-fe518ad1d106"></a>
 ### `OnNotification(System.Int32)`
@@ -452,7 +599,7 @@ public System.Void ReleaseGUIFocus()
 
 #### Summary
 
-Releases keyboard focus from this root viewport's control, if any.
+Releases keyboard focus from this viewport's control, if any.
 
 #### Exceptions
 
@@ -502,7 +649,7 @@ Sets an active drag's host-facing description.
 
 #### Parameters
 
-- `description`: The nonnull description to retain until drag completion.
+- `description`: The nonnull description stored on this viewport; connected getters read the section root.
 
 <a id="member-811ecdeeb859"></a>
 ### `SetInputAsHandled()`
@@ -525,6 +672,15 @@ Stops later scene input callbacks without changing the global polling state.
 
 - `T:System.InvalidOperationException`: The viewport is detached, no input is being dispatched, or the caller is not the owner.
 - `T:System.ObjectDisposedException`: The viewport or scene tree is disposed.
+
+<a id="member-a10f3b2ea84c"></a>
+### `ValidateDisposal()`
+
+Kind: `method`
+
+```csharp
+protected override System.Void ValidateDisposal()
+```
 
 <a id="member-41b412ddec02"></a>
 ### `WarpMouse(Electron2D.Vector2)`
@@ -551,7 +707,7 @@ The final transform is applied; CanvasTransform is not. The native request trunc
 
 - `T:System.ArgumentException`: The input or transformed position is nonfinite or outside native integer coordinates.
 - `T:System.NotSupportedException`: The active backend does not support pointer warping.
-- `T:System.InvalidOperationException`: No native root window is active, or the caller is not its owner.
+- `T:System.InvalidOperationException`: No containing native window is active, or the caller is not its owner.
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-74df7b059aef"></a>
@@ -579,6 +735,28 @@ Initialized from ProjectSettings.AnisotropicFilteringLevel (four samples by defa
 
 - `T:System.ArgumentOutOfRangeException`: The enum value is invalid or Max.
 - `T:System.InvalidOperationException`: An attached viewport is mutated off-owner or during capture.
+- `T:System.ObjectDisposedException`: The viewport is disposed.
+
+<a id="member-c4bc52b419d5"></a>
+### `AudioListenerEnable2D`
+
+Kind: `property`
+
+```csharp
+public System.Boolean AudioListenerEnable2D { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether this viewport participates in two-dimensional audio listening.
+
+#### Value
+
+False on a detached viewport; SceneTree enables its root viewport on entry.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: An attached viewport is accessed off-owner or mutated during scene capture.
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-6610d35fc837"></a>
@@ -688,6 +866,28 @@ Identity initially. Finite singular transforms are allowed for rendering.
 - `T:System.InvalidOperationException`: An attached viewport is accessed off-owner, or changed during capture.
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
+<a id="member-c337292ff1b5"></a>
+### `GUIDisableInput`
+
+Kind: `property`
+
+```csharp
+public System.Boolean GUIDisableInput { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether this viewport ignores input dispatch.
+
+#### Value
+
+False initially. Disabling clears hover and mouse capture; focus remains stored.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Mutation is off-owner or capture-owned.
+- `T:System.ObjectDisposedException`: This viewport is disposed.
+
 <a id="member-5f0212742915"></a>
 ### `GUIDragThreshold`
 
@@ -735,6 +935,28 @@ Identity initially. Finite singular transforms are allowed.
 - `T:System.ArgumentException`: The transform is nonfinite.
 - `T:System.InvalidOperationException`: An attached viewport is accessed off-owner, or changed during capture.
 - `T:System.ObjectDisposedException`: The viewport is disposed.
+
+<a id="member-60fb342693f1"></a>
+### `HandleInputLocally`
+
+Kind: `property`
+
+```csharp
+public System.Boolean HandleInputLocally { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether handled input belongs to this viewport instead of its containing window or topmost viewport.
+
+#### Value
+
+True initially. SubViewportContainer sets false on direct children.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Mutation is off-owner or capture-owned.
+- `T:System.ObjectDisposedException`: This viewport is disposed.
 
 <a id="member-53abff467f08"></a>
 ### `SnapTransformsToPixel`
@@ -787,3 +1009,29 @@ False by default; a newly constructed Window reads the corresponding project set
 
 - `T:System.InvalidOperationException`: An attached viewport is mutated off-owner or during capture.
 - `T:System.ObjectDisposedException`: The viewport is disposed.
+
+<a id="member-7c84db03f95f"></a>
+### `TransparentBG`
+
+Kind: `property`
+
+```csharp
+public System.Boolean TransparentBG { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether this viewport clears to transparent black instead of opaque clear color.
+
+#### Remarks
+
+Never clear retains prior pixels; changing this policy alone does not erase them.
+
+#### Value
+
+False initially.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The viewport is disposed.
+- `T:System.InvalidOperationException`: Mutation occurs off-owner or during native submission.

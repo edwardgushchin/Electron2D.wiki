@@ -43,6 +43,7 @@ The creating thread becomes the owner thread for scene mutation, frame execution
 | [`public event System.Action<Electron2D.SceneTree> SceneChanged`](#member-d98b9b1716df) | event | Occurs after a pending scene has entered the tree successfully. |
 | [`public event System.Action<Electron2D.SceneTree> TreeChanged`](#member-f3bcaf597a17) | event | Occurs after the active hierarchy is structurally changed or an active node is renamed. |
 | [`public System.Void CallGroup(System.String group, System.Action<Electron2D.Node> action, Electron2D.GroupCallFlags flags = Default)`](#member-af5559a03e18) | method | Invokes a typed action for each current node in a group. |
+| [`public System.Void ChangeSceneToFile(System.String path)`](#member-b73111695a75) | method | Loads a typed file scene and replaces the current scene at its ordinary deferred safe point. |
 | [`public System.Void ChangeSceneToNode(Electron2D.Node node)`](#member-6d3cb34cdf18) | method | Replaces the current scene with a detached node at the next deferred safe point. |
 | [`public System.Void ChangeSceneToPacked(Electron2D.PackedScene packedScene)`](#member-dd32c7557169) | method | Instantiates a packed scene and schedules it to replace the current scene. |
 | [`public Electron2D.SceneTreeTimer CreateTimer(System.Double timeSeconds, System.Boolean processAlways = true, System.Boolean processInPhysics = false, System.Boolean ignoreTimeScale = false)`](#member-dcb7e3301e32) | method | Creates a one-shot timer owned and processed by this tree. |
@@ -50,6 +51,7 @@ The creating thread becomes the owner thread for scene mutation, frame execution
 | [`public System.Void Defer(System.Action action)`](#member-b4ee766c9330) | method | Thread-safely queues an action for a future deferred flush while the tree remains live. |
 | [`public System.Void FlushDeferred()`](#member-5a5794cd1aad) | method | Executes one captured deferred-action batch followed by one captured deletion batch. |
 | [`public Electron2D.Node GetFirstNodeInGroup(System.String group)`](#member-29a2ab55350e) | method | Returns the first current node in a group using depth-first pre-order. |
+| [`public Electron2D.MultiplayerAPI GetMultiplayer(System.String forPath = "")`](#member-82c74a431a2e) | method | Gets a branch-specific override or the tree's default multiplayer interface. |
 | [`public System.Int32 GetNodeCountInGroup(System.String group)`](#member-08183b084bc5) | method | Gets the number of current nodes in a group. |
 | [`public System.Collections.Generic.IReadOnlyList<Electron2D.Node> GetNodesInGroup(System.String group)`](#member-10c0a58b34e9) | method | Returns every current node in a group in depth-first pre-order. |
 | [`public System.Collections.Generic.IReadOnlyList<Electron2D.Tween> GetProcessedTweens()`](#member-a60638bc6ffb) | method | Returns the tweens currently registered for processing. |
@@ -65,9 +67,11 @@ The creating thread becomes the owner thread for scene mutation, frame execution
 | [`public System.Void ProcessFrame(System.Double delta)`](#member-b6bcfca0dfbf) | method | Runs one host-driven process frame, process timers, process tweens, and one deferred safe point. |
 | [`public System.Void QueueDelete(Electron2D.ElectronObject instance)`](#member-38f60528d62f) | method | Thread-safely queues an engine object for deterministic disposal at a future deletion phase. |
 | [`public System.Void Quit(System.Int32 exitCode = 0)`](#member-e3ca8868c6be) | method | Requests termination after the current callback or frame, with the supplied exit code. |
-| [`public System.Void SetDeferred<T>(Action<T> setter, T value)`](#member-7d07702ab08d) | method |  |
-| [`public System.Void SetGroup<T>(System.String group, Action<Electron2D.Node, T> setter, T value, Electron2D.GroupCallFlags flags = Default)`](#member-01a8eabd844a) | method |  |
+| [`public System.Void ReloadCurrentScene()`](#member-eba9d9f5c7b1) | method | Reloads the selected scene from its source file without reusing old file content. |
+| [`public System.Void SetDeferred<T>(Action<T> setter, T value)`](#member-7d07702ab08d) | method | Thread-safely queues a typed setter invocation for a future deferred flush. |
+| [`public System.Void SetGroup<T>(System.String group, Action<Electron2D.Node, T> setter, T value, Electron2D.GroupCallFlags flags = Default)`](#member-01a8eabd844a) | method | Applies a typed value through a setter for each current node in a group. |
 | [`public System.Void SetInputAsHandled()`](#member-c07d3fc96132) | method | Marks the input event currently being dispatched as handled. |
+| [`public System.Void SetMultiplayer(Electron2D.MultiplayerAPI multiplayer, System.String rootPath = "")`](#member-af3cf6cc6239) | method | Assigns a borrowed interface to the default or an existing absolute scene branch. |
 | [`public System.Void UnloadCurrentScene()`](#member-6f8829f49de5) | method | Immediately disposes the selected current scene, leaving other root children intact. |
 | [`protected override System.Void ValidateDisposal()`](#member-b72fb081487f) | method |  |
 | [`protected override System.Void ValidateFinalization()`](#member-1292f0fb5f30) | method |  |
@@ -75,6 +79,7 @@ The creating thread becomes the owner thread for scene mutation, frame execution
 | [`public Electron2D.Node CurrentScene { get; set; }`](#member-c71fafcfb616) | property | Gets or selects the active scene child of Electron2D.SceneTree.Root. |
 | [`public System.Boolean DebugPathsHint { get; set; }`](#member-21d79a55fb12) | property | Gets or sets whether paths draw their curves and tangent direction markers. |
 | [`public Electron2D.Node EditedSceneRoot { get; set; }`](#member-5b010ccb08cd) | property | Gets or selects the root of the scene whose configuration warnings are being inspected. |
+| [`public System.Boolean MultiplayerPoll { get; set; }`](#member-04597d844662) | property | Gets or sets automatic process-frame multiplayer polling. |
 | [`public System.Int32 NodeCount { get;  }`](#member-f5c97ef7e333) | property | Gets the number of nodes currently inside this tree. |
 | [`public System.Boolean Paused { get; set; }`](#member-2e8cdca9c8c2) | property | Gets or sets whether pause-aware processing and timers are paused. |
 | [`public System.Boolean PhysicsInterpolation { get; set; }`](#member-05b5e1cf264b) | property | Gets or sets whether the scene presents eligible canvas transforms between physics ticks. |
@@ -278,6 +283,27 @@ Immediate operations require the owner thread. Deferred operations may be reques
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
 - `T:System.AggregateException`: One or more node callbacks fail during execution.
 
+<a id="member-b73111695a75"></a>
+### `ChangeSceneToFile(System.String)`
+
+Kind: `method`
+
+```csharp
+public System.Void ChangeSceneToFile(System.String path)
+```
+
+#### Summary
+
+Loads a typed file scene and replaces the current scene at its ordinary deferred safe point.
+
+#### Remarks
+
+Existing cached templates remain borrowed. A newly loaded temporary template releases its graph owner after the new scene acquires its lease.
+
+#### Parameters
+
+- `path`: Scene path or UID.
+
 <a id="member-6d3cb34cdf18"></a>
 ### `ChangeSceneToNode(Electron2D.Node)`
 
@@ -468,6 +494,27 @@ The first matching node, or null when the group has no current member.
 - `T:System.ArgumentNullException`: group is null.
 - `T:System.InvalidOperationException`: The method is called from a thread other than the owner thread.
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
+
+<a id="member-82c74a431a2e"></a>
+### `GetMultiplayer(System.String)`
+
+Kind: `method`
+
+```csharp
+public Electron2D.MultiplayerAPI GetMultiplayer(System.String forPath = "")
+```
+
+#### Summary
+
+Gets a branch-specific override or the tree's default multiplayer interface.
+
+#### Returns
+
+A borrowed live interface.
+
+#### Parameters
+
+- `forPath`: Absolute branch path; empty selects default. The most specific ancestor override wins.
 
 <a id="member-08183b084bc5"></a>
 ### `GetNodeCountInGroup(System.String)`
@@ -798,6 +845,23 @@ May be called from any thread. The latest accepted request supplies the exit cod
 
 - `T:System.ObjectDisposedException`: The tree no longer accepts work.
 
+<a id="member-eba9d9f5c7b1"></a>
+### `ReloadCurrentScene()`
+
+Kind: `method`
+
+```csharp
+public System.Void ReloadCurrentScene()
+```
+
+#### Summary
+
+Reloads the selected scene from its source file without reusing old file content.
+
+#### Remarks
+
+Requires a current scene with a file path. Decode failure preserves the current scene.
+
 <a id="member-7d07702ab08d"></a>
 ### `SetDeferred(Action<T>, T)`
 
@@ -807,6 +871,24 @@ Kind: `method`
 public System.Void SetDeferred<T>(Action<T> setter, T value)
 ```
 
+#### Summary
+
+Thread-safely queues a typed setter invocation for a future deferred flush.
+
+#### Remarks
+
+Has the same atomic lifetime and captured-batch behavior as Electron2D.SceneTree.Defer(System.Action).
+
+#### Parameters
+
+- `setter`: The setter to invoke.
+- `value`: The value captured for the deferred invocation.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: setter is null.
+- `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
+
 <a id="member-01a8eabd844a"></a>
 ### `SetGroup(System.String, Action<Electron2D.Node, T>, T, Electron2D.GroupCallFlags)`
 
@@ -815,6 +897,29 @@ Kind: `method`
 ```csharp
 public System.Void SetGroup<T>(System.String group, Action<Electron2D.Node, T> setter, T value, Electron2D.GroupCallFlags flags = Default)
 ```
+
+#### Summary
+
+Applies a typed value through a setter for each current node in a group.
+
+#### Remarks
+
+With Electron2D.GroupCallFlags.Unique, the group and setter identify equality; differing values do not create additional queued operations, and the first accepted value is retained. Immediate execution requires the owner thread. Deferred execution may be requested from another thread, resolves membership when it starts, revalidates each candidate, attempts every selected setter, and then aggregates failures through the future flush or frame.
+
+#### Parameters
+
+- `group`: The nonblank, case-sensitive group name.
+- `setter`: The typed setter to invoke for every eligible node.
+- `value`: The value captured for this operation.
+- `flags`: Ordering and scheduling behavior.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: group is blank or flags is invalid.
+- `T:System.ArgumentNullException`: group or setter is null.
+- `T:System.InvalidOperationException`: An immediate operation is called off the owner thread.
+- `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
+- `T:System.AggregateException`: One or more setter calls fail during execution.
 
 <a id="member-c07d3fc96132"></a>
 ### `SetInputAsHandled()`
@@ -837,6 +942,28 @@ Handling stops the current stage immediately and skips every later input stage. 
 
 - `T:System.InvalidOperationException`: No input event is currently being dispatched or the caller is not the owner thread.
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
+
+<a id="member-af3cf6cc6239"></a>
+### `SetMultiplayer(Electron2D.MultiplayerAPI, System.String)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetMultiplayer(Electron2D.MultiplayerAPI multiplayer, System.String rootPath = "")
+```
+
+#### Summary
+
+Assigns a borrowed interface to the default or an existing absolute scene branch.
+
+#### Remarks
+
+One interface can belong to only one tree/branch. Replacement commits the new interface, detaches the old one and rebinds producers despite cleanup failure. Only tree-created defaults are disposed by the tree. Removing a custom mapping is allowed after its branch leaves.
+
+#### Parameters
+
+- `multiplayer`: Live owner-thread interface; null removes a custom branch or creates a new default.
+- `rootPath`: Empty selects default; an absolute existing node path selects a branch.
 
 <a id="member-6f8829f49de5"></a>
 ### `UnloadCurrentScene()`
@@ -996,6 +1123,23 @@ Null initially. A nonnull value must be a live node in this tree; this tree's Ro
 - `T:System.ArgumentException`: The selected node belongs to another tree or is detached.
 - `T:System.ObjectDisposedException`: The tree or selected node is disposed.
 - `T:System.InvalidOperationException`: The caller is not the scene owner thread.
+
+<a id="member-04597d844662"></a>
+### `MultiplayerPoll`
+
+Kind: `property`
+
+```csharp
+public System.Boolean MultiplayerPoll { get; set; }
+```
+
+#### Summary
+
+Gets or sets automatic process-frame multiplayer polling.
+
+#### Value
+
+True initially; polling occurs after the process-frame event and before node callbacks, including while paused.
 
 <a id="member-f5c97ef7e333"></a>
 ### `NodeCount`

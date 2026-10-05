@@ -55,7 +55,7 @@ Pass a detached window to Electron2D.Engine.Run(Electron2D.Window). The runtime 
 | [`protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()`](#member-727737c91311) | method |  |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-2ee8e0768d80) | method |  |
 | [`public System.Void EndBulkThemeOverride()`](#member-9e1af39b649d) | method | Ends local override batching and emits one refresh while attached, even when no values changed. |
-| [`public System.Boolean GetFlag(Electron2D.Window.Flags flag)`](#member-a5c6f45311d6) | method | Gets a configured window policy. |
+| [`public System.Boolean GetFlag(Electron2D.WindowFlag flag)`](#member-73d8d0e77b5c) | method | Gets a configured window policy. |
 | [`public Electron2D.Vector2i GetPositionWithDecorations()`](#member-1bfe1647136d) | method | Gets the outer window origin, including native borders when visible and active. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-8f2fc74c90e0) | method |  |
 | [`public Electron2D.Vector2i GetSizeWithDecorations()`](#member-37bef7a96435) | method | Gets the outer window size, including native borders when visible and active. |
@@ -95,7 +95,7 @@ Pass a detached window to Electron2D.Engine.Run(Electron2D.Window). The runtime 
 | [`public System.Void RemoveThemeIconOverride(System.String name)`](#member-45c22ac52dbe) | method | Removes a local icon override and refreshes even when the key was absent. |
 | [`public System.Void RemoveThemeStyleBoxOverride(System.String name)`](#member-89236cb8d34f) | method | Removes a local style box override and refreshes even when the key was absent. |
 | [`public System.Void RequestAttention()`](#member-83cee095d693) | method | Requests a platform attention indication until this window is focused. |
-| [`public System.Void SetFlag(Electron2D.Window.Flags flag, System.Boolean enabled)`](#member-7b375d74ee80) | method | Configures an executable policy and requests its native application when active. |
+| [`public System.Void SetFlag(Electron2D.WindowFlag flag, System.Boolean enabled)`](#member-fb5277fbf365) | method | Configures an executable policy and requests its native application when active. |
 | [`public System.Void SetIMEActive(System.Boolean active)`](#member-54774b0482ac) | method | Enables or disables native text input for the active window. |
 | [`public System.Void SetIMEPosition(Electron2D.Vector2i position)`](#member-26a4eac27b31) | method | Requests native IME candidate placement at a client-coordinate caret. |
 | [`public System.Void SetTaskbarProgressState(Electron2D.DisplayServer.ProgressState state)`](#member-c66d757df7cc) | method | Requests a native taskbar progress indication for the active window. |
@@ -522,13 +522,13 @@ Ends local override batching and emits one refresh while attached, even when no 
 
 - `T:System.InvalidOperationException`: No batch is active, or mutation is off-owner/capture-owned.
 
-<a id="member-a5c6f45311d6"></a>
-### `GetFlag(Electron2D.Window.Flags)`
+<a id="member-73d8d0e77b5c"></a>
+### `GetFlag(Electron2D.WindowFlag)`
 
 Kind: `method`
 
 ```csharp
-public System.Boolean GetFlag(Electron2D.Window.Flags flag)
+public System.Boolean GetFlag(Electron2D.WindowFlag flag)
 ```
 
 #### Summary
@@ -1374,13 +1374,13 @@ Requests a platform attention indication until this window is focused.
 - `T:System.InvalidOperationException`: The window is inactive, accessed off-thread, or the native request fails.
 - `T:System.ObjectDisposedException`: The window is disposed.
 
-<a id="member-7b375d74ee80"></a>
-### `SetFlag(Electron2D.Window.Flags, System.Boolean)`
+<a id="member-fb5277fbf365"></a>
+### `SetFlag(Electron2D.WindowFlag, System.Boolean)`
 
 Kind: `method`
 
 ```csharp
-public System.Void SetFlag(Electron2D.Window.Flags flag, System.Boolean enabled)
+public System.Void SetFlag(Electron2D.WindowFlag flag, System.Boolean enabled)
 ```
 
 #### Summary
@@ -1519,6 +1519,7 @@ Shows this window, acquiring no native resources before Engine.Run.
 
 #### Exceptions
 
+- `T:System.NotSupportedException`: The active Wayland Vulkan profile cannot safely remap a previously presented surface.
 - `T:System.InvalidOperationException`: The caller is not the owner or the native request fails.
 - `T:System.ObjectDisposedException`: The window is disposed.
 - `T:System.AggregateException`: Visibility callbacks fail after the new visibility commits.
@@ -1852,12 +1853,17 @@ public System.Boolean Visible { get; set; }
 
 Gets or sets the root window's native visibility.
 
+#### Remarks
+
+GPU work drains and root swapchain storage releases before hiding. Showing reclaims presentation storage; independent offscreen targets remain live. The current Wayland Vulkan profile rejects remapping a previously presented surface until native unmap acknowledgement is available.
+
 #### Value
 
 True by default. A native failure leaves managed visibility unchanged.
 
 #### Exceptions
 
+- `T:System.NotSupportedException`: The active profile cannot safely remap a previously presented window.
 - `T:System.InvalidOperationException`: The caller is not the owner or the native request fails.
 - `T:System.ObjectDisposedException`: The window is disposed.
 - `T:System.AggregateException`: Visibility callbacks fail after the new visibility commits.

@@ -32,7 +32,7 @@ public sealed class Electron2D.AudioWAVImportOptions
 | [`public System.Boolean Force8Bit { get; set; }`](#member-1459375fe908) | property | Gets whether to force eight-bit internal PCM when compression is disabled. |
 | [`public System.Boolean ForceMono { get; set; }`](#member-25ae5703b7c8) | property | Gets whether to average stereo input into one channel. |
 | [`public System.Boolean LimitRate { get; set; }`](#member-55dfd6a928de) | property | Gets whether to limit the imported sample rate. |
-| [`public System.Nullable<Electron2D.AudioStreamWAV.LoopMode> Loop { get; set; }`](#member-9fd6b528c095) | property | Gets the import loop policy: null detects RIFF metadata; Disabled discards it. |
+| [`public System.Nullable<Electron2D.AudioLoopMode> Loop { get; set; }`](#member-9fd6b528c095) | property | Gets the import loop policy: null detects RIFF metadata; Disabled discards it. |
 | [`public System.Int32 LoopBegin { get; set; }`](#member-73ae75b501c1) | property | Gets the explicit loop-begin frame; negative values count back from the imported end. |
 | [`public System.Int32 LoopEnd { get; set; }`](#member-1818699eebe5) | property | Gets the explicit loop-end frame; negative values count back from the imported end. |
 | [`public System.Int32 MaxRate { get; set; }`](#member-9a1d161e24e0) | property | Gets the requested maximum frequency in Hz. |
@@ -128,7 +128,7 @@ False by default.
 Kind: `property`
 
 ```csharp
-public System.Nullable<Electron2D.AudioStreamWAV.LoopMode> Loop { get; set; }
+public System.Nullable<Electron2D.AudioLoopMode> Loop { get; set; }
 ```
 
 #### Summary

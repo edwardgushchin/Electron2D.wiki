@@ -29,7 +29,7 @@ Reuse one key instance for each logical setting. The empty section addresses ent
 
 | Member | Kind | Summary |
 | --- | --- | --- |
-| [`public ConfigKey'1(System.String section, System.String name)`](#member-fb5f74260cab) | constructor | Initializes a typed configuration key. |
+| [`public ConfigKey(System.String section, System.String name)`](#member-fb5f74260cab) | constructor | Initializes a typed configuration key. |
 | [`public override System.String ToString()`](#member-ceb68014dd5e) | method | Returns the section and entry name for diagnostics. |
 | [`public System.String Name { get;  }`](#member-936a6ee073d0) | property | Gets the case-sensitive entry name. |
 | [`public System.String Section { get;  }`](#member-8aa7a948ebd0) | property | Gets the case-sensitive section name. |
@@ -42,7 +42,7 @@ Reuse one key instance for each logical setting. The empty section addresses ent
 Kind: `constructor`
 
 ```csharp
-public ConfigKey`1(System.String section, System.String name)
+public ConfigKey(System.String section, System.String name)
 ```
 
 #### Summary

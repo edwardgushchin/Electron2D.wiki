@@ -32,6 +32,7 @@ public sealed class Electron2D.RectangleShape
 | [`public RectangleShape()`](#member-9dbbb7c4e40f) | constructor | Creates a rectangle with the default twenty-unit dimensions. |
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-c120bdecfbae) | method |  |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-0247cb7fdf8e) | method |  |
+| [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-67c78ccb4b9a) | method |  |
 | [`public override Electron2D.Rect2 GetRect()`](#member-c81ef0b97c7a) | method |  |
 | [`public Electron2D.Vector2 Size { get; set; }`](#member-acac5d681ac8) | property | Gets or sets the finite positive width and height in scene units. |
 
@@ -66,6 +67,15 @@ Kind: `method`
 
 ```csharp
 protected override Electron2D.Resource CreateDuplicateInstance()
+```
+
+<a id="member-67c78ccb4b9a"></a>
+### `GetPropertyDescriptors()`
+
+Kind: `method`
+
+```csharp
+protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()
 ```
 
 <a id="member-c81ef0b97c7a"></a>

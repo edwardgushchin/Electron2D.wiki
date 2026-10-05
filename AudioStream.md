@@ -35,7 +35,9 @@ Consumers borrow the stream. Playback objects are caller-owned. Mixing callbacks
 | --- | --- | --- |
 | [`protected AudioStream()`](#member-fca14d2b75ec) | constructor | Initializes the independent stream resource. |
 | [`public event System.Action ParameterListChanged`](#member-2dd938cbe19d) | event | Occurs when the available parameter descriptors change. |
+| [`public virtual System.Boolean CanBeSampled()`](#member-38c2fc466233) | method | Gets whether this resource can prepare finite sample-driver PCM. |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-c65011b4ac3e) | method |  |
+| [`public virtual Electron2D.AudioSample GenerateSample()`](#member-6430be463d3f) | method | Creates caller-owned copied PCM and loop metadata for sample playback. |
 | [`public System.Double GetLength()`](#member-75c9cee20864) | method | Gets the duration in seconds; zero represents an unknown or empty duration. |
 | [`public Electron2D.PropertyDescriptor[] GetParameterList()`](#member-5b7002a263ad) | method | Returns typed parameter descriptors for a custom stream. |
 | [`public Electron2D.AudioStreamPlayback InstantiatePlayback()`](#member-eb3b2c71de55) | method | Creates independent playback state for this stream. |
@@ -81,6 +83,27 @@ public event System.Action ParameterListChanged
 
 Occurs when the available parameter descriptors change.
 
+<a id="member-38c2fc466233"></a>
+### `CanBeSampled()`
+
+Kind: `method`
+
+```csharp
+public virtual System.Boolean CanBeSampled()
+```
+
+#### Summary
+
+Gets whether this resource can prepare finite sample-driver PCM.
+
+#### Returns
+
+False by default; finite WAV, MPEG and Vorbis resources override this capability.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The resource is disposed.
+
 <a id="member-c65011b4ac3e"></a>
 ### `Dispose(System.Boolean)`
 
@@ -89,6 +112,33 @@ Kind: `method`
 ```csharp
 protected override System.Void Dispose(System.Boolean disposing)
 ```
+
+<a id="member-6430be463d3f"></a>
+### `GenerateSample()`
+
+Kind: `method`
+
+```csharp
+public virtual Electron2D.AudioSample GenerateSample()
+```
+
+#### Summary
+
+Creates caller-owned copied PCM and loop metadata for sample playback.
+
+#### Remarks
+
+WAV and initialized mono/stereo compressed sources copy decoded PCM and loop metadata. Native sample transport retains source Hz and exclusive loop end; live resource edits need explicit re-registration.
+
+#### Returns
+
+An independently disposable immutable snapshot.
+
+#### Exceptions
+
+- `T:System.NotSupportedException`: This stream cannot be sampled.
+- `T:System.InvalidOperationException`: Concrete sample data or an enabled loop is not initialized/valid.
+- `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-75c9cee20864"></a>
 ### `GetLength()`

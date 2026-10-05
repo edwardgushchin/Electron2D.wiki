@@ -23,7 +23,7 @@ public sealed class Electron2D.AudioStreamMicrophone
 
 ### Remarks
 
-Set ProjectSettings.AudioDriverEnableInput before Start or player Play. The resource owns no device; AudioServer shares capture requests and bounded input history. Playbacks borrow this resource. Playback Start, Stop and Dispose require the audio configuration owner; mixing/history reset serialize independently. Input shortages produce silence without finishing playback. Direct monitoring can cause acoustic feedback.
+Set ProjectSettings.AudioDriverEnableInput before Start or player Play. The resource owns no device; AudioServer shares capture requests and bounded input history. Playbacks borrow this resource. Playback Start, Stop and Dispose require the audio configuration owner; mixing/history reset serialize independently. Interactive parents can prepare paused input on that owner and later schedule activation/release under the audio gate. Input shortages produce silence without finishing playback. Direct monitoring can cause acoustic feedback.
 
 **Inherits:** [AudioStream](AudioStream)
 

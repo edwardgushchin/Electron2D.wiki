@@ -33,8 +33,8 @@ This type wraps ordinary C# event accessors without introducing string-addressed
 | --- | --- | --- |
 | [`public virtual System.Void Dispose()`](#member-ec05d6a83ac4) | method | Disconnects the wrapper and cancels deferred callbacks that have not started. |
 | [`public static Electron2D.EventConnection Subscribe(System.Action<System.Action> subscribe, System.Action<System.Action> unsubscribe, System.Action handler, System.Boolean oneShot = false, System.Action<System.Action> defer = null)`](#member-b989f64c1e66) | method | Creates a managed subscription to an event with no arguments. |
-| [`public static Electron2D.EventConnection Subscribe<T>(Action<Action<T>> subscribe, Action<Action<T>> unsubscribe, Action<T> handler, System.Boolean oneShot = false, System.Action<System.Action> defer = null)`](#member-7f8a23d2b5d2) | method |  |
-| [`public static Electron2D.EventConnection Subscribe<T1, T2>(Action<Action<T1, T2>> subscribe, Action<Action<T1, T2>> unsubscribe, Action<T1, T2> handler, System.Boolean oneShot = false, System.Action<System.Action> defer = null)`](#member-e1b74e5b2e22) | method |  |
+| [`public static Electron2D.EventConnection Subscribe<T>(Action<Action<T>> subscribe, Action<Action<T>> unsubscribe, Action<T> handler, System.Boolean oneShot = false, System.Action<System.Action> defer = null)`](#member-7f8a23d2b5d2) | method | Creates a managed subscription to an event with one typed argument. |
+| [`public static Electron2D.EventConnection Subscribe<T1, T2>(Action<Action<T1, T2>> subscribe, Action<Action<T1, T2>> unsubscribe, Action<T1, T2> handler, System.Boolean oneShot = false, System.Action<System.Action> defer = null)`](#member-e1b74e5b2e22) | method | Creates a managed subscription to an event with two typed arguments. |
 | [`public System.Boolean IsConnected { get;  }`](#member-17f126e28f9e) | property | Gets whether this connection still accepts event emissions. |
 
 ## Member Details
@@ -103,6 +103,31 @@ Kind: `method`
 public static Electron2D.EventConnection Subscribe<T>(Action<Action<T>> subscribe, Action<Action<T>> unsubscribe, Action<T> handler, System.Boolean oneShot = false, System.Action<System.Action> defer = null)
 ```
 
+#### Summary
+
+Creates a managed subscription to an event with one typed argument.
+
+#### Remarks
+
+Event arguments are captured at emission time. For one-shot delivery, the wrapper is disconnected before the handler runs or is scheduled. Disposing a deferred connection cancels callbacks that have not started.
+
+#### Returns
+
+An idempotently disposable connection token.
+
+#### Parameters
+
+- `subscribe`: Adds the supplied wrapper to the event.
+- `unsubscribe`: Removes the same wrapper from the event.
+- `handler`: Receives accepted event emissions.
+- `oneShot`: Whether only the first accepted emission can invoke the handler.
+- `defer`: An optional scheduler that accepts work for later execution. Pass Electron2D.SceneTree.Defer(System.Action) for scene-tree deferred delivery; pass null for synchronous delivery.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: A required delegate is null.
+- `T:System.Exception`: A supplied event accessor or scheduler throws. If subscription fails after partially attaching the wrapper, rollback is attempted; failures from both operations are reported as an System.AggregateException.
+
 <a id="member-e1b74e5b2e22"></a>
 ### `Subscribe(Action<Action<T1, T2>>, Action<Action<T1, T2>>, Action<T1, T2>, System.Boolean, System.Action<System.Action>)`
 
@@ -111,6 +136,31 @@ Kind: `method`
 ```csharp
 public static Electron2D.EventConnection Subscribe<T1, T2>(Action<Action<T1, T2>> subscribe, Action<Action<T1, T2>> unsubscribe, Action<T1, T2> handler, System.Boolean oneShot = false, System.Action<System.Action> defer = null)
 ```
+
+#### Summary
+
+Creates a managed subscription to an event with two typed arguments.
+
+#### Remarks
+
+Event arguments are captured at emission time. For one-shot delivery, the wrapper is disconnected before the handler runs or is scheduled. Disposing a deferred connection cancels callbacks that have not started.
+
+#### Returns
+
+An idempotently disposable connection token.
+
+#### Parameters
+
+- `subscribe`: Adds the supplied wrapper to the event.
+- `unsubscribe`: Removes the same wrapper from the event.
+- `handler`: Receives accepted event emissions.
+- `oneShot`: Whether only the first accepted emission can invoke the handler.
+- `defer`: An optional scheduler that accepts work for later execution. Pass Electron2D.SceneTree.Defer(System.Action) for scene-tree deferred delivery; pass null for synchronous delivery.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: A required delegate is null.
+- `T:System.Exception`: A supplied event accessor or scheduler throws. If subscription fails after partially attaching the wrapper, rollback is attempted; failures from both operations are reported as an System.AggregateException.
 
 <a id="member-17f126e28f9e"></a>
 ### `IsConnected`

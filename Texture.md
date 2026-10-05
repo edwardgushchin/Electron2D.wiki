@@ -13,7 +13,7 @@
 
 ## Overview
 
-Describes a two-dimensional texture with a logical size and readable image data.
+Describes a two-dimensional texture with a logical size and image or native target storage.
 
 ## Syntax
 
@@ -23,7 +23,7 @@ public abstract class Electron2D.Texture
 
 ### Remarks
 
-Custom implementations provide GetWidth, GetHeight and GetImage, and emit Changed when their pixels change. The renderer caches a copied image until Changed. Consumers borrow textures; GPU resources belong to the renderer.
+Custom implementations provide GetWidth, GetHeight and GetImage, and emit Changed when their pixels change. The renderer caches a copied image until Changed. Consumers borrow textures; GPU resources belong to the renderer. ViewportTexture uses live native targets and explicit GetImage readback.
 
 **Inherits:** [Resource](Resource)
 

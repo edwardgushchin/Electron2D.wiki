@@ -42,8 +42,8 @@ The panel contributes margin sums as its intrinsic minimum size and ignores poin
 | [`protected override System.Void OnDraw()`](#member-f4714faa15e6) | method |  |
 | [`protected override Electron2D.Vector2 OnGetMinimumSize()`](#member-5627a4469f71) | method |  |
 | [`public System.Void SetPatchMargin(Electron2D.Side margin, System.Int32 value)`](#member-38e7a88e2cc7) | method | Sets one signed border width and invalidates drawing and intrinsic minimum size. |
-| [`public Electron2D.NinePatchRect.AxisStretchMode AxisStretchHorizontal { get; set; }`](#member-2f66aad5e86d) | property | Gets or sets the center-axis horizontal stretch policy. |
-| [`public Electron2D.NinePatchRect.AxisStretchMode AxisStretchVertical { get; set; }`](#member-d8cbb28fd23e) | property | Gets or sets the center-axis vertical stretch policy. |
+| [`public Electron2D.AxisStretchMode AxisStretchHorizontal { get; set; }`](#member-2f66aad5e86d) | property | Gets or sets the center-axis horizontal stretch policy. |
+| [`public Electron2D.AxisStretchMode AxisStretchVertical { get; set; }`](#member-d8cbb28fd23e) | property | Gets or sets the center-axis vertical stretch policy. |
 | [`public System.Boolean DrawCenter { get; set; }`](#member-f3dcef9a979d) | property | Gets or sets whether the center patch is drawn. |
 | [`public System.Int32 PatchMarginBottom { get; set; }`](#member-482bc1f77308) | property | Gets or sets the signed bottom border width in texture pixels. |
 | [`public System.Int32 PatchMarginLeft { get; set; }`](#member-b5a5a1bbdf01) | property | Gets or sets the signed left border width in texture pixels. |
@@ -186,7 +186,7 @@ Sets one signed border width and invalidates drawing and intrinsic minimum size.
 Kind: `property`
 
 ```csharp
-public Electron2D.NinePatchRect.AxisStretchMode AxisStretchHorizontal { get; set; }
+public Electron2D.AxisStretchMode AxisStretchHorizontal { get; set; }
 ```
 
 #### Summary
@@ -209,7 +209,7 @@ AxisStretchMode.Stretch initially.
 Kind: `property`
 
 ```csharp
-public Electron2D.NinePatchRect.AxisStretchMode AxisStretchVertical { get; set; }
+public Electron2D.AxisStretchMode AxisStretchVertical { get; set; }
 ```
 
 #### Summary

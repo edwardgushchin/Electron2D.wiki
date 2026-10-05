@@ -64,6 +64,8 @@ Children may be any Node subtype. Spatial and drawing behavior belongs to Canvas
 | [`public const System.Int32 NotificationTranslationChanged = 2010`](#member-3d52c116bda3) | constant | Identifies a notification that translated messages may have changed. |
 | [`public const System.Int32 NotificationUnparented = 19`](#member-33ae447fa069) | constant | Identifies the notification sent after a parent reference is cleared. |
 | [`public const System.Int32 NotificationUnpaused = 15`](#member-51774c359beb) | constant | Identifies the notification sent when the owning tree resumes from pause. |
+| [`public const System.Int32 NotificationVPMouseEnter = 1010`](#member-8df3365d1c51) | constant | Identifies pointer entry into an embedded viewport. |
+| [`public const System.Int32 NotificationVPMouseExit = 1011`](#member-25e717c6e08a) | constant | Identifies pointer exit from an embedded viewport. |
 | [`public const System.Int32 NotificationWmAbout = 2011`](#member-ee42992c3653) | constant | Identifies an operating-system request to show application information. |
 | [`public Node()`](#member-fef6cd6c6311) | constructor | Initializes a detached node with its runtime class name and no parent. |
 | [`public event System.Action<Electron2D.Node, Electron2D.Node> ChildAdded`](#member-83800f4c8bf8) | event | Occurs on the parent after a direct child is structurally attached and child order is reported. |
@@ -90,9 +92,9 @@ Children may be any Node subtype. Spatial and drawing behavior belongs to Canvas
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-2682c14989a3) | method |  |
 | [`protected System.Void EnsureMutable()`](#member-d9daec3de5a5) | method | Validates that this node may be mutated at the current lifecycle point. |
 | [`public Electron2D.Node FindChild(System.String pattern, System.Boolean recursive = true)`](#member-af733cc3a4a4) | method | Finds the first descendant whose name matches a wildcard pattern. |
-| [`public TNode FindChild<TNode>(System.String pattern = "*", System.Boolean recursive = true)`](#member-7e25dc332f04) | method |  |
+| [`public TNode FindChild<TNode>(System.String pattern = "*", System.Boolean recursive = true)`](#member-7e25dc332f04) | method | Finds the first descendant of a requested type whose name matches a wildcard pattern. |
 | [`public System.Collections.Generic.IReadOnlyList<Electron2D.Node> FindChildren(System.String pattern, System.Boolean recursive = true)`](#member-59d4996a5b5e) | method | Finds all descendants whose names match a wildcard pattern. |
-| [`public IReadOnlyList<TNode> FindChildren<TNode>(System.String pattern = "*", System.Boolean recursive = true)`](#member-664cd7a8b418) | method |  |
+| [`public IReadOnlyList<TNode> FindChildren<TNode>(System.String pattern = "*", System.Boolean recursive = true)`](#member-664cd7a8b418) | method | Finds all descendants of a requested type whose names match a wildcard pattern. |
 | [`public Electron2D.Node FindParent(System.String pattern)`](#member-f6cba2111af1) | method | Finds the nearest ancestor whose name matches a wildcard pattern. |
 | [`public Electron2D.Node GetChild(System.Int32 index, System.Boolean includeInternal = false)`](#member-c7010cd8e0dd) | method | Gets a direct child by index. |
 | [`public System.Int32 GetChildCount(System.Boolean includeInternal = false)`](#member-aa614277e4b8) | method | Gets the number of direct children in the selected view. |
@@ -100,9 +102,11 @@ Children may be any Node subtype. Spatial and drawing behavior belongs to Canvas
 | [`public virtual System.String[] GetConfigurationWarnings()`](#member-50b69ec0baa8) | method | Returns this node's current configuration warnings for tooling. |
 | [`public System.Collections.Generic.IReadOnlyList<System.String> GetGroups()`](#member-ed6185a1a43c) | method | Returns this node's group memberships. |
 | [`public System.Int32 GetIndex(System.Boolean includeInternal = false)`](#member-1b4572288bba) | method | Gets this node's index in its parent's ordered child list. |
+| [`public System.Int32 GetMultiplayerAuthority()`](#member-9a171ae4c306) | method | Gets the local node's configured multiplayer authority. |
 | [`public Electron2D.Node GetNode(System.String path)`](#member-0473df766f06) | method | Resolves a required relative or absolute node path. |
-| [`public TNode GetNode<TNode>(System.String path)`](#member-abb3383a93af) | method |  |
+| [`public TNode GetNode<TNode>(System.String path)`](#member-abb3383a93af) | method | Resolves a required relative or absolute path to a requested node type. |
 | [`public Electron2D.Node GetNodeOrNull(System.String path)`](#member-f6ad3947b18a) | method | Attempts to resolve a relative or absolute node path. |
+| [`public Electron2D.RPCRegistration[] GetNodeRPCConfig()`](#member-6c34da278ad1) | method | Returns caller-owned typed RPC configuration snapshots. |
 | [`public System.String GetPath()`](#member-636551b6a73a) | method | Builds this node's absolute path from the root of its current hierarchy. |
 | [`public System.String GetPathTo(Electron2D.Node node, System.Boolean useUniquePath = false)`](#member-2d490051864a) | method | Builds a relative path from this node to another node in the same hierarchy. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-055c0a172e58) | method |  |
@@ -114,6 +118,7 @@ Children may be any Node subtype. Spatial and drawing behavior belongs to Canvas
 | [`public System.Boolean IsAncestorOf(Electron2D.Node node)`](#member-58af6c59aa93) | method | Determines whether this node is a strict ancestor of another node. |
 | [`public System.Boolean IsGreaterThan(Electron2D.Node node)`](#member-da7e33b03a5e) | method | Tests whether this node follows another node in the same active tree's depth-first order. |
 | [`public System.Boolean IsInGroup(System.String group)`](#member-c2977f93f2bd) | method | Determines whether this node belongs to a case-sensitive group. |
+| [`public System.Boolean IsMultiplayerAuthority()`](#member-01e4daf317d2) | method | Reports whether this node's authority matches its assigned interface identity. |
 | [`public System.Boolean IsPhysicsInterpolated()`](#member-1dc6cf46f8bb) | method | Reports the inherited node policy independently of scene-wide enablement. |
 | [`public System.Boolean IsPhysicsInterpolatedAndEnabled()`](#member-f4952107143d) | method | Reports whether physics interpolation currently affects this active node. |
 | [`public System.Void MoveChild(Electron2D.Node child, System.Int32 index)`](#member-07af456041bd) | method | Moves a direct child to another sibling index. |
@@ -131,12 +136,16 @@ Children may be any Node subtype. Spatial and drawing behavior belongs to Canvas
 | [`public System.Void PrintTreePretty()`](#member-abfa031d799a) | method | Writes the indented tree string to standard output. |
 | [`public System.Void PropagateNotification(System.Int32 what)`](#member-2f8477075432) | method | Delivers a notification to this node and then every descendant in parent-first order. |
 | [`public System.Void QueueFree()`](#member-10e2cc36dbba) | method | Atomically requests this node's deferred disposal at a future scene-tree safe point. |
+| [`public System.Void RPC<TNode, T>(RPCMethod<TNode, T> method, T arguments)`](#member-e2a3f0bff655) | method |  |
+| [`public System.Void RPCConfig(Electron2D.RPCMethod method, System.Nullable<Electron2D.RPCOptions> options = null)`](#member-3775a292b1ed) | method | Configures a typed callable and its invocation policy. |
+| [`public System.Void RPCID<TNode, T>(System.Int32 id, RPCMethod<TNode, T> method, T arguments)`](#member-f6a5c8552a83) | method |  |
 | [`public System.Boolean RemoveChild(Electron2D.Node child)`](#member-e1dfdb50e32a) | method | Removes a direct child without disposing it. |
 | [`public System.Boolean RemoveFromGroup(System.String group)`](#member-c64b893b1ee2) | method | Removes this node from a case-sensitive group. |
 | [`public virtual System.Void Reparent(Electron2D.Node newParent, System.Boolean keepGlobalTransform = true)`](#member-f9e0c8499b87) | method | Moves this non-root node under a new parent. |
 | [`public System.Void ReplaceBy(Electron2D.Node node, System.Boolean keepGroups = false)`](#member-7e8c5c04c20b) | method | Replaces this node in its parent while moving its children to a detached replacement. |
 | [`public System.Void RequestReady()`](#member-0ec97b28ea69) | method | Requests ready delivery the next time SceneTree attachment reaches the ready phase. |
 | [`public System.Void ResetPhysicsInterpolation()`](#member-cf88b3336c0a) | method | Resets this node and descendants to their current logical transforms before rendering. |
+| [`public virtual System.Void SetMultiplayerAuthority(System.Int32 id, System.Boolean recursive = true)`](#member-06979d4dfd98) | method | Sets a positive authority identity, optionally recursively for current descendants. |
 | [`public System.Void SetTranslationDomainInherited()`](#member-19b9404f3c61) | method | Restores inheritance of the parent's translation domain, or the main domain without a parent. |
 | [`public System.Void UpdateConfigurationWarnings()`](#member-50d286eed940) | method | Requests a configuration-warning refresh for this node in the selected edited scene. |
 | [`protected override System.Void ValidateDisposal()`](#member-05cacb2d32f4) | method |  |
@@ -148,6 +157,7 @@ Children may be any Node subtype. Spatial and drawing behavior belongs to Canvas
 | [`public System.Boolean IsInsideTree { get;  }`](#member-61f4f8aa8e8c) | property | Gets whether this node currently belongs to a scene tree. |
 | [`public System.Boolean IsNodeReady { get;  }`](#member-c937918a0926) | property | Gets whether SceneTree-managed ready delivery has occurred since construction or the last ready reset. |
 | [`public System.Boolean IsQueuedForDeletion { get;  }`](#member-ee8113a1676a) | property | Gets whether deletion has been requested through Electron2D.Node.QueueFree. |
+| [`public Electron2D.MultiplayerAPI Multiplayer { get;  }`](#member-5bdf4007b028) | property | Gets the interface assigned to the nearest containing scene branch. |
 | [`public System.String Name { get; set; }`](#member-6d0d5b170a03) | property | Gets or sets the node name used in sibling lookup and paths. |
 | [`public Electron2D.Node Owner { get; set; }`](#member-81cc2050e729) | property | Gets or sets the ancestor that owns this node for packed-scene storage. |
 | [`public Electron2D.Node Parent { get;  }`](#member-5a515b47c6fb) | property | Gets the direct parent. |
@@ -579,6 +589,32 @@ public const System.Int32 NotificationUnpaused = 15
 #### Summary
 
 Identifies the notification sent when the owning tree resumes from pause.
+
+<a id="member-8df3365d1c51"></a>
+### `NotificationVPMouseEnter`
+
+Kind: `constant`
+
+```csharp
+public const System.Int32 NotificationVPMouseEnter = 1010
+```
+
+#### Summary
+
+Identifies pointer entry into an embedded viewport.
+
+<a id="member-25e717c6e08a"></a>
+### `NotificationVPMouseExit`
+
+Kind: `constant`
+
+```csharp
+public const System.Int32 NotificationVPMouseExit = 1011
+```
+
+#### Summary
+
+Identifies pointer exit from an embedded viewport.
 
 <a id="member-ee42992c3653"></a>
 ### `NotificationWmAbout`
@@ -1128,6 +1164,25 @@ Kind: `method`
 public TNode FindChild<TNode>(System.String pattern = "*", System.Boolean recursive = true)
 ```
 
+#### Summary
+
+Finds the first descendant of a requested type whose name matches a wildcard pattern.
+
+#### Returns
+
+The first typed match in depth-first pre-order, or null.
+
+#### Parameters
+
+- `pattern`: A nonblank simple expression using `*` and `?`; matching is case-insensitive.
+- `recursive`: Whether descendants below direct children are searched.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: pattern is empty or whitespace.
+- `T:System.ArgumentNullException`: pattern is null.
+- `T:System.ObjectDisposedException`: This node or a recursively searched node is disposing on another thread, or has finished disposing.
+
 <a id="member-59d4996a5b5e"></a>
 ### `FindChildren(System.String, System.Boolean)`
 
@@ -1164,6 +1219,25 @@ Kind: `method`
 ```csharp
 public IReadOnlyList<TNode> FindChildren<TNode>(System.String pattern = "*", System.Boolean recursive = true)
 ```
+
+#### Summary
+
+Finds all descendants of a requested type whose names match a wildcard pattern.
+
+#### Returns
+
+A read-only typed snapshot in depth-first pre-order.
+
+#### Parameters
+
+- `pattern`: A nonblank simple expression using `*` and `?`; matching is case-insensitive.
+- `recursive`: Whether descendants below direct children are searched.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: pattern is empty or whitespace.
+- `T:System.ArgumentNullException`: pattern is null.
+- `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-f6cba2111af1"></a>
 ### `FindParent(System.String)`
@@ -1342,6 +1416,23 @@ The zero-based sibling index, or `-1` when this node has no parent.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 - `T:System.InvalidOperationException`: An internal node is queried without including internal children.
 
+<a id="member-9a171ae4c306"></a>
+### `GetMultiplayerAuthority()`
+
+Kind: `method`
+
+```csharp
+public System.Int32 GetMultiplayerAuthority()
+```
+
+#### Summary
+
+Gets the local node's configured multiplayer authority.
+
+#### Returns
+
+Server identity one initially.
+
 <a id="member-0473df766f06"></a>
 ### `GetNode(System.String)`
 
@@ -1384,6 +1475,27 @@ Kind: `method`
 public TNode GetNode<TNode>(System.String path)
 ```
 
+#### Summary
+
+Resolves a required relative or absolute path to a requested node type.
+
+#### Returns
+
+The resolved node cast to TNode.
+
+#### Parameters
+
+- `path`: A nonblank slash-separated node path.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: path is empty or whitespace.
+- `T:System.ArgumentNullException`: path is null.
+- `T:System.InvalidCastException`: The resolved node is not a TNode.
+- `T:System.InvalidOperationException`: An attached lookup runs off the scene owner thread.
+- `T:System.Collections.Generic.KeyNotFoundException`: No node exists at the requested path.
+- `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
+
 <a id="member-f6ad3947b18a"></a>
 ### `GetNodeOrNull(System.String)`
 
@@ -1415,6 +1527,23 @@ The resolved node, or null when traversal cannot continue.
 - `T:System.ArgumentNullException`: path is null.
 - `T:System.InvalidOperationException`: An attached lookup runs off the scene owner thread.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
+
+<a id="member-6c34da278ad1"></a>
+### `GetNodeRPCConfig()`
+
+Kind: `method`
+
+```csharp
+public Electron2D.RPCRegistration[] GetNodeRPCConfig()
+```
+
+#### Summary
+
+Returns caller-owned typed RPC configuration snapshots.
+
+#### Returns
+
+Configured immutable tokens and copied policies.
 
 <a id="member-636551b6a73a"></a>
 ### `GetPath()`
@@ -1687,6 +1816,23 @@ true when this node is a member; otherwise false.
 - `T:System.ArgumentException`: group is empty or whitespace.
 - `T:System.ArgumentNullException`: group is null.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
+
+<a id="member-01e4daf317d2"></a>
+### `IsMultiplayerAuthority()`
+
+Kind: `method`
+
+```csharp
+public System.Boolean IsMultiplayerAuthority()
+```
+
+#### Summary
+
+Reports whether this node's authority matches its assigned interface identity.
+
+#### Returns
+
+False for detached nodes.
 
 <a id="member-1dc6cf46f8bb"></a>
 ### `IsPhysicsInterpolated()`
@@ -2032,6 +2178,46 @@ A request made while already detached is queued if the node later enters a tree.
 - `T:System.InvalidOperationException`: This node is the active scene-tree root.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
+<a id="member-e2a3f0bff655"></a>
+### `RPC(RPCMethod<TNode, T>, T)`
+
+Kind: `method`
+
+```csharp
+public System.Void RPC<TNode, T>(RPCMethod<TNode, T> method, T arguments)
+```
+
+<a id="member-3775a292b1ed"></a>
+### `RPCConfig(Electron2D.RPCMethod, System.Nullable<Electron2D.RPCOptions>)`
+
+Kind: `method`
+
+```csharp
+public System.Void RPCConfig(Electron2D.RPCMethod method, System.Nullable<Electron2D.RPCOptions> options = null)
+```
+
+#### Summary
+
+Configures a typed callable and its invocation policy.
+
+#### Remarks
+
+Tokens/closures are borrowed configuration. Configure derived nodes in their typed scene factory/constructor for scene reconstruction.
+
+#### Parameters
+
+- `method`: Immutable receiver/codec token, unique per node by ID.
+- `options`: Policy; null removes the configuration.
+
+<a id="member-f6a5c8552a83"></a>
+### `RPCID(System.Int32, RPCMethod<TNode, T>, T)`
+
+Kind: `method`
+
+```csharp
+public System.Void RPCID<TNode, T>(System.Int32 id, RPCMethod<TNode, T> method, T arguments)
+```
+
 <a id="member-e1dfdb50e32a"></a>
 ### `RemoveChild(Electron2D.Node)`
 
@@ -2195,6 +2381,28 @@ While interpolation is enabled, delivers Electron2D.Node.NotificationResetPhysic
 
 - `T:System.InvalidOperationException`: An attached call is off the scene owner thread.
 - `T:System.AggregateException`: A notification callback failed after later descendants were attempted.
+
+<a id="member-06979d4dfd98"></a>
+### `SetMultiplayerAuthority(System.Int32, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public virtual System.Void SetMultiplayerAuthority(System.Int32 id, System.Boolean recursive = true)
+```
+
+#### Summary
+
+Sets a positive authority identity, optionally recursively for current descendants.
+
+#### Remarks
+
+This local configuration does not replicate itself; participants must agree separately.
+
+#### Parameters
+
+- `id`: Positive peer identity.
+- `recursive`: True applies to current descendants; later children retain their own default/configuration.
 
 <a id="member-19b9404f3c61"></a>
 ### `SetTranslationDomainInherited()`
@@ -2404,6 +2612,23 @@ Gets whether deletion has been requested through Electron2D.Node.QueueFree.
 #### Value
 
 An atomic snapshot of the deletion-request flag.
+
+<a id="member-5bdf4007b028"></a>
+### `Multiplayer`
+
+Kind: `property`
+
+```csharp
+public Electron2D.MultiplayerAPI Multiplayer { get;  }
+```
+
+#### Summary
+
+Gets the interface assigned to the nearest containing scene branch.
+
+#### Value
+
+The default interface or most specific custom override; detached access fails.
 
 <a id="member-6d0d5b170a03"></a>
 ### `Name`

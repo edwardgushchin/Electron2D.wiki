@@ -21,6 +21,10 @@ Owns typed two-dimensional physics resource identities and spaces.
 public sealed class Electron2D.PhysicsServer
 ```
 
+### Remarks
+
+Public static operations delegate to the retained service object; its state, identity and ownership remain object-scoped.
+
 **Inherits:** [ElectronObject](ElectronObject)
 
 [Detailed engine reference](https://github.com/edwardgushchin/Electron2D/blob/main/docs/classes/PhysicsServer.md)
@@ -29,156 +33,155 @@ public sealed class Electron2D.PhysicsServer
 
 | Member | Kind | Summary |
 | --- | --- | --- |
-| [`public System.Void AreaAddShape(Electron2D.RID area, Electron2D.RID shape, System.Nullable<Electron2D.Transform> transform = null, System.Boolean disabled = false)`](#member-a292aa8eb912) | method | Adds a typed server shape to an Area sensor as one indexed owner slot. |
-| [`public System.Void AreaClearShapes(Electron2D.RID area)`](#member-bae2fa7f1a7b) | method | Removes all Area slots and sensor fixtures without freeing their shape resources. |
-| [`public Electron2D.RID AreaCreate()`](#member-9eb5f32ad7c9) | method | Creates a detached sensor Area with layer and mask one. |
-| [`public System.Single AreaGetAngularDamp(Electron2D.RID area)`](#member-4721a06bae58) | method | Gets signed angular damping in inverse seconds. |
-| [`public Electron2D.Area.SpaceOverride AreaGetAngularDampSpaceOverride(Electron2D.RID area)`](#member-ed98ca1aede9) | method | Gets the angular damping reduction mode. |
-| [`public System.UInt32 AreaGetCollisionLayer(Electron2D.RID area)`](#member-f9b283b23615) | method | Gets the Area's 32 collision-layer bits. |
-| [`public System.UInt32 AreaGetCollisionMask(Electron2D.RID area)`](#member-c27f28176c53) | method | Gets the Area's directional overlap mask. |
-| [`public System.Single AreaGetGravity(Electron2D.RID area)`](#member-5bf78d3c5af5) | method | Gets signed gravity strength in scene units per second squared. |
-| [`public System.Boolean AreaGetGravityPoint(Electron2D.RID area)`](#member-8d00c599a4e2) | method | Gets whether the vector is a transformed attraction center. |
-| [`public System.Single AreaGetGravityPointUnitDistance(Electron2D.RID area)`](#member-756d637d2753) | method | Gets the unit distance of inverse-square point gravity; nonpositive means constant strength. |
-| [`public Electron2D.Area.SpaceOverride AreaGetGravitySpaceOverride(Electron2D.RID area)`](#member-cc8614dd8589) | method | Gets the gravity reduction mode. |
-| [`public Electron2D.Vector2 AreaGetGravityVector(Electron2D.RID area)`](#member-0692b83b5c07) | method | Gets the unnormalized direction or local point center. |
-| [`public System.Single AreaGetLinearDamp(Electron2D.RID area)`](#member-d955323fc7eb) | method | Gets signed linear damping in inverse seconds. |
-| [`public Electron2D.Area.SpaceOverride AreaGetLinearDampSpaceOverride(Electron2D.RID area)`](#member-cdca9b8a84aa) | method | Gets the linear damping reduction mode. |
-| [`public System.Int32 AreaGetPriority(Electron2D.RID area)`](#member-0804356ff4a6) | method | Gets the integer reduction priority; larger values run first. |
-| [`public Electron2D.RID AreaGetShape(Electron2D.RID area, System.Int32 index)`](#member-37f4c979d522) | method | Returns the current shape resource RID at an Area's global logical index. |
-| [`public System.Int32 AreaGetShapeCount(Electron2D.RID area)`](#member-4e0804343b72) | method | Gets the number of indexed shape slots on an Area, including disabled slots. |
-| [`public Electron2D.Transform AreaGetShapeTransform(Electron2D.RID area, System.Int32 index)`](#member-b5e693c15ee9) | method | Returns an Area's effective slot-local translation and rotation. |
-| [`public Electron2D.RID AreaGetSpace(Electron2D.RID area)`](#member-05f5226a0d98) | method | Gets the current Area space, or an empty RID while detached. |
-| [`public Electron2D.Transform AreaGetTransform(Electron2D.RID area)`](#member-5559cf9adfe2) | method | Gets the Area's current global scene-unit pose. |
-| [`public System.Void AreaRemoveShape(Electron2D.RID area, System.Int32 index)`](#member-e651f2add6da) | method | Removes one indexed Area shape slot and its fixtures. |
-| [`public System.Void AreaSetAngularDamp(Electron2D.RID area, System.Single value)`](#member-07b4b0b2f0e8) | method | Sets signed angular damping in inverse seconds. |
-| [`public System.Void AreaSetAngularDampSpaceOverride(Electron2D.RID area, Electron2D.Area.SpaceOverride value)`](#member-981d9944f45e) | method | Sets the angular damping reduction mode. |
-| [`public System.Void AreaSetAreaMonitorCallback(Electron2D.RID area, System.Action<Electron2D.PhysicsServer.AreaBodyStatus, Electron2D.RID, System.UInt64, System.Int32, System.Int32> callback)`](#member-a312b97ac4bf) | method | Sets or clears the receiver's monitorable-Area pair callback. |
-| [`public System.Void AreaSetCollisionLayer(Electron2D.RID area, System.UInt32 layer)`](#member-5c4957b0001f) | method | Sets an Area's 32 collision-layer bits. |
-| [`public System.Void AreaSetCollisionMask(Electron2D.RID area, System.UInt32 mask)`](#member-3fcc61b2b28c) | method | Sets the Area's directional body/Area detection mask. |
-| [`public System.Void AreaSetGravity(Electron2D.RID area, System.Single value)`](#member-599054e96ec7) | method | Sets signed gravity strength in scene units per second squared. |
-| [`public System.Void AreaSetGravityPoint(Electron2D.RID area, System.Boolean value)`](#member-fa1f347b40bd) | method | Sets whether the vector is a transformed attraction center. |
-| [`public System.Void AreaSetGravityPointUnitDistance(Electron2D.RID area, System.Single value)`](#member-5274369eaa75) | method | Sets the unit distance of inverse-square point gravity; nonpositive means constant strength. |
-| [`public System.Void AreaSetGravitySpaceOverride(Electron2D.RID area, Electron2D.Area.SpaceOverride value)`](#member-8aac7f815516) | method | Sets the gravity reduction mode. |
-| [`public System.Void AreaSetGravityVector(Electron2D.RID area, Electron2D.Vector2 value)`](#member-1a93ded30292) | method | Sets the unnormalized direction or local point center. |
-| [`public System.Void AreaSetLinearDamp(Electron2D.RID area, System.Single value)`](#member-58b8e9bce57f) | method | Sets signed linear damping in inverse seconds. |
-| [`public System.Void AreaSetLinearDampSpaceOverride(Electron2D.RID area, Electron2D.Area.SpaceOverride value)`](#member-f26e182925a4) | method | Sets the linear damping reduction mode. |
-| [`public System.Void AreaSetMonitorCallback(Electron2D.RID area, System.Action<Electron2D.PhysicsServer.AreaBodyStatus, Electron2D.RID, System.UInt64, System.Int32, System.Int32> callback)`](#member-2a3f0e1e063b) | method | Sets or clears the receiver's body-pair overlap callback. |
-| [`public System.Void AreaSetMonitorable(Electron2D.RID area, System.Boolean monitorable)`](#member-063269da581d) | method | Sets whether scene monitoring Areas may detect a server-created Area. |
-| [`public System.Void AreaSetPriority(Electron2D.RID area, System.Int32 value)`](#member-8e7d9767618c) | method | Sets the integer reduction priority; larger values run first. |
-| [`public System.Void AreaSetShape(Electron2D.RID area, System.Int32 index, Electron2D.RID shape)`](#member-e919e9a2a94e) | method | Replaces one Area's slot resource while retaining its index and local policies. |
-| [`public System.Void AreaSetShapeDisabled(Electron2D.RID area, System.Int32 index, System.Boolean disabled)`](#member-a622571f9337) | method | Enables or disables one indexed Area shape slot. |
-| [`public System.Void AreaSetShapeTransform(Electron2D.RID area, System.Int32 index, Electron2D.Transform transform)`](#member-058af00dd051) | method | Changes one Area slot's local pose without moving the Area or other slots. |
-| [`public System.Void AreaSetSpace(Electron2D.RID area, Electron2D.RID space)`](#member-4b28df182a4a) | method | Moves an Area into a live space, or detaches it with an empty RID. |
-| [`public System.Void AreaSetTransform(Electron2D.RID area, Electron2D.Transform transform)`](#member-c85d3e61a540) | method | Changes an Area's translation and rotation in scene units. |
-| [`public System.Void BodyAddCollisionException(Electron2D.RID body, Electron2D.RID exceptedBody)`](#member-f102699e9199) | method | Excludes two bodies from ordinary contact and motion tests when either body lists the other. |
-| [`public System.Void BodyAddConstantCentralForce(Electron2D.RID body, Electron2D.Vector2 force)`](#member-bcab17bc9ed2) | method | Adds a persistent central force without changing torque. |
-| [`public System.Void BodyAddConstantForce(Electron2D.RID body, Electron2D.Vector2 force, Electron2D.Vector2 position = default)`](#member-f9305d14676c) | method | Adds persistent force and its moment about the current center. |
-| [`public System.Void BodyAddConstantTorque(Electron2D.RID body, System.Single torque)`](#member-09fc8ddba4f6) | method | Adds persistent torque without changing force. |
-| [`public System.Void BodyAddShape(Electron2D.RID body, Electron2D.RID shape, System.Nullable<Electron2D.Transform> transform = null, System.Boolean disabled = false)`](#member-dfaea0e0d8a5) | method | Adds a typed server shape to a body as one indexed owner slot. |
-| [`public System.Void BodyApplyCentralForce(Electron2D.RID body, Electron2D.Vector2 force)`](#member-d0267cfb5d8f) | method | Applies a force for the next eligible fixed step without adding torque. |
-| [`public System.Void BodyApplyCentralImpulse(Electron2D.RID body, Electron2D.Vector2 impulse)`](#member-84293cd2fc3c) | method | Applies an instantaneous impulse without adding angular motion. |
-| [`public System.Void BodyApplyForce(Electron2D.RID body, Electron2D.Vector2 force, Electron2D.Vector2 position = default)`](#member-35c728139e43) | method | Applies a positioned force for the next eligible fixed step. |
-| [`public System.Void BodyApplyImpulse(Electron2D.RID body, Electron2D.Vector2 impulse, Electron2D.Vector2 position = default)`](#member-bdaacac154fc) | method | Applies an instantaneous positioned impulse using the current mass profile. |
-| [`public System.Void BodyApplyTorque(Electron2D.RID body, System.Single torque)`](#member-c34d405ec893) | method | Applies torque for the next eligible fixed step. |
-| [`public System.Void BodyApplyTorqueImpulse(Electron2D.RID body, System.Single impulse)`](#member-65248f2dc7bd) | method | Applies an instantaneous angular impulse. |
-| [`public System.Void BodyClearShapes(Electron2D.RID body)`](#member-338676a58112) | method | Removes all body slots and fixtures without freeing their shape resources. |
-| [`public Electron2D.RID BodyCreate()`](#member-eafddba1bb5b) | method | Creates a detached rigid body with layer and mask one. |
-| [`public System.Single BodyGetAngularDamp(Electron2D.RID body)`](#member-736cde9f8f19) | method | Gets configured angular damping in inverse seconds. |
-| [`public Electron2D.RigidBody.DampMode BodyGetAngularDampMode(Electron2D.RID body)`](#member-f63eb66fdb9c) | method | Gets the angular damping combination policy. |
-| [`public System.Single BodyGetBounce(Electron2D.RID body)`](#member-5e9ba7421829) | method | Gets effective signed restitution, including the scene material projection. |
-| [`public Electron2D.Vector2 BodyGetCenterOfMass(Electron2D.RID body)`](#member-ad21542ced19) | method | Gets the configured or most recently resolved local center of mass. |
-| [`public Electron2D.Vector2 BodyGetConstantForce(Electron2D.RID body)`](#member-e5569b28529f) | method | Returns the persistent global force in scene units. |
-| [`public System.Single BodyGetConstantTorque(Electron2D.RID body)`](#member-763e5168b650) | method | Returns persistent torque in scene units. |
-| [`public Electron2D.PhysicsDirectBodyState BodyGetDirectState(Electron2D.RID body)`](#member-75915482dd78) | method | Gets a live owner-thread view of an attached body, or null while detached. |
-| [`public System.Single BodyGetFriction(Electron2D.RID body)`](#member-f28cdcd32251) | method | Gets effective signed friction, including a scene material projection. |
-| [`public System.Single BodyGetGravityScale(Electron2D.RID body)`](#member-1189acd338b9) | method | Gets the body's configured gravity multiplier. |
-| [`public System.Single BodyGetInertia(Electron2D.RID body)`](#member-3742aba06f2d) | method | Gets configured or most recently resolved rotational inertia in scene units. |
-| [`public System.Single BodyGetLinearDamp(Electron2D.RID body)`](#member-a066c705ffcc) | method | Gets configured linear damping in inverse seconds. |
-| [`public Electron2D.RigidBody.DampMode BodyGetLinearDampMode(Electron2D.RID body)`](#member-66d3189fa9c9) | method | Gets the linear damping combination policy. |
-| [`public System.Single BodyGetMass(Electron2D.RID body)`](#member-9db2f00145d6) | method | Gets the body's configured mass in kilograms. |
-| [`public System.Int32 BodyGetMaxContactsReported(Electron2D.RID body)`](#member-2f0d98acb484) | method | Gets the body's configured contact-point limit. |
-| [`public Electron2D.PhysicsServer.BodyMode BodyGetMode(Electron2D.RID body)`](#member-915ce41d1f57) | method | Gets the body's current motion mode. |
-| [`public Electron2D.RID BodyGetShape(Electron2D.RID body, System.Int32 index)`](#member-dc8c93c3e5a5) | method | Returns the current shape resource RID at a body's global logical index. |
-| [`public System.Int32 BodyGetShapeCount(Electron2D.RID body)`](#member-92587ee5bcdd) | method | Gets the number of indexed shape slots on a body, including disabled slots. |
-| [`public Electron2D.Transform BodyGetShapeTransform(Electron2D.RID body, System.Int32 index)`](#member-7fa41fa16c5a) | method | Returns a body's effective slot-local translation and rotation. |
-| [`public Electron2D.RID BodyGetSpace(Electron2D.RID body)`](#member-0fae46b0329d) | method | Gets the current body space, or an empty RID while detached. |
-| [`public Electron2D.Transform BodyGetTransform(Electron2D.RID body)`](#member-d9b0e189eab2) | method | Returns the body's current solver transform. |
-| [`public System.Boolean BodyIsOmittingForceIntegration(Electron2D.RID body)`](#member-22ae4e91f9e7) | method | Tests whether a body omits automatic force integration. |
-| [`public System.Void BodyRemoveCollisionException(Electron2D.RID body, Electron2D.RID exceptedBody)`](#member-1b4eb0a56f58) | method | Removes one body-owned collision exception entry. |
-| [`public System.Void BodyRemoveShape(Electron2D.RID body, System.Int32 index)`](#member-98e5d645d52a) | method | Removes one indexed body shape slot and its fixtures. |
-| [`public System.Void BodyResetMassProperties(Electron2D.RID body)`](#member-1e557b7c1c40) | method | Restores automatic center and inertia while retaining configured body mass. |
-| [`public System.Void BodySetAngularDamp(Electron2D.RID body, System.Single damp)`](#member-84ba2cbed31c) | method | Sets signed angular damping in inverse seconds. |
-| [`public System.Void BodySetAngularDampMode(Electron2D.RID body, Electron2D.RigidBody.DampMode mode)`](#member-0c49afcb1d67) | method | Chooses whether body angular damping combines with or replaces selected fields. |
-| [`public System.Void BodySetBounce(Electron2D.RID body, System.Single bounce)`](#member-f81e52b21e4f) | method | Sets signed restitution; negative values project absorbent-surface subtraction. |
-| [`public System.Void BodySetCenterOfMass(Electron2D.RID body, Electron2D.Vector2 center)`](#member-b19c35e1ecd1) | method | Sets a custom center of mass relative to body origin in local scene units. |
-| [`public System.Void BodySetCollisionLayer(Electron2D.RID body, System.UInt32 layer)`](#member-f8a683a5943b) | method | Sets a body's 32 collision-layer bits. |
-| [`public System.Void BodySetCollisionMask(Electron2D.RID body, System.UInt32 mask)`](#member-78e2daf9362c) | method | Sets a body's 32 collision-mask bits. |
-| [`public System.Void BodySetConstantForce(Electron2D.RID body, Electron2D.Vector2 force)`](#member-2b010dfdc541) | method | Replaces the persistent global force. |
-| [`public System.Void BodySetConstantTorque(Electron2D.RID body, System.Single torque)`](#member-0508e05ad793) | method | Replaces the persistent torque. |
-| [`public System.Void BodySetForceIntegrationCallback(Electron2D.RID body, System.Action<Electron2D.PhysicsDirectBodyState> callback)`](#member-5bfac7b1fdb7) | method | Sets or clears the body's post-solver force-integration callback. |
-| [`public System.Void BodySetForceIntegrationCallback<T>(Electron2D.RID body, Action<Electron2D.PhysicsDirectBodyState, T> callback, T userData)`](#member-eca8e07c5ca4) | method |  |
-| [`public System.Void BodySetFriction(Electron2D.RID body, System.Single friction)`](#member-28ebc1432292) | method | Sets signed friction; negative values project rough-surface precedence. |
-| [`public System.Void BodySetGravityScale(Electron2D.RID body, System.Single scale)`](#member-e785f764f33c) | method | Sets the signed multiplier of resolved Area/world gravity. |
-| [`public System.Void BodySetInertia(Electron2D.RID body, System.Single inertia)`](#member-7e18f65f9379) | method | Sets rotational inertia in kilograms times squared scene units. |
-| [`public System.Void BodySetLinearDamp(Electron2D.RID body, System.Single damp)`](#member-a0d8096e6cc9) | method | Sets signed linear damping in inverse seconds. |
-| [`public System.Void BodySetLinearDampMode(Electron2D.RID body, Electron2D.RigidBody.DampMode mode)`](#member-bd6c85be064b) | method | Chooses whether body linear damping combines with or replaces selected fields. |
-| [`public System.Void BodySetLinearVelocity(Electron2D.RID body, Electron2D.Vector2 velocity)`](#member-2905c2757f99) | method | Sets the body's finite linear velocity in scene units per second. |
-| [`public System.Void BodySetMass(Electron2D.RID body, System.Single mass)`](#member-2fb247fe74c5) | method | Sets a body's positive finite mass in kilograms. |
-| [`public System.Void BodySetMaxContactsReported(Electron2D.RID body, System.Int32 amount)`](#member-31d3d450c8b5) | method | Sets the maximum retained contact-point count for a body. |
-| [`public System.Void BodySetMode(Electron2D.RID body, Electron2D.PhysicsServer.BodyMode mode)`](#member-aef6a8520e63) | method | Changes a body among static, kinematic and dynamic modes. |
-| [`public System.Void BodySetOmitForceIntegration(Electron2D.RID body, System.Boolean enable)`](#member-ff55890c8e5a) | method | Enables or disables omission of automatic gravity, damping and accumulated forces. |
-| [`public System.Void BodySetShape(Electron2D.RID body, System.Int32 index, Electron2D.RID shape)`](#member-258be78dd8d5) | method | Replaces one body's slot resource while retaining its index and local policies. |
-| [`public System.Void BodySetShapeAsOneWayCollision(Electron2D.RID body, System.Int32 index, System.Boolean enable, System.Single margin, System.Nullable<Electron2D.Vector2> direction = null)`](#member-5d78afed0157) | method | Changes one body slot's one-way policy for contacts and body motion tests. |
-| [`public System.Void BodySetShapeDisabled(Electron2D.RID body, System.Int32 index, System.Boolean disabled)`](#member-74a2879df9a8) | method | Enables or disables one indexed body shape slot. |
-| [`public System.Void BodySetShapeTransform(Electron2D.RID body, System.Int32 index, Electron2D.Transform transform)`](#member-1458ef12eb76) | method | Changes one body slot's local pose without moving the body or other slots. |
-| [`public System.Void BodySetSpace(Electron2D.RID body, Electron2D.RID space)`](#member-f36b0f27c7d9) | method | Moves a body into a live space, or detaches it with an empty RID. |
-| [`public System.Void BodySetStateSyncCallback(Electron2D.RID body, System.Action<Electron2D.PhysicsDirectBodyState> callback)`](#member-ca9ea8b5ee9a) | method | Sets or clears an owner-thread observer of the body's solved state. |
-| [`public System.Void BodySetTransform(Electron2D.RID body, Electron2D.Transform transform)`](#member-e9aeef070444) | method | Changes a body's translation and rotation in scene units. |
-| [`public System.Boolean BodyTestMotion(Electron2D.RID body, Electron2D.PhysicsTestMotionParameters2D parameters, Electron2D.PhysicsTestMotionResult2D result = null)`](#member-50f3005ec257) | method | Tests a live body's shapes through their owning space without moving that body. |
-| [`public Electron2D.RID CapsuleShapeCreate()`](#member-049ee16299a6) | method | Creates a caller-owned capsule shape with its default geometry. |
-| [`public Electron2D.RID CircleShapeCreate()`](#member-e30b82b7c553) | method | Creates a caller-owned circle shape with its default geometry. |
-| [`public Electron2D.RID ConcavePolygonShapeCreate()`](#member-70fa68091826) | method | Creates a caller-owned empty paired-segment shape. |
-| [`public Electron2D.RID ConvexPolygonShapeCreate()`](#member-bab09e140095) | method | Creates a caller-owned empty convex polygon shape. |
-| [`public System.Single DampedSpringJointGetDamping(Electron2D.RID joint)`](#member-f4aae155d160) | method | Returns nonnegative axial drag coefficient in kilograms per second. |
-| [`public System.Single DampedSpringJointGetRestLength(Electron2D.RID joint)`](#member-4e627ba976f2) | method | Returns nonnegative relaxed separation in scene units; server zero is literal. |
-| [`public System.Single DampedSpringJointGetStiffness(Electron2D.RID joint)`](#member-f6db5d73a50c) | method | Returns nonnegative Hooke coefficient in kilograms per second squared. |
-| [`public System.Void DampedSpringJointSetDamping(Electron2D.RID joint, System.Single value)`](#member-7eb00e15c318) | method | Changes nonnegative axial drag coefficient in kilograms per second. |
-| [`public System.Void DampedSpringJointSetRestLength(Electron2D.RID joint, System.Single value)`](#member-a685146c38a3) | method | Changes nonnegative relaxed separation in scene units; server zero is literal. |
-| [`public System.Void DampedSpringJointSetStiffness(Electron2D.RID joint, System.Single value)`](#member-f089a3933dda) | method | Changes nonnegative Hooke coefficient in kilograms per second squared. |
-| [`public System.Void FreeRID(Electron2D.RID rid)`](#member-1eaa64edc518) | method | Frees a server-owned space, collider, shape or joint RID. |
-| [`public System.Void JointClear(Electron2D.RID joint)`](#member-3046d7d55979) | method | Clears the body connection while retaining the RID and collision policy. |
-| [`public Electron2D.RID JointCreate()`](#member-ec51693b7281) | method | Creates an empty caller-owned joint identity. |
-| [`public System.Void JointDisableCollisionsBetweenBodies(Electron2D.RID joint, System.Boolean disable)`](#member-d29dd84f7a2b) | method | Changes mutual contact suppression without changing the local anchors. |
-| [`public Electron2D.PhysicsServer.JointType JointGetType(Electron2D.RID joint)`](#member-8e05f1b33c53) | method | Returns the current configured role, including Empty for an unconnected resource. |
-| [`public System.Boolean JointIsDisabledCollisionsBetweenBodies(Electron2D.RID joint)`](#member-e07b1907b2db) | method | Returns the joint's stored mutual collision policy. |
-| [`public System.Void JointMakeDampedSpring(Electron2D.RID joint, Electron2D.Vector2 anchorA, Electron2D.Vector2 anchorB, Electron2D.RID bodyA, Electron2D.RID bodyB = default)`](#member-874f458a3a39) | method | Configures spring force between two sampled body-local anchors. |
-| [`public System.Void JointMakeGroove(Electron2D.RID joint, Electron2D.Vector2 groove1A, Electron2D.Vector2 groove2A, Electron2D.Vector2 anchorB, Electron2D.RID bodyA = default, Electron2D.RID bodyB = default)`](#member-8b7064e8ec63) | method | Configures a finite body-A groove and a freely rotating body-B anchor. |
-| [`public System.Void JointMakePin(Electron2D.RID joint, Electron2D.Vector2 anchor, Electron2D.RID bodyA, Electron2D.RID bodyB = default)`](#member-32749475a553) | method | Configures a pin at a finite global anchor. |
-| [`public System.Boolean PinJointGetAngularLimitEnabled(Electron2D.RID joint)`](#member-d479e0bc24f9) | method | Returns whether the relative angle is limited. |
-| [`public System.Single PinJointGetAngularLimitLower(Electron2D.RID joint)`](#member-1d8b6527f980) | method | Returns lower relative angle in radians. |
-| [`public System.Single PinJointGetAngularLimitUpper(Electron2D.RID joint)`](#member-a201eefcdb1f) | method | Returns upper relative angle in radians. |
-| [`public System.Boolean PinJointGetMotorEnabled(Electron2D.RID joint)`](#member-2fa6eb655842) | method | Returns whether the angular motor runs. |
-| [`public System.Single PinJointGetMotorMaxTorque(Electron2D.RID joint)`](#member-1e21a929bc69) | method | Returns finite nonnegative torque cap in newton-meters. |
-| [`public System.Single PinJointGetMotorTargetVelocity(Electron2D.RID joint)`](#member-61bb17cbb852) | method | Returns desired relative radians per second. |
-| [`public System.Void PinJointSetAngularLimitEnabled(Electron2D.RID joint, System.Boolean value)`](#member-fe65a349d026) | method | Changes whether the relative angle is limited. |
-| [`public System.Void PinJointSetAngularLimitLower(Electron2D.RID joint, System.Single value)`](#member-010e752b1cce) | method | Changes lower relative angle in radians. |
-| [`public System.Void PinJointSetAngularLimitUpper(Electron2D.RID joint, System.Single value)`](#member-e21107c088e1) | method | Changes upper relative angle in radians. |
-| [`public System.Void PinJointSetMotorEnabled(Electron2D.RID joint, System.Boolean value)`](#member-8021374d5c1d) | method | Changes whether the angular motor runs. |
-| [`public System.Void PinJointSetMotorMaxTorque(Electron2D.RID joint, System.Single value)`](#member-12cc0e6c3e54) | method | Changes finite nonnegative torque cap in newton-meters. |
-| [`public System.Void PinJointSetMotorTargetVelocity(Electron2D.RID joint, System.Single value)`](#member-500d45ff80ac) | method | Changes desired relative radians per second. |
-| [`public Electron2D.RID RectangleShapeCreate()`](#member-7f56e219b850) | method | Creates a caller-owned rectangle shape with its default geometry. |
-| [`public Electron2D.RID SegmentShapeCreate()`](#member-c85bd18fa289) | method | Creates a caller-owned segment shape with its default geometry. |
-| [`public Electron2D.RID SeparationRayShapeCreate()`](#member-1b370b378ddd) | method | Creates a caller-owned twenty-unit directed separation ray. |
-| [`public System.Void SetActive(System.Boolean active)`](#member-fbf5468ed6fc) | method | Enables or suspends subsequent physics-world steps process-wide. |
-| [`public Electron2D.Shape ShapeGetData(Electron2D.RID shape)`](#member-70eb1ba7b610) | method | Returns a caller-owned duplicate of server shape geometry. |
-| [`public System.Void ShapeSetData(Electron2D.RID shape, Electron2D.Shape data)`](#member-9e0a0c912c55) | method | Copies typed geometry into a server-owned shape RID. |
-| [`public Electron2D.RID SpaceCreate()`](#member-0540f017e5e3) | method | Creates an inactive physics space independent of any scene tree. |
-| [`public Electron2D.PhysicsDirectSpaceState SpaceGetDirectState(Electron2D.RID space)`](#member-7c8cc0b4a0be) | method | Returns a live direct-query view of a physics space. |
-| [`public System.Boolean SpaceIsActive(Electron2D.RID space)`](#member-f4c576166dd9) | method | Returns a physics space's local activation policy. |
-| [`public System.Void SpaceSetActive(Electron2D.RID space, System.Boolean active)`](#member-b1a3c346a5a1) | method | Enables or suspends one live scene or caller-owned physics space. |
-| [`public System.Void SpaceStep(Electron2D.RID space, System.Double delta)`](#member-e4a4489a4a05) | method | Advances one explicitly created space by a finite nonnegative fixed delta. |
+| [`public static System.Void AreaAddShape(Electron2D.RID area, Electron2D.RID shape, System.Nullable<Electron2D.Transform> transform = null, System.Boolean disabled = false)`](#member-a292aa8eb912) | method | Adds a typed server shape to an Area sensor as one indexed owner slot. |
+| [`public static System.Void AreaClearShapes(Electron2D.RID area)`](#member-bae2fa7f1a7b) | method | Removes all Area slots and sensor fixtures without freeing their shape resources. |
+| [`public static Electron2D.RID AreaCreate()`](#member-9eb5f32ad7c9) | method | Creates a detached sensor Area with layer and mask one. |
+| [`public static System.Single AreaGetAngularDamp(Electron2D.RID area)`](#member-4721a06bae58) | method | Gets signed angular damping in inverse seconds. |
+| [`public static Electron2D.Area.SpaceOverride AreaGetAngularDampSpaceOverride(Electron2D.RID area)`](#member-ed98ca1aede9) | method | Gets the angular damping reduction mode. |
+| [`public static System.UInt32 AreaGetCollisionLayer(Electron2D.RID area)`](#member-f9b283b23615) | method | Gets the Area's 32 collision-layer bits. |
+| [`public static System.UInt32 AreaGetCollisionMask(Electron2D.RID area)`](#member-c27f28176c53) | method | Gets the Area's directional overlap mask. |
+| [`public static System.Single AreaGetGravity(Electron2D.RID area)`](#member-5bf78d3c5af5) | method | Gets signed gravity strength in scene units per second squared. |
+| [`public static System.Boolean AreaGetGravityPoint(Electron2D.RID area)`](#member-8d00c599a4e2) | method | Gets whether the vector is a transformed attraction center. |
+| [`public static System.Single AreaGetGravityPointUnitDistance(Electron2D.RID area)`](#member-756d637d2753) | method | Gets the unit distance of inverse-square point gravity; nonpositive means constant strength. |
+| [`public static Electron2D.Area.SpaceOverride AreaGetGravitySpaceOverride(Electron2D.RID area)`](#member-cc8614dd8589) | method | Gets the gravity reduction mode. |
+| [`public static Electron2D.Vector2 AreaGetGravityVector(Electron2D.RID area)`](#member-0692b83b5c07) | method | Gets the unnormalized direction or local point center. |
+| [`public static System.Single AreaGetLinearDamp(Electron2D.RID area)`](#member-d955323fc7eb) | method | Gets signed linear damping in inverse seconds. |
+| [`public static Electron2D.Area.SpaceOverride AreaGetLinearDampSpaceOverride(Electron2D.RID area)`](#member-cdca9b8a84aa) | method | Gets the linear damping reduction mode. |
+| [`public static System.Int32 AreaGetPriority(Electron2D.RID area)`](#member-0804356ff4a6) | method | Gets the integer reduction priority; larger values run first. |
+| [`public static Electron2D.RID AreaGetShape(Electron2D.RID area, System.Int32 index)`](#member-37f4c979d522) | method | Returns the current shape resource RID at an Area's global logical index. |
+| [`public static System.Int32 AreaGetShapeCount(Electron2D.RID area)`](#member-4e0804343b72) | method | Gets the number of indexed shape slots on an Area, including disabled slots. |
+| [`public static Electron2D.Transform AreaGetShapeTransform(Electron2D.RID area, System.Int32 index)`](#member-b5e693c15ee9) | method | Returns an Area's effective slot-local translation and rotation. |
+| [`public static Electron2D.RID AreaGetSpace(Electron2D.RID area)`](#member-05f5226a0d98) | method | Gets the current Area space, or an empty RID while detached. |
+| [`public static Electron2D.Transform AreaGetTransform(Electron2D.RID area)`](#member-5559cf9adfe2) | method | Gets the Area's current global scene-unit pose. |
+| [`public static System.Void AreaRemoveShape(Electron2D.RID area, System.Int32 index)`](#member-e651f2add6da) | method | Removes one indexed Area shape slot and its fixtures. |
+| [`public static System.Void AreaSetAngularDamp(Electron2D.RID area, System.Single value)`](#member-07b4b0b2f0e8) | method | Sets signed angular damping in inverse seconds. |
+| [`public static System.Void AreaSetAngularDampSpaceOverride(Electron2D.RID area, Electron2D.Area.SpaceOverride value)`](#member-981d9944f45e) | method | Sets the angular damping reduction mode. |
+| [`public static System.Void AreaSetAreaMonitorCallback(Electron2D.RID area, System.Action<Electron2D.PhysicsServer.AreaBodyStatus, Electron2D.RID, System.UInt64, System.Int32, System.Int32> callback)`](#member-a312b97ac4bf) | method | Sets or clears the receiver's monitorable-Area pair callback. |
+| [`public static System.Void AreaSetCollisionLayer(Electron2D.RID area, System.UInt32 layer)`](#member-5c4957b0001f) | method | Sets an Area's 32 collision-layer bits. |
+| [`public static System.Void AreaSetCollisionMask(Electron2D.RID area, System.UInt32 mask)`](#member-3fcc61b2b28c) | method | Sets the Area's directional body/Area detection mask. |
+| [`public static System.Void AreaSetGravity(Electron2D.RID area, System.Single value)`](#member-599054e96ec7) | method | Sets signed gravity strength in scene units per second squared. |
+| [`public static System.Void AreaSetGravityPoint(Electron2D.RID area, System.Boolean value)`](#member-fa1f347b40bd) | method | Sets whether the vector is a transformed attraction center. |
+| [`public static System.Void AreaSetGravityPointUnitDistance(Electron2D.RID area, System.Single value)`](#member-5274369eaa75) | method | Sets the unit distance of inverse-square point gravity; nonpositive means constant strength. |
+| [`public static System.Void AreaSetGravitySpaceOverride(Electron2D.RID area, Electron2D.Area.SpaceOverride value)`](#member-8aac7f815516) | method | Sets the gravity reduction mode. |
+| [`public static System.Void AreaSetGravityVector(Electron2D.RID area, Electron2D.Vector2 value)`](#member-1a93ded30292) | method | Sets the unnormalized direction or local point center. |
+| [`public static System.Void AreaSetLinearDamp(Electron2D.RID area, System.Single value)`](#member-58b8e9bce57f) | method | Sets signed linear damping in inverse seconds. |
+| [`public static System.Void AreaSetLinearDampSpaceOverride(Electron2D.RID area, Electron2D.Area.SpaceOverride value)`](#member-f26e182925a4) | method | Sets the linear damping reduction mode. |
+| [`public static System.Void AreaSetMonitorCallback(Electron2D.RID area, System.Action<Electron2D.PhysicsServer.AreaBodyStatus, Electron2D.RID, System.UInt64, System.Int32, System.Int32> callback)`](#member-2a3f0e1e063b) | method | Sets or clears the receiver's body-pair overlap callback. |
+| [`public static System.Void AreaSetMonitorable(Electron2D.RID area, System.Boolean monitorable)`](#member-063269da581d) | method | Sets whether scene monitoring Areas may detect a server-created Area. |
+| [`public static System.Void AreaSetPriority(Electron2D.RID area, System.Int32 value)`](#member-8e7d9767618c) | method | Sets the integer reduction priority; larger values run first. |
+| [`public static System.Void AreaSetShape(Electron2D.RID area, System.Int32 index, Electron2D.RID shape)`](#member-e919e9a2a94e) | method | Replaces one Area's slot resource while retaining its index and local policies. |
+| [`public static System.Void AreaSetShapeDisabled(Electron2D.RID area, System.Int32 index, System.Boolean disabled)`](#member-a622571f9337) | method | Enables or disables one indexed Area shape slot. |
+| [`public static System.Void AreaSetShapeTransform(Electron2D.RID area, System.Int32 index, Electron2D.Transform transform)`](#member-058af00dd051) | method | Changes one Area slot's local pose without moving the Area or other slots. |
+| [`public static System.Void AreaSetSpace(Electron2D.RID area, Electron2D.RID space)`](#member-4b28df182a4a) | method | Moves an Area into a live space, or detaches it with an empty RID. |
+| [`public static System.Void AreaSetTransform(Electron2D.RID area, Electron2D.Transform transform)`](#member-c85d3e61a540) | method | Changes an Area's translation and rotation in scene units. |
+| [`public static System.Void BodyAddCollisionException(Electron2D.RID body, Electron2D.RID exceptedBody)`](#member-f102699e9199) | method | Excludes two bodies from ordinary contact and motion tests when either body lists the other. |
+| [`public static System.Void BodyAddConstantCentralForce(Electron2D.RID body, Electron2D.Vector2 force)`](#member-bcab17bc9ed2) | method | Adds a persistent central force without changing torque. |
+| [`public static System.Void BodyAddConstantForce(Electron2D.RID body, Electron2D.Vector2 force, Electron2D.Vector2 position = default)`](#member-f9305d14676c) | method | Adds persistent force and its moment about the current center. |
+| [`public static System.Void BodyAddConstantTorque(Electron2D.RID body, System.Single torque)`](#member-09fc8ddba4f6) | method | Adds persistent torque without changing force. |
+| [`public static System.Void BodyAddShape(Electron2D.RID body, Electron2D.RID shape, System.Nullable<Electron2D.Transform> transform = null, System.Boolean disabled = false)`](#member-dfaea0e0d8a5) | method | Adds a typed server shape to a body as one indexed owner slot. |
+| [`public static System.Void BodyApplyCentralForce(Electron2D.RID body, Electron2D.Vector2 force)`](#member-d0267cfb5d8f) | method | Applies a force for the next eligible fixed step without adding torque. |
+| [`public static System.Void BodyApplyCentralImpulse(Electron2D.RID body, Electron2D.Vector2 impulse)`](#member-84293cd2fc3c) | method | Applies an instantaneous impulse without adding angular motion. |
+| [`public static System.Void BodyApplyForce(Electron2D.RID body, Electron2D.Vector2 force, Electron2D.Vector2 position = default)`](#member-35c728139e43) | method | Applies a positioned force for the next eligible fixed step. |
+| [`public static System.Void BodyApplyImpulse(Electron2D.RID body, Electron2D.Vector2 impulse, Electron2D.Vector2 position = default)`](#member-bdaacac154fc) | method | Applies an instantaneous positioned impulse using the current mass profile. |
+| [`public static System.Void BodyApplyTorque(Electron2D.RID body, System.Single torque)`](#member-c34d405ec893) | method | Applies torque for the next eligible fixed step. |
+| [`public static System.Void BodyApplyTorqueImpulse(Electron2D.RID body, System.Single impulse)`](#member-65248f2dc7bd) | method | Applies an instantaneous angular impulse. |
+| [`public static System.Void BodyClearShapes(Electron2D.RID body)`](#member-338676a58112) | method | Removes all body slots and fixtures without freeing their shape resources. |
+| [`public static Electron2D.RID BodyCreate()`](#member-eafddba1bb5b) | method | Creates a detached rigid body with layer and mask one. |
+| [`public static System.Single BodyGetAngularDamp(Electron2D.RID body)`](#member-736cde9f8f19) | method | Gets configured angular damping in inverse seconds. |
+| [`public static Electron2D.RigidBody.DampMode BodyGetAngularDampMode(Electron2D.RID body)`](#member-f63eb66fdb9c) | method | Gets the angular damping combination policy. |
+| [`public static System.Single BodyGetBounce(Electron2D.RID body)`](#member-5e9ba7421829) | method | Gets effective signed restitution, including the scene material projection. |
+| [`public static Electron2D.Vector2 BodyGetCenterOfMass(Electron2D.RID body)`](#member-ad21542ced19) | method | Gets the configured or most recently resolved local center of mass. |
+| [`public static Electron2D.Vector2 BodyGetConstantForce(Electron2D.RID body)`](#member-e5569b28529f) | method | Returns the persistent global force in scene units. |
+| [`public static System.Single BodyGetConstantTorque(Electron2D.RID body)`](#member-763e5168b650) | method | Returns persistent torque in scene units. |
+| [`public static Electron2D.PhysicsDirectBodyState BodyGetDirectState(Electron2D.RID body)`](#member-75915482dd78) | method | Gets a live owner-thread view of an attached body, or null while detached. |
+| [`public static System.Single BodyGetFriction(Electron2D.RID body)`](#member-f28cdcd32251) | method | Gets effective signed friction, including a scene material projection. |
+| [`public static System.Single BodyGetGravityScale(Electron2D.RID body)`](#member-1189acd338b9) | method | Gets the body's configured gravity multiplier. |
+| [`public static System.Single BodyGetInertia(Electron2D.RID body)`](#member-3742aba06f2d) | method | Gets configured or most recently resolved rotational inertia in scene units. |
+| [`public static System.Single BodyGetLinearDamp(Electron2D.RID body)`](#member-a066c705ffcc) | method | Gets configured linear damping in inverse seconds. |
+| [`public static Electron2D.RigidBody.DampMode BodyGetLinearDampMode(Electron2D.RID body)`](#member-66d3189fa9c9) | method | Gets the linear damping combination policy. |
+| [`public static System.Single BodyGetMass(Electron2D.RID body)`](#member-9db2f00145d6) | method | Gets the body's configured mass in kilograms. |
+| [`public static System.Int32 BodyGetMaxContactsReported(Electron2D.RID body)`](#member-2f0d98acb484) | method | Gets the body's configured contact-point limit. |
+| [`public static Electron2D.PhysicsServer.BodyMode BodyGetMode(Electron2D.RID body)`](#member-915ce41d1f57) | method | Gets the body's current motion mode. |
+| [`public static Electron2D.RID BodyGetShape(Electron2D.RID body, System.Int32 index)`](#member-dc8c93c3e5a5) | method | Returns the current shape resource RID at a body's global logical index. |
+| [`public static System.Int32 BodyGetShapeCount(Electron2D.RID body)`](#member-92587ee5bcdd) | method | Gets the number of indexed shape slots on a body, including disabled slots. |
+| [`public static Electron2D.Transform BodyGetShapeTransform(Electron2D.RID body, System.Int32 index)`](#member-7fa41fa16c5a) | method | Returns a body's effective slot-local translation and rotation. |
+| [`public static Electron2D.RID BodyGetSpace(Electron2D.RID body)`](#member-0fae46b0329d) | method | Gets the current body space, or an empty RID while detached. |
+| [`public static Electron2D.Transform BodyGetTransform(Electron2D.RID body)`](#member-d9b0e189eab2) | method | Returns the body's current solver transform. |
+| [`public static System.Boolean BodyIsOmittingForceIntegration(Electron2D.RID body)`](#member-22ae4e91f9e7) | method | Tests whether a body omits automatic force integration. |
+| [`public static System.Void BodyRemoveCollisionException(Electron2D.RID body, Electron2D.RID exceptedBody)`](#member-1b4eb0a56f58) | method | Removes one body-owned collision exception entry. |
+| [`public static System.Void BodyRemoveShape(Electron2D.RID body, System.Int32 index)`](#member-98e5d645d52a) | method | Removes one indexed body shape slot and its fixtures. |
+| [`public static System.Void BodyResetMassProperties(Electron2D.RID body)`](#member-1e557b7c1c40) | method | Restores automatic center and inertia while retaining configured body mass. |
+| [`public static System.Void BodySetAngularDamp(Electron2D.RID body, System.Single damp)`](#member-84ba2cbed31c) | method | Sets signed angular damping in inverse seconds. |
+| [`public static System.Void BodySetAngularDampMode(Electron2D.RID body, Electron2D.RigidBody.DampMode mode)`](#member-0c49afcb1d67) | method | Chooses whether body angular damping combines with or replaces selected fields. |
+| [`public static System.Void BodySetBounce(Electron2D.RID body, System.Single bounce)`](#member-f81e52b21e4f) | method | Sets signed restitution; negative values project absorbent-surface subtraction. |
+| [`public static System.Void BodySetCenterOfMass(Electron2D.RID body, Electron2D.Vector2 center)`](#member-b19c35e1ecd1) | method | Sets a custom center of mass relative to body origin in local scene units. |
+| [`public static System.Void BodySetCollisionLayer(Electron2D.RID body, System.UInt32 layer)`](#member-f8a683a5943b) | method | Sets a body's 32 collision-layer bits. |
+| [`public static System.Void BodySetCollisionMask(Electron2D.RID body, System.UInt32 mask)`](#member-78e2daf9362c) | method | Sets a body's 32 collision-mask bits. |
+| [`public static System.Void BodySetConstantForce(Electron2D.RID body, Electron2D.Vector2 force)`](#member-2b010dfdc541) | method | Replaces the persistent global force. |
+| [`public static System.Void BodySetConstantTorque(Electron2D.RID body, System.Single torque)`](#member-0508e05ad793) | method | Replaces the persistent torque. |
+| [`public static System.Void BodySetForceIntegrationCallback(Electron2D.RID body, System.Action<Electron2D.PhysicsDirectBodyState> callback)`](#member-5bfac7b1fdb7) | method | Sets or clears the body's post-solver force-integration callback. |
+| [`public static System.Void BodySetForceIntegrationCallback<T>(Electron2D.RID body, Action<Electron2D.PhysicsDirectBodyState, T> callback, T userData)`](#member-eca8e07c5ca4) | method | Sets a post-solver force callback with strongly typed user data. |
+| [`public static System.Void BodySetFriction(Electron2D.RID body, System.Single friction)`](#member-28ebc1432292) | method | Sets signed friction; negative values project rough-surface precedence. |
+| [`public static System.Void BodySetGravityScale(Electron2D.RID body, System.Single scale)`](#member-e785f764f33c) | method | Sets the signed multiplier of resolved Area/world gravity. |
+| [`public static System.Void BodySetInertia(Electron2D.RID body, System.Single inertia)`](#member-7e18f65f9379) | method | Sets rotational inertia in kilograms times squared scene units. |
+| [`public static System.Void BodySetLinearDamp(Electron2D.RID body, System.Single damp)`](#member-a0d8096e6cc9) | method | Sets signed linear damping in inverse seconds. |
+| [`public static System.Void BodySetLinearDampMode(Electron2D.RID body, Electron2D.RigidBody.DampMode mode)`](#member-bd6c85be064b) | method | Chooses whether body linear damping combines with or replaces selected fields. |
+| [`public static System.Void BodySetLinearVelocity(Electron2D.RID body, Electron2D.Vector2 velocity)`](#member-2905c2757f99) | method | Sets the body's finite linear velocity in scene units per second. |
+| [`public static System.Void BodySetMass(Electron2D.RID body, System.Single mass)`](#member-2fb247fe74c5) | method | Sets a body's positive finite mass in kilograms. |
+| [`public static System.Void BodySetMaxContactsReported(Electron2D.RID body, System.Int32 amount)`](#member-31d3d450c8b5) | method | Sets the maximum retained contact-point count for a body. |
+| [`public static System.Void BodySetMode(Electron2D.RID body, Electron2D.PhysicsServer.BodyMode mode)`](#member-aef6a8520e63) | method | Changes a body among static, kinematic and dynamic modes. |
+| [`public static System.Void BodySetOmitForceIntegration(Electron2D.RID body, System.Boolean enable)`](#member-ff55890c8e5a) | method | Enables or disables omission of automatic gravity, damping and accumulated forces. |
+| [`public static System.Void BodySetShape(Electron2D.RID body, System.Int32 index, Electron2D.RID shape)`](#member-258be78dd8d5) | method | Replaces one body's slot resource while retaining its index and local policies. |
+| [`public static System.Void BodySetShapeAsOneWayCollision(Electron2D.RID body, System.Int32 index, System.Boolean enable, System.Single margin, System.Nullable<Electron2D.Vector2> direction = null)`](#member-5d78afed0157) | method | Changes one body slot's one-way policy for contacts and body motion tests. |
+| [`public static System.Void BodySetShapeDisabled(Electron2D.RID body, System.Int32 index, System.Boolean disabled)`](#member-74a2879df9a8) | method | Enables or disables one indexed body shape slot. |
+| [`public static System.Void BodySetShapeTransform(Electron2D.RID body, System.Int32 index, Electron2D.Transform transform)`](#member-1458ef12eb76) | method | Changes one body slot's local pose without moving the body or other slots. |
+| [`public static System.Void BodySetSpace(Electron2D.RID body, Electron2D.RID space)`](#member-f36b0f27c7d9) | method | Moves a body into a live space, or detaches it with an empty RID. |
+| [`public static System.Void BodySetStateSyncCallback(Electron2D.RID body, System.Action<Electron2D.PhysicsDirectBodyState> callback)`](#member-ca9ea8b5ee9a) | method | Sets or clears an owner-thread observer of the body's solved state. |
+| [`public static System.Void BodySetTransform(Electron2D.RID body, Electron2D.Transform transform)`](#member-e9aeef070444) | method | Changes a body's translation and rotation in scene units. |
+| [`public static System.Boolean BodyTestMotion(Electron2D.RID body, Electron2D.PhysicsTestMotionParameters2D parameters, Electron2D.PhysicsTestMotionResult2D result = null)`](#member-50f3005ec257) | method | Tests a live body's shapes through their owning space without moving that body. |
+| [`public static Electron2D.RID CapsuleShapeCreate()`](#member-049ee16299a6) | method | Creates a caller-owned capsule shape with its default geometry. |
+| [`public static Electron2D.RID CircleShapeCreate()`](#member-e30b82b7c553) | method | Creates a caller-owned circle shape with its default geometry. |
+| [`public static Electron2D.RID ConcavePolygonShapeCreate()`](#member-70fa68091826) | method | Creates a caller-owned empty paired-segment shape. |
+| [`public static Electron2D.RID ConvexPolygonShapeCreate()`](#member-bab09e140095) | method | Creates a caller-owned empty convex polygon shape. |
+| [`public static System.Single DampedSpringJointGetDamping(Electron2D.RID joint)`](#member-f4aae155d160) | method | Returns nonnegative axial drag coefficient in kilograms per second. |
+| [`public static System.Single DampedSpringJointGetRestLength(Electron2D.RID joint)`](#member-4e627ba976f2) | method | Returns nonnegative relaxed separation in scene units; server zero is literal. |
+| [`public static System.Single DampedSpringJointGetStiffness(Electron2D.RID joint)`](#member-f6db5d73a50c) | method | Returns nonnegative Hooke coefficient in kilograms per second squared. |
+| [`public static System.Void DampedSpringJointSetDamping(Electron2D.RID joint, System.Single value)`](#member-7eb00e15c318) | method | Changes nonnegative axial drag coefficient in kilograms per second. |
+| [`public static System.Void DampedSpringJointSetRestLength(Electron2D.RID joint, System.Single value)`](#member-a685146c38a3) | method | Changes nonnegative relaxed separation in scene units; server zero is literal. |
+| [`public static System.Void DampedSpringJointSetStiffness(Electron2D.RID joint, System.Single value)`](#member-f089a3933dda) | method | Changes nonnegative Hooke coefficient in kilograms per second squared. |
+| [`public static System.Void FreeRID(Electron2D.RID rid)`](#member-1eaa64edc518) | method | Frees a server-owned space, collider, shape or joint RID. |
+| [`public static System.Void JointClear(Electron2D.RID joint)`](#member-3046d7d55979) | method | Clears the body connection while retaining the RID and collision policy. |
+| [`public static Electron2D.RID JointCreate()`](#member-ec51693b7281) | method | Creates an empty caller-owned joint identity. |
+| [`public static System.Void JointDisableCollisionsBetweenBodies(Electron2D.RID joint, System.Boolean disable)`](#member-d29dd84f7a2b) | method | Changes mutual contact suppression without changing the local anchors. |
+| [`public static Electron2D.PhysicsServer.JointType JointGetType(Electron2D.RID joint)`](#member-8e05f1b33c53) | method | Returns the current configured role, including Empty for an unconnected resource. |
+| [`public static System.Boolean JointIsDisabledCollisionsBetweenBodies(Electron2D.RID joint)`](#member-e07b1907b2db) | method | Returns the joint's stored mutual collision policy. |
+| [`public static System.Void JointMakeDampedSpring(Electron2D.RID joint, Electron2D.Vector2 anchorA, Electron2D.Vector2 anchorB, Electron2D.RID bodyA, Electron2D.RID bodyB = default)`](#member-874f458a3a39) | method | Configures spring force between two sampled body-local anchors. |
+| [`public static System.Void JointMakeGroove(Electron2D.RID joint, Electron2D.Vector2 groove1A, Electron2D.Vector2 groove2A, Electron2D.Vector2 anchorB, Electron2D.RID bodyA = default, Electron2D.RID bodyB = default)`](#member-8b7064e8ec63) | method | Configures a finite body-A groove and a freely rotating body-B anchor. |
+| [`public static System.Void JointMakePin(Electron2D.RID joint, Electron2D.Vector2 anchor, Electron2D.RID bodyA, Electron2D.RID bodyB = default)`](#member-32749475a553) | method | Configures a pin at a finite global anchor. |
+| [`public static System.Boolean PinJointGetAngularLimitEnabled(Electron2D.RID joint)`](#member-d479e0bc24f9) | method | Returns whether the relative angle is limited. |
+| [`public static System.Single PinJointGetAngularLimitLower(Electron2D.RID joint)`](#member-1d8b6527f980) | method | Returns lower relative angle in radians. |
+| [`public static System.Single PinJointGetAngularLimitUpper(Electron2D.RID joint)`](#member-a201eefcdb1f) | method | Returns upper relative angle in radians. |
+| [`public static System.Boolean PinJointGetMotorEnabled(Electron2D.RID joint)`](#member-2fa6eb655842) | method | Returns whether the angular motor runs. |
+| [`public static System.Single PinJointGetMotorMaxTorque(Electron2D.RID joint)`](#member-1e21a929bc69) | method | Returns finite nonnegative torque cap in newton-meters. |
+| [`public static System.Single PinJointGetMotorTargetVelocity(Electron2D.RID joint)`](#member-61bb17cbb852) | method | Returns desired relative radians per second. |
+| [`public static System.Void PinJointSetAngularLimitEnabled(Electron2D.RID joint, System.Boolean value)`](#member-fe65a349d026) | method | Changes whether the relative angle is limited. |
+| [`public static System.Void PinJointSetAngularLimitLower(Electron2D.RID joint, System.Single value)`](#member-010e752b1cce) | method | Changes lower relative angle in radians. |
+| [`public static System.Void PinJointSetAngularLimitUpper(Electron2D.RID joint, System.Single value)`](#member-e21107c088e1) | method | Changes upper relative angle in radians. |
+| [`public static System.Void PinJointSetMotorEnabled(Electron2D.RID joint, System.Boolean value)`](#member-8021374d5c1d) | method | Changes whether the angular motor runs. |
+| [`public static System.Void PinJointSetMotorMaxTorque(Electron2D.RID joint, System.Single value)`](#member-12cc0e6c3e54) | method | Changes finite nonnegative torque cap in newton-meters. |
+| [`public static System.Void PinJointSetMotorTargetVelocity(Electron2D.RID joint, System.Single value)`](#member-500d45ff80ac) | method | Changes desired relative radians per second. |
+| [`public static Electron2D.RID RectangleShapeCreate()`](#member-7f56e219b850) | method | Creates a caller-owned rectangle shape with its default geometry. |
+| [`public static Electron2D.RID SegmentShapeCreate()`](#member-c85bd18fa289) | method | Creates a caller-owned segment shape with its default geometry. |
+| [`public static Electron2D.RID SeparationRayShapeCreate()`](#member-1b370b378ddd) | method | Creates a caller-owned twenty-unit directed separation ray. |
+| [`public static System.Void SetActive(System.Boolean active)`](#member-fbf5468ed6fc) | method | Enables or suspends subsequent physics-world steps process-wide. |
+| [`public static Electron2D.Shape ShapeGetData(Electron2D.RID shape)`](#member-70eb1ba7b610) | method | Returns a caller-owned duplicate of server shape geometry. |
+| [`public static System.Void ShapeSetData(Electron2D.RID shape, Electron2D.Shape data)`](#member-9e0a0c912c55) | method | Copies typed geometry into a server-owned shape RID. |
+| [`public static Electron2D.RID SpaceCreate()`](#member-0540f017e5e3) | method | Creates an inactive physics space independent of any scene tree. |
+| [`public static Electron2D.PhysicsDirectSpaceState SpaceGetDirectState(Electron2D.RID space)`](#member-7c8cc0b4a0be) | method | Returns a live direct-query view of a physics space. |
+| [`public static System.Boolean SpaceIsActive(Electron2D.RID space)`](#member-f4c576166dd9) | method | Returns a physics space's local activation policy. |
+| [`public static System.Void SpaceSetActive(Electron2D.RID space, System.Boolean active)`](#member-b1a3c346a5a1) | method | Enables or suspends one live scene or caller-owned physics space. |
+| [`public static System.Void SpaceStep(Electron2D.RID space, System.Double delta)`](#member-e4a4489a4a05) | method | Advances one explicitly created space by a finite nonnegative fixed delta. |
 | [`protected override System.Void ValidateDisposal()`](#member-c5ac6d877dd5) | method |  |
-| [`public static Electron2D.PhysicsServer Instance { get;  }`](#member-5e8630bd3268) | property | Gets the process-wide server for physics resources and scene spaces. |
 
 ## Member Details
 
@@ -188,7 +191,7 @@ public sealed class Electron2D.PhysicsServer
 Kind: `method`
 
 ```csharp
-public System.Void AreaAddShape(Electron2D.RID area, Electron2D.RID shape, System.Nullable<Electron2D.Transform> transform = null, System.Boolean disabled = false)
+public static System.Void AreaAddShape(Electron2D.RID area, Electron2D.RID shape, System.Nullable<Electron2D.Transform> transform = null, System.Boolean disabled = false)
 ```
 
 #### Summary
@@ -208,7 +211,7 @@ Adds a typed server shape to an Area sensor as one indexed owner slot.
 Kind: `method`
 
 ```csharp
-public System.Void AreaClearShapes(Electron2D.RID area)
+public static System.Void AreaClearShapes(Electron2D.RID area)
 ```
 
 #### Summary
@@ -234,7 +237,7 @@ Scene owner identities and child nodes remain; a later child resource edit can r
 Kind: `method`
 
 ```csharp
-public Electron2D.RID AreaCreate()
+public static Electron2D.RID AreaCreate()
 ```
 
 #### Summary
@@ -251,7 +254,7 @@ A caller-owned Area RID.
 Kind: `method`
 
 ```csharp
-public System.Single AreaGetAngularDamp(Electron2D.RID area)
+public static System.Single AreaGetAngularDamp(Electron2D.RID area)
 ```
 
 #### Summary
@@ -281,7 +284,7 @@ The stored value; default one.
 Kind: `method`
 
 ```csharp
-public Electron2D.Area.SpaceOverride AreaGetAngularDampSpaceOverride(Electron2D.RID area)
+public static Electron2D.Area.SpaceOverride AreaGetAngularDampSpaceOverride(Electron2D.RID area)
 ```
 
 #### Summary
@@ -307,7 +310,7 @@ The stored value; default Disabled.
 Kind: `method`
 
 ```csharp
-public System.UInt32 AreaGetCollisionLayer(Electron2D.RID area)
+public static System.UInt32 AreaGetCollisionLayer(Electron2D.RID area)
 ```
 
 #### Summary
@@ -333,7 +336,7 @@ Current categories; default one.
 Kind: `method`
 
 ```csharp
-public System.UInt32 AreaGetCollisionMask(Electron2D.RID area)
+public static System.UInt32 AreaGetCollisionMask(Electron2D.RID area)
 ```
 
 #### Summary
@@ -359,7 +362,7 @@ Current accepted category bits; default one.
 Kind: `method`
 
 ```csharp
-public System.Single AreaGetGravity(Electron2D.RID area)
+public static System.Single AreaGetGravity(Electron2D.RID area)
 ```
 
 #### Summary
@@ -389,7 +392,7 @@ The stored value; default 9.80665 for server-only Areas; 980 for scene Areas.
 Kind: `method`
 
 ```csharp
-public System.Boolean AreaGetGravityPoint(Electron2D.RID area)
+public static System.Boolean AreaGetGravityPoint(Electron2D.RID area)
 ```
 
 #### Summary
@@ -415,7 +418,7 @@ The stored value; default false.
 Kind: `method`
 
 ```csharp
-public System.Single AreaGetGravityPointUnitDistance(Electron2D.RID area)
+public static System.Single AreaGetGravityPointUnitDistance(Electron2D.RID area)
 ```
 
 #### Summary
@@ -441,7 +444,7 @@ The stored value; default zero.
 Kind: `method`
 
 ```csharp
-public Electron2D.Area.SpaceOverride AreaGetGravitySpaceOverride(Electron2D.RID area)
+public static Electron2D.Area.SpaceOverride AreaGetGravitySpaceOverride(Electron2D.RID area)
 ```
 
 #### Summary
@@ -467,7 +470,7 @@ The stored value; default Disabled.
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2 AreaGetGravityVector(Electron2D.RID area)
+public static Electron2D.Vector2 AreaGetGravityVector(Electron2D.RID area)
 ```
 
 #### Summary
@@ -497,7 +500,7 @@ The stored value; default (0, -1) for server-only Areas; (0, 1) for scene Areas.
 Kind: `method`
 
 ```csharp
-public System.Single AreaGetLinearDamp(Electron2D.RID area)
+public static System.Single AreaGetLinearDamp(Electron2D.RID area)
 ```
 
 #### Summary
@@ -527,7 +530,7 @@ The stored value; default 0.1.
 Kind: `method`
 
 ```csharp
-public Electron2D.Area.SpaceOverride AreaGetLinearDampSpaceOverride(Electron2D.RID area)
+public static Electron2D.Area.SpaceOverride AreaGetLinearDampSpaceOverride(Electron2D.RID area)
 ```
 
 #### Summary
@@ -553,7 +556,7 @@ The stored value; default Disabled.
 Kind: `method`
 
 ```csharp
-public System.Int32 AreaGetPriority(Electron2D.RID area)
+public static System.Int32 AreaGetPriority(Electron2D.RID area)
 ```
 
 #### Summary
@@ -579,7 +582,7 @@ The stored value; default zero for a bounded Area, -1 for a space.
 Kind: `method`
 
 ```csharp
-public Electron2D.RID AreaGetShape(Electron2D.RID area, System.Int32 index)
+public static Electron2D.RID AreaGetShape(Electron2D.RID area, System.Int32 index)
 ```
 
 #### Summary
@@ -607,7 +610,7 @@ The borrowed shape RID, or empty for a retained disposed resource slot.
 Kind: `method`
 
 ```csharp
-public System.Int32 AreaGetShapeCount(Electron2D.RID area)
+public static System.Int32 AreaGetShapeCount(Electron2D.RID area)
 ```
 
 #### Summary
@@ -628,7 +631,7 @@ The current slot count.
 Kind: `method`
 
 ```csharp
-public Electron2D.Transform AreaGetShapeTransform(Electron2D.RID area, System.Int32 index)
+public static Electron2D.Transform AreaGetShapeTransform(Electron2D.RID area, System.Int32 index)
 ```
 
 #### Summary
@@ -656,7 +659,7 @@ The configured local pose, including a raw per-slot override.
 Kind: `method`
 
 ```csharp
-public Electron2D.RID AreaGetSpace(Electron2D.RID area)
+public static Electron2D.RID AreaGetSpace(Electron2D.RID area)
 ```
 
 #### Summary
@@ -677,7 +680,7 @@ The current space identity or default.
 Kind: `method`
 
 ```csharp
-public Electron2D.Transform AreaGetTransform(Electron2D.RID area)
+public static Electron2D.Transform AreaGetTransform(Electron2D.RID area)
 ```
 
 #### Summary
@@ -703,7 +706,7 @@ Stored scene or server translation and rotation.
 Kind: `method`
 
 ```csharp
-public System.Void AreaRemoveShape(Electron2D.RID area, System.Int32 index)
+public static System.Void AreaRemoveShape(Electron2D.RID area, System.Int32 index)
 ```
 
 #### Summary
@@ -721,7 +724,7 @@ Removes one indexed Area shape slot and its fixtures.
 Kind: `method`
 
 ```csharp
-public System.Void AreaSetAngularDamp(Electron2D.RID area, System.Single value)
+public static System.Void AreaSetAngularDamp(Electron2D.RID area, System.Single value)
 ```
 
 #### Summary
@@ -749,7 +752,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 Kind: `method`
 
 ```csharp
-public System.Void AreaSetAngularDampSpaceOverride(Electron2D.RID area, Electron2D.Area.SpaceOverride value)
+public static System.Void AreaSetAngularDampSpaceOverride(Electron2D.RID area, Electron2D.Area.SpaceOverride value)
 ```
 
 #### Summary
@@ -777,7 +780,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 Kind: `method`
 
 ```csharp
-public System.Void AreaSetAreaMonitorCallback(Electron2D.RID area, System.Action<Electron2D.PhysicsServer.AreaBodyStatus, Electron2D.RID, System.UInt64, System.Int32, System.Int32> callback)
+public static System.Void AreaSetAreaMonitorCallback(Electron2D.RID area, System.Action<Electron2D.PhysicsServer.AreaBodyStatus, Electron2D.RID, System.UInt64, System.Int32, System.Int32> callback)
 ```
 
 #### Summary
@@ -804,7 +807,7 @@ Replacing either callback resets both pair histories. Only monitorable other Are
 Kind: `method`
 
 ```csharp
-public System.Void AreaSetCollisionLayer(Electron2D.RID area, System.UInt32 layer)
+public static System.Void AreaSetCollisionLayer(Electron2D.RID area, System.UInt32 layer)
 ```
 
 #### Summary
@@ -822,7 +825,7 @@ Sets an Area's 32 collision-layer bits.
 Kind: `method`
 
 ```csharp
-public System.Void AreaSetCollisionMask(Electron2D.RID area, System.UInt32 mask)
+public static System.Void AreaSetCollisionMask(Electron2D.RID area, System.UInt32 mask)
 ```
 
 #### Summary
@@ -845,7 +848,7 @@ Sets the Area's directional body/Area detection mask.
 Kind: `method`
 
 ```csharp
-public System.Void AreaSetGravity(Electron2D.RID area, System.Single value)
+public static System.Void AreaSetGravity(Electron2D.RID area, System.Single value)
 ```
 
 #### Summary
@@ -873,7 +876,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 Kind: `method`
 
 ```csharp
-public System.Void AreaSetGravityPoint(Electron2D.RID area, System.Boolean value)
+public static System.Void AreaSetGravityPoint(Electron2D.RID area, System.Boolean value)
 ```
 
 #### Summary
@@ -900,7 +903,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 Kind: `method`
 
 ```csharp
-public System.Void AreaSetGravityPointUnitDistance(Electron2D.RID area, System.Single value)
+public static System.Void AreaSetGravityPointUnitDistance(Electron2D.RID area, System.Single value)
 ```
 
 #### Summary
@@ -928,7 +931,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 Kind: `method`
 
 ```csharp
-public System.Void AreaSetGravitySpaceOverride(Electron2D.RID area, Electron2D.Area.SpaceOverride value)
+public static System.Void AreaSetGravitySpaceOverride(Electron2D.RID area, Electron2D.Area.SpaceOverride value)
 ```
 
 #### Summary
@@ -956,7 +959,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 Kind: `method`
 
 ```csharp
-public System.Void AreaSetGravityVector(Electron2D.RID area, Electron2D.Vector2 value)
+public static System.Void AreaSetGravityVector(Electron2D.RID area, Electron2D.Vector2 value)
 ```
 
 #### Summary
@@ -984,7 +987,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 Kind: `method`
 
 ```csharp
-public System.Void AreaSetLinearDamp(Electron2D.RID area, System.Single value)
+public static System.Void AreaSetLinearDamp(Electron2D.RID area, System.Single value)
 ```
 
 #### Summary
@@ -1012,7 +1015,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 Kind: `method`
 
 ```csharp
-public System.Void AreaSetLinearDampSpaceOverride(Electron2D.RID area, Electron2D.Area.SpaceOverride value)
+public static System.Void AreaSetLinearDampSpaceOverride(Electron2D.RID area, Electron2D.Area.SpaceOverride value)
 ```
 
 #### Summary
@@ -1040,7 +1043,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 Kind: `method`
 
 ```csharp
-public System.Void AreaSetMonitorCallback(Electron2D.RID area, System.Action<Electron2D.PhysicsServer.AreaBodyStatus, Electron2D.RID, System.UInt64, System.Int32, System.Int32> callback)
+public static System.Void AreaSetMonitorCallback(Electron2D.RID area, System.Action<Electron2D.PhysicsServer.AreaBodyStatus, Electron2D.RID, System.UInt64, System.Int32, System.Int32> callback)
 ```
 
 #### Summary
@@ -1067,7 +1070,7 @@ Registration resets pending pair history; current overlaps enter at the next non
 Kind: `method`
 
 ```csharp
-public System.Void AreaSetMonitorable(Electron2D.RID area, System.Boolean monitorable)
+public static System.Void AreaSetMonitorable(Electron2D.RID area, System.Boolean monitorable)
 ```
 
 #### Summary
@@ -1089,7 +1092,7 @@ The next nonzero overlap scan adopts the policy. Attached changes require the sp
 Kind: `method`
 
 ```csharp
-public System.Void AreaSetPriority(Electron2D.RID area, System.Int32 value)
+public static System.Void AreaSetPriority(Electron2D.RID area, System.Int32 value)
 ```
 
 #### Summary
@@ -1116,7 +1119,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 Kind: `method`
 
 ```csharp
-public System.Void AreaSetShape(Electron2D.RID area, System.Int32 index, Electron2D.RID shape)
+public static System.Void AreaSetShape(Electron2D.RID area, System.Int32 index, Electron2D.RID shape)
 ```
 
 #### Summary
@@ -1145,7 +1148,7 @@ The collider borrows geometry; it does not free either resource. Child node prop
 Kind: `method`
 
 ```csharp
-public System.Void AreaSetShapeDisabled(Electron2D.RID area, System.Int32 index, System.Boolean disabled)
+public static System.Void AreaSetShapeDisabled(Electron2D.RID area, System.Int32 index, System.Boolean disabled)
 ```
 
 #### Summary
@@ -1164,7 +1167,7 @@ Enables or disables one indexed Area shape slot.
 Kind: `method`
 
 ```csharp
-public System.Void AreaSetShapeTransform(Electron2D.RID area, System.Int32 index, Electron2D.Transform transform)
+public static System.Void AreaSetShapeTransform(Electron2D.RID area, System.Int32 index, Electron2D.Transform transform)
 ```
 
 #### Summary
@@ -1193,7 +1196,7 @@ A later group or child transform edit replaces its slot overrides.
 Kind: `method`
 
 ```csharp
-public System.Void AreaSetSpace(Electron2D.RID area, Electron2D.RID space)
+public static System.Void AreaSetSpace(Electron2D.RID area, Electron2D.RID space)
 ```
 
 #### Summary
@@ -1211,7 +1214,7 @@ Moves an Area into a live space, or detaches it with an empty RID.
 Kind: `method`
 
 ```csharp
-public System.Void AreaSetTransform(Electron2D.RID area, Electron2D.Transform transform)
+public static System.Void AreaSetTransform(Electron2D.RID area, Electron2D.Transform transform)
 ```
 
 #### Summary
@@ -1229,7 +1232,7 @@ Changes an Area's translation and rotation in scene units.
 Kind: `method`
 
 ```csharp
-public System.Void BodyAddCollisionException(Electron2D.RID body, Electron2D.RID exceptedBody)
+public static System.Void BodyAddCollisionException(Electron2D.RID body, Electron2D.RID exceptedBody)
 ```
 
 #### Summary
@@ -1252,7 +1255,7 @@ Excludes two bodies from ordinary contact and motion tests when either body list
 Kind: `method`
 
 ```csharp
-public System.Void BodyAddConstantCentralForce(Electron2D.RID body, Electron2D.Vector2 force)
+public static System.Void BodyAddConstantCentralForce(Electron2D.RID body, Electron2D.Vector2 force)
 ```
 
 #### Summary
@@ -1275,7 +1278,7 @@ Adds a persistent central force without changing torque.
 Kind: `method`
 
 ```csharp
-public System.Void BodyAddConstantForce(Electron2D.RID body, Electron2D.Vector2 force, Electron2D.Vector2 position = default)
+public static System.Void BodyAddConstantForce(Electron2D.RID body, Electron2D.Vector2 force, Electron2D.Vector2 position = default)
 ```
 
 #### Summary
@@ -1303,7 +1306,7 @@ The moment is captured at this call and persists independently of later center o
 Kind: `method`
 
 ```csharp
-public System.Void BodyAddConstantTorque(Electron2D.RID body, System.Single torque)
+public static System.Void BodyAddConstantTorque(Electron2D.RID body, System.Single torque)
 ```
 
 #### Summary
@@ -1326,7 +1329,7 @@ Adds persistent torque without changing force.
 Kind: `method`
 
 ```csharp
-public System.Void BodyAddShape(Electron2D.RID body, Electron2D.RID shape, System.Nullable<Electron2D.Transform> transform = null, System.Boolean disabled = false)
+public static System.Void BodyAddShape(Electron2D.RID body, Electron2D.RID shape, System.Nullable<Electron2D.Transform> transform = null, System.Boolean disabled = false)
 ```
 
 #### Summary
@@ -1346,7 +1349,7 @@ Adds a typed server shape to a body as one indexed owner slot.
 Kind: `method`
 
 ```csharp
-public System.Void BodyApplyCentralForce(Electron2D.RID body, Electron2D.Vector2 force)
+public static System.Void BodyApplyCentralForce(Electron2D.RID body, Electron2D.Vector2 force)
 ```
 
 #### Summary
@@ -1373,7 +1376,7 @@ Pending input survives removal, static and dormant participation. Omission clear
 Kind: `method`
 
 ```csharp
-public System.Void BodyApplyCentralImpulse(Electron2D.RID body, Electron2D.Vector2 impulse)
+public static System.Void BodyApplyCentralImpulse(Electron2D.RID body, Electron2D.Vector2 impulse)
 ```
 
 #### Summary
@@ -1396,7 +1399,7 @@ Applies an instantaneous impulse without adding angular motion.
 Kind: `method`
 
 ```csharp
-public System.Void BodyApplyForce(Electron2D.RID body, Electron2D.Vector2 force, Electron2D.Vector2 position = default)
+public static System.Void BodyApplyForce(Electron2D.RID body, Electron2D.Vector2 force, Electron2D.Vector2 position = default)
 ```
 
 #### Summary
@@ -1420,7 +1423,7 @@ Applies a positioned force for the next eligible fixed step.
 Kind: `method`
 
 ```csharp
-public System.Void BodyApplyImpulse(Electron2D.RID body, Electron2D.Vector2 impulse, Electron2D.Vector2 position = default)
+public static System.Void BodyApplyImpulse(Electron2D.RID body, Electron2D.Vector2 impulse, Electron2D.Vector2 position = default)
 ```
 
 #### Summary
@@ -1448,7 +1451,7 @@ Detached resource geometry resolves without creating a native body or world; sta
 Kind: `method`
 
 ```csharp
-public System.Void BodyApplyTorque(Electron2D.RID body, System.Single torque)
+public static System.Void BodyApplyTorque(Electron2D.RID body, System.Single torque)
 ```
 
 #### Summary
@@ -1471,7 +1474,7 @@ Applies torque for the next eligible fixed step.
 Kind: `method`
 
 ```csharp
-public System.Void BodyApplyTorqueImpulse(Electron2D.RID body, System.Single impulse)
+public static System.Void BodyApplyTorqueImpulse(Electron2D.RID body, System.Single impulse)
 ```
 
 #### Summary
@@ -1494,7 +1497,7 @@ Applies an instantaneous angular impulse.
 Kind: `method`
 
 ```csharp
-public System.Void BodyClearShapes(Electron2D.RID body)
+public static System.Void BodyClearShapes(Electron2D.RID body)
 ```
 
 #### Summary
@@ -1520,7 +1523,7 @@ Scene owner identities and child nodes remain; a later child resource edit can r
 Kind: `method`
 
 ```csharp
-public Electron2D.RID BodyCreate()
+public static Electron2D.RID BodyCreate()
 ```
 
 #### Summary
@@ -1537,7 +1540,7 @@ A caller-owned body RID.
 Kind: `method`
 
 ```csharp
-public System.Single BodyGetAngularDamp(Electron2D.RID body)
+public static System.Single BodyGetAngularDamp(Electron2D.RID body)
 ```
 
 #### Summary
@@ -1563,7 +1566,7 @@ Finite signed value; default zero.
 Kind: `method`
 
 ```csharp
-public Electron2D.RigidBody.DampMode BodyGetAngularDampMode(Electron2D.RID body)
+public static Electron2D.RigidBody.DampMode BodyGetAngularDampMode(Electron2D.RID body)
 ```
 
 #### Summary
@@ -1589,7 +1592,7 @@ Combine/default or Replace.
 Kind: `method`
 
 ```csharp
-public System.Single BodyGetBounce(Electron2D.RID body)
+public static System.Single BodyGetBounce(Electron2D.RID body)
 ```
 
 #### Summary
@@ -1615,7 +1618,7 @@ Finite signed coefficient; default zero.
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2 BodyGetCenterOfMass(Electron2D.RID body)
+public static Electron2D.Vector2 BodyGetCenterOfMass(Electron2D.RID body)
 ```
 
 #### Summary
@@ -1641,7 +1644,7 @@ Local scene-unit center, or zero before automatic geometry is first resolved.
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2 BodyGetConstantForce(Electron2D.RID body)
+public static Electron2D.Vector2 BodyGetConstantForce(Electron2D.RID body)
 ```
 
 #### Summary
@@ -1667,7 +1670,7 @@ Force in scene units times kilograms per squared second.
 Kind: `method`
 
 ```csharp
-public System.Single BodyGetConstantTorque(Electron2D.RID body)
+public static System.Single BodyGetConstantTorque(Electron2D.RID body)
 ```
 
 #### Summary
@@ -1693,7 +1696,7 @@ Kilograms times squared scene units per squared second.
 Kind: `method`
 
 ```csharp
-public Electron2D.PhysicsDirectBodyState BodyGetDirectState(Electron2D.RID body)
+public static Electron2D.PhysicsDirectBodyState BodyGetDirectState(Electron2D.RID body)
 ```
 
 #### Summary
@@ -1719,7 +1722,7 @@ A cached view tied to this backend attachment; caller disposal invalidates only 
 Kind: `method`
 
 ```csharp
-public System.Single BodyGetFriction(Electron2D.RID body)
+public static System.Single BodyGetFriction(Electron2D.RID body)
 ```
 
 #### Summary
@@ -1745,7 +1748,7 @@ Finite signed coefficient; default one.
 Kind: `method`
 
 ```csharp
-public System.Single BodyGetGravityScale(Electron2D.RID body)
+public static System.Single BodyGetGravityScale(Electron2D.RID body)
 ```
 
 #### Summary
@@ -1771,7 +1774,7 @@ Finite signed multiplier; default one.
 Kind: `method`
 
 ```csharp
-public System.Single BodyGetInertia(Electron2D.RID body)
+public static System.Single BodyGetInertia(Electron2D.RID body)
 ```
 
 #### Summary
@@ -1797,7 +1800,7 @@ An explicit override or geometry-derived kilograms times squared scene units; ze
 Kind: `method`
 
 ```csharp
-public System.Single BodyGetLinearDamp(Electron2D.RID body)
+public static System.Single BodyGetLinearDamp(Electron2D.RID body)
 ```
 
 #### Summary
@@ -1823,7 +1826,7 @@ Finite signed value; default zero.
 Kind: `method`
 
 ```csharp
-public Electron2D.RigidBody.DampMode BodyGetLinearDampMode(Electron2D.RID body)
+public static Electron2D.RigidBody.DampMode BodyGetLinearDampMode(Electron2D.RID body)
 ```
 
 #### Summary
@@ -1849,7 +1852,7 @@ Combine/default or Replace.
 Kind: `method`
 
 ```csharp
-public System.Single BodyGetMass(Electron2D.RID body)
+public static System.Single BodyGetMass(Electron2D.RID body)
 ```
 
 #### Summary
@@ -1875,7 +1878,7 @@ Configured positive mass, including while static, kinematic or detached.
 Kind: `method`
 
 ```csharp
-public System.Int32 BodyGetMaxContactsReported(Electron2D.RID body)
+public static System.Int32 BodyGetMaxContactsReported(Electron2D.RID body)
 ```
 
 #### Summary
@@ -1896,7 +1899,7 @@ The nonnegative limit; zero disables contact snapshots.
 Kind: `method`
 
 ```csharp
-public Electron2D.PhysicsServer.BodyMode BodyGetMode(Electron2D.RID body)
+public static Electron2D.PhysicsServer.BodyMode BodyGetMode(Electron2D.RID body)
 ```
 
 #### Summary
@@ -1917,7 +1920,7 @@ The current mode.
 Kind: `method`
 
 ```csharp
-public Electron2D.RID BodyGetShape(Electron2D.RID body, System.Int32 index)
+public static Electron2D.RID BodyGetShape(Electron2D.RID body, System.Int32 index)
 ```
 
 #### Summary
@@ -1945,7 +1948,7 @@ The borrowed shape RID, or empty for a retained disposed resource slot.
 Kind: `method`
 
 ```csharp
-public System.Int32 BodyGetShapeCount(Electron2D.RID body)
+public static System.Int32 BodyGetShapeCount(Electron2D.RID body)
 ```
 
 #### Summary
@@ -1966,7 +1969,7 @@ The current slot count.
 Kind: `method`
 
 ```csharp
-public Electron2D.Transform BodyGetShapeTransform(Electron2D.RID body, System.Int32 index)
+public static Electron2D.Transform BodyGetShapeTransform(Electron2D.RID body, System.Int32 index)
 ```
 
 #### Summary
@@ -1994,7 +1997,7 @@ The configured local pose, including a raw per-slot override.
 Kind: `method`
 
 ```csharp
-public Electron2D.RID BodyGetSpace(Electron2D.RID body)
+public static Electron2D.RID BodyGetSpace(Electron2D.RID body)
 ```
 
 #### Summary
@@ -2015,7 +2018,7 @@ The current space identity or default.
 Kind: `method`
 
 ```csharp
-public Electron2D.Transform BodyGetTransform(Electron2D.RID body)
+public static Electron2D.Transform BodyGetTransform(Electron2D.RID body)
 ```
 
 #### Summary
@@ -2036,7 +2039,7 @@ The current scene-unit pose, including solved dynamic movement.
 Kind: `method`
 
 ```csharp
-public System.Boolean BodyIsOmittingForceIntegration(Electron2D.RID body)
+public static System.Boolean BodyIsOmittingForceIntegration(Electron2D.RID body)
 ```
 
 #### Summary
@@ -2057,7 +2060,7 @@ The current custom-integration policy.
 Kind: `method`
 
 ```csharp
-public System.Void BodyRemoveCollisionException(Electron2D.RID body, Electron2D.RID exceptedBody)
+public static System.Void BodyRemoveCollisionException(Electron2D.RID body, Electron2D.RID exceptedBody)
 ```
 
 #### Summary
@@ -2080,7 +2083,7 @@ Removes one body-owned collision exception entry.
 Kind: `method`
 
 ```csharp
-public System.Void BodyRemoveShape(Electron2D.RID body, System.Int32 index)
+public static System.Void BodyRemoveShape(Electron2D.RID body, System.Int32 index)
 ```
 
 #### Summary
@@ -2098,7 +2101,7 @@ Removes one indexed body shape slot and its fixtures.
 Kind: `method`
 
 ```csharp
-public System.Void BodyResetMassProperties(Electron2D.RID body)
+public static System.Void BodyResetMassProperties(Electron2D.RID body)
 ```
 
 #### Summary
@@ -2124,7 +2127,7 @@ Scene RigidBody stored Inertia becomes zero and CenterOfMassMode becomes Auto wi
 Kind: `method`
 
 ```csharp
-public System.Void BodySetAngularDamp(Electron2D.RID body, System.Single damp)
+public static System.Void BodySetAngularDamp(Electron2D.RID body, System.Single damp)
 ```
 
 #### Summary
@@ -2147,7 +2150,7 @@ Sets signed angular damping in inverse seconds.
 Kind: `method`
 
 ```csharp
-public System.Void BodySetAngularDampMode(Electron2D.RID body, Electron2D.RigidBody.DampMode mode)
+public static System.Void BodySetAngularDampMode(Electron2D.RID body, Electron2D.RigidBody.DampMode mode)
 ```
 
 #### Summary
@@ -2170,7 +2173,7 @@ Chooses whether body angular damping combines with or replaces selected fields.
 Kind: `method`
 
 ```csharp
-public System.Void BodySetBounce(Electron2D.RID body, System.Single bounce)
+public static System.Void BodySetBounce(Electron2D.RID body, System.Single bounce)
 ```
 
 #### Summary
@@ -2193,7 +2196,7 @@ Sets signed restitution; negative values project absorbent-surface subtraction.
 Kind: `method`
 
 ```csharp
-public System.Void BodySetCenterOfMass(Electron2D.RID body, Electron2D.Vector2 center)
+public static System.Void BodySetCenterOfMass(Electron2D.RID body, Electron2D.Vector2 center)
 ```
 
 #### Summary
@@ -2221,7 +2224,7 @@ Scene RigidBody switches to Custom mode. The profile is committed before propert
 Kind: `method`
 
 ```csharp
-public System.Void BodySetCollisionLayer(Electron2D.RID body, System.UInt32 layer)
+public static System.Void BodySetCollisionLayer(Electron2D.RID body, System.UInt32 layer)
 ```
 
 #### Summary
@@ -2239,7 +2242,7 @@ Sets a body's 32 collision-layer bits.
 Kind: `method`
 
 ```csharp
-public System.Void BodySetCollisionMask(Electron2D.RID body, System.UInt32 mask)
+public static System.Void BodySetCollisionMask(Electron2D.RID body, System.UInt32 mask)
 ```
 
 #### Summary
@@ -2257,7 +2260,7 @@ Sets a body's 32 collision-mask bits.
 Kind: `method`
 
 ```csharp
-public System.Void BodySetConstantForce(Electron2D.RID body, Electron2D.Vector2 force)
+public static System.Void BodySetConstantForce(Electron2D.RID body, Electron2D.Vector2 force)
 ```
 
 #### Summary
@@ -2280,7 +2283,7 @@ Replaces the persistent global force.
 Kind: `method`
 
 ```csharp
-public System.Void BodySetConstantTorque(Electron2D.RID body, System.Single torque)
+public static System.Void BodySetConstantTorque(Electron2D.RID body, System.Single torque)
 ```
 
 #### Summary
@@ -2303,7 +2306,7 @@ Replaces the persistent torque.
 Kind: `method`
 
 ```csharp
-public System.Void BodySetForceIntegrationCallback(Electron2D.RID body, System.Action<Electron2D.PhysicsDirectBodyState> callback)
+public static System.Void BodySetForceIntegrationCallback(Electron2D.RID body, System.Action<Electron2D.PhysicsDirectBodyState> callback)
 ```
 
 #### Summary
@@ -2325,8 +2328,22 @@ Scene bodies retain their tree-owned pose synchronization. Registration does not
 Kind: `method`
 
 ```csharp
-public System.Void BodySetForceIntegrationCallback<T>(Electron2D.RID body, Action<Electron2D.PhysicsDirectBodyState, T> callback, T userData)
+public static System.Void BodySetForceIntegrationCallback<T>(Electron2D.RID body, Action<Electron2D.PhysicsDirectBodyState, T> callback, T userData)
 ```
+
+#### Summary
+
+Sets a post-solver force callback with strongly typed user data.
+
+#### Remarks
+
+The adapter is allocated at registration; invocation does not box value-type data.
+
+#### Parameters
+
+- `body`: A live body RID.
+- `callback`: Callback receiving the view and user data, or null to clear.
+- `userData`: Data retained with the registered callback.
 
 <a id="member-28ebc1432292"></a>
 ### `BodySetFriction(Electron2D.RID, System.Single)`
@@ -2334,7 +2351,7 @@ public System.Void BodySetForceIntegrationCallback<T>(Electron2D.RID body, Actio
 Kind: `method`
 
 ```csharp
-public System.Void BodySetFriction(Electron2D.RID body, System.Single friction)
+public static System.Void BodySetFriction(Electron2D.RID body, System.Single friction)
 ```
 
 #### Summary
@@ -2361,7 +2378,7 @@ A scene override belongs to this body and does not mutate a borrowed PhysicsMate
 Kind: `method`
 
 ```csharp
-public System.Void BodySetGravityScale(Electron2D.RID body, System.Single scale)
+public static System.Void BodySetGravityScale(Electron2D.RID body, System.Single scale)
 ```
 
 #### Summary
@@ -2384,7 +2401,7 @@ Sets the signed multiplier of resolved Area/world gravity.
 Kind: `method`
 
 ```csharp
-public System.Void BodySetInertia(Electron2D.RID body, System.Single inertia)
+public static System.Void BodySetInertia(Electron2D.RID body, System.Single inertia)
 ```
 
 #### Summary
@@ -2408,7 +2425,7 @@ Sets rotational inertia in kilograms times squared scene units.
 Kind: `method`
 
 ```csharp
-public System.Void BodySetLinearDamp(Electron2D.RID body, System.Single damp)
+public static System.Void BodySetLinearDamp(Electron2D.RID body, System.Single damp)
 ```
 
 #### Summary
@@ -2431,7 +2448,7 @@ Sets signed linear damping in inverse seconds.
 Kind: `method`
 
 ```csharp
-public System.Void BodySetLinearDampMode(Electron2D.RID body, Electron2D.RigidBody.DampMode mode)
+public static System.Void BodySetLinearDampMode(Electron2D.RID body, Electron2D.RigidBody.DampMode mode)
 ```
 
 #### Summary
@@ -2454,7 +2471,7 @@ Chooses whether body linear damping combines with or replaces selected fields.
 Kind: `method`
 
 ```csharp
-public System.Void BodySetLinearVelocity(Electron2D.RID body, Electron2D.Vector2 velocity)
+public static System.Void BodySetLinearVelocity(Electron2D.RID body, Electron2D.Vector2 velocity)
 ```
 
 #### Summary
@@ -2472,7 +2489,7 @@ Sets the body's finite linear velocity in scene units per second.
 Kind: `method`
 
 ```csharp
-public System.Void BodySetMass(Electron2D.RID body, System.Single mass)
+public static System.Void BodySetMass(Electron2D.RID body, System.Single mass)
 ```
 
 #### Summary
@@ -2500,7 +2517,7 @@ Retains center and inertia policy. Detached configuration is applied on attachme
 Kind: `method`
 
 ```csharp
-public System.Void BodySetMaxContactsReported(Electron2D.RID body, System.Int32 amount)
+public static System.Void BodySetMaxContactsReported(Electron2D.RID body, System.Int32 amount)
 ```
 
 #### Summary
@@ -2522,7 +2539,7 @@ Sets the maximum retained contact-point count for a body.
 Kind: `method`
 
 ```csharp
-public System.Void BodySetMode(Electron2D.RID body, Electron2D.PhysicsServer.BodyMode mode)
+public static System.Void BodySetMode(Electron2D.RID body, Electron2D.PhysicsServer.BodyMode mode)
 ```
 
 #### Summary
@@ -2544,7 +2561,7 @@ Changes a body among static, kinematic and dynamic modes.
 Kind: `method`
 
 ```csharp
-public System.Void BodySetOmitForceIntegration(Electron2D.RID body, System.Boolean enable)
+public static System.Void BodySetOmitForceIntegration(Electron2D.RID body, System.Boolean enable)
 ```
 
 #### Summary
@@ -2562,7 +2579,7 @@ Enables or disables omission of automatic gravity, damping and accumulated force
 Kind: `method`
 
 ```csharp
-public System.Void BodySetShape(Electron2D.RID body, System.Int32 index, Electron2D.RID shape)
+public static System.Void BodySetShape(Electron2D.RID body, System.Int32 index, Electron2D.RID shape)
 ```
 
 #### Summary
@@ -2591,7 +2608,7 @@ The collider borrows geometry; it does not free either resource. Child node prop
 Kind: `method`
 
 ```csharp
-public System.Void BodySetShapeAsOneWayCollision(Electron2D.RID body, System.Int32 index, System.Boolean enable, System.Single margin, System.Nullable<Electron2D.Vector2> direction = null)
+public static System.Void BodySetShapeAsOneWayCollision(Electron2D.RID body, System.Int32 index, System.Boolean enable, System.Single margin, System.Nullable<Electron2D.Vector2> direction = null)
 ```
 
 #### Summary
@@ -2618,7 +2635,7 @@ Changes one body slot's one-way policy for contacts and body motion tests.
 Kind: `method`
 
 ```csharp
-public System.Void BodySetShapeDisabled(Electron2D.RID body, System.Int32 index, System.Boolean disabled)
+public static System.Void BodySetShapeDisabled(Electron2D.RID body, System.Int32 index, System.Boolean disabled)
 ```
 
 #### Summary
@@ -2637,7 +2654,7 @@ Enables or disables one indexed body shape slot.
 Kind: `method`
 
 ```csharp
-public System.Void BodySetShapeTransform(Electron2D.RID body, System.Int32 index, Electron2D.Transform transform)
+public static System.Void BodySetShapeTransform(Electron2D.RID body, System.Int32 index, Electron2D.Transform transform)
 ```
 
 #### Summary
@@ -2666,7 +2683,7 @@ A later group or child transform edit replaces its slot overrides.
 Kind: `method`
 
 ```csharp
-public System.Void BodySetSpace(Electron2D.RID body, Electron2D.RID space)
+public static System.Void BodySetSpace(Electron2D.RID body, Electron2D.RID space)
 ```
 
 #### Summary
@@ -2684,7 +2701,7 @@ Moves a body into a live space, or detaches it with an empty RID.
 Kind: `method`
 
 ```csharp
-public System.Void BodySetStateSyncCallback(Electron2D.RID body, System.Action<Electron2D.PhysicsDirectBodyState> callback)
+public static System.Void BodySetStateSyncCallback(Electron2D.RID body, System.Action<Electron2D.PhysicsDirectBodyState> callback)
 ```
 
 #### Summary
@@ -2706,7 +2723,7 @@ A previous user callback is replaced. Scene-owned pose synchronization remains m
 Kind: `method`
 
 ```csharp
-public System.Void BodySetTransform(Electron2D.RID body, Electron2D.Transform transform)
+public static System.Void BodySetTransform(Electron2D.RID body, Electron2D.Transform transform)
 ```
 
 #### Summary
@@ -2724,7 +2741,7 @@ Changes a body's translation and rotation in scene units.
 Kind: `method`
 
 ```csharp
-public System.Boolean BodyTestMotion(Electron2D.RID body, Electron2D.PhysicsTestMotionParameters2D parameters, Electron2D.PhysicsTestMotionResult2D result = null)
+public static System.Boolean BodyTestMotion(Electron2D.RID body, Electron2D.PhysicsTestMotionParameters2D parameters, Electron2D.PhysicsTestMotionResult2D result = null)
 ```
 
 #### Summary
@@ -2747,7 +2764,7 @@ Whether motion or requested recovery reached a body contact.
 Kind: `method`
 
 ```csharp
-public Electron2D.RID CapsuleShapeCreate()
+public static Electron2D.RID CapsuleShapeCreate()
 ```
 
 #### Summary
@@ -2764,7 +2781,7 @@ A live capsule-shape RID.
 Kind: `method`
 
 ```csharp
-public Electron2D.RID CircleShapeCreate()
+public static Electron2D.RID CircleShapeCreate()
 ```
 
 #### Summary
@@ -2781,7 +2798,7 @@ A live circle-shape RID.
 Kind: `method`
 
 ```csharp
-public Electron2D.RID ConcavePolygonShapeCreate()
+public static Electron2D.RID ConcavePolygonShapeCreate()
 ```
 
 #### Summary
@@ -2798,7 +2815,7 @@ A live concave-polygon-shape RID.
 Kind: `method`
 
 ```csharp
-public Electron2D.RID ConvexPolygonShapeCreate()
+public static Electron2D.RID ConvexPolygonShapeCreate()
 ```
 
 #### Summary
@@ -2815,7 +2832,7 @@ A live convex-polygon-shape RID.
 Kind: `method`
 
 ```csharp
-public System.Single DampedSpringJointGetDamping(Electron2D.RID joint)
+public static System.Single DampedSpringJointGetDamping(Electron2D.RID joint)
 ```
 
 #### Summary
@@ -2841,7 +2858,7 @@ Nonnegative axial drag coefficient in kilograms per second.
 Kind: `method`
 
 ```csharp
-public System.Single DampedSpringJointGetRestLength(Electron2D.RID joint)
+public static System.Single DampedSpringJointGetRestLength(Electron2D.RID joint)
 ```
 
 #### Summary
@@ -2867,7 +2884,7 @@ Nonnegative relaxed separation in scene units; server zero is literal.
 Kind: `method`
 
 ```csharp
-public System.Single DampedSpringJointGetStiffness(Electron2D.RID joint)
+public static System.Single DampedSpringJointGetStiffness(Electron2D.RID joint)
 ```
 
 #### Summary
@@ -2893,7 +2910,7 @@ Nonnegative Hooke coefficient in kilograms per second squared.
 Kind: `method`
 
 ```csharp
-public System.Void DampedSpringJointSetDamping(Electron2D.RID joint, System.Single value)
+public static System.Void DampedSpringJointSetDamping(Electron2D.RID joint, System.Single value)
 ```
 
 #### Summary
@@ -2921,7 +2938,7 @@ Updates the shared scene/server settings and active backend before the next solv
 Kind: `method`
 
 ```csharp
-public System.Void DampedSpringJointSetRestLength(Electron2D.RID joint, System.Single value)
+public static System.Void DampedSpringJointSetRestLength(Electron2D.RID joint, System.Single value)
 ```
 
 #### Summary
@@ -2949,7 +2966,7 @@ Updates the shared scene/server settings and active backend before the next solv
 Kind: `method`
 
 ```csharp
-public System.Void DampedSpringJointSetStiffness(Electron2D.RID joint, System.Single value)
+public static System.Void DampedSpringJointSetStiffness(Electron2D.RID joint, System.Single value)
 ```
 
 #### Summary
@@ -2977,7 +2994,7 @@ Updates the shared scene/server settings and active backend before the next solv
 Kind: `method`
 
 ```csharp
-public System.Void FreeRID(Electron2D.RID rid)
+public static System.Void FreeRID(Electron2D.RID rid)
 ```
 
 #### Summary
@@ -3003,7 +3020,7 @@ Scene-owned spaces, collision objects and joints are released by their scene own
 Kind: `method`
 
 ```csharp
-public System.Void JointClear(Electron2D.RID joint)
+public static System.Void JointClear(Electron2D.RID joint)
 ```
 
 #### Summary
@@ -3029,7 +3046,7 @@ A scene joint remains cleared until scene path/geometry edits or reentry configu
 Kind: `method`
 
 ```csharp
-public Electron2D.RID JointCreate()
+public static Electron2D.RID JointCreate()
 ```
 
 #### Summary
@@ -3046,7 +3063,7 @@ A stable nonempty RID; FreeRID releases it.
 Kind: `method`
 
 ```csharp
-public System.Void JointDisableCollisionsBetweenBodies(Electron2D.RID joint, System.Boolean disable)
+public static System.Void JointDisableCollisionsBetweenBodies(Electron2D.RID joint, System.Boolean disable)
 ```
 
 #### Summary
@@ -3069,7 +3086,7 @@ Changes mutual contact suppression without changing the local anchors.
 Kind: `method`
 
 ```csharp
-public Electron2D.PhysicsServer.JointType JointGetType(Electron2D.RID joint)
+public static Electron2D.PhysicsServer.JointType JointGetType(Electron2D.RID joint)
 ```
 
 #### Summary
@@ -3095,7 +3112,7 @@ The configured role; identity does not change when the role is replaced.
 Kind: `method`
 
 ```csharp
-public System.Boolean JointIsDisabledCollisionsBetweenBodies(Electron2D.RID joint)
+public static System.Boolean JointIsDisabledCollisionsBetweenBodies(Electron2D.RID joint)
 ```
 
 #### Summary
@@ -3121,7 +3138,7 @@ True when mutual body contacts are suppressed.
 Kind: `method`
 
 ```csharp
-public System.Void JointMakeDampedSpring(Electron2D.RID joint, Electron2D.Vector2 anchorA, Electron2D.Vector2 anchorB, Electron2D.RID bodyA, Electron2D.RID bodyB = default)
+public static System.Void JointMakeDampedSpring(Electron2D.RID joint, Electron2D.Vector2 anchorA, Electron2D.Vector2 anchorB, Electron2D.RID bodyA, Electron2D.RID bodyB = default)
 ```
 
 #### Summary
@@ -3152,7 +3169,7 @@ Resets relaxed length to anchor separation, stiffness to 20 and damping to 1.5 k
 Kind: `method`
 
 ```csharp
-public System.Void JointMakeGroove(Electron2D.RID joint, Electron2D.Vector2 groove1A, Electron2D.Vector2 groove2A, Electron2D.Vector2 anchorB, Electron2D.RID bodyA = default, Electron2D.RID bodyB = default)
+public static System.Void JointMakeGroove(Electron2D.RID joint, Electron2D.Vector2 groove1A, Electron2D.Vector2 groove2A, Electron2D.Vector2 anchorB, Electron2D.RID bodyA = default, Electron2D.RID bodyB = default)
 ```
 
 #### Summary
@@ -3180,7 +3197,7 @@ Configures a finite body-A groove and a freely rotating body-B anchor.
 Kind: `method`
 
 ```csharp
-public System.Void JointMakePin(Electron2D.RID joint, Electron2D.Vector2 anchor, Electron2D.RID bodyA, Electron2D.RID bodyB = default)
+public static System.Void JointMakePin(Electron2D.RID joint, Electron2D.Vector2 anchor, Electron2D.RID bodyA, Electron2D.RID bodyB = default)
 ```
 
 #### Summary
@@ -3210,7 +3227,7 @@ Body-local frames are sampled once. Detached bodies connect when they later shar
 Kind: `method`
 
 ```csharp
-public System.Boolean PinJointGetAngularLimitEnabled(Electron2D.RID joint)
+public static System.Boolean PinJointGetAngularLimitEnabled(Electron2D.RID joint)
 ```
 
 #### Summary
@@ -3236,7 +3253,7 @@ Whether the relative angle is limited.
 Kind: `method`
 
 ```csharp
-public System.Single PinJointGetAngularLimitLower(Electron2D.RID joint)
+public static System.Single PinJointGetAngularLimitLower(Electron2D.RID joint)
 ```
 
 #### Summary
@@ -3262,7 +3279,7 @@ Lower relative angle in radians.
 Kind: `method`
 
 ```csharp
-public System.Single PinJointGetAngularLimitUpper(Electron2D.RID joint)
+public static System.Single PinJointGetAngularLimitUpper(Electron2D.RID joint)
 ```
 
 #### Summary
@@ -3288,7 +3305,7 @@ Upper relative angle in radians.
 Kind: `method`
 
 ```csharp
-public System.Boolean PinJointGetMotorEnabled(Electron2D.RID joint)
+public static System.Boolean PinJointGetMotorEnabled(Electron2D.RID joint)
 ```
 
 #### Summary
@@ -3314,7 +3331,7 @@ Whether the angular motor runs.
 Kind: `method`
 
 ```csharp
-public System.Single PinJointGetMotorMaxTorque(Electron2D.RID joint)
+public static System.Single PinJointGetMotorMaxTorque(Electron2D.RID joint)
 ```
 
 #### Summary
@@ -3340,7 +3357,7 @@ Finite nonnegative torque cap in newton-meters.
 Kind: `method`
 
 ```csharp
-public System.Single PinJointGetMotorTargetVelocity(Electron2D.RID joint)
+public static System.Single PinJointGetMotorTargetVelocity(Electron2D.RID joint)
 ```
 
 #### Summary
@@ -3366,7 +3383,7 @@ Desired relative radians per second.
 Kind: `method`
 
 ```csharp
-public System.Void PinJointSetAngularLimitEnabled(Electron2D.RID joint, System.Boolean value)
+public static System.Void PinJointSetAngularLimitEnabled(Electron2D.RID joint, System.Boolean value)
 ```
 
 #### Summary
@@ -3394,7 +3411,7 @@ Updates the shared scene/server settings and active backend before the next solv
 Kind: `method`
 
 ```csharp
-public System.Void PinJointSetAngularLimitLower(Electron2D.RID joint, System.Single value)
+public static System.Void PinJointSetAngularLimitLower(Electron2D.RID joint, System.Single value)
 ```
 
 #### Summary
@@ -3422,7 +3439,7 @@ Updates the shared scene/server settings and active backend before the next solv
 Kind: `method`
 
 ```csharp
-public System.Void PinJointSetAngularLimitUpper(Electron2D.RID joint, System.Single value)
+public static System.Void PinJointSetAngularLimitUpper(Electron2D.RID joint, System.Single value)
 ```
 
 #### Summary
@@ -3450,7 +3467,7 @@ Updates the shared scene/server settings and active backend before the next solv
 Kind: `method`
 
 ```csharp
-public System.Void PinJointSetMotorEnabled(Electron2D.RID joint, System.Boolean value)
+public static System.Void PinJointSetMotorEnabled(Electron2D.RID joint, System.Boolean value)
 ```
 
 #### Summary
@@ -3477,7 +3494,7 @@ Updates the shared scene/server settings and active backend before the next solv
 Kind: `method`
 
 ```csharp
-public System.Void PinJointSetMotorMaxTorque(Electron2D.RID joint, System.Single value)
+public static System.Void PinJointSetMotorMaxTorque(Electron2D.RID joint, System.Single value)
 ```
 
 #### Summary
@@ -3505,7 +3522,7 @@ Updates the shared scene/server settings and active backend before the next solv
 Kind: `method`
 
 ```csharp
-public System.Void PinJointSetMotorTargetVelocity(Electron2D.RID joint, System.Single value)
+public static System.Void PinJointSetMotorTargetVelocity(Electron2D.RID joint, System.Single value)
 ```
 
 #### Summary
@@ -3533,7 +3550,7 @@ Updates the shared scene/server settings and active backend before the next solv
 Kind: `method`
 
 ```csharp
-public Electron2D.RID RectangleShapeCreate()
+public static Electron2D.RID RectangleShapeCreate()
 ```
 
 #### Summary
@@ -3550,7 +3567,7 @@ A live rectangle-shape RID.
 Kind: `method`
 
 ```csharp
-public Electron2D.RID SegmentShapeCreate()
+public static Electron2D.RID SegmentShapeCreate()
 ```
 
 #### Summary
@@ -3567,7 +3584,7 @@ A live segment-shape RID.
 Kind: `method`
 
 ```csharp
-public Electron2D.RID SeparationRayShapeCreate()
+public static Electron2D.RID SeparationRayShapeCreate()
 ```
 
 #### Summary
@@ -3584,7 +3601,7 @@ A live separation-ray shape RID.
 Kind: `method`
 
 ```csharp
-public System.Void SetActive(System.Boolean active)
+public static System.Void SetActive(System.Boolean active)
 ```
 
 #### Summary
@@ -3605,7 +3622,7 @@ The server starts enabled. This atomic policy can change on any thread and takes
 Kind: `method`
 
 ```csharp
-public Electron2D.Shape ShapeGetData(Electron2D.RID shape)
+public static Electron2D.Shape ShapeGetData(Electron2D.RID shape)
 ```
 
 #### Summary
@@ -3626,7 +3643,7 @@ An independent caller-owned Shape resource.
 Kind: `method`
 
 ```csharp
-public System.Void ShapeSetData(Electron2D.RID shape, Electron2D.Shape data)
+public static System.Void ShapeSetData(Electron2D.RID shape, Electron2D.Shape data)
 ```
 
 #### Summary
@@ -3649,7 +3666,7 @@ Copies typed geometry into a server-owned shape RID.
 Kind: `method`
 
 ```csharp
-public Electron2D.RID SpaceCreate()
+public static Electron2D.RID SpaceCreate()
 ```
 
 #### Summary
@@ -3666,7 +3683,7 @@ A caller-owned space RID; activate it with SpaceSetActive before advancing simul
 Kind: `method`
 
 ```csharp
-public Electron2D.PhysicsDirectSpaceState SpaceGetDirectState(Electron2D.RID space)
+public static Electron2D.PhysicsDirectSpaceState SpaceGetDirectState(Electron2D.RID space)
 ```
 
 #### Summary
@@ -3691,7 +3708,7 @@ The cached query view, or a fresh view if a caller disposed the previous one.
 Kind: `method`
 
 ```csharp
-public System.Boolean SpaceIsActive(Electron2D.RID space)
+public static System.Boolean SpaceIsActive(Electron2D.RID space)
 ```
 
 #### Summary
@@ -3717,7 +3734,7 @@ The local flag, independent of the process-wide suspension policy.
 Kind: `method`
 
 ```csharp
-public System.Void SpaceSetActive(Electron2D.RID space, System.Boolean active)
+public static System.Void SpaceSetActive(Electron2D.RID space, System.Boolean active)
 ```
 
 #### Summary
@@ -3744,7 +3761,7 @@ SpaceCreate starts inactive; the SceneTree activates its own world. Local policy
 Kind: `method`
 
 ```csharp
-public System.Void SpaceStep(Electron2D.RID space, System.Double delta)
+public static System.Void SpaceStep(Electron2D.RID space, System.Double delta)
 ```
 
 #### Summary
@@ -3769,20 +3786,3 @@ Kind: `method`
 ```csharp
 protected override System.Void ValidateDisposal()
 ```
-
-<a id="member-5e8630bd3268"></a>
-### `Instance`
-
-Kind: `property`
-
-```csharp
-public static Electron2D.PhysicsServer Instance { get;  }
-```
-
-#### Summary
-
-Gets the process-wide server for physics resources and scene spaces.
-
-#### Value
-
-The shared server; consumer disposal is rejected.

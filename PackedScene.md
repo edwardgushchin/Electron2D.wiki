@@ -23,7 +23,7 @@ public sealed class Electron2D.PackedScene
 
 ### Remarks
 
-Runtime packing is typed and uses storage-enabled Electron2D.PropertyDescriptor instances. Text and binary scene files, editor metadata, inheritance authoring, placeholders, and persistent event endpoints belong to later domains. An inherited node translation domain is omitted from storage so it continues to track its parent after instantiation.
+Runtime packing is typed and uses storage-enabled Electron2D.PropertyDescriptor instances. Electron2D.ResourceSaver persists registered factories/properties as typed scene archives; loaded instances retain their owned file graphs. Editor metadata, inheritance authoring, placeholders and persistent event endpoints belong to later domains. An inherited node translation domain is omitted from storage so it continues to track its parent after instantiation.
 
 **Inherits:** [Resource](Resource)
 
@@ -112,7 +112,7 @@ Gets the live read-only metadata object for this resource.
 
 #### Remarks
 
-If a caller disposes a previously returned state, the next call creates a replacement.
+If a caller disposes a previously returned state, the next call creates a replacement. A returned file-backed view retains its graph after template disposal; dispose that view when finished.
 
 #### Returns
 

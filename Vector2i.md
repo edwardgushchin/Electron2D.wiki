@@ -40,7 +40,7 @@ Arithmetic uses 32-bit signed integers. Addition, subtraction, multiplication, a
 | [`public System.Single Aspect()`](#member-4326ef1cc77e) | method | Returns the ratio of the horizontal component to the vertical component. |
 | [`public Electron2D.Vector2i Clamp(Electron2D.Vector2i min, Electron2D.Vector2i max)`](#member-892a89edb2e1) | method | Clamps each component between corresponding vector bounds. |
 | [`public Electron2D.Vector2i Clamp(System.Int32 min, System.Int32 max)`](#member-bf398ab9c96f) | method | Clamps both components between scalar bounds. |
-| [`public System.Void Deconstruct(out System.Int32 x, out System.Int32 y)`](#member-517f8f07dfed) | method |  |
+| [`public System.Void Deconstruct(out System.Int32 x, out System.Int32 y)`](#member-517f8f07dfed) | method | Deconstructs the vector into its two components. |
 | [`public System.Int64 DistanceSquaredTo(Electron2D.Vector2i to)`](#member-02ab741e1934) | method | Returns the squared Euclidean distance to another point. |
 | [`public System.Single DistanceTo(Electron2D.Vector2i to)`](#member-f9e750eb9362) | method | Returns the Euclidean distance to another point. |
 | [`public virtual System.Boolean Equals(Electron2D.Vector2i other)`](#member-f099e2aa87f8) | method | Tests both components for exact equality. |
@@ -50,10 +50,10 @@ Arithmetic uses 32-bit signed integers. Addition, subtraction, multiplication, a
 | [`public System.Int64 LengthSquared()`](#member-188b797b4a9a) | method | Returns the squared Euclidean length. |
 | [`public Electron2D.Vector2i Max(Electron2D.Vector2i with)`](#member-76d0fc1cc311) | method | Returns the componentwise maximum with another vector. |
 | [`public Electron2D.Vector2i Max(System.Int32 with)`](#member-8da9765ae303) | method | Returns the componentwise maximum with a scalar. |
-| [`public Electron2D.Vector2i.Axis MaxAxisIndex()`](#member-f8a9f63cce6c) | method | Returns the axis containing the greatest component. |
+| [`public Electron2D.Vector2Axis MaxAxisIndex()`](#member-f8a9f63cce6c) | method | Returns the axis containing the greatest component. |
 | [`public Electron2D.Vector2i Min(Electron2D.Vector2i with)`](#member-e4743e2c9b8b) | method | Returns the componentwise minimum with another vector. |
 | [`public Electron2D.Vector2i Min(System.Int32 with)`](#member-95ed0787d975) | method | Returns the componentwise minimum with a scalar. |
-| [`public Electron2D.Vector2i.Axis MinAxisIndex()`](#member-d820c1cee843) | method | Returns the axis containing the least component. |
+| [`public Electron2D.Vector2Axis MinAxisIndex()`](#member-d820c1cee843) | method | Returns the axis containing the least component. |
 | [`public Electron2D.Vector2i Sign()`](#member-8742c51cf245) | method | Returns the sign of each component. |
 | [`public Electron2D.Vector2i Snapped(Electron2D.Vector2i step)`](#member-6b55a68e0dbd) | method | Snaps each component to the nearest multiple of the corresponding step. |
 | [`public Electron2D.Vector2i Snapped(System.Int32 step)`](#member-010d9000f74b) | method | Snaps both components to the nearest multiple of a scalar step. |
@@ -281,6 +281,15 @@ Kind: `method`
 public System.Void Deconstruct(out System.Int32 x, out System.Int32 y)
 ```
 
+#### Summary
+
+Deconstructs the vector into its two components.
+
+#### Parameters
+
+- `x`: Receives Electron2D.Vector2i.X.
+- `y`: Receives Electron2D.Vector2i.Y.
+
 <a id="member-02ab741e1934"></a>
 ### `DistanceSquaredTo(Electron2D.Vector2i)`
 
@@ -484,7 +493,7 @@ The componentwise maximum.
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2i.Axis MaxAxisIndex()
+public Electron2D.Vector2Axis MaxAxisIndex()
 ```
 
 #### Summary
@@ -493,7 +502,7 @@ Returns the axis containing the greatest component.
 
 #### Returns
 
-Electron2D.Vector2i.Axis.X when components are equal; otherwise the greatest component's axis.
+Electron2D.Vector2Axis.X when components are equal; otherwise the greatest component's axis.
 
 <a id="member-e4743e2c9b8b"></a>
 ### `Min(Electron2D.Vector2i)`
@@ -543,7 +552,7 @@ The componentwise minimum.
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2i.Axis MinAxisIndex()
+public Electron2D.Vector2Axis MinAxisIndex()
 ```
 
 #### Summary
@@ -552,7 +561,7 @@ Returns the axis containing the least component.
 
 #### Returns
 
-Electron2D.Vector2i.Axis.Y when components are equal; otherwise the least component's axis.
+Electron2D.Vector2Axis.Y when components are equal; otherwise the least component's axis.
 
 <a id="member-8742c51cf245"></a>
 ### `Sign()`

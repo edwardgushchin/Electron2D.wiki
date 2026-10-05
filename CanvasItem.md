@@ -62,6 +62,8 @@ Only direct canvas children inherit canvas state. Derived types define their own
 | [`public System.Void DrawLine(Electron2D.Vector2 from, Electron2D.Vector2 to, Electron2D.Color color, System.Single width = -1f, System.Boolean antialiased = false)`](#member-07a7c5fdbd91) | method | Records a straight line during canvas recording. |
 | [`public System.Void DrawMesh(Electron2D.Mesh mesh, Electron2D.Texture texture = null, System.Nullable<Electron2D.Transform> transform = null, System.Nullable<Electron2D.Color> modulate = null)`](#member-d44bff25971b) | method | Records a borrowed mesh with live surface geometry during canvas recording. |
 | [`public System.Void DrawMesh(Electron2D.RID mesh, Electron2D.RID texture = default, System.Nullable<Electron2D.Transform> transform = null, System.Nullable<Electron2D.Color> modulate = null)`](#member-8e3aab3c8678) | method | Records a borrowed mesh identity through the same typed canvas path. |
+| [`public System.Void DrawMultiMesh(Electron2D.MultiMesh multiMesh, Electron2D.Texture texture = null)`](#member-446522037feb) | method | Records a borrowed instance resource with live packed data and mesh surfaces. |
+| [`public System.Void DrawMultiMesh(Electron2D.RID multiMesh, Electron2D.RID texture = default)`](#member-bfdc2f1ec175) | method | Records live instance and texture identities through the same retained path. |
 | [`public System.Void DrawMultiline(System.ReadOnlySpan<Electron2D.Vector2> points, Electron2D.Color color, System.Single width = -1f, System.Boolean antialiased = false)`](#member-2c30c8b0d747) | method | Records independent line segments. |
 | [`public System.Void DrawMultilineColors(System.ReadOnlySpan<Electron2D.Vector2> points, System.ReadOnlySpan<Electron2D.Color> colors, System.Single width = -1f, System.Boolean antialiased = false)`](#member-dfa46202d511) | method | Records independent line segments. |
 | [`public System.Void DrawMultilineString(Electron2D.Font font, Electron2D.Vector2 position, System.String text, Electron2D.HorizontalAlignment alignment = Left, System.Single width = -1f, System.Int32 fontSize = 16, System.Int32 maxLines = -1, System.Nullable<Electron2D.Color> modulate = null, Electron2D.TextLineBreakFlags breakFlags = Mandatory, WordBound, Electron2D.TextJustificationFlags justificationFlags = Kashida, WordBound, Electron2D.TextDirection direction = Auto, Electron2D.TextOrientation orientation = Horizontal, System.Single oversampling = 0f)`](#member-c495ff41b2f9) | method | Draws a shaped Unicode paragraph during this item's recording. |
@@ -85,6 +87,7 @@ Only direct canvas children inherit canvas state. Derived types define their own
 | [`public System.Void ForceUpdateTransform()`](#member-1a1fd75bc8ba) | method | Immediately delivers this item's pending global-transform notification, if any. |
 | [`public Electron2D.CanvasLayer GetCanvasLayerNode()`](#member-847c9fd77001) | method | Returns the canvas layer associated with this item's actual canvas membership. |
 | [`public Electron2D.Transform GetCanvasTransform()`](#member-b75adc7955df) | method | Returns the transform from this item's canvas to viewport coordinates. |
+| [`public override System.String[] GetConfigurationWarnings()`](#member-5ac3254f10f8) | method |  |
 | [`public Electron2D.Vector2 GetGlobalMousePosition()`](#member-0b47f511e75c) | method | Returns the current pointer in this item's canvas coordinates. |
 | [`public Electron2D.Transform GetGlobalTransform()`](#member-3797e254829b) | method | Returns the transform composed through the direct canvas-parent chain. |
 | [`public Electron2D.Transform GetGlobalTransformWithCanvas()`](#member-404ce9942918) | method | Returns this item's local-to-viewport transform, including its canvas. |
@@ -107,6 +110,7 @@ Only direct canvas children inherit canvas state. Derived types define their own
 | [`public System.Void QueueRedraw()`](#member-6b6972154d29) | method | Requests regeneration of this node's retained drawing commands before a later visible frame. |
 | [`public System.Void SetVisibilityLayerBit(System.Int32 layer, System.Boolean enabled)`](#member-711ecc1cdb44) | method | Changes one rendering visibility bit without changing the other bits. |
 | [`public System.Void Show()`](#member-6c77724c278d) | method | Sets Electron2D.CanvasItem.Visible to true. |
+| [`public Electron2D.ClipChildrenMode ClipChildren { get; set; }`](#member-476e9b667db3) | property | Gets or sets how drawn alpha masks same-Z canvas descendants. |
 | [`public System.Boolean IsVisibleInTree { get;  }`](#member-88dd8bb519c0) | property | Gets whether this node is active and locally visible through its direct canvas ancestor chain. |
 | [`public Electron2D.Material Material { get; set; }`](#member-6511a0ef52f1) | property | Gets or sets the borrowed material for this node's canvas commands. |
 | [`public Electron2D.Color Modulate { get; set; }`](#member-2000b7ad83fa) | property | Gets or sets the color multiplier inherited by this node's descendants. |
@@ -754,6 +758,55 @@ Records a borrowed mesh identity through the same typed canvas path.
 #### Exceptions
 
 - `T:System.ArgumentException`: A supplied identity is absent or disposed.
+
+<a id="member-446522037feb"></a>
+### `DrawMultiMesh(Electron2D.MultiMesh, Electron2D.Texture)`
+
+Kind: `method`
+
+```csharp
+public System.Void DrawMultiMesh(Electron2D.MultiMesh multiMesh, Electron2D.Texture texture = null)
+```
+
+#### Summary
+
+Records a borrowed instance resource with live packed data and mesh surfaces.
+
+#### Remarks
+
+Replays the visible prefix in surface/instance order; transforms, instance colors, shader data and eligible physics interpolation are read during replay rather than copied into drawing commands.
+
+#### Parameters
+
+- `multiMesh`: Borrowed live instance storage.
+- `texture`: Optional borrowed surface texture.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Called outside the drawing scope.
+- `T:System.ObjectDisposedException`: A supplied resource is disposed.
+
+<a id="member-bfdc2f1ec175"></a>
+### `DrawMultiMesh(Electron2D.RID, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public System.Void DrawMultiMesh(Electron2D.RID multiMesh, Electron2D.RID texture = default)
+```
+
+#### Summary
+
+Records live instance and texture identities through the same retained path.
+
+#### Parameters
+
+- `multiMesh`: Borrowed or owned logical instance identity.
+- `texture`: Optional live texture identity.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity is missing or disposed.
 
 <a id="member-2c30c8b0d747"></a>
 ### `DrawMultiline(System.ReadOnlySpan<Electron2D.Vector2>, Electron2D.Color, System.Single, System.Boolean)`
@@ -1427,6 +1480,19 @@ The associated CanvasLayer.GetFinalTransform, or the containing viewport's Canva
 - `T:System.InvalidOperationException`: The item has no active viewport or is queried off-owner.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
+<a id="member-5ac3254f10f8"></a>
+### `GetConfigurationWarnings()`
+
+Kind: `method`
+
+```csharp
+public override System.String[] GetConfigurationWarnings()
+```
+
+#### Remarks
+
+Reports attached clipping and group ancestors through physical node ancestry.
+
 <a id="member-0b47f511e75c"></a>
 ### `GetGlobalMousePosition()`
 
@@ -1928,6 +1994,34 @@ Sets Electron2D.CanvasItem.Visible to true.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 - `T:System.Exception`: A visibility notification or event handler throws after visibility changes.
 
+<a id="member-476e9b667db3"></a>
+### `ClipChildren`
+
+Kind: `property`
+
+```csharp
+public Electron2D.ClipChildrenMode ClipChildren { get; set; }
+```
+
+#### Summary
+
+Gets or sets how drawn alpha masks same-Z canvas descendants.
+
+#### Remarks
+
+Only takes color from the children and alpha from this item's geometry, texture and tint. AndDraw additionally draws this item before children. Without recorded commands, children draw normally; without a captured same-Z child range, this item draws normally. CanvasGroup stores the policy but keeps its group compositor. Equal assignments are silent; changed assignments commit before warning refresh. Nested masks and groups share storage and cannot render together.
+
+#### Value
+
+Disabled initially. Max is a sentinel and cannot be assigned.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The mode is not an assignable enum value.
+- `T:System.InvalidOperationException`: Access is off-owner or mutation occurs during scene capture.
+- `T:System.ObjectDisposedException`: This node is disposed.
+- `T:System.Exception`: A warning-refresh observer throws after the value commits.
+
 <a id="member-88dd8bb519c0"></a>
 ### `IsVisibleInTree`
 
@@ -1947,7 +2041,7 @@ This logical query does not account for VisibilityLayer or Viewport.CanvasCullMa
 
 #### Value
 
-true only inside a tree when this node and its direct canvas visibility chain are visible. A direct CanvasLayer parent supplies its own visibility; other non-canvas boundaries use the containing window.
+true only inside a tree when this node and its direct canvas visibility chain are visible. A direct CanvasLayer parent supplies its own visibility; other non-canvas boundaries use the selected viewport: root window visibility or an independent offscreen canvas.
 
 #### Exceptions
 

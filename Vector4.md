@@ -44,7 +44,7 @@ Ordinary arithmetic preserves IEEE 754 NaN and infinity values. The zero-initial
 | [`public Electron2D.Vector4 Clamp(System.Single min, System.Single max)`](#member-e012ccf433f7) | method | Clamps every component between scalar bounds. |
 | [`public Electron2D.Vector4 CubicInterpolate(Electron2D.Vector4 b, Electron2D.Vector4 preA, Electron2D.Vector4 postB, System.Single weight)`](#member-e66461c6a056) | method | Performs Catmull-Rom cubic interpolation between this vector and another. |
 | [`public Electron2D.Vector4 CubicInterpolateInTime(Electron2D.Vector4 b, Electron2D.Vector4 preA, Electron2D.Vector4 postB, System.Single weight, System.Single bTime, System.Single preATime, System.Single postBTime)`](#member-58c606558bed) | method | Performs time-aware Barry-Goldman cubic interpolation. |
-| [`public System.Void Deconstruct(out System.Single x, out System.Single y, out System.Single z, out System.Single w)`](#member-046738943d41) | method |  |
+| [`public System.Void Deconstruct(out System.Single x, out System.Single y, out System.Single z, out System.Single w)`](#member-046738943d41) | method | Deconstructs the vector into its four components. |
 | [`public Electron2D.Vector4 DirectionTo(Electron2D.Vector4 to)`](#member-9fa8c1e91503) | method | Returns the normalized direction from this point to another point. |
 | [`public System.Single DistanceSquaredTo(Electron2D.Vector4 to)`](#member-055ca85a814e) | method | Returns the squared Euclidean distance to another point. |
 | [`public System.Single DistanceTo(Electron2D.Vector4 to)`](#member-1429478b8b80) | method | Returns the Euclidean distance to another point. |
@@ -63,10 +63,10 @@ Ordinary arithmetic preserves IEEE 754 NaN and infinity values. The zero-initial
 | [`public Electron2D.Vector4 Lerp(Electron2D.Vector4 to, System.Single weight)`](#member-9ccea3c3bffd) | method | Linearly interpolates or extrapolates toward another vector. |
 | [`public Electron2D.Vector4 Max(Electron2D.Vector4 with)`](#member-d5ab6457a1b9) | method | Returns the componentwise maximum with another vector. |
 | [`public Electron2D.Vector4 Max(System.Single with)`](#member-0e886f46b1a7) | method | Returns the componentwise maximum with a scalar. |
-| [`public Electron2D.Vector4.Axis MaxAxisIndex()`](#member-83aca68a3c73) | method | Returns the axis containing the greatest component. |
+| [`public Electron2D.Vector4Axis MaxAxisIndex()`](#member-83aca68a3c73) | method | Returns the axis containing the greatest component. |
 | [`public Electron2D.Vector4 Min(Electron2D.Vector4 with)`](#member-e2c908c07175) | method | Returns the componentwise minimum with another vector. |
 | [`public Electron2D.Vector4 Min(System.Single with)`](#member-c99783b60537) | method | Returns the componentwise minimum with a scalar. |
-| [`public Electron2D.Vector4.Axis MinAxisIndex()`](#member-55c573fbfc07) | method | Returns the axis containing the least component. |
+| [`public Electron2D.Vector4Axis MinAxisIndex()`](#member-55c573fbfc07) | method | Returns the axis containing the least component. |
 | [`public Electron2D.Vector4 Normalized()`](#member-66f3e3e536bd) | method | Returns this vector scaled to unit length. |
 | [`public Electron2D.Vector4 PosMod(Electron2D.Vector4 mod)`](#member-d50375933467) | method | Applies componentwise positive modulus. |
 | [`public Electron2D.Vector4 PosMod(System.Single mod)`](#member-ac114714e558) | method | Applies positive modulus to every component. |
@@ -362,6 +362,17 @@ Kind: `method`
 ```csharp
 public System.Void Deconstruct(out System.Single x, out System.Single y, out System.Single z, out System.Single w)
 ```
+
+#### Summary
+
+Deconstructs the vector into its four components.
+
+#### Parameters
+
+- `x`: Receives Electron2D.Vector4.X.
+- `y`: Receives Electron2D.Vector4.Y.
+- `z`: Receives Electron2D.Vector4.Z.
+- `w`: Receives Electron2D.Vector4.W.
 
 <a id="member-9fa8c1e91503"></a>
 ### `DirectionTo(Electron2D.Vector4)`
@@ -716,7 +727,7 @@ The componentwise maximum.
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector4.Axis MaxAxisIndex()
+public Electron2D.Vector4Axis MaxAxisIndex()
 ```
 
 #### Summary
@@ -725,7 +736,7 @@ Returns the axis containing the greatest component.
 
 #### Returns
 
-Electron2D.Vector4.Axis.X when all components are equal; otherwise the first greatest axis.
+Electron2D.Vector4Axis.X when all components are equal; otherwise the first greatest axis.
 
 <a id="member-e2c908c07175"></a>
 ### `Min(Electron2D.Vector4)`
@@ -775,7 +786,7 @@ The componentwise minimum.
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector4.Axis MinAxisIndex()
+public Electron2D.Vector4Axis MinAxisIndex()
 ```
 
 #### Summary
@@ -784,7 +795,7 @@ Returns the axis containing the least component.
 
 #### Returns
 
-Electron2D.Vector4.Axis.W when all components are equal; otherwise the last least axis.
+Electron2D.Vector4Axis.W when all components are equal; otherwise the last least axis.
 
 <a id="member-66f3e3e536bd"></a>
 ### `Normalized()`

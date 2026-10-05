@@ -23,7 +23,7 @@ public sealed class Electron2D.Engine
 
 ### Remarks
 
-Electron2D.Engine.Instance is created once for the process and cannot be disposed. Use Run to own a windowed scene lifecycle. For embedding, a host attaches one Electron2D.Engine.MainLoop, supplies finite elapsed time to Electron2D.Engine.AdvanceFrame(System.Double), and finally calls Electron2D.Engine.Stop. Runtime lifecycle and frame execution have owner-thread affinity. Configuration properties, metric reads, and named-singleton operations are safe from other threads. Fixed-step and time-scale properties use the process-wide Electron2D.ProjectSettings registry, including active feature overrides. A frame uses one configuration snapshot.
+The retained engine object is created once for the process and cannot be disposed. Public operations are static delegates to that object. Use Run to own a windowed scene lifecycle. For embedding, a host attaches one Electron2D.Engine.MainLoop, supplies finite elapsed time to Electron2D.Engine.AdvanceFrame(System.Double), and finally calls Electron2D.Engine.Stop. Runtime lifecycle and frame execution have owner-thread affinity. Configuration properties, metric reads, and named-singleton operations are safe from other threads. Fixed-step and time-scale properties use the process-wide Electron2D.ProjectSettings registry, including active feature overrides. A frame uses one configuration snapshot.
 
 **Inherits:** [ElectronObject](ElectronObject)
 
@@ -33,32 +33,31 @@ Electron2D.Engine.Instance is created once for the process and cannot be dispose
 
 | Member | Kind | Summary |
 | --- | --- | --- |
-| [`public System.Boolean AdvanceFrame(System.Double elapsedSeconds)`](#member-423ca24728f7) | method | Advances fixed-step callbacks followed by one process callback. |
+| [`public static System.Boolean AdvanceFrame(System.Double elapsedSeconds)`](#member-423ca24728f7) | method | Advances fixed-step callbacks followed by one process callback. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-ffc0226eaa75) | method |  |
-| [`public Electron2D.ElectronObject GetSingleton(System.String name)`](#member-8240a5445753) | method | Gets a named engine singleton. |
-| [`public T GetSingleton<T>(System.String name)`](#member-48f3caa58888) | method |  |
-| [`public System.Collections.Generic.IReadOnlyList<System.String> GetSingletonList()`](#member-e772c4bff712) | method | Gets the current engine-singleton names in registration order. |
-| [`public System.Boolean HasSingleton(System.String name)`](#member-6e64b5a59699) | method | Reports whether a named engine singleton is registered. |
-| [`public System.Void RegisterSingleton(System.String name, Electron2D.ElectronObject instance)`](#member-f0c8ecfb725f) | method | Registers a named, non-owned engine singleton. |
-| [`public System.Int32 Run(Electron2D.Window window)`](#member-a3717a617cde) | method | Runs a root window and its scene on the calling main thread until quit or failure. |
-| [`public System.Void Start(Electron2D.MainLoop mainLoop)`](#member-c3d396a19eaf) | method | Attaches and, when necessary, initializes one application loop. |
-| [`public System.Void Stop()`](#member-30ecbe7da7a1) | method | Finalizes and detaches the current application loop. |
-| [`public System.Void UnregisterSingleton(System.String name)`](#member-de750d5d6898) | method | Unregisters a named engine singleton without disposing it. |
+| [`public static Electron2D.ElectronObject GetSingleton(System.String name)`](#member-8240a5445753) | method | Gets a named engine singleton. |
+| [`public static T GetSingleton<T>(System.String name)`](#member-48f3caa58888) | method | Gets a named engine singleton and validates its type. |
+| [`public static System.Collections.Generic.IReadOnlyList<System.String> GetSingletonList()`](#member-e772c4bff712) | method | Gets the current engine-singleton names in registration order. |
+| [`public static System.Boolean HasSingleton(System.String name)`](#member-6e64b5a59699) | method | Reports whether a named engine singleton is registered. |
+| [`public static System.Void RegisterSingleton(System.String name, Electron2D.ElectronObject instance)`](#member-f0c8ecfb725f) | method | Registers a named, non-owned engine singleton. |
+| [`public static System.Int32 Run(Electron2D.Window window)`](#member-a3717a617cde) | method | Runs a root window and its scene on the calling main thread until quit or failure. |
+| [`public static System.Void Start(Electron2D.MainLoop mainLoop)`](#member-c3d396a19eaf) | method | Attaches and, when necessary, initializes one application loop. |
+| [`public static System.Void Stop()`](#member-30ecbe7da7a1) | method | Finalizes and detaches the current application loop. |
+| [`public static System.Void UnregisterSingleton(System.String name)`](#member-de750d5d6898) | method | Unregisters a named engine singleton without disposing it. |
 | [`protected override System.Void ValidateDisposal()`](#member-4fc852121951) | method |  |
-| [`public System.String ArchitectureName { get;  }`](#member-ccb76dddc118) | property | Gets the architecture targeted by the current Electron2D process. |
-| [`public System.Double FramesPerSecond { get;  }`](#member-69cd6e0add53) | property | Gets the most recently measured process-frame rate. |
-| [`public static Electron2D.Engine Instance { get;  }`](#member-fe2187b3a460) | property | Gets the process-wide engine instance. |
-| [`public System.Boolean IsInPhysicsFrame { get;  }`](#member-a7e3e7f880a7) | property | Gets whether the current thread is executing a fixed-step callback. |
-| [`public Electron2D.MainLoop MainLoop { get;  }`](#member-fa80492d26a7) | property | Gets the currently attached application loop. |
-| [`public System.Int32 MaxFPS { get; set; }`](#member-0ae53df15e0b) | property | Gets or sets the maximum process cadence used by Run. |
-| [`public System.Int32 MaxPhysicsStepsPerFrame { get; set; }`](#member-fb938081e18e) | property | Gets or sets the maximum number of fixed-step callbacks run during one process frame. |
-| [`public System.UInt64 PhysicsFrames { get;  }`](#member-dab68839d402) | property | Gets the number of fixed-step callbacks started since the process-wide engine was created. |
-| [`public System.Double PhysicsInterpolationFraction { get;  }`](#member-cef72bf4d0b3) | property | Gets the fraction of the current fixed interval remaining after the latest scheduling decision. |
-| [`public System.Double PhysicsJitterFix { get; set; }`](#member-5b0d158a8983) | property | Gets or sets the tolerance used to smooth fixed-step boundaries against variable frame timing. |
-| [`public System.Int32 PhysicsTicksPerSecond { get; set; }`](#member-6fb1d8bbbe55) | property | Gets or sets the fixed-step callback frequency. |
-| [`public System.UInt64 ProcessFrames { get;  }`](#member-55c8f1c9b74a) | property | Gets the number of process callbacks completed since the process-wide engine was created. |
-| [`public System.Double TimeScale { get; set; }`](#member-6cb52c736a24) | property | Gets or sets the rate at which game time advances relative to unscaled host time. |
-| [`public Electron2D.EngineVersionInfo VersionInfo { get;  }`](#member-fdfcdeea2f72) | property | Gets immutable version information for the loaded Electron2D assembly. |
+| [`public static System.String ArchitectureName { get;  }`](#member-ccb76dddc118) | property | Gets the architecture targeted by the current Electron2D process. |
+| [`public static System.Double FramesPerSecond { get;  }`](#member-69cd6e0add53) | property | Gets the most recently measured process-frame rate. |
+| [`public static System.Boolean IsInPhysicsFrame { get;  }`](#member-a7e3e7f880a7) | property | Gets whether the current thread is executing a fixed-step callback. |
+| [`public static Electron2D.MainLoop MainLoop { get;  }`](#member-fa80492d26a7) | property | Gets the currently attached application loop. |
+| [`public static System.Int32 MaxFPS { get; set; }`](#member-0ae53df15e0b) | property | Gets or sets the maximum process cadence used by Run. |
+| [`public static System.Int32 MaxPhysicsStepsPerFrame { get; set; }`](#member-fb938081e18e) | property | Gets or sets the maximum number of fixed-step callbacks run during one process frame. |
+| [`public static System.UInt64 PhysicsFrames { get;  }`](#member-dab68839d402) | property | Gets the number of fixed-step callbacks started since the process-wide engine was created. |
+| [`public static System.Double PhysicsInterpolationFraction { get;  }`](#member-cef72bf4d0b3) | property | Gets the fraction of the current fixed interval remaining after the latest scheduling decision. |
+| [`public static System.Double PhysicsJitterFix { get; set; }`](#member-5b0d158a8983) | property | Gets or sets the tolerance used to smooth fixed-step boundaries against variable frame timing. |
+| [`public static System.Int32 PhysicsTicksPerSecond { get; set; }`](#member-6fb1d8bbbe55) | property | Gets or sets the fixed-step callback frequency. |
+| [`public static System.UInt64 ProcessFrames { get;  }`](#member-55c8f1c9b74a) | property | Gets the number of process callbacks completed since the process-wide engine was created. |
+| [`public static System.Double TimeScale { get; set; }`](#member-6cb52c736a24) | property | Gets or sets the rate at which game time advances relative to unscaled host time. |
+| [`public static Electron2D.EngineVersionInfo VersionInfo { get;  }`](#member-fdfcdeea2f72) | property | Gets immutable version information for the loaded Electron2D assembly. |
 
 ## Member Details
 
@@ -68,7 +67,7 @@ Electron2D.Engine.Instance is created once for the process and cannot be dispose
 Kind: `method`
 
 ```csharp
-public System.Boolean AdvanceFrame(System.Double elapsedSeconds)
+public static System.Boolean AdvanceFrame(System.Double elapsedSeconds)
 ```
 
 #### Summary
@@ -108,7 +107,7 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 Kind: `method`
 
 ```csharp
-public Electron2D.ElectronObject GetSingleton(System.String name)
+public static Electron2D.ElectronObject GetSingleton(System.String name)
 ```
 
 #### Summary
@@ -135,8 +134,27 @@ The registered object. Ownership remains with the registering component.
 Kind: `method`
 
 ```csharp
-public T GetSingleton<T>(System.String name)
+public static T GetSingleton<T>(System.String name)
 ```
+
+#### Summary
+
+Gets a named engine singleton and validates its type.
+
+#### Returns
+
+The registered object cast to T.
+
+#### Parameters
+
+- `name`: The nonblank case-sensitive registered name.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: name is null.
+- `T:System.ArgumentException`: name is empty or consists only of whitespace.
+- `T:System.Collections.Generic.KeyNotFoundException`: No singleton has the supplied name.
+- `T:System.InvalidCastException`: The registered object is not assignable to T.
 
 <a id="member-e772c4bff712"></a>
 ### `GetSingletonList()`
@@ -144,7 +162,7 @@ public T GetSingleton<T>(System.String name)
 Kind: `method`
 
 ```csharp
-public System.Collections.Generic.IReadOnlyList<System.String> GetSingletonList()
+public static System.Collections.Generic.IReadOnlyList<System.String> GetSingletonList()
 ```
 
 #### Summary
@@ -161,7 +179,7 @@ An immutable snapshot using ordinal, case-sensitive names.
 Kind: `method`
 
 ```csharp
-public System.Boolean HasSingleton(System.String name)
+public static System.Boolean HasSingleton(System.String name)
 ```
 
 #### Summary
@@ -187,7 +205,7 @@ true when the name is registered; otherwise false.
 Kind: `method`
 
 ```csharp
-public System.Void RegisterSingleton(System.String name, Electron2D.ElectronObject instance)
+public static System.Void RegisterSingleton(System.String name, Electron2D.ElectronObject instance)
 ```
 
 #### Summary
@@ -216,7 +234,7 @@ Registration retains a managed reference but does not transfer disposal ownershi
 Kind: `method`
 
 ```csharp
-public System.Int32 Run(Electron2D.Window window)
+public static System.Int32 Run(Electron2D.Window window)
 ```
 
 #### Summary
@@ -249,7 +267,7 @@ The exit code supplied by SceneTree.Quit, or zero for an automatically accepted 
 Kind: `method`
 
 ```csharp
-public System.Void Start(Electron2D.MainLoop mainLoop)
+public static System.Void Start(Electron2D.MainLoop mainLoop)
 ```
 
 #### Summary
@@ -277,7 +295,7 @@ The calling thread becomes the runtime owner. An uninitialized loop is initializ
 Kind: `method`
 
 ```csharp
-public System.Void Stop()
+public static System.Void Stop()
 ```
 
 #### Summary
@@ -300,7 +318,7 @@ The loop becomes unavailable through Electron2D.Engine.MainLoop after finalizati
 Kind: `method`
 
 ```csharp
-public System.Void UnregisterSingleton(System.String name)
+public static System.Void UnregisterSingleton(System.String name)
 ```
 
 #### Summary
@@ -341,7 +359,7 @@ The process-wide engine instance cannot be disposed.
 Kind: `property`
 
 ```csharp
-public System.String ArchitectureName { get;  }
+public static System.String ArchitectureName { get;  }
 ```
 
 #### Summary
@@ -358,7 +376,7 @@ A stable lowercase architecture name such as `x86_64`, `x86_32`, `arm64`, or `ar
 Kind: `property`
 
 ```csharp
-public System.Double FramesPerSecond { get;  }
+public static System.Double FramesPerSecond { get;  }
 ```
 
 #### Summary
@@ -369,30 +387,13 @@ Gets the most recently measured process-frame rate.
 
 Completed process frames per unscaled host second, updated after each accumulated second. The value is zero until the first measurement window completes and is reset by Electron2D.Engine.Start(Electron2D.MainLoop).
 
-<a id="member-fe2187b3a460"></a>
-### `Instance`
-
-Kind: `property`
-
-```csharp
-public static Electron2D.Engine Instance { get;  }
-```
-
-#### Summary
-
-Gets the process-wide engine instance.
-
-#### Value
-
-The same non-disposable instance for the lifetime of the process.
-
 <a id="member-a7e3e7f880a7"></a>
 ### `IsInPhysicsFrame`
 
 Kind: `property`
 
 ```csharp
-public System.Boolean IsInPhysicsFrame { get;  }
+public static System.Boolean IsInPhysicsFrame { get;  }
 ```
 
 #### Summary
@@ -409,7 +410,7 @@ true only during a call to Electron2D.MainLoop.PhysicsProcess(System.Double).
 Kind: `property`
 
 ```csharp
-public Electron2D.MainLoop MainLoop { get;  }
+public static Electron2D.MainLoop MainLoop { get;  }
 ```
 
 #### Summary
@@ -426,7 +427,7 @@ The loop visible during startup, frames, and shutdown; otherwise null.
 Kind: `property`
 
 ```csharp
-public System.Int32 MaxFPS { get; set; }
+public static System.Int32 MaxFPS { get; set; }
 ```
 
 #### Summary
@@ -451,7 +452,7 @@ Zero, meaning unlimited, by default; otherwise a positive number of frames per s
 Kind: `property`
 
 ```csharp
-public System.Int32 MaxPhysicsStepsPerFrame { get; set; }
+public static System.Int32 MaxPhysicsStepsPerFrame { get; set; }
 ```
 
 #### Summary
@@ -476,7 +477,7 @@ A positive callback limit. The default is `8`.
 Kind: `property`
 
 ```csharp
-public System.UInt64 PhysicsFrames { get;  }
+public static System.UInt64 PhysicsFrames { get;  }
 ```
 
 #### Summary
@@ -493,7 +494,7 @@ A monotonically increasing process-lifetime count, including a callback that thr
 Kind: `property`
 
 ```csharp
-public System.Double PhysicsInterpolationFraction { get;  }
+public static System.Double PhysicsInterpolationFraction { get;  }
 ```
 
 #### Summary
@@ -514,7 +515,7 @@ A value from `0` through `1`, where zero is exactly on a fixed-step boundary.
 Kind: `property`
 
 ```csharp
-public System.Double PhysicsJitterFix { get; set; }
+public static System.Double PhysicsJitterFix { get; set; }
 ```
 
 #### Summary
@@ -539,7 +540,7 @@ A finite non-negative multiple of one fixed step. The default is `0.5`.
 Kind: `property`
 
 ```csharp
-public System.Int32 PhysicsTicksPerSecond { get; set; }
+public static System.Int32 PhysicsTicksPerSecond { get; set; }
 ```
 
 #### Summary
@@ -564,7 +565,7 @@ The number of physics callback opportunities per unscaled second. The default is
 Kind: `property`
 
 ```csharp
-public System.UInt64 ProcessFrames { get;  }
+public static System.UInt64 ProcessFrames { get;  }
 ```
 
 #### Summary
@@ -581,7 +582,7 @@ A monotonically increasing process-lifetime count. A callback that throws is not
 Kind: `property`
 
 ```csharp
-public System.Double TimeScale { get; set; }
+public static System.Double TimeScale { get; set; }
 ```
 
 #### Summary
@@ -606,7 +607,7 @@ A finite non-negative multiplier. The default is `1`; zero freezes callback delt
 Kind: `property`
 
 ```csharp
-public Electron2D.EngineVersionInfo VersionInfo { get;  }
+public static Electron2D.EngineVersionInfo VersionInfo { get;  }
 ```
 
 #### Summary

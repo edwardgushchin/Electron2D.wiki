@@ -23,7 +23,7 @@ public sealed class Electron2D.DisplayServer
 
 ### Remarks
 
-Open one server on the SDL main thread. Window and display calls are confined to the opening thread; dispose the server on that thread after the host stops its main loop. SDL window changes can be asynchronous under a window manager, so getters report observed state rather than the last requested value.
+Public static operations delegate to the retained service object; state, identity and ownership remain object-scoped. Open one server on the SDL main thread. Window and display calls are confined to the opening thread; dispose the server on that thread after the host stops its main loop. SDL window changes can be asynchronous under a window manager, so getters report observed state rather than the last requested value.
 
 **Inherits:** [ElectronObject](ElectronObject)
 
@@ -40,90 +40,90 @@ Open one server on the SDL main thread. Window and display calls are confined to
 | [`public const System.Int32 ScreenPrimary = -2`](#member-62241044d01c) | constant | Selects the primary display. |
 | [`public const System.Int32 ScreenWithKeyboardFocus = -3`](#member-b97b6a90cb2f) | constant | Selects the display containing the keyboard-focused window. |
 | [`public const System.Int32 ScreenWithMouseFocus = -4`](#member-08a334119717) | constant | Selects the display containing the mouse pointer; on Wayland this is index zero. |
-| [`public event System.Action CloseRequested`](#member-7833353ece31) | event | Occurs when the main window receives a close request. |
-| [`public event System.Action<System.Collections.Generic.IReadOnlyList<System.String>> FilesDropped`](#member-08f5f6ae86c4) | event | Occurs when the operating system finishes dropping one or more files onto the main window. |
-| [`public event System.Action QuitRequested`](#member-5560403ce214) | event | Occurs when the operating system requests that the application quit. |
-| [`public event System.Action SystemThemeChanged`](#member-fd505cd8b62d) | event | Occurs when the native system theme changes. |
-| [`public event System.Action<System.String, Electron2D.Vector2i> TextEditing`](#member-caa6584bd132) | event | Occurs after the native input method updates its uncommitted composition. |
-| [`public event System.Action<System.String> TextInput`](#member-e3eb2e3204e8) | event | Occurs when the platform commits text input, including text composed through an IME. |
-| [`public event System.Action WindowDpiChanged`](#member-1f720c599862) | event | Occurs when the main window's native display content scale changes. |
-| [`public event System.Action<System.Boolean> WindowFocusChanged`](#member-8cd18cd186a5) | event | Occurs when the main window gains or loses keyboard focus. |
-| [`public event System.Action WindowMouseEntered`](#member-5708c1fcfd5c) | event | Occurs when the pointer enters the main window. |
-| [`public event System.Action WindowMouseExited`](#member-c014a4c23344) | event | Occurs when the pointer leaves the main window. |
-| [`public event System.Action<Electron2D.Rect2i> WindowRectChanged`](#member-808ede625e14) | event | Occurs when the main window's observed client rectangle changes. |
-| [`public System.String ClipboardGet()`](#member-52e6b9bb22c5) | method | Gets text from the system clipboard. |
-| [`public System.String ClipboardGetPrimary()`](#member-1b953d2753ca) | method | Gets text from the platform's primary selection. |
-| [`public System.Boolean ClipboardHas()`](#member-3018e9e3b394) | method | Gets whether the system clipboard currently contains nonempty text. |
-| [`public System.Void ClipboardSet(System.String text)`](#member-6eedb95da343) | method | Replaces system clipboard text. |
-| [`public System.Void ClipboardSetPrimary(System.String text)`](#member-ce4950c3c5c8) | method | Replaces text in the platform's primary selection. |
-| [`public Electron2D.DisplayServer.CursorShape CursorGetShape()`](#member-71071e71dbf2) | method | Gets the last successfully selected standard pointer shape. |
-| [`public System.Void CursorSetCustomImage(Electron2D.Resource image, Electron2D.DisplayServer.CursorShape shape = Arrow, Electron2D.Vector2 hotspot = default)`](#member-faa74c3c5419) | method | Sets or clears the image used for one pointer shape. |
-| [`public System.Void CursorSetShape(Electron2D.DisplayServer.CursorShape shape)`](#member-b12a3769e65d) | method | Selects a standard pointer shape from the native cursor theme. |
-| [`public System.Void DialogShow(System.String title, System.String description, System.Collections.Generic.IReadOnlyList<System.String> buttons, System.Action<System.Int32> callback)`](#member-e27c898748e5) | method | Shows a modal native message with buttons in the supplied order. |
+| [`public static event System.Action CloseRequested`](#member-7833353ece31) | event | Occurs when the main window receives a close request. |
+| [`public static event System.Action<System.Collections.Generic.IReadOnlyList<System.String>> FilesDropped`](#member-08f5f6ae86c4) | event | Occurs when the operating system finishes dropping one or more files onto the main window. |
+| [`public static event System.Action QuitRequested`](#member-5560403ce214) | event | Occurs when the operating system requests that the application quit. |
+| [`public static event System.Action SystemThemeChanged`](#member-fd505cd8b62d) | event | Occurs when the native system theme changes. |
+| [`public static event System.Action<System.String, Electron2D.Vector2i> TextEditing`](#member-caa6584bd132) | event | Occurs after the native input method updates its uncommitted composition. |
+| [`public static event System.Action<System.String> TextInput`](#member-e3eb2e3204e8) | event | Occurs when the platform commits text input, including text composed through an IME. |
+| [`public static event System.Action WindowDpiChanged`](#member-1f720c599862) | event | Occurs when the main window's native display content scale changes. |
+| [`public static event System.Action<System.Boolean> WindowFocusChanged`](#member-8cd18cd186a5) | event | Occurs when the main window gains or loses keyboard focus. |
+| [`public static event System.Action WindowMouseEntered`](#member-5708c1fcfd5c) | event | Occurs when the pointer enters the main window. |
+| [`public static event System.Action WindowMouseExited`](#member-c014a4c23344) | event | Occurs when the pointer leaves the main window. |
+| [`public static event System.Action<Electron2D.Rect2i> WindowRectChanged`](#member-808ede625e14) | event | Occurs when the main window's observed client rectangle changes. |
+| [`public static System.String ClipboardGet()`](#member-52e6b9bb22c5) | method | Gets text from the system clipboard. |
+| [`public static System.String ClipboardGetPrimary()`](#member-1b953d2753ca) | method | Gets text from the platform's primary selection. |
+| [`public static System.Boolean ClipboardHas()`](#member-3018e9e3b394) | method | Gets whether the system clipboard currently contains nonempty text. |
+| [`public static System.Void ClipboardSet(System.String text)`](#member-6eedb95da343) | method | Replaces system clipboard text. |
+| [`public static System.Void ClipboardSetPrimary(System.String text)`](#member-ce4950c3c5c8) | method | Replaces text in the platform's primary selection. |
+| [`public static Electron2D.CursorShape CursorGetShape()`](#member-71071e71dbf2) | method | Gets the last successfully selected standard pointer shape. |
+| [`public static System.Void CursorSetCustomImage(Electron2D.Resource image, Electron2D.CursorShape shape = Arrow, Electron2D.Vector2 hotspot = default)`](#member-634f5fdc02a1) | method | Sets or clears the image used for one pointer shape. |
+| [`public static System.Void CursorSetShape(Electron2D.CursorShape shape)`](#member-a226662e499f) | method | Selects a standard pointer shape from the native cursor theme. |
+| [`public static System.Void DialogShow(System.String title, System.String description, System.Collections.Generic.IReadOnlyList<System.String> buttons, System.Action<System.Int32> callback)`](#member-e27c898748e5) | method | Shows a modal native message with buttons in the supplied order. |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-2c43ebeba3e1) | method |  |
-| [`public System.Void FileDialogShow(System.String title, System.String currentDirectory, System.String filename, System.Boolean showHidden, Electron2D.DisplayServer.FileDialogMode mode, System.Collections.Generic.IReadOnlyList<System.String> filters, System.Action<System.Boolean, System.Collections.Generic.IReadOnlyList<System.String>, System.Int32> callback, System.Int32 parentWindowId = 0)`](#member-f048784913e9) | method |  |
-| [`public System.Void ForceProcessAndDropEvents()`](#member-1c61474f8363) | method | Processes native window and controller connection events while discarding pending keyboard, pointer, touch, text and controller input. |
-| [`public System.Int32 GetKeyboardFocusScreen()`](#member-d1e68b808130) | method | Gets the index of the display with keyboard focus. |
-| [`public System.String GetName()`](#member-5f2a11362c06) | method | Gets the display backend name. |
-| [`public System.Int32 GetPrimaryScreen()`](#member-fda4057d8a31) | method | Gets the index of the current primary display. |
-| [`public System.Int32 GetScreenCount()`](#member-7310aa5bb49d) | method | Gets the current number of connected displays. |
-| [`public System.Int32 GetScreenFromRect(Electron2D.Rect2 rectangle)`](#member-91226f62e6fb) | method | Gets the display containing the largest portion of a desktop rectangle. |
-| [`public System.Int32 GetWindowAtScreenPosition(Electron2D.Vector2i position)`](#member-6e03baacefc1) | method | Finds the engine-owned window at a desktop position. |
-| [`public System.Int32[] GetWindowList()`](#member-aec359acb2bc) | method | Gets a snapshot of the engine-owned native window IDs. |
-| [`public System.Boolean HasFeature(Electron2D.DisplayServer.Feature feature)`](#member-7faba6022b1f) | method | Reports whether the current backend advertises an integrated display capability. |
-| [`public System.Boolean HasHardwareKeyboard()`](#member-c25de7344b16) | method | Reports whether hardware keyboard input is available. |
-| [`public Electron2D.Vector2i IMEGetSelection()`](#member-4727b9cc95cf) | method | Gets the current composition selection. |
-| [`public System.String IMEGetText()`](#member-8a67900f396a) | method | Gets the most recently received native IME composition text. |
-| [`public System.Boolean IsDarkMode()`](#member-e2f356f56783) | method | Reports whether the operating system currently requests a dark appearance. |
-| [`public System.Boolean IsDarkModeSupported()`](#member-94388db3b46c) | method | Reports whether the system can provide a light or dark appearance preference. |
-| [`public System.Boolean IsTouchscreenAvailable()`](#member-2a4e8c0c3315) | method | Gets whether touch input is available from a device or mouse emulation. |
-| [`public Electron2D.Key KeyboardGetKeycodeFromPhysical(Electron2D.Key physical)`](#member-668bb28f1faa) | method | Maps a physical key to the logical key reported for the current keyboard layout. |
-| [`public Electron2D.Key KeyboardGetLabelFromPhysical(Electron2D.Key physical)`](#member-f8101c1137b4) | method | Maps a physical key to its localized label in the current keyboard layout. |
-| [`public Electron2D.MouseButtonMask MouseGetButtonState()`](#member-8b5b358f9968) | method | Gets the mouse buttons currently reported as held by SDL. |
-| [`public Electron2D.DisplayServer.MouseMode MouseGetMode()`](#member-d269c5736d33) | method | Gets the current mouse mode. |
-| [`public Electron2D.Vector2i MouseGetPosition()`](#member-d7fecf83a025) | method | Gets the last reported mouse cursor position. |
-| [`public System.Void MouseSetMode(Electron2D.DisplayServer.MouseMode mode)`](#member-a03a65c23b32) | method | Requests cursor visibility, capture, and confinement as one mode. |
+| [`public static System.Void FileDialogShow(System.String title, System.String currentDirectory, System.String filename, System.Boolean showHidden, Electron2D.DisplayServer.FileDialogMode mode, System.Collections.Generic.IReadOnlyList<System.String> filters, System.Action<System.Boolean, System.Collections.Generic.IReadOnlyList<System.String>, System.Int32> callback, System.Int32 parentWindowId = 0)`](#member-f048784913e9) | method | Opens a native file or folder chooser and delivers its result during a later event pump. |
+| [`public static System.Void ForceProcessAndDropEvents()`](#member-1c61474f8363) | method | Processes native window and controller connection events while discarding pending keyboard, pointer, touch, text and controller input. |
+| [`public static System.Int32 GetKeyboardFocusScreen()`](#member-d1e68b808130) | method | Gets the index of the display with keyboard focus. |
+| [`public static System.String GetName()`](#member-5f2a11362c06) | method | Gets the display backend name. |
+| [`public static System.Int32 GetPrimaryScreen()`](#member-fda4057d8a31) | method | Gets the index of the current primary display. |
+| [`public static System.Int32 GetScreenCount()`](#member-7310aa5bb49d) | method | Gets the current number of connected displays. |
+| [`public static System.Int32 GetScreenFromRect(Electron2D.Rect2 rectangle)`](#member-91226f62e6fb) | method | Gets the display containing the largest portion of a desktop rectangle. |
+| [`public static System.Int32 GetWindowAtScreenPosition(Electron2D.Vector2i position)`](#member-6e03baacefc1) | method | Finds the engine-owned window at a desktop position. |
+| [`public static System.Int32[] GetWindowList()`](#member-aec359acb2bc) | method | Gets a snapshot of the engine-owned native window IDs. |
+| [`public static System.Boolean HasFeature(Electron2D.DisplayServer.Feature feature)`](#member-7faba6022b1f) | method | Reports whether the current backend advertises an integrated display capability. |
+| [`public static System.Boolean HasHardwareKeyboard()`](#member-c25de7344b16) | method | Reports whether hardware keyboard input is available. |
+| [`public static Electron2D.Vector2i IMEGetSelection()`](#member-4727b9cc95cf) | method | Gets the current composition selection. |
+| [`public static System.String IMEGetText()`](#member-8a67900f396a) | method | Gets the most recently received native IME composition text. |
+| [`public static System.Boolean IsDarkMode()`](#member-e2f356f56783) | method | Reports whether the operating system currently requests a dark appearance. |
+| [`public static System.Boolean IsDarkModeSupported()`](#member-94388db3b46c) | method | Reports whether the system can provide a light or dark appearance preference. |
+| [`public static System.Boolean IsTouchscreenAvailable()`](#member-2a4e8c0c3315) | method | Gets whether touch input is available from a device or mouse emulation. |
+| [`public static Electron2D.Key KeyboardGetKeycodeFromPhysical(Electron2D.Key physical)`](#member-668bb28f1faa) | method | Maps a physical key to the logical key reported for the current keyboard layout. |
+| [`public static Electron2D.Key KeyboardGetLabelFromPhysical(Electron2D.Key physical)`](#member-f8101c1137b4) | method | Maps a physical key to its localized label in the current keyboard layout. |
+| [`public static Electron2D.MouseButtonMask MouseGetButtonState()`](#member-8b5b358f9968) | method | Gets the mouse buttons currently reported as held by SDL. |
+| [`public static Electron2D.MouseMode MouseGetMode()`](#member-d269c5736d33) | method | Gets the current mouse mode. |
+| [`public static Electron2D.Vector2i MouseGetPosition()`](#member-d7fecf83a025) | method | Gets the last reported mouse cursor position. |
+| [`public static System.Void MouseSetMode(Electron2D.MouseMode mode)`](#member-53102c0c415c) | method | Requests cursor visibility, capture, and confinement as one mode. |
 | [`public static Electron2D.DisplayServer Open(System.String title, Electron2D.Vector2i size, System.Boolean hidden = false)`](#member-d6600491dcba) | method | Opens the native video subsystem and creates the main window. |
-| [`public System.Void ProcessEvents()`](#member-3f647aa6d202) | method | Drains native events and commits typed keyboard, mouse, touch and controller state before game callbacks. |
-| [`public System.Single ScreenGetMaxScale()`](#member-183a89965d6f) | method | Gets the largest reported content scale among connected displays. |
-| [`public Electron2D.Vector2i ScreenGetPosition(System.Int32 screen = -1)`](#member-88d8194a9f0a) | method | Gets the global desktop position of a display. |
-| [`public System.Single ScreenGetRefreshRate(System.Int32 screen = -1)`](#member-f94d0bbbe91d) | method | Gets the current screen refresh rate. |
-| [`public System.Single ScreenGetScale(System.Int32 screen = -1)`](#member-3c325e6c29e3) | method | Gets the content scale of a display or, on Wayland, the main window. |
-| [`public Electron2D.Vector2i ScreenGetSize(System.Int32 screen = -1)`](#member-736e343c910c) | method | Gets the full size of a display. |
-| [`public Electron2D.Rect2i ScreenGetUsableRect(System.Int32 screen = -1)`](#member-4db0907b5505) | method | Gets the usable desktop rectangle of a display. |
-| [`public System.Boolean ScreenIsKeptOn()`](#member-1c0edd61cd32) | method | Gets whether the display is being kept awake by this process. |
-| [`public System.Void ScreenSetKeepOn(System.Boolean enable)`](#member-b0339686ec84) | method | Requests that the display remain awake or resume normal power-saving behavior. |
-| [`public System.Void SetIcon(Electron2D.Image image)`](#member-3a47e2737d22) | method | Sets the default icon for the engine-owned main window unless it has an explicit icon. |
+| [`public static System.Void ProcessEvents()`](#member-3f647aa6d202) | method | Drains native events and commits typed keyboard, mouse, touch and controller state before game callbacks. |
+| [`public static System.Single ScreenGetMaxScale()`](#member-183a89965d6f) | method | Gets the largest reported content scale among connected displays. |
+| [`public static Electron2D.Vector2i ScreenGetPosition(System.Int32 screen = -1)`](#member-88d8194a9f0a) | method | Gets the global desktop position of a display. |
+| [`public static System.Single ScreenGetRefreshRate(System.Int32 screen = -1)`](#member-f94d0bbbe91d) | method | Gets the current screen refresh rate. |
+| [`public static System.Single ScreenGetScale(System.Int32 screen = -1)`](#member-3c325e6c29e3) | method | Gets the content scale of a display or, on Wayland, the main window. |
+| [`public static Electron2D.Vector2i ScreenGetSize(System.Int32 screen = -1)`](#member-736e343c910c) | method | Gets the full size of a display. |
+| [`public static Electron2D.Rect2i ScreenGetUsableRect(System.Int32 screen = -1)`](#member-4db0907b5505) | method | Gets the usable desktop rectangle of a display. |
+| [`public static System.Boolean ScreenIsKeptOn()`](#member-1c0edd61cd32) | method | Gets whether the display is being kept awake by this process. |
+| [`public static System.Void ScreenSetKeepOn(System.Boolean enable)`](#member-b0339686ec84) | method | Requests that the display remain awake or resume normal power-saving behavior. |
+| [`public static System.Void SetIcon(Electron2D.Image image)`](#member-3a47e2737d22) | method | Sets the default icon for the engine-owned main window unless it has an explicit icon. |
 | [`protected override System.Void ValidateDisposal()`](#member-3bccdfe9685e) | method |  |
-| [`public System.Void WarpMouse(Electron2D.Vector2i position)`](#member-0fe05804ef57) | method | Requests a pointer move within the main window's client area when the backend supports warping. |
-| [`public System.Int32 WindowGetCurrentScreen(System.Int32 windowId = 0)`](#member-0bfc95fb543a) | method | Gets the current screen index containing the main window. |
-| [`public System.Boolean WindowGetFlag(Electron2D.DisplayServer.WindowFlag flag, System.Int32 windowId = 0)`](#member-32e5276bdbcb) | method | Reads a supported native window flag. |
-| [`public Electron2D.Vector2i WindowGetMaxSize(System.Int32 windowId = 0)`](#member-ab40c34498b1) | method | Gets the requested maximum size of the main window. |
-| [`public Electron2D.Vector2i WindowGetMinSize(System.Int32 windowId = 0)`](#member-ff875f4c9b6c) | method | Gets the requested minimum size of the main window. |
-| [`public Electron2D.DisplayServer.WindowMode WindowGetMode(System.Int32 windowId = 0)`](#member-f9deb9cc958c) | method | Gets the main window's current native mode. |
-| [`public System.IntPtr WindowGetNativeHandle(Electron2D.DisplayServer.HandleType handleType, System.Int32 windowId = 0)`](#member-296afc7de94b) | method | Gets a borrowed operating-system or graphics-context handle for the main window. |
-| [`public Electron2D.Vector2i WindowGetPosition(System.Int32 windowId = 0)`](#member-d35924429a58) | method | Gets the main window's global desktop position. |
-| [`public Electron2D.Vector2i WindowGetPositionWithDecorations(System.Int32 windowId = 0)`](#member-e44149eaf776) | method | Gets the main-window position including its left and top decorations. |
-| [`public Electron2D.Vector2i WindowGetSize(System.Int32 windowId = 0)`](#member-ea7d3e582190) | method | Gets the main window's client size. |
-| [`public Electron2D.Vector2i WindowGetSizeWithDecorations(System.Int32 windowId = 0)`](#member-db80b33e727b) | method | Gets the main-window size including native decorations. |
-| [`public System.Boolean WindowIsFocused(System.Int32 windowId = 0)`](#member-ae20a3732b83) | method | Gets whether the main window currently has native focus. |
-| [`public System.Boolean WindowIsMaximizeAllowed(System.Int32 windowId = 0)`](#member-36969b1f34b9) | method | Gets whether the current SDL resize policy permits a maximize request. |
-| [`public System.Void WindowMoveToForeground(System.Int32 windowId = 0)`](#member-8a60430b9aa4) | method | Requests that the window manager bring the main window to the foreground. |
-| [`public System.Void WindowRequestAttention(System.Int32 windowId = 0)`](#member-86a8c467620d) | method | Requests user attention until the main window receives focus. |
-| [`public System.Void WindowSetCurrentScreen(System.Int32 screen, System.Int32 windowId = 0)`](#member-84eae5408944) | method | Requests that the main window move to another connected display. |
-| [`public System.Void WindowSetFlag(Electron2D.DisplayServer.WindowFlag flag, System.Boolean enabled, System.Int32 windowId = 0)`](#member-9426464d6e53) | method | Requests a supported native window policy. |
-| [`public System.Void WindowSetIMEActive(System.Boolean active, System.Int32 windowId = 0)`](#member-abfdb46cb7d4) | method | Enables or disables native text input for the main window. |
-| [`public System.Void WindowSetIMEPosition(Electron2D.Vector2i position, System.Int32 windowId = 0)`](#member-eaa0e3d6c959) | method | Moves the native IME candidate area to a window-local text caret. |
-| [`public System.Void WindowSetIcon(Electron2D.Image image, System.Int32 windowId = 0)`](#member-b52c9e28e7ff) | method | Sets an icon specifically for the main window. |
-| [`public System.Void WindowSetMaxSize(Electron2D.Vector2i size, System.Int32 windowId = 0)`](#member-4c4b208c555d) | method | Requests maximum dimensions for the main window. |
-| [`public System.Void WindowSetMinSize(Electron2D.Vector2i size, System.Int32 windowId = 0)`](#member-1ba8015767e1) | method | Requests minimum dimensions for the main window. |
-| [`public System.Void WindowSetMode(Electron2D.DisplayServer.WindowMode mode, System.Int32 windowId = 0)`](#member-2c6f2d7f25d5) | method | Requests a native main-window mode. |
-| [`public System.Void WindowSetPosition(Electron2D.Vector2i position, System.Int32 windowId = 0)`](#member-a9e1c61ddaaa) | method | Requests a global desktop position for the main window. |
-| [`public System.Void WindowSetSize(Electron2D.Vector2i size, System.Int32 windowId = 0)`](#member-8e419ca56bce) | method | Requests a new main-window client size. |
-| [`public System.Void WindowSetTaskbarProgressState(Electron2D.DisplayServer.ProgressState state, System.Int32 windowId = 0)`](#member-4cfbc97a320b) | method | Requests a taskbar progress state for the main window where the desktop supports it. |
-| [`public System.Void WindowSetTaskbarProgressValue(System.Single value, System.Int32 windowId = 0)`](#member-36ca9853364b) | method | Requests a taskbar progress fraction for the main window where the desktop supports it. |
-| [`public System.Void WindowSetTitle(System.String title, System.Int32 windowId = 0)`](#member-5358683d7266) | method | Requests a new main-window title. |
-| [`public static Electron2D.DisplayServer Instance { get;  }`](#member-3689802c323c) | property | Gets the active display server, if one has been opened. |
+| [`public static System.Void WarpMouse(Electron2D.Vector2i position)`](#member-0fe05804ef57) | method | Requests a pointer move within the main window's client area when the backend supports warping. |
+| [`public static System.Int32 WindowGetCurrentScreen(System.Int32 windowId = 0)`](#member-0bfc95fb543a) | method | Gets the current screen index containing the main window. |
+| [`public static System.Boolean WindowGetFlag(Electron2D.WindowFlag flag, System.Int32 windowId = 0)`](#member-fad2d7e8dafa) | method | Reads a supported native window flag. |
+| [`public static Electron2D.Vector2i WindowGetMaxSize(System.Int32 windowId = 0)`](#member-ab40c34498b1) | method | Gets the requested maximum size of the main window. |
+| [`public static Electron2D.Vector2i WindowGetMinSize(System.Int32 windowId = 0)`](#member-ff875f4c9b6c) | method | Gets the requested minimum size of the main window. |
+| [`public static Electron2D.WindowMode WindowGetMode(System.Int32 windowId = 0)`](#member-f9deb9cc958c) | method | Gets the main window's current native mode. |
+| [`public static System.IntPtr WindowGetNativeHandle(Electron2D.DisplayServer.HandleType handleType, System.Int32 windowId = 0)`](#member-296afc7de94b) | method | Gets a borrowed operating-system or graphics-context handle for the main window. |
+| [`public static Electron2D.Vector2i WindowGetPosition(System.Int32 windowId = 0)`](#member-d35924429a58) | method | Gets the main window's global desktop position. |
+| [`public static Electron2D.Vector2i WindowGetPositionWithDecorations(System.Int32 windowId = 0)`](#member-e44149eaf776) | method | Gets the main-window position including its left and top decorations. |
+| [`public static Electron2D.Vector2i WindowGetSize(System.Int32 windowId = 0)`](#member-ea7d3e582190) | method | Gets the main window's client size. |
+| [`public static Electron2D.Vector2i WindowGetSizeWithDecorations(System.Int32 windowId = 0)`](#member-db80b33e727b) | method | Gets the main-window size including native decorations. |
+| [`public static System.Boolean WindowIsFocused(System.Int32 windowId = 0)`](#member-ae20a3732b83) | method | Gets whether the main window currently has native focus. |
+| [`public static System.Boolean WindowIsMaximizeAllowed(System.Int32 windowId = 0)`](#member-36969b1f34b9) | method | Gets whether the current SDL resize policy permits a maximize request. |
+| [`public static System.Void WindowMoveToForeground(System.Int32 windowId = 0)`](#member-8a60430b9aa4) | method | Requests that the window manager bring the main window to the foreground. |
+| [`public static System.Void WindowRequestAttention(System.Int32 windowId = 0)`](#member-86a8c467620d) | method | Requests user attention until the main window receives focus. |
+| [`public static System.Void WindowSetCurrentScreen(System.Int32 screen, System.Int32 windowId = 0)`](#member-84eae5408944) | method | Requests that the main window move to another connected display. |
+| [`public static System.Void WindowSetFlag(Electron2D.WindowFlag flag, System.Boolean enabled, System.Int32 windowId = 0)`](#member-1c3d825fd93a) | method | Requests a supported native window policy. |
+| [`public static System.Void WindowSetIMEActive(System.Boolean active, System.Int32 windowId = 0)`](#member-abfdb46cb7d4) | method | Enables or disables native text input for the main window. |
+| [`public static System.Void WindowSetIMEPosition(Electron2D.Vector2i position, System.Int32 windowId = 0)`](#member-eaa0e3d6c959) | method | Moves the native IME candidate area to a window-local text caret. |
+| [`public static System.Void WindowSetIcon(Electron2D.Image image, System.Int32 windowId = 0)`](#member-b52c9e28e7ff) | method | Sets an icon specifically for the main window. |
+| [`public static System.Void WindowSetMaxSize(Electron2D.Vector2i size, System.Int32 windowId = 0)`](#member-4c4b208c555d) | method | Requests maximum dimensions for the main window. |
+| [`public static System.Void WindowSetMinSize(Electron2D.Vector2i size, System.Int32 windowId = 0)`](#member-1ba8015767e1) | method | Requests minimum dimensions for the main window. |
+| [`public static System.Void WindowSetMode(Electron2D.WindowMode mode, System.Int32 windowId = 0)`](#member-3dd6dc0bb98d) | method | Requests a native main-window mode. |
+| [`public static System.Void WindowSetPosition(Electron2D.Vector2i position, System.Int32 windowId = 0)`](#member-a9e1c61ddaaa) | method | Requests a global desktop position for the main window. |
+| [`public static System.Void WindowSetSize(Electron2D.Vector2i size, System.Int32 windowId = 0)`](#member-8e419ca56bce) | method | Requests a new main-window client size. |
+| [`public static System.Void WindowSetTaskbarProgressState(Electron2D.DisplayServer.ProgressState state, System.Int32 windowId = 0)`](#member-4cfbc97a320b) | method | Requests a taskbar progress state for the main window where the desktop supports it. |
+| [`public static System.Void WindowSetTaskbarProgressValue(System.Single value, System.Int32 windowId = 0)`](#member-36ca9853364b) | method | Requests a taskbar progress fraction for the main window where the desktop supports it. |
+| [`public static System.Void WindowSetTitle(System.String title, System.Int32 windowId = 0)`](#member-5358683d7266) | method | Requests a new main-window title. |
+| [`public static System.Boolean IsAvailable { get;  }`](#member-8185f5275398) | property | Gets whether a native service is currently available. |
 
 ## Member Details
 
@@ -224,7 +224,7 @@ Selects the display containing the mouse pointer; on Wayland this is index zero.
 Kind: `event`
 
 ```csharp
-public event System.Action CloseRequested
+public static event System.Action CloseRequested
 ```
 
 #### Summary
@@ -235,13 +235,17 @@ Occurs when the main window receives a close request.
 
 Delivery is synchronous in native queue order during Electron2D.DisplayServer.ProcessEvents or Electron2D.DisplayServer.ForceProcessAndDropEvents for the main window only. The server does not close automatically. A failing handler does not prevent later queued events from being delivered; the pump reports its failure afterward.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-08f5f6ae86c4"></a>
 ### `FilesDropped`
 
 Kind: `event`
 
 ```csharp
-public event System.Action<System.Collections.Generic.IReadOnlyList<System.String>> FilesDropped
+public static event System.Action<System.Collections.Generic.IReadOnlyList<System.String>> FilesDropped
 ```
 
 #### Summary
@@ -252,13 +256,17 @@ Occurs when the operating system finishes dropping one or more files onto the ma
 
 Paths are copied from native event memory in arrival order. One completed drop produces one callback, even when it contains multiple files. The returned array belongs to the caller and remains valid after delivery.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-5560403ce214"></a>
 ### `QuitRequested`
 
 Kind: `event`
 
 ```csharp
-public event System.Action QuitRequested
+public static event System.Action QuitRequested
 ```
 
 #### Summary
@@ -269,13 +277,17 @@ Occurs when the operating system requests that the application quit.
 
 Delivery is synchronous during Electron2D.DisplayServer.ProcessEvents. The server does not close automatically.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-fd505cd8b62d"></a>
 ### `SystemThemeChanged`
 
 Kind: `event`
 
 ```csharp
-public event System.Action SystemThemeChanged
+public static event System.Action SystemThemeChanged
 ```
 
 #### Summary
@@ -286,13 +298,17 @@ Occurs when the native system theme changes.
 
 Delivery is synchronous in native event order during Electron2D.DisplayServer.ProcessEvents. Query Electron2D.DisplayServer.IsDarkMode after delivery to read the current theme.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-caa6584bd132"></a>
 ### `TextEditing`
 
 Kind: `event`
 
 ```csharp
-public event System.Action<System.String, Electron2D.Vector2i> TextEditing
+public static event System.Action<System.String, Electron2D.Vector2i> TextEditing
 ```
 
 #### Summary
@@ -303,13 +319,17 @@ Occurs after the native input method updates its uncommitted composition.
 
 The text and Unicode-codepoint selection have already committed to Electron2D.DisplayServer.IMEGetText and Electron2D.DisplayServer.IMEGetSelection. Unknown negative native selection offsets become zero.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-e3eb2e3204e8"></a>
 ### `TextInput`
 
 Kind: `event`
 
 ```csharp
-public event System.Action<System.String> TextInput
+public static event System.Action<System.String> TextInput
 ```
 
 #### Summary
@@ -320,13 +340,17 @@ Occurs when the platform commits text input, including text composed through an 
 
 Delivery is synchronous during Electron2D.DisplayServer.ProcessEvents; the input event retains no string state.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-1f720c599862"></a>
 ### `WindowDpiChanged`
 
 Kind: `event`
 
 ```csharp
-public event System.Action WindowDpiChanged
+public static event System.Action WindowDpiChanged
 ```
 
 #### Summary
@@ -337,13 +361,17 @@ Occurs when the main window's native display content scale changes.
 
 Delivery follows native event order during Electron2D.DisplayServer.ProcessEvents. The notification does not include a DPI value: native content scale may change when a window moves between displays, and it is not a measurement of physical dots per inch. A failing handler does not prevent later queued events from being delivered.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-8cd18cd186a5"></a>
 ### `WindowFocusChanged`
 
 Kind: `event`
 
 ```csharp
-public event System.Action<System.Boolean> WindowFocusChanged
+public static event System.Action<System.Boolean> WindowFocusChanged
 ```
 
 #### Summary
@@ -354,13 +382,17 @@ Occurs when the main window gains or loses keyboard focus.
 
 Delivery is synchronous for the main window during Electron2D.DisplayServer.ProcessEvents or Electron2D.DisplayServer.ForceProcessAndDropEvents. The window callback precedes the application notification. Losing focus releases tracked pressed input afterward, even when either callback fails; failures are reported after later queued events are delivered.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-5708c1fcfd5c"></a>
 ### `WindowMouseEntered`
 
 Kind: `event`
 
 ```csharp
-public event System.Action WindowMouseEntered
+public static event System.Action WindowMouseEntered
 ```
 
 #### Summary
@@ -371,13 +403,17 @@ Occurs when the pointer enters the main window.
 
 Only effective pointer transitions for the main window notify, in native queue order during Electron2D.DisplayServer.ProcessEvents or Electron2D.DisplayServer.ForceProcessAndDropEvents. A failing handler does not prevent later queued events from being delivered.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-c014a4c23344"></a>
 ### `WindowMouseExited`
 
 Kind: `event`
 
 ```csharp
-public event System.Action WindowMouseExited
+public static event System.Action WindowMouseExited
 ```
 
 #### Summary
@@ -388,13 +424,17 @@ Occurs when the pointer leaves the main window.
 
 Only effective pointer transitions for the main window notify, in native queue order during Electron2D.DisplayServer.ProcessEvents or Electron2D.DisplayServer.ForceProcessAndDropEvents. A failing handler does not prevent later queued events from being delivered.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-808ede625e14"></a>
 ### `WindowRectChanged`
 
 Kind: `event`
 
 ```csharp
-public event System.Action<Electron2D.Rect2i> WindowRectChanged
+public static event System.Action<Electron2D.Rect2i> WindowRectChanged
 ```
 
 #### Summary
@@ -405,13 +445,17 @@ Occurs when the main window's observed client rectangle changes.
 
 Receives the full rectangle in pixel coordinates on Wayland and platform-native window coordinates elsewhere, after the changed position or size has been committed and in native event order during Electron2D.DisplayServer.ProcessEvents. On Wayland, the position is conventionally zero because the compositor does not disclose a reliable global position. Unchanged rectangles and events from other windows do not notify. Delivery is confined to the opening thread; a failing handler does not prevent later queued events from being delivered.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-52e6b9bb22c5"></a>
 ### `ClipboardGet()`
 
 Kind: `method`
 
 ```csharp
-public System.String ClipboardGet()
+public static System.String ClipboardGet()
 ```
 
 #### Summary
@@ -430,6 +474,7 @@ The current text or an empty string when no text is available.
 
 - `T:System.ObjectDisposedException`: The server is disposing or disposed.
 - `T:System.InvalidOperationException`: The caller is not the opening thread.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-1b953d2753ca"></a>
 ### `ClipboardGetPrimary()`
@@ -437,7 +482,7 @@ The current text or an empty string when no text is available.
 Kind: `method`
 
 ```csharp
-public System.String ClipboardGetPrimary()
+public static System.String ClipboardGetPrimary()
 ```
 
 #### Summary
@@ -456,6 +501,7 @@ The selected text, or an empty string when the backend has no primary selection.
 
 - `T:System.ObjectDisposedException`: The server is disposing or disposed.
 - `T:System.InvalidOperationException`: The caller is not the opening thread.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-3018e9e3b394"></a>
 ### `ClipboardHas()`
@@ -463,7 +509,7 @@ The selected text, or an empty string when the backend has no primary selection.
 Kind: `method`
 
 ```csharp
-public System.Boolean ClipboardHas()
+public static System.Boolean ClipboardHas()
 ```
 
 #### Summary
@@ -482,6 +528,7 @@ true when Electron2D.DisplayServer.ClipboardGet returns nonempty text.
 
 - `T:System.ObjectDisposedException`: The server is disposing or disposed.
 - `T:System.InvalidOperationException`: The caller is not the opening thread.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-6eedb95da343"></a>
 ### `ClipboardSet(System.String)`
@@ -489,7 +536,7 @@ true when Electron2D.DisplayServer.ClipboardGet returns nonempty text.
 Kind: `method`
 
 ```csharp
-public System.Void ClipboardSet(System.String text)
+public static System.Void ClipboardSet(System.String text)
 ```
 
 #### Summary
@@ -509,6 +556,7 @@ Requests replacement of the system clipboard on the opening thread. This does no
 - `T:System.ArgumentNullException`: text is null.
 - `T:System.ObjectDisposedException`: The server is disposing or disposed.
 - `T:System.InvalidOperationException`: The caller is not the opening thread or the native backend rejects the replacement.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-ce4950c3c5c8"></a>
 ### `ClipboardSetPrimary(System.String)`
@@ -516,7 +564,7 @@ Requests replacement of the system clipboard on the opening thread. This does no
 Kind: `method`
 
 ```csharp
-public System.Void ClipboardSetPrimary(System.String text)
+public static System.Void ClipboardSetPrimary(System.String text)
 ```
 
 #### Summary
@@ -536,6 +584,7 @@ Requests replacement of the separate primary selection on the opening thread. Th
 - `T:System.ArgumentNullException`: text is null.
 - `T:System.ObjectDisposedException`: The server is disposing or disposed.
 - `T:System.InvalidOperationException`: The caller is not the opening thread or the native backend rejects the selection.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-71071e71dbf2"></a>
 ### `CursorGetShape()`
@@ -543,7 +592,7 @@ Requests replacement of the separate primary selection on the opening thread. Th
 Kind: `method`
 
 ```csharp
-public Electron2D.DisplayServer.CursorShape CursorGetShape()
+public static Electron2D.CursorShape CursorGetShape()
 ```
 
 #### Summary
@@ -554,13 +603,17 @@ Gets the last successfully selected standard pointer shape.
 
 The current server-owned shape.
 
-<a id="member-faa74c3c5419"></a>
-### `CursorSetCustomImage(Electron2D.Resource, Electron2D.DisplayServer.CursorShape, Electron2D.Vector2)`
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-634f5fdc02a1"></a>
+### `CursorSetCustomImage(Electron2D.Resource, Electron2D.CursorShape, Electron2D.Vector2)`
 
 Kind: `method`
 
 ```csharp
-public System.Void CursorSetCustomImage(Electron2D.Resource image, Electron2D.DisplayServer.CursorShape shape = Arrow, Electron2D.Vector2 hotspot = default)
+public static System.Void CursorSetCustomImage(Electron2D.Resource image, Electron2D.CursorShape shape = Arrow, Electron2D.Vector2 hotspot = default)
 ```
 
 #### Summary
@@ -584,14 +637,15 @@ Pixels are copied before this method returns; the resource remains caller-owned.
 - `T:System.InvalidOperationException`: The caller is not the owner thread or the native cursor operation fails.
 - `T:System.ObjectDisposedException`: The display server, source resource or returned image is disposing or disposed.
 - `T:System.NotSupportedException`: The image requires an unavailable pixel conversion, including decompression.
+- `T:System.InvalidOperationException`: The native service is not active.
 
-<a id="member-b12a3769e65d"></a>
-### `CursorSetShape(Electron2D.DisplayServer.CursorShape)`
+<a id="member-a226662e499f"></a>
+### `CursorSetShape(Electron2D.CursorShape)`
 
 Kind: `method`
 
 ```csharp
-public System.Void CursorSetShape(Electron2D.DisplayServer.CursorShape shape)
+public static System.Void CursorSetShape(Electron2D.CursorShape shape)
 ```
 
 #### Summary
@@ -605,6 +659,7 @@ Selects a standard pointer shape from the native cursor theme.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: shape is unknown.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-e27c898748e5"></a>
 ### `DialogShow(System.String, System.String, System.Collections.Generic.IReadOnlyList<System.String>, System.Action<System.Int32>)`
@@ -612,7 +667,7 @@ Selects a standard pointer shape from the native cursor theme.
 Kind: `method`
 
 ```csharp
-public System.Void DialogShow(System.String title, System.String description, System.Collections.Generic.IReadOnlyList<System.String> buttons, System.Action<System.Int32> callback)
+public static System.Void DialogShow(System.String title, System.String description, System.Collections.Generic.IReadOnlyList<System.String> buttons, System.Action<System.Int32> callback)
 ```
 
 #### Summary
@@ -636,6 +691,7 @@ The native message box blocks the owner thread; the callback runs on that thread
 - `T:System.ArgumentException`: No valid button label was supplied.
 - `T:System.ObjectDisposedException`: The display server is disposing or disposed.
 - `T:System.InvalidOperationException`: The native dialog could not be shown or the call is off the owner thread.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-2c43ebeba3e1"></a>
 ### `Dispose(System.Boolean)`
@@ -652,8 +708,37 @@ protected override System.Void Dispose(System.Boolean disposing)
 Kind: `method`
 
 ```csharp
-public System.Void FileDialogShow(System.String title, System.String currentDirectory, System.String filename, System.Boolean showHidden, Electron2D.DisplayServer.FileDialogMode mode, System.Collections.Generic.IReadOnlyList<System.String> filters, System.Action<System.Boolean, System.Collections.Generic.IReadOnlyList<System.String>, System.Int32> callback, System.Int32 parentWindowId = 0)
+public static System.Void FileDialogShow(System.String title, System.String currentDirectory, System.String filename, System.Boolean showHidden, Electron2D.DisplayServer.FileDialogMode mode, System.Collections.Generic.IReadOnlyList<System.String> filters, System.Action<System.Boolean, System.Collections.Generic.IReadOnlyList<System.String>, System.Int32> callback, System.Int32 parentWindowId = 0)
 ```
+
+#### Summary
+
+Opens a native file or folder chooser and delivers its result during a later event pump.
+
+#### Remarks
+
+The native callback may run on another thread. Paths are copied immediately and the typed callback runs only on the owner thread during Electron2D.DisplayServer.ProcessEvents. A native failure still completes the callback, then the event pump reports it in an aggregate exception. Disposal is rejected until the native chooser completes and its result has been pumped. The operating system may ignore the title, initial location, or filters; Android may return content URIs instead of filesystem paths.
+
+#### Parameters
+
+- `title`: Requested dialog title; the native platform may ignore it.
+- `currentDirectory`: Initial filesystem directory, or an empty string for the platform default.
+- `filename`: Initial filename for file modes, or an empty string. Linux uses it only for SaveFile.
+- `showHidden`: Requests hidden files. This SDL chooser ignores the preference; on Linux this matches the native contract.
+- `mode`: The selection mode. Electron2D.DisplayServer.FileDialogMode.OpenAny has no equivalent in the current native backend.
+- `filters`: Extension filters such as `*.png,*.jpg;Images`. File modes accept but do not apply a trailing MIME section; MIME-only filters are unavailable. Folder mode ignores filters.
+- `callback`: Receives success, selected paths, and the selected filter index. Cancellation and native failure both deliver false and an empty path list.
+- `parentWindowId`: The parent window ID; only Electron2D.DisplayServer.MainWindowId is owned.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: A required argument is null.
+- `T:System.ArgumentException`: A filter is malformed.
+- `T:System.ArgumentOutOfRangeException`: The mode or window ID is invalid.
+- `T:System.NotSupportedException`: The mode is Electron2D.DisplayServer.FileDialogMode.OpenAny or a file-mode filter contains only MIME types.
+- `T:System.ObjectDisposedException`: The display server is disposing or disposed.
+- `T:System.InvalidOperationException`: The native chooser could not be launched or the call is off the owner thread.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-1c61474f8363"></a>
 ### `ForceProcessAndDropEvents()`
@@ -661,7 +746,7 @@ public System.Void FileDialogShow(System.String title, System.String currentDire
 Kind: `method`
 
 ```csharp
-public System.Void ForceProcessAndDropEvents()
+public static System.Void ForceProcessAndDropEvents()
 ```
 
 #### Summary
@@ -676,6 +761,7 @@ Tracked pressed state is released before draining the queue; window and quit cal
 
 - `T:System.InvalidOperationException`: Called off the owner thread or re-entered.
 - `T:System.AggregateException`: One or more delivered callbacks failed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-d1e68b808130"></a>
 ### `GetKeyboardFocusScreen()`
@@ -683,7 +769,7 @@ Tracked pressed state is released before draining the queue; window and quit cal
 Kind: `method`
 
 ```csharp
-public System.Int32 GetKeyboardFocusScreen()
+public static System.Int32 GetKeyboardFocusScreen()
 ```
 
 #### Summary
@@ -698,13 +784,17 @@ Wayland does not expose a process-wide keyboard-focus window, so its result is a
 
 The main window's screen when it has focus on a backend with global focus information; otherwise the primary screen.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-5f2a11362c06"></a>
 ### `GetName()`
 
 Kind: `method`
 
 ```csharp
-public System.String GetName()
+public static System.String GetName()
 ```
 
 #### Summary
@@ -719,6 +809,7 @@ The active backend's public name, such as `Wayland` or `X11`.
 
 - `T:System.ObjectDisposedException`: The server is disposing or disposed.
 - `T:System.InvalidOperationException`: The caller is not the owner thread or the video driver is unavailable.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-fda4057d8a31"></a>
 ### `GetPrimaryScreen()`
@@ -726,7 +817,7 @@ The active backend's public name, such as `Wayland` or `X11`.
 Kind: `method`
 
 ```csharp
-public System.Int32 GetPrimaryScreen()
+public static System.Int32 GetPrimaryScreen()
 ```
 
 #### Summary
@@ -741,13 +832,17 @@ Wayland does not expose a primary display and uses index zero.
 
 The zero-based index or Electron2D.DisplayServer.InvalidScreen when no display matches.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-7310aa5bb49d"></a>
 ### `GetScreenCount()`
 
 Kind: `method`
 
 ```csharp
-public System.Int32 GetScreenCount()
+public static System.Int32 GetScreenCount()
 ```
 
 #### Summary
@@ -758,13 +853,17 @@ Gets the current number of connected displays.
 
 The display count, which may change after hotplug events.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-91226f62e6fb"></a>
 ### `GetScreenFromRect(Electron2D.Rect2)`
 
 Kind: `method`
 
 ```csharp
-public System.Int32 GetScreenFromRect(Electron2D.Rect2 rectangle)
+public static System.Int32 GetScreenFromRect(Electron2D.Rect2 rectangle)
 ```
 
 #### Summary
@@ -783,13 +882,17 @@ The zero-based index of the screen with the greatest whole-pixel overlap area, o
 
 - `rectangle`: Desktop rectangle in platform-native coordinates.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-6e03baacefc1"></a>
 ### `GetWindowAtScreenPosition(Electron2D.Vector2i)`
 
 Kind: `method`
 
 ```csharp
-public System.Int32 GetWindowAtScreenPosition(Electron2D.Vector2i position)
+public static System.Int32 GetWindowAtScreenPosition(Electron2D.Vector2i position)
 ```
 
 #### Summary
@@ -811,6 +914,7 @@ Electron2D.DisplayServer.MainWindowId when the point is inside the visible main 
 #### Exceptions
 
 - `T:System.NotSupportedException`: The active Wayland compositor does not expose a reliable global window position.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-aec359acb2bc"></a>
 ### `GetWindowList()`
@@ -818,7 +922,7 @@ Electron2D.DisplayServer.MainWindowId when the point is inside the visible main 
 Kind: `method`
 
 ```csharp
-public System.Int32[] GetWindowList()
+public static System.Int32[] GetWindowList()
 ```
 
 #### Summary
@@ -829,13 +933,17 @@ Gets a snapshot of the engine-owned native window IDs.
 
 A one-element snapshot containing Electron2D.DisplayServer.MainWindowId.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-7faba6022b1f"></a>
 ### `HasFeature(Electron2D.DisplayServer.Feature)`
 
 Kind: `method`
 
 ```csharp
-public System.Boolean HasFeature(Electron2D.DisplayServer.Feature feature)
+public static System.Boolean HasFeature(Electron2D.DisplayServer.Feature feature)
 ```
 
 #### Summary
@@ -854,13 +962,17 @@ true for an integrated capability advertised for the current native driver or de
 
 - `feature`: The display capability to query.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-c25de7344b16"></a>
 ### `HasHardwareKeyboard()`
 
 Kind: `method`
 
 ```csharp
-public System.Boolean HasHardwareKeyboard()
+public static System.Boolean HasHardwareKeyboard()
 ```
 
 #### Summary
@@ -875,13 +987,17 @@ The mobile result can change when devices are attached or removed. Query it on t
 
 On Android and iOS, whether SDL detects a connected keyboard; on other targets, true.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-4727b9cc95cf"></a>
 ### `IMEGetSelection()`
 
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2i IMEGetSelection()
+public static Electron2D.Vector2i IMEGetSelection()
 ```
 
 #### Summary
@@ -896,6 +1012,7 @@ The zero-based Unicode-codepoint start and length reported by the input method. 
 
 - `T:System.ObjectDisposedException`: The server is disposing or disposed.
 - `T:System.InvalidOperationException`: The caller is not the opening thread.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-8a67900f396a"></a>
 ### `IMEGetText()`
@@ -903,7 +1020,7 @@ The zero-based Unicode-codepoint start and length reported by the input method. 
 Kind: `method`
 
 ```csharp
-public System.String IMEGetText()
+public static System.String IMEGetText()
 ```
 
 #### Summary
@@ -918,6 +1035,7 @@ The active composition, or an empty string before composition begins or after it
 
 - `T:System.ObjectDisposedException`: The server is disposing or disposed.
 - `T:System.InvalidOperationException`: The caller is not the opening thread.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-e2f356f56783"></a>
 ### `IsDarkMode()`
@@ -925,7 +1043,7 @@ The active composition, or an empty string before composition begins or after it
 Kind: `method`
 
 ```csharp
-public System.Boolean IsDarkMode()
+public static System.Boolean IsDarkMode()
 ```
 
 #### Summary
@@ -944,6 +1062,7 @@ true only when the native system theme is dark.
 
 - `T:System.ObjectDisposedException`: The server is disposing or disposed.
 - `T:System.InvalidOperationException`: The caller is not the opening thread.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-94388db3b46c"></a>
 ### `IsDarkModeSupported()`
@@ -951,7 +1070,7 @@ true only when the native system theme is dark.
 Kind: `method`
 
 ```csharp
-public System.Boolean IsDarkModeSupported()
+public static System.Boolean IsDarkModeSupported()
 ```
 
 #### Summary
@@ -970,6 +1089,7 @@ true on Linux Wayland or X11 when the desktop Settings portal is available, even
 
 - `T:System.ObjectDisposedException`: The server is disposing or disposed.
 - `T:System.InvalidOperationException`: The caller is not the opening thread.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-2a4e8c0c3315"></a>
 ### `IsTouchscreenAvailable()`
@@ -977,7 +1097,7 @@ true on Linux Wayland or X11 when the desktop Settings portal is available, even
 Kind: `method`
 
 ```csharp
-public System.Boolean IsTouchscreenAvailable()
+public static System.Boolean IsTouchscreenAvailable()
 ```
 
 #### Summary
@@ -996,6 +1116,7 @@ true when a touch device is connected or mouse-to-touch emulation is enabled.
 
 - `T:System.ObjectDisposedException`: The server is disposing or disposed.
 - `T:System.InvalidOperationException`: The caller is not the opening thread.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-668bb28f1faa"></a>
 ### `KeyboardGetKeycodeFromPhysical(Electron2D.Key)`
@@ -1003,7 +1124,7 @@ true when a touch device is connected or mouse-to-touch emulation is enabled.
 Kind: `method`
 
 ```csharp
-public Electron2D.Key KeyboardGetKeycodeFromPhysical(Electron2D.Key physical)
+public static Electron2D.Key KeyboardGetKeycodeFromPhysical(Electron2D.Key physical)
 ```
 
 #### Summary
@@ -1026,6 +1147,7 @@ The current logical key, or the supplied physical key when no layout mapping is 
 
 - `T:System.ObjectDisposedException`: The server is disposed.
 - `T:System.InvalidOperationException`: The call is not on the opening thread.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-f8101c1137b4"></a>
 ### `KeyboardGetLabelFromPhysical(Electron2D.Key)`
@@ -1033,7 +1155,7 @@ The current logical key, or the supplied physical key when no layout mapping is 
 Kind: `method`
 
 ```csharp
-public Electron2D.Key KeyboardGetLabelFromPhysical(Electron2D.Key physical)
+public static Electron2D.Key KeyboardGetLabelFromPhysical(Electron2D.Key physical)
 ```
 
 #### Summary
@@ -1056,6 +1178,7 @@ The current label key, including a non-Latin Unicode scalar where applicable, or
 
 - `T:System.ObjectDisposedException`: The server is disposed.
 - `T:System.InvalidOperationException`: The call is not on the opening thread.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-8b5b358f9968"></a>
 ### `MouseGetButtonState()`
@@ -1063,7 +1186,7 @@ The current label key, including a non-Latin Unicode scalar where applicable, or
 Kind: `method`
 
 ```csharp
-public Electron2D.MouseButtonMask MouseGetButtonState()
+public static Electron2D.MouseButtonMask MouseGetButtonState()
 ```
 
 #### Summary
@@ -1074,13 +1197,17 @@ Gets the mouse buttons currently reported as held by SDL.
 
 A mask of non-wheel buttons.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-d269c5736d33"></a>
 ### `MouseGetMode()`
 
 Kind: `method`
 
 ```csharp
-public Electron2D.DisplayServer.MouseMode MouseGetMode()
+public static Electron2D.MouseMode MouseGetMode()
 ```
 
 #### Summary
@@ -1091,13 +1218,17 @@ Gets the current mouse mode.
 
 The mode owned by this display server.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-d7fecf83a025"></a>
 ### `MouseGetPosition()`
 
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2i MouseGetPosition()
+public static Electron2D.Vector2i MouseGetPosition()
 ```
 
 #### Summary
@@ -1115,14 +1246,15 @@ Desktop coordinates where available; on Wayland, the last position in physical p
 #### Exceptions
 
 - `T:System.InvalidOperationException`: The native Wayland window pixel density cannot be read.
+- `T:System.InvalidOperationException`: The native service is not active.
 
-<a id="member-a03a65c23b32"></a>
-### `MouseSetMode(Electron2D.DisplayServer.MouseMode)`
+<a id="member-53102c0c415c"></a>
+### `MouseSetMode(Electron2D.MouseMode)`
 
 Kind: `method`
 
 ```csharp
-public System.Void MouseSetMode(Electron2D.DisplayServer.MouseMode mode)
+public static System.Void MouseSetMode(Electron2D.MouseMode mode)
 ```
 
 #### Summary
@@ -1142,6 +1274,7 @@ Repeating the current mode does not resubmit native operations. Window managers 
 - `T:System.ArgumentOutOfRangeException`: mode is unknown.
 - `T:System.InvalidOperationException`: A native pointer-mode operation fails.
 - `T:System.AggregateException`: Both a native pointer-mode operation and its rollback fail.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-d6600491dcba"></a>
 ### `Open(System.String, Electron2D.Vector2i, System.Boolean)`
@@ -1182,7 +1315,7 @@ The process's active display server.
 Kind: `method`
 
 ```csharp
-public System.Void ProcessEvents()
+public static System.Void ProcessEvents()
 ```
 
 #### Summary
@@ -1198,6 +1331,7 @@ The host calls this on the opening thread before advancing each Engine frame. Ea
 - `T:System.ObjectDisposedException`: The server has been disposed.
 - `T:System.InvalidOperationException`: Called off the opening thread, re-entered, or called while the active main loop cannot accept input. Rejected calls leave the native queue untouched.
 - `T:System.AggregateException`: One or more native pointer/touch values or game callbacks failed; later queued events still run.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-183a89965d6f"></a>
 ### `ScreenGetMaxScale()`
@@ -1205,7 +1339,7 @@ The host calls this on the opening thread before advancing each Engine frame. Ea
 Kind: `method`
 
 ```csharp
-public System.Single ScreenGetMaxScale()
+public static System.Single ScreenGetMaxScale()
 ```
 
 #### Summary
@@ -1216,13 +1350,17 @@ Gets the largest reported content scale among connected displays.
 
 The maximum positive logical-to-physical ratio, at least one even when no display is connected.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-88d8194a9f0a"></a>
 ### `ScreenGetPosition(System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2i ScreenGetPosition(System.Int32 screen = -1)
+public static Electron2D.Vector2i ScreenGetPosition(System.Int32 screen = -1)
 ```
 
 #### Summary
@@ -1237,13 +1375,17 @@ The upper-left position in platform-native desktop coordinates, or zero if the d
 
 - `screen`: Display index or one of the negative display selectors; defaults to the main window's display.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-f94d0bbbe91d"></a>
 ### `ScreenGetRefreshRate(System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public System.Single ScreenGetRefreshRate(System.Int32 screen = -1)
+public static System.Single ScreenGetRefreshRate(System.Int32 screen = -1)
 ```
 
 #### Summary
@@ -1258,13 +1400,17 @@ The current display-mode refresh rate in hertz, using the precise rational value
 
 - `screen`: Display index or one of the negative display selectors; defaults to the main window's display.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-3c325e6c29e3"></a>
 ### `ScreenGetScale(System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public System.Single ScreenGetScale(System.Int32 screen = -1)
+public static System.Single ScreenGetScale(System.Int32 screen = -1)
 ```
 
 #### Summary
@@ -1283,13 +1429,17 @@ A positive content scale, or one if the display is invalid. A Wayland display in
 
 - `screen`: Display index or one of the negative display selectors; defaults to the main window's display.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-736e343c910c"></a>
 ### `ScreenGetSize(System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2i ScreenGetSize(System.Int32 screen = -1)
+public static Electron2D.Vector2i ScreenGetSize(System.Int32 screen = -1)
 ```
 
 #### Summary
@@ -1304,13 +1454,17 @@ The display size in pixels on Wayland or platform-native desktop units elsewhere
 
 - `screen`: Display index or one of the negative display selectors; defaults to the main window's display.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-4db0907b5505"></a>
 ### `ScreenGetUsableRect(System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public Electron2D.Rect2i ScreenGetUsableRect(System.Int32 screen = -1)
+public static Electron2D.Rect2i ScreenGetUsableRect(System.Int32 screen = -1)
 ```
 
 #### Summary
@@ -1325,13 +1479,17 @@ The work area after platform-reserved bars are excluded; empty if the display is
 
 - `screen`: Display index or one of the negative display selectors; defaults to the main window's display.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-1c0edd61cd32"></a>
 ### `ScreenIsKeptOn()`
 
 Kind: `method`
 
 ```csharp
-public System.Boolean ScreenIsKeptOn()
+public static System.Boolean ScreenIsKeptOn()
 ```
 
 #### Summary
@@ -1346,13 +1504,17 @@ This reports SDL's process-wide screensaver setting, not an operating-system pro
 
 true while native screen blanking is disabled.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-b0339686ec84"></a>
 ### `ScreenSetKeepOn(System.Boolean)`
 
 Kind: `method`
 
 ```csharp
-public System.Void ScreenSetKeepOn(System.Boolean enable)
+public static System.Void ScreenSetKeepOn(System.Boolean enable)
 ```
 
 #### Summary
@@ -1371,6 +1533,7 @@ The request applies to this process and is automatically released when SDL video
 
 - `T:System.InvalidOperationException`: The native video backend rejects the request.
 - `T:System.AggregateException`: The native request fails and its previous state cannot be restored.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-3a47e2737d22"></a>
 ### `SetIcon(Electron2D.Image)`
@@ -1378,7 +1541,7 @@ The request applies to this process and is automatically released when SDL video
 Kind: `method`
 
 ```csharp
-public System.Void SetIcon(Electron2D.Image image)
+public static System.Void SetIcon(Electron2D.Image image)
 ```
 
 #### Summary
@@ -1399,6 +1562,7 @@ The image is copied before native submission. A prior successful Electron2D.Disp
 - `T:System.ArgumentException`: image is empty or is not square on Wayland.
 - `T:System.InvalidOperationException`: The caller is not the owner thread or the native icon request fails.
 - `T:System.ObjectDisposedException`: The display server or image has been disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-3bccdfe9685e"></a>
 ### `ValidateDisposal()`
@@ -1415,7 +1579,7 @@ protected override System.Void ValidateDisposal()
 Kind: `method`
 
 ```csharp
-public System.Void WarpMouse(Electron2D.Vector2i position)
+public static System.Void WarpMouse(Electron2D.Vector2i position)
 ```
 
 #### Summary
@@ -1433,6 +1597,7 @@ The request is available only when Electron2D.DisplayServer.HasFeature(Electron2
 #### Exceptions
 
 - `T:System.NotSupportedException`: Pointer warping is unavailable on the current backend.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-0bfc95fb543a"></a>
 ### `WindowGetCurrentScreen(System.Int32)`
@@ -1440,7 +1605,7 @@ The request is available only when Electron2D.DisplayServer.HasFeature(Electron2
 Kind: `method`
 
 ```csharp
-public System.Int32 WindowGetCurrentScreen(System.Int32 windowId = 0)
+public static System.Int32 WindowGetCurrentScreen(System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1455,13 +1620,17 @@ The zero-based screen index or Electron2D.DisplayServer.InvalidScreen when the w
 
 - `windowId`: The window ID; only zero identifies an owned window.
 
-<a id="member-32e5276bdbcb"></a>
-### `WindowGetFlag(Electron2D.DisplayServer.WindowFlag, System.Int32)`
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-fad2d7e8dafa"></a>
+### `WindowGetFlag(Electron2D.WindowFlag, System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public System.Boolean WindowGetFlag(Electron2D.DisplayServer.WindowFlag flag, System.Int32 windowId = 0)
+public static System.Boolean WindowGetFlag(Electron2D.WindowFlag flag, System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1470,7 +1639,7 @@ Reads a supported native window flag.
 
 #### Remarks
 
-On Wayland, Electron2D.DisplayServer.WindowFlag.AlwaysOnTop and Electron2D.DisplayServer.WindowFlag.NoFocus are unavailable for the main window.
+On Wayland, Electron2D.WindowFlag.AlwaysOnTop and Electron2D.WindowFlag.NoFocus are unavailable for the main window.
 
 #### Returns
 
@@ -1485,6 +1654,7 @@ Whether the policy is enabled in the observed native flags.
 
 - `T:System.ArgumentOutOfRangeException`: flag is not a defined policy.
 - `T:System.NotSupportedException`: The defined policy requires a display capability that is not integrated.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-ab40c34498b1"></a>
 ### `WindowGetMaxSize(System.Int32)`
@@ -1492,7 +1662,7 @@ Whether the policy is enabled in the observed native flags.
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2i WindowGetMaxSize(System.Int32 windowId = 0)
+public static Electron2D.Vector2i WindowGetMaxSize(System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1507,13 +1677,17 @@ The requested pixel dimensions on Wayland or native window dimensions elsewhere;
 
 - `windowId`: The main-window ID, zero.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-ff875f4c9b6c"></a>
 ### `WindowGetMinSize(System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2i WindowGetMinSize(System.Int32 windowId = 0)
+public static Electron2D.Vector2i WindowGetMinSize(System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1528,13 +1702,17 @@ The requested pixel dimensions on Wayland or native window dimensions elsewhere;
 
 - `windowId`: The main-window ID, zero.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-f9deb9cc958c"></a>
 ### `WindowGetMode(System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public Electron2D.DisplayServer.WindowMode WindowGetMode(System.Int32 windowId = 0)
+public static Electron2D.WindowMode WindowGetMode(System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1549,13 +1727,17 @@ The state reported by SDL; an exclusive display mode is distinguished from deskt
 
 - `windowId`: The main-window ID, zero.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-296afc7de94b"></a>
 ### `WindowGetNativeHandle(Electron2D.DisplayServer.HandleType, System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public System.IntPtr WindowGetNativeHandle(Electron2D.DisplayServer.HandleType handleType, System.Int32 windowId = 0)
+public static System.IntPtr WindowGetNativeHandle(Electron2D.DisplayServer.HandleType handleType, System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1581,6 +1763,7 @@ A nonzero pointer or platform window ID represented as a pointer-sized integer.
 - `T:System.NotSupportedException`: The requested native handle is unavailable on the active video driver.
 - `T:System.InvalidOperationException`: The call is made from another thread, or SDL cannot retrieve window properties or the native handle is currently absent.
 - `T:System.ObjectDisposedException`: The display server has been disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-d35924429a58"></a>
 ### `WindowGetPosition(System.Int32)`
@@ -1588,7 +1771,7 @@ A nonzero pointer or platform window ID represented as a pointer-sized integer.
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2i WindowGetPosition(System.Int32 windowId = 0)
+public static Electron2D.Vector2i WindowGetPosition(System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1606,6 +1789,7 @@ The upper-left position in platform-native desktop coordinates.
 #### Exceptions
 
 - `T:System.NotSupportedException`: The active Wayland compositor does not expose a reliable global window position.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-e44149eaf776"></a>
 ### `WindowGetPositionWithDecorations(System.Int32)`
@@ -1613,7 +1797,7 @@ The upper-left position in platform-native desktop coordinates.
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2i WindowGetPositionWithDecorations(System.Int32 windowId = 0)
+public static Electron2D.Vector2i WindowGetPositionWithDecorations(System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1631,6 +1815,7 @@ The outer upper-left position in platform-native desktop coordinates.
 #### Exceptions
 
 - `T:System.NotSupportedException`: The active Wayland compositor does not expose a reliable global window position.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-ea7d3e582190"></a>
 ### `WindowGetSize(System.Int32)`
@@ -1638,7 +1823,7 @@ The outer upper-left position in platform-native desktop coordinates.
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2i WindowGetSize(System.Int32 windowId = 0)
+public static Electron2D.Vector2i WindowGetSize(System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1653,13 +1838,17 @@ Pixel dimensions on Wayland and platform-native window dimensions elsewhere.
 
 - `windowId`: The main-window ID, zero.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-db80b33e727b"></a>
 ### `WindowGetSizeWithDecorations(System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2i WindowGetSizeWithDecorations(System.Int32 windowId = 0)
+public static Electron2D.Vector2i WindowGetSizeWithDecorations(System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1678,13 +1867,17 @@ Outer window dimensions in platform-native window coordinates; on Wayland, the c
 
 - `windowId`: The main-window ID, zero.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-ae20a3732b83"></a>
 ### `WindowIsFocused(System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public System.Boolean WindowIsFocused(System.Int32 windowId = 0)
+public static System.Boolean WindowIsFocused(System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1703,13 +1896,17 @@ true when the window is focused.
 
 - `windowId`: The main-window ID, zero.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-36969b1f34b9"></a>
 ### `WindowIsMaximizeAllowed(System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public System.Boolean WindowIsMaximizeAllowed(System.Int32 windowId = 0)
+public static System.Boolean WindowIsMaximizeAllowed(System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1728,13 +1925,17 @@ true when the window is resizable, regardless of its current mode.
 
 - `windowId`: The main-window ID, zero.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-8a60430b9aa4"></a>
 ### `WindowMoveToForeground(System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public System.Void WindowMoveToForeground(System.Int32 windowId = 0)
+public static System.Void WindowMoveToForeground(System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1754,6 +1955,7 @@ Wayland has no standard foreground request for an existing top-level window, so 
 - `T:System.ArgumentOutOfRangeException`: windowId does not identify the main window.
 - `T:System.InvalidOperationException`: The caller is not the opening thread or the native raise request fails.
 - `T:System.ObjectDisposedException`: The display server is disposing or disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-86a8c467620d"></a>
 ### `WindowRequestAttention(System.Int32)`
@@ -1761,7 +1963,7 @@ Wayland has no standard foreground request for an existing top-level window, so 
 Kind: `method`
 
 ```csharp
-public System.Void WindowRequestAttention(System.Int32 windowId = 0)
+public static System.Void WindowRequestAttention(System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1781,6 +1983,7 @@ On Wayland this submits an activation request without an input serial, allowing 
 - `T:System.ArgumentOutOfRangeException`: windowId does not identify the main window.
 - `T:System.InvalidOperationException`: The caller is not the opening thread or the native attention request fails.
 - `T:System.ObjectDisposedException`: The display server is disposing or disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-84eae5408944"></a>
 ### `WindowSetCurrentScreen(System.Int32, System.Int32)`
@@ -1788,7 +1991,7 @@ On Wayland this submits an activation request without an input serial, allowing 
 Kind: `method`
 
 ```csharp
-public System.Void WindowSetCurrentScreen(System.Int32 screen, System.Int32 windowId = 0)
+public static System.Void WindowSetCurrentScreen(System.Int32 screen, System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1810,14 +2013,15 @@ A request for the current screen does nothing. A floating window retains its off
 - `T:System.NotSupportedException`: Wayland does not allow this top-level window to choose another display.
 - `T:System.InvalidOperationException`: A native display query or move fails, or the window state fails to synchronize.
 - `T:System.AggregateException`: A transfer fails and restoring the previous window mode also fails.
+- `T:System.InvalidOperationException`: The native service is not active.
 
-<a id="member-9426464d6e53"></a>
-### `WindowSetFlag(Electron2D.DisplayServer.WindowFlag, System.Boolean, System.Int32)`
+<a id="member-1c3d825fd93a"></a>
+### `WindowSetFlag(Electron2D.WindowFlag, System.Boolean, System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public System.Void WindowSetFlag(Electron2D.DisplayServer.WindowFlag flag, System.Boolean enabled, System.Int32 windowId = 0)
+public static System.Void WindowSetFlag(Electron2D.WindowFlag flag, System.Boolean enabled, System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1826,7 +2030,7 @@ Requests a supported native window policy.
 
 #### Remarks
 
-A platform may reject the policy or apply it asynchronously. Wayland cannot apply Electron2D.DisplayServer.WindowFlag.AlwaysOnTop to an ordinary top-level window, and SDL can change its internal focusable flag before rejecting Electron2D.DisplayServer.WindowFlag.NoFocus there; both requests are rejected before native mutation.
+A platform may reject the policy or apply it asynchronously. Wayland cannot apply Electron2D.WindowFlag.AlwaysOnTop to an ordinary top-level window, and SDL can change its internal focusable flag before rejecting Electron2D.WindowFlag.NoFocus there; both requests are rejected before native mutation.
 
 #### Parameters
 
@@ -1838,6 +2042,7 @@ A platform may reject the policy or apply it asynchronously. Wayland cannot appl
 
 - `T:System.ArgumentOutOfRangeException`: flag is not a defined policy.
 - `T:System.NotSupportedException`: The defined policy requires a display capability that is not integrated.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-abfdb46cb7d4"></a>
 ### `WindowSetIMEActive(System.Boolean, System.Int32)`
@@ -1845,7 +2050,7 @@ A platform may reject the policy or apply it asynchronously. Wayland cannot appl
 Kind: `method`
 
 ```csharp
-public System.Void WindowSetIMEActive(System.Boolean active, System.Int32 windowId = 0)
+public static System.Void WindowSetIMEActive(System.Boolean active, System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1866,6 +2071,7 @@ The host should enable text input only while a text field owns focus.
 - `T:System.ArgumentOutOfRangeException`: The window ID is invalid.
 - `T:System.ObjectDisposedException`: The server is disposing or disposed.
 - `T:System.InvalidOperationException`: The caller is off the opening thread or native text input could not change state.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-eaa0e3d6c959"></a>
 ### `WindowSetIMEPosition(Electron2D.Vector2i, System.Int32)`
@@ -1873,7 +2079,7 @@ The host should enable text input only while a text field owns focus.
 Kind: `method`
 
 ```csharp
-public System.Void WindowSetIMEPosition(Electron2D.Vector2i position, System.Int32 windowId = 0)
+public static System.Void WindowSetIMEPosition(Electron2D.Vector2i position, System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1895,6 +2101,7 @@ On Wayland, the requested client-pixel position is converted to SDL logical wind
 - `T:System.ObjectDisposedException`: The server is disposing or disposed.
 - `T:System.OverflowException`: The pixel position cannot be represented in native window coordinates.
 - `T:System.InvalidOperationException`: The caller is off the opening thread or the native density or area request fails.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-b52c9e28e7ff"></a>
 ### `WindowSetIcon(Electron2D.Image, System.Int32)`
@@ -1902,7 +2109,7 @@ On Wayland, the requested client-pixel position is converted to SDL logical wind
 Kind: `method`
 
 ```csharp
-public System.Void WindowSetIcon(Electron2D.Image image, System.Int32 windowId = 0)
+public static System.Void WindowSetIcon(Electron2D.Image image, System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1925,6 +2132,7 @@ The image is copied and converted to eight-bit RGBA before native submission; th
 - `T:System.ArgumentOutOfRangeException`: windowId is not the main-window ID.
 - `T:System.InvalidOperationException`: The caller is not the owner thread or the native icon request fails.
 - `T:System.ObjectDisposedException`: The display server or image has been disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-4c4b208c555d"></a>
 ### `WindowSetMaxSize(Electron2D.Vector2i, System.Int32)`
@@ -1932,7 +2140,7 @@ The image is copied and converted to eight-bit RGBA before native submission; th
 Kind: `method`
 
 ```csharp
-public System.Void WindowSetMaxSize(Electron2D.Vector2i size, System.Int32 windowId = 0)
+public static System.Void WindowSetMaxSize(Electron2D.Vector2i size, System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1951,6 +2159,7 @@ Wayland rounds each pixel upper bound downward to native window coordinates and 
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: A bound is negative, falls below a nonzero minimum, or cannot represent a finite maximum after native pixel-density conversion.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-1ba8015767e1"></a>
 ### `WindowSetMinSize(Electron2D.Vector2i, System.Int32)`
@@ -1958,7 +2167,7 @@ Wayland rounds each pixel upper bound downward to native window coordinates and 
 Kind: `method`
 
 ```csharp
-public System.Void WindowSetMinSize(Electron2D.Vector2i size, System.Int32 windowId = 0)
+public static System.Void WindowSetMinSize(Electron2D.Vector2i size, System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1977,14 +2186,15 @@ Wayland rounds each pixel lower bound upward to native window coordinates and re
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: A bound is negative, exceeds a nonzero maximum, or cannot coexist with it after native pixel-density conversion.
+- `T:System.InvalidOperationException`: The native service is not active.
 
-<a id="member-2c6f2d7f25d5"></a>
-### `WindowSetMode(Electron2D.DisplayServer.WindowMode, System.Int32)`
+<a id="member-3dd6dc0bb98d"></a>
+### `WindowSetMode(Electron2D.WindowMode, System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public System.Void WindowSetMode(Electron2D.DisplayServer.WindowMode mode, System.Int32 windowId = 0)
+public static System.Void WindowSetMode(Electron2D.WindowMode mode, System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -1993,7 +2203,7 @@ Requests a native main-window mode.
 
 #### Remarks
 
-On Wayland, exclusive fullscreen uses the compositor's ordinary fullscreen request and is observed as Electron2D.DisplayServer.WindowMode.Fullscreen if accepted. Wayland has no reliable programmatic restoration from a minimized state; the minimized flag can remain set until the window regains focus. Elsewhere exclusive mode chooses the closest native mode to the current logical window size. Mode transitions may complete asynchronously; call Electron2D.DisplayServer.WindowGetMode(System.Int32) for the reported state.
+On Wayland, exclusive fullscreen uses the compositor's ordinary fullscreen request and is observed as Electron2D.WindowMode.Fullscreen if accepted. Wayland has no reliable programmatic restoration from a minimized state; the minimized flag can remain set until the window regains focus. Elsewhere exclusive mode chooses the closest native mode to the current logical window size. Mode transitions may complete asynchronously; call Electron2D.DisplayServer.WindowGetMode(System.Int32) for the reported state.
 
 #### Parameters
 
@@ -2005,6 +2215,7 @@ On Wayland, exclusive fullscreen uses the compositor's ordinary fullscreen reque
 - `T:System.ArgumentOutOfRangeException`: mode is unknown.
 - `T:System.InvalidOperationException`: No suitable exclusive mode exists or the native window manager rejects a transition.
 - `T:System.AggregateException`: A fullscreen transition and restoration of the previous mode both fail.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-a9e1c61ddaaa"></a>
 ### `WindowSetPosition(Electron2D.Vector2i, System.Int32)`
@@ -2012,7 +2223,7 @@ On Wayland, exclusive fullscreen uses the compositor's ordinary fullscreen reque
 Kind: `method`
 
 ```csharp
-public System.Void WindowSetPosition(Electron2D.Vector2i position, System.Int32 windowId = 0)
+public static System.Void WindowSetPosition(Electron2D.Vector2i position, System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -2027,6 +2238,7 @@ Requests a global desktop position for the main window.
 #### Exceptions
 
 - `T:System.NotSupportedException`: Wayland does not allow this top-level window to choose its desktop position.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-8e419ca56bce"></a>
 ### `WindowSetSize(Electron2D.Vector2i, System.Int32)`
@@ -2034,7 +2246,7 @@ Requests a global desktop position for the main window.
 Kind: `method`
 
 ```csharp
-public System.Void WindowSetSize(Electron2D.Vector2i size, System.Int32 windowId = 0)
+public static System.Void WindowSetSize(Electron2D.Vector2i size, System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -2053,6 +2265,7 @@ Wayland clamps each requested component below one to one before applying native 
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: A dimension is not positive on a non-Wayland video driver.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-4cfbc97a320b"></a>
 ### `WindowSetTaskbarProgressState(Electron2D.DisplayServer.ProgressState, System.Int32)`
@@ -2060,7 +2273,7 @@ Wayland clamps each requested component below one to one before applying native 
 Kind: `method`
 
 ```csharp
-public System.Void WindowSetTaskbarProgressState(Electron2D.DisplayServer.ProgressState state, System.Int32 windowId = 0)
+public static System.Void WindowSetTaskbarProgressState(Electron2D.DisplayServer.ProgressState state, System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -2083,6 +2296,7 @@ Wayland needs a verified desktop entry and a desktop environment that accepts pr
 - `T:System.InvalidOperationException`: The call is off the opening thread or a supported native backend rejects the request.
 - `T:System.NotSupportedException`: Taskbar progress integration is unavailable on the active Wayland backend.
 - `T:System.ObjectDisposedException`: The display server has been disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-36ca9853364b"></a>
 ### `WindowSetTaskbarProgressValue(System.Single, System.Int32)`
@@ -2090,7 +2304,7 @@ Wayland needs a verified desktop entry and a desktop environment that accepts pr
 Kind: `method`
 
 ```csharp
-public System.Void WindowSetTaskbarProgressValue(System.Single value, System.Int32 windowId = 0)
+public static System.Void WindowSetTaskbarProgressValue(System.Single value, System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -2113,6 +2327,7 @@ Wayland needs a verified desktop entry and a desktop environment that accepts pr
 - `T:System.InvalidOperationException`: The call is off the opening thread or a supported native backend rejects the request.
 - `T:System.NotSupportedException`: Taskbar progress integration is unavailable on the active Wayland backend.
 - `T:System.ObjectDisposedException`: The display server has been disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-5358683d7266"></a>
 ### `WindowSetTitle(System.String, System.Int32)`
@@ -2120,7 +2335,7 @@ Wayland needs a verified desktop entry and a desktop environment that accepts pr
 Kind: `method`
 
 ```csharp
-public System.Void WindowSetTitle(System.String title, System.Int32 windowId = 0)
+public static System.Void WindowSetTitle(System.String title, System.Int32 windowId = 0)
 ```
 
 #### Summary
@@ -2138,20 +2353,21 @@ Requests a new main-window title.
 - `T:System.ArgumentOutOfRangeException`: windowId does not identify the main window.
 - `T:System.InvalidOperationException`: The caller is not the owner thread or the native title request fails.
 - `T:System.ObjectDisposedException`: The display server has been disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
-<a id="member-3689802c323c"></a>
-### `Instance`
+<a id="member-8185f5275398"></a>
+### `IsAvailable`
 
 Kind: `property`
 
 ```csharp
-public static Electron2D.DisplayServer Instance { get;  }
+public static System.Boolean IsAvailable { get;  }
 ```
 
 #### Summary
 
-Gets the active display server, if one has been opened.
+Gets whether a native service is currently available.
 
 #### Value
 
-The active instance or null after disposal.
+True while a service is published; this observation does not reserve its lifetime.

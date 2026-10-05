@@ -6,12 +6,12 @@
 
 # Display
 
+- [CursorShape](CursorShape)
 - [DisplayServer](DisplayServer)
-- [DisplayServer.CursorShape](DisplayServer-CursorShape)
 - [DisplayServer.Feature](DisplayServer-Feature)
 - [DisplayServer.FileDialogMode](DisplayServer-FileDialogMode)
 - [DisplayServer.HandleType](DisplayServer-HandleType)
-- [DisplayServer.MouseMode](DisplayServer-MouseMode)
 - [DisplayServer.ProgressState](DisplayServer-ProgressState)
-- [DisplayServer.WindowFlag](DisplayServer-WindowFlag)
-- [DisplayServer.WindowMode](DisplayServer-WindowMode)
+- [MouseMode](MouseMode)
+- [WindowFlag](WindowFlag)
+- [WindowMode](WindowMode)

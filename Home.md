@@ -4,9 +4,12 @@
 
 Electron2D is a C# and .NET 10 game engine for 2D projects. This wiki is generated from the compiled public runtime API and its XML documentation.
 
+- [Get started](https://github.com/edwardgushchin/Electron2D#quick-start)
 - [API by Category](API-by-Category)
-- [Complete API Index](API-Reference) — 389 current types
+- [Complete API Index](API-Reference) — 558 current types
 - [API Status](API-Status)
 - [Platform verification](https://github.com/edwardgushchin/Electron2D/blob/main/docs/platform-verification.md)
+- [Questions and support](https://github.com/edwardgushchin/Electron2D/discussions/categories/q-a)
+- [Contribute](https://github.com/edwardgushchin/Electron2D/blob/main/CONTRIBUTING.md)
 
 The runtime is under active development. Read the type pages for exact signatures and the maintained [engine documentation](https://github.com/edwardgushchin/Electron2D/blob/main/docs/README.md) for behavior and limitations.

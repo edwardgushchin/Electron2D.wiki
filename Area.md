@@ -55,6 +55,8 @@ Attach direct Electron2D.CollisionShape children and add the area to a scene tre
 | [`public System.Boolean OverlapsBody(Electron2D.Node body)`](#member-36855c67ce8d) | method | Tests whether the given scene node is in the current body-overlap snapshot. |
 | [`public System.Single AngularDamp { get; set; }`](#member-5a477d0b5e5c) | property | Gets or sets the finite angular damping rate per second. |
 | [`public Electron2D.Area.SpaceOverride AngularDampSpaceOverride { get; set; }`](#member-fb919c6e8a77) | property | Gets or sets how this area's angular damping combines with other areas and the world. |
+| [`public System.String AudioBusName { get; set; }`](#member-3d8763367cb6) | property | Gets or sets the requested bus for spatial streams in this Area. |
+| [`public System.Boolean AudioBusOverride { get; set; }`](#member-c1af65e70513) | property | Gets or sets whether a spatial stream inside this Area routes to its audio bus. |
 | [`public System.Single Gravity { get; set; }`](#member-016cbc5990d2) | property | Gets or sets the finite gravity strength in scene units per second squared. |
 | [`public Electron2D.Vector2 GravityDirection { get; set; }`](#member-fbcf337ac863) | property | Gets or sets the local gravity direction without normalizing it. |
 | [`public System.Boolean GravityPoint { get; set; }`](#member-2efc27d3655f) | property | Gets or sets whether gravity points toward the transformed local center. |
@@ -432,6 +434,51 @@ Electron2D.Area.SpaceOverride.Disabled by default.
 - `T:System.ArgumentOutOfRangeException`: The mode value is not defined.
 - `T:System.InvalidOperationException`: An attached area is changed off its scene owner thread or while the solver owns its space.
 - `T:System.ObjectDisposedException`: The area has been disposed.
+
+<a id="member-3d8763367cb6"></a>
+### `AudioBusName`
+
+Kind: `property`
+
+```csharp
+public System.String AudioBusName { get; set; }
+```
+
+#### Summary
+
+Gets or sets the requested bus for spatial streams in this Area.
+
+#### Value
+
+Master initially; a missing bus resolves to Master at playback time.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The name is null.
+- `T:System.InvalidOperationException`: An attached area is accessed off-owner or mutated during scene capture.
+- `T:System.ObjectDisposedException`: The area is disposed.
+
+<a id="member-c1af65e70513"></a>
+### `AudioBusOverride`
+
+Kind: `property`
+
+```csharp
+public System.Boolean AudioBusOverride { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether a spatial stream inside this Area routes to its audio bus.
+
+#### Value
+
+False initially; routing also requires the player's area-mask and this Area's collision layer to overlap.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: An attached area is accessed off-owner or mutated during scene capture.
+- `T:System.ObjectDisposedException`: The area is disposed.
 
 <a id="member-016cbc5990d2"></a>
 ### `Gravity`

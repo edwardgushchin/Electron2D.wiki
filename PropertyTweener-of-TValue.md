@@ -32,7 +32,7 @@ The tweener completes without writing when its target has been disposed. Continu
 | Member | Kind | Summary |
 | --- | --- | --- |
 | [`public Electron2D.PropertyTweener<TValue> AsRelative()`](#member-754339b86bef) | method | Interprets the configured final value as a delta from the captured start. |
-| [`public Electron2D.PropertyTweener<TValue> From(TValue value)`](#member-cbe4dd883206) | method |  |
+| [`public Electron2D.PropertyTweener<TValue> From(TValue value)`](#member-cbe4dd883206) | method | Uses the supplied value as the start of every sequence execution. |
 | [`public Electron2D.PropertyTweener<TValue> FromCurrent()`](#member-773024970f71) | method | Disables continuation from the step-start property; the configured start initially equals the append-time value. |
 | [`public Electron2D.PropertyTweener<TValue> SetCustomInterpolator(System.Func<System.Double, System.Double> interpolator)`](#member-22f6b3acc832) | method | Sets a custom mapping applied after the configured transition and easing. |
 | [`public Electron2D.PropertyTweener<TValue> SetDelay(System.Double delay)`](#member-64db001a73a2) | method | Sets the delay before property interpolation begins. |
@@ -76,6 +76,27 @@ Kind: `method`
 ```csharp
 public Electron2D.PropertyTweener<TValue> From(TValue value)
 ```
+
+#### Summary
+
+Uses the supplied value as the start of every sequence execution.
+
+#### Remarks
+
+A change during an active step shifts intermediate built-in interpolation while retaining that step's final value. An integer displacement outside its type's range keeps endpoint interpolation.
+
+#### Returns
+
+This tweener.
+
+#### Parameters
+
+- `value`: The explicit starting value.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The call is off the owner thread.
+- `T:System.ObjectDisposedException`: The tweener is disposing or disposed.
 
 <a id="member-773024970f71"></a>
 ### `FromCurrent()`

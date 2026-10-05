@@ -23,7 +23,7 @@ public sealed class Electron2D.DirAccess
 
 ### Remarks
 
-Instances retain one current directory and one access scope. Relative paths resolve from that directory; `res://` and `user://` instances cannot leave their configured root or switch scopes. Operations are serialized per instance, may block, and are unsuitable for real-time callbacks.
+Instances retain one current directory and one access scope. Relative paths resolve from that directory; `res://` and `user://` instances cannot leave their configured root or switch scopes. Operations are Registered UID notation resolves through ResourceUID before applying these scope rules; unknown UIDs fail. Operations are serialized per instance, may block, and are unsuitable for real-time callbacks.
 
 **Inherits:** [ElectronObject](ElectronObject)
 

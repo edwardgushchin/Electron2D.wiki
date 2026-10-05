@@ -38,13 +38,13 @@ Values use compact JSON tokens inside an INI-style section layout. Keys remain s
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-0259a1b7ffa3) | method |  |
 | [`public System.String EncodeToText()`](#member-922f6be3334c) | method | Encodes the current document as sectioned UTF-8-compatible text. |
 | [`public System.Void EraseSection(System.String section)`](#member-ca986221fbda) | method | Removes an existing section and all entries that it contains. |
-| [`public System.Void EraseSectionKey<T>(ConfigKey<T> key)`](#member-8cf4fc52072c) | method |  |
+| [`public System.Void EraseSectionKey<T>(ConfigKey<T> key)`](#member-8cf4fc52072c) | method | Removes an existing typed entry and removes its section when it becomes empty. |
 | [`public System.Collections.Generic.IReadOnlyList<System.String> GetSectionKeys(System.String section)`](#member-9ed60779a321) | method | Gets the entry names currently stored in a section. |
 | [`public System.Collections.Generic.IReadOnlyList<System.String> GetSections()`](#member-5d4b65d7c93e) | method | Gets all section names currently present in the document. |
-| [`public T GetValue<T>(ConfigKey<T> key)`](#member-6910bae4bee4) | method |  |
-| [`public T GetValue<T>(ConfigKey<T> key, T defaultValue)`](#member-c7d4d661268a) | method |  |
+| [`public T GetValue<T>(ConfigKey<T> key)`](#member-6910bae4bee4) | method | Gets a required typed entry. |
+| [`public T GetValue<T>(ConfigKey<T> key, T defaultValue)`](#member-c7d4d661268a) | method | Gets a typed entry or a caller-provided fallback when the entry is absent. |
 | [`public System.Boolean HasSection(System.String section)`](#member-250a010656ea) | method | Determines whether a section exists. |
-| [`public System.Boolean HasSectionKey<T>(ConfigKey<T> key)`](#member-b0b595a4cf66) | method |  |
+| [`public System.Boolean HasSectionKey<T>(ConfigKey<T> key)`](#member-b0b595a4cf66) | method | Determines whether a typed entry exists. |
 | [`public System.Void Load(System.String path)`](#member-eea640e19705) | method | Loads and merges an unencrypted configuration document from an operating-system path. |
 | [`public System.Void LoadEncrypted(System.String path, System.ReadOnlySpan<System.Byte> key)`](#member-b368fc44302b) | method | Loads and merges a configuration document encrypted with a 256-bit key. |
 | [`public System.Void LoadEncryptedPass(System.String path, System.String password)`](#member-187f70c4e600) | method | Loads and merges a configuration document encrypted with a password-derived key. |
@@ -52,8 +52,8 @@ Values use compact JSON tokens inside an INI-style section layout. Keys remain s
 | [`public System.Void Save(System.String path)`](#member-56b1adc7390a) | method | Saves the current document to an unencrypted operating-system path. |
 | [`public System.Void SaveEncrypted(System.String path, System.ReadOnlySpan<System.Byte> key)`](#member-479a4377a16c) | method | Saves the current document using authenticated AES-256-GCM encryption. |
 | [`public System.Void SaveEncryptedPass(System.String path, System.String password)`](#member-d4916016c8fc) | method | Saves the current document using password-derived authenticated encryption. |
-| [`public System.Void SetValue<T>(ConfigKey<T> key, T value)`](#member-0aa3dfb3095e) | method |  |
-| [`public System.Boolean TryGetValue<T>(ConfigKey<T> key, out T value)`](#member-cafea2edb90d) | method |  |
+| [`public System.Void SetValue<T>(ConfigKey<T> key, T value)`](#member-0aa3dfb3095e) | method | Assigns or removes a typed entry. |
+| [`public System.Boolean TryGetValue<T>(ConfigKey<T> key, out T value)`](#member-cafea2edb90d) | method | Attempts to get a typed entry. |
 
 ## Member Details
 
@@ -157,6 +157,20 @@ Kind: `method`
 public System.Void EraseSectionKey<T>(ConfigKey<T> key)
 ```
 
+#### Summary
+
+Removes an existing typed entry and removes its section when it becomes empty.
+
+#### Parameters
+
+- `key`: The typed section and entry identifier.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: key is null.
+- `T:System.Collections.Generic.KeyNotFoundException`: The section or entry does not exist.
+- `T:System.ObjectDisposedException`: The configuration file is disposing or disposed.
+
 <a id="member-9ed60779a321"></a>
 ### `GetSectionKeys(System.String)`
 
@@ -214,6 +228,25 @@ Kind: `method`
 public T GetValue<T>(ConfigKey<T> key)
 ```
 
+#### Summary
+
+Gets a required typed entry.
+
+#### Returns
+
+A newly deserialized value.
+
+#### Parameters
+
+- `key`: The typed section and entry identifier.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: key is null.
+- `T:System.Collections.Generic.KeyNotFoundException`: The entry does not exist.
+- `T:System.IO.InvalidDataException`: The stored JSON token cannot be decoded as T.
+- `T:System.ObjectDisposedException`: The configuration file is disposing or disposed.
+
 <a id="member-c7d4d661268a"></a>
 ### `GetValue(ConfigKey<T>, T)`
 
@@ -222,6 +255,25 @@ Kind: `method`
 ```csharp
 public T GetValue<T>(ConfigKey<T> key, T defaultValue)
 ```
+
+#### Summary
+
+Gets a typed entry or a caller-provided fallback when the entry is absent.
+
+#### Returns
+
+The deserialized stored value, or defaultValue.
+
+#### Parameters
+
+- `key`: The typed section and entry identifier.
+- `defaultValue`: The value returned without serialization when the entry is absent.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: key is null.
+- `T:System.IO.InvalidDataException`: The stored JSON token exists but cannot be decoded as T.
+- `T:System.ObjectDisposedException`: The configuration file is disposing or disposed.
 
 <a id="member-250a010656ea"></a>
 ### `HasSection(System.String)`
@@ -257,6 +309,27 @@ Kind: `method`
 ```csharp
 public System.Boolean HasSectionKey<T>(ConfigKey<T> key)
 ```
+
+#### Summary
+
+Determines whether a typed entry exists.
+
+#### Remarks
+
+The stored token is not deserialized by this method.
+
+#### Returns
+
+true when the entry exists; otherwise false.
+
+#### Parameters
+
+- `key`: The typed section and entry identifier.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: key is null.
+- `T:System.ObjectDisposedException`: The configuration file is disposing or disposed.
 
 <a id="member-eea640e19705"></a>
 ### `Load(System.String)`
@@ -486,6 +559,26 @@ Kind: `method`
 public System.Void SetValue<T>(ConfigKey<T> key, T value)
 ```
 
+#### Summary
+
+Assigns or removes a typed entry.
+
+#### Remarks
+
+Serialization uses compact, case-sensitive System.Text.Json semantics and includes public fields. The serialized snapshot is independent of later mutations to value.
+
+#### Parameters
+
+- `key`: The typed section and entry identifier.
+- `value`: The value to serialize immediately. A null reference removes the entry without error when absent.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: key is null.
+- `T:System.Text.Json.JsonException`: value cannot be serialized as T.
+- `T:System.NotSupportedException`: T has no supported JSON representation.
+- `T:System.ObjectDisposedException`: The configuration file is disposing or disposed.
+
 <a id="member-cafea2edb90d"></a>
 ### `TryGetValue(ConfigKey<T>, ref T)`
 
@@ -494,3 +587,22 @@ Kind: `method`
 ```csharp
 public System.Boolean TryGetValue<T>(ConfigKey<T> key, out T value)
 ```
+
+#### Summary
+
+Attempts to get a typed entry.
+
+#### Returns
+
+true when the entry exists; otherwise false.
+
+#### Parameters
+
+- `key`: The typed section and entry identifier.
+- `value`: The newly deserialized value when found; otherwise the default value of T.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: key is null.
+- `T:System.IO.InvalidDataException`: The stored JSON token exists but cannot be decoded as T.
+- `T:System.ObjectDisposedException`: The configuration file is disposing or disposed.

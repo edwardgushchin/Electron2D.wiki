@@ -103,6 +103,10 @@ public System.Void Process(System.ReadOnlySpan<Electron2D.Vector2> source, Syste
 
 Processes a complete standalone stereo block into caller-provided storage.
 
+#### Remarks
+
+Partial overlap prepares a reusable input copy; its first call or capacity growth may allocate. Exact in-place and disjoint blocks need no copy.
+
 #### Parameters
 
 - `source`: Finite stereo input; it may alias destination.

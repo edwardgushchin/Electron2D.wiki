@@ -43,7 +43,7 @@ A tween is created by Electron2D.SceneTree.CreateTween or Electron2D.Node.Create
 | [`public System.Int32 GetLoopsLeft()`](#member-833abca8ad32) | method | Gets the number of remaining sequence executions. |
 | [`public System.Double GetTotalElapsedTime()`](#member-02725c113aa4) | method | Gets accumulated scaled processing time. |
 | [`public System.Boolean HasTweeners()`](#member-42878526744e) | method | Gets whether this tween contains at least one tweener. |
-| [`public static TValue InterpolateValue<TValue>(TValue initialValue, TValue deltaValue, System.Double elapsedTime, System.Double duration, Electron2D.Tween.TransitionType transition, Electron2D.Tween.EaseType ease)`](#member-eecaf05777be) | method |  |
+| [`public static TValue InterpolateValue<TValue>(TValue initialValue, TValue deltaValue, System.Double elapsedTime, System.Double duration, Electron2D.Tween.TransitionType transition, Electron2D.Tween.EaseType ease)`](#member-eecaf05777be) | method | Interpolates a typed value from an initial value by a delta. |
 | [`public System.Boolean IsRunning()`](#member-f51db6ed2949) | method | Gets whether the tween is currently playing. |
 | [`public System.Boolean IsValid()`](#member-d97641aa0b6f) | method | Gets whether this tween remains valid for normal processing and configuration. |
 | [`public System.Void Kill()`](#member-e52994a9a99d) | method | Aborts all tweening operations and invalidates this tween. |
@@ -55,17 +55,17 @@ A tween is created by Electron2D.SceneTree.CreateTween or Electron2D.Node.Create
 | [`public Electron2D.Tween SetLoops(System.Int32 loops = 0)`](#member-822885ba041d) | method | Sets how many times the complete sequence runs. |
 | [`public Electron2D.Tween SetParallel(System.Boolean parallel = true)`](#member-c70308fbfc6b) | method | Sets whether subsequently appended tweeners are parallel by default. |
 | [`public Electron2D.Tween SetPauseMode(Electron2D.Tween.TweenPauseMode mode)`](#member-104b27c7d5a6) | method | Sets the behavior while the owning tree is paused. |
-| [`public Electron2D.Tween SetProcessMode(Electron2D.Tween.TweenProcessMode mode)`](#member-81d9bb38b37f) | method | Sets the frame lane that advances this tween. |
+| [`public Electron2D.Tween SetProcessMode(Electron2D.ProcessPhase mode)`](#member-264349385619) | method | Sets the frame lane that advances this tween. |
 | [`public Electron2D.Tween SetSpeedScale(System.Double speed)`](#member-7f9da7832f99) | method | Sets a multiplier applied to time delivered to every tweener and delay. |
 | [`public Electron2D.Tween SetTrans(Electron2D.Tween.TransitionType transition)`](#member-102d5bf1a21b) | method | Sets the default transition for property and method tweeners appended afterward. |
 | [`public System.Void Stop()`](#member-2fb4e2c5b969) | method | Stops progression and resets the sequence cursor and elapsed time. |
 | [`public Electron2D.AwaitTweener TweenAwait(Electron2D.ElectronObject source, System.Action<System.Action> subscribe, System.Action<System.Action> unsubscribe)`](#member-a1fb4b6c8910) | method | Appends a wait for a parameterless typed C# event. |
-| [`public Electron2D.AwaitTweener TweenAwait<T>(Electron2D.ElectronObject source, Action<Action<T>> subscribe, Action<Action<T>> unsubscribe)`](#member-d37475d47833) | method |  |
-| [`public Electron2D.AwaitTweener TweenAwait<T1, T2>(Electron2D.ElectronObject source, Action<Action<T1, T2>> subscribe, Action<Action<T1, T2>> unsubscribe)`](#member-4856a632e7d2) | method |  |
+| [`public Electron2D.AwaitTweener TweenAwait<T>(Electron2D.ElectronObject source, Action<Action<T>> subscribe, Action<Action<T>> unsubscribe)`](#member-d37475d47833) | method | Appends a wait for a one-argument typed C# event. |
+| [`public Electron2D.AwaitTweener TweenAwait<T1, T2>(Electron2D.ElectronObject source, Action<Action<T1, T2>> subscribe, Action<Action<T1, T2>> unsubscribe)`](#member-4856a632e7d2) | method | Appends a wait for a two-argument typed C# event. |
 | [`public Electron2D.CallbackTweener TweenCallback(System.Action callback)`](#member-90cfa79cfa7b) | method | Appends a callback that runs once after an optional delay. |
 | [`public Electron2D.IntervalTweener TweenInterval(System.Double time)`](#member-115aeb5c4aea) | method | Appends a duration that changes no value. |
-| [`public MethodTweener<TValue> TweenMethod<TValue>(Action<TValue> method, TValue from, TValue to, System.Double duration, Func<TValue, TValue, System.Double, TValue> interpolator = null)`](#member-41d468a21b86) | method |  |
-| [`public PropertyTweener<TValue> TweenProperty<TTarget, TValue>(TTarget target, Func<TTarget, TValue> getter, Action<TTarget, TValue> setter, TValue finalValue, System.Double duration, Func<TValue, TValue, System.Double, TValue> interpolator = null)`](#member-d3cf90bfda56) | method |  |
+| [`public MethodTweener<TValue> TweenMethod<TValue>(Action<TValue> method, TValue from, TValue to, System.Double duration, Func<TValue, TValue, System.Double, TValue> interpolator = null)`](#member-41d468a21b86) | method | Appends typed interpolation delivered to a callback. |
+| [`public PropertyTweener<TValue> TweenProperty<TTarget, TValue>(TTarget target, Func<TTarget, TValue> getter, Action<TTarget, TValue> setter, TValue finalValue, System.Double duration, Func<TValue, TValue, System.Double, TValue> interpolator = null)`](#member-d3cf90bfda56) | method | Appends typed interpolation of an engine object's property through explicit accessors. |
 | [`public Electron2D.SubtweenTweener TweenSubtween(Electron2D.Tween subtween)`](#member-290c67346d5e) | method | Appends a child tween as one step and removes it from independent tree processing. |
 | [`protected override System.Void ValidateDisposal()`](#member-acddf2ee3f51) | method |  |
 
@@ -300,6 +300,33 @@ Kind: `method`
 ```csharp
 public static TValue InterpolateValue<TValue>(TValue initialValue, TValue deltaValue, System.Double elapsedTime, System.Double duration, Electron2D.Tween.TransitionType transition, Electron2D.Tween.EaseType ease)
 ```
+
+#### Summary
+
+Interpolates a typed value from an initial value by a delta.
+
+#### Remarks
+
+The built-in value families are booleans, scalar numbers, and current engine math types. Strings and collections have no static typed interpolation contract. Int64 intermediate results use wide arithmetic before checked rounding.
+
+#### Returns
+
+The interpolated value; a zero duration always returns the exact final value.
+
+#### Parameters
+
+- `initialValue`: The starting value.
+- `deltaValue`: The change from the start to the final value.
+- `elapsedTime`: Finite elapsed seconds; values outside the duration extrapolate.
+- `duration`: Finite signed total duration; zero returns the exact final value.
+- `transition`: The transition curve.
+- `ease`: The easing direction.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: A time is non-finite or an enum value is undefined.
+- `T:System.NotSupportedException`: TValue has no built-in interpolation and addition contract.
+- `T:System.OverflowException`: An integer result is outside its destination type.
 
 <a id="member-f51db6ed2949"></a>
 ### `IsRunning()`
@@ -563,13 +590,13 @@ This tween.
 - `T:System.InvalidOperationException`: The call is off the owner thread or the tween is invalid.
 - `T:System.ObjectDisposedException`: The tween is disposing or disposed.
 
-<a id="member-81d9bb38b37f"></a>
-### `SetProcessMode(Electron2D.Tween.TweenProcessMode)`
+<a id="member-264349385619"></a>
+### `SetProcessMode(Electron2D.ProcessPhase)`
 
 Kind: `method`
 
 ```csharp
-public Electron2D.Tween SetProcessMode(Electron2D.Tween.TweenProcessMode mode)
+public Electron2D.Tween SetProcessMode(Electron2D.ProcessPhase mode)
 ```
 
 #### Summary
@@ -705,6 +732,27 @@ Kind: `method`
 public Electron2D.AwaitTweener TweenAwait<T>(Electron2D.ElectronObject source, Action<Action<T>> subscribe, Action<Action<T>> unsubscribe)
 ```
 
+#### Summary
+
+Appends a wait for a one-argument typed C# event.
+
+#### Returns
+
+The appended event-wait tweener.
+
+#### Parameters
+
+- `source`: The event publisher whose disposal also completes the wait.
+- `subscribe`: Adds the supplied handler to the event.
+- `unsubscribe`: Removes the supplied handler from the event.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: A required argument is null.
+- `T:System.ObjectDisposedException`: The tween or source is disposing or disposed.
+- `T:System.InvalidOperationException`: The call is off the owner thread, processing started, or the tween is invalid.
+- `T:System.Exception`: A supplied event accessor throws.
+
 <a id="member-4856a632e7d2"></a>
 ### `TweenAwait(Electron2D.ElectronObject, Action<Action<T1, T2>>, Action<Action<T1, T2>>)`
 
@@ -713,6 +761,27 @@ Kind: `method`
 ```csharp
 public Electron2D.AwaitTweener TweenAwait<T1, T2>(Electron2D.ElectronObject source, Action<Action<T1, T2>> subscribe, Action<Action<T1, T2>> unsubscribe)
 ```
+
+#### Summary
+
+Appends a wait for a two-argument typed C# event.
+
+#### Returns
+
+The appended event-wait tweener.
+
+#### Parameters
+
+- `source`: The event publisher whose disposal also completes the wait.
+- `subscribe`: Adds the supplied handler to the event.
+- `unsubscribe`: Removes the supplied handler from the event.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: A required argument is null.
+- `T:System.ObjectDisposedException`: The tween or source is disposing or disposed.
+- `T:System.InvalidOperationException`: The call is off the owner thread, processing started, or the tween is invalid.
+- `T:System.Exception`: A supplied event accessor throws.
 
 <a id="member-90cfa79cfa7b"></a>
 ### `TweenCallback(System.Action)`
@@ -777,6 +846,30 @@ Kind: `method`
 public MethodTweener<TValue> TweenMethod<TValue>(Action<TValue> method, TValue from, TValue to, System.Double duration, Func<TValue, TValue, System.Double, TValue> interpolator = null)
 ```
 
+#### Summary
+
+Appends typed interpolation delivered to a callback.
+
+#### Returns
+
+The appended typed method tweener.
+
+#### Parameters
+
+- `method`: Receives the current value each active frame and the exact final value at completion.
+- `from`: The starting value.
+- `to`: The final value.
+- `duration`: Finite interpolation seconds; a non-positive duration delivers the final value on the first positive step.
+- `interpolator`: Optional typed interpolation. Omit it for a supported built-in value type.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: method is null.
+- `T:System.ArgumentOutOfRangeException`: duration is NaN or infinite.
+- `T:System.NotSupportedException`: No interpolator is supplied for an unsupported type.
+- `T:System.InvalidOperationException`: The call is off the owner thread, processing started, or the tween is invalid.
+- `T:System.ObjectDisposedException`: The tween is disposing or disposed.
+
 <a id="member-d3cf90bfda56"></a>
 ### `TweenProperty(TTarget, Func<TTarget, TValue>, Action<TTarget, TValue>, TValue, System.Double, Func<TValue, TValue, System.Double, TValue>)`
 
@@ -785,6 +878,36 @@ Kind: `method`
 ```csharp
 public PropertyTweener<TValue> TweenProperty<TTarget, TValue>(TTarget target, Func<TTarget, TValue> getter, Action<TTarget, TValue> setter, TValue finalValue, System.Double duration, Func<TValue, TValue, System.Double, TValue> interpolator = null)
 ```
+
+#### Summary
+
+Appends typed interpolation of an engine object's property through explicit accessors.
+
+#### Remarks
+
+The getter is called immediately to capture the value used by Electron2D.PropertyTweener`1.FromCurrent.
+
+#### Returns
+
+The appended typed property tweener.
+
+#### Parameters
+
+- `target`: The live target object.
+- `getter`: Reads the property from the target.
+- `setter`: Writes the property on the target.
+- `finalValue`: The final absolute value, or relative delta after Electron2D.PropertyTweener`1.AsRelative.
+- `duration`: Finite interpolation seconds; a non-positive duration writes the final value on the first positive step.
+- `interpolator`: Optional typed interpolation. Omit it for a supported built-in value type.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: A required argument is null.
+- `T:System.ArgumentOutOfRangeException`: duration is NaN or infinite.
+- `T:System.NotSupportedException`: No interpolator is supplied for an unsupported type.
+- `T:System.InvalidOperationException`: The call is off the owner thread, processing started, or the tween is invalid.
+- `T:System.ObjectDisposedException`: The tween or target is disposing or disposed.
+- `T:System.Exception`: The supplied getter throws.
 
 <a id="member-290c67346d5e"></a>
 ### `TweenSubtween(Electron2D.Tween)`

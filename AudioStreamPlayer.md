@@ -23,7 +23,7 @@ public class Electron2D.AudioStreamPlayer
 
 ### Remarks
 
-Node configuration and events require the scene owner thread. Stream mixing runs on the native audio thread through bounded prepared buffers. The node owns its playbacks/voices and never disposes its stream.
+Node configuration and events require the scene owner thread. Stream mixing runs on the native audio thread through bounded prepared buffers. Stop and pause prepare their final PCM block on the owner thread; custom mixing callbacks must support both serialized paths and cannot reenter audio configuration. The node owns its playbacks/voices and never disposes its stream. Use Electron2D.AudioStreamEmitter for a positioned scene source with attenuation, stereo panning and listener routing.
 
 **Inherits:** [Node](Node)
 
@@ -37,7 +37,7 @@ Node configuration and events require the scene owner thread. Stream mixing runs
 | [`public event System.Action Finished`](#member-dd77a95ac91f) | event | Occurs when one or more voices complete naturally during an owner-thread frame. |
 | [`protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()`](#member-aaed3dffb4c6) | method |  |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-22044d07625c) | method |  |
-| [`public TValue GetParameter<TPlayback, TValue>(PropertyDescriptor<TPlayback, TValue> parameter)`](#member-b4b56f88ab23) | method |  |
+| [`public TValue GetParameter<TPlayback, TValue>(PropertyDescriptor<TPlayback, TValue> parameter)`](#member-b4b56f88ab23) | method | Reads an authored typed parameter or the stream's declared revert value. |
 | [`public System.Double GetPlaybackPosition()`](#member-a4b310170059) | method | Gets the current position of the most recently started voice. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-03b8baf0e083) | method |  |
 | [`public Electron2D.AudioStreamPlayback GetStreamPlayback()`](#member-6ccfbbb07902) | method | Returns the most recently prepared borrowed stream playback. |
@@ -46,7 +46,7 @@ Node configuration and events require the scene owner thread. Stream mixing runs
 | [`protected override System.Void OnNotification(System.Int32 what)`](#member-0fa994fd36d9) | method |  |
 | [`public System.Void Play(System.Double fromPosition = 0)`](#member-0be7ff68a62c) | method | Creates one fresh playback and starts a voice at a requested stream time, replacing the oldest when capacity is full. |
 | [`public System.Void Seek(System.Double toPosition)`](#member-f6b2cd0baa52) | method | Stops active voices and starts one voice at the requested time. |
-| [`public System.Void SetParameter<TPlayback, TValue>(PropertyDescriptor<TPlayback, TValue> parameter, TValue value)`](#member-86fe4a8de684) | method |  |
+| [`public System.Void SetParameter<TPlayback, TValue>(PropertyDescriptor<TPlayback, TValue> parameter, TValue value)`](#member-86fe4a8de684) | method | Writes a declared typed stream parameter and applies it to all prepared voices. |
 | [`public System.Void Stop()`](#member-a3b41cf2071f) | method | Stops all voices without emitting Finished. |
 | [`protected override System.Void ValidateDisposal()`](#member-835660b548a1) | method |  |
 | [`protected override System.Void ValidateMutation()`](#member-790ebeed9c11) | method |  |
@@ -120,6 +120,23 @@ Kind: `method`
 ```csharp
 public TValue GetParameter<TPlayback, TValue>(PropertyDescriptor<TPlayback, TValue> parameter)
 ```
+
+#### Summary
+
+Reads an authored typed parameter or the stream's declared revert value.
+
+#### Returns
+
+The authored value, or the configured typed revert value before an override exists.
+
+#### Parameters
+
+- `parameter`: A descriptor returned by the current stream parameter list.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The descriptor, playback type or default is unavailable.
+- `T:System.ObjectDisposedException`: The player or stream is disposed.
 
 <a id="member-a4b310170059"></a>
 ### `GetPlaybackPosition()`
@@ -230,7 +247,7 @@ Creates one fresh playback and starts a voice at a requested stream time, replac
 
 #### Remarks
 
-Native slots are prepared lazily and reused. A replaced slot disposes its old borrowed playback handle. Stream callbacks cannot reenter player mutation or disposal while an audio operation is in progress.
+Native slots are prepared lazily and reused. A replaced slot disposes its old borrowed playback handle. Start retains full attack after 64 silent lookahead frames. Replaced slots preserve an outgoing PCM fade independently of their disposed playback. Stream callbacks cannot reenter player mutation or disposal while an audio operation is in progress.
 
 #### Parameters
 
@@ -254,6 +271,10 @@ public System.Void Seek(System.Double toPosition)
 
 Stops active voices and starts one voice at the requested time.
 
+#### Remarks
+
+The outgoing prepared fade overlaps the new attack; paused players remain unchanged.
+
 #### Parameters
 
 - `toPosition`: Finite seconds.
@@ -267,6 +288,20 @@ Kind: `method`
 public System.Void SetParameter<TPlayback, TValue>(PropertyDescriptor<TPlayback, TValue> parameter, TValue value)
 ```
 
+#### Summary
+
+Writes a declared typed stream parameter and applies it to all prepared voices.
+
+#### Parameters
+
+- `parameter`: A descriptor returned by the current stream parameter list.
+- `value`: Typed value; null can restore a nullable parameter's stream default.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The descriptor is undeclared or playback types disagree.
+- `T:System.ObjectDisposedException`: The player or stream is disposed.
+
 <a id="member-a3b41cf2071f"></a>
 ### `Stop()`
 
@@ -279,6 +314,14 @@ public System.Void Stop()
 #### Summary
 
 Stops all voices without emitting Finished.
+
+#### Remarks
+
+Logical playback stops synchronously. One prepared linear fade block may still reach output; scene/resource teardown releases that transient storage immediately.
+
+#### Exceptions
+
+- `T:System.AggregateException`: Final-block mixing or source Stop fails; logical voices are still stopped.
 
 <a id="member-835660b548a1"></a>
 ### `ValidateDisposal()`
@@ -409,10 +452,11 @@ Gets or sets PitchScale configuration.
 
 #### Value
 
-One initially; finite strictly positive values only.
+One initially; finite strictly positive values only. Effective native sample pitch is 1/1024 through 1024.
 
 #### Exceptions
 
+- `T:System.NotSupportedException`: Prepared native sample pitch is outside its range; configuration is preserved.
 - `T:System.ArgumentOutOfRangeException`: The numeric or enum value is invalid.
 - `T:System.InvalidOperationException`: Access is off-owner/capture-owned or native configuration fails.
 - `T:System.ObjectDisposedException`: The player is disposed.
@@ -432,7 +476,7 @@ Gets or sets PlaybackType configuration.
 
 #### Value
 
-Default initially; explicit native sample playback requires a sample-capable stream.
+Default initially; native samples execute for sample-capable streams, with streamed fallback otherwise.
 
 #### Exceptions
 
@@ -494,13 +538,14 @@ Gets or sets StreamPaused configuration.
 
 #### Value
 
-False without active voices; pauses/resumes existing voices without advancing cursors. New Play uses tree pause policy.
+False without active voices; pauses after preparing one final block, then retains cursors; resume ramps from silence. New Play uses tree pause policy.
 
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The numeric or enum value is invalid.
 - `T:System.InvalidOperationException`: Access is off-owner/capture-owned or native configuration fails.
 - `T:System.ObjectDisposedException`: The player is disposed.
+- `T:System.AggregateException`: One or more final-block callbacks fail; all active voices are still paused.
 
 <a id="member-35f90809037d"></a>
 ### `VolumeDB`
@@ -514,6 +559,10 @@ public System.Single VolumeDB { get; set; }
 #### Summary
 
 Gets or sets VolumeDB configuration.
+
+#### Remarks
+
+Stream gain interpolates across the next native block; sample gain updates its native matrix; values whose linear gain exceeds finite float storage reject before mutation.
 
 #### Value
 
@@ -540,7 +589,7 @@ Gets or sets linear gain.
 
 #### Value
 
-One initially; zero maps to negative infinity dB.
+One initially; zero maps to negative infinity dB. Edits interpolate across the next native block.
 
 #### Exceptions
 

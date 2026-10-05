@@ -36,6 +36,7 @@ A segment shorter than the backend's linear tolerance uses a point fixture while
 | [`public SegmentShape()`](#member-f7f21e0067ae) | constructor | Creates a segment from the origin to (0, 10) in scene units. |
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-d3cad27c2416) | method |  |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-988d321ada8f) | method |  |
+| [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-f7bec1f8f48c) | method |  |
 | [`public override Electron2D.Rect2 GetRect()`](#member-4693aa8d2914) | method |  |
 | [`public Electron2D.Vector2 A { get; set; }`](#member-e8aff6f0fdc6) | property | Gets or sets the first finite local endpoint. |
 | [`public Electron2D.Vector2 B { get; set; }`](#member-d4778de386fa) | property | Gets or sets the second finite local endpoint. |
@@ -71,6 +72,15 @@ Kind: `method`
 
 ```csharp
 protected override Electron2D.Resource CreateDuplicateInstance()
+```
+
+<a id="member-f7bec1f8f48c"></a>
+### `GetPropertyDescriptors()`
+
+Kind: `method`
+
+```csharp
+protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()
 ```
 
 <a id="member-4693aa8d2914"></a>

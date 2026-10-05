@@ -43,7 +43,7 @@ Mouse input passes through by default. Texture assignment is stored; resources r
 | [`public Electron2D.TextureRectExpandMode ExpandMode { get; set; }`](#member-49a41e33dff9) | property | Gets or sets the texture-derived minimum-size policy. |
 | [`public System.Boolean FlipH { get; set; }`](#member-39a764ab721c) | property | Gets or sets horizontal visual reflection without moving the occupied rectangle. |
 | [`public System.Boolean FlipV { get; set; }`](#member-d3e332ca70a2) | property | Gets or sets vertical visual reflection without changing minimum size. |
-| [`public Electron2D.TextureRectStretchMode StretchMode { get; set; }`](#member-d3d22591356d) | property | Gets or sets image placement within the control. |
+| [`public Electron2D.TextureStretchMode StretchMode { get; set; }`](#member-d3d22591356d) | property | Gets or sets image placement within the control. |
 | [`public Electron2D.Texture Texture { get; set; }`](#member-3d1a23759b8b) | property | Gets or sets the borrowed image texture. |
 
 ## Member Details
@@ -204,7 +204,7 @@ False initially.
 Kind: `property`
 
 ```csharp
-public Electron2D.TextureRectStretchMode StretchMode { get; set; }
+public Electron2D.TextureStretchMode StretchMode { get; set; }
 ```
 
 #### Summary

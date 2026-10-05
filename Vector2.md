@@ -50,7 +50,7 @@ The value uses single-precision components and screen-space direction constants 
 | [`public System.Single Cross(Electron2D.Vector2 with)`](#member-b5da76ccb50e) | method | Returns the scalar two-dimensional cross product. |
 | [`public Electron2D.Vector2 CubicInterpolate(Electron2D.Vector2 b, Electron2D.Vector2 preA, Electron2D.Vector2 postB, System.Single weight)`](#member-6e3fe9079371) | method | Performs Catmull-Rom cubic interpolation between this vector and another. |
 | [`public Electron2D.Vector2 CubicInterpolateInTime(Electron2D.Vector2 b, Electron2D.Vector2 preA, Electron2D.Vector2 postB, System.Single weight, System.Single bTime, System.Single preATime, System.Single postBTime)`](#member-76347d35d4dc) | method | Performs time-aware Barry-Goldman cubic interpolation. |
-| [`public System.Void Deconstruct(out System.Single x, out System.Single y)`](#member-4f4097e839dd) | method |  |
+| [`public System.Void Deconstruct(out System.Single x, out System.Single y)`](#member-4f4097e839dd) | method | Deconstructs the vector into its two components. |
 | [`public Electron2D.Vector2 DirectionTo(Electron2D.Vector2 to)`](#member-6cba7f8c3e06) | method | Returns the normalized direction from this point to another point. |
 | [`public System.Single DistanceSquaredTo(Electron2D.Vector2 to)`](#member-8144d2f8ce86) | method | Returns the squared Euclidean distance to another point. |
 | [`public System.Single DistanceTo(Electron2D.Vector2 to)`](#member-a7936d137881) | method | Returns the Euclidean distance to another point. |
@@ -71,10 +71,10 @@ The value uses single-precision components and screen-space direction constants 
 | [`public Electron2D.Vector2 LimitLength(System.Single length = 1f)`](#member-f6de0a393e18) | method | Limits the vector to a maximum length. |
 | [`public Electron2D.Vector2 Max(Electron2D.Vector2 with)`](#member-0e8276a78339) | method | Returns the componentwise maximum with another vector. |
 | [`public Electron2D.Vector2 Max(System.Single with)`](#member-47725b983bc0) | method | Returns the componentwise maximum with a scalar. |
-| [`public Electron2D.Vector2.Axis MaxAxisIndex()`](#member-20742517cad9) | method | Returns the axis containing the greatest component. |
+| [`public Electron2D.Vector2Axis MaxAxisIndex()`](#member-20742517cad9) | method | Returns the axis containing the greatest component. |
 | [`public Electron2D.Vector2 Min(Electron2D.Vector2 with)`](#member-680677f76165) | method | Returns the componentwise minimum with another vector. |
 | [`public Electron2D.Vector2 Min(System.Single with)`](#member-81a2cfd6f446) | method | Returns the componentwise minimum with a scalar. |
-| [`public Electron2D.Vector2.Axis MinAxisIndex()`](#member-bb11a3d796a3) | method | Returns the axis containing the least component. |
+| [`public Electron2D.Vector2Axis MinAxisIndex()`](#member-bb11a3d796a3) | method | Returns the axis containing the least component. |
 | [`public Electron2D.Vector2 MoveToward(Electron2D.Vector2 to, System.Single delta)`](#member-ae7da6fe2a6a) | method | Moves toward another vector by a fixed distance without passing it. |
 | [`public Electron2D.Vector2 Normalized()`](#member-296a13d620ad) | method | Returns this vector scaled to unit length. |
 | [`public Electron2D.Vector2 Orthogonal()`](#member-fb32a0bf9666) | method | Returns a perpendicular vector rotated 90 degrees counter-clockwise in screen space. |
@@ -524,6 +524,15 @@ Kind: `method`
 public System.Void Deconstruct(out System.Single x, out System.Single y)
 ```
 
+#### Summary
+
+Deconstructs the vector into its two components.
+
+#### Parameters
+
+- `x`: Receives Electron2D.Vector2.X.
+- `y`: Receives Electron2D.Vector2.Y.
+
 <a id="member-6cba7f8c3e06"></a>
 ### `DirectionTo(Electron2D.Vector2)`
 
@@ -923,7 +932,7 @@ The componentwise maximum.
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2.Axis MaxAxisIndex()
+public Electron2D.Vector2Axis MaxAxisIndex()
 ```
 
 #### Summary
@@ -932,7 +941,7 @@ Returns the axis containing the greatest component.
 
 #### Returns
 
-Electron2D.Vector2.Axis.X when components are equal; otherwise the greatest component's axis.
+Electron2D.Vector2Axis.X when components are equal; otherwise the greatest component's axis.
 
 <a id="member-680677f76165"></a>
 ### `Min(Electron2D.Vector2)`
@@ -982,7 +991,7 @@ The componentwise minimum.
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2.Axis MinAxisIndex()
+public Electron2D.Vector2Axis MinAxisIndex()
 ```
 
 #### Summary
@@ -991,7 +1000,7 @@ Returns the axis containing the least component.
 
 #### Returns
 
-Electron2D.Vector2.Axis.Y when components are equal; otherwise the least component's axis.
+Electron2D.Vector2Axis.Y when components are equal; otherwise the least component's axis.
 
 <a id="member-ae7da6fe2a6a"></a>
 ### `MoveToward(Electron2D.Vector2, System.Single)`

@@ -27,7 +27,7 @@ public sealed class Electron2D.DragPayload<T>
 
 | Member | Kind | Summary |
 | --- | --- | --- |
-| [`public DragPayload'1(T value)`](#member-9b6c1c41aec4) | constructor |  |
+| [`public DragPayload(T value)`](#member-9b6c1c41aec4) | constructor | Creates a payload that borrows the supplied value. |
 | [`public T Value { get;  }`](#member-0a1d25e73ba6) | property | Gets the original value supplied by the caller. |
 
 ## Member Details
@@ -38,8 +38,20 @@ public sealed class Electron2D.DragPayload<T>
 Kind: `constructor`
 
 ```csharp
-public DragPayload`1(T value)
+public DragPayload(T value)
 ```
+
+#### Summary
+
+Creates a payload that borrows the supplied value.
+
+#### Parameters
+
+- `value`: The nonnull value to carry.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The value is null.
 
 <a id="member-0a1d25e73ba6"></a>
 ### `Value`

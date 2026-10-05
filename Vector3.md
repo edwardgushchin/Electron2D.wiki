@@ -48,7 +48,7 @@ Ordinary arithmetic preserves IEEE 754 NaN and infinity values. The zero-initial
 | [`public Electron2D.Vector3 Cross(Electron2D.Vector3 with)`](#member-2397ee0a3850) | method | Returns the cross product with another vector. |
 | [`public Electron2D.Vector3 CubicInterpolate(Electron2D.Vector3 b, Electron2D.Vector3 preA, Electron2D.Vector3 postB, System.Single weight)`](#member-1cd428a9b5c7) | method | Performs Catmull-Rom cubic interpolation between this vector and another. |
 | [`public Electron2D.Vector3 CubicInterpolateInTime(Electron2D.Vector3 b, Electron2D.Vector3 preA, Electron2D.Vector3 postB, System.Single weight, System.Single bTime, System.Single preATime, System.Single postBTime)`](#member-32be90e0ed9f) | method | Performs time-aware Barry-Goldman cubic interpolation. |
-| [`public System.Void Deconstruct(out System.Single x, out System.Single y, out System.Single z)`](#member-88da45478c49) | method |  |
+| [`public System.Void Deconstruct(out System.Single x, out System.Single y, out System.Single z)`](#member-88da45478c49) | method | Deconstructs the vector into its three components. |
 | [`public Electron2D.Vector3 DirectionTo(Electron2D.Vector3 to)`](#member-5cf8156a2a1c) | method | Returns the normalized direction from this point to another point. |
 | [`public System.Single DistanceSquaredTo(Electron2D.Vector3 to)`](#member-03d58229b882) | method | Returns the squared Euclidean distance to another point. |
 | [`public System.Single DistanceTo(Electron2D.Vector3 to)`](#member-2f3223fe6640) | method | Returns the Euclidean distance to another point. |
@@ -68,10 +68,10 @@ Ordinary arithmetic preserves IEEE 754 NaN and infinity values. The zero-initial
 | [`public Electron2D.Vector3 LimitLength(System.Single length = 1f)`](#member-79b9be33e9df) | method | Restricts the vector length to a maximum. |
 | [`public Electron2D.Vector3 Max(Electron2D.Vector3 with)`](#member-9ce912a71a56) | method | Returns the componentwise maximum with another vector. |
 | [`public Electron2D.Vector3 Max(System.Single with)`](#member-1375fd78544f) | method | Returns the componentwise maximum with a scalar. |
-| [`public Electron2D.Vector3.Axis MaxAxisIndex()`](#member-de71a76ae925) | method | Returns the axis containing the greatest component. |
+| [`public Electron2D.Vector3Axis MaxAxisIndex()`](#member-de71a76ae925) | method | Returns the axis containing the greatest component. |
 | [`public Electron2D.Vector3 Min(Electron2D.Vector3 with)`](#member-457e1aa42926) | method | Returns the componentwise minimum with another vector. |
 | [`public Electron2D.Vector3 Min(System.Single with)`](#member-6353f1f7dc93) | method | Returns the componentwise minimum with a scalar. |
-| [`public Electron2D.Vector3.Axis MinAxisIndex()`](#member-d3c0c83dc63d) | method | Returns the axis containing the least component. |
+| [`public Electron2D.Vector3Axis MinAxisIndex()`](#member-d3c0c83dc63d) | method | Returns the axis containing the least component. |
 | [`public Electron2D.Vector3 MoveToward(Electron2D.Vector3 to, System.Single delta)`](#member-ea7f4ed953c6) | method | Moves toward another vector by a signed distance without passing it. |
 | [`public Electron2D.Vector3 Normalized()`](#member-19eeb3239153) | method | Returns this vector scaled to unit length. |
 | [`public static Electron2D.Vector3 OctahedronDecode(Electron2D.Vector2 uv)`](#member-5156c6c8ff1d) | method | Decodes an octahedrally packed unit vector from a two-component value. |
@@ -480,6 +480,16 @@ Kind: `method`
 public System.Void Deconstruct(out System.Single x, out System.Single y, out System.Single z)
 ```
 
+#### Summary
+
+Deconstructs the vector into its three components.
+
+#### Parameters
+
+- `x`: Receives Electron2D.Vector3.X.
+- `y`: Receives Electron2D.Vector3.Y.
+- `z`: Receives Electron2D.Vector3.Z.
+
 <a id="member-5cf8156a2a1c"></a>
 ### `DirectionTo(Electron2D.Vector3)`
 
@@ -858,7 +868,7 @@ The componentwise maximum.
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector3.Axis MaxAxisIndex()
+public Electron2D.Vector3Axis MaxAxisIndex()
 ```
 
 #### Summary
@@ -867,7 +877,7 @@ Returns the axis containing the greatest component.
 
 #### Returns
 
-Electron2D.Vector3.Axis.X when all components are equal; otherwise the first greatest axis.
+Electron2D.Vector3Axis.X when all components are equal; otherwise the first greatest axis.
 
 <a id="member-457e1aa42926"></a>
 ### `Min(Electron2D.Vector3)`
@@ -917,7 +927,7 @@ The componentwise minimum.
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector3.Axis MinAxisIndex()
+public Electron2D.Vector3Axis MinAxisIndex()
 ```
 
 #### Summary
@@ -930,7 +940,7 @@ NaN components follow the fixed X/Y/Z comparison branches, which may select an u
 
 #### Returns
 
-Electron2D.Vector3.Axis.Z when all components are equal; otherwise the last least axis.
+Electron2D.Vector3Axis.Z when all components are equal; otherwise the last least axis.
 
 <a id="member-ea7f4ed953c6"></a>
 ### `MoveToward(Electron2D.Vector3, System.Single)`

@@ -29,7 +29,7 @@ Reuse one instance for each logical setting. Names are case-sensitive paths such
 
 | Member | Kind | Summary |
 | --- | --- | --- |
-| [`public ProjectSetting'1(System.String name, T defaultValue, Func<T, System.Boolean> validator = null)`](#member-1eb5cc53f425) | constructor |  |
+| [`public ProjectSetting(System.String name, T defaultValue, Func<T, System.Boolean> validator = null)`](#member-1eb5cc53f425) | constructor | Initializes a strongly typed project setting. |
 | [`public T DefaultValue { get;  }`](#member-b5023acaf9f0) | property | Gets an independent copy of the default value. |
 | [`public System.String Name { get;  }`](#member-b0a91ffe6cce) | property | Gets the full setting path. |
 | [`public System.Type ValueType { get;  }`](#member-00a6a6d9b608) | property | Gets the declared value type. |
@@ -42,8 +42,26 @@ Reuse one instance for each logical setting. Names are case-sensitive paths such
 Kind: `constructor`
 
 ```csharp
-public ProjectSetting`1(System.String name, T defaultValue, Func<T, System.Boolean> validator = null)
+public ProjectSetting(System.String name, T defaultValue, Func<T, System.Boolean> validator = null)
 ```
+
+#### Summary
+
+Initializes a strongly typed project setting.
+
+#### Parameters
+
+- `name`: The full case-sensitive category path.
+- `defaultValue`: The non-null value returned while no explicit value is stored.
+- `validator`: An optional predicate that must accept every stored value.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: name or defaultValue is null.
+- `T:System.ArgumentException`: name is not a valid category path.
+- `T:System.ArgumentOutOfRangeException`: validator rejects defaultValue.
+- `T:System.NotSupportedException`: T is not a supported configuration value type.
+- `T:System.Text.Json.JsonException`: defaultValue cannot be serialized as T.
 
 <a id="member-b5023acaf9f0"></a>
 ### `DefaultValue`

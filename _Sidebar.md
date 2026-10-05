@@ -3,6 +3,8 @@
 # Electron2D
 
 - [Home](Home)
+- [Get started](https://github.com/edwardgushchin/Electron2D#quick-start)
+- [Questions and support](https://github.com/edwardgushchin/Electron2D/discussions/categories/q-a)
 - [API by Category](API-by-Category)
 - [Complete API Index](API-Reference)
 - [API Status](API-Status)
@@ -16,6 +18,7 @@
 - [Resources](API-Resources)
 - [Display](API-Display)
 - [Rendering](API-Rendering)
+- [Networking](API-Networking)
 - [Navigation](API-Navigation)
 - [Physics](API-Physics)
 - [Audio](API-Audio)

@@ -8,8 +8,6 @@
 
 - [DragPayload](DragPayload)
 - [Input](Input)
-- [Input.CursorShape](Input-CursorShape)
-- [Input.MouseModeEnum](Input-MouseModeEnum)
 - [InputActionSettings](InputActionSettings)
 - [InputBindingKind](InputBindingKind)
 - [InputBindingSettings](InputBindingSettings)

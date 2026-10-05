@@ -13,7 +13,7 @@
 
 ## Overview
 
-Renders the active root window's retained two-dimensional canvas commands.
+Renders retained two-dimensional window and offscreen canvas commands.
 
 ## Syntax
 
@@ -23,7 +23,7 @@ public sealed class Electron2D.RenderingServer
 
 ### Remarks
 
-Engine.Run owns startup, frame submission and shutdown on the scene owner thread. Geometry uses source-alpha blending into an RGBA8 framebuffer. GPU initialization may fall back according to project settings. CanvasLayer groups are ordered before per-canvas item Z/Y order. Rectangles, strokes, curves, filled polygons, short primitives, image textures, retained animation intervals and Control descendant clipping are integrated. Shader materials require the GPU path. Lights, general canvas clipping, offscreen public viewports and device recovery are not integrated. Owned two-dimensional texture RIDs support copied images, compatible updates, replacement, placeholders and explicit free; resource texture RIDs remain borrowed. Screen notifier bounds and processing enablers follow submitted canvas culling. Owned SDL handles remain internal; DisplayServer can expose borrowed native context identities.
+Public static operations delegate to the retained service object; state, identity and ownership remain object-scoped. Engine.Run owns startup, frame submission and shutdown on the scene owner thread. Geometry uses source-alpha blending into an RGBA8 framebuffer. GPU initialization may fall back according to project settings. CanvasLayer groups are ordered before per-canvas item Z/Y order. Rectangles, strokes, curves, filled polygons, short primitives, image textures, retained animation intervals and Control descendant clipping are integrated. Shader materials require the GPU path. Independent single-layer viewport targets and texture dependencies execute on both backends. Lights, general canvas clipping and device recovery are not integrated. Owned two-dimensional texture RIDs support copied images, compatible updates, replacement, placeholders and explicit free; resource texture RIDs remain borrowed. Screen notifier bounds and processing enablers follow submitted canvas culling. Owned SDL handles remain internal; DisplayServer can expose borrowed native context identities.
 
 **Inherits:** [ElectronObject](ElectronObject)
 
@@ -35,44 +35,68 @@ Engine.Run owns startup, frame submission and shutdown on the scene owner thread
 | --- | --- | --- |
 | [`public const System.Int32 CanvasLayerMax = 2147483647`](#member-020c4c97a205) | constant | Specifies the largest canvas-layer index, drawn after every smaller layer index. |
 | [`public const System.Int32 CanvasLayerMin = -2147483648`](#member-aa366a36245f) | constant | Specifies the smallest canvas-layer index, drawn before every greater layer index. |
-| [`public event System.Action FramePostDraw`](#member-add56296c8a7) | event | Occurs after the canvas frame is submitted to the active backend. |
-| [`public event System.Action FramePreDraw`](#member-d69e7207b84f) | event | Occurs before the scene's canvas commands are prepared for a frame. |
+| [`public static event System.Action FramePostDraw`](#member-add56296c8a7) | event | Occurs after the canvas frame is submitted to the active backend. |
+| [`public static event System.Action FramePreDraw`](#member-d69e7207b84f) | event | Occurs before the scene's canvas commands are prepared for a frame. |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-ff272a0febf8) | method |  |
-| [`public System.Void FreeRID(Electron2D.RID rid)`](#member-690d526dcfb1) | method | Releases a caller-owned rendering texture or mesh identity. |
-| [`public System.String GetCurrentRenderingDriverName()`](#member-ce02e7d8041b) | method | Returns the native driver selected by the active rendering backend. |
-| [`public System.String GetCurrentRenderingMethod()`](#member-2295fb0be349) | method | Returns the active rendering method after startup and fallback selection. |
-| [`public Electron2D.Color GetDefaultClearColor()`](#member-02200c952c15) | method | Gets the color used to clear the root framebuffer. |
-| [`public System.Void MeshAddSurfaceFromArrays(Electron2D.RID mesh, Electron2D.Mesh.PrimitiveType primitive, Electron2D.MeshSurfaceData arrays, Electron2D.Mesh.ArrayFormat flags = None)`](#member-4bac72300e63) | method | Adds copied typed surface channels to an owned mesh. |
-| [`public System.Void MeshClear(Electron2D.RID mesh)`](#member-9a2457d8d24f) | method | Removes every surface from an owned mesh. |
-| [`public Electron2D.RID MeshCreate()`](#member-df1c7ee431e6) | method | Creates an owned empty two-dimensional mesh. |
-| [`public System.Int32 MeshGetSurfaceCount(Electron2D.RID mesh)`](#member-863b828f8723) | method | Gets a live mesh's surface count. |
-| [`public System.Int32 MeshSurfaceGetArrayIndexLen(Electron2D.RID mesh, System.Int32 surface)`](#member-b7eef05cc48c) | method | Gets the explicit surface index count. |
-| [`public System.Int32 MeshSurfaceGetArrayLen(Electron2D.RID mesh, System.Int32 surface)`](#member-19102059b9e0) | method | Gets the surface vertex count. |
-| [`public Electron2D.MeshSurfaceData MeshSurfaceGetArrays(Electron2D.RID mesh, System.Int32 surface)`](#member-26fc48601783) | method | Gets copied typed channels from one mesh surface. |
-| [`public Electron2D.Mesh.ArrayFormat MeshSurfaceGetFormat(Electron2D.RID mesh, System.Int32 surface)`](#member-15ab2882a34d) | method | Gets a live surface's channel and policy mask. |
-| [`public System.Int32 MeshSurfaceGetFormatAttributeStride(Electron2D.Mesh.ArrayFormat format, System.Int32 vertexCount)`](#member-08c6a3deb7e2) | method | Gets the packed color/UV stride for a supported format. |
-| [`public System.Int32 MeshSurfaceGetFormatVertexStride(Electron2D.Mesh.ArrayFormat format, System.Int32 vertexCount)`](#member-8d2010e59ee9) | method | Gets the primary two-dimensional vertex stride for a supported surface format. |
-| [`public Electron2D.Material MeshSurfaceGetMaterial(Electron2D.RID mesh, System.Int32 surface)`](#member-50db37be0737) | method | Gets a borrowed material from a live surface. |
-| [`public Electron2D.Mesh.PrimitiveType MeshSurfaceGetPrimitiveType(Electron2D.RID mesh, System.Int32 surface)`](#member-b9b519546f9f) | method | Gets one surface's primitive topology. |
-| [`public System.Void MeshSurfaceRemove(Electron2D.RID mesh, System.Int32 surface)`](#member-f911998e2f87) | method | Removes one surface from an owned mesh. |
-| [`public System.Void MeshSurfaceSetMaterial(Electron2D.RID mesh, System.Int32 surface, Electron2D.Material material)`](#member-cea4caf08f72) | method | Assigns a borrowed surface material on an owned mesh. |
-| [`public System.Void MeshSurfaceUpdateAttributeRegion(Electron2D.RID mesh, System.Int32 surface, System.Int32 offset, System.ReadOnlySpan<System.Byte> data)`](#member-0da281ab3dd1) | method | Updates packed attribute bytes, including partial records, in an owned mesh. |
-| [`public System.Void MeshSurfaceUpdateVertexRegion(Electron2D.RID mesh, System.Int32 surface, System.Int32 offset, System.ReadOnlySpan<System.Byte> data)`](#member-4e7c8783393a) | method | Updates packed position bytes, including partial records, in an owned mesh. |
-| [`public System.Void SetDefaultClearColor(Electron2D.Color color)`](#member-ffc1000465be) | method | Changes the root framebuffer clear color for subsequent frames. |
-| [`public Electron2D.RID Texture2DCreate(Electron2D.Image image)`](#member-b9ac171dfb2d) | method | Creates a caller-owned two-dimensional rendering texture from copied image pixels. |
-| [`public Electron2D.Image Texture2DGet(Electron2D.RID texture)`](#member-b610281cc3b5) | method | Returns an independent image copy of a live rendering texture. |
-| [`public Electron2D.RID Texture2DPlaceholderCreate()`](#member-70478344de74) | method | Creates an owned four-by-four RGBA8 magenta/black checkerboard texture. |
-| [`public System.Void Texture2DUpdate(Electron2D.RID texture, Electron2D.Image image, System.Int32 layer = 0)`](#member-78ae0882846c) | method | Updates an owned two-dimensional texture while preserving its allocation parameters. |
-| [`public Electron2D.Image.Format TextureGetFormat(Electron2D.RID texture)`](#member-985bda9242a1) | method | Returns a texture's source pixel format. |
-| [`public System.String TextureGetPath(Electron2D.RID texture)`](#member-d74efd2a22b1) | method | Returns texture path metadata. |
-| [`public Electron2D.RID TextureProxyCreate(Electron2D.RID baseTexture)`](#member-b249f0be68c7) | method | Creates an owned alias of an existing rendering texture. |
-| [`public System.Void TextureProxyUpdate(Electron2D.RID texture, Electron2D.RID proxyTo)`](#member-b3b0241c7ac5) | method | Retargets an owned proxy to a live non-proxy texture without changing its identity. |
-| [`public System.Void TextureReplace(Electron2D.RID texture, Electron2D.RID byTexture)`](#member-c5fcb98ac775) | method | Transfers an owned texture's pixels and metadata into another stable owned identity. |
-| [`public System.Void TextureSetPath(Electron2D.RID texture, System.String path)`](#member-515ba36a81ed) | method | Sets diagnostic path metadata for an owned rendering texture. |
-| [`public System.Void TextureSetSizeOverride(Electron2D.RID texture, System.Int32 width, System.Int32 height)`](#member-a04b31b1ae3e) | method | Changes an owned texture's logical drawing size without resampling pixels. |
+| [`public static System.Void FreeRID(Electron2D.RID rid)`](#member-690d526dcfb1) | method | Releases a caller-owned rendering texture or mesh identity. |
+| [`public static System.String GetCurrentRenderingDriverName()`](#member-ce02e7d8041b) | method | Returns the native driver selected by the active rendering backend. |
+| [`public static System.String GetCurrentRenderingMethod()`](#member-2295fb0be349) | method | Returns the active rendering method after startup and fallback selection. |
+| [`public static Electron2D.Color GetDefaultClearColor()`](#member-02200c952c15) | method | Gets the color used to clear the root framebuffer. |
+| [`public static System.Void MeshAddSurfaceFromArrays(Electron2D.RID mesh, Electron2D.Mesh.PrimitiveType primitive, Electron2D.MeshSurfaceData arrays, Electron2D.Mesh.ArrayFormat flags = None)`](#member-4bac72300e63) | method | Adds copied typed surface channels to an owned mesh. |
+| [`public static System.Void MeshClear(Electron2D.RID mesh)`](#member-9a2457d8d24f) | method | Removes every surface from an owned mesh. |
+| [`public static Electron2D.RID MeshCreate()`](#member-df1c7ee431e6) | method | Creates an owned empty two-dimensional mesh. |
+| [`public static System.Int32 MeshGetSurfaceCount(Electron2D.RID mesh)`](#member-863b828f8723) | method | Gets a live mesh's surface count. |
+| [`public static System.Int32 MeshSurfaceGetArrayIndexLen(Electron2D.RID mesh, System.Int32 surface)`](#member-b7eef05cc48c) | method | Gets the explicit surface index count. |
+| [`public static System.Int32 MeshSurfaceGetArrayLen(Electron2D.RID mesh, System.Int32 surface)`](#member-19102059b9e0) | method | Gets the surface vertex count. |
+| [`public static Electron2D.MeshSurfaceData MeshSurfaceGetArrays(Electron2D.RID mesh, System.Int32 surface)`](#member-26fc48601783) | method | Gets copied typed channels from one mesh surface. |
+| [`public static Electron2D.Mesh.ArrayFormat MeshSurfaceGetFormat(Electron2D.RID mesh, System.Int32 surface)`](#member-15ab2882a34d) | method | Gets a live surface's channel and policy mask. |
+| [`public static System.Int32 MeshSurfaceGetFormatAttributeStride(Electron2D.Mesh.ArrayFormat format, System.Int32 vertexCount)`](#member-08c6a3deb7e2) | method | Gets the packed color/UV stride for a supported format. |
+| [`public static System.Int32 MeshSurfaceGetFormatVertexStride(Electron2D.Mesh.ArrayFormat format, System.Int32 vertexCount)`](#member-8d2010e59ee9) | method | Gets the primary two-dimensional vertex stride for a supported surface format. |
+| [`public static Electron2D.Material MeshSurfaceGetMaterial(Electron2D.RID mesh, System.Int32 surface)`](#member-50db37be0737) | method | Gets a borrowed material from a live surface. |
+| [`public static Electron2D.Mesh.PrimitiveType MeshSurfaceGetPrimitiveType(Electron2D.RID mesh, System.Int32 surface)`](#member-b9b519546f9f) | method | Gets one surface's primitive topology. |
+| [`public static System.Void MeshSurfaceRemove(Electron2D.RID mesh, System.Int32 surface)`](#member-f911998e2f87) | method | Removes one surface from an owned mesh. |
+| [`public static System.Void MeshSurfaceSetMaterial(Electron2D.RID mesh, System.Int32 surface, Electron2D.Material material)`](#member-cea4caf08f72) | method | Assigns a borrowed surface material on an owned mesh. |
+| [`public static System.Void MeshSurfaceUpdateAttributeRegion(Electron2D.RID mesh, System.Int32 surface, System.Int32 offset, System.ReadOnlySpan<System.Byte> data)`](#member-0da281ab3dd1) | method | Updates packed attribute bytes, including partial records, in an owned mesh. |
+| [`public static System.Void MeshSurfaceUpdateVertexRegion(Electron2D.RID mesh, System.Int32 surface, System.Int32 offset, System.ReadOnlySpan<System.Byte> data)`](#member-4e7c8783393a) | method | Updates packed position bytes, including partial records, in an owned mesh. |
+| [`public static System.Void MultiMeshAllocateData(Electron2D.RID multiMesh, System.Int32 instances, System.Boolean useColors = false, System.Boolean useCustomData = false, System.Boolean useIndirect = false)`](#member-488a40ea3b4c) | method | Allocates copied packed instance records for an owned resource. |
+| [`public static Electron2D.RID MultiMeshCreate()`](#member-a3d75d5b55ec) | method | Creates owned empty two-dimensional instance storage. |
+| [`public static Electron2D.Rect2 MultiMeshGetAABB(Electron2D.RID multiMesh)`](#member-0182b5f42f6c) | method | Gets the two-dimensional local visibility rectangle of a live instance resource. |
+| [`public static System.Single[] MultiMeshGetBuffer(Electron2D.RID multiMesh)`](#member-764c29b14aac) | method | Returns copied packed instance records. |
+| [`public static Electron2D.Rect2 MultiMeshGetCustomAABB(Electron2D.RID multiMesh)`](#member-2a82a59532cf) | method | Gets the authored manual local visibility rectangle. |
+| [`public static System.Int32 MultiMeshGetInstanceCount(Electron2D.RID multiMesh)`](#member-15d670887101) | method | Returns the allocated instance count. |
+| [`public static Electron2D.RID MultiMeshGetMesh(Electron2D.RID multiMesh)`](#member-704bbb24d3c7) | method | Gets the borrowed mesh identity used by an instance resource. |
+| [`public static System.Int32 MultiMeshGetVisibleInstances(Electron2D.RID multiMesh)`](#member-065d2ac29e72) | method | Gets the stored visible-prefix policy. |
+| [`public static Electron2D.Color MultiMeshInstanceGetColor(Electron2D.RID multiMesh, System.Int32 index)`](#member-ed902624b78c) | method | Gets one stored instance color multiplier. |
+| [`public static Electron2D.Color MultiMeshInstanceGetCustomData(Electron2D.RID multiMesh, System.Int32 index)`](#member-13c66376fd4e) | method | Gets one stored four-component shader value. |
+| [`public static Electron2D.Transform MultiMeshInstanceGetTransform2D(Electron2D.RID multiMesh, System.Int32 index)`](#member-97a26c8d2530) | method | Gets one instance's current local transform. |
+| [`public static System.Void MultiMeshInstanceResetPhysicsInterpolation(Electron2D.RID multiMesh, System.Int32 index)`](#member-9d81d734d1a4) | method | Resets one owned instance's previous presentation record. |
+| [`public static System.Void MultiMeshInstanceSetColor(Electron2D.RID multiMesh, System.Int32 index, Electron2D.Color color)`](#member-6bbb88d48f1a) | method | Sets one owned instance color multiplier. |
+| [`public static System.Void MultiMeshInstanceSetCustomData(Electron2D.RID multiMesh, System.Int32 index, Electron2D.Color customData)`](#member-ef077dbe19b6) | method | Sets one owned instance's raw shader components. |
+| [`public static System.Void MultiMeshInstanceSetTransform2D(Electron2D.RID multiMesh, System.Int32 index, Electron2D.Transform transform)`](#member-f26f760fe681) | method | Sets one owned instance's finite local transform. |
+| [`public static System.Void MultiMeshInstancesResetPhysicsInterpolation(Electron2D.RID multiMesh)`](#member-24bfe046419d) | method | Resets all previous presentation records in owned storage. |
+| [`public static System.Void MultiMeshSetBuffer(Electron2D.RID multiMesh, System.ReadOnlySpan<System.Single> buffer)`](#member-d26ab6fef659) | method | Copies whole finite packed records into owned storage. |
+| [`public static System.Void MultiMeshSetBufferInterpolated(Electron2D.RID multiMesh, System.ReadOnlySpan<System.Single> bufferCurrent, System.ReadOnlySpan<System.Single> bufferPrevious)`](#member-664d1773c69f) | method | Copies explicit current and previous packed presentation records. |
+| [`public static System.Void MultiMeshSetCustomAABB(Electron2D.RID multiMesh, Electron2D.Rect2 aabb)`](#member-7e35d1bb9fb4) | method | Sets the manual visibility rectangle of owned instance storage. |
+| [`public static System.Void MultiMeshSetMesh(Electron2D.RID multiMesh, Electron2D.RID mesh)`](#member-2446e561e02e) | method | Assigns a borrowed mesh to owned instance storage. |
+| [`public static System.Void MultiMeshSetPhysicsInterpolated(Electron2D.RID multiMesh, System.Boolean interpolated)`](#member-c697869bba9d) | method | Enables or disables presentation interpolation of owned packed records. |
+| [`public static System.Void MultiMeshSetPhysicsInterpolationQuality(Electron2D.RID multiMesh, Electron2D.MultiMesh.PhysicsInterpolationQuality quality)`](#member-0dcf1b00d68c) | method | Changes the basis interpolation quality of owned storage. |
+| [`public static System.Void MultiMeshSetVisibleInstances(Electron2D.RID multiMesh, System.Int32 visible)`](#member-29017b0529ec) | method | Changes the visible prefix of an owned resource without reallocating. |
+| [`public static System.Void SetDefaultClearColor(Electron2D.Color color)`](#member-ffc1000465be) | method | Changes the root framebuffer clear color for subsequent frames. |
+| [`public static Electron2D.RID Texture2DCreate(Electron2D.Image image)`](#member-b9ac171dfb2d) | method | Creates a caller-owned two-dimensional rendering texture from copied image pixels. |
+| [`public static Electron2D.Image Texture2DGet(Electron2D.RID texture)`](#member-b610281cc3b5) | method | Returns an independent image copy of a live rendering texture. |
+| [`public static Electron2D.RID Texture2DPlaceholderCreate()`](#member-70478344de74) | method | Creates an owned four-by-four RGBA8 magenta/black checkerboard texture. |
+| [`public static System.Void Texture2DUpdate(Electron2D.RID texture, Electron2D.Image image, System.Int32 layer = 0)`](#member-78ae0882846c) | method | Updates an owned two-dimensional texture while preserving its allocation parameters. |
+| [`public static Electron2D.Image.Format TextureGetFormat(Electron2D.RID texture)`](#member-985bda9242a1) | method | Returns a texture's source pixel format. |
+| [`public static System.String TextureGetPath(Electron2D.RID texture)`](#member-d74efd2a22b1) | method | Returns texture path metadata. |
+| [`public static Electron2D.RID TextureProxyCreate(Electron2D.RID baseTexture)`](#member-b249f0be68c7) | method | Creates an owned alias of an existing rendering texture. |
+| [`public static System.Void TextureProxyUpdate(Electron2D.RID texture, Electron2D.RID proxyTo)`](#member-b3b0241c7ac5) | method | Retargets an owned proxy to a live non-proxy texture without changing its identity. |
+| [`public static System.Void TextureReplace(Electron2D.RID texture, Electron2D.RID byTexture)`](#member-c5fcb98ac775) | method | Transfers an owned texture's pixels and metadata into another stable owned identity. |
+| [`public static System.Void TextureSetPath(Electron2D.RID texture, System.String path)`](#member-515ba36a81ed) | method | Sets diagnostic path metadata for an owned rendering texture. |
+| [`public static System.Void TextureSetSizeOverride(Electron2D.RID texture, System.Int32 width, System.Int32 height)`](#member-a04b31b1ae3e) | method | Changes an owned texture's logical drawing size without resampling pixels. |
 | [`protected override System.Void ValidateDisposal()`](#member-f0cccabbcbc8) | method |  |
-| [`public static Electron2D.RenderingServer Instance { get;  }`](#member-cb28e2160fe7) | property | Gets the rendering service belonging to the active Engine.Run invocation. |
-| [`public System.Boolean RenderLoopEnabled { get; set; }`](#member-8fbd1254ec56) | property | Gets or sets whether Engine.Run submits canvas frames. |
+| [`public static Electron2D.RID ViewportGetTexture(Electron2D.RID viewport)`](#member-f6270f86144d) | method | Returns the borrowed live texture identity associated with a scene viewport. |
+| [`public static System.Boolean IsAvailable { get;  }`](#member-c1893eb53678) | property | Gets whether a native service is currently available. |
+| [`public static System.Boolean RenderLoopEnabled { get; set; }`](#member-8fbd1254ec56) | property | Gets or sets whether Engine.Run submits canvas frames. |
 
 ## Member Details
 
@@ -108,7 +132,7 @@ Specifies the smallest canvas-layer index, drawn before every greater layer inde
 Kind: `event`
 
 ```csharp
-public event System.Action FramePostDraw
+public static event System.Action FramePostDraw
 ```
 
 #### Summary
@@ -119,13 +143,17 @@ Occurs after the canvas frame is submitted to the active backend.
 
 Submission does not imply the GPU has completed or the compositor has displayed the frame. Runs synchronously on the owner thread. Frame or event-pump re-entry is rejected.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-d69e7207b84f"></a>
 ### `FramePreDraw`
 
 Kind: `event`
 
 ```csharp
-public event System.Action FramePreDraw
+public static event System.Action FramePreDraw
 ```
 
 #### Summary
@@ -135,6 +163,10 @@ Occurs before the scene's canvas commands are prepared for a frame.
 #### Remarks
 
 Runs after animated textures advance and emit frame-change notifications, synchronously on the owner thread within the scene execution barrier. A failing subscriber aborts this frame and Engine.Run cleans up before propagating the error.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-ff272a0febf8"></a>
 ### `Dispose(System.Boolean)`
@@ -151,7 +183,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 Kind: `method`
 
 ```csharp
-public System.Void FreeRID(Electron2D.RID rid)
+public static System.Void FreeRID(Electron2D.RID rid)
 ```
 
 #### Summary
@@ -171,6 +203,7 @@ Resource-owned identities must be released by their resource. Retained commands 
 - `T:System.ArgumentException`: The RID is stale or not a supported rendering resource.
 - `T:System.InvalidOperationException`: The owner is different or the renderer is off-owner/submitting.
 - `T:System.ObjectDisposedException`: The renderer is disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-ce02e7d8041b"></a>
 ### `GetCurrentRenderingDriverName()`
@@ -178,7 +211,7 @@ Resource-owned identities must be released by their resource. Retained commands 
 Kind: `method`
 
 ```csharp
-public System.String GetCurrentRenderingDriverName()
+public static System.String GetCurrentRenderingDriverName()
 ```
 
 #### Summary
@@ -193,6 +226,7 @@ The SDL GPU or SDL_Renderer driver name.
 
 - `T:System.InvalidOperationException`: The caller is not the owner thread.
 - `T:System.ObjectDisposedException`: The service is disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-2295fb0be349"></a>
 ### `GetCurrentRenderingMethod()`
@@ -200,7 +234,7 @@ The SDL GPU or SDL_Renderer driver name.
 Kind: `method`
 
 ```csharp
-public System.String GetCurrentRenderingMethod()
+public static System.String GetCurrentRenderingMethod()
 ```
 
 #### Summary
@@ -215,6 +249,7 @@ gpu or compatibility.
 
 - `T:System.InvalidOperationException`: The caller is not the owner thread.
 - `T:System.ObjectDisposedException`: The service is disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-02200c952c15"></a>
 ### `GetDefaultClearColor()`
@@ -222,7 +257,7 @@ gpu or compatibility.
 Kind: `method`
 
 ```csharp
-public Electron2D.Color GetDefaultClearColor()
+public static Electron2D.Color GetDefaultClearColor()
 ```
 
 #### Summary
@@ -237,6 +272,7 @@ The current clear color, initialized from ProjectSettings.DefaultClearColor.
 
 - `T:System.InvalidOperationException`: The caller is not the owner thread.
 - `T:System.ObjectDisposedException`: The service is disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-4bac72300e63"></a>
 ### `MeshAddSurfaceFromArrays(Electron2D.RID, Electron2D.Mesh.PrimitiveType, Electron2D.MeshSurfaceData, Electron2D.Mesh.ArrayFormat)`
@@ -244,7 +280,7 @@ The current clear color, initialized from ProjectSettings.DefaultClearColor.
 Kind: `method`
 
 ```csharp
-public System.Void MeshAddSurfaceFromArrays(Electron2D.RID mesh, Electron2D.Mesh.PrimitiveType primitive, Electron2D.MeshSurfaceData arrays, Electron2D.Mesh.ArrayFormat flags = None)
+public static System.Void MeshAddSurfaceFromArrays(Electron2D.RID mesh, Electron2D.Mesh.PrimitiveType primitive, Electron2D.MeshSurfaceData arrays, Electron2D.Mesh.ArrayFormat flags = None)
 ```
 
 #### Summary
@@ -262,6 +298,7 @@ Adds copied typed surface channels to an owned mesh.
 
 - `T:System.ArgumentException`: The identity or geometry is invalid.
 - `T:System.InvalidOperationException`: The mesh is borrowed or owned by another renderer.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-9a2457d8d24f"></a>
 ### `MeshClear(Electron2D.RID)`
@@ -269,7 +306,7 @@ Adds copied typed surface channels to an owned mesh.
 Kind: `method`
 
 ```csharp
-public System.Void MeshClear(Electron2D.RID mesh)
+public static System.Void MeshClear(Electron2D.RID mesh)
 ```
 
 #### Summary
@@ -280,13 +317,17 @@ Removes every surface from an owned mesh.
 
 - `mesh`: Owned mesh identity.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-df1c7ee431e6"></a>
 ### `MeshCreate()`
 
 Kind: `method`
 
 ```csharp
-public Electron2D.RID MeshCreate()
+public static Electron2D.RID MeshCreate()
 ```
 
 #### Summary
@@ -300,6 +341,7 @@ A logical mesh identity owned until FreeRID or renderer shutdown.
 #### Exceptions
 
 - `T:System.InvalidOperationException`: The renderer is off-owner or submitting.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-863b828f8723"></a>
 ### `MeshGetSurfaceCount(Electron2D.RID)`
@@ -307,7 +349,7 @@ A logical mesh identity owned until FreeRID or renderer shutdown.
 Kind: `method`
 
 ```csharp
-public System.Int32 MeshGetSurfaceCount(Electron2D.RID mesh)
+public static System.Int32 MeshGetSurfaceCount(Electron2D.RID mesh)
 ```
 
 #### Summary
@@ -322,13 +364,17 @@ The current surface count.
 
 - `mesh`: Borrowed or owned mesh identity.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-b7eef05cc48c"></a>
 ### `MeshSurfaceGetArrayIndexLen(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public System.Int32 MeshSurfaceGetArrayIndexLen(Electron2D.RID mesh, System.Int32 surface)
+public static System.Int32 MeshSurfaceGetArrayIndexLen(Electron2D.RID mesh, System.Int32 surface)
 ```
 
 #### Summary
@@ -344,13 +390,17 @@ Zero for sequential vertices.
 - `mesh`: Live borrowed or owned mesh identity.
 - `surface`: Existing zero-based surface index.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-19102059b9e0"></a>
 ### `MeshSurfaceGetArrayLen(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public System.Int32 MeshSurfaceGetArrayLen(Electron2D.RID mesh, System.Int32 surface)
+public static System.Int32 MeshSurfaceGetArrayLen(Electron2D.RID mesh, System.Int32 surface)
 ```
 
 #### Summary
@@ -366,13 +416,17 @@ The vertex count.
 - `mesh`: Live borrowed or owned mesh identity.
 - `surface`: Existing zero-based surface index.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-26fc48601783"></a>
 ### `MeshSurfaceGetArrays(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public Electron2D.MeshSurfaceData MeshSurfaceGetArrays(Electron2D.RID mesh, System.Int32 surface)
+public static Electron2D.MeshSurfaceData MeshSurfaceGetArrays(Electron2D.RID mesh, System.Int32 surface)
 ```
 
 #### Summary
@@ -388,13 +442,17 @@ Independent caller-owned channels.
 - `mesh`: Borrowed or owned mesh identity.
 - `surface`: Existing zero-based surface index.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-15ab2882a34d"></a>
 ### `MeshSurfaceGetFormat(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public Electron2D.Mesh.ArrayFormat MeshSurfaceGetFormat(Electron2D.RID mesh, System.Int32 surface)
+public static Electron2D.Mesh.ArrayFormat MeshSurfaceGetFormat(Electron2D.RID mesh, System.Int32 surface)
 ```
 
 #### Summary
@@ -410,13 +468,17 @@ The supported surface format.
 - `mesh`: Live borrowed or owned mesh identity.
 - `surface`: Existing zero-based surface index.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-08c6a3deb7e2"></a>
 ### `MeshSurfaceGetFormatAttributeStride(Electron2D.Mesh.ArrayFormat, System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public System.Int32 MeshSurfaceGetFormatAttributeStride(Electron2D.Mesh.ArrayFormat format, System.Int32 vertexCount)
+public static System.Int32 MeshSurfaceGetFormatAttributeStride(Electron2D.Mesh.ArrayFormat format, System.Int32 vertexCount)
 ```
 
 #### Summary
@@ -435,6 +497,7 @@ Four bytes for color plus eight bytes for primary UV when present.
 #### Exceptions
 
 - `T:System.NotSupportedException`: The format requires unsupported channels or non-2D vertices.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-8d2010e59ee9"></a>
 ### `MeshSurfaceGetFormatVertexStride(Electron2D.Mesh.ArrayFormat, System.Int32)`
@@ -442,7 +505,7 @@ Four bytes for color plus eight bytes for primary UV when present.
 Kind: `method`
 
 ```csharp
-public System.Int32 MeshSurfaceGetFormatVertexStride(Electron2D.Mesh.ArrayFormat format, System.Int32 vertexCount)
+public static System.Int32 MeshSurfaceGetFormatVertexStride(Electron2D.Mesh.ArrayFormat format, System.Int32 vertexCount)
 ```
 
 #### Summary
@@ -461,6 +524,7 @@ Eight bytes for positions, zero when no vertex channel exists.
 #### Exceptions
 
 - `T:System.NotSupportedException`: The format requires unsupported channels or non-2D vertices.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-50db37be0737"></a>
 ### `MeshSurfaceGetMaterial(Electron2D.RID, System.Int32)`
@@ -468,7 +532,7 @@ Eight bytes for positions, zero when no vertex channel exists.
 Kind: `method`
 
 ```csharp
-public Electron2D.Material MeshSurfaceGetMaterial(Electron2D.RID mesh, System.Int32 surface)
+public static Electron2D.Material MeshSurfaceGetMaterial(Electron2D.RID mesh, System.Int32 surface)
 ```
 
 #### Summary
@@ -484,13 +548,17 @@ The borrowed material or null.
 - `mesh`: Live borrowed or owned mesh identity.
 - `surface`: Existing zero-based surface index.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-b9b519546f9f"></a>
 ### `MeshSurfaceGetPrimitiveType(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public Electron2D.Mesh.PrimitiveType MeshSurfaceGetPrimitiveType(Electron2D.RID mesh, System.Int32 surface)
+public static Electron2D.Mesh.PrimitiveType MeshSurfaceGetPrimitiveType(Electron2D.RID mesh, System.Int32 surface)
 ```
 
 #### Summary
@@ -506,13 +574,17 @@ The topology.
 - `mesh`: Live borrowed or owned mesh identity.
 - `surface`: Existing zero-based surface index.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-f911998e2f87"></a>
 ### `MeshSurfaceRemove(Electron2D.RID, System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public System.Void MeshSurfaceRemove(Electron2D.RID mesh, System.Int32 surface)
+public static System.Void MeshSurfaceRemove(Electron2D.RID mesh, System.Int32 surface)
 ```
 
 #### Summary
@@ -524,13 +596,17 @@ Removes one surface from an owned mesh.
 - `mesh`: Owned mesh identity.
 - `surface`: Existing zero-based index.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-cea4caf08f72"></a>
 ### `MeshSurfaceSetMaterial(Electron2D.RID, System.Int32, Electron2D.Material)`
 
 Kind: `method`
 
 ```csharp
-public System.Void MeshSurfaceSetMaterial(Electron2D.RID mesh, System.Int32 surface, Electron2D.Material material)
+public static System.Void MeshSurfaceSetMaterial(Electron2D.RID mesh, System.Int32 surface, Electron2D.Material material)
 ```
 
 #### Summary
@@ -543,13 +619,17 @@ Assigns a borrowed surface material on an owned mesh.
 - `surface`: Existing zero-based surface index.
 - `material`: Borrowed live material or null.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-0da281ab3dd1"></a>
 ### `MeshSurfaceUpdateAttributeRegion(Electron2D.RID, System.Int32, System.Int32, System.ReadOnlySpan<System.Byte>)`
 
 Kind: `method`
 
 ```csharp
-public System.Void MeshSurfaceUpdateAttributeRegion(Electron2D.RID mesh, System.Int32 surface, System.Int32 offset, System.ReadOnlySpan<System.Byte> data)
+public static System.Void MeshSurfaceUpdateAttributeRegion(Electron2D.RID mesh, System.Int32 surface, System.Int32 offset, System.ReadOnlySpan<System.Byte> data)
 ```
 
 #### Summary
@@ -563,13 +643,17 @@ Updates packed attribute bytes, including partial records, in an owned mesh.
 - `offset`: Byte offset into color/UV records.
 - `data`: Present RGBA8 UNORM bytes followed by present little-endian UV floats.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-4e7c8783393a"></a>
 ### `MeshSurfaceUpdateVertexRegion(Electron2D.RID, System.Int32, System.Int32, System.ReadOnlySpan<System.Byte>)`
 
 Kind: `method`
 
 ```csharp
-public System.Void MeshSurfaceUpdateVertexRegion(Electron2D.RID mesh, System.Int32 surface, System.Int32 offset, System.ReadOnlySpan<System.Byte> data)
+public static System.Void MeshSurfaceUpdateVertexRegion(Electron2D.RID mesh, System.Int32 surface, System.Int32 offset, System.ReadOnlySpan<System.Byte> data)
 ```
 
 #### Summary
@@ -583,13 +667,567 @@ Updates packed position bytes, including partial records, in an owned mesh.
 - `offset`: Byte offset into two-float positions.
 - `data`: Little-endian X/Y records.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-488a40ea3b4c"></a>
+### `MultiMeshAllocateData(Electron2D.RID, System.Int32, System.Boolean, System.Boolean, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MultiMeshAllocateData(Electron2D.RID multiMesh, System.Int32 instances, System.Boolean useColors = false, System.Boolean useCustomData = false, System.Boolean useIndirect = false)
+```
+
+#### Summary
+
+Allocates copied packed instance records for an owned resource.
+
+#### Remarks
+
+Transforms are always two-dimensional. Equal capacity and flags preserve storage.
+
+#### Parameters
+
+- `multiMesh`: Owned instance identity.
+- `instances`: Nonnegative capacity.
+- `useColors`: Include four-float color multipliers.
+- `useCustomData`: Include four-float shader data.
+- `useIndirect`: False for retained canvas storage; true requires a future writable GPU command-buffer backend.
+
+#### Exceptions
+
+- `T:System.NotSupportedException`: Indirect GPU instance commands are requested.
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-a3d75d5b55ec"></a>
+### `MultiMeshCreate()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID MultiMeshCreate()
+```
+
+#### Summary
+
+Creates owned empty two-dimensional instance storage.
+
+#### Returns
+
+A logical identity valid until FreeRID or renderer teardown.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-0182b5f42f6c"></a>
+### `MultiMeshGetAABB(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Rect2 MultiMeshGetAABB(Electron2D.RID multiMesh)
+```
+
+#### Summary
+
+Gets the two-dimensional local visibility rectangle of a live instance resource.
+
+#### Returns
+
+The manual or computed rectangle of its visible prefix.
+
+#### Parameters
+
+- `multiMesh`: Live owned or borrowed instance identity.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-764c29b14aac"></a>
+### `MultiMeshGetBuffer(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Single[] MultiMeshGetBuffer(Electron2D.RID multiMesh)
+```
+
+#### Summary
+
+Returns copied packed instance records.
+
+#### Returns
+
+Caller-owned eight-float transforms and optional channels.
+
+#### Parameters
+
+- `multiMesh`: Live instance identity.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-2a82a59532cf"></a>
+### `MultiMeshGetCustomAABB(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Rect2 MultiMeshGetCustomAABB(Electron2D.RID multiMesh)
+```
+
+#### Summary
+
+Gets the authored manual local visibility rectangle.
+
+#### Returns
+
+The stored rectangle; zero selects computed bounds.
+
+#### Parameters
+
+- `multiMesh`: Live instance identity.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-15d670887101"></a>
+### `MultiMeshGetInstanceCount(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Int32 MultiMeshGetInstanceCount(Electron2D.RID multiMesh)
+```
+
+#### Summary
+
+Returns the allocated instance count.
+
+#### Returns
+
+The allocated capacity.
+
+#### Parameters
+
+- `multiMesh`: Live owned or borrowed instance identity.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-704bbb24d3c7"></a>
+### `MultiMeshGetMesh(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID MultiMeshGetMesh(Electron2D.RID multiMesh)
+```
+
+#### Summary
+
+Gets the borrowed mesh identity used by an instance resource.
+
+#### Returns
+
+The live mesh RID or an empty identity.
+
+#### Parameters
+
+- `multiMesh`: Live instance identity.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-065d2ac29e72"></a>
+### `MultiMeshGetVisibleInstances(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Int32 MultiMeshGetVisibleInstances(Electron2D.RID multiMesh)
+```
+
+#### Summary
+
+Gets the stored visible-prefix policy.
+
+#### Returns
+
+Minus one for all instances, or the visible prefix count.
+
+#### Parameters
+
+- `multiMesh`: Live instance identity.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-ed902624b78c"></a>
+### `MultiMeshInstanceGetColor(Electron2D.RID, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Color MultiMeshInstanceGetColor(Electron2D.RID multiMesh, System.Int32 index)
+```
+
+#### Summary
+
+Gets one stored instance color multiplier.
+
+#### Returns
+
+The raw current color.
+
+#### Parameters
+
+- `multiMesh`: Live instance identity.
+- `index`: Existing zero-based index.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-13c66376fd4e"></a>
+### `MultiMeshInstanceGetCustomData(Electron2D.RID, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Color MultiMeshInstanceGetCustomData(Electron2D.RID multiMesh, System.Int32 index)
+```
+
+#### Summary
+
+Gets one stored four-component shader value.
+
+#### Returns
+
+The raw current shader data.
+
+#### Parameters
+
+- `multiMesh`: Live instance identity.
+- `index`: Existing zero-based index.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-97a26c8d2530"></a>
+### `MultiMeshInstanceGetTransform2D(Electron2D.RID, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Transform MultiMeshInstanceGetTransform2D(Electron2D.RID multiMesh, System.Int32 index)
+```
+
+#### Summary
+
+Gets one instance's current local transform.
+
+#### Returns
+
+The logical current transform.
+
+#### Parameters
+
+- `multiMesh`: Live instance identity.
+- `index`: Existing zero-based index.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-9d81d734d1a4"></a>
+### `MultiMeshInstanceResetPhysicsInterpolation(Electron2D.RID, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MultiMeshInstanceResetPhysicsInterpolation(Electron2D.RID multiMesh, System.Int32 index)
+```
+
+#### Summary
+
+Resets one owned instance's previous presentation record.
+
+#### Parameters
+
+- `multiMesh`: Owned instance identity.
+- `index`: Existing zero-based index.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-6bbb88d48f1a"></a>
+### `MultiMeshInstanceSetColor(Electron2D.RID, System.Int32, Electron2D.Color)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MultiMeshInstanceSetColor(Electron2D.RID multiMesh, System.Int32 index, Electron2D.Color color)
+```
+
+#### Summary
+
+Sets one owned instance color multiplier.
+
+#### Parameters
+
+- `multiMesh`: Owned instance identity.
+- `index`: Existing zero-based index.
+- `color`: Finite four-component multiplier.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-ef077dbe19b6"></a>
+### `MultiMeshInstanceSetCustomData(Electron2D.RID, System.Int32, Electron2D.Color)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MultiMeshInstanceSetCustomData(Electron2D.RID multiMesh, System.Int32 index, Electron2D.Color customData)
+```
+
+#### Summary
+
+Sets one owned instance's raw shader components.
+
+#### Parameters
+
+- `multiMesh`: Owned instance identity.
+- `index`: Existing zero-based index.
+- `customData`: Finite four-component value.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-f26f760fe681"></a>
+### `MultiMeshInstanceSetTransform2D(Electron2D.RID, System.Int32, Electron2D.Transform)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MultiMeshInstanceSetTransform2D(Electron2D.RID multiMesh, System.Int32 index, Electron2D.Transform transform)
+```
+
+#### Summary
+
+Sets one owned instance's finite local transform.
+
+#### Parameters
+
+- `multiMesh`: Owned instance identity.
+- `index`: Existing zero-based index.
+- `transform`: Finite two-dimensional transform.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-24bfe046419d"></a>
+### `MultiMeshInstancesResetPhysicsInterpolation(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MultiMeshInstancesResetPhysicsInterpolation(Electron2D.RID multiMesh)
+```
+
+#### Summary
+
+Resets all previous presentation records in owned storage.
+
+#### Parameters
+
+- `multiMesh`: Owned instance identity.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-d26ab6fef659"></a>
+### `MultiMeshSetBuffer(Electron2D.RID, System.ReadOnlySpan<System.Single>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MultiMeshSetBuffer(Electron2D.RID multiMesh, System.ReadOnlySpan<System.Single> buffer)
+```
+
+#### Summary
+
+Copies whole finite packed records into owned storage.
+
+#### Parameters
+
+- `multiMesh`: Owned instance identity.
+- `buffer`: Whole packed buffer matching capacity and flags.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-664d1773c69f"></a>
+### `MultiMeshSetBufferInterpolated(Electron2D.RID, System.ReadOnlySpan<System.Single>, System.ReadOnlySpan<System.Single>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MultiMeshSetBufferInterpolated(Electron2D.RID multiMesh, System.ReadOnlySpan<System.Single> bufferCurrent, System.ReadOnlySpan<System.Single> bufferPrevious)
+```
+
+#### Summary
+
+Copies explicit current and previous packed presentation records.
+
+#### Parameters
+
+- `multiMesh`: Owned instance identity.
+- `bufferCurrent`: Whole current buffer.
+- `bufferPrevious`: Whole previous buffer.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-7e35d1bb9fb4"></a>
+### `MultiMeshSetCustomAABB(Electron2D.RID, Electron2D.Rect2)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MultiMeshSetCustomAABB(Electron2D.RID multiMesh, Electron2D.Rect2 aabb)
+```
+
+#### Summary
+
+Sets the manual visibility rectangle of owned instance storage.
+
+#### Parameters
+
+- `multiMesh`: Owned instance identity.
+- `aabb`: Finite nonnegative two-dimensional local rectangle.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-2446e561e02e"></a>
+### `MultiMeshSetMesh(Electron2D.RID, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MultiMeshSetMesh(Electron2D.RID multiMesh, Electron2D.RID mesh)
+```
+
+#### Summary
+
+Assigns a borrowed mesh to owned instance storage.
+
+#### Parameters
+
+- `multiMesh`: Owned instance identity.
+- `mesh`: Live mesh RID or an empty identity to clear it.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-c697869bba9d"></a>
+### `MultiMeshSetPhysicsInterpolated(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MultiMeshSetPhysicsInterpolated(Electron2D.RID multiMesh, System.Boolean interpolated)
+```
+
+#### Summary
+
+Enables or disables presentation interpolation of owned packed records.
+
+#### Remarks
+
+Changing the policy resets previous records to current values without changing logical data.
+
+#### Parameters
+
+- `multiMesh`: Owned instance identity.
+- `interpolated`: Whether scene physics snapshots contribute to rendering.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-0dcf1b00d68c"></a>
+### `MultiMeshSetPhysicsInterpolationQuality(Electron2D.RID, Electron2D.MultiMesh.PhysicsInterpolationQuality)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MultiMeshSetPhysicsInterpolationQuality(Electron2D.RID multiMesh, Electron2D.MultiMesh.PhysicsInterpolationQuality quality)
+```
+
+#### Summary
+
+Changes the basis interpolation quality of owned storage.
+
+#### Parameters
+
+- `multiMesh`: Owned instance identity.
+- `quality`: Fast component or High angular interpolation.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-29017b0529ec"></a>
+### `MultiMeshSetVisibleInstances(Electron2D.RID, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MultiMeshSetVisibleInstances(Electron2D.RID multiMesh, System.Int32 visible)
+```
+
+#### Summary
+
+Changes the visible prefix of an owned resource without reallocating.
+
+#### Parameters
+
+- `multiMesh`: Owned instance identity.
+- `visible`: Minus one or a count through capacity.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is not active.
+
 <a id="member-ffc1000465be"></a>
 ### `SetDefaultClearColor(Electron2D.Color)`
 
 Kind: `method`
 
 ```csharp
-public System.Void SetDefaultClearColor(Electron2D.Color color)
+public static System.Void SetDefaultClearColor(Electron2D.Color color)
 ```
 
 #### Summary
@@ -605,6 +1243,7 @@ Changes the root framebuffer clear color for subsequent frames.
 - `T:System.ArgumentException`: The color is not finite.
 - `T:System.InvalidOperationException`: The caller is not the owner thread.
 - `T:System.ObjectDisposedException`: The service is disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-b9ac171dfb2d"></a>
 ### `Texture2DCreate(Electron2D.Image)`
@@ -612,7 +1251,7 @@ Changes the root framebuffer clear color for subsequent frames.
 Kind: `method`
 
 ```csharp
-public Electron2D.RID Texture2DCreate(Electron2D.Image image)
+public static Electron2D.RID Texture2DCreate(Electron2D.Image image)
 ```
 
 #### Summary
@@ -634,6 +1273,7 @@ A stable texture RID valid until FreeRID or renderer shutdown.
 - `T:System.ArgumentException`: The image is empty or exceeds supported texture dimensions.
 - `T:System.NotSupportedException`: The image's sampling format is not integrated.
 - `T:System.InvalidOperationException`: The renderer is off-owner, submitting geometry or shutting down.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-b610281cc3b5"></a>
 ### `Texture2DGet(Electron2D.RID)`
@@ -641,7 +1281,7 @@ A stable texture RID valid until FreeRID or renderer shutdown.
 Kind: `method`
 
 ```csharp
-public Electron2D.Image Texture2DGet(Electron2D.RID texture)
+public static Electron2D.Image Texture2DGet(Electron2D.RID texture)
 ```
 
 #### Summary
@@ -665,6 +1305,7 @@ A caller-owned image, including checkerboard pixels for an uninitialized resourc
 - `T:System.ArgumentException`: The RID is stale or not a texture.
 - `T:System.InvalidOperationException`: The renderer is off-owner.
 - `T:System.ObjectDisposedException`: The renderer is disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-70478344de74"></a>
 ### `Texture2DPlaceholderCreate()`
@@ -672,7 +1313,7 @@ A caller-owned image, including checkerboard pixels for an uninitialized resourc
 Kind: `method`
 
 ```csharp
-public Electron2D.RID Texture2DPlaceholderCreate()
+public static Electron2D.RID Texture2DPlaceholderCreate()
 ```
 
 #### Summary
@@ -687,6 +1328,7 @@ A texture RID that can be drawn, replaced and freed like an ordinary two-dimensi
 
 - `T:System.InvalidOperationException`: The renderer is off-owner, submitting geometry or shutting down.
 - `T:System.ObjectDisposedException`: The renderer is disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-78ae0882846c"></a>
 ### `Texture2DUpdate(Electron2D.RID, Electron2D.Image, System.Int32)`
@@ -694,7 +1336,7 @@ A texture RID that can be drawn, replaced and freed like an ordinary two-dimensi
 Kind: `method`
 
 ```csharp
-public System.Void Texture2DUpdate(Electron2D.RID texture, Electron2D.Image image, System.Int32 layer = 0)
+public static System.Void Texture2DUpdate(Electron2D.RID texture, Electron2D.Image image, System.Int32 layer = 0)
 ```
 
 #### Summary
@@ -719,6 +1361,7 @@ Input is copied before commit; subsequent retained draws see the new pixels.
 - `T:System.ArgumentNullException`: The image is null.
 - `T:System.ObjectDisposedException`: The image or renderer is disposed.
 - `T:System.InvalidOperationException`: The RID is resource-owned, or the renderer is off-owner/submitting.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-985bda9242a1"></a>
 ### `TextureGetFormat(Electron2D.RID)`
@@ -726,7 +1369,7 @@ Input is copied before commit; subsequent retained draws see the new pixels.
 Kind: `method`
 
 ```csharp
-public Electron2D.Image.Format TextureGetFormat(Electron2D.RID texture)
+public static Electron2D.Image.Format TextureGetFormat(Electron2D.RID texture)
 ```
 
 #### Summary
@@ -746,6 +1389,7 @@ The backing format, or RGBA8 for an uninitialized resource's rendering placehold
 - `T:System.ArgumentException`: The RID is stale or not a texture.
 - `T:System.InvalidOperationException`: The renderer is off-owner.
 - `T:System.ObjectDisposedException`: The renderer is disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-d74efd2a22b1"></a>
 ### `TextureGetPath(Electron2D.RID)`
@@ -753,7 +1397,7 @@ The backing format, or RGBA8 for an uninitialized resource's rendering placehold
 Kind: `method`
 
 ```csharp
-public System.String TextureGetPath(Electron2D.RID texture)
+public static System.String TextureGetPath(Electron2D.RID texture)
 ```
 
 #### Summary
@@ -773,6 +1417,7 @@ Owned diagnostic path, or the resource's existing ResourcePath.
 - `T:System.ArgumentException`: The RID is stale or not a texture.
 - `T:System.InvalidOperationException`: The renderer is off-owner.
 - `T:System.ObjectDisposedException`: The renderer is disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-b249f0be68c7"></a>
 ### `TextureProxyCreate(Electron2D.RID)`
@@ -780,7 +1425,7 @@ Owned diagnostic path, or the resource's existing ResourcePath.
 Kind: `method`
 
 ```csharp
-public Electron2D.RID TextureProxyCreate(Electron2D.RID baseTexture)
+public static Electron2D.RID TextureProxyCreate(Electron2D.RID baseTexture)
 ```
 
 #### Summary
@@ -804,6 +1449,7 @@ A stable owned proxy RID; its source pixels remain borrowed.
 - `T:System.ArgumentException`: The source RID is stale or not a texture.
 - `T:System.InvalidOperationException`: The renderer is off-owner, submitting or shutting down.
 - `T:System.ObjectDisposedException`: The renderer is disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-b3b0241c7ac5"></a>
 ### `TextureProxyUpdate(Electron2D.RID, Electron2D.RID)`
@@ -811,7 +1457,7 @@ A stable owned proxy RID; its source pixels remain borrowed.
 Kind: `method`
 
 ```csharp
-public System.Void TextureProxyUpdate(Electron2D.RID texture, Electron2D.RID proxyTo)
+public static System.Void TextureProxyUpdate(Electron2D.RID texture, Electron2D.RID proxyTo)
 ```
 
 #### Summary
@@ -832,6 +1478,7 @@ Validation precedes publication. Current pixels, logical size, format and diagno
 - `T:System.ArgumentException`: A RID is stale or not a texture.
 - `T:System.InvalidOperationException`: The destination is not an owned proxy, the source is a proxy, or the renderer is off-owner, submitting or shutting down.
 - `T:System.ObjectDisposedException`: The renderer is disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-c5fcb98ac775"></a>
 ### `TextureReplace(Electron2D.RID, Electron2D.RID)`
@@ -839,7 +1486,7 @@ Validation precedes publication. Current pixels, logical size, format and diagno
 Kind: `method`
 
 ```csharp
-public System.Void TextureReplace(Electron2D.RID texture, Electron2D.RID byTexture)
+public static System.Void TextureReplace(Electron2D.RID texture, Electron2D.RID byTexture)
 ```
 
 #### Summary
@@ -860,6 +1507,7 @@ Both RIDs must belong to this renderer. Replacing a texture with itself does not
 - `T:System.ArgumentException`: A RID is stale or not a texture.
 - `T:System.InvalidOperationException`: A RID is resource-owned or the renderer is off-owner/submitting.
 - `T:System.ObjectDisposedException`: The renderer is disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-515ba36a81ed"></a>
 ### `TextureSetPath(Electron2D.RID, System.String)`
@@ -867,7 +1515,7 @@ Both RIDs must belong to this renderer. Replacing a texture with itself does not
 Kind: `method`
 
 ```csharp
-public System.Void TextureSetPath(Electron2D.RID texture, System.String path)
+public static System.Void TextureSetPath(Electron2D.RID texture, System.String path)
 ```
 
 #### Summary
@@ -885,6 +1533,7 @@ Sets diagnostic path metadata for an owned rendering texture.
 - `T:System.ArgumentException`: The RID is stale or not a texture.
 - `T:System.InvalidOperationException`: The texture is resource-owned or the renderer is off-owner/submitting.
 - `T:System.ObjectDisposedException`: The renderer is disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-a04b31b1ae3e"></a>
 ### `TextureSetSizeOverride(Electron2D.RID, System.Int32, System.Int32)`
@@ -892,7 +1541,7 @@ Sets diagnostic path metadata for an owned rendering texture.
 Kind: `method`
 
 ```csharp
-public System.Void TextureSetSizeOverride(Electron2D.RID texture, System.Int32 width, System.Int32 height)
+public static System.Void TextureSetSizeOverride(Electron2D.RID texture, System.Int32 width, System.Int32 height)
 ```
 
 #### Summary
@@ -911,6 +1560,7 @@ Changes an owned texture's logical drawing size without resampling pixels.
 - `T:System.ArgumentException`: The RID is stale or not a texture.
 - `T:System.InvalidOperationException`: The texture is resource-owned or the renderer is off-owner/submitting.
 - `T:System.ObjectDisposedException`: The renderer is disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-f0cccabbcbc8"></a>
 ### `ValidateDisposal()`
@@ -921,22 +1571,50 @@ Kind: `method`
 protected override System.Void ValidateDisposal()
 ```
 
-<a id="member-cb28e2160fe7"></a>
-### `Instance`
+<a id="member-f6270f86144d"></a>
+### `ViewportGetTexture(Electron2D.RID)`
 
-Kind: `property`
+Kind: `method`
 
 ```csharp
-public static Electron2D.RenderingServer Instance { get;  }
+public static Electron2D.RID ViewportGetTexture(Electron2D.RID viewport)
 ```
 
 #### Summary
 
-Gets the rendering service belonging to the active Engine.Run invocation.
+Returns the borrowed live texture identity associated with a scene viewport.
+
+#### Returns
+
+The stable resource texture RID.
+
+#### Parameters
+
+- `viewport`: A live identity returned by Viewport.GetViewportRID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity does not resolve to a live viewport.
+- `T:System.InvalidOperationException`: The call is off the renderer owner thread.
+- `T:System.ObjectDisposedException`: The renderer is disposed.
+- `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-c1893eb53678"></a>
+### `IsAvailable`
+
+Kind: `property`
+
+```csharp
+public static System.Boolean IsAvailable { get;  }
+```
+
+#### Summary
+
+Gets whether a native service is currently available.
 
 #### Value
 
-Null before startup and after native cleanup.
+True while a service is published; this observation does not reserve its lifetime.
 
 <a id="member-8fbd1254ec56"></a>
 ### `RenderLoopEnabled`
@@ -944,7 +1622,7 @@ Null before startup and after native cleanup.
 Kind: `property`
 
 ```csharp
-public System.Boolean RenderLoopEnabled { get; set; }
+public static System.Boolean RenderLoopEnabled { get; set; }
 ```
 
 #### Summary
@@ -959,3 +1637,4 @@ True by default. Disabling retains existing commands and pending redraw requests
 
 - `T:System.InvalidOperationException`: The caller is not the owner thread.
 - `T:System.ObjectDisposedException`: The service is disposed.
+- `T:System.InvalidOperationException`: The native service is not active.

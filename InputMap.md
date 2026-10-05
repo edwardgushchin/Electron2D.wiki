@@ -23,7 +23,7 @@ public sealed class Electron2D.InputMap
 
 ### Remarks
 
-Collection operations are lock-serialized and return snapshots. Binding resources remain caller-owned and mutable; callers must not mutate or dispose a binding concurrently with matching. Action names use ordinal comparison.
+Public static operations delegate to the retained service object; state, identity and ownership remain object-scoped. Collection operations are lock-serialized and return snapshots. Binding resources remain caller-owned and mutable; callers must not mutate or dispose a binding concurrently with matching. Action names use ordinal comparison.
 
 **Inherits:** [ElectronObject](ElectronObject)
 
@@ -33,23 +33,22 @@ Collection operations are lock-serialized and return snapshots. Binding resource
 
 | Member | Kind | Summary |
 | --- | --- | --- |
-| [`public event System.Action ProjectSettingsLoaded`](#member-9515f40ae1d9) | event | Occurs after a project action map has replaced the live bindings. |
-| [`public System.Void ActionAddEvent(System.String action, Electron2D.InputEvent event)`](#member-cfaa5f4d2f47) | method | Adds an event binding to an action. |
-| [`public System.Void ActionEraseEvent(System.String action, Electron2D.InputEvent event)`](#member-b8e291c0e8aa) | method | Removes the first exact matching binding from an action, if present. |
-| [`public System.Void ActionEraseEvents(System.String action)`](#member-f155b3a394c4) | method | Removes every binding from an action. |
-| [`public System.Single ActionGetDeadzone(System.String action)`](#member-89b9a3b6beae) | method | Gets an action's analog deadzone. |
-| [`public System.Collections.Generic.IReadOnlyList<Electron2D.InputEvent> ActionGetEvents(System.String action)`](#member-78f49fba6525) | method | Gets an action's bindings in registration order. |
-| [`public System.Boolean ActionHasEvent(System.String action, Electron2D.InputEvent event)`](#member-280b74331bfd) | method | Gets whether an action contains an exact event binding. |
-| [`public System.Void ActionSetDeadzone(System.String action, System.Single deadzone)`](#member-b31adab508c3) | method | Changes an action's analog deadzone. |
-| [`public System.Void AddAction(System.String action, System.Single deadzone = 0.2f)`](#member-6fa2f87421cd) | method | Adds an empty action. |
-| [`public System.Void EraseAction(System.String action)`](#member-491ef9567ebd) | method | Removes an action and all of its bindings. |
-| [`public System.Boolean EventIsAction(Electron2D.InputEvent event, System.String action, System.Boolean exactMatch = false)`](#member-2c2e2eb0bad1) | method | Tests whether an event belongs to an action. |
-| [`public System.String GetActionDescription(System.String action)`](#member-371624c1baa4) | method | Gets a human-readable disjunction of an action's concrete bindings. |
-| [`public System.Collections.Generic.IReadOnlyList<System.String> GetActions()`](#member-6b7554212301) | method | Gets action names in registration order. |
-| [`public System.Boolean HasAction(System.String action)`](#member-4cf61fc27013) | method | Gets whether an action exists. |
-| [`public System.Void LoadFromProjectSettings()`](#member-666071eb7fbb) | method | Replaces all actions with the typed `input/*` records in the process-wide project settings. |
+| [`public static event System.Action ProjectSettingsLoaded`](#member-9515f40ae1d9) | event | Occurs after a project action map has replaced the live bindings. |
+| [`public static System.Void ActionAddEvent(System.String action, Electron2D.InputEvent event)`](#member-cfaa5f4d2f47) | method | Adds an event binding to an action. |
+| [`public static System.Void ActionEraseEvent(System.String action, Electron2D.InputEvent event)`](#member-b8e291c0e8aa) | method | Removes the first exact matching binding from an action, if present. |
+| [`public static System.Void ActionEraseEvents(System.String action)`](#member-f155b3a394c4) | method | Removes every binding from an action. |
+| [`public static System.Single ActionGetDeadzone(System.String action)`](#member-89b9a3b6beae) | method | Gets an action's analog deadzone. |
+| [`public static System.Collections.Generic.IReadOnlyList<Electron2D.InputEvent> ActionGetEvents(System.String action)`](#member-78f49fba6525) | method | Gets an action's bindings in registration order. |
+| [`public static System.Boolean ActionHasEvent(System.String action, Electron2D.InputEvent event)`](#member-280b74331bfd) | method | Gets whether an action contains an exact event binding. |
+| [`public static System.Void ActionSetDeadzone(System.String action, System.Single deadzone)`](#member-b31adab508c3) | method | Changes an action's analog deadzone. |
+| [`public static System.Void AddAction(System.String action, System.Single deadzone = 0.2f)`](#member-6fa2f87421cd) | method | Adds an empty action. |
+| [`public static System.Void EraseAction(System.String action)`](#member-491ef9567ebd) | method | Removes an action and all of its bindings. |
+| [`public static System.Boolean EventIsAction(Electron2D.InputEvent event, System.String action, System.Boolean exactMatch = false)`](#member-2c2e2eb0bad1) | method | Tests whether an event belongs to an action. |
+| [`public static System.String GetActionDescription(System.String action)`](#member-371624c1baa4) | method | Gets a human-readable disjunction of an action's concrete bindings. |
+| [`public static System.Collections.Generic.IReadOnlyList<System.String> GetActions()`](#member-6b7554212301) | method | Gets action names in registration order. |
+| [`public static System.Boolean HasAction(System.String action)`](#member-4cf61fc27013) | method | Gets whether an action exists. |
+| [`public static System.Void LoadFromProjectSettings()`](#member-666071eb7fbb) | method | Replaces all actions with the typed `input/*` records in the process-wide project settings. |
 | [`protected override System.Void ValidateDisposal()`](#member-12c5be5691cd) | method |  |
-| [`public static Electron2D.InputMap Instance { get;  }`](#member-677e816edb58) | property | Gets the process-wide action map. |
 
 ## Member Details
 
@@ -59,7 +58,7 @@ Collection operations are lock-serialized and return snapshots. Binding resource
 Kind: `event`
 
 ```csharp
-public event System.Action ProjectSettingsLoaded
+public static event System.Action ProjectSettingsLoaded
 ```
 
 #### Summary
@@ -76,7 +75,7 @@ Raised synchronously outside the map lock. A throwing listener observes the comm
 Kind: `method`
 
 ```csharp
-public System.Void ActionAddEvent(System.String action, Electron2D.InputEvent event)
+public static System.Void ActionAddEvent(System.String action, Electron2D.InputEvent event)
 ```
 
 #### Summary
@@ -106,7 +105,7 @@ An equal exact action binding is ignored. At most 32 bindings may belong to one 
 Kind: `method`
 
 ```csharp
-public System.Void ActionEraseEvent(System.String action, Electron2D.InputEvent event)
+public static System.Void ActionEraseEvent(System.String action, Electron2D.InputEvent event)
 ```
 
 #### Summary
@@ -135,7 +134,7 @@ An absent binding leaves the action unchanged. Removing a binding invalidates it
 Kind: `method`
 
 ```csharp
-public System.Void ActionEraseEvents(System.String action)
+public static System.Void ActionEraseEvents(System.String action)
 ```
 
 #### Summary
@@ -158,7 +157,7 @@ Removes every binding from an action.
 Kind: `method`
 
 ```csharp
-public System.Single ActionGetDeadzone(System.String action)
+public static System.Single ActionGetDeadzone(System.String action)
 ```
 
 #### Summary
@@ -185,7 +184,7 @@ A value from zero through one.
 Kind: `method`
 
 ```csharp
-public System.Collections.Generic.IReadOnlyList<Electron2D.InputEvent> ActionGetEvents(System.String action)
+public static System.Collections.Generic.IReadOnlyList<Electron2D.InputEvent> ActionGetEvents(System.String action)
 ```
 
 #### Summary
@@ -212,7 +211,7 @@ An immutable snapshot containing the original binding references.
 Kind: `method`
 
 ```csharp
-public System.Boolean ActionHasEvent(System.String action, Electron2D.InputEvent event)
+public static System.Boolean ActionHasEvent(System.String action, Electron2D.InputEvent event)
 ```
 
 #### Summary
@@ -241,7 +240,7 @@ true when an exact action binding exists.
 Kind: `method`
 
 ```csharp
-public System.Void ActionSetDeadzone(System.String action, System.Single deadzone)
+public static System.Void ActionSetDeadzone(System.String action, System.Single deadzone)
 ```
 
 #### Summary
@@ -266,7 +265,7 @@ Changes an action's analog deadzone.
 Kind: `method`
 
 ```csharp
-public System.Void AddAction(System.String action, System.Single deadzone = 0.2f)
+public static System.Void AddAction(System.String action, System.Single deadzone = 0.2f)
 ```
 
 #### Summary
@@ -291,7 +290,7 @@ Adds an empty action.
 Kind: `method`
 
 ```csharp
-public System.Void EraseAction(System.String action)
+public static System.Void EraseAction(System.String action)
 ```
 
 #### Summary
@@ -314,7 +313,7 @@ Removes an action and all of its bindings.
 Kind: `method`
 
 ```csharp
-public System.Boolean EventIsAction(Electron2D.InputEvent event, System.String action, System.Boolean exactMatch = false)
+public static System.Boolean EventIsAction(Electron2D.InputEvent event, System.String action, System.Boolean exactMatch = false)
 ```
 
 #### Summary
@@ -344,7 +343,7 @@ true when the event matches the action.
 Kind: `method`
 
 ```csharp
-public System.String GetActionDescription(System.String action)
+public static System.String GetActionDescription(System.String action)
 ```
 
 #### Summary
@@ -376,7 +375,7 @@ The localized no-input message, or concrete binding descriptions joined by a loc
 Kind: `method`
 
 ```csharp
-public System.Collections.Generic.IReadOnlyList<System.String> GetActions()
+public static System.Collections.Generic.IReadOnlyList<System.String> GetActions()
 ```
 
 #### Summary
@@ -393,7 +392,7 @@ An immutable snapshot.
 Kind: `method`
 
 ```csharp
-public System.Boolean HasAction(System.String action)
+public static System.Boolean HasAction(System.String action)
 ```
 
 #### Summary
@@ -419,7 +418,7 @@ true when registered.
 Kind: `method`
 
 ```csharp
-public System.Void LoadFromProjectSettings()
+public static System.Void LoadFromProjectSettings()
 ```
 
 #### Summary
@@ -451,20 +450,3 @@ The process-wide action map cannot be disposed.
 #### Exceptions
 
 - `T:System.InvalidOperationException`: Always thrown because the singleton has process lifetime.
-
-<a id="member-677e816edb58"></a>
-### `Instance`
-
-Kind: `property`
-
-```csharp
-public static Electron2D.InputMap Instance { get;  }
-```
-
-#### Summary
-
-Gets the process-wide action map.
-
-#### Value
-
-The same non-disposable instance for the lifetime of the process.

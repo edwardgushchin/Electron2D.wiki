@@ -34,7 +34,7 @@ Deep modes equal their ordinary counterparts for dependency-free image and font 
 | [`public const Electron2D.ResourceLoader.CacheMode Ignore = 0`](#member-996284d1fdfc) | enumValue | Load an independent resource without registering it. |
 | [`public const Electron2D.ResourceLoader.CacheMode IgnoreDeep = 3`](#member-01b1d7534128) | enumValue | Ignore recursively; equivalent to Ignore for dependency-free images and fonts. |
 | [`public const Electron2D.ResourceLoader.CacheMode Replace = 2`](#member-ccc5417d17d1) | enumValue | Reload into a live cached resource, or load and register a new one. |
-| [`public const Electron2D.ResourceLoader.CacheMode ReplaceDeep = 4`](#member-41dc2a7acfbc) | enumValue | Replace recursively; equivalent to Replace for dependency-free images and fonts. |
+| [`public const Electron2D.ResourceLoader.CacheMode ReplaceDeep = 4`](#member-41dc2a7acfbc) | enumValue | Refreshes root and external dependencies recursively, preserving compatible cached identities. |
 | [`public const Electron2D.ResourceLoader.CacheMode Reuse = 1`](#member-09863aef36e3) | enumValue | Reuse a live cached resource, or load and register a new one. |
 
 ## Member Details
@@ -89,7 +89,7 @@ public const Electron2D.ResourceLoader.CacheMode ReplaceDeep = 4
 
 #### Summary
 
-Replace recursively; equivalent to Replace for dependency-free images and fonts.
+Refreshes root and external dependencies recursively, preserving compatible cached identities.
 
 <a id="member-09863aef36e3"></a>
 ### `Reuse`

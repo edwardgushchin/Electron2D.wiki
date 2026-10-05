@@ -23,7 +23,7 @@ public abstract class Electron2D.AudioStreamPlayback
 
 ### Remarks
 
-MixAudio allocates a caller-owned result. Engine mixing reuses prepared spans through OnMix. A playback borrowed from a player remains player-owned and is not an independent control handle.
+MixAudio allocates a caller-owned result. Engine mixing reuses prepared spans through OnMix. A playback borrowed from a player remains player-owned and is not an independent control handle. With an owned sample association, native output replaces managed OnMix and MixAudio returns no frames.
 
 **Inherits:** [ElectronObject](ElectronObject)
 
@@ -34,8 +34,10 @@ MixAudio allocates a caller-owned result. Engine mixing reuses prepared spans th
 | Member | Kind | Summary |
 | --- | --- | --- |
 | [`protected AudioStreamPlayback()`](#member-7c406f520f57) | constructor | Initializes the independent playback extension state. |
+| [`protected override System.Void Dispose(System.Boolean disposing)`](#member-888044ebc2dc) | method |  |
 | [`public System.Int32 GetLoopCount()`](#member-1d5405977555) | method | Gets the concrete loop counter. |
 | [`public System.Double GetPlaybackPosition()`](#member-5431ba82e5b5) | method | Gets the current stream position in seconds. |
+| [`public Electron2D.AudioSamplePlayback GetSamplePlayback()`](#member-0e697cc5b3a1) | method | Gets the borrowed native sample request associated with this playback. |
 | [`public System.Boolean IsPlaying()`](#member-7f8719bbe119) | method | Gets whether playback is currently active. |
 | [`public Electron2D.Vector2[] MixAudio(System.Single rateScale, System.Int32 frames)`](#member-67398736e1dc) | method | Mixes up to the requested number of stereo frames. |
 | [`protected virtual System.Int32 OnGetLoopCount()`](#member-26bb32af4bb2) | method | Supplies the loop counter. |
@@ -46,8 +48,10 @@ MixAudio allocates a caller-owned result. Engine mixing reuses prepared spans th
 | [`protected abstract System.Void OnStart(System.Double fromPosition)`](#member-23e6fb0d4236) | method | Starts the concrete playback. |
 | [`protected abstract System.Void OnStop()`](#member-8376bb9cd887) | method | Stops the concrete playback. |
 | [`public System.Void Seek(System.Double time = 0)`](#member-30556be7821c) | method | Seeks the concrete playback. |
+| [`public System.Void SetSamplePlayback(Electron2D.AudioSamplePlayback playbackSample)`](#member-ee02478ada22) | method | Transfers ownership of an inactive sample request, or clears this association. |
 | [`public System.Void Start(System.Double fromPosition = 0)`](#member-b157e118f254) | method | Starts playback from a position in seconds. |
 | [`public System.Void Stop()`](#member-e5aa46dcd6d6) | method | Stops playback. |
+| [`protected override System.Void ValidateDisposal()`](#member-dad90d73d53b) | method |  |
 | [`public System.Nullable<System.Boolean> LoopingOverride { get; set; }`](#member-91bad0c668b9) | property | Gets or sets the typed looping override for supporting compressed or composite playbacks. |
 | [`public static Electron2D.PropertyDescriptor<Electron2D.AudioStreamPlayback, System.Nullable<System.Boolean>> LoopingParameter { get;  }`](#member-dee131d45a98) | property | Gets the typed nullable looping parameter descriptor. |
 
@@ -65,6 +69,15 @@ protected AudioStreamPlayback()
 #### Summary
 
 Initializes the independent playback extension state.
+
+<a id="member-888044ebc2dc"></a>
+### `Dispose(System.Boolean)`
+
+Kind: `method`
+
+```csharp
+protected override System.Void Dispose(System.Boolean disposing)
+```
 
 <a id="member-1d5405977555"></a>
 ### `GetLoopCount()`
@@ -99,6 +112,23 @@ Gets the current stream position in seconds.
 #### Returns
 
 The concrete playback cursor, which can include resampling prefetch.
+
+<a id="member-0e697cc5b3a1"></a>
+### `GetSamplePlayback()`
+
+Kind: `method`
+
+```csharp
+public Electron2D.AudioSamplePlayback GetSamplePlayback()
+```
+
+#### Summary
+
+Gets the borrowed native sample request associated with this playback.
+
+#### Returns
+
+Null for ordinary stream playback.
 
 <a id="member-7f8719bbe119"></a>
 ### `IsPlaying()`
@@ -208,6 +238,10 @@ protected abstract System.Int32 OnMix(System.Span<Electron2D.Vector2> buffer, Sy
 
 Fills the prepared stereo frame span and reports frames before the first silence.
 
+#### Remarks
+
+Player-owned mixing runs on the native output thread or, for final pause/stop preparation, the scene owner, serialized by the native context gate. Mixing callbacks cannot reenter audio graph configuration or owner player mutation/disposal. Caller-driven mixing retains caller coordination.
+
 #### Returns
 
 Mixed frame count, between zero and buffer.Length.
@@ -286,6 +320,31 @@ Seeks the concrete playback.
 - `T:System.ArgumentOutOfRangeException`: The time is not finite.
 - `T:System.ObjectDisposedException`: The playback or its stream is disposed.
 
+<a id="member-ee02478ada22"></a>
+### `SetSamplePlayback(Electron2D.AudioSamplePlayback)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetSamplePlayback(Electron2D.AudioSamplePlayback playbackSample)
+```
+
+#### Summary
+
+Transfers ownership of an inactive sample request, or clears this association.
+
+#### Remarks
+
+An associated request becomes borrowed. Replacing attached scene sample state rejects; standalone replacement stops/releases its native voice before disposing the old request. Requires the audio owner.
+
+#### Parameters
+
+- `playbackSample`: Fresh caller-owned request or null.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The request belongs to another playback or a scene voice is attached.
+
 <a id="member-b157e118f254"></a>
 ### `Start(System.Double)`
 
@@ -324,6 +383,15 @@ Stops playback.
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The playback is disposed.
+
+<a id="member-dad90d73d53b"></a>
+### `ValidateDisposal()`
+
+Kind: `method`
+
+```csharp
+protected override System.Void ValidateDisposal()
+```
 
 <a id="member-91bad0c668b9"></a>
 ### `LoopingOverride`

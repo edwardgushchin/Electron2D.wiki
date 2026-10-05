@@ -23,7 +23,7 @@ public sealed class Electron2D.SceneState
 
 ### Remarks
 
-Instances are created by Electron2D.PackedScene.GetState. A live state object tracks every content and path transition of its source resource, while retaining its final snapshot if that resource is later disposed.
+Instances are created by Electron2D.PackedScene.GetState. A live state object tracks every content and path transition of its source resource, while retaining its final snapshot if that resource is later disposed. A returned file-backed view retains its resource graph and must be disposed when finished.
 
 **Inherits:** [ElectronObject](ElectronObject)
 
@@ -33,6 +33,7 @@ Instances are created by Electron2D.PackedScene.GetState. A live state object tr
 
 | Member | Kind | Summary |
 | --- | --- | --- |
+| [`protected override System.Void Dispose(System.Boolean disposing)`](#member-27b7368bc5a8) | method |  |
 | [`public Electron2D.SceneState GetBaseSceneState()`](#member-67bd679ddb85) | method | Gets the inherited base scene state. |
 | [`public System.Int32 GetConnectionCount()`](#member-3a885d82d6ff) | method | Gets the number of persistent connections stored in this state. |
 | [`public System.Int32 GetNodeCount()`](#member-32de15d095f0) | method | Gets the number of stored nodes. |
@@ -45,12 +46,21 @@ Instances are created by Electron2D.PackedScene.GetState. A live state object tr
 | [`public System.String GetNodePath(System.Int32 nodeIndex, System.Boolean forParent = false)`](#member-e67c75d055f9) | method | Gets a stored node path or its parent's path. |
 | [`public System.Int32 GetNodePropertyCount(System.Int32 nodeIndex)`](#member-6628554ed0a0) | method | Gets the number of stored properties for a node. |
 | [`public System.String GetNodePropertyName(System.Int32 nodeIndex, System.Int32 propertyIndex)`](#member-6d3358f24795) | method | Gets the name of a stored node property. |
-| [`public TValue GetNodePropertyValue<TValue>(System.Int32 nodeIndex, System.Int32 propertyIndex)`](#member-ab02df644466) | method |  |
+| [`public TValue GetNodePropertyValue<TValue>(System.Int32 nodeIndex, System.Int32 propertyIndex)`](#member-ab02df644466) | method | Gets a stored node property through a requested compatible type. |
 | [`public System.String GetNodeType(System.Int32 nodeIndex)`](#member-9046f8322179) | method | Gets a stored node's runtime type name. |
 | [`public System.String GetPath()`](#member-4b3716966ef5) | method | Gets the resource path associated with this state. |
 | [`public System.Boolean IsNodeInstancePlaceholder(System.Int32 nodeIndex)`](#member-0e574db23af6) | method | Gets whether a stored node is an instance placeholder. |
 
 ## Member Details
+
+<a id="member-27b7368bc5a8"></a>
+### `Dispose(System.Boolean)`
+
+Kind: `method`
+
+```csharp
+protected override System.Void Dispose(System.Boolean disposing)
+```
 
 <a id="member-67bd679ddb85"></a>
 ### `GetBaseSceneState()`
@@ -359,6 +369,25 @@ Kind: `method`
 ```csharp
 public TValue GetNodePropertyValue<TValue>(System.Int32 nodeIndex, System.Int32 propertyIndex)
 ```
+
+#### Summary
+
+Gets a stored node property through a requested compatible type.
+
+#### Returns
+
+The captured property value; stored arrays are copied on each read. For a stored node reference, request string to obtain its relative path, or an empty string for null. No original or instantiated node is returned.
+
+#### Parameters
+
+- `nodeIndex`: The zero-based node index.
+- `propertyIndex`: The zero-based property index.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: Either index is outside the state.
+- `T:System.InvalidCastException`: The captured value is not compatible with TValue.
+- `T:System.ObjectDisposedException`: This state has been disposed.
 
 <a id="member-9046f8322179"></a>
 ### `GetNodeType(System.Int32)`

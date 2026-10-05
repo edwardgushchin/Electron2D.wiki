@@ -23,7 +23,7 @@ public sealed class Electron2D.ThemeDB
 
 ### Remarks
 
-The singleton and its built-in resources are borrowed. Project theme-file loading and skins for unimplemented controls remain separate integrations. Resource changes notify attached theme owners through their scene queues. Universal fallback assignments are synchronous and suppress equal values. Initial service construction decodes the built-in slider, button and scroll-hint icons through the SVG image codec at scale one.
+Public static operations delegate to the retained service object; state, identity and ownership remain object-scoped. The singleton and its built-in resources are borrowed. Project theme-file loading and skins for unimplemented controls remain separate integrations. Resource changes notify attached theme owners through their scene queues. Universal fallback assignments are synchronous and suppress equal values. Initial service construction decodes the built-in slider, button, text-field and scroll-hint icons through the SVG image codec at scale one.
 
 **Inherits:** [ElectronObject](ElectronObject)
 
@@ -33,15 +33,14 @@ The singleton and its built-in resources are borrowed. Project theme-file loadin
 
 | Member | Kind | Summary |
 | --- | --- | --- |
-| [`public event System.Action FallbackChanged`](#member-cc7e4fcd692d) | event | Occurs after a universal fallback assignment changes its value. |
+| [`public static event System.Action FallbackChanged`](#member-cc7e4fcd692d) | event | Occurs after a universal fallback assignment changes its value. |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-9e9ecdd97399) | method |  |
-| [`public Electron2D.Theme GetDefaultTheme()`](#member-0d879c81807c) | method | Gets the built-in theme resource for the currently implemented control families. |
-| [`public System.Single FallbackBaseScale { get; set; }`](#member-21346ac2323a) | property | Gets or sets the final base-scale fallback when no theme defines a positive default. |
-| [`public Electron2D.Font FallbackFont { get; set; }`](#member-cf81af681a7c) | property | Gets or sets the borrowed font used when no theme provides a font. |
-| [`public System.Int32 FallbackFontSize { get; set; }`](#member-36acd2c7030a) | property | Gets or sets the final integer font-size fallback for typed size lookups. |
-| [`public Electron2D.Texture FallbackIcon { get; set; }`](#member-6758fd02c139) | property | Gets or sets the borrowed fallback icon used for missing or null icon entries. |
-| [`public Electron2D.StyleBox FallbackStyleBox { get; set; }`](#member-15bbd299c0f5) | property | Gets or sets the borrowed fallback style used for missing or null style entries. |
-| [`public static Electron2D.ThemeDB Instance { get;  }`](#member-199a5ffd3379) | property | Gets the process-wide theme service. |
+| [`public static Electron2D.Theme GetDefaultTheme()`](#member-0d879c81807c) | method | Gets the built-in theme resource for the currently implemented control families. |
+| [`public static System.Single FallbackBaseScale { get; set; }`](#member-21346ac2323a) | property | Gets or sets the final base-scale fallback when no theme defines a positive default. |
+| [`public static Electron2D.Font FallbackFont { get; set; }`](#member-cf81af681a7c) | property | Gets or sets the borrowed font used when no theme provides a font. |
+| [`public static System.Int32 FallbackFontSize { get; set; }`](#member-36acd2c7030a) | property | Gets or sets the final integer font-size fallback for typed size lookups. |
+| [`public static Electron2D.Texture FallbackIcon { get; set; }`](#member-6758fd02c139) | property | Gets or sets the borrowed fallback icon used for missing or null icon entries. |
+| [`public static Electron2D.StyleBox FallbackStyleBox { get; set; }`](#member-15bbd299c0f5) | property | Gets or sets the borrowed fallback style used for missing or null style entries. |
 
 ## Member Details
 
@@ -51,7 +50,7 @@ The singleton and its built-in resources are borrowed. Project theme-file loadin
 Kind: `event`
 
 ```csharp
-public event System.Action FallbackChanged
+public static event System.Action FallbackChanged
 ```
 
 #### Summary
@@ -73,7 +72,7 @@ protected override System.Void Dispose(System.Boolean disposing)
 Kind: `method`
 
 ```csharp
-public Electron2D.Theme GetDefaultTheme()
+public static Electron2D.Theme GetDefaultTheme()
 ```
 
 #### Summary
@@ -94,7 +93,7 @@ The borrowed mutable theme, with the embedded font, Label/panel/tooltip styles, 
 Kind: `property`
 
 ```csharp
-public System.Single FallbackBaseScale { get; set; }
+public static System.Single FallbackBaseScale { get; set; }
 ```
 
 #### Summary
@@ -116,7 +115,7 @@ One initially; finite signed values are preserved.
 Kind: `property`
 
 ```csharp
-public Electron2D.Font FallbackFont { get; set; }
+public static Electron2D.Font FallbackFont { get; set; }
 ```
 
 #### Summary
@@ -141,7 +140,7 @@ The embedded Open Sans SemiBold resource initially. Null is an explicit empty fa
 Kind: `property`
 
 ```csharp
-public System.Int32 FallbackFontSize { get; set; }
+public static System.Int32 FallbackFontSize { get; set; }
 ```
 
 #### Summary
@@ -162,7 +161,7 @@ Sixteen initially; signed values are preserved.
 Kind: `property`
 
 ```csharp
-public Electron2D.Texture FallbackIcon { get; set; }
+public static Electron2D.Texture FallbackIcon { get; set; }
 ```
 
 #### Summary
@@ -183,7 +182,7 @@ A lazily decoded sixteen-pixel error icon initially; null is an explicit empty f
 Kind: `property`
 
 ```csharp
-public Electron2D.StyleBox FallbackStyleBox { get; set; }
+public static Electron2D.StyleBox FallbackStyleBox { get; set; }
 ```
 
 #### Summary
@@ -197,20 +196,3 @@ A hollow two-unit border with four-unit content margins initially. Null is allow
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The service or assigned style is disposed.
-
-<a id="member-199a5ffd3379"></a>
-### `Instance`
-
-Kind: `property`
-
-```csharp
-public static Electron2D.ThemeDB Instance { get;  }
-```
-
-#### Summary
-
-Gets the process-wide theme service.
-
-#### Value
-
-The shared service; consumers do not own it.

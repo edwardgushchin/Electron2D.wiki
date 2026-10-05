@@ -34,9 +34,11 @@ Data replacement validates/decodes before committing. Prepared PCM snapshots are
 | Member | Kind | Summary |
 | --- | --- | --- |
 | [`public AudioStreamMP3()`](#member-196e9d7d6b1a) | constructor | Creates empty data, disabled looping, zero tempo/beat count and four beats per bar. |
+| [`public override System.Boolean CanBeSampled()`](#member-87d006a70e71) | method |  |
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-d212c219a82d) | method |  |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-5f4723df3aac) | method |  |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-0c5d6aabc309) | method |  |
+| [`public override Electron2D.AudioSample GenerateSample()`](#member-4f5a0a6bdb45) | method |  |
 | [`public static Electron2D.AudioStreamMP3 LoadFromBuffer(System.ReadOnlySpan<System.Byte> streamData)`](#member-13cb5b85746f) | method | Loads validated MPEG audio from borrowed encoded bytes. |
 | [`public static Electron2D.AudioStreamMP3 LoadFromFile(System.String path)`](#member-e7855d2df803) | method | Loads validated MPEG audio through engine file access. |
 | [`protected override System.Double OnGetBPM()`](#member-95aeeb766a03) | method |  |
@@ -69,6 +71,15 @@ public AudioStreamMP3()
 
 Creates empty data, disabled looping, zero tempo/beat count and four beats per bar.
 
+<a id="member-87d006a70e71"></a>
+### `CanBeSampled()`
+
+Kind: `method`
+
+```csharp
+public override System.Boolean CanBeSampled()
+```
+
 <a id="member-d212c219a82d"></a>
 ### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
@@ -94,6 +105,15 @@ Kind: `method`
 
 ```csharp
 protected override System.Void Dispose(System.Boolean disposing)
+```
+
+<a id="member-4f5a0a6bdb45"></a>
+### `GenerateSample()`
+
+Kind: `method`
+
+```csharp
+public override Electron2D.AudioSample GenerateSample()
 ```
 
 <a id="member-13cb5b85746f"></a>

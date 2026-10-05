@@ -36,6 +36,7 @@ A direct Electron2D.CollisionShape borrows this resource. Center segments within
 | [`public CapsuleShape()`](#member-3be2d84cbce2) | constructor | Creates a capsule with ten-unit radius and thirty-unit full height. |
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-a6210b9e2fb4) | method |  |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-47a5cbdf65bb) | method |  |
+| [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-9ee74dceed70) | method |  |
 | [`public override Electron2D.Rect2 GetRect()`](#member-0ba0a3bb124c) | method |  |
 | [`public System.Single Height { get; set; }`](#member-f21c32171473) | property | Gets or sets the nonnegative finite full height, including both end caps. |
 | [`public System.Single MidHeight { get; set; }`](#member-e7a54c3865ee) | property | Gets or sets the center segment height between the two end-cap centers. |
@@ -72,6 +73,15 @@ Kind: `method`
 
 ```csharp
 protected override Electron2D.Resource CreateDuplicateInstance()
+```
+
+<a id="member-9ee74dceed70"></a>
+### `GetPropertyDescriptors()`
+
+Kind: `method`
+
+```csharp
+protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()
 ```
 
 <a id="member-0ba0a3bb124c"></a>

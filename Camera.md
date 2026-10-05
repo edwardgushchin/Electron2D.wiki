@@ -71,7 +71,7 @@ One camera is current per viewport. The first enabled camera becomes current on 
 | [`public Electron2D.Vector2 Offset { get; set; }`](#member-f341e272e1c5) | property | Gets or sets the additional canvas offset. |
 | [`public System.Boolean PositionSmoothingEnabled { get; set; }`](#member-682f8ab34df9) | property | Gets or sets whether position updates interpolate toward the target. |
 | [`public System.Single PositionSmoothingSpeed { get; set; }`](#member-7eee0270ee74) | property | Gets or sets the position smoothing coefficient. |
-| [`public Electron2D.Camera.CameraProcessCallback ProcessCallback { get; set; }`](#member-3890a4a236b1) | property | Gets or sets the internal frame lane for tracking. |
+| [`public Electron2D.ProcessPhase ProcessCallback { get; set; }`](#member-3890a4a236b1) | property | Gets or sets the internal frame lane for tracking. |
 | [`public System.Boolean RotationSmoothingEnabled { get; set; }`](#member-23eb1a3313f0) | property | Gets or sets whether view rotation interpolates toward the node angle. |
 | [`public System.Single RotationSmoothingSpeed { get; set; }`](#member-438d436bff85) | property | Gets or sets the rotation smoothing coefficient. |
 | [`public Electron2D.Vector2 Zoom { get; set; }`](#member-49ba77136aa3) | property | Gets or sets the canvas magnification. |
@@ -963,7 +963,7 @@ Nonnegative position smoothing coefficient. Negative finite assignments clamp to
 Kind: `property`
 
 ```csharp
-public Electron2D.Camera.CameraProcessCallback ProcessCallback { get; set; }
+public Electron2D.ProcessPhase ProcessCallback { get; set; }
 ```
 
 #### Summary
@@ -976,7 +976,7 @@ Selects the internal process lane, independently of the public processing flags.
 
 #### Value
 
-CameraProcessCallback.Idle initially.
+ProcessPhase.Idle initially.
 
 #### Exceptions
 

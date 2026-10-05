@@ -18,12 +18,14 @@ Loads supported resource files through the engine's typed resource path cache.
 ## Syntax
 
 ```csharp
-public static class Electron2D.ResourceLoader
+public sealed class Electron2D.ResourceLoader
 ```
 
 ### Remarks
 
-Supported resources are image textures, dynamic font files and WAV/MP3/Ogg audio. The returned resource belongs to the caller and is cached weakly while it remains live. Synchronous load operations serialize cache decisions; this service does not own caller resources or their renderer payloads.
+Supported resources include registered typed archives/format extensions, image textures, dynamic fonts, WAV/MP3/Ogg audio and certificate/private-key files. Static operations use a permanent retained service. The returned resource belongs to the caller and is cached weakly while it remains live. Synchronous load operations serialize cache decisions. File roots own newly decoded dependency graphs; the weak cache owns no resources.
+
+**Inherits:** [ElectronObject](ElectronObject)
 
 [Detailed engine reference](https://github.com/edwardgushchin/Electron2D/blob/main/docs/classes/ResourceLoader.md)
 
@@ -31,13 +33,38 @@ Supported resources are image textures, dynamic font files and WAV/MP3/Ogg audio
 
 | Member | Kind | Summary |
 | --- | --- | --- |
-| [`public static System.Boolean Exists<TResource>(System.String path)`](#member-2250e1b0dad0) | method |  |
-| [`public static TResource GetCachedRef<TResource>(System.String path)`](#member-884bec15ba40) | method |  |
-| [`public static System.String[] GetRecognizedExtensionsForType<TResource>()`](#member-bb8993f82127) | method |  |
+| [`public static System.Void AddResourceFormatLoader(Electron2D.ResourceFormatLoader formatLoader, System.Boolean atFront = false)`](#member-cc670a01db39) | method | Registers a borrowed typed file loader without duplicating identity. |
+| [`public static System.Boolean Exists<TResource>(System.String path)`](#member-2250e1b0dad0) | method | Reports whether a supported resource file exists or is already cached. |
+| [`public static TResource GetCachedRef<TResource>(System.String path)`](#member-884bec15ba40) | method | Gets a live cached resource of the requested type, or null when absent. |
+| [`public static System.Type[] GetClassesUsed(System.String path)`](#member-b317089970c5) | method | Returns compiled types used by a recognized resource file. |
+| [`public static System.String[] GetDependencies(System.String path, System.Boolean addTypes = false)`](#member-a75cda62f9d1) | method | Returns external dependency tokens from a recognized format. |
+| [`public static System.String[] GetRecognizedExtensionsForType<TResource>()`](#member-bb8993f82127) | method | Gets caller-owned lowercase filename extensions supported for a resource type. |
+| [`public static System.Int64 GetResourceUID(System.String path)`](#member-5bb87d60e949) | method | Reports the UID stored by a recognized file format. |
 | [`public static System.Boolean HasCached(System.String path)`](#member-cbe43c14b72e) | method | Reports whether any live registered resource occupies an exact cache path. |
-| [`public static TResource Load<TResource>(System.String path, Electron2D.ResourceLoader.CacheMode cacheMode = Reuse)`](#member-b8dbcdb9271d) | method |  |
+| [`public static TResource Load<TResource>(System.String path, Electron2D.ResourceLoader.CacheMode cacheMode = Reuse)`](#member-b8dbcdb9271d) | method | Loads a supported typed resource from an operating-system, res:// or user:// path. |
+| [`public static System.Void RemoveResourceFormatLoader(Electron2D.ResourceFormatLoader formatLoader)`](#member-bfd4bf710af5) | method | Removes loader registration without disposing its object. |
+| [`public static System.Void RenameDependencies(System.String path, System.Collections.Generic.IReadOnlyDictionary<System.String, System.String> renames)`](#member-6531d0f124e7) | method | Rewrites recognized external dependency paths without instantiating resource objects. |
+| [`protected override System.Void ValidateDisposal()`](#member-119f8d90a0d8) | method |  |
 
 ## Member Details
+
+<a id="member-cc670a01db39"></a>
+### `AddResourceFormatLoader(Electron2D.ResourceFormatLoader, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void AddResourceFormatLoader(Electron2D.ResourceFormatLoader formatLoader, System.Boolean atFront = false)
+```
+
+#### Summary
+
+Registers a borrowed typed file loader without duplicating identity.
+
+#### Parameters
+
+- `formatLoader`: Live format extension.
+- `atFront`: Whether it precedes existing extensions.
 
 <a id="member-2250e1b0dad0"></a>
 ### `Exists(System.String)`
@@ -48,6 +75,26 @@ Kind: `method`
 public static System.Boolean Exists<TResource>(System.String path)
 ```
 
+#### Summary
+
+Reports whether a supported resource file exists or is already cached.
+
+#### Remarks
+
+The cache is checked first, so a cached resource may outlive removal of its source file.
+
+#### Returns
+
+True when a live cached instance has this type, or a recognized resource file exists for it.
+
+#### Parameters
+
+- `path`: Exact cache path or file path.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The path is null or empty.
+
 <a id="member-884bec15ba40"></a>
 ### `GetCachedRef(System.String)`
 
@@ -57,6 +104,69 @@ Kind: `method`
 public static TResource GetCachedRef<TResource>(System.String path)
 ```
 
+#### Summary
+
+Gets a live cached resource of the requested type, or null when absent.
+
+#### Remarks
+
+Retrieval does not extend ownership; the resource's owner controls disposal.
+
+#### Returns
+
+A borrowed live instance, or null when the path is absent or holds another type.
+
+#### Parameters
+
+- `path`: Ordinal, case-sensitive cache path.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The path is null or empty.
+
+<a id="member-b317089970c5"></a>
+### `GetClassesUsed(System.String)`
+
+Kind: `method`
+
+```csharp
+public static System.Type[] GetClassesUsed(System.String path)
+```
+
+#### Summary
+
+Returns compiled types used by a recognized resource file.
+
+#### Returns
+
+Copied type census; empty when unrecognized.
+
+#### Parameters
+
+- `path`: Source file.
+
+<a id="member-a75cda62f9d1"></a>
+### `GetDependencies(System.String, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.String[] GetDependencies(System.String path, System.Boolean addTypes = false)
+```
+
+#### Summary
+
+Returns external dependency tokens from a recognized format.
+
+#### Returns
+
+Copied ordered dependencies.
+
+#### Parameters
+
+- `path`: Source file.
+- `addTypes`: Whether to append stable type IDs.
+
 <a id="member-bb8993f82127"></a>
 ### `GetRecognizedExtensionsForType()`
 
@@ -65,6 +175,35 @@ Kind: `method`
 ```csharp
 public static System.String[] GetRecognizedExtensionsForType<TResource>()
 ```
+
+#### Summary
+
+Gets caller-owned lowercase filename extensions supported for a resource type.
+
+#### Returns
+
+The supported extensions without dots, or an empty array for unsupported types.
+
+<a id="member-5bb87d60e949"></a>
+### `GetResourceUID(System.String)`
+
+Kind: `method`
+
+```csharp
+public static System.Int64 GetResourceUID(System.String path)
+```
+
+#### Summary
+
+Reports the UID stored by a recognized file format.
+
+#### Returns
+
+UID or InvalidID.
+
+#### Parameters
+
+- `path`: Source file.
 
 <a id="member-cbe43c14b72e"></a>
 ### `HasCached(System.String)`
@@ -98,4 +237,71 @@ Kind: `method`
 
 ```csharp
 public static TResource Load<TResource>(System.String path, Electron2D.ResourceLoader.CacheMode cacheMode = Reuse)
+```
+
+#### Summary
+
+Loads a supported typed resource from an operating-system, res:// or user:// path.
+
+#### Returns
+
+A caller-owned live resource. Reuse and Replace can return the same cached instance.
+
+#### Parameters
+
+- `path`: File path; the exact path string is the cache key.
+- `cacheMode`: Whether to reuse, ignore or refresh an existing live instance.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The path or cache mode is invalid.
+- `T:System.NotSupportedException`: The resource type or file extension is unsupported.
+- `T:System.InvalidOperationException`: Reuse finds a different resource type at the path.
+- `T:System.IO.IOException`: The file cannot be read.
+- `T:System.FormatException`: Encoded audio is malformed or outside its verified channel profile.
+- `T:System.IO.InvalidDataException`: The encoded resource is malformed or exceeds supported limits.
+- `T:System.Security.Cryptography.CryptographicException`: Certificate/key input is malformed or does not match the requested key role.
+
+<a id="member-bfd4bf710af5"></a>
+### `RemoveResourceFormatLoader(Electron2D.ResourceFormatLoader)`
+
+Kind: `method`
+
+```csharp
+public static System.Void RemoveResourceFormatLoader(Electron2D.ResourceFormatLoader formatLoader)
+```
+
+#### Summary
+
+Removes loader registration without disposing its object.
+
+#### Parameters
+
+- `formatLoader`: Extension identity.
+
+<a id="member-6531d0f124e7"></a>
+### `RenameDependencies(System.String, System.Collections.Generic.IReadOnlyDictionary<System.String, System.String>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void RenameDependencies(System.String path, System.Collections.Generic.IReadOnlyDictionary<System.String, System.String> renames)
+```
+
+#### Summary
+
+Rewrites recognized external dependency paths without instantiating resource objects.
+
+#### Parameters
+
+- `path`: Source archive or plugin file.
+- `renames`: Old-to-new path map.
+
+<a id="member-119f8d90a0d8"></a>
+### `ValidateDisposal()`
+
+Kind: `method`
+
+```csharp
+protected override System.Void ValidateDisposal()
 ```

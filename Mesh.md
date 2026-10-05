@@ -35,9 +35,11 @@ Surfaces use typed copied arrays. Materials and textures are borrowed. Implement
 | --- | --- | --- |
 | [`protected Mesh()`](#member-ddb0f8fbe487) | constructor | Initializes the reusable mesh resource contract. |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-8ee9945bd45e) | method |  |
+| [`public Electron2D.Rect2 GetAABB()`](#member-4c169510682c) | method | Returns the axis-aligned visibility bounds of this two-dimensional mesh. |
 | [`public Electron2D.Vector2[] GetFaces()`](#member-d1218502c564) | method | Gets copied local vertices for every triangle face. |
 | [`public override Electron2D.RID GetRID()`](#member-4f78dc348f66) | method | Returns the stable borrowed identity of this mesh. |
 | [`public System.Int32 GetSurfaceCount()`](#member-40d6103fdc10) | method | Gets the number of currently authored surfaces. |
+| [`protected virtual Electron2D.Rect2 OnGetAABB()`](#member-4471ce26133b) | method | Supplies the local two-dimensional visibility rectangle. |
 | [`protected abstract System.Int32 OnGetSurfaceCount()`](#member-e81ef945ae16) | method | Supplies the authored surface count. |
 | [`protected abstract System.Int32 OnSurfaceGetArrayIndexLen(System.Int32 surfaceIndex)`](#member-7f7de72a8cc1) | method | Supplies the explicit index count. |
 | [`protected abstract System.Int32 OnSurfaceGetArrayLen(System.Int32 surfaceIndex)`](#member-01558c2ca5b9) | method | Supplies a surface's vertex count. |
@@ -77,6 +79,31 @@ Kind: `method`
 ```csharp
 protected override System.Void Dispose(System.Boolean disposing)
 ```
+
+<a id="member-4c169510682c"></a>
+### `GetAABB()`
+
+Kind: `method`
+
+```csharp
+public Electron2D.Rect2 GetAABB()
+```
+
+#### Summary
+
+Returns the axis-aligned visibility bounds of this two-dimensional mesh.
+
+#### Remarks
+
+Default bounds include stored vertices from every topology, including unreferenced vertices. Prepared custom surface snapshots are reused; live ArrayMesh positions are read without copied queries.
+
+#### Returns
+
+A finite local rectangle, empty without vertices.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A custom bounds callback supplies an invalid rectangle.
 
 <a id="member-d1218502c564"></a>
 ### `GetFaces()`
@@ -145,6 +172,23 @@ The nonnegative surface count.
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The mesh is disposed.
+
+<a id="member-4471ce26133b"></a>
+### `OnGetAABB()`
+
+Kind: `method`
+
+```csharp
+protected virtual Electron2D.Rect2 OnGetAABB()
+```
+
+#### Summary
+
+Supplies the local two-dimensional visibility rectangle.
+
+#### Returns
+
+Finite nonnegative local bounds; the default derives them from prepared surface positions.
 
 <a id="member-e81ef945ae16"></a>
 ### `OnGetSurfaceCount()`

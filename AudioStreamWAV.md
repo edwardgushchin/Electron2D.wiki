@@ -34,9 +34,11 @@ Data/metadata are synchronized independently of scene ownership. Changes affect 
 | Member | Kind | Summary |
 | --- | --- | --- |
 | [`public AudioStreamWAV()`](#member-ec365af07c0b) | constructor | Creates empty mono eight-bit data at 44100 Hz with no loop. |
+| [`public override System.Boolean CanBeSampled()`](#member-d40e9307c362) | method |  |
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-eff57bc2deac) | method |  |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-e439dc064eff) | method |  |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-1ae8f8e7f5ec) | method |  |
+| [`public override Electron2D.AudioSample GenerateSample()`](#member-bc491a5913e2) | method |  |
 | [`public static Electron2D.AudioStreamWAV LoadFromBuffer(System.ReadOnlySpan<System.Byte> streamData, Electron2D.AudioWAVImportOptions options = null)`](#member-046fd817a64a) | method | Loads validated PCM/IEEE-float RIFF WAVE data with typed import options. |
 | [`public static Electron2D.AudioStreamWAV LoadFromFile(System.String path, Electron2D.AudioWAVImportOptions options = null)`](#member-84591f83504a) | method | Loads PCM/IEEE-float WAVE data through the engine file-access policy. |
 | [`protected override System.Double OnGetLength()`](#member-6a4748f16f73) | method |  |
@@ -45,7 +47,7 @@ Data/metadata are synchronized independently of scene ownership. Changes affect 
 | [`protected override System.Boolean OnIsMonophonic()`](#member-5bdc1e18bde1) | method |  |
 | [`public System.Void SaveToWAV(System.String path)`](#member-ef5a9425d456) | method | Saves internal PCM as an ordinary RIFF WAVE file. |
 | [`public System.Byte[] Data { get; set; }`](#member-491cc1186c48) | property | Gets or sets copied encoded audio bytes. |
-| [`public Electron2D.AudioStreamWAV.LoopMode Loop { get; set; }`](#member-6cb0bd4ba7d5) | property | Gets or sets Loop sample metadata. |
+| [`public Electron2D.AudioLoopMode Loop { get; set; }`](#member-6cb0bd4ba7d5) | property | Gets or sets Loop sample metadata. |
 | [`public System.Int32 LoopBegin { get; set; }`](#member-18cd41a1653d) | property | Gets or sets LoopBegin sample metadata. |
 | [`public System.Int32 LoopEnd { get; set; }`](#member-e65e6f8c2aea) | property | Gets or sets LoopEnd sample metadata. |
 | [`public System.Int32 MixRate { get; set; }`](#member-2fbb9c881e1b) | property | Gets or sets MixRate sample metadata. |
@@ -67,6 +69,15 @@ public AudioStreamWAV()
 #### Summary
 
 Creates empty mono eight-bit data at 44100 Hz with no loop.
+
+<a id="member-d40e9307c362"></a>
+### `CanBeSampled()`
+
+Kind: `method`
+
+```csharp
+public override System.Boolean CanBeSampled()
+```
 
 <a id="member-eff57bc2deac"></a>
 ### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
@@ -93,6 +104,15 @@ Kind: `method`
 
 ```csharp
 protected override System.Void Dispose(System.Boolean disposing)
+```
+
+<a id="member-bc491a5913e2"></a>
+### `GenerateSample()`
+
+Kind: `method`
+
+```csharp
+public override Electron2D.AudioSample GenerateSample()
 ```
 
 <a id="member-046fd817a64a"></a>
@@ -230,7 +250,7 @@ Empty initially; setters/getters never share caller-owned array storage.
 Kind: `property`
 
 ```csharp
-public Electron2D.AudioStreamWAV.LoopMode Loop { get; set; }
+public Electron2D.AudioLoopMode Loop { get; set; }
 ```
 
 #### Summary

@@ -46,8 +46,8 @@ Signed fractional margins are preserved. Atlas mapping precedes expansion. Textu
 | [`public System.Void SetExpandMarginAll(System.Single size)`](#member-dbb55b5943dd) | method | Sets all four outward drawing expansions atomically and emits Changed once. |
 | [`public System.Void SetTextureMargin(Electron2D.Side margin, System.Single size)`](#member-347cf935d604) | method | Sets one source border width and emits Changed even for an equal assignment. |
 | [`public System.Void SetTextureMarginAll(System.Single size)`](#member-69b792f7cb13) | method | Sets all four source border widths atomically and emits Changed once. |
-| [`public Electron2D.StyleBoxTexture.AxisStretchMode AxisStretchHorizontal { get; set; }`](#member-981716c009e0) | property | Gets or sets the horizontal inner-region fill mode. |
-| [`public Electron2D.StyleBoxTexture.AxisStretchMode AxisStretchVertical { get; set; }`](#member-6075df93d07e) | property | Gets or sets the vertical inner-region fill mode. |
+| [`public Electron2D.AxisStretchMode AxisStretchHorizontal { get; set; }`](#member-981716c009e0) | property | Gets or sets the horizontal inner-region fill mode. |
+| [`public Electron2D.AxisStretchMode AxisStretchVertical { get; set; }`](#member-6075df93d07e) | property | Gets or sets the vertical inner-region fill mode. |
 | [`public System.Boolean DrawCenter { get; set; }`](#member-346a8925bac3) | property | Gets or sets whether to draw the patch's center as well as its borders. |
 | [`public System.Single ExpandMarginBottom { get; set; }`](#member-0e766652f838) | property | Gets or sets the signed bottom outward drawing expansion in pixels. |
 | [`public System.Single ExpandMarginLeft { get; set; }`](#member-1be0b0acd66d) | property | Gets or sets the signed left outward drawing expansion in pixels. |
@@ -278,7 +278,7 @@ Sets all four source border widths atomically and emits Changed once.
 Kind: `property`
 
 ```csharp
-public Electron2D.StyleBoxTexture.AxisStretchMode AxisStretchHorizontal { get; set; }
+public Electron2D.AxisStretchMode AxisStretchHorizontal { get; set; }
 ```
 
 #### Summary
@@ -300,7 +300,7 @@ Stretch initially. Every valid assignment emits Changed.
 Kind: `property`
 
 ```csharp
-public Electron2D.StyleBoxTexture.AxisStretchMode AxisStretchVertical { get; set; }
+public Electron2D.AxisStretchMode AxisStretchVertical { get; set; }
 ```
 
 #### Summary

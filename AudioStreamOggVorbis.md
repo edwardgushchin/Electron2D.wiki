@@ -34,9 +34,11 @@ Data replacement validates/decodes before committing. Prepared PCM snapshots are
 | Member | Kind | Summary |
 | --- | --- | --- |
 | [`public AudioStreamOggVorbis()`](#member-1462c79111c5) | constructor | Creates empty data, disabled looping, zero tempo/beat count and four beats per bar. |
+| [`public override System.Boolean CanBeSampled()`](#member-6187d22bf54f) | method |  |
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-a475727a2d01) | method |  |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-d7fff87f5786) | method |  |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-a0c2d03be085) | method |  |
+| [`public override Electron2D.AudioSample GenerateSample()`](#member-7d22f63a9e8f) | method |  |
 | [`public static Electron2D.AudioStreamOggVorbis LoadFromBuffer(System.ReadOnlySpan<System.Byte> streamData)`](#member-56f4692539d1) | method | Loads validated Vorbis audio from borrowed encoded bytes. |
 | [`public static Electron2D.AudioStreamOggVorbis LoadFromFile(System.String path)`](#member-969a4968746f) | method | Loads validated Vorbis audio through engine file access. |
 | [`protected override System.Double OnGetBPM()`](#member-0ef0389e7123) | method |  |
@@ -71,6 +73,15 @@ public AudioStreamOggVorbis()
 
 Creates empty data, disabled looping, zero tempo/beat count and four beats per bar.
 
+<a id="member-6187d22bf54f"></a>
+### `CanBeSampled()`
+
+Kind: `method`
+
+```csharp
+public override System.Boolean CanBeSampled()
+```
+
 <a id="member-a475727a2d01"></a>
 ### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
 
@@ -96,6 +107,15 @@ Kind: `method`
 
 ```csharp
 protected override System.Void Dispose(System.Boolean disposing)
+```
+
+<a id="member-7d22f63a9e8f"></a>
+### `GenerateSample()`
+
+Kind: `method`
+
+```csharp
+public override Electron2D.AudioSample GenerateSample()
 ```
 
 <a id="member-56f4692539d1"></a>

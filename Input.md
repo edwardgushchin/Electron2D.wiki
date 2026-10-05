@@ -23,7 +23,7 @@ public sealed class Electron2D.Input
 
 ### Remarks
 
-A platform host submits events through Electron2D.Input.ParseInputEvent(Electron2D.InputEvent). State is committed before scene delivery, so callbacks observe the new state. Queries and synthetic action changes are lock-serialized; event delivery is synchronous on the caller thread and an attached Electron2D.SceneTree requires its owner thread.
+Public static operations delegate to the retained service object; state, identity and ownership remain object-scoped. A platform host submits events through Electron2D.Input.ParseInputEvent(Electron2D.InputEvent). State is committed before scene delivery, so callbacks observe the new state. Queries and synthetic action changes are lock-serialized; event delivery is synchronous on the caller thread and an attached Electron2D.SceneTree requires its owner thread.
 
 **Inherits:** [ElectronObject](ElectronObject)
 
@@ -33,60 +33,59 @@ A platform host submits events through Electron2D.Input.ParseInputEvent(Electron
 
 | Member | Kind | Summary |
 | --- | --- | --- |
-| [`public event System.Action<System.Int32, System.Boolean> JoyConnectionChanged`](#member-fbb6412137c4) | event | Occurs after a native controller connects or disconnects and its state is committed. |
-| [`public System.Void ActionPress(System.String action, System.Single strength = 1f)`](#member-6c9e370a2795) | method | Presses a registered action without producing an input event. |
-| [`public System.Void ActionRelease(System.String action)`](#member-019c2a017926) | method | Releases the synthetic source of a registered action without producing an input event. |
-| [`public System.Void AddJoyMapping(System.String mapping, System.Boolean updateExisting = false)`](#member-a240cb305560) | method | Adds an SDL-style controller mapping for future connections. |
-| [`public System.Void FlushBufferedEvents()`](#member-5f4c06d09334) | method | Delivers any native pointer motion currently held by the display adapter. |
-| [`public System.Single GetActionRawStrength(System.String action, System.Boolean exactMatch = false)`](#member-c69543f4f4ef) | method | Gets an action's strength before deadzone remapping. |
-| [`public System.Single GetActionStrength(System.String action, System.Boolean exactMatch = false)`](#member-ec23da104c59) | method | Gets an action's deadzone-adjusted strength. |
-| [`public System.Single GetAxis(System.String negativeAction, System.String positiveAction)`](#member-ce2d09f07e22) | method | Combines a negative and positive action into one signed axis. |
-| [`public System.Int32[] GetConnectedJoypads()`](#member-8d8da27cc462) | method | Gets a sorted snapshot of connected native controller IDs. |
-| [`public Electron2D.Input.CursorShape GetCurrentCursorShape()`](#member-ff7154066422) | method | Gets the shape most recently installed on the active display. |
-| [`public System.Single GetJoyAxis(Electron2D.JoyAxis axis, System.Int32 device = 0)`](#member-0d054c7c8a1b) | method | Gets the latest controller-axis value. |
-| [`public System.String GetJoyGUID(System.Int32 device)`](#member-b9a420b852e6) | method | Gets the SDL-compatible identifier of a native controller. |
-| [`public System.Nullable<Electron2D.JoypadInfo> GetJoyInfo(System.Int32 device)`](#member-ace59023965e) | method | Gets extra typed native information for a connected controller. |
-| [`public System.String GetJoyName(System.Int32 device)`](#member-b3bc5d314b39) | method | Gets the mapped name of a native controller. |
-| [`public System.Single GetJoyVibrationDuration(System.Int32 device)`](#member-287614178c9e) | method | Gets the last requested rumble duration in seconds. |
-| [`public System.Single GetJoyVibrationRemainingDuration(System.Int32 device)`](#member-d9c9a8f56cac) | method | Estimates the remaining native rumble duration in seconds. |
-| [`public Electron2D.Vector2 GetJoyVibrationStrength(System.Int32 device)`](#member-6d9503f6ae06) | method | Gets the last requested weak and strong rumble strengths. |
+| [`public static event System.Action<System.Int32, System.Boolean> JoyConnectionChanged`](#member-fbb6412137c4) | event | Occurs after a native controller connects or disconnects and its state is committed. |
+| [`public static System.Void ActionPress(System.String action, System.Single strength = 1f)`](#member-6c9e370a2795) | method | Presses a registered action without producing an input event. |
+| [`public static System.Void ActionRelease(System.String action)`](#member-019c2a017926) | method | Releases the synthetic source of a registered action without producing an input event. |
+| [`public static System.Void AddJoyMapping(System.String mapping, System.Boolean updateExisting = false)`](#member-a240cb305560) | method | Adds an SDL-style controller mapping for future connections. |
+| [`public static System.Void FlushBufferedEvents()`](#member-5f4c06d09334) | method | Delivers any native pointer motion currently held by the display adapter. |
+| [`public static System.Single GetActionRawStrength(System.String action, System.Boolean exactMatch = false)`](#member-c69543f4f4ef) | method | Gets an action's strength before deadzone remapping. |
+| [`public static System.Single GetActionStrength(System.String action, System.Boolean exactMatch = false)`](#member-ec23da104c59) | method | Gets an action's deadzone-adjusted strength. |
+| [`public static System.Single GetAxis(System.String negativeAction, System.String positiveAction)`](#member-ce2d09f07e22) | method | Combines a negative and positive action into one signed axis. |
+| [`public static System.Int32[] GetConnectedJoypads()`](#member-8d8da27cc462) | method | Gets a sorted snapshot of connected native controller IDs. |
+| [`public static Electron2D.CursorShape GetCurrentCursorShape()`](#member-ff7154066422) | method | Gets the shape most recently installed on the active display. |
+| [`public static System.Single GetJoyAxis(Electron2D.JoyAxis axis, System.Int32 device = 0)`](#member-0d054c7c8a1b) | method | Gets the latest controller-axis value. |
+| [`public static System.String GetJoyGUID(System.Int32 device)`](#member-b9a420b852e6) | method | Gets the SDL-compatible identifier of a native controller. |
+| [`public static System.Nullable<Electron2D.JoypadInfo> GetJoyInfo(System.Int32 device)`](#member-ace59023965e) | method | Gets extra typed native information for a connected controller. |
+| [`public static System.String GetJoyName(System.Int32 device)`](#member-b3bc5d314b39) | method | Gets the mapped name of a native controller. |
+| [`public static System.Single GetJoyVibrationDuration(System.Int32 device)`](#member-287614178c9e) | method | Gets the last requested rumble duration in seconds. |
+| [`public static System.Single GetJoyVibrationRemainingDuration(System.Int32 device)`](#member-d9c9a8f56cac) | method | Estimates the remaining native rumble duration in seconds. |
+| [`public static Electron2D.Vector2 GetJoyVibrationStrength(System.Int32 device)`](#member-6d9503f6ae06) | method | Gets the last requested weak and strong rumble strengths. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-035ee2ed72e1) | method |  |
-| [`public Electron2D.Vector2 GetVector(System.String negativeX, System.String positiveX, System.String negativeY, System.String positiveY, System.Single deadzone = -1f)`](#member-9db3273c0e9d) | method | Combines four actions into a circularly deadzoned two-dimensional input vector. |
-| [`public System.Boolean HasJoyLight(System.Int32 device)`](#member-a2afb77bd29b) | method | Returns whether the connected controller has a controllable LED. |
-| [`public System.Boolean HasJoyVibration(System.Int32 device)`](#member-62cff3bc70bb) | method | Returns whether the connected controller supports vibration. |
-| [`public System.Boolean IsActionJustPressed(System.String action, System.Boolean exactMatch = false)`](#member-f5b935f16013) | method | Gets whether an action transitioned from released to pressed since the current callback lane last completed. |
-| [`public System.Boolean IsActionJustPressedByEvent(System.String action, Electron2D.InputEvent event, System.Boolean exactMatch = false)`](#member-6dec3af2af91) | method | Gets whether a specific event caused the action's current just-pressed transition. |
-| [`public System.Boolean IsActionJustReleased(System.String action, System.Boolean exactMatch = false)`](#member-7d27007ee4d0) | method | Gets whether an action transitioned from pressed to released since the current callback lane last completed. |
-| [`public System.Boolean IsActionJustReleasedByEvent(System.String action, Electron2D.InputEvent event, System.Boolean exactMatch = false)`](#member-38c995381206) | method | Gets whether a specific event caused the action's current just-released transition. |
-| [`public System.Boolean IsActionPressed(System.String action, System.Boolean exactMatch = false)`](#member-3f595d166fcf) | method | Gets whether an action is currently pressed. |
-| [`public System.Boolean IsAnythingPressed()`](#member-93362137f74d) | method | Gets whether any key, mouse button, controller button, or action is currently pressed. |
-| [`public System.Boolean IsJoyButtonPressed(Electron2D.JoyButton button, System.Int32 device = 0)`](#member-722ffcbc2b40) | method | Gets whether a controller button is currently held. |
-| [`public System.Boolean IsJoyKnown(System.Int32 device)`](#member-34318f8cc05c) | method | Returns whether the controller has a standardized gamepad mapping. |
-| [`public System.Boolean IsJoyVibrating(System.Int32 device)`](#member-195cf8ce980a) | method | Returns whether a requested controller rumble effect still has time remaining. |
-| [`public System.Boolean IsKeyLabelPressed(Electron2D.Key keycode)`](#member-1e9f44bb759d) | method | Gets whether a localized key label is currently held. |
-| [`public System.Boolean IsKeyPressed(Electron2D.Key keycode)`](#member-cf6cc504b686) | method | Gets whether a logical key is currently held. |
-| [`public System.Boolean IsMouseButtonPressed(Electron2D.MouseButton button)`](#member-2d540327a7ab) | method | Gets whether a non-wheel mouse button is currently held. |
-| [`public System.Boolean IsPhysicalKeyPressed(Electron2D.Key keycode)`](#member-77d02e21b03d) | method | Gets whether a physical key position is currently held. |
-| [`public System.Void ParseInputEvent(Electron2D.InputEvent event)`](#member-93a961b25a7c) | method | Submits one typed input event, updates state, and synchronously routes it to the active main loop. |
-| [`public System.Void ReleasePressedEvents()`](#member-ecf90d860fac) | method | Releases every tracked key, mouse button, controller button, axis, and action source. |
-| [`public System.Void RemoveJoyMapping(System.String guid)`](#member-e85902e2692e) | method | Removes a controller mapping and restores raw input for connected matching devices. |
-| [`public System.Void SetCustomMouseCursor(Electron2D.Resource image, Electron2D.Input.CursorShape shape = Arrow, Electron2D.Vector2 hotspot = default)`](#member-18a803688f47) | method | Installs or clears a copied image for one native cursor shape. |
-| [`public System.Void SetDefaultCursorShape(Electron2D.Input.CursorShape shape = Arrow)`](#member-5ab08709a3eb) | method | Sets the viewport's default native cursor shape and refreshes its current selection. |
-| [`public System.Void SetJoyLight(System.Int32 device, Electron2D.Color color)`](#member-238e747b41b6) | method | Sets a connected controller's LED when its hardware supports it. |
-| [`public System.Boolean ShouldIgnoreDevice(System.Int32 vendorID, System.Int32 productID)`](#member-4e204f3c569d) | method | Reports whether an environment-configured vendor/product pair is ignored by native controller discovery. |
-| [`public System.Void StartJoyVibration(System.Int32 device, System.Single weakMagnitude, System.Single strongMagnitude, System.Single duration = 0f)`](#member-1b100f63c30d) | method | Starts a controller rumble effect with independent weak and strong motors. |
-| [`public System.Void StopJoyVibration(System.Int32 device)`](#member-12055c05e60f) | method | Stops the controller's current rumble effect. |
+| [`public static Electron2D.Vector2 GetVector(System.String negativeX, System.String positiveX, System.String negativeY, System.String positiveY, System.Single deadzone = -1f)`](#member-9db3273c0e9d) | method | Combines four actions into a circularly deadzoned two-dimensional input vector. |
+| [`public static System.Boolean HasJoyLight(System.Int32 device)`](#member-a2afb77bd29b) | method | Returns whether the connected controller has a controllable LED. |
+| [`public static System.Boolean HasJoyVibration(System.Int32 device)`](#member-62cff3bc70bb) | method | Returns whether the connected controller supports vibration. |
+| [`public static System.Boolean IsActionJustPressed(System.String action, System.Boolean exactMatch = false)`](#member-f5b935f16013) | method | Gets whether an action transitioned from released to pressed since the current callback lane last completed. |
+| [`public static System.Boolean IsActionJustPressedByEvent(System.String action, Electron2D.InputEvent event, System.Boolean exactMatch = false)`](#member-6dec3af2af91) | method | Gets whether a specific event caused the action's current just-pressed transition. |
+| [`public static System.Boolean IsActionJustReleased(System.String action, System.Boolean exactMatch = false)`](#member-7d27007ee4d0) | method | Gets whether an action transitioned from pressed to released since the current callback lane last completed. |
+| [`public static System.Boolean IsActionJustReleasedByEvent(System.String action, Electron2D.InputEvent event, System.Boolean exactMatch = false)`](#member-38c995381206) | method | Gets whether a specific event caused the action's current just-released transition. |
+| [`public static System.Boolean IsActionPressed(System.String action, System.Boolean exactMatch = false)`](#member-3f595d166fcf) | method | Gets whether an action is currently pressed. |
+| [`public static System.Boolean IsAnythingPressed()`](#member-93362137f74d) | method | Gets whether any key, mouse button, controller button, or action is currently pressed. |
+| [`public static System.Boolean IsJoyButtonPressed(Electron2D.JoyButton button, System.Int32 device = 0)`](#member-722ffcbc2b40) | method | Gets whether a controller button is currently held. |
+| [`public static System.Boolean IsJoyKnown(System.Int32 device)`](#member-34318f8cc05c) | method | Returns whether the controller has a standardized gamepad mapping. |
+| [`public static System.Boolean IsJoyVibrating(System.Int32 device)`](#member-195cf8ce980a) | method | Returns whether a requested controller rumble effect still has time remaining. |
+| [`public static System.Boolean IsKeyLabelPressed(Electron2D.Key keycode)`](#member-1e9f44bb759d) | method | Gets whether a localized key label is currently held. |
+| [`public static System.Boolean IsKeyPressed(Electron2D.Key keycode)`](#member-cf6cc504b686) | method | Gets whether a logical key is currently held. |
+| [`public static System.Boolean IsMouseButtonPressed(Electron2D.MouseButton button)`](#member-2d540327a7ab) | method | Gets whether a non-wheel mouse button is currently held. |
+| [`public static System.Boolean IsPhysicalKeyPressed(Electron2D.Key keycode)`](#member-77d02e21b03d) | method | Gets whether a physical key position is currently held. |
+| [`public static System.Void ParseInputEvent(Electron2D.InputEvent event)`](#member-93a961b25a7c) | method | Submits one typed input event, updates state, and synchronously routes it to the active main loop. |
+| [`public static System.Void ReleasePressedEvents()`](#member-ecf90d860fac) | method | Releases every tracked key, mouse button, controller button, axis, and action source. |
+| [`public static System.Void RemoveJoyMapping(System.String guid)`](#member-e85902e2692e) | method | Removes a controller mapping and restores raw input for connected matching devices. |
+| [`public static System.Void SetCustomMouseCursor(Electron2D.Resource image, Electron2D.CursorShape shape = Arrow, Electron2D.Vector2 hotspot = default)`](#member-ef61c33016cc) | method | Installs or clears a copied image for one native cursor shape. |
+| [`public static System.Void SetDefaultCursorShape(Electron2D.CursorShape shape = Arrow)`](#member-624189370a6a) | method | Sets the viewport's default native cursor shape and refreshes its current selection. |
+| [`public static System.Void SetJoyLight(System.Int32 device, Electron2D.Color color)`](#member-238e747b41b6) | method | Sets a connected controller's LED when its hardware supports it. |
+| [`public static System.Boolean ShouldIgnoreDevice(System.Int32 vendorID, System.Int32 productID)`](#member-4e204f3c569d) | method | Reports whether an environment-configured vendor/product pair is ignored by native controller discovery. |
+| [`public static System.Void StartJoyVibration(System.Int32 device, System.Single weakMagnitude, System.Single strongMagnitude, System.Single duration = 0f)`](#member-1b100f63c30d) | method | Starts a controller rumble effect with independent weak and strong motors. |
+| [`public static System.Void StopJoyVibration(System.Int32 device)`](#member-12055c05e60f) | method | Stops the controller's current rumble effect. |
 | [`protected override System.Void ValidateDisposal()`](#member-3749003bfffd) | method |  |
-| [`public System.Void WarpMouse(Electron2D.Vector2 position)`](#member-00e1226d09c0) | method | Requests pointer movement to a client-area position on backends that support warping. |
-| [`public System.Boolean EmulateMouseFromTouch { get; set; }`](#member-7cf9dc0c430f) | property | Gets or sets whether the first active touch contact also sends left-button mouse events. |
-| [`public System.Boolean EmulateTouchFromMouse { get; set; }`](#member-a95471f94f61) | property | Gets or sets whether left-button mouse clicks and drags also send touch events. |
-| [`public System.Boolean IgnoreJoypadOnUnfocusedApplication { get; set; }`](#member-be4009a5613b) | property | Gets or sets whether native controller input and effects are ignored while the application lacks focus. |
-| [`public static Electron2D.Input Instance { get;  }`](#member-84113cdc48c1) | property | Gets the process-wide input service. |
-| [`public Electron2D.Vector2 LastMouseScreenVelocity { get;  }`](#member-ab4a2eac00e1) | property | Gets the most recently submitted screen-space mouse velocity. |
-| [`public Electron2D.Vector2 LastMouseVelocity { get;  }`](#member-670d536265ab) | property | Gets the most recently submitted local mouse velocity. |
-| [`public Electron2D.MouseButtonMask MouseButtonMask { get;  }`](#member-f8358030d4a5) | property | Gets the non-wheel mouse buttons currently held. |
-| [`public Electron2D.Input.MouseModeEnum MouseMode { get; set; }`](#member-36b87fda50cf) | property | Gets or sets the active native pointer mode. |
-| [`public System.Boolean UseAccumulatedInput { get; set; }`](#member-51bcc31d23ff) | property | Gets or sets whether the native host combines consecutive pointer-motion events. |
+| [`public static System.Void WarpMouse(Electron2D.Vector2 position)`](#member-00e1226d09c0) | method | Requests pointer movement to a client-area position on backends that support warping. |
+| [`public static System.Boolean EmulateMouseFromTouch { get; set; }`](#member-7cf9dc0c430f) | property | Gets or sets whether the first active touch contact also sends left-button mouse events. |
+| [`public static System.Boolean EmulateTouchFromMouse { get; set; }`](#member-a95471f94f61) | property | Gets or sets whether left-button mouse clicks and drags also send touch events. |
+| [`public static System.Boolean IgnoreJoypadOnUnfocusedApplication { get; set; }`](#member-be4009a5613b) | property | Gets or sets whether native controller input and effects are ignored while the application lacks focus. |
+| [`public static Electron2D.Vector2 LastMouseScreenVelocity { get;  }`](#member-ab4a2eac00e1) | property | Gets the most recently submitted screen-space mouse velocity. |
+| [`public static Electron2D.Vector2 LastMouseVelocity { get;  }`](#member-670d536265ab) | property | Gets the most recently submitted local mouse velocity. |
+| [`public static Electron2D.MouseButtonMask MouseButtonMask { get;  }`](#member-f8358030d4a5) | property | Gets the non-wheel mouse buttons currently held. |
+| [`public static Electron2D.MouseMode MouseMode { get; set; }`](#member-36b87fda50cf) | property | Gets or sets the active native pointer mode. |
+| [`public static System.Boolean UseAccumulatedInput { get; set; }`](#member-51bcc31d23ff) | property | Gets or sets whether the native host combines consecutive pointer-motion events. |
 
 ## Member Details
 
@@ -96,7 +95,7 @@ A platform host submits events through Electron2D.Input.ParseInputEvent(Electron
 Kind: `event`
 
 ```csharp
-public event System.Action<System.Int32, System.Boolean> JoyConnectionChanged
+public static event System.Action<System.Int32, System.Boolean> JoyConnectionChanged
 ```
 
 #### Summary
@@ -113,7 +112,7 @@ Raised synchronously on the display owner thread during event delivery.
 Kind: `method`
 
 ```csharp
-public System.Void ActionPress(System.String action, System.Single strength = 1f)
+public static System.Void ActionPress(System.String action, System.Single strength = 1f)
 ```
 
 #### Summary
@@ -142,7 +141,7 @@ A zero-strength source is still pressed but contributes zero analog strength. Ca
 Kind: `method`
 
 ```csharp
-public System.Void ActionRelease(System.String action)
+public static System.Void ActionRelease(System.String action)
 ```
 
 #### Summary
@@ -165,7 +164,7 @@ Releases the synthetic source of a registered action without producing an input 
 Kind: `method`
 
 ```csharp
-public System.Void AddJoyMapping(System.String mapping, System.Boolean updateExisting = false)
+public static System.Void AddJoyMapping(System.String mapping, System.Boolean updateExisting = false)
 ```
 
 #### Summary
@@ -193,7 +192,7 @@ The process-wide overlay applies through the native host; a false update flag le
 Kind: `method`
 
 ```csharp
-public System.Void FlushBufferedEvents()
+public static System.Void FlushBufferedEvents()
 ```
 
 #### Summary
@@ -210,7 +209,7 @@ This is a no-op when no native host is active or its event batch has no pending 
 Kind: `method`
 
 ```csharp
-public System.Single GetActionRawStrength(System.String action, System.Boolean exactMatch = false)
+public static System.Single GetActionRawStrength(System.String action, System.Boolean exactMatch = false)
 ```
 
 #### Summary
@@ -238,7 +237,7 @@ The greatest matching raw strength from zero through one.
 Kind: `method`
 
 ```csharp
-public System.Single GetActionStrength(System.String action, System.Boolean exactMatch = false)
+public static System.Single GetActionStrength(System.String action, System.Boolean exactMatch = false)
 ```
 
 #### Summary
@@ -266,7 +265,7 @@ The greatest matching strength from zero through one.
 Kind: `method`
 
 ```csharp
-public System.Single GetAxis(System.String negativeAction, System.String positiveAction)
+public static System.Single GetAxis(System.String negativeAction, System.String positiveAction)
 ```
 
 #### Summary
@@ -294,7 +293,7 @@ Positive strength minus negative strength, from minus one through one.
 Kind: `method`
 
 ```csharp
-public System.Int32[] GetConnectedJoypads()
+public static System.Int32[] GetConnectedJoypads()
 ```
 
 #### Summary
@@ -311,7 +310,7 @@ Caller-owned IDs, or an empty array when no native controller is connected.
 Kind: `method`
 
 ```csharp
-public Electron2D.Input.CursorShape GetCurrentCursorShape()
+public static Electron2D.CursorShape GetCurrentCursorShape()
 ```
 
 #### Summary
@@ -332,7 +331,7 @@ The currently selected shape, including one selected directly through DisplaySer
 Kind: `method`
 
 ```csharp
-public System.Single GetJoyAxis(Electron2D.JoyAxis axis, System.Int32 device = 0)
+public static System.Single GetJoyAxis(Electron2D.JoyAxis axis, System.Int32 device = 0)
 ```
 
 #### Summary
@@ -358,7 +357,7 @@ The last stored source value, or zero before the first event.
 Kind: `method`
 
 ```csharp
-public System.String GetJoyGUID(System.Int32 device)
+public static System.String GetJoyGUID(System.Int32 device)
 ```
 
 #### Summary
@@ -383,7 +382,7 @@ The hexadecimal GUID, or an empty string for an absent device.
 Kind: `method`
 
 ```csharp
-public System.Nullable<Electron2D.JoypadInfo> GetJoyInfo(System.Int32 device)
+public static System.Nullable<Electron2D.JoypadInfo> GetJoyInfo(System.Int32 device)
 ```
 
 #### Summary
@@ -412,7 +411,7 @@ Information for the device, or null when absent.
 Kind: `method`
 
 ```csharp
-public System.String GetJoyName(System.Int32 device)
+public static System.String GetJoyName(System.Int32 device)
 ```
 
 #### Summary
@@ -437,7 +436,7 @@ The name, or an empty string for an absent device.
 Kind: `method`
 
 ```csharp
-public System.Single GetJoyVibrationDuration(System.Int32 device)
+public static System.Single GetJoyVibrationDuration(System.Int32 device)
 ```
 
 #### Summary
@@ -462,7 +461,7 @@ The retained duration, or zero when none was made.
 Kind: `method`
 
 ```csharp
-public System.Single GetJoyVibrationRemainingDuration(System.Int32 device)
+public static System.Single GetJoyVibrationRemainingDuration(System.Int32 device)
 ```
 
 #### Summary
@@ -487,7 +486,7 @@ Zero when the controller is absent, unsupported, stopped or expired.
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2 GetJoyVibrationStrength(System.Int32 device)
+public static Electron2D.Vector2 GetJoyVibrationStrength(System.Int32 device)
 ```
 
 #### Summary
@@ -525,7 +524,7 @@ Appends read-only current-state descriptors.
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2 GetVector(System.String negativeX, System.String positiveX, System.String negativeY, System.String positiveY, System.Single deadzone = -1f)
+public static Electron2D.Vector2 GetVector(System.String negativeX, System.String positiveX, System.String negativeY, System.String positiveY, System.Single deadzone = -1f)
 ```
 
 #### Summary
@@ -557,7 +556,7 @@ A vector whose length does not exceed one.
 Kind: `method`
 
 ```csharp
-public System.Boolean HasJoyLight(System.Int32 device)
+public static System.Boolean HasJoyLight(System.Int32 device)
 ```
 
 #### Summary
@@ -582,7 +581,7 @@ True when the native backend reports LED support.
 Kind: `method`
 
 ```csharp
-public System.Boolean HasJoyVibration(System.Int32 device)
+public static System.Boolean HasJoyVibration(System.Int32 device)
 ```
 
 #### Summary
@@ -607,7 +606,7 @@ True when the native backend reports rumble support.
 Kind: `method`
 
 ```csharp
-public System.Boolean IsActionJustPressed(System.String action, System.Boolean exactMatch = false)
+public static System.Boolean IsActionJustPressed(System.String action, System.Boolean exactMatch = false)
 ```
 
 #### Summary
@@ -635,7 +634,7 @@ true during the current process and physics transition windows.
 Kind: `method`
 
 ```csharp
-public System.Boolean IsActionJustPressedByEvent(System.String action, Electron2D.InputEvent event, System.Boolean exactMatch = false)
+public static System.Boolean IsActionJustPressedByEvent(System.String action, Electron2D.InputEvent event, System.Boolean exactMatch = false)
 ```
 
 #### Summary
@@ -665,7 +664,7 @@ true when the current transition was caused by event.
 Kind: `method`
 
 ```csharp
-public System.Boolean IsActionJustReleased(System.String action, System.Boolean exactMatch = false)
+public static System.Boolean IsActionJustReleased(System.String action, System.Boolean exactMatch = false)
 ```
 
 #### Summary
@@ -693,7 +692,7 @@ true during the current process and physics transition windows.
 Kind: `method`
 
 ```csharp
-public System.Boolean IsActionJustReleasedByEvent(System.String action, Electron2D.InputEvent event, System.Boolean exactMatch = false)
+public static System.Boolean IsActionJustReleasedByEvent(System.String action, Electron2D.InputEvent event, System.Boolean exactMatch = false)
 ```
 
 #### Summary
@@ -723,7 +722,7 @@ true when the current transition was caused by event.
 Kind: `method`
 
 ```csharp
-public System.Boolean IsActionPressed(System.String action, System.Boolean exactMatch = false)
+public static System.Boolean IsActionPressed(System.String action, System.Boolean exactMatch = false)
 ```
 
 #### Summary
@@ -751,7 +750,7 @@ true when at least one matching source is pressed.
 Kind: `method`
 
 ```csharp
-public System.Boolean IsAnythingPressed()
+public static System.Boolean IsAnythingPressed()
 ```
 
 #### Summary
@@ -768,7 +767,7 @@ true when at least one tracked input is pressed.
 Kind: `method`
 
 ```csharp
-public System.Boolean IsJoyButtonPressed(Electron2D.JoyButton button, System.Int32 device = 0)
+public static System.Boolean IsJoyButtonPressed(Electron2D.JoyButton button, System.Int32 device = 0)
 ```
 
 #### Summary
@@ -794,7 +793,7 @@ true when held.
 Kind: `method`
 
 ```csharp
-public System.Boolean IsJoyKnown(System.Int32 device)
+public static System.Boolean IsJoyKnown(System.Int32 device)
 ```
 
 #### Summary
@@ -819,7 +818,7 @@ True for a mapped native controller.
 Kind: `method`
 
 ```csharp
-public System.Boolean IsJoyVibrating(System.Int32 device)
+public static System.Boolean IsJoyVibrating(System.Int32 device)
 ```
 
 #### Summary
@@ -844,7 +843,7 @@ True while a supported device's effect is active.
 Kind: `method`
 
 ```csharp
-public System.Boolean IsKeyLabelPressed(Electron2D.Key keycode)
+public static System.Boolean IsKeyLabelPressed(Electron2D.Key keycode)
 ```
 
 #### Summary
@@ -865,7 +864,7 @@ true when held.
 Kind: `method`
 
 ```csharp
-public System.Boolean IsKeyPressed(Electron2D.Key keycode)
+public static System.Boolean IsKeyPressed(Electron2D.Key keycode)
 ```
 
 #### Summary
@@ -886,7 +885,7 @@ true when held.
 Kind: `method`
 
 ```csharp
-public System.Boolean IsMouseButtonPressed(Electron2D.MouseButton button)
+public static System.Boolean IsMouseButtonPressed(Electron2D.MouseButton button)
 ```
 
 #### Summary
@@ -915,7 +914,7 @@ true when the button is held.
 Kind: `method`
 
 ```csharp
-public System.Boolean IsPhysicalKeyPressed(Electron2D.Key keycode)
+public static System.Boolean IsPhysicalKeyPressed(Electron2D.Key keycode)
 ```
 
 #### Summary
@@ -936,7 +935,7 @@ true when held.
 Kind: `method`
 
 ```csharp
-public System.Void ParseInputEvent(Electron2D.InputEvent event)
+public static System.Void ParseInputEvent(Electron2D.InputEvent event)
 ```
 
 #### Summary
@@ -965,7 +964,7 @@ Mapping and state changes are committed before callbacks. Optional pointer emula
 Kind: `method`
 
 ```csharp
-public System.Void ReleasePressedEvents()
+public static System.Void ReleasePressedEvents()
 ```
 
 #### Summary
@@ -982,7 +981,7 @@ Actions that were pressed receive a just-released transition in both callback la
 Kind: `method`
 
 ```csharp
-public System.Void RemoveJoyMapping(System.String guid)
+public static System.Void RemoveJoyMapping(System.String guid)
 ```
 
 #### Summary
@@ -1002,13 +1001,13 @@ Removal also suppresses the built-in mapping for this GUID in the current proces
 - `T:System.ArgumentException`: The GUID is blank.
 - `T:System.InvalidOperationException`: A live display is accessed off its owner thread.
 
-<a id="member-18a803688f47"></a>
-### `SetCustomMouseCursor(Electron2D.Resource, Electron2D.Input.CursorShape, Electron2D.Vector2)`
+<a id="member-ef61c33016cc"></a>
+### `SetCustomMouseCursor(Electron2D.Resource, Electron2D.CursorShape, Electron2D.Vector2)`
 
 Kind: `method`
 
 ```csharp
-public System.Void SetCustomMouseCursor(Electron2D.Resource image, Electron2D.Input.CursorShape shape = Arrow, Electron2D.Vector2 hotspot = default)
+public static System.Void SetCustomMouseCursor(Electron2D.Resource image, Electron2D.CursorShape shape = Arrow, Electron2D.Vector2 hotspot = default)
 ```
 
 #### Summary
@@ -1025,13 +1024,13 @@ The display copies the pixels before return. A later edit of the source requires
 - `shape`: The shape slot to customize.
 - `hotspot`: The active pixel position in the source image.
 
-<a id="member-5ab08709a3eb"></a>
-### `SetDefaultCursorShape(Electron2D.Input.CursorShape)`
+<a id="member-624189370a6a"></a>
+### `SetDefaultCursorShape(Electron2D.CursorShape)`
 
 Kind: `method`
 
 ```csharp
-public System.Void SetDefaultCursorShape(Electron2D.Input.CursorShape shape = Arrow)
+public static System.Void SetDefaultCursorShape(Electron2D.CursorShape shape = Arrow)
 ```
 
 #### Summary
@@ -1057,7 +1056,7 @@ A hovered Control can override this default. The active scene's cursor is refres
 Kind: `method`
 
 ```csharp
-public System.Void SetJoyLight(System.Int32 device, Electron2D.Color color)
+public static System.Void SetJoyLight(System.Int32 device, Electron2D.Color color)
 ```
 
 #### Summary
@@ -1081,7 +1080,7 @@ Sets a connected controller's LED when its hardware supports it.
 Kind: `method`
 
 ```csharp
-public System.Boolean ShouldIgnoreDevice(System.Int32 vendorID, System.Int32 productID)
+public static System.Boolean ShouldIgnoreDevice(System.Int32 vendorID, System.Int32 productID)
 ```
 
 #### Summary
@@ -1103,7 +1102,7 @@ True for a pair in SDL_GAMECONTROLLER_IGNORE_DEVICES at input initialization.
 Kind: `method`
 
 ```csharp
-public System.Void StartJoyVibration(System.Int32 device, System.Single weakMagnitude, System.Single strongMagnitude, System.Single duration = 0f)
+public static System.Void StartJoyVibration(System.Int32 device, System.Single weakMagnitude, System.Single strongMagnitude, System.Single duration = 0f)
 ```
 
 #### Summary
@@ -1128,7 +1127,7 @@ Starts a controller rumble effect with independent weak and strong motors.
 Kind: `method`
 
 ```csharp
-public System.Void StopJoyVibration(System.Int32 device)
+public static System.Void StopJoyVibration(System.Int32 device)
 ```
 
 #### Summary
@@ -1167,7 +1166,7 @@ The process-wide input service cannot be disposed.
 Kind: `method`
 
 ```csharp
-public System.Void WarpMouse(Electron2D.Vector2 position)
+public static System.Void WarpMouse(Electron2D.Vector2 position)
 ```
 
 #### Summary
@@ -1190,7 +1189,7 @@ Requests pointer movement to a client-area position on backends that support war
 Kind: `property`
 
 ```csharp
-public System.Boolean EmulateMouseFromTouch { get; set; }
+public static System.Boolean EmulateMouseFromTouch { get; set; }
 ```
 
 #### Summary
@@ -1211,7 +1210,7 @@ true by default.
 Kind: `property`
 
 ```csharp
-public System.Boolean EmulateTouchFromMouse { get; set; }
+public static System.Boolean EmulateTouchFromMouse { get; set; }
 ```
 
 #### Summary
@@ -1232,7 +1231,7 @@ false by default.
 Kind: `property`
 
 ```csharp
-public System.Boolean IgnoreJoypadOnUnfocusedApplication { get; set; }
+public static System.Boolean IgnoreJoypadOnUnfocusedApplication { get; set; }
 ```
 
 #### Summary
@@ -1251,30 +1250,13 @@ False by default.
 
 - `T:System.InvalidOperationException`: The active display policy is changed off its owner thread.
 
-<a id="member-84113cdc48c1"></a>
-### `Instance`
-
-Kind: `property`
-
-```csharp
-public static Electron2D.Input Instance { get;  }
-```
-
-#### Summary
-
-Gets the process-wide input service.
-
-#### Value
-
-The same non-disposable instance for the lifetime of the process.
-
 <a id="member-ab4a2eac00e1"></a>
 ### `LastMouseScreenVelocity`
 
 Kind: `property`
 
 ```csharp
-public Electron2D.Vector2 LastMouseScreenVelocity { get;  }
+public static Electron2D.Vector2 LastMouseScreenVelocity { get;  }
 ```
 
 #### Summary
@@ -1291,7 +1273,7 @@ A thread-safe snapshot in unscaled screen pixels per second.
 Kind: `property`
 
 ```csharp
-public Electron2D.Vector2 LastMouseVelocity { get;  }
+public static Electron2D.Vector2 LastMouseVelocity { get;  }
 ```
 
 #### Summary
@@ -1308,7 +1290,7 @@ A thread-safe snapshot in content-scaled pixels per second.
 Kind: `property`
 
 ```csharp
-public Electron2D.MouseButtonMask MouseButtonMask { get;  }
+public static Electron2D.MouseButtonMask MouseButtonMask { get;  }
 ```
 
 #### Summary
@@ -1325,7 +1307,7 @@ A thread-safe snapshot of the current button mask.
 Kind: `property`
 
 ```csharp
-public Electron2D.Input.MouseModeEnum MouseMode { get; set; }
+public static Electron2D.MouseMode MouseMode { get; set; }
 ```
 
 #### Summary
@@ -1346,7 +1328,7 @@ The setter applies immediately to the active display and retains the previous mo
 Kind: `property`
 
 ```csharp
-public System.Boolean UseAccumulatedInput { get; set; }
+public static System.Boolean UseAccumulatedInput { get; set; }
 ```
 
 #### Summary

@@ -80,7 +80,7 @@ Anchors and offsets resolve against the direct canvas parent's rectangle or the 
 | [`public Electron2D.Vector2 GetCombinedMaximumSize()`](#member-1cfef6c63bb2) | method | Gets the effective maximum from intrinsic, custom and propagated bounds. |
 | [`public Electron2D.Vector2 GetCombinedMinimumSize()`](#member-0ec5b7cceed1) | method | Gets the componentwise maximum of the intrinsic minimum, custom minimum, and zero. |
 | [`public Electron2D.Vector2 GetCombinedPivotOffset()`](#member-d2cc8ba9d050) | method | Gets the absolute pivot plus its current size-relative component. |
-| [`public Electron2D.Control.CursorShape GetCursorShape(Electron2D.Vector2 atPosition = default)`](#member-5d70e91a12ca) | method | Returns the cursor shape for a position in this control's local coordinates. |
+| [`public Electron2D.CursorShape GetCursorShape(Electron2D.Vector2 atPosition = default)`](#member-5d70e91a12ca) | method | Returns the cursor shape for a position in this control's local coordinates. |
 | [`public Electron2D.DragPayload GetDragData(Electron2D.Vector2 atPosition)`](#member-af88d7522352) | method | Produces a typed payload for a drag beginning at a control-local position. |
 | [`public Electron2D.Vector2 GetEnd()`](#member-4e76d113e3b1) | method | Gets the right and bottom offsets as a pair. |
 | [`public Electron2D.FocusMode GetFocusModeWithOverride()`](#member-16890f3d9db0) | method | Returns the focus mode after applying the inherited recursive policy. |
@@ -105,7 +105,7 @@ Anchors and offsets resolve against the direct canvas parent's rectangle or the 
 | [`public Electron2D.StyleBox GetThemeStyleBox(System.String name, System.String themeType = "")`](#member-c82236ab7edf) | method | Gets a typed theme style box using local override, branch themes, native defaults and universal fallback. |
 | [`public System.String GetTooltip(Electron2D.Vector2 atPosition = default)`](#member-fb5acbaeafcf) | method | Gets the untranslated tooltip for a local position through the overridable tooltip hook. |
 | [`public override Electron2D.Transform GetTransform()`](#member-a39ea9ca57c8) | method |  |
-| [`public System.Void GrabFocus(System.Boolean hideFocus = false)`](#member-416c3901a788) | method | Requests keyboard focus for this visible control in a root viewport. |
+| [`public System.Void GrabFocus(System.Boolean hideFocus = false)`](#member-416c3901a788) | method | Requests keyboard focus for this visible control in its viewport. Embedded focus also focuses containing viewport controls. |
 | [`public System.Boolean HasFocus(System.Boolean ignoreHiddenFocus = false)`](#member-4d586960ce8a) | method | Returns whether this control has keyboard focus. |
 | [`protected virtual System.Boolean HasPoint(Electron2D.Vector2 point)`](#member-873ed729d9b6) | method | Tests a point in this control's local rectangle. Override for a custom hit shape. |
 | [`public System.Boolean HasThemeColor(System.String name, System.String themeType = "")`](#member-e6b6b802d269) | method | Tests whether an override or a branch/default theme provides a color, excluding universal fallback. |
@@ -125,7 +125,7 @@ Anchors and offsets resolve against the direct canvas parent's rectangle or the 
 | [`protected virtual System.Boolean OnCanDropData(Electron2D.Vector2 atPosition, Electron2D.DragPayload payload)`](#member-7dd9f53459eb) | method | Tests a potential drop target; false rejects it. |
 | [`protected virtual System.Void OnDropData(Electron2D.Vector2 atPosition, Electron2D.DragPayload payload)`](#member-75c6ff04afba) | method | Consumes an accepted drop after the target test succeeds. |
 | [`protected virtual System.Void OnGUIInput(Electron2D.InputEvent inputEvent)`](#member-d61f1300ebef) | method | Processes a temporary control-local event before Electron2D.Control.GUIInput subscribers. |
-| [`protected virtual Electron2D.Control.CursorShape OnGetCursorShape(Electron2D.Vector2 atPosition)`](#member-30e565baea49) | method | Chooses a cursor for a control-local position; defaults to Electron2D.Control.MouseDefaultCursorShape. |
+| [`protected virtual Electron2D.CursorShape OnGetCursorShape(Electron2D.Vector2 atPosition)`](#member-30e565baea49) | method | Chooses a cursor for a control-local position; defaults to Electron2D.Control.MouseDefaultCursorShape. |
 | [`protected virtual Electron2D.DragPayload OnGetDragData(Electron2D.Vector2 atPosition)`](#member-3b43a92a54f7) | method | Produces drag data for an automatic pointer drag; null rejects the attempt. |
 | [`protected virtual Electron2D.Vector2 OnGetMaximumSize()`](#member-b059c80a6c1d) | method | Supplies the intrinsic maximum size; the base control is unbounded. |
 | [`protected virtual Electron2D.Vector2 OnGetMinimumSize()`](#member-ead17c928154) | method | Supplies the intrinsic minimum size; the base control has none. |
@@ -168,7 +168,7 @@ Anchors and offsets resolve against the direct canvas parent's rectangle or the 
 | [`public System.Boolean ClipContents { get; set; }`](#member-5ed79a971c44) | property | Gets or sets whether this control clips its canvas descendants and pointer targeting to its rectangle. |
 | [`public Electron2D.Vector2 CustomMaximumSize { get; set; }`](#member-e98342539942) | property | Gets or sets the finite caller-supplied maximum size; a negative component disables its bound. |
 | [`public Electron2D.Vector2 CustomMinimumSize { get; set; }`](#member-f4b98fa96b34) | property | Gets or sets the caller-supplied lower bound for layout size. |
-| [`public Electron2D.FocusBehaviorRecursive FocusBehaviorRecursive { get; set; }`](#member-dc0ce3514606) | property | Gets or sets the inherited keyboard focus policy for this control and its descendants. |
+| [`public Electron2D.RecursiveBehavior FocusBehaviorRecursive { get; set; }`](#member-dc0ce3514606) | property | Gets or sets the inherited keyboard focus policy for this control and its descendants. |
 | [`public Electron2D.FocusMode FocusMode { get; set; }`](#member-7a99294369fd) | property | Gets or sets whether this control can become the keyboard input target. |
 | [`public System.String FocusNeighborBottom { get; set; }`](#member-0815e7d10ad2) | property | Gets or sets the relative path used before automatic downward focus search. |
 | [`public System.String FocusNeighborLeft { get; set; }`](#member-9b7c82e1a6b3) | property | Gets or sets the relative path used before automatic leftward focus search. |
@@ -180,8 +180,8 @@ Anchors and offsets resolve against the direct canvas parent's rectangle or the 
 | [`public Electron2D.GrowDirection GrowHorizontal { get; set; }`](#member-2379c4297a1a) | property | Gets or sets which horizontal edge stays fixed when the minimum width grows. |
 | [`public Electron2D.GrowDirection GrowVertical { get; set; }`](#member-9df5d5758db6) | property | Gets or sets which vertical edge stays fixed when the minimum height grows. |
 | [`public Electron2D.LayoutDirection LayoutDirection { get; set; }`](#member-6acee0ddb08d) | property | Gets or sets the horizontal layout direction policy. |
-| [`public Electron2D.MouseBehaviorRecursive MouseBehaviorRecursive { get; set; }`](#member-5742c1406044) | property | Gets or sets the inherited pointer input policy for this control and its descendants. |
-| [`public Electron2D.Control.CursorShape MouseDefaultCursorShape { get; set; }`](#member-3f2ac3fe70ff) | property | Gets or sets the cursor shape used when this control is hovered. |
+| [`public Electron2D.RecursiveBehavior MouseBehaviorRecursive { get; set; }`](#member-5742c1406044) | property | Gets or sets the inherited pointer input policy for this control and its descendants. |
+| [`public Electron2D.CursorShape MouseDefaultCursorShape { get; set; }`](#member-3f2ac3fe70ff) | property | Gets or sets the cursor shape used when this control is hovered. |
 | [`public Electron2D.MouseFilter MouseFilter { get; set; }`](#member-6ebd840865ba) | property | Gets or sets how pointer input reaches this control. |
 | [`public System.Boolean MouseForcePassScrollEvents { get; set; }`](#member-ca437563fa97) | property | Lets wheel input continue to the parent even when Electron2D.Control.MouseFilter is Stop. |
 | [`public System.Single OffsetBottom { get; set; }`](#member-70a66d9c1143) | property | Gets or sets the bottom offset. |
@@ -993,7 +993,7 @@ Gets the absolute pivot plus its current size-relative component.
 Kind: `method`
 
 ```csharp
-public Electron2D.Control.CursorShape GetCursorShape(Electron2D.Vector2 atPosition = default)
+public Electron2D.CursorShape GetCursorShape(Electron2D.Vector2 atPosition = default)
 ```
 
 #### Summary
@@ -1493,7 +1493,7 @@ public System.Void GrabFocus(System.Boolean hideFocus = false)
 
 #### Summary
 
-Requests keyboard focus for this visible control in a root viewport.
+Requests keyboard focus for this visible control in its viewport. Embedded focus also focuses containing viewport controls.
 
 #### Parameters
 
@@ -1892,7 +1892,7 @@ Processes a temporary control-local event before Electron2D.Control.GUIInput sub
 Kind: `method`
 
 ```csharp
-protected virtual Electron2D.Control.CursorShape OnGetCursorShape(Electron2D.Vector2 atPosition)
+protected virtual Electron2D.CursorShape OnGetCursorShape(Electron2D.Vector2 atPosition)
 ```
 
 #### Summary
@@ -2673,7 +2673,7 @@ Each component is combined with the intrinsic minimum and zero. Updates in a sce
 Kind: `property`
 
 ```csharp
-public Electron2D.FocusBehaviorRecursive FocusBehaviorRecursive { get; set; }
+public Electron2D.RecursiveBehavior FocusBehaviorRecursive { get; set; }
 ```
 
 #### Summary
@@ -2682,7 +2682,7 @@ Gets or sets the inherited keyboard focus policy for this control and its descen
 
 #### Value
 
-Electron2D.FocusBehaviorRecursive.Inherited by default. An enabled descendant overrides a disabled ancestor.
+Electron2D.RecursiveBehavior.Inherited by default. An enabled descendant overrides a disabled ancestor.
 
 <a id="member-7a99294369fd"></a>
 ### `FocusMode`
@@ -2865,7 +2865,7 @@ Changes notify the subtree before the resulting rectangles are observed by calle
 Kind: `property`
 
 ```csharp
-public Electron2D.MouseBehaviorRecursive MouseBehaviorRecursive { get; set; }
+public Electron2D.RecursiveBehavior MouseBehaviorRecursive { get; set; }
 ```
 
 #### Summary
@@ -2874,7 +2874,7 @@ Gets or sets the inherited pointer input policy for this control and its descend
 
 #### Value
 
-Electron2D.MouseBehaviorRecursive.Inherited by default. An enabled descendant overrides a disabled ancestor.
+Electron2D.RecursiveBehavior.Inherited by default. An enabled descendant overrides a disabled ancestor.
 
 <a id="member-3f2ac3fe70ff"></a>
 ### `MouseDefaultCursorShape`
@@ -2882,7 +2882,7 @@ Electron2D.MouseBehaviorRecursive.Inherited by default. An enabled descendant ov
 Kind: `property`
 
 ```csharp
-public Electron2D.Control.CursorShape MouseDefaultCursorShape { get; set; }
+public Electron2D.CursorShape MouseDefaultCursorShape { get; set; }
 ```
 
 #### Summary

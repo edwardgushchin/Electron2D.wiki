@@ -65,7 +65,7 @@ Components usually range from `0` to `1`, but values outside that range are reta
 | [`public System.UInt64 ToABGR64()`](#member-95fabe18885e) | method | Packs the color into `0xAAAABBBBGGGGRRRR`. |
 | [`public System.UInt32 ToARGB32()`](#member-43b60cea9c2c) | method | Packs the color into `0xAARRGGBB`. |
 | [`public System.UInt64 ToARGB64()`](#member-3cf632c4bf13) | method | Packs the color into `0xAAAARRRRGGGGBBBB`. |
-| [`public System.Void ToHSV(out System.Single hue, out System.Single saturation, out System.Single value)`](#member-134f8ba7a10f) | method |  |
+| [`public System.Void ToHSV(out System.Single hue, out System.Single saturation, out System.Single value)`](#member-134f8ba7a10f) | method | Computes this color's HSV components in one pass. |
 | [`public System.String ToHTML(System.Boolean includeAlpha = true)`](#member-965f1fee9246) | method | Formats the color as lowercase hexadecimal RGBA or RGB without a leading hash sign. |
 | [`public System.UInt32 ToRGBA32()`](#member-3854b4794fc9) | method | Packs the color into `0xRRGGBBAA`. |
 | [`public System.UInt64 ToRGBA64()`](#member-06c2a3109732) | method | Packs the color into `0xRRRRGGGGBBBBAAAA`. |
@@ -825,6 +825,16 @@ Kind: `method`
 ```csharp
 public System.Void ToHSV(out System.Single hue, out System.Single saturation, out System.Single value)
 ```
+
+#### Summary
+
+Computes this color's HSV components in one pass.
+
+#### Parameters
+
+- `hue`: Receives the hue, or `0` for an achromatic color.
+- `saturation`: Receives the saturation.
+- `value`: Receives the greatest RGB component.
 
 <a id="member-965f1fee9246"></a>
 ### `ToHTML(System.Boolean)`

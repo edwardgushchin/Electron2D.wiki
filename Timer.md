@@ -48,7 +48,7 @@ The timer advances at most once in its selected frame lane, emits Electron2D.Tim
 | [`public System.Boolean IgnoreTimeScale { get; set; }`](#member-1ebda74a88a8) | property | Gets or sets whether the countdown ignores Electron2D.Engine.TimeScale. |
 | [`public System.Boolean OneShot { get; set; }`](#member-7f263dcdc8fe) | property | Gets or sets whether the timer stops after its next timeout. |
 | [`public System.Boolean Paused { get; set; }`](#member-9c4abc4bdb33) | property | Gets or sets whether this timer's own countdown is paused. |
-| [`public Electron2D.TimerProcessCallback ProcessCallback { get; set; }`](#member-07d020495a59) | property | Gets or sets the frame lane that advances this timer. |
+| [`public Electron2D.ProcessPhase ProcessCallback { get; set; }`](#member-07d020495a59) | property | Gets or sets the frame lane that advances this timer. |
 | [`public System.Double TimeLeft { get;  }`](#member-449d11d20ddf) | property | Gets the remaining countdown time in seconds. |
 | [`public System.Double WaitTime { get; set; }`](#member-ae9b02985786) | property | Gets or sets the countdown duration in seconds. |
 
@@ -352,7 +352,7 @@ false by default.
 Kind: `property`
 
 ```csharp
-public Electron2D.TimerProcessCallback ProcessCallback { get; set; }
+public Electron2D.ProcessPhase ProcessCallback { get; set; }
 ```
 
 #### Summary
@@ -365,7 +365,7 @@ Changing the lane while running moves internal processing without resetting Elec
 
 #### Value
 
-Electron2D.TimerProcessCallback.Idle by default.
+Electron2D.ProcessPhase.Idle by default.
 
 #### Exceptions
 

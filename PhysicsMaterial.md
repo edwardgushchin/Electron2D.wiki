@@ -36,6 +36,7 @@ Bodies borrow this resource. Assigning a property raises Electron2D.Resource.Cha
 | [`public PhysicsMaterial()`](#member-27ee63c97073) | constructor | Creates a material with friction one, bounce zero, and both modifiers disabled. |
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-3a8faf09f7fc) | method |  |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-5cd4989708d8) | method |  |
+| [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-3987c8c97192) | method |  |
 | [`public System.Boolean Absorbent { get; set; }`](#member-68a65fe52787) | property | Gets or sets whether this surface subtracts its bounce from the other surface's bounce. |
 | [`public System.Single Bounce { get; set; }`](#member-9e67891b338b) | property | Gets or sets the finite bounce coefficient. |
 | [`public System.Single Friction { get; set; }`](#member-a094eb2d9ad2) | property | Gets or sets the finite friction coefficient. |
@@ -72,6 +73,15 @@ Kind: `method`
 
 ```csharp
 protected override Electron2D.Resource CreateDuplicateInstance()
+```
+
+<a id="member-3987c8c97192"></a>
+### `GetPropertyDescriptors()`
+
+Kind: `method`
+
+```csharp
+protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()
 ```
 
 <a id="member-68a65fe52787"></a>

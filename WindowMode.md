@@ -9,7 +9,7 @@
 | Full name | `Electron2D.WindowMode` |
 | Namespace | `Electron2D` |
 | Kind | `enum` |
-| Category | [API Scene](API-Scene) |
+| Category | [API Display](API-Display) |
 
 ## Overview
 

@@ -23,7 +23,7 @@ public sealed class Electron2D.AudioServer
 
 ### Remarks
 
-Configuration requires its owner thread. Native resources open for playback or explicit device preparation and close at engine teardown. Input activation is separately gated by AudioDriverEnableInput; copied array queries and graph/device edits are explicit preparation operations.
+Public static operations delegate to the retained service object; state, identity and ownership remain object-scoped. Configuration requires its owner thread. Native resources open for playback or explicit device preparation and close at engine teardown. Input activation is separately gated by AudioDriverEnableInput; copied array queries and graph/device edits are explicit preparation operations.
 
 **Inherits:** [ElectronObject](ElectronObject)
 
@@ -33,56 +33,59 @@ Configuration requires its owner thread. Native resources open for playback or e
 
 | Member | Kind | Summary |
 | --- | --- | --- |
-| [`public event System.Action BusLayoutChanged`](#member-f50c1cb64dd6) | event | Occurs after the bus list or routing graph changes. |
-| [`public event System.Action<System.Int32, System.String, System.String> BusRenamed`](#member-f71980abc0ea) | event | Occurs after a bus rename commits. |
-| [`public System.Void AddBus(System.Int32 atPosition = -1)`](#member-4e5fbb359f79) | method | Adds a uniquely named bus at an index or appends it. |
-| [`public System.Void AddBusEffect(System.Int32 busIndex, Electron2D.AudioEffect effect, System.Int32 atPosition = -1)`](#member-0af01decb369) | method | Inserts an enabled borrowed effect resource into a bus's ordered chain. |
-| [`public System.Int32 GetBusChannels(System.Int32 index)`](#member-c8721a7efdc5) | method | Gets the number of stereo channel pairs on a bus. |
-| [`public Electron2D.AudioEffect GetBusEffect(System.Int32 busIndex, System.Int32 effectIndex)`](#member-ce477a7c6ea8) | method | Gets a borrowed configured effect resource. |
-| [`public System.Int32 GetBusEffectCount(System.Int32 busIndex)`](#member-a68e90a075d5) | method | Gets the number of effects in a bus's configured chain. |
-| [`public Electron2D.AudioEffectInstance GetBusEffectInstance(System.Int32 busIndex, System.Int32 effectIndex, System.Int32 channel = 0)`](#member-b857e3eae5b4) | method | Gets a borrowed live effect instance for an output stereo pair. |
-| [`public System.Int32 GetBusIndex(System.String busName)`](#member-2199ccf3fa3d) | method | Gets the index of a bus by exact name. |
-| [`public System.String GetBusName(System.Int32 index)`](#member-473e73308a6c) | method | Gets a bus name. |
-| [`public System.Single GetBusPeakVolumeLeftDB(System.Int32 index, System.Int32 channel)`](#member-9f9af6d75fca) | method | Gets the measured left-channel bus peak in decibels. |
-| [`public System.Single GetBusPeakVolumeRightDB(System.Int32 index, System.Int32 channel)`](#member-d0befedd8cad) | method | Gets the measured right-channel bus peak in decibels. |
-| [`public System.String GetBusSend(System.Int32 index)`](#member-a94fc40248fa) | method | Gets the requested named send target. |
-| [`public System.Single GetBusVolumeDB(System.Int32 index)`](#member-741e6781d0dc) | method | Gets bus gain in decibels. |
-| [`public System.Single GetBusVolumeLinear(System.Int32 index)`](#member-6d578709dde2) | method | Gets the linear bus gain. |
-| [`public System.String GetDriverName()`](#member-353edbc157b1) | method | Gets the actual native audio driver. |
-| [`public System.Int32 GetInputBufferLengthFrames()`](#member-86615052c3eb) | method | Gets the prepared input ring's capacity in stereo frames. |
-| [`public System.String[] GetInputDeviceList()`](#member-328c420a6538) | method | Gets copied recording device names, including the system-default selector. |
-| [`public Electron2D.Vector2[] GetInputFrames(System.Int32 frames)`](#member-ed32912210f4) | method | Copies and consumes exactly the requested stereo input frames. |
-| [`public System.Int32 GetInputFramesAvailable()`](#member-77eb08d24cde) | method | Gets unread stereo input frames for the server reader. |
-| [`public System.Single GetInputMixRate()`](#member-d3a8fa577321) | method | Gets the current prepared recording frequency, opening a paused input device when needed. |
-| [`public System.Single GetMixRate()`](#member-3b34a98fd73f) | method | Gets the active audio mix frequency. |
-| [`public System.String[] GetOutputDeviceList()`](#member-87f72107e74d) | method | Lists actual output devices. |
-| [`public Electron2D.AudioServer.SpeakerMode GetSpeakerMode()`](#member-03b89bfc07b3) | method | Gets the native output channel arrangement. |
-| [`public System.Double GetTimeSinceLastMix()`](#member-493cce40cd68) | method | Gets elapsed time since the last actual native mix quantum. |
-| [`public System.Double GetTimeToNextMix()`](#member-4c5db64551cb) | method | Gets the estimated time until the next native quantum. |
-| [`public System.Boolean IsBusBypassingEffects(System.Int32 busIndex)`](#member-d1433316db54) | method | Gets whether a bus bypasses its public effects. |
-| [`public System.Boolean IsBusEffectEnabled(System.Int32 busIndex, System.Int32 effectIndex)`](#member-3595e17c5d8e) | method | Gets an effect's requested enabled flag independently of bus bypass. |
-| [`public System.Boolean IsBusMute(System.Int32 index)`](#member-37346b2b3a00) | method | Gets whether a bus is mute. |
-| [`public System.Boolean IsBusSolo(System.Int32 index)`](#member-6f9e3d29f2a5) | method | Gets whether a bus is solo. |
-| [`public System.Void Lock()`](#member-262e9c62df32) | method | Locks configuration for an explicit caller-owned critical section. |
-| [`public System.Void MoveBus(System.Int32 index, System.Int32 toIndex)`](#member-9a166d0b508c) | method | Moves a non-Master bus; minus one moves it to the end. |
-| [`public System.Void RemoveBus(System.Int32 index)`](#member-f701186fd3f2) | method | Removes a non-Master bus, redirecting unresolved sends to Master. |
-| [`public System.Void RemoveBusEffect(System.Int32 busIndex, System.Int32 effectIndex)`](#member-1a3ba4205525) | method | Removes an effect and recreates the edited chain's processing state. |
-| [`public System.Void SetBusBypassEffects(System.Int32 busIndex, System.Boolean enable)`](#member-fa52c5d093f1) | method | Bypasses or restores a bus's public effects while retaining instance state/enabled flags. |
-| [`public System.Void SetBusEffectEnabled(System.Int32 busIndex, System.Int32 effectIndex, System.Boolean enabled)`](#member-0ce2ff6a903c) | method | Enables or disables an effect without recreating its state. |
-| [`public System.Void SetBusMute(System.Int32 index, System.Boolean enable)`](#member-a4b00c12f169) | method | Sets the bus mute flag and updates live native gains. |
-| [`public System.Void SetBusName(System.Int32 index, System.String name)`](#member-3d810545a825) | method | Renames a bus, updating named sends and resolving duplicate names. |
-| [`public System.Void SetBusSend(System.Int32 index, System.String send)`](#member-1d71f48045c7) | method | Sets a non-Master bus send target. |
-| [`public System.Void SetBusSolo(System.Int32 index, System.Boolean enable)`](#member-20122e792e4d) | method | Sets the bus solo flag and updates live native gains. |
-| [`public System.Void SetBusVolumeDB(System.Int32 index, System.Single volumeDB)`](#member-25c95881086d) | method | Sets finite bus gain in decibels. |
-| [`public System.Void SetBusVolumeLinear(System.Int32 index, System.Single volumeLinear)`](#member-5196e0822a7a) | method | Sets nonnegative finite linear bus gain. |
-| [`public System.Void SetInputDeviceActive(System.Boolean active)`](#member-82f1f26308b0) | method | Starts or pauses the shared recording device explicitly. |
-| [`public System.Void SwapBusEffects(System.Int32 busIndex, System.Int32 effectIndex, System.Int32 byEffectIndex)`](#member-f7ac666ff19b) | method | Swaps two configured effects and recreates their bus's complete processing state. |
-| [`public System.Void Unlock()`](#member-7f36db11a3ca) | method | Releases one matching configuration lock. |
+| [`public static event System.Action BusLayoutChanged`](#member-f50c1cb64dd6) | event | Occurs after the bus list or routing graph changes. |
+| [`public static event System.Action<System.Int32, System.String, System.String> BusRenamed`](#member-f71980abc0ea) | event | Occurs after a bus rename commits. |
+| [`public static System.Void AddBus(System.Int32 atPosition = -1)`](#member-4e5fbb359f79) | method | Adds a uniquely named bus at an index or appends it. |
+| [`public static System.Void AddBusEffect(System.Int32 busIndex, Electron2D.AudioEffect effect, System.Int32 atPosition = -1)`](#member-0af01decb369) | method | Inserts an enabled borrowed effect resource into a bus's ordered chain. |
+| [`public static System.Int32 GetBusChannels(System.Int32 index)`](#member-c8721a7efdc5) | method | Gets the number of stereo channel pairs on a bus. |
+| [`public static Electron2D.AudioEffect GetBusEffect(System.Int32 busIndex, System.Int32 effectIndex)`](#member-ce477a7c6ea8) | method | Gets a borrowed configured effect resource. |
+| [`public static System.Int32 GetBusEffectCount(System.Int32 busIndex)`](#member-a68e90a075d5) | method | Gets the number of effects in a bus's configured chain. |
+| [`public static Electron2D.AudioEffectInstance GetBusEffectInstance(System.Int32 busIndex, System.Int32 effectIndex, System.Int32 channel = 0)`](#member-b857e3eae5b4) | method | Gets a borrowed live effect instance for an output stereo pair. |
+| [`public static System.Int32 GetBusIndex(System.String busName)`](#member-2199ccf3fa3d) | method | Gets the index of a bus by exact name. |
+| [`public static System.String GetBusName(System.Int32 index)`](#member-473e73308a6c) | method | Gets a bus name. |
+| [`public static System.Single GetBusPeakVolumeLeftDB(System.Int32 index, System.Int32 channel)`](#member-9f9af6d75fca) | method | Gets the measured left-channel bus peak in decibels. |
+| [`public static System.Single GetBusPeakVolumeRightDB(System.Int32 index, System.Int32 channel)`](#member-d0befedd8cad) | method | Gets the measured right-channel bus peak in decibels. |
+| [`public static System.String GetBusSend(System.Int32 index)`](#member-a94fc40248fa) | method | Gets the requested named send target. |
+| [`public static System.Single GetBusVolumeDB(System.Int32 index)`](#member-741e6781d0dc) | method | Gets bus gain in decibels. |
+| [`public static System.Single GetBusVolumeLinear(System.Int32 index)`](#member-6d578709dde2) | method | Gets the linear bus gain. |
+| [`public static System.String GetDriverName()`](#member-353edbc157b1) | method | Gets the actual native audio driver. |
+| [`public static System.Int32 GetInputBufferLengthFrames()`](#member-86615052c3eb) | method | Gets the prepared input ring's capacity in stereo frames. |
+| [`public static System.String[] GetInputDeviceList()`](#member-328c420a6538) | method | Gets copied recording device names, including the system-default selector. |
+| [`public static Electron2D.Vector2[] GetInputFrames(System.Int32 frames)`](#member-ed32912210f4) | method | Copies and consumes exactly the requested stereo input frames. |
+| [`public static System.Int32 GetInputFramesAvailable()`](#member-77eb08d24cde) | method | Gets unread stereo input frames for the server reader. |
+| [`public static System.Single GetInputMixRate()`](#member-d3a8fa577321) | method | Gets the current prepared recording frequency, opening a paused input device when needed. |
+| [`public static System.Single GetMixRate()`](#member-3b34a98fd73f) | method | Gets the active audio mix frequency. |
+| [`public static System.String[] GetOutputDeviceList()`](#member-87f72107e74d) | method | Lists actual output devices. |
+| [`public static System.Double GetOutputLatency()`](#member-413c9a63b0f0) | method | Gets the currently reported native output buffering delay in seconds. |
+| [`public static Electron2D.AudioServer.SpeakerMode GetSpeakerMode()`](#member-03b89bfc07b3) | method | Gets the native output channel arrangement. |
+| [`public static System.Double GetTimeSinceLastMix()`](#member-493cce40cd68) | method | Gets elapsed time since the last actual native mix quantum. |
+| [`public static System.Double GetTimeToNextMix()`](#member-4c5db64551cb) | method | Gets the estimated time until the next native quantum. |
+| [`public static System.Boolean IsBusBypassingEffects(System.Int32 busIndex)`](#member-d1433316db54) | method | Gets whether a bus bypasses its public effects. |
+| [`public static System.Boolean IsBusEffectEnabled(System.Int32 busIndex, System.Int32 effectIndex)`](#member-3595e17c5d8e) | method | Gets an effect's requested enabled flag independently of bus bypass. |
+| [`public static System.Boolean IsBusMute(System.Int32 index)`](#member-37346b2b3a00) | method | Gets whether a bus is mute. |
+| [`public static System.Boolean IsBusSolo(System.Int32 index)`](#member-6f9e3d29f2a5) | method | Gets whether a bus is solo. |
+| [`public static System.Boolean IsStreamRegisteredAsSample(Electron2D.AudioStream stream)`](#member-1c0a9c9a64e9) | method | Gets whether a live stream has a prepared sample snapshot in this engine session. |
+| [`public static System.Void Lock()`](#member-262e9c62df32) | method | Locks configuration for an explicit caller-owned critical section. |
+| [`public static System.Void MoveBus(System.Int32 index, System.Int32 toIndex)`](#member-9a166d0b508c) | method | Moves a non-Master bus; minus one moves it to the end. |
+| [`public static System.Void RegisterStreamAsSample(Electron2D.AudioStream stream)`](#member-6b6966f30a13) | method | Registers or replaces an immutable finite PCM snapshot for native sample playback. |
+| [`public static System.Void RemoveBus(System.Int32 index)`](#member-f701186fd3f2) | method | Removes a non-Master bus, redirecting unresolved sends to Master. |
+| [`public static System.Void RemoveBusEffect(System.Int32 busIndex, System.Int32 effectIndex)`](#member-1a3ba4205525) | method | Removes an effect and recreates the edited chain's processing state. |
+| [`public static System.Void SetBusBypassEffects(System.Int32 busIndex, System.Boolean enable)`](#member-fa52c5d093f1) | method | Bypasses or restores a bus's public effects while retaining instance state/enabled flags. |
+| [`public static System.Void SetBusEffectEnabled(System.Int32 busIndex, System.Int32 effectIndex, System.Boolean enabled)`](#member-0ce2ff6a903c) | method | Enables or disables an effect without recreating its state. |
+| [`public static System.Void SetBusMute(System.Int32 index, System.Boolean enable)`](#member-a4b00c12f169) | method | Sets the bus mute flag and updates live native gains. |
+| [`public static System.Void SetBusName(System.Int32 index, System.String name)`](#member-3d810545a825) | method | Renames a bus, updating named sends and resolving duplicate names. |
+| [`public static System.Void SetBusSend(System.Int32 index, System.String send)`](#member-1d71f48045c7) | method | Sets a non-Master bus send target. |
+| [`public static System.Void SetBusSolo(System.Int32 index, System.Boolean enable)`](#member-20122e792e4d) | method | Sets the bus solo flag and updates live native gains. |
+| [`public static System.Void SetBusVolumeDB(System.Int32 index, System.Single volumeDB)`](#member-25c95881086d) | method | Sets finite bus gain in decibels. |
+| [`public static System.Void SetBusVolumeLinear(System.Int32 index, System.Single volumeLinear)`](#member-5196e0822a7a) | method | Sets nonnegative finite linear bus gain. |
+| [`public static System.Void SetInputDeviceActive(System.Boolean active)`](#member-82f1f26308b0) | method | Starts or pauses the shared recording device explicitly. |
+| [`public static System.Void SwapBusEffects(System.Int32 busIndex, System.Int32 effectIndex, System.Int32 byEffectIndex)`](#member-f7ac666ff19b) | method | Swaps two configured effects and recreates their bus's complete processing state. |
+| [`public static System.Void Unlock()`](#member-7f36db11a3ca) | method | Releases one matching configuration lock. |
 | [`protected override System.Void ValidateDisposal()`](#member-4798fefbb955) | method |  |
-| [`public System.Int32 BusCount { get; set; }`](#member-eab3ee5d121b) | property | Gets or sets the number of bus records, including the required Master. |
-| [`public System.String InputDevice { get; set; }`](#member-53b5c3ff0579) | property | Gets or sets the recording device by its exact enumerated name. |
-| [`public static Electron2D.AudioServer Instance { get;  }`](#member-828232fff6d1) | property | Gets the process-wide audio service. |
-| [`public System.Single PlaybackSpeedScale { get; set; }`](#member-a44f16eb0ae7) | property | Gets or sets the positive global playback-rate multiplier. |
+| [`public static System.Int32 BusCount { get; set; }`](#member-eab3ee5d121b) | property | Gets or sets the number of bus records, including the required Master. |
+| [`public static System.String InputDevice { get; set; }`](#member-53b5c3ff0579) | property | Gets or sets the recording device by its exact enumerated name. |
+| [`public static System.String OutputDevice { get; set; }`](#member-8a7424c69c3d) | property | Gets or sets the playback device by its exact enumerated name. |
+| [`public static System.Single PlaybackSpeedScale { get; set; }`](#member-a44f16eb0ae7) | property | Gets or sets the positive global playback-rate multiplier. |
 
 ## Member Details
 
@@ -92,7 +95,7 @@ Configuration requires its owner thread. Native resources open for playback or e
 Kind: `event`
 
 ```csharp
-public event System.Action BusLayoutChanged
+public static event System.Action BusLayoutChanged
 ```
 
 #### Summary
@@ -105,7 +108,7 @@ Occurs after the bus list or routing graph changes.
 Kind: `event`
 
 ```csharp
-public event System.Action<System.Int32, System.String, System.String> BusRenamed
+public static event System.Action<System.Int32, System.String, System.String> BusRenamed
 ```
 
 #### Summary
@@ -122,7 +125,7 @@ Arguments are the index, old name and unique new name.
 Kind: `method`
 
 ```csharp
-public System.Void AddBus(System.Int32 atPosition = -1)
+public static System.Void AddBus(System.Int32 atPosition = -1)
 ```
 
 #### Summary
@@ -143,7 +146,7 @@ Adds a uniquely named bus at an index or appends it.
 Kind: `method`
 
 ```csharp
-public System.Void AddBusEffect(System.Int32 busIndex, Electron2D.AudioEffect effect, System.Int32 atPosition = -1)
+public static System.Void AddBusEffect(System.Int32 busIndex, Electron2D.AudioEffect effect, System.Int32 atPosition = -1)
 ```
 
 #### Summary
@@ -172,7 +175,7 @@ Prepares output and fresh instances for the complete edited chain. Factory failu
 Kind: `method`
 
 ```csharp
-public System.Int32 GetBusChannels(System.Int32 index)
+public static System.Int32 GetBusChannels(System.Int32 index)
 ```
 
 #### Summary
@@ -193,7 +196,7 @@ Actual native output channels divided by two.
 Kind: `method`
 
 ```csharp
-public Electron2D.AudioEffect GetBusEffect(System.Int32 busIndex, System.Int32 effectIndex)
+public static Electron2D.AudioEffect GetBusEffect(System.Int32 busIndex, System.Int32 effectIndex)
 ```
 
 #### Summary
@@ -215,7 +218,7 @@ The exact resource supplied to AddBusEffect.
 Kind: `method`
 
 ```csharp
-public System.Int32 GetBusEffectCount(System.Int32 busIndex)
+public static System.Int32 GetBusEffectCount(System.Int32 busIndex)
 ```
 
 #### Summary
@@ -236,7 +239,7 @@ The count, including disabled effects.
 Kind: `method`
 
 ```csharp
-public Electron2D.AudioEffectInstance GetBusEffectInstance(System.Int32 busIndex, System.Int32 effectIndex, System.Int32 channel = 0)
+public static Electron2D.AudioEffectInstance GetBusEffectInstance(System.Int32 busIndex, System.Int32 effectIndex, System.Int32 channel = 0)
 ```
 
 #### Summary
@@ -263,7 +266,7 @@ Bus-owned state; structural effect edits/output closure invalidate it. Routing e
 Kind: `method`
 
 ```csharp
-public System.Int32 GetBusIndex(System.String busName)
+public static System.Int32 GetBusIndex(System.String busName)
 ```
 
 #### Summary
@@ -284,7 +287,7 @@ Minus one when absent.
 Kind: `method`
 
 ```csharp
-public System.String GetBusName(System.Int32 index)
+public static System.String GetBusName(System.Int32 index)
 ```
 
 #### Summary
@@ -305,7 +308,7 @@ The unique exact name.
 Kind: `method`
 
 ```csharp
-public System.Single GetBusPeakVolumeLeftDB(System.Int32 index, System.Int32 channel)
+public static System.Single GetBusPeakVolumeLeftDB(System.Int32 index, System.Int32 channel)
 ```
 
 #### Summary
@@ -327,7 +330,7 @@ Measured peak, with silence bounded at minus 200 dB.
 Kind: `method`
 
 ```csharp
-public System.Single GetBusPeakVolumeRightDB(System.Int32 index, System.Int32 channel)
+public static System.Single GetBusPeakVolumeRightDB(System.Int32 index, System.Int32 channel)
 ```
 
 #### Summary
@@ -349,7 +352,7 @@ Measured peak, with silence bounded at minus 200 dB.
 Kind: `method`
 
 ```csharp
-public System.String GetBusSend(System.Int32 index)
+public static System.String GetBusSend(System.Int32 index)
 ```
 
 #### Summary
@@ -370,7 +373,7 @@ The requested target; invalid or later targets resolve to Master during mixing.
 Kind: `method`
 
 ```csharp
-public System.Single GetBusVolumeDB(System.Int32 index)
+public static System.Single GetBusVolumeDB(System.Int32 index)
 ```
 
 #### Summary
@@ -391,7 +394,7 @@ Gain in dB.
 Kind: `method`
 
 ```csharp
-public System.Single GetBusVolumeLinear(System.Int32 index)
+public static System.Single GetBusVolumeLinear(System.Int32 index)
 ```
 
 #### Summary
@@ -412,7 +415,7 @@ Ten raised to dB/20.
 Kind: `method`
 
 ```csharp
-public System.String GetDriverName()
+public static System.String GetDriverName()
 ```
 
 #### Summary
@@ -429,7 +432,7 @@ The SDL audio driver after output preparation.
 Kind: `method`
 
 ```csharp
-public System.Int32 GetInputBufferLengthFrames()
+public static System.Int32 GetInputBufferLengthFrames()
 ```
 
 #### Summary
@@ -450,7 +453,7 @@ Four native recording quanta; zero before input preparation or after engine clos
 Kind: `method`
 
 ```csharp
-public System.String[] GetInputDeviceList()
+public static System.String[] GetInputDeviceList()
 ```
 
 #### Summary
@@ -471,7 +474,7 @@ A caller-owned array starting with Default; duplicate native names appear once.
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2[] GetInputFrames(System.Int32 frames)
+public static Electron2D.Vector2[] GetInputFrames(System.Int32 frames)
 ```
 
 #### Summary
@@ -501,7 +504,7 @@ A caller-owned array; empty without consumption if insufficient input is availab
 Kind: `method`
 
 ```csharp
-public System.Int32 GetInputFramesAvailable()
+public static System.Int32 GetInputFramesAvailable()
 ```
 
 #### Summary
@@ -522,7 +525,7 @@ Zero through input capacity. Overflow drops the oldest unread frames.
 Kind: `method`
 
 ```csharp
-public System.Single GetInputMixRate()
+public static System.Single GetInputMixRate()
 ```
 
 #### Summary
@@ -548,7 +551,7 @@ The actual opened input device's frequency in Hz, independent of the output rate
 Kind: `method`
 
 ```csharp
-public System.Single GetMixRate()
+public static System.Single GetMixRate()
 ```
 
 #### Summary
@@ -565,7 +568,7 @@ Gets the active audio mix frequency.
 Kind: `method`
 
 ```csharp
-public System.String[] GetOutputDeviceList()
+public static System.String[] GetOutputDeviceList()
 ```
 
 #### Summary
@@ -576,13 +579,38 @@ Lists actual output devices.
 
 A caller-owned device-name array.
 
+<a id="member-413c9a63b0f0"></a>
+### `GetOutputLatency()`
+
+Kind: `method`
+
+```csharp
+public static System.Double GetOutputLatency()
+```
+
+#### Summary
+
+Gets the currently reported native output buffering delay in seconds.
+
+#### Remarks
+
+Prepares output on first use. The live snapshot is refreshed by output callbacks, so repeated queries allocate no measured managed memory and do not join a driver callback. It describes driver buffering rather than additional operating-system, transport or physical converter delay.
+
+#### Returns
+
+The opened SDL device chunk duration plus currently queued source PCM duration.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Access is off-owner/reentrant or output buffering is unavailable.
+
 <a id="member-03b89bfc07b3"></a>
 ### `GetSpeakerMode()`
 
 Kind: `method`
 
 ```csharp
-public Electron2D.AudioServer.SpeakerMode GetSpeakerMode()
+public static Electron2D.AudioServer.SpeakerMode GetSpeakerMode()
 ```
 
 #### Summary
@@ -599,7 +627,7 @@ The current speaker selector.
 Kind: `method`
 
 ```csharp
-public System.Double GetTimeSinceLastMix()
+public static System.Double GetTimeSinceLastMix()
 ```
 
 #### Summary
@@ -616,7 +644,7 @@ Seconds, zero before native output exists.
 Kind: `method`
 
 ```csharp
-public System.Double GetTimeToNextMix()
+public static System.Double GetTimeToNextMix()
 ```
 
 #### Summary
@@ -633,7 +661,7 @@ Nonnegative seconds based on actual quantum size and mix timestamp.
 Kind: `method`
 
 ```csharp
-public System.Boolean IsBusBypassingEffects(System.Int32 busIndex)
+public static System.Boolean IsBusBypassingEffects(System.Int32 busIndex)
 ```
 
 #### Summary
@@ -654,7 +682,7 @@ False initially; gain and peak metering remain active.
 Kind: `method`
 
 ```csharp
-public System.Boolean IsBusEffectEnabled(System.Int32 busIndex, System.Int32 effectIndex)
+public static System.Boolean IsBusEffectEnabled(System.Int32 busIndex, System.Int32 effectIndex)
 ```
 
 #### Summary
@@ -676,7 +704,7 @@ True initially.
 Kind: `method`
 
 ```csharp
-public System.Boolean IsBusMute(System.Int32 index)
+public static System.Boolean IsBusMute(System.Int32 index)
 ```
 
 #### Summary
@@ -697,7 +725,7 @@ The current flag.
 Kind: `method`
 
 ```csharp
-public System.Boolean IsBusSolo(System.Int32 index)
+public static System.Boolean IsBusSolo(System.Int32 index)
 ```
 
 #### Summary
@@ -712,13 +740,38 @@ The current flag.
 
 - `index`: Live bus index.
 
+<a id="member-1c0a9c9a64e9"></a>
+### `IsStreamRegisteredAsSample(Electron2D.AudioStream)`
+
+Kind: `method`
+
+```csharp
+public static System.Boolean IsStreamRegisteredAsSample(Electron2D.AudioStream stream)
+```
+
+#### Summary
+
+Gets whether a live stream has a prepared sample snapshot in this engine session.
+
+#### Returns
+
+True after successful registration; engine closure clears registration.
+
+#### Parameters
+
+- `stream`: Borrowed stream identity.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Access is off-owner.
+
 <a id="member-262e9c62df32"></a>
 ### `Lock()`
 
 Kind: `method`
 
 ```csharp
-public System.Void Lock()
+public static System.Void Lock()
 ```
 
 #### Summary
@@ -735,7 +788,7 @@ Pair with Unlock in finally; this protects the owned bus/playback state, not arb
 Kind: `method`
 
 ```csharp
-public System.Void MoveBus(System.Int32 index, System.Int32 toIndex)
+public static System.Void MoveBus(System.Int32 index, System.Int32 toIndex)
 ```
 
 #### Summary
@@ -751,13 +804,39 @@ Moves a non-Master bus; minus one moves it to the end.
 
 - `T:System.ArgumentOutOfRangeException`: An index is invalid or identifies Master.
 
+<a id="member-6b6966f30a13"></a>
+### `RegisterStreamAsSample(Electron2D.AudioStream)`
+
+Kind: `method`
+
+```csharp
+public static System.Void RegisterStreamAsSample(Electron2D.AudioStream stream)
+```
+
+#### Summary
+
+Registers or replaces an immutable finite PCM snapshot for native sample playback.
+
+#### Remarks
+
+Preparation is cold and transactional. Existing voices retain their old snapshot; explicit registration captures later edits for subsequent voices. The weak-key cache does not retain unused resources.
+
+#### Parameters
+
+- `stream`: Borrowed sample-capable stream.
+
+#### Exceptions
+
+- `T:System.NotSupportedException`: The stream cannot be sampled.
+- `T:System.InvalidOperationException`: Access is off-owner or sampling reenters registration.
+
 <a id="member-f701186fd3f2"></a>
 ### `RemoveBus(System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public System.Void RemoveBus(System.Int32 index)
+public static System.Void RemoveBus(System.Int32 index)
 ```
 
 #### Summary
@@ -778,7 +857,7 @@ Removes a non-Master bus, redirecting unresolved sends to Master.
 Kind: `method`
 
 ```csharp
-public System.Void RemoveBusEffect(System.Int32 busIndex, System.Int32 effectIndex)
+public static System.Void RemoveBusEffect(System.Int32 busIndex, System.Int32 effectIndex)
 ```
 
 #### Summary
@@ -800,7 +879,7 @@ The removed resource remains caller-owned; old instances are disposed after nati
 Kind: `method`
 
 ```csharp
-public System.Void SetBusBypassEffects(System.Int32 busIndex, System.Boolean enable)
+public static System.Void SetBusBypassEffects(System.Int32 busIndex, System.Boolean enable)
 ```
 
 #### Summary
@@ -818,7 +897,7 @@ Bypasses or restores a bus's public effects while retaining instance state/enabl
 Kind: `method`
 
 ```csharp
-public System.Void SetBusEffectEnabled(System.Int32 busIndex, System.Int32 effectIndex, System.Boolean enabled)
+public static System.Void SetBusEffectEnabled(System.Int32 busIndex, System.Int32 effectIndex, System.Boolean enabled)
 ```
 
 #### Summary
@@ -837,7 +916,7 @@ Enables or disables an effect without recreating its state.
 Kind: `method`
 
 ```csharp
-public System.Void SetBusMute(System.Int32 index, System.Boolean enable)
+public static System.Void SetBusMute(System.Int32 index, System.Boolean enable)
 ```
 
 #### Summary
@@ -855,7 +934,7 @@ Sets the bus mute flag and updates live native gains.
 Kind: `method`
 
 ```csharp
-public System.Void SetBusName(System.Int32 index, System.String name)
+public static System.Void SetBusName(System.Int32 index, System.String name)
 ```
 
 #### Summary
@@ -877,7 +956,7 @@ Renames a bus, updating named sends and resolving duplicate names.
 Kind: `method`
 
 ```csharp
-public System.Void SetBusSend(System.Int32 index, System.String send)
+public static System.Void SetBusSend(System.Int32 index, System.String send)
 ```
 
 #### Summary
@@ -895,7 +974,7 @@ Sets a non-Master bus send target.
 Kind: `method`
 
 ```csharp
-public System.Void SetBusSolo(System.Int32 index, System.Boolean enable)
+public static System.Void SetBusSolo(System.Int32 index, System.Boolean enable)
 ```
 
 #### Summary
@@ -913,7 +992,7 @@ Sets the bus solo flag and updates live native gains.
 Kind: `method`
 
 ```csharp
-public System.Void SetBusVolumeDB(System.Int32 index, System.Single volumeDB)
+public static System.Void SetBusVolumeDB(System.Int32 index, System.Single volumeDB)
 ```
 
 #### Summary
@@ -935,7 +1014,7 @@ Sets finite bus gain in decibels.
 Kind: `method`
 
 ```csharp
-public System.Void SetBusVolumeLinear(System.Int32 index, System.Single volumeLinear)
+public static System.Void SetBusVolumeLinear(System.Int32 index, System.Single volumeLinear)
 ```
 
 #### Summary
@@ -953,7 +1032,7 @@ Sets nonnegative finite linear bus gain.
 Kind: `method`
 
 ```csharp
-public System.Void SetInputDeviceActive(System.Boolean active)
+public static System.Void SetInputDeviceActive(System.Boolean active)
 ```
 
 #### Summary
@@ -978,7 +1057,7 @@ Repeated requests are idempotent. Activation resets empty input history only whe
 Kind: `method`
 
 ```csharp
-public System.Void SwapBusEffects(System.Int32 busIndex, System.Int32 effectIndex, System.Int32 byEffectIndex)
+public static System.Void SwapBusEffects(System.Int32 busIndex, System.Int32 effectIndex, System.Int32 byEffectIndex)
 ```
 
 #### Summary
@@ -997,7 +1076,7 @@ Swaps two configured effects and recreates their bus's complete processing state
 Kind: `method`
 
 ```csharp
-public System.Void Unlock()
+public static System.Void Unlock()
 ```
 
 #### Summary
@@ -1031,7 +1110,7 @@ The process-wide service has process lifetime; engine teardown closes its native
 Kind: `property`
 
 ```csharp
-public System.Int32 BusCount { get; set; }
+public static System.Int32 BusCount { get; set; }
 ```
 
 #### Summary
@@ -1053,7 +1132,7 @@ One initially; values must be between one and 255.
 Kind: `property`
 
 ```csharp
-public System.String InputDevice { get; set; }
+public static System.String InputDevice { get; set; }
 ```
 
 #### Summary
@@ -1075,22 +1154,32 @@ Default initially. A successful switch resets input history and reader cursors.
 - `T:System.InvalidOperationException`: Access is off-owner or native preparation fails.
 - `T:System.NotSupportedException`: The opened device has unsupported frequency or quantum dimensions.
 
-<a id="member-828232fff6d1"></a>
-### `Instance`
+<a id="member-8a7424c69c3d"></a>
+### `OutputDevice`
 
 Kind: `property`
 
 ```csharp
-public static Electron2D.AudioServer Instance { get;  }
+public static System.String OutputDevice { get; set; }
 ```
 
 #### Summary
 
-Gets the process-wide audio service.
+Gets or sets the playback device by its exact enumerated name.
+
+#### Remarks
+
+Selection prepares a new native output stream while retaining the mix format, source playback, bus graph and effect histories. Mixing pauses during the switch. Invalid selection preserves the prior stream and requested name. The preference survives output closure.
 
 #### Value
 
-The borrowed singleton; applications configure it rather than disposing it.
+Default initially, following the system default playback route.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The name is null.
+- `T:System.ArgumentException`: The exact name is unavailable.
+- `T:System.InvalidOperationException`: Access is off-owner/reentrant or native output preparation fails.
 
 <a id="member-a44f16eb0ae7"></a>
 ### `PlaybackSpeedScale`
@@ -1098,7 +1187,7 @@ The borrowed singleton; applications configure it rather than disposing it.
 Kind: `property`
 
 ```csharp
-public System.Single PlaybackSpeedScale { get; set; }
+public static System.Single PlaybackSpeedScale { get; set; }
 ```
 
 #### Summary
@@ -1112,3 +1201,4 @@ One initially; actual player pitch combines this value with its local scale.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The value is nonpositive or nonfinite.
+- `T:System.NotSupportedException`: Prepared native sample effective pitch is unsupported; the old configuration is restored.

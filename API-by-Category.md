@@ -8,14 +8,15 @@ Browse the public runtime API by domain.
 
 | Category | Types |
 | --- | ---: |
-| [Core](API-Core) | 43 |
-| [Input](API-Input) | 31 |
-| [Scene](API-Scene) | 61 |
+| [Core](API-Core) | 41 |
+| [Input](API-Input) | 29 |
+| [Scene](API-Scene) | 100 |
 | [Localization](API-Localization) | 4 |
-| [Resources](API-Resources) | 60 |
+| [Resources](API-Resources) | 65 |
 | [Display](API-Display) | 9 |
-| [Rendering](API-Rendering) | 73 |
+| [Rendering](API-Rendering) | 85 |
+| [Networking](API-Networking) | 70 |
 | [Navigation](API-Navigation) | 5 |
 | [Physics](API-Physics) | 50 |
-| [Audio](API-Audio) | 35 |
-| [Other](API-Other) | 18 |
+| [Audio](API-Audio) | 74 |
+| [Other](API-Other) | 26 |

@@ -36,8 +36,8 @@ public class Electron2D.AspectRatioContainer
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-215198d12cd4) | method |  |
 | [`protected override Electron2D.Vector2 OnGetMinimumSize()`](#member-d3934fdc7b4a) | method |  |
 | [`protected override System.Void OnNotification(System.Int32 what)`](#member-9224bfdb4ff5) | method |  |
-| [`public Electron2D.AspectRatioContainer.AlignmentMode AlignmentHorizontal { get; set; }`](#member-6dc4dfe5189b) | property | Gets or sets horizontal alignment of the aspect rectangle. |
-| [`public Electron2D.AspectRatioContainer.AlignmentMode AlignmentVertical { get; set; }`](#member-60352bfc4eb7) | property | Gets or sets vertical alignment of the aspect rectangle. |
+| [`public Electron2D.AlignmentMode AlignmentHorizontal { get; set; }`](#member-6dc4dfe5189b) | property | Gets or sets horizontal alignment of the aspect rectangle. |
+| [`public Electron2D.AlignmentMode AlignmentVertical { get; set; }`](#member-60352bfc4eb7) | property | Gets or sets vertical alignment of the aspect rectangle. |
 | [`public System.Single Ratio { get; set; }`](#member-3d43a47052d3) | property | Gets or sets the finite positive target width divided by height. |
 | [`public Electron2D.AspectRatioContainer.StretchMode Stretch { get; set; }`](#member-b17f8ec974be) | property | Gets or sets the aspect sizing policy. |
 
@@ -116,7 +116,7 @@ protected override System.Void OnNotification(System.Int32 what)
 Kind: `property`
 
 ```csharp
-public Electron2D.AspectRatioContainer.AlignmentMode AlignmentHorizontal { get; set; }
+public Electron2D.AlignmentMode AlignmentHorizontal { get; set; }
 ```
 
 #### Summary
@@ -137,7 +137,7 @@ Center initially; RTL mirrors the result.
 Kind: `property`
 
 ```csharp
-public Electron2D.AspectRatioContainer.AlignmentMode AlignmentVertical { get; set; }
+public Electron2D.AlignmentMode AlignmentVertical { get; set; }
 ```
 
 #### Summary

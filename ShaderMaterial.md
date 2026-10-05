@@ -23,7 +23,7 @@ public sealed class Electron2D.ShaderMaterial
 
 ### Remarks
 
-A null shader uses normal color drawing. An assigned shader requires the GPU backend, including an identity shader. Shader resources are borrowed; resource duplication follows the requested graph policy. Reserved TIME is filled by the renderer and excluded from parameter access, stored properties and value migration.
+A null shader uses normal color drawing. An assigned shader requires the GPU backend, including an identity shader. Shader resources are borrowed; resource duplication follows the requested graph policy. Reserved TIME and SCREEN_PIXEL_SIZE uniforms and SCREEN_TEXTURE sampling are filled by the renderer and excluded from parameter access, stored properties and value migration.
 
 **Inherits:** [Material](Material)
 
@@ -39,11 +39,11 @@ A null shader uses normal color drawing. An assigned shader requires the GPU bac
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-dc4a7e2cf5fe) | method |  |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-85e6aee8bd14) | method |  |
 | [`public Electron2D.Texture GetShaderParameter(System.String name)`](#member-0d2f5bf4cdc2) | method | Gets the explicitly assigned texture override for a sampled 2D shader parameter. |
-| [`public T GetShaderParameter<T>(System.String name)`](#member-08cc30ab39aa) | method |  |
-| [`public T[] GetShaderParameterArray<T>(System.String name)`](#member-003e3fc63e57) | method |  |
+| [`public T GetShaderParameter<T>(System.String name)`](#member-08cc30ab39aa) | method | Reads a typed scalar, vector or matrix material uniform. |
+| [`public T[] GetShaderParameterArray<T>(System.String name)`](#member-003e3fc63e57) | method | Returns a copy of a fixed-size array uniform. |
 | [`public System.Void SetShaderParameter(System.String name, Electron2D.Texture texture)`](#member-2e0ea9063992) | method | Sets a borrowed texture override for a sampled 2D shader parameter. |
-| [`public System.Void SetShaderParameter<T>(System.String name, ReadOnlySpan<T> values)`](#member-a59723fdc4a3) | method |  |
-| [`public System.Void SetShaderParameter<T>(System.String name, T value)`](#member-9d0aaabfec81) | method |  |
+| [`public System.Void SetShaderParameter<T>(System.String name, ReadOnlySpan<T> values)`](#member-a59723fdc4a3) | method | Replaces every element of a fixed-size array uniform. |
+| [`public System.Void SetShaderParameter<T>(System.String name, T value)`](#member-9d0aaabfec81) | method | Sets a typed scalar, vector or matrix material uniform. |
 | [`public Electron2D.Shader Shader { get; set; }`](#member-dc0ba82bdd00) | property | Gets or sets the borrowed shader applied to canvas fragments. |
 
 ## Member Details
@@ -133,6 +133,24 @@ Kind: `method`
 public T GetShaderParameter<T>(System.String name)
 ```
 
+#### Summary
+
+Reads a typed scalar, vector or matrix material uniform.
+
+#### Returns
+
+The current value; initially identity for matrices and zero for other stored components. Boolean vectors return only their represented low mask bits. Color mapped from float3 always has alpha one. Transform mapped from float2x2 always has zero Origin.
+
+#### Parameters
+
+- `name`: The exact, case-sensitive uniform member name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The name, type or scalar/array shape does not match.
+- `T:System.InvalidOperationException`: No shader is assigned.
+- `T:System.ObjectDisposedException`: The material or shader is disposed.
+
 <a id="member-003e3fc63e57"></a>
 ### `GetShaderParameterArray(System.String)`
 
@@ -141,6 +159,24 @@ Kind: `method`
 ```csharp
 public T[] GetShaderParameterArray<T>(System.String name)
 ```
+
+#### Summary
+
+Returns a copy of a fixed-size array uniform.
+
+#### Returns
+
+An independent array with the reflected length; initially identity matrices or zero components. Boolean scalar arrays use bool elements; boolean vector arrays use int masks. Float3 Color elements always have alpha one; float2x2 Transform elements always have zero Origin.
+
+#### Parameters
+
+- `name`: The exact, case-sensitive array member name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The name, element type or scalar/array shape does not match.
+- `T:System.InvalidOperationException`: No shader is assigned.
+- `T:System.ObjectDisposedException`: The material or shader is disposed.
 
 <a id="member-2e0ea9063992"></a>
 ### `SetShaderParameter(System.String, Electron2D.Texture)`
@@ -179,6 +215,25 @@ Kind: `method`
 public System.Void SetShaderParameter<T>(System.String name, ReadOnlySpan<T> values)
 ```
 
+#### Summary
+
+Replaces every element of a fixed-size array uniform.
+
+#### Remarks
+
+Validation completes before mutation; a failure preserves all prior elements. The renderer handles reflected padding. A successful replacement emits Changed.
+
+#### Parameters
+
+- `name`: The exact, case-sensitive array member name.
+- `values`: Values copied into the material, with exactly the reflected array length. Boolean vectors use one int mask per vector.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The name, element type, array length or a floating-point value is invalid.
+- `T:System.InvalidOperationException`: No shader is assigned.
+- `T:System.ObjectDisposedException`: The material or shader is disposed.
+
 <a id="member-9d0aaabfec81"></a>
 ### `SetShaderParameter(System.String, T)`
 
@@ -187,6 +242,25 @@ Kind: `method`
 ```csharp
 public System.Void SetShaderParameter<T>(System.String name, T value)
 ```
+
+#### Summary
+
+Sets a typed scalar, vector or matrix material uniform.
+
+#### Remarks
+
+Matrices start at identity; other stored components start at zero. Updates affect every node sharing the material, without QueueRedraw or a managed allocation after initialization. Floating-point values, including unused Color alpha and Transform Origin, must be finite. Changed is emitted after mutation. Shader replacement retains values whose names, logical element types (including boolean width) and array lengths still match.
+
+#### Parameters
+
+- `name`: The exact, case-sensitive uniform member name.
+- `value`: The new value. Color maps RGB to float3 or RGBA to float4 without color-space conversion. Rect2 maps position and size to float4. Integer vectors preserve component bits for signed or unsigned shader vectors. Logical bool uses bool; bool2/3/4 use an int mask whose low bits select true components. Higher bits are ignored. Transform supplies its X/Y basis to float2x2; Origin is not stored.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The name, element type or scalar/array shape does not match, or a value is nonfinite.
+- `T:System.InvalidOperationException`: No shader is assigned.
+- `T:System.ObjectDisposedException`: The material or shader is disposed.
 
 <a id="member-dc0ba82bdd00"></a>
 ### `Shader`

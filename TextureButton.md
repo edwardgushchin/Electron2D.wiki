@@ -43,7 +43,7 @@ The normal, pressed, hover and mask resources determine the minimum in that orde
 | [`public System.Boolean FlipH { get; set; }`](#member-7223c49e2ca3) | property | Gets or sets horizontal reflection of the drawn images, without reflecting the input mask. |
 | [`public System.Boolean FlipV { get; set; }`](#member-1db41a299b43) | property | Gets or sets vertical reflection of the drawn images, without reflecting the input mask. |
 | [`public System.Boolean IgnoreTextureSize { get; set; }`](#member-559029aad489) | property | Gets or sets whether textures and the bitmap are excluded from the intrinsic minimum. |
-| [`public Electron2D.TextureButtonStretchMode StretchMode { get; set; }`](#member-0cca8e24217c) | property | Gets or sets image placement inside the control rectangle. |
+| [`public Electron2D.TextureStretchMode StretchMode { get; set; }`](#member-0cca8e24217c) | property | Gets or sets image placement inside the control rectangle. |
 | [`public Electron2D.BitMap TextureClickMask { get; set; }`](#member-13b9cf0319af) | property | Gets or sets the borrowed TextureClickMask resource. |
 | [`public Electron2D.Texture TextureDisabled { get; set; }`](#member-71c5b5a1939a) | property | Gets or sets the borrowed TextureDisabled resource. |
 | [`public Electron2D.Texture TextureFocused { get; set; }`](#member-8aafaf8559ed) | property | Gets or sets the borrowed TextureFocused resource. |
@@ -209,7 +209,7 @@ False initially; true supplies a zero intrinsic minimum.
 Kind: `property`
 
 ```csharp
-public Electron2D.TextureButtonStretchMode StretchMode { get; set; }
+public Electron2D.TextureStretchMode StretchMode { get; set; }
 ```
 
 #### Summary
