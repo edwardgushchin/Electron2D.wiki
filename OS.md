@@ -652,6 +652,10 @@ Gets the current native standard-error device type without writing to it.
 
 The device type; an absent handle is Invalid.
 
+#### Exceptions
+
+- `T:System.PlatformNotSupportedException`: The host lacks a standard-handle adapter.
+
 <a id="member-a532e24f0053"></a>
 ### `GetSTDINType()`
 
@@ -689,6 +693,10 @@ Gets the current native standard-output device type without writing to it.
 #### Returns
 
 The device type; an absent handle is Invalid.
+
+#### Exceptions
+
+- `T:System.PlatformNotSupportedException`: The host lacks a standard-handle adapter.
 
 <a id="member-4eda05a2aaa8"></a>
 ### `GetSystemDir(Electron2D.OS.SystemDir, System.Boolean)`
@@ -1045,6 +1053,7 @@ Terminates one native process without terminating its descendants.
 
 #### Exceptions
 
+- `T:System.PlatformNotSupportedException`: The host cannot terminate independent processes.
 - `T:System.ArgumentException`: The process no longer exists.
 - `T:System.ComponentModel.Win32Exception`: The operating system denies termination.
 - `T:System.IO.IOException`: The native child cannot be terminated.
