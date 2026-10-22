@@ -1286,7 +1286,7 @@ Decodes a WebP buffer and replaces the image atomically.
 
 #### Remarks
 
-Produces RGBA8 without mipmaps. Animated input supplies its first frame. Failure preserves pixels; success emits Changed.
+Uses the private native codec to produce RGBA8 without mipmaps. Animated input supplies its first composited frame. Failure preserves pixels; success emits Changed.
 
 #### Parameters
 
