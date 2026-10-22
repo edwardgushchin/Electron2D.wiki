@@ -36,7 +36,6 @@ public sealed class Electron2D.AnimationNodeTimeSeek
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-c143b147abd5) | method |  |
 | [`protected override System.String OnGetCaption()`](#member-29a3ad10680c) | method |  |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.AnimationParameter> OnGetParameterList()`](#member-207f51a1be35) | method |  |
-| [`protected override System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)`](#member-2154225a2cfc) | method |  |
 | [`public System.Boolean ExplicitElapse { get; set; }`](#member-a3a903627167) | property | Gets or sets whether a request is treated as isExternalSeeking seeking; initially true. |
 
 ## Member Details
@@ -114,15 +113,6 @@ Kind: `method`
 
 ```csharp
 protected override System.Collections.Generic.IEnumerable<Electron2D.AnimationParameter> OnGetParameterList()
-```
-
-<a id="member-2154225a2cfc"></a>
-### `OnProcess(System.Double, System.Boolean, System.Boolean, System.Boolean)`
-
-Kind: `method`
-
-```csharp
-protected override System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)
 ```
 
 <a id="member-a3a903627167"></a>

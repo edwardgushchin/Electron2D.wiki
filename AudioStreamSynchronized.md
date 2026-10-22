@@ -284,7 +284,7 @@ Sets the live volume of one child without restarting playback.
 
 #### Remarks
 
-Does not raise Changed. Mixing reads the coefficient before each child block; a zero coefficient still advances the child in sync. Successful edits do not allocate.
+Does not raise Changed. Mixing reads the coefficient before each child block; a zero coefficient still advances the child in sync. Coefficient publication is atomic on 32-bit hosts too. Successful edits do not allocate.
 
 #### Parameters
 

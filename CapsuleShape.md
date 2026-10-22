@@ -23,7 +23,7 @@ public sealed class Electron2D.CapsuleShape
 
 ### Remarks
 
-A direct Electron2D.CollisionShape borrows this resource. Center segments within the physics backend's linear tolerance use a circular fixture while public dimensions and bounds remain exact.
+A direct Electron2D.CollisionShape borrows this resource. Center segments within the physics backend's linear tolerance use a circular fixture while public dimensions and bounds remain exact. A circle centered on a noncollapsed core receives a perpendicular unit contact normal.
 
 **Inherits:** [Shape](Shape)
 
@@ -36,6 +36,7 @@ A direct Electron2D.CollisionShape borrows this resource. Center segments within
 | [`public CapsuleShape()`](#member-3be2d84cbce2) | constructor | Creates a capsule with ten-unit radius and thirty-unit full height. |
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-a6210b9e2fb4) | method |  |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-47a5cbdf65bb) | method |  |
+| [`protected override Electron2D.ShapeGeometry GetGeometryCore()`](#member-04842a5b3435) | method |  |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-9ee74dceed70) | method |  |
 | [`public override Electron2D.Rect2 GetRect()`](#member-0ba0a3bb124c) | method |  |
 | [`public System.Single Height { get; set; }`](#member-f21c32171473) | property | Gets or sets the nonnegative finite full height, including both end caps. |
@@ -73,6 +74,15 @@ Kind: `method`
 
 ```csharp
 protected override Electron2D.Resource CreateDuplicateInstance()
+```
+
+<a id="member-04842a5b3435"></a>
+### `GetGeometryCore()`
+
+Kind: `method`
+
+```csharp
+protected override Electron2D.ShapeGeometry GetGeometryCore()
 ```
 
 <a id="member-9ee74dceed70"></a>
@@ -113,6 +123,7 @@ Thirty by default; decreasing it below twice the radius also decreases the radiu
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The height is negative or nonfinite.
+- `T:System.InvalidOperationException`: A borrower owner, phase or geometry/authoring hook or shape-pair use rejects the edit before mutation.
 
 <a id="member-e7a54c3865ee"></a>
 ### `MidHeight`
@@ -134,6 +145,7 @@ Ten by default; this is Electron2D.CapsuleShape.Height minus twice Electron2D.Ca
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The height is negative, nonfinite, or makes the full height overflow.
+- `T:System.InvalidOperationException`: A borrower owner, phase or geometry/authoring hook or shape-pair use rejects the edit before mutation.
 
 <a id="member-45cac75d662d"></a>
 ### `Radius`
@@ -155,3 +167,4 @@ Ten by default; increasing it beyond half the height also increases the height.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The radius is negative, nonfinite, or its diameter overflows.
+- `T:System.InvalidOperationException`: A borrower owner, phase or geometry/authoring hook or shape-pair use rejects the edit before mutation.

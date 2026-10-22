@@ -36,6 +36,8 @@ Polygons wider than one backend fixture are partitioned into convex pieces. A di
 | [`public ConvexPolygonShape()`](#member-eac340b4cc25) | constructor | Creates an empty polygon with no collision fixture. |
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-ff4bd4a9e2ea) | method |  |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-fc4e41dc2e9d) | method |  |
+| [`protected override Electron2D.ShapeGeometry GetGeometryCore()`](#member-b6afabef5ac5) | method |  |
+| [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-fabaed9ade2f) | method |  |
 | [`public override Electron2D.Rect2 GetRect()`](#member-fac4fb01d720) | method |  |
 | [`public System.Void SetPointCloud(System.ReadOnlySpan<Electron2D.Vector2> pointCloud)`](#member-2e43d3945aae) | method | Computes the convex hull of a point cloud and assigns it as Electron2D.ConvexPolygonShape.Points. |
 | [`public Electron2D.Vector2[] Points { get; set; }`](#member-85d730da3d1f) | property | Gets or sets a caller-owned array of perimeter-ordered convex vertices. |
@@ -73,6 +75,24 @@ Kind: `method`
 protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
+<a id="member-b6afabef5ac5"></a>
+### `GetGeometryCore()`
+
+Kind: `method`
+
+```csharp
+protected override Electron2D.ShapeGeometry GetGeometryCore()
+```
+
+<a id="member-fabaed9ade2f"></a>
+### `GetPropertyDescriptors()`
+
+Kind: `method`
+
+```csharp
+protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()
+```
+
 <a id="member-fac4fb01d720"></a>
 ### `GetRect()`
 
@@ -102,6 +122,7 @@ Computes the convex hull of a point cloud and assigns it as Electron2D.ConvexPol
 #### Exceptions
 
 - `T:System.ArgumentException`: The cloud has fewer than three noncollinear hull points or an invalid coordinate.
+- `T:System.InvalidOperationException`: A borrower owner, phase or geometry/authoring hook rejects the edit before mutation.
 
 <a id="member-85d730da3d1f"></a>
 ### `Points`
@@ -128,3 +149,4 @@ Empty by default; clockwise and counterclockwise orders are accepted.
 
 - `T:System.ArgumentNullException`: The assigned array is null.
 - `T:System.ArgumentException`: The nonempty contour is nonfinite, nonconvex, degenerate or outside the finite solver range.
+- `T:System.InvalidOperationException`: A borrower owner, phase or geometry/authoring hook rejects the edit before mutation.

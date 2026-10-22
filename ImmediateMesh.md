@@ -23,7 +23,7 @@ public sealed class Electron2D.ImmediateMesh
 
 ### Remarks
 
-A draft is invisible until SurfaceEnd succeeds. Completed surfaces use copied ArrayMesh storage and the ordinary mesh renderer. Methods are serialized; callers must synchronize a whole begin/end sequence when sharing a builder. Structural construction may allocate; replay does not rebuild geometry. Materials are borrowed. Duplication copies completed surfaces, not an active draft.
+A draft is invisible until SurfaceEnd succeeds. Completed surfaces use copied ArrayMesh storage and the ordinary mesh renderer. Methods are serialized; callers must synchronize a whole begin/end sequence when sharing a builder. Structural construction may allocate; replay does not rebuild geometry. Materials are borrowed. Duplication and file storage copy completed surfaces, not an active draft.
 
 **Inherits:** [Mesh](Mesh)
 
@@ -38,6 +38,7 @@ A draft is invisible until SurfaceEnd succeeds. Completed surfaces use copied Ar
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-1cecbe7d0575) | method |  |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-f9297d9d2fd8) | method |  |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-4bff013aa6a1) | method |  |
+| [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-a7bd2386f2e7) | method |  |
 | [`protected override System.Int32 OnGetSurfaceCount()`](#member-3bde5ec9501d) | method |  |
 | [`protected override System.Int32 OnSurfaceGetArrayIndexLen(System.Int32 surfaceIndex)`](#member-9bf67407a248) | method |  |
 | [`protected override System.Int32 OnSurfaceGetArrayLen(System.Int32 surfaceIndex)`](#member-9188aabf6813) | method |  |
@@ -46,11 +47,14 @@ A draft is invisible until SurfaceEnd succeeds. Completed surfaces use copied Ar
 | [`protected override Electron2D.Material OnSurfaceGetMaterial(System.Int32 surfaceIndex)`](#member-9e036e4ea5af) | method |  |
 | [`protected override Electron2D.Mesh.PrimitiveType OnSurfaceGetPrimitiveType(System.Int32 surfaceIndex)`](#member-c9435adbfad8) | method |  |
 | [`protected override System.Void OnSurfaceSetMaterial(System.Int32 surfaceIndex, Electron2D.Material material)`](#member-cfa01aabb84e) | method |  |
-| [`public System.Void SurfaceAddVertex2D(Electron2D.Vector2 vertex)`](#member-314240494a5e) | method | Appends a finite local vertex using the current color and primary UV. |
+| [`public System.Void SurfaceAddVertex2D(Electron2D.Vector2 vertex)`](#member-314240494a5e) | method | Appends a finite local vertex using the current color and texture-coordinate channels. |
 | [`public System.Void SurfaceBegin(Electron2D.Mesh.PrimitiveType primitive, Electron2D.Material material = null)`](#member-244093a30b9f) | method | Begins an invisible surface using the selected topology and borrowed material. |
 | [`public System.Void SurfaceEnd()`](#member-9a736d60b3c7) | method | Validates and commits the draft, then emits Changed outside the storage lock. |
 | [`public System.Void SurfaceSetColor(Electron2D.Color color)`](#member-b35b977a9981) | method | Sets the current color, enabling the color channel on its first call. |
+| [`public System.Void SurfaceSetNormal(Electron2D.Vector3 normal)`](#member-9dbd594d2fae) | method | Assigns the current mesh-local normal and backfills the draft on first activation. |
+| [`public System.Void SurfaceSetTangent(Electron2D.Vector4 tangent)`](#member-55f9e9697c70) | method | Assigns the current tangent and backfills the draft on first activation. |
 | [`public System.Void SurfaceSetUV(Electron2D.Vector2 uv)`](#member-3597f81187ff) | method | Sets the current primary UV, enabling that channel on its first call. |
+| [`public System.Void SurfaceSetUV2(Electron2D.Vector2 uv2)`](#member-927d9d01e14c) | method | Sets the current secondary UV, enabling that channel on its first call. |
 
 ## Member Details
 
@@ -113,6 +117,15 @@ Kind: `method`
 
 ```csharp
 protected override System.Void Dispose(System.Boolean disposing)
+```
+
+<a id="member-a7bd2386f2e7"></a>
+### `GetPropertyDescriptors()`
+
+Kind: `method`
+
+```csharp
+protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()
 ```
 
 <a id="member-3bde5ec9501d"></a>
@@ -198,7 +211,7 @@ public System.Void SurfaceAddVertex2D(Electron2D.Vector2 vertex)
 
 #### Summary
 
-Appends a finite local vertex using the current color and primary UV.
+Appends a finite local vertex using the current color and texture-coordinate channels.
 
 #### Parameters
 
@@ -284,6 +297,40 @@ The first call also fills previously added vertices with this color. Later calls
 - `T:System.ArgumentException`: The color is not finite.
 - `T:System.ObjectDisposedException`: The mesh is disposed.
 
+<a id="member-9dbd594d2fae"></a>
+### `SurfaceSetNormal(Electron2D.Vector3)`
+
+Kind: `method`
+
+```csharp
+public System.Void SurfaceSetNormal(Electron2D.Vector3 normal)
+```
+
+#### Summary
+
+Assigns the current mesh-local normal and backfills the draft on first activation.
+
+#### Parameters
+
+- `normal`: Finite numerical direction.
+
+<a id="member-55f9e9697c70"></a>
+### `SurfaceSetTangent(Electron2D.Vector4)`
+
+Kind: `method`
+
+```csharp
+public System.Void SurfaceSetTangent(Electron2D.Vector4 tangent)
+```
+
+#### Summary
+
+Assigns the current tangent and backfills the draft on first activation.
+
+#### Parameters
+
+- `tangent`: Finite XYZ direction and W orientation.
+
 <a id="member-3597f81187ff"></a>
 ### `SurfaceSetUV(Electron2D.Vector2)`
 
@@ -304,6 +351,33 @@ The first call fills all previous vertices; subsequent calls affect only new ver
 #### Parameters
 
 - `uv`: Finite texture coordinate; values outside zero through one use the sampler policy.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No surface is being built.
+- `T:System.ArgumentException`: The coordinate is not finite.
+- `T:System.ObjectDisposedException`: The mesh is disposed.
+
+<a id="member-927d9d01e14c"></a>
+### `SurfaceSetUV2(Electron2D.Vector2)`
+
+Kind: `method`
+
+```csharp
+public System.Void SurfaceSetUV2(Electron2D.Vector2 uv2)
+```
+
+#### Summary
+
+Sets the current secondary UV, enabling that channel on its first call.
+
+#### Remarks
+
+The first call backfills previous vertices; later calls affect only new vertices. Each new surface begins without a secondary channel.
+
+#### Parameters
+
+- `uv2`: Finite coordinate independent of primary UVs.
 
 #### Exceptions
 

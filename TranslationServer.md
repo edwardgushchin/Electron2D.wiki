@@ -23,7 +23,7 @@ public static class Electron2D.TranslationServer
 
 ### Remarks
 
-Lookups use exact, case-sensitive domain, context, and source-message keys, then search the selected culture, its parents, close resource locale matches, and a configured fallback. Direct entries precede borrowed resource catalogs at each exact locale; later resource registrations win equal scores. This service does not load catalog files or implement CLDR rules.
+Lookups use exact, case-sensitive domain, context, and source-message keys. Default-aware locale scores rank selected/parent direct entries and borrowed resource catalogs before the configured fallback. Direct entries win score ties; later resource registrations win equal resource scores. Parsed locale identities are weakly retained independently of live message results. Fixed locale metadata and integer plural rules support resource catalogs.
 
 [Detailed engine reference](https://github.com/edwardgushchin/Electron2D/blob/main/docs/classes/TranslationServer.md)
 
@@ -35,20 +35,31 @@ Lookups use exact, case-sensitive domain, context, and source-message keys, then
 | [`public static System.Void AddTranslation(Electron2D.Translation translation, System.String domain = "")`](#member-6e2f5dfef3ee) | method | Registers a live translation resource for a domain. |
 | [`public static System.Void AddTranslation(System.Globalization.CultureInfo culture, System.String domain, System.String message, System.String translation, System.String context = null)`](#member-127587bc74bc) | method | Adds or replaces one singular translation. |
 | [`public static System.Void Clear()`](#member-504f1932ac98) | method | Removes all direct translations and borrowed resource registrations without disposing resources. |
-| [`public static System.Int32 CompareLocales(System.String localeA, System.String localeB)`](#member-6530246c68ec) | method | Scores how closely two supported locale names match. |
+| [`public static System.Int32 CompareLocales(System.String localeA, System.String localeB)`](#member-6530246c68ec) | method | Scores how closely two default-aware catalog locale identities match. |
 | [`public static Electron2D.Translation[] FindTranslations(System.String locale, System.Boolean exact)`](#member-761e82fafcb6) | method | Gets matching resources from the main domain. |
+| [`public static System.String FormatNumber(System.String number, System.String locale)`](#member-eed8519fdf92) | method | Converts Western digits, decimal punctuation and exponent markers to a locale's numeral system. |
+| [`public static System.String[] GetAllCountries()`](#member-3cdc14b61a66) | method | Gets all supported country codes in catalog order. |
+| [`public static System.String[] GetAllLanguages()`](#member-280fc5d4b577) | method | Gets all supported language codes in catalog order. |
+| [`public static System.String[] GetAllScripts()`](#member-c52d34cc8d65) | method | Gets all supported writing-system codes in catalog order. |
+| [`public static System.String GetCountryName(System.String country)`](#member-976b8942a729) | method | Gets the catalog's English country name, or the supplied unknown code. |
+| [`public static System.String GetLanguageName(System.String language)`](#member-bd7ffe4ed345) | method | Gets the catalog's English language name, or the supplied unknown code. |
 | [`public static System.String[] GetLoadedLocales()`](#member-4af294f4a7bd) | method | Gets distinct locale names of live resources in the main domain. |
+| [`public static System.String GetLocaleName(System.String locale)`](#member-79c2acadaa90) | method | Combines English language, optional writing-system and country names for a locale. |
 | [`public static Electron2D.TranslationDomain GetOrAddDomain(System.String name)`](#member-109d1381e0a6) | method | Returns a registered translation domain, creating it if necessary. |
+| [`public static System.String GetPercentSign(System.String locale)`](#member-281aeaaee44d) | method | Returns the percent sign used by the selected numeral system. |
+| [`public static System.String GetPluralRules(System.String locale)`](#member-52b610cbdfa4) | method | Gets the locale's fixed gettext plural definition. |
+| [`public static System.String GetScriptName(System.String script)`](#member-842fb5c97422) | method | Gets the catalog's English writing-system name, or the supplied unknown code. |
 | [`public static System.String GetToolLocale()`](#member-0572a30abcb7) | method | Gets the best loaded main-domain catalog locale for the selected culture, or the configured fallback. |
-| [`public static Electron2D.Translation GetTranslationObject(System.String locale)`](#member-b3067de8ae6b) | method | Gets the closest matching resource in the main domain. |
 | [`public static Electron2D.Translation[] GetTranslations()`](#member-5b4e2a713dc7) | method | Gets a snapshot of resources in the main domain. |
 | [`public static System.Boolean HasDomain(System.String name)`](#member-aa1e12c2c294) | method | Reports whether a named domain is registered. |
 | [`public static System.Boolean HasTranslation(Electron2D.Translation translation)`](#member-1c7471b802bb) | method | Reports whether the main domain contains a resource by identity. |
 | [`public static System.Boolean HasTranslationForLocale(System.String locale, System.Boolean exact)`](#member-719ae96a831a) | method | Reports whether the main domain has a catalog matching a locale. |
+| [`public static System.String ParseNumber(System.String number, System.String locale)`](#member-23a234fa1183) | method | Converts the selected locale's digits, decimal marker and exponent markers to Western text. |
 | [`public static System.String Pseudolocalize(System.String message)`](#member-514e3285abd8) | method | Pseudolocalizes text using the main domain's options. |
 | [`public static System.Void ReloadPseudolocalization()`](#member-bbff432cdd9c) | method | Reloads the main domain's pseudolocalization transforms from active project settings. |
 | [`public static System.Void RemoveDomain(System.String name)`](#member-9b154270c20f) | method | Removes a custom domain and its direct entries without disposing the domain or its catalogs. |
 | [`public static System.Void RemoveTranslation(Electron2D.Translation translation, System.String domain = "")`](#member-131d1a514783) | method | Unregisters a translation resource from a domain without disposing it. |
+| [`public static System.String StandardizeLocale(System.String locale, System.Boolean addDefaults = false)`](#member-21f3ef9338dd) | method | Normalizes locale aliases, separators, supported script and regional variants. |
 | [`public static System.String Translate(System.String domain, System.String message, System.String context = null)`](#member-7ae1c8e10285) | method | Resolves a singular message for the selected culture, nearby catalog locales and the project fallback. |
 | [`public static System.String TranslatePlural(System.String domain, System.String singular, System.String plural, System.Int64 count, System.String context = null)`](#member-0c3efe4fc3a2) | method | Resolves a plural message for the selected culture, nearby catalog locales and the project fallback. |
 | [`public static System.Globalization.CultureInfo Culture { get; set; }`](#member-a7721e8ce0e8) | property | Gets or sets the culture used for subsequent translation lookups. |
@@ -162,7 +173,7 @@ public static System.Int32 CompareLocales(System.String localeA, System.String l
 
 #### Summary
 
-Scores how closely two supported locale names match.
+Scores how closely two default-aware catalog locale identities match.
 
 #### Returns
 
@@ -176,7 +187,6 @@ Ten for the same normalized locale, zero for different languages, or a score aro
 #### Exceptions
 
 - `T:System.ArgumentNullException`: A locale is null.
-- `T:System.Globalization.CultureNotFoundException`: A nonidentical locale is not supported by .NET globalization.
 
 <a id="member-761e82fafcb6"></a>
 ### `FindTranslations(System.String, System.Boolean)`
@@ -200,6 +210,134 @@ An independent array of borrowed resources.
 - `locale`: The requested culture name.
 - `exact`: Whether to require an exact normalized match.
 
+<a id="member-eed8519fdf92"></a>
+### `FormatNumber(System.String, System.String)`
+
+Kind: `method`
+
+```csharp
+public static System.String FormatNumber(System.String number, System.String locale)
+```
+
+#### Summary
+
+Converts Western digits, decimal punctuation and exponent markers to a locale's numeral system.
+
+#### Returns
+
+Localized text, or the original string for an unlisted locale.
+
+#### Parameters
+
+- `number`: The nonnull input text.
+- `locale`: A nonempty locale identifier; hyphens and underscores are accepted.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The locale is empty.
+- `T:System.ArgumentNullException`: An argument is null.
+
+<a id="member-3cdc14b61a66"></a>
+### `GetAllCountries()`
+
+Kind: `method`
+
+```csharp
+public static System.String[] GetAllCountries()
+```
+
+#### Summary
+
+Gets all supported country codes in catalog order.
+
+#### Returns
+
+A caller-owned ordered array.
+
+<a id="member-280fc5d4b577"></a>
+### `GetAllLanguages()`
+
+Kind: `method`
+
+```csharp
+public static System.String[] GetAllLanguages()
+```
+
+#### Summary
+
+Gets all supported language codes in catalog order.
+
+#### Returns
+
+A caller-owned ordered array.
+
+<a id="member-c52d34cc8d65"></a>
+### `GetAllScripts()`
+
+Kind: `method`
+
+```csharp
+public static System.String[] GetAllScripts()
+```
+
+#### Summary
+
+Gets all supported writing-system codes in catalog order.
+
+#### Returns
+
+A caller-owned ordered array.
+
+<a id="member-976b8942a729"></a>
+### `GetCountryName(System.String)`
+
+Kind: `method`
+
+```csharp
+public static System.String GetCountryName(System.String country)
+```
+
+#### Summary
+
+Gets the catalog's English country name, or the supplied unknown code.
+
+#### Returns
+
+The name or unchanged unknown code.
+
+#### Parameters
+
+- `country`: Ordinal country code.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The code is null.
+
+<a id="member-bd7ffe4ed345"></a>
+### `GetLanguageName(System.String)`
+
+Kind: `method`
+
+```csharp
+public static System.String GetLanguageName(System.String language)
+```
+
+#### Summary
+
+Gets the catalog's English language name, or the supplied unknown code.
+
+#### Returns
+
+The name or unchanged unknown code.
+
+#### Parameters
+
+- `language`: Ordinal language code.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The code is null.
+
 <a id="member-4af294f4a7bd"></a>
 ### `GetLoadedLocales()`
 
@@ -216,6 +354,31 @@ Gets distinct locale names of live resources in the main domain.
 #### Returns
 
 An independent array of locale names.
+
+<a id="member-79c2acadaa90"></a>
+### `GetLocaleName(System.String)`
+
+Kind: `method`
+
+```csharp
+public static System.String GetLocaleName(System.String locale)
+```
+
+#### Summary
+
+Combines English language, optional writing-system and country names for a locale.
+
+#### Returns
+
+Language, optional parenthesized script, and optional comma-separated country.
+
+#### Parameters
+
+- `locale`: A locale identifier.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The locale is null.
 
 <a id="member-109d1381e0a6"></a>
 ### `GetOrAddDomain(System.String)`
@@ -238,6 +401,81 @@ A caller-visible borrowed domain; disposing it removes its registration.
 
 - `name`: The exact case-sensitive domain name; empty selects the main domain.
 
+<a id="member-281aeaaee44d"></a>
+### `GetPercentSign(System.String)`
+
+Kind: `method`
+
+```csharp
+public static System.String GetPercentSign(System.String locale)
+```
+
+#### Summary
+
+Returns the percent sign used by the selected numeral system.
+
+#### Returns
+
+The locale's sign, or % for an unlisted locale.
+
+#### Parameters
+
+- `locale`: A nonempty locale identifier.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The locale is empty.
+
+<a id="member-52b610cbdfa4"></a>
+### `GetPluralRules(System.String)`
+
+Kind: `method`
+
+```csharp
+public static System.String GetPluralRules(System.String locale)
+```
+
+#### Summary
+
+Gets the locale's fixed gettext plural definition.
+
+#### Returns
+
+The nplurals/selector definition, or empty for an unknown language.
+
+#### Parameters
+
+- `locale`: A locale identifier, including supported aliases and region overrides.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The locale is null.
+
+<a id="member-842fb5c97422"></a>
+### `GetScriptName(System.String)`
+
+Kind: `method`
+
+```csharp
+public static System.String GetScriptName(System.String script)
+```
+
+#### Summary
+
+Gets the catalog's English writing-system name, or the supplied unknown code.
+
+#### Returns
+
+The name or unchanged unknown code.
+
+#### Parameters
+
+- `script`: Ordinal writing-system code.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The code is null.
+
 <a id="member-0572a30abcb7"></a>
 ### `GetToolLocale()`
 
@@ -253,32 +491,11 @@ Gets the best loaded main-domain catalog locale for the selected culture, or the
 
 #### Remarks
 
-Reuses the domain's internal catalog snapshot and compares already normalized locale names without allocating. Catalog locale changes are observed on every lookup.
+Reuses the domain's internal catalog snapshot and compares prepared default-aware locale identities without allocating after preparation. Catalog locale changes are observed on every lookup.
 
 #### Returns
 
 The matching catalog locale, the current culture for an exact match, or the fallback locale.
-
-<a id="member-b3067de8ae6b"></a>
-### `GetTranslationObject(System.String)`
-
-Kind: `method`
-
-```csharp
-public static Electron2D.Translation GetTranslationObject(System.String locale)
-```
-
-#### Summary
-
-Gets the closest matching resource in the main domain.
-
-#### Returns
-
-A borrowed resource, or null.
-
-#### Parameters
-
-- `locale`: The requested culture name.
 
 <a id="member-5b4e2a713dc7"></a>
 ### `GetTranslations()`
@@ -361,6 +578,33 @@ True when a matching resource exists.
 - `locale`: The requested culture name.
 - `exact`: Whether to require an exact normalized match.
 
+<a id="member-23a234fa1183"></a>
+### `ParseNumber(System.String, System.String)`
+
+Kind: `method`
+
+```csharp
+public static System.String ParseNumber(System.String number, System.String locale)
+```
+
+#### Summary
+
+Converts the selected locale's digits, decimal marker and exponent markers to Western text.
+
+#### Returns
+
+Parsed text, or the original string for an unlisted locale.
+
+#### Parameters
+
+- `number`: The nonnull input text.
+- `locale`: A nonempty locale identifier; hyphens and underscores are accepted.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The locale is empty.
+- `T:System.ArgumentNullException`: An argument is null.
+
 <a id="member-514e3285abd8"></a>
 ### `Pseudolocalize(System.String)`
 
@@ -397,7 +641,11 @@ Reloads the main domain's pseudolocalization transforms from active project sett
 
 #### Remarks
 
-The runtime enablement switch is unchanged; the project switch is sampled when an Engine run starts. This managed reload does not reload asset remaps or notify an active scene of a translation change.
+The runtime enablement switch is unchanged; the project switch is sampled when an Engine run starts. After applying every option, the attached application loop receives a synchronous translation notification. Associated localized resources reload before that notification. Active scene delivery requires its owner thread. Configured file reloads allocate and may block; errors preserve completed changes.
+
+#### Exceptions
+
+- `T:System.Exception`: Option preparation or application notification fails; committed options remain visible.
 
 <a id="member-9b154270c20f"></a>
 ### `RemoveDomain(System.String)`
@@ -438,6 +686,36 @@ Unregisters a translation resource from a domain without disposing it.
 
 - `T:System.ArgumentNullException`: An argument is null.
 
+<a id="member-21f3ef9338dd"></a>
+### `StandardizeLocale(System.String, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.String StandardizeLocale(System.String locale, System.Boolean addDefaults = false)
+```
+
+#### Summary
+
+Normalizes locale aliases, separators, supported script and regional variants.
+
+#### Remarks
+
+Catalog casing is significant. This source normalization does not require a platform globalization entry.
+
+#### Returns
+
+A language[_Script][_COUNTRY][_variant] identifier.
+
+#### Parameters
+
+- `locale`: Locale text; empty remains empty.
+- `addDefaults`: Adds catalog script/country defaults for ambiguous languages.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The locale is null.
+
 <a id="member-7ae1c8e10285"></a>
 ### `Translate(System.String, System.String, System.String)`
 
@@ -453,7 +731,7 @@ Resolves a singular message for the selected culture, nearby catalog locales and
 
 #### Returns
 
-The first matching direct or resource translation, or message when none exists or translation is disabled.
+The highest-ranked direct or resource translation, or message when none exists or translation is disabled.
 
 #### Parameters
 
@@ -513,6 +791,10 @@ public static System.Globalization.CultureInfo Culture { get; set; }
 
 Gets or sets the culture used for subsequent translation lookups.
 
+#### Remarks
+
+A different culture name reloads associated localized resources, then synchronously notifies Electron2D.Engine.MainLoop after commitment and release of the setter's catalog lock. Equal-name assignment retains the supplied managed culture without another reload or notification. Configured file reloads allocate and may block. An active SceneTree requires its owner; independent library trees are notified explicitly. Resource errors are collected after later resources are attempted and application notification still runs. A failure does not roll back the committed culture or completed resource copies.
+
 #### Value
 
 The process-wide lookup culture, initialized from System.Globalization.CultureInfo.CurrentUICulture and sampled again at Engine startup unless a project test locale is configured.
@@ -520,6 +802,7 @@ The process-wide lookup culture, initialized from System.Globalization.CultureIn
 #### Exceptions
 
 - `T:System.ArgumentNullException`: The assigned value is null.
+- `T:System.Exception`: The active application loop rejects notification or an observer fails after commitment.
 
 <a id="member-8e5f9fb8e2e1"></a>
 ### `PseudolocalizationEnabled`
@@ -533,3 +816,15 @@ public static System.Boolean PseudolocalizationEnabled { get; set; }
 #### Summary
 
 Gets or sets pseudolocalization for the main domain.
+
+#### Remarks
+
+Every assignment, including an equal value, reloads associated localized resources and synchronously notifies the attached application loop after commitment. File reloads allocate and may block. Active scene delivery requires its owner thread.
+
+#### Value
+
+The main domain's runtime transformation switch.
+
+#### Exceptions
+
+- `T:System.Exception`: Resource refresh or application notification fails after the switch is committed.

@@ -42,7 +42,7 @@ Primary expansion uses positive child stretch weights and maximum bounds. Last-w
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-73e252393f73) | method |  |
 | [`protected override Electron2D.Vector2 OnGetMinimumSize()`](#member-61e8688acbf6) | method |  |
 | [`protected override System.Void OnNotification(System.Int32 what)`](#member-bcb8adaa77cf) | method |  |
-| [`public Electron2D.AlignmentMode Alignment { get; set; }`](#member-2b5254247f36) | property | Gets or sets alignment of residual primary-axis space. |
+| [`public Electron2D.FlowContainer.AlignmentMode Alignment { get; set; }`](#member-2b5254247f36) | property | Gets or sets alignment of residual primary-axis space. |
 | [`public System.Int32 HSeparation { get; set; }`](#member-3f8bc9bf8bba) | property | Gets or sets the signed horizontal gap in pixels. |
 | [`public Electron2D.FlowContainer.LastWrapAlignmentMode LastWrapAlignment { get; set; }`](#member-fd24dc306feb) | property | Gets or sets relative alignment of a final unfilled wrap. |
 | [`public System.Boolean ReverseFill { get; set; }`](#member-f49f193bd8e5) | property | Gets or sets whether the cross-axis wrap direction is reversed. |
@@ -163,7 +163,7 @@ protected override System.Void OnNotification(System.Int32 what)
 Kind: `property`
 
 ```csharp
-public Electron2D.AlignmentMode Alignment { get; set; }
+public Electron2D.FlowContainer.AlignmentMode Alignment { get; set; }
 ```
 
 #### Summary

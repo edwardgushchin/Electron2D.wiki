@@ -23,7 +23,7 @@ public sealed class Electron2D.PhysicsMaterial
 
 ### Remarks
 
-Bodies borrow this resource. Assigning a property raises Electron2D.Resource.Changed and updates attached body fixtures before their next physics step.
+Bodies borrow this resource. Property edits and resource copies raise Electron2D.Resource.Changed. Revision polling updates attached fixtures before their next physics step even when an earlier observer throws or ordinary signals are blocked.
 
 **Inherits:** [Resource](Resource)
 
@@ -113,6 +113,10 @@ public System.Single Bounce { get; set; }
 #### Summary
 
 Gets or sets the finite bounce coefficient.
+
+#### Remarks
+
+Combined bounce applies at nonzero closing contact speeds, including low-speed impacts.
 
 #### Value
 

@@ -23,7 +23,7 @@ public class Electron2D.RigidBody
 
 ### Remarks
 
-Attach it to a SceneTree and add one or more direct CollisionShape children. The tree owns the physics step; caller code can change forces and velocity during a physics callback before that step.
+Attach it to a SceneTree and add one or more direct CollisionShape children. The tree owns the physics step; caller code can change forces and velocity during a physics callback before that step. Failed selected velocity/sleep publication retains requested input for retry before numerical access, queries or a nonzero step. Retirement preserves requested channels and other selected motion without repairing the discarded attachment. Scene role changes retain committed configuration through selected publication errors and retry the complete role before numerical use. A terminal simulation/restore failure rejects attached motion, role and persistent-force writes, including equal assignments, before authoring changes. Native authored velocity/policy reads remain non-preparing; numerical sleep reads reject.
 
 **Inherits:** [PhysicsBody](PhysicsBody)
 
@@ -63,6 +63,7 @@ Attach it to a SceneTree and add one or more direct CollisionShape children. The
 | [`public Electron2D.Vector2 ConstantForce { get; set; }`](#member-16de735b2c98) | property | Gets or sets the finite force applied at the center of mass every physics step. |
 | [`public System.Single ConstantTorque { get; set; }`](#member-5a1e9826168f) | property | Gets or sets the finite torque applied every physics step. |
 | [`public System.Boolean ContactMonitor { get; set; }`](#member-eda20831681b) | property | Gets or sets whether this body reports object-level contact entry and exit. |
+| [`public Electron2D.CCDMode ContinuousCD { get; set; }`](#member-920da20f063e) | property | Gets or sets continuous collision detection for this body's dynamic motion. |
 | [`public System.Boolean CustomIntegrator { get; set; }`](#member-111a35dea0a5) | property | Gets or sets omission of ordinary gravity, damping and accumulated force integration. |
 | [`public System.Boolean Freeze { get; set; }`](#member-4ec93635aae7) | property | Gets or sets whether gravity and forces are disabled under the selected freeze role. |
 | [`public Electron2D.RigidFreezeMode FreezeMode { get; set; }`](#member-96c05036e457) | property | Gets or sets how a frozen body participates in physics. |
@@ -105,6 +106,10 @@ public event System.Action<Electron2D.Node> BodyEntered
 
 Occurs when a physics body begins contributing a reported contact.
 
+#### Remarks
+
+Handler order and duplicate entries are preserved in an emission snapshot. Subscription changes affect later emissions; prepared one-shot removal reuses handler capacity. Disposal clears publisher-owned handlers.
+
 <a id="member-412995f97b71"></a>
 ### `BodyExited`
 
@@ -117,6 +122,10 @@ public event System.Action<Electron2D.Node> BodyExited
 #### Summary
 
 Occurs when a physics body stops contributing reported contacts.
+
+#### Remarks
+
+Handler order and duplicate entries are preserved in an emission snapshot. Subscription changes affect later emissions; prepared one-shot removal reuses handler capacity. Disposal clears publisher-owned handlers.
 
 <a id="member-aee52190978a"></a>
 ### `BodyShapeEntered`
@@ -133,7 +142,7 @@ Occurs when a retained logical body-shape pair starts contributing monitored con
 
 #### Remarks
 
-Arguments are collider RID, scene Node, collider global logical shape index and this body's global index. Requires ContactMonitor and a positive reported-contact cap. Compound fixtures are deduplicated by logical pair.
+Arguments are collider RID, scene Node, collider global logical shape index and this body's global index. Requires ContactMonitor and a positive reported-contact cap. Compound fixtures are deduplicated by logical pair. Handler order and duplicate entries are preserved in an emission snapshot. Subscription changes affect later emissions; prepared one-shot removal reuses handler capacity. Disposal clears publisher-owned handlers.
 
 <a id="member-81c8b58a3cba"></a>
 ### `BodyShapeExited`
@@ -150,7 +159,7 @@ Occurs when a retained logical body-shape pair stops contributing monitored cont
 
 #### Remarks
 
-The sampled indices and departed RID are preserved; object exit precedes its last shape exit.
+The sampled indices and departed RID are preserved; object exit precedes its last shape exit. Handler order and duplicate entries are preserved in an emission snapshot. Subscription changes affect later emissions; prepared one-shot removal reuses handler capacity. Disposal clears publisher-owned handlers.
 
 <a id="member-7e4f0727acf3"></a>
 ### `SleepingStateChanged`
@@ -164,6 +173,10 @@ public event System.Action<Electron2D.RigidBody> SleepingStateChanged
 #### Summary
 
 Occurs when the solver, rather than a direct property assignment, changes sleep state.
+
+#### Remarks
+
+Handler order and duplicate entries are preserved in an emission snapshot. Subscription changes affect later emissions; prepared one-shot removal reuses handler capacity. Disposal clears publisher-owned handlers.
 
 <a id="member-8ff2b5befbb6"></a>
 ### `AddConstantCentralForce(Electron2D.Vector2)`
@@ -463,7 +476,7 @@ Replaces the velocity component along the supplied axis, retaining perpendicular
 
 #### Remarks
 
-A zero vector leaves the velocity unchanged.
+Active bodies project current selected motion, including impulses not yet synchronized to scene properties. Inactive native roles retain their configured future velocity. A zero vector keeps velocity and wakes eligible dynamic bodies. Selected publication errors retain the requested velocity for the ordinary motion preparation retry.
 
 #### Parameters
 
@@ -472,6 +485,7 @@ A zero vector leaves the velocity unchanged.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: An input or resulting velocity is nonfinite.
+- `T:System.InvalidOperationException`: Attached mutation is off-owner, inside a numerical hook or after world failure.
 
 <a id="member-af0b539f813c"></a>
 ### `AngularDamp`
@@ -493,6 +507,7 @@ Zero by default.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The assigned value is nonfinite.
+- `T:System.InvalidOperationException`: Attached mutation is off-owner, inside a numerical hook or after the world has failed.
 
 <a id="member-62c1f85dbd57"></a>
 ### `AngularDampMode`
@@ -514,6 +529,7 @@ Electron2D.RigidBody.DampMode.Combine by default.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The assigned mode is undefined.
+- `T:System.InvalidOperationException`: Attached mutation is off-owner, inside a numerical hook or after the world has failed.
 
 <a id="member-7aef2bf34bee"></a>
 ### `AngularVelocity`
@@ -530,7 +546,7 @@ Gets or sets angular velocity in radians per second.
 
 #### Remarks
 
-MakeStatic disable entry clears prior velocity; later assignments are stored until the configured dynamic role returns.
+MakeStatic disable entry clears prior velocity; later assignments are stored until the configured dynamic role returns. An active direct PhysicsServer mode profile shares immediate scene/server velocity state and rejects numerical-hook writes. Access repairs incomplete direct-mode preparation before consuming or changing motion.
 
 #### Value
 
@@ -553,9 +569,17 @@ public System.Boolean CanSleep { get; set; }
 
 Gets or sets whether an idle body may sleep.
 
+#### Remarks
+
+Disabling automatic sleep wakes a dynamic body, including detached direct server configuration. Assignment rejects during a borrowed numerical implementation call before changing configuration. Packed scenes preserve this permission.
+
 #### Value
 
 True by default.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Assignment is off the scene owner thread or inside a borrowed numerical implementation call.
 
 <a id="member-d2fd12faf82f"></a>
 ### `CenterOfMass`
@@ -569,6 +593,10 @@ public Electron2D.Vector2 CenterOfMass { get; set; }
 #### Summary
 
 Gets or sets the configured center of mass in local scene units relative to body origin.
+
+#### Remarks
+
+A selected publication failure preserves the preceding configured profile; later numerical access prepares it again before use. Configured reads do not perform that repair.
 
 #### Value
 
@@ -594,7 +622,7 @@ Gets or sets how the body's local center of mass is chosen.
 
 #### Remarks
 
-Returning to Auto clears the stored custom center and retains an explicit Inertia override. A changed mode reports PropertyListChanged after committing the new profile.
+Returning to Auto clears the stored custom center and retains an explicit Inertia override. A changed mode reports PropertyListChanged after committing the new profile. A selected publication failure preserves the preceding configured profile; later numerical access prepares it again before use. Configured reads do not perform that repair.
 
 #### Value
 
@@ -625,6 +653,7 @@ Zero by default; the value persists until replaced or cleared.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: A component is nonfinite.
+- `T:System.InvalidOperationException`: Attached mutation is off-owner, inside a numerical hook or after the world has failed, including zero and equal assignments.
 
 <a id="member-5a1e9826168f"></a>
 ### `ConstantTorque`
@@ -646,6 +675,7 @@ Zero by default; the value persists until replaced or cleared.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite.
+- `T:System.InvalidOperationException`: Attached mutation is off-owner, inside a numerical hook or after the world has failed, including zero and equal assignments.
 
 <a id="member-eda20831681b"></a>
 ### `ContactMonitor`
@@ -670,7 +700,34 @@ False by default; reporting also requires Electron2D.RigidBody.MaxContactsReport
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: The monitor is disabled from inside its contact callback.
+- `T:System.InvalidOperationException`: Assignment is off the owner thread, inside a borrowed numerical implementation call, or disables monitoring inside its contact callback.
+
+<a id="member-920da20f063e"></a>
+### `ContinuousCD`
+
+Kind: `property`
+
+```csharp
+public Electron2D.CCDMode ContinuousCD { get; set; }
+```
+
+#### Summary
+
+Gets or sets continuous collision detection for this body's dynamic motion.
+
+#### Remarks
+
+The setting is stored while detached, frozen or temporarily static. Changes wake an attached dynamic body. Continuous detection does not change other bodies' configured modes. It reduces tunneling; CastRay may miss off-ray features.
+
+#### Value
+
+Disabled by default; CastRay tests a leading ray and CastShape tests the complete shape trajectory.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The mode is undefined.
+- `T:System.ObjectDisposedException`: This body is disposed.
+- `T:System.InvalidOperationException`: The caller is off the world owner thread or the physics world is stepping.
 
 <a id="member-111a35dea0a5"></a>
 ### `CustomIntegrator`
@@ -687,11 +744,15 @@ Gets or sets omission of ordinary gravity, damping and accumulated force integra
 
 #### Remarks
 
-Use the post-solver integration hook to implement custom velocity changes. The flag is stored in packed scenes.
+Use the post-solver integration hook to implement custom velocity changes. The flag is stored in packed scenes. Assignment rejects while a numerical implementation call is borrowed or the world has failed, before changing configuration. A selected gravity publication error retains the new flag and retries zero or the configured multiplier before later numerical use.
 
 #### Value
 
 False by default. Impulses, motion and solver contacts remain active when true.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Assignment is off the scene owner thread, inside a borrowed numerical implementation call or after the world has failed.
 
 <a id="member-4ec93635aae7"></a>
 ### `Freeze`
@@ -708,7 +769,7 @@ Gets or sets whether gravity and forces are disabled under the selected freeze r
 
 #### Remarks
 
-The configured freeze flag is independent of the inherited disable policy. Attached changes during solver ownership reject before changing this flag.
+The configured freeze flag is independent of the inherited disable policy. Attached changes during solver ownership or a numerical implementation hook reject before changing this flag. A selected publication error retains the new flag; numerical reads, queries, steps and repeated assignments repair its role.
 
 #### Value
 
@@ -729,7 +790,7 @@ Gets or sets how a frozen body participates in physics.
 
 #### Remarks
 
-Kinematic derives velocity from manual global pose changes over the next nonzero fixed step. Gravity and force response remain disabled; inherited MakeStatic can temporarily override this role.
+Kinematic derives velocity from manual global pose changes over the next nonzero fixed step. Gravity and force response remain disabled; inherited MakeStatic can temporarily override this role. A partial selected role-publication error retains the requested mode and retries before numerical use or repeated assignment.
 
 #### Value
 
@@ -738,7 +799,7 @@ Electron2D.RigidFreezeMode.Static by default. The value has no effect while Free
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The assigned enum value is undefined.
-- `T:System.InvalidOperationException`: Attached mutation is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached mutation is off-owner, during solver ownership or a numerical implementation hook.
 - `T:System.ObjectDisposedException`: The body is disposed.
 
 <a id="member-3167805933d5"></a>
@@ -756,7 +817,7 @@ Gets or sets the finite multiplier of selected Area/world gravity.
 
 #### Remarks
 
-Leaving an approximately zero previous multiplier follows the body wakeup rule.
+Leaving an approximately zero previous multiplier follows the body wakeup rule. A selected publication failure retains the new multiplier and retries its effective native value before later numerical access; configured reads do not prepare it.
 
 #### Value
 
@@ -765,6 +826,7 @@ One by default.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The assigned value is nonfinite.
+- `T:System.InvalidOperationException`: Attached mutation is off-owner, inside a numerical hook or after the world has failed.
 
 <a id="member-a707895a06c3"></a>
 ### `Inertia`
@@ -778,6 +840,10 @@ public System.Single Inertia { get; set; }
 #### Summary
 
 Gets or sets rotational inertia in kilograms times squared scene units.
+
+#### Remarks
+
+A selected publication failure preserves the preceding configured profile; later numerical access prepares it again before use. Configured reads do not perform that repair.
 
 #### Value
 
@@ -807,6 +873,7 @@ Zero by default.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The assigned value is nonfinite.
+- `T:System.InvalidOperationException`: Attached mutation is off-owner, inside a numerical hook or after the world has failed.
 
 <a id="member-d4ee4e63fee2"></a>
 ### `LinearDampMode`
@@ -828,6 +895,7 @@ Electron2D.RigidBody.DampMode.Combine by default.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The assigned mode is undefined.
+- `T:System.InvalidOperationException`: Attached mutation is off-owner, inside a numerical hook or after the world has failed.
 
 <a id="member-6d0cb0095829"></a>
 ### `LinearVelocity`
@@ -844,7 +912,7 @@ Gets or sets linear velocity in scene units per second.
 
 #### Remarks
 
-MakeStatic disable entry clears prior velocity; later assignments are stored until the configured dynamic role returns.
+MakeStatic disable entry clears prior velocity; later assignments are stored until the configured dynamic role returns. An active direct PhysicsServer mode profile shares immediate scene/server velocity state and rejects numerical-hook writes. Access repairs incomplete direct-mode preparation before consuming or changing motion.
 
 #### Value
 
@@ -867,9 +935,17 @@ public System.Boolean LockRotation { get; set; }
 
 Gets or sets whether the solver prevents rotation.
 
+#### Remarks
+
+An unfrozen body selects RigidLinear when true and Rigid when false. Freeze and the inherited disable policy temporarily override that motion role. Role changes preserve actual selected linear motion, including pending impulse effects; locked angular motion is zero. Selected publication errors retain configuration for complete preparation retry.
+
 #### Value
 
 False by default.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Attached mutation is off-owner, during solver ownership or a numerical implementation hook.
 
 <a id="member-ac9f109230f6"></a>
 ### `Mass`
@@ -883,6 +959,10 @@ public System.Single Mass { get; set; }
 #### Summary
 
 Gets or sets positive finite body mass in kilograms.
+
+#### Remarks
+
+A selected publication failure preserves the preceding configured profile; later numerical access prepares it again before use. Configured reads do not perform that repair.
 
 #### Value
 
@@ -907,7 +987,7 @@ Gets or sets the maximum number of contact points reported from a fixed step.
 
 #### Remarks
 
-Attached access requires the scene owner thread. Reported points are capped after each fixed step.
+Attached access requires the scene owner thread. The assignment prepares bounded point storage. A full slot set keeps the deepest contacts; equal-depth candidates retain existing slots. Enabling reports keeps a body in kinematic freeze mode active immediately; contact membership is refreshed on the next completed step.
 
 #### Value
 
@@ -915,7 +995,8 @@ Zero by default, which disables contact-point reporting and contact entry/exit.
 
 #### Exceptions
 
-- `T:System.ArgumentOutOfRangeException`: The assigned count is negative.
+- `T:System.ArgumentOutOfRangeException`: The assigned count is outside zero through 4095.
+- `T:System.InvalidOperationException`: Assignment is off the scene owner thread or inside a borrowed numerical implementation call.
 
 <a id="member-a48f48fa3983"></a>
 ### `PhysicsMaterialOverride`
@@ -941,6 +1022,7 @@ Null by default, which uses friction one and bounce zero.
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The assigned material or body has been disposed.
+- `T:System.InvalidOperationException`: Attached mutation is off-owner, inside a numerical hook or after the world has failed, including equal assignments.
 
 <a id="member-1584176f45e6"></a>
 ### `Sleeping`
@@ -955,6 +1037,10 @@ public System.Boolean Sleeping { get; set; }
 
 Gets or sets whether the body is currently asleep.
 
+#### Remarks
+
+Explicit dynamic sleep clears velocity and suppresses the automatic sleep-change event. This state survives reentry even when automatic sleep is disabled. Static participation reports inactivity while detached without changing the retained dynamic sleep request. Packed scenes retain that request independently of static inactivity.
+
 #### Value
 
-False by default.
+False for a new dynamic body; true during static participation.

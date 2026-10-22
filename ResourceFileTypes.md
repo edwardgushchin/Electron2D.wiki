@@ -23,7 +23,7 @@ public static class Electron2D.ResourceFileTypes
 
 ### Remarks
 
-Registration is allocating setup. IDs are ordinal and immutable; file data never loads assemblies, invokes reflected members or constructs arbitrary CLR types. Register the same schemas before saving and in every loading process. Factories are direct static delegates and must return fresh exact-type instances.
+Registration is allocating setup. IDs are ordinal and immutable; file data never loads assemblies, invokes reflected members or constructs arbitrary CLR types. Register the same schemas before saving and in every loading process. Factories are direct static delegates and must return fresh exact-type instances. Threaded loading may invoke factories/codecs concurrently; their preparation must be thread-safe.
 
 [Detailed engine reference](https://github.com/edwardgushchin/Electron2D/blob/main/docs/classes/ResourceFileTypes.md)
 
@@ -31,11 +31,126 @@ Registration is allocating setup. IDs are ordinal and immutable; file data never
 
 | Member | Kind | Summary |
 | --- | --- | --- |
+| [`public static System.Void RegisterAnimationMethod<TOwner, TArguments>(System.String id, Action<TOwner, TArguments> callback)`](#member-240aad2fa5c4) | method | Registers a stable compiled receiver and callback binding for file-backed animation method keys. |
+| [`public static System.Void RegisterAnimationParameter<TValue>(System.String id, AnimationParameter<TValue> parameter)`](#member-6687f00b29b5) | method | Registers an immutable compiled animation parameter identity for graph scene files. |
+| [`public static System.Void RegisterAnimationPredicate(System.String id, System.Func<Electron2D.AnimationTree, System.Boolean> predicate)`](#member-e2236c6437cc) | method | Registers a compiled state-machine predicate for typed graph resource files. |
+| [`public static System.Void RegisterAnimationProperty<TOwner, TValue>(System.String id, PropertyDescriptor<TOwner, TValue> property, Func<TValue, TValue, System.Double, TValue> interpolate = null)`](#member-a09c128f7ece) | method | Registers a stable typed property binding for file-backed animation value and scalar Bézier tracks. |
 | [`public static System.Void RegisterNode<TNode>(System.String id, Func<TNode> factory)`](#member-ef7438ceff71) | method | Registers a compiled node factory used by file-backed PackedScene. |
 | [`public static System.Void RegisterResource<TResource>(System.String id, Func<TResource> factory)`](#member-46d5cd5f5482) | method | Registers a compiled resource factory with storage-enabled typed properties. |
+| [`public static SceneConnectionBinding<TPublisher, TSubscriber, TBindings> RegisterSceneConnection<TPublisher, TSubscriber, TBindings>(System.String id, System.String signal, System.String method, Func<TPublisher, TSubscriber, TBindings, Electron2D.EventConnection> factory, System.Int32 unbinds = 0, System.Boolean oneShot = false, System.Boolean deferred = false)`](#member-746dc753b5f1) | method | Registers a stable compiled subscription factory for authored scene connections. |
 | [`public static System.Void RegisterValueCodec<TValue>(Action<Electron2D.StreamPeerBuffer, TValue> write, Func<Electron2D.StreamPeerBuffer, TValue> read)`](#member-a3793b035cff) | method | Registers explicit portable encoding for a concrete stored value type. |
 
 ## Member Details
+
+<a id="member-240aad2fa5c4"></a>
+### `RegisterAnimationMethod(System.String, Action<TOwner, TArguments>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void RegisterAnimationMethod<TOwner, TArguments>(System.String id, Action<TOwner, TArguments> callback)
+```
+
+#### Summary
+
+Registers a stable compiled receiver and callback binding for file-backed animation method keys.
+
+#### Remarks
+
+Register the same callback/schema before saving and in each loading process. IDs select compiled code; file data never invokes reflected members or restores delegates. Key names remain independent diagnostic data. An empty method track still needs a registered receiver binding. Registration is allocating setup; payload resources remain governed by the existing file graph.
+
+#### Parameters
+
+- `id`: An immutable portable ID, at most 256 characters.
+- `callback`: The typed callback used by authored keys.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The ID is blank, too long or contains control characters.
+- `T:System.ArgumentNullException`: The callback is null.
+- `T:System.InvalidOperationException`: The ID or callback/receiver/payload binding is already registered.
+
+<a id="member-6687f00b29b5"></a>
+### `RegisterAnimationParameter(System.String, AnimationParameter<TValue>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void RegisterAnimationParameter<TValue>(System.String id, AnimationParameter<TValue> parameter)
+```
+
+#### Summary
+
+Registers an immutable compiled animation parameter identity for graph scene files.
+
+#### Remarks
+
+Register application keys before authoring/saving and in every loading process. Built-in writable keys are registered automatically; read-only registered keys can identify conditions but are not stored as tree values. File data selects this compiled key; it does not create arbitrary CLR types or invoke reflected members.
+
+#### Parameters
+
+- `id`: A stable ordinal ID, at most 256 characters.
+- `parameter`: The exact immutable key declared by a graph definition.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The ID is invalid.
+- `T:System.InvalidOperationException`: The ID or exact key is already registered.
+
+<a id="member-e2236c6437cc"></a>
+### `RegisterAnimationPredicate(System.String, System.Func<Electron2D.AnimationTree, System.Boolean>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void RegisterAnimationPredicate(System.String id, System.Func<Electron2D.AnimationTree, System.Boolean> predicate)
+```
+
+#### Summary
+
+Registers a compiled state-machine predicate for typed graph resource files.
+
+#### Remarks
+
+Register the same callback in every process. Captured state remains application-owned; no delegate is serialized.
+
+#### Parameters
+
+- `id`: An immutable ordinal ID, at most 256 characters.
+- `predicate`: The application callback receiving the evaluated tree.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The ID is invalid.
+- `T:System.InvalidOperationException`: The ID or callback is already registered.
+
+<a id="member-a09c128f7ece"></a>
+### `RegisterAnimationProperty(System.String, PropertyDescriptor<TOwner, TValue>, Func<TValue, TValue, System.Double, TValue>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void RegisterAnimationProperty<TOwner, TValue>(System.String id, PropertyDescriptor<TOwner, TValue> property, Func<TValue, TValue, System.Double, TValue> interpolate = null)
+```
+
+#### Summary
+
+Registers a stable typed property binding for file-backed animation value and scalar Bézier tracks.
+
+#### Remarks
+
+Register the same descriptor and interpolator before saving and in each loading process. File data selects this compiled binding; it never resolves CLR members or stores delegates. Float and double descriptors also restore scalar Bézier tracks. Registration is allocating setup.
+
+#### Parameters
+
+- `id`: An immutable portable binding ID, at most 256 characters.
+- `property`: The writable compiled descriptor used when authoring tracks.
+- `interpolate`: The authoring track's custom interpolator, or null for the built-in profile.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The ID is invalid or the descriptor is read-only.
+- `T:System.InvalidOperationException`: The ID or descriptor/interpolator pair is already registered.
 
 <a id="member-ef7438ceff71"></a>
 ### `RegisterNode(System.String, Func<TNode>)`
@@ -49,6 +164,10 @@ public static System.Void RegisterNode<TNode>(System.String id, Func<TNode> fact
 #### Summary
 
 Registers a compiled node factory used by file-backed PackedScene.
+
+#### Remarks
+
+Each factory invocation must construct its returned object. Pre-existing results reject before acquisition, default-state checks or decoding; rejected borrowed objects are never disposed by the loader.
 
 #### Parameters
 
@@ -68,10 +187,50 @@ public static System.Void RegisterResource<TResource>(System.String id, Func<TRe
 
 Registers a compiled resource factory with storage-enabled typed properties.
 
+#### Remarks
+
+Each factory invocation must construct its returned object. Pre-existing results reject before acquisition, default-state checks or decoding; rejected borrowed objects are never disposed by the loader.
+
 #### Parameters
 
 - `id`: Stable portable schema ID.
 - `factory`: Static exact-type constructor.
+
+<a id="member-746dc753b5f1"></a>
+### `RegisterSceneConnection(System.String, System.String, System.String, Func<TPublisher, TSubscriber, TBindings, Electron2D.EventConnection>, System.Int32, System.Boolean, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static SceneConnectionBinding<TPublisher, TSubscriber, TBindings> RegisterSceneConnection<TPublisher, TSubscriber, TBindings>(System.String id, System.String signal, System.String method, Func<TPublisher, TSubscriber, TBindings, Electron2D.EventConnection> factory, System.Int32 unbinds = 0, System.Boolean oneShot = false, System.Boolean deferred = false)
+```
+
+#### Summary
+
+Registers a stable compiled subscription factory for authored scene connections.
+
+#### Remarks
+
+Register the same ID/schema in each saving and loading process. Argument adaptation is compiled C# code, not dynamic binding. Duplicate IDs are rejected. Native duplicate subscriptions remain distinct.
+
+#### Returns
+
+The typed authoring binding.
+
+#### Parameters
+
+- `id`: An immutable portable ID, at most 256 characters.
+- `signal`: Diagnostic event label; never used for member invocation.
+- `method`: Diagnostic receiver label; never used for member invocation.
+- `factory`: A static factory using typed event accessors and returning an active owned token.
+- `unbinds`: Number of event arguments intentionally omitted by the compiled adapter.
+- `oneShot`: The delivery policy implemented by the factory's token.
+- `deferred`: Whether the factory's token uses a scheduler.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: Labels/ID are invalid or the factory retains a target.
+- `T:System.InvalidOperationException`: The ID is already registered.
 
 <a id="member-a3793b035cff"></a>
 ### `RegisterValueCodec(Action<Electron2D.StreamPeerBuffer, TValue>, Func<Electron2D.StreamPeerBuffer, TValue>)`

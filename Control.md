@@ -94,6 +94,7 @@ Anchors and offsets resolve against the direct canvas parent's rectangle or the 
 | [`public Electron2D.Control GetParentControl()`](#member-eb29422225a3) | method | Returns the direct parent when it is a Control. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-3ea8f1dc19e6) | method |  |
 | [`public Electron2D.Rect2 GetRect()`](#member-c5220f687079) | method | Returns the unrotated local rectangle after pivot and scale. |
+| [`public Electron2D.Vector2 GetScreenPosition()`](#member-d98c5b5d1f64) | method | Returns this control's local origin in its popup host's screen coordinate space. |
 | [`public Electron2D.Color GetThemeColor(System.String name, System.String themeType = "")`](#member-67cdb380f853) | method | Gets a typed theme color using local override, branch themes, native defaults and universal fallback. |
 | [`public System.Int32 GetThemeConstant(System.String name, System.String themeType = "")`](#member-d45e73fd2053) | method | Gets a typed theme constant using local override, branch themes, native defaults and universal fallback. |
 | [`public System.Single GetThemeDefaultBaseScale()`](#member-543887746d0c) | method | Gets the first positive branch/default theme scale, or the universal scale fallback. |
@@ -105,6 +106,7 @@ Anchors and offsets resolve against the direct canvas parent's rectangle or the 
 | [`public Electron2D.StyleBox GetThemeStyleBox(System.String name, System.String themeType = "")`](#member-c82236ab7edf) | method | Gets a typed theme style box using local override, branch themes, native defaults and universal fallback. |
 | [`public System.String GetTooltip(Electron2D.Vector2 atPosition = default)`](#member-fb5acbaeafcf) | method | Gets the untranslated tooltip for a local position through the overridable tooltip hook. |
 | [`public override Electron2D.Transform GetTransform()`](#member-a39ea9ca57c8) | method |  |
+| [`public System.Void GrabClickFocus()`](#member-a3220e18fd3d) | method | Transfers an existing pointer-button capture to this control at the deferred boundary. |
 | [`public System.Void GrabFocus(System.Boolean hideFocus = false)`](#member-416c3901a788) | method | Requests keyboard focus for this visible control in its viewport. Embedded focus also focuses containing viewport controls. |
 | [`public System.Boolean HasFocus(System.Boolean ignoreHiddenFocus = false)`](#member-4d586960ce8a) | method | Returns whether this control has keyboard focus. |
 | [`protected virtual System.Boolean HasPoint(Electron2D.Vector2 point)`](#member-873ed729d9b6) | method | Tests a point in this control's local rectangle. Override for a custom hit shape. |
@@ -161,6 +163,7 @@ Anchors and offsets resolve against the direct canvas parent's rectangle or the 
 | [`public System.Void SetSize(Electron2D.Vector2 size, System.Boolean keepOffsets = false)`](#member-2cf49d77b4cf) | method | Sets size within its minimum and maximum bounds, changing offsets or anchors. |
 | [`public System.Void UpdateMaximumSize()`](#member-8c026f39ff02) | method | Requests a coalesced maximum-size update, invalidates child allocation caches and refreshes child bounds. |
 | [`public System.Void UpdateMinimumSize()`](#member-be08d2e3d4be) | method | Requests a coalesced minimum-size update after an intrinsic minimum changes. |
+| [`public System.Void WarpMouse(Electron2D.Vector2 position)`](#member-e7a7938823a3) | method | Requests a native pointer move to a finite control-local position. |
 | [`public System.Single AnchorBottom { get; set; }`](#member-cc0f88ee34a7) | property | Gets or sets the bottom anchor fraction. |
 | [`public System.Single AnchorLeft { get; set; }`](#member-3290d2460d75) | property | Gets or sets the left anchor fraction. |
 | [`public System.Single AnchorRight { get; set; }`](#member-3e7e254e41d1) | property | Gets or sets the right anchor fraction. |
@@ -180,6 +183,7 @@ Anchors and offsets resolve against the direct canvas parent's rectangle or the 
 | [`public Electron2D.GrowDirection GrowHorizontal { get; set; }`](#member-2379c4297a1a) | property | Gets or sets which horizontal edge stays fixed when the minimum width grows. |
 | [`public Electron2D.GrowDirection GrowVertical { get; set; }`](#member-9df5d5758db6) | property | Gets or sets which vertical edge stays fixed when the minimum height grows. |
 | [`public Electron2D.LayoutDirection LayoutDirection { get; set; }`](#member-6acee0ddb08d) | property | Gets or sets the horizontal layout direction policy. |
+| [`public System.Boolean LocalizeNumeralSystem { get; set; }`](#member-5f52645f8115) | property | Gets or sets using the locale's numeral system for generated numeric control text. |
 | [`public Electron2D.RecursiveBehavior MouseBehaviorRecursive { get; set; }`](#member-5742c1406044) | property | Gets or sets the inherited pointer input policy for this control and its descendants. |
 | [`public Electron2D.CursorShape MouseDefaultCursorShape { get; set; }`](#member-3f2ac3fe70ff) | property | Gets or sets the cursor shape used when this control is hovered. |
 | [`public Electron2D.MouseFilter MouseFilter { get; set; }`](#member-6ebd840865ba) | property | Gets or sets how pointer input reaches this control. |
@@ -212,6 +216,7 @@ Anchors and offsets resolve against the direct canvas parent's rectangle or the 
 | [`public System.String ThemeTypeVariation { get; set; }`](#member-bdc040aba34a) | property | Gets or sets the variation name used before this node's native type hierarchy. |
 | [`public Electron2D.NodeAutoTranslateMode TooltipAutoTranslateMode { get; set; }`](#member-506cb39204f6) | property | Gets or sets automatic translation of the default tooltip label. |
 | [`public System.String TooltipText { get; set; }`](#member-d160be36e641) | property | Gets or sets the untranslated tooltip text. |
+| [`public System.String TranslationContext { get; set; }`](#member-4a7d801fdf2f) | property | Gets or sets the default context used by this control's automatic message translation. |
 
 ## Member Details
 
@@ -987,6 +992,15 @@ public Electron2D.Vector2 GetCombinedPivotOffset()
 
 Gets the absolute pivot plus its current size-relative component.
 
+#### Remarks
+
+The scene owner or an active processing-group thread may read this value; coordinate concurrent writes.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: An attached query is outside the owner/processing groups.
+- `T:System.ObjectDisposedException`: The control is disposed.
+
 <a id="member-5d70e91a12ca"></a>
 ### `GetCursorShape(Electron2D.Vector2)`
 
@@ -1226,6 +1240,29 @@ Returns the unrotated local rectangle after pivot and scale.
 #### Returns
 
 The transformed origin and scaled size.
+
+<a id="member-d98c5b5d1f64"></a>
+### `GetScreenPosition()`
+
+Kind: `method`
+
+```csharp
+public Electron2D.Vector2 GetScreenPosition()
+```
+
+#### Summary
+
+Returns this control's local origin in its popup host's screen coordinate space.
+
+#### Returns
+
+The origin of GetScreenTransform, stopping at an embedding viewport or including native desktop placement when needed.
+
+#### Exceptions
+
+- `T:System.NotSupportedException`: Required native desktop window placement is unavailable.
+- `T:System.InvalidOperationException`: There is no active viewport or the caller is off-owner.
+- `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-67cdb380f853"></a>
 ### `GetThemeColor(System.String, System.String)`
@@ -1481,6 +1518,28 @@ Kind: `method`
 ```csharp
 public override Electron2D.Transform GetTransform()
 ```
+
+<a id="member-a3220e18fd3d"></a>
+### `GrabClickFocus()`
+
+Kind: `method`
+
+```csharp
+public System.Void GrabClickFocus()
+```
+
+#### Summary
+
+Transfers an existing pointer-button capture to this control at the deferred boundary.
+
+#### Remarks
+
+The last request in this viewport wins. No active capture means no change. The previous control receives internal releases for held left/right/middle buttons; this control receives corresponding internal presses in the next deferred batch. Keyboard focus and global input state are unaffected.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The control is detached or accessed off its scene owner.
+- `T:System.ObjectDisposedException`: The control is disposed.
 
 <a id="member-416c3901a788"></a>
 ### `GrabFocus(System.Boolean)`
@@ -1828,6 +1887,10 @@ public System.Boolean IsLayoutRTL()
 #### Summary
 
 Reports whether this control currently resolves its layout from right to left.
+
+#### Remarks
+
+Inherited nodes follow same-domain Window/Control ancestry, then the project root policy. Forced RTL applies to inherited and locale modes; explicit LTR/RTL remain authoritative. Tree policies are sampled at activation.
 
 <a id="member-7dd9f53459eb"></a>
 ### `OnCanDropData(Electron2D.Vector2, Electron2D.DragPayload)`
@@ -2245,7 +2308,7 @@ Moves this control under another node, preserving its global position by default
 
 #### Remarks
 
-Validates the destination canvas inverse before changing the hierarchy. Size and anchors reflow against the new parent; only the global origin is preserved.
+Validates the destination canvas inverse before changing the hierarchy. Size and anchors reflow against the new parent; only the global origin is preserved. Same-parent calls retain the inherited lifecycle, capture and owner-thread checks. Callback errors aggregate after possible insertion and position restoration.
 
 #### Parameters
 
@@ -2559,6 +2622,30 @@ public System.Void UpdateMinimumSize()
 
 Requests a coalesced minimum-size update after an intrinsic minimum changes.
 
+<a id="member-e7a7938823a3"></a>
+### `WarpMouse(Electron2D.Vector2)`
+
+Kind: `method`
+
+```csharp
+public System.Void WarpMouse(Electron2D.Vector2 position)
+```
+
+#### Summary
+
+Requests a native pointer move to a finite control-local position.
+
+#### Parameters
+
+- `position`: The position transformed through the canvas and containing viewport.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The input/transformed position is nonfinite or outside native limits.
+- `T:System.InvalidOperationException`: No active containing window exists or the caller is off-owner.
+- `T:System.NotSupportedException`: The native backend does not support pointer warping.
+- `T:System.ObjectDisposedException`: The control is disposed.
+
 <a id="member-cc0f88ee34a7"></a>
 ### `AnchorBottom`
 
@@ -2858,6 +2945,27 @@ Gets or sets the horizontal layout direction policy.
 #### Remarks
 
 Changes notify the subtree before the resulting rectangles are observed by callers.
+
+<a id="member-5f52645f8115"></a>
+### `LocalizeNumeralSystem`
+
+Kind: `property`
+
+```csharp
+public System.Boolean LocalizeNumeralSystem { get; set; }
+```
+
+#### Summary
+
+Gets or sets using the locale's numeral system for generated numeric control text.
+
+#### Remarks
+
+Numeric producers consume this policy; changing it refreshes translation-dependent presentation.
+
+#### Value
+
+True initially. Ordinary caller-authored text is not converted.
 
 <a id="member-5742c1406044"></a>
 ### `MouseBehaviorRecursive`
@@ -3390,3 +3498,30 @@ An empty string initially. Whitespace is retained; the presenter trims its outer
 - `T:System.ArgumentNullException`: The assigned text is null.
 - `T:System.InvalidOperationException`: Access violates the scene owner thread or capture boundary.
 - `T:System.ObjectDisposedException`: This control is disposed.
+
+<a id="member-4a7d801fdf2f"></a>
+### `TranslationContext`
+
+Kind: `property`
+
+```csharp
+public System.String TranslationContext { get; set; }
+```
+
+#### Summary
+
+Gets or sets the default context used by this control's automatic message translation.
+
+#### Remarks
+
+A null or empty context passed to Electron2D.Node.Atr(System.String,System.String) or Electron2D.Node.AtrN(System.String,System.String,System.Int64,System.String) uses this value; a nonempty argument overrides it. Explicit Electron2D.ElectronObject.Tr(System.String,System.String) and Electron2D.ElectronObject.TrN(System.String,System.String,System.Int64,System.String) calls keep their supplied context. Setting this property does not invalidate cached captions or send a translation-change notification; set it before assigning text, or explicitly notify the control afterward.
+
+#### Value
+
+An empty string initially. The value is local to this control and is stored in scene files.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The assigned value is null.
+- `T:System.InvalidOperationException`: An attached access is off the scene owner thread, or a mutation occurs during scene capture.
+- `T:System.ObjectDisposedException`: The control is disposed.

@@ -34,24 +34,35 @@ Surfaces use typed copied arrays. Materials and textures are borrowed. Implement
 | Member | Kind | Summary |
 | --- | --- | --- |
 | [`protected Mesh()`](#member-ddb0f8fbe487) | constructor | Initializes the reusable mesh resource contract. |
+| [`public Electron2D.PlaceholderMesh CreatePlaceholder()`](#member-6aa1c8faf5df) | method | Creates a caller-owned surface-free mesh retaining the current visibility bounds. |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-8ee9945bd45e) | method |  |
 | [`public Electron2D.Rect2 GetAABB()`](#member-4c169510682c) | method | Returns the axis-aligned visibility bounds of this two-dimensional mesh. |
+| [`public System.Int32 GetBlendShapeCount()`](#member-582334cf748d) | method | Gets the number of named blend shapes. |
+| [`public System.String GetBlendShapeName(System.Int32 index)`](#member-6746cf40736c) | method | Gets one shape's authored name. |
 | [`public Electron2D.Vector2[] GetFaces()`](#member-d1218502c564) | method | Gets copied local vertices for every triangle face. |
 | [`public override Electron2D.RID GetRID()`](#member-4f78dc348f66) | method | Returns the stable borrowed identity of this mesh. |
 | [`public System.Int32 GetSurfaceCount()`](#member-40d6103fdc10) | method | Gets the number of currently authored surfaces. |
 | [`protected virtual Electron2D.Rect2 OnGetAABB()`](#member-4471ce26133b) | method | Supplies the local two-dimensional visibility rectangle. |
+| [`protected virtual System.Int32 OnGetBlendShapeCount()`](#member-530944311b9f) | method | Supplies the number of named shapes; unshaped meshes return zero. |
+| [`protected virtual System.String OnGetBlendShapeName(System.Int32 index)`](#member-711ec0e7d601) | method | Supplies a name for an existing shape. |
 | [`protected abstract System.Int32 OnGetSurfaceCount()`](#member-e81ef945ae16) | method | Supplies the authored surface count. |
+| [`protected virtual System.Void OnSetBlendShapeName(System.Int32 index, System.String name)`](#member-093ed54db2b5) | method | Renames an existing shape and publishes its resource change. |
 | [`protected abstract System.Int32 OnSurfaceGetArrayIndexLen(System.Int32 surfaceIndex)`](#member-7f7de72a8cc1) | method | Supplies the explicit index count. |
 | [`protected abstract System.Int32 OnSurfaceGetArrayLen(System.Int32 surfaceIndex)`](#member-01558c2ca5b9) | method | Supplies a surface's vertex count. |
 | [`protected abstract Electron2D.MeshSurfaceData OnSurfaceGetArrays(System.Int32 surfaceIndex)`](#member-0ce0848f90a8) | method | Supplies copied typed arrays for one surface. |
+| [`protected virtual Electron2D.MeshSurfaceData[] OnSurfaceGetBlendShapeArrays(System.Int32 surfaceIndex)`](#member-f3fd4a126a16) | method | Supplies copied shape payloads in the mesh's shape-index order. |
 | [`protected abstract Electron2D.Mesh.ArrayFormat OnSurfaceGetFormat(System.Int32 surfaceIndex)`](#member-0360ba3648d9) | method | Supplies a surface format mask. |
+| [`protected virtual System.Collections.Generic.IReadOnlyDictionary<System.Single, System.Int32[]> OnSurfaceGetLODs(System.Int32 surfaceIndex)`](#member-ba5fcc70354c) | method | Supplies copied alternative index sets for one surface. |
 | [`protected abstract Electron2D.Material OnSurfaceGetMaterial(System.Int32 surfaceIndex)`](#member-5c03525f8203) | method | Supplies a surface's borrowed material. |
 | [`protected abstract Electron2D.Mesh.PrimitiveType OnSurfaceGetPrimitiveType(System.Int32 surfaceIndex)`](#member-ecf7d7406963) | method | Supplies the primitive ordering policy. |
 | [`protected abstract System.Void OnSurfaceSetMaterial(System.Int32 surfaceIndex, Electron2D.Material material)`](#member-60f6fa298acd) | method | Commits a borrowed surface material and reports its change. |
+| [`public System.Void SetBlendShapeName(System.Int32 index, System.String name)`](#member-862246b3acc2) | method | Renames one shape without changing its index or payload. |
 | [`public System.Int32 SurfaceGetArrayIndexLen(System.Int32 surfaceIndex)`](#member-63f4f97cf6f3) | method | Gets one surface's explicit index count. |
 | [`public System.Int32 SurfaceGetArrayLen(System.Int32 surfaceIndex)`](#member-631dfd4db616) | method | Gets one surface's vertex count. |
 | [`public Electron2D.MeshSurfaceData SurfaceGetArrays(System.Int32 surfaceIndex)`](#member-4b81ab0ee003) | method | Gets independent typed arrays for one surface. |
+| [`public Electron2D.MeshSurfaceData[] SurfaceGetBlendShapeArrays(System.Int32 surfaceIndex)`](#member-3b409936d76d) | method | Gets copied position/normal/tangent payloads for all named shapes of one surface. |
 | [`public Electron2D.Mesh.ArrayFormat SurfaceGetFormat(System.Int32 surfaceIndex)`](#member-46854fafab45) | method | Gets one surface's typed channel and policy mask. |
+| [`public System.Collections.Generic.IReadOnlyDictionary<System.Single, System.Int32[]> SurfaceGetLODs(System.Int32 surfaceIndex)`](#member-cade0ce38440) | method | Returns copied local edge-error thresholds and alternative vertex indices. |
 | [`public Electron2D.Material SurfaceGetMaterial(System.Int32 surfaceIndex)`](#member-6530ea072b26) | method | Gets a surface's borrowed material. |
 | [`public Electron2D.Mesh.PrimitiveType SurfaceGetPrimitiveType(System.Int32 surfaceIndex)`](#member-dab115d3be51) | method | Gets one surface's primitive topology. |
 | [`public System.Void SurfaceSetMaterial(System.Int32 surfaceIndex, Electron2D.Material material)`](#member-e84568f16bd6) | method | Assigns a borrowed material to one surface. |
@@ -70,6 +81,23 @@ protected Mesh()
 #### Summary
 
 Initializes the reusable mesh resource contract.
+
+<a id="member-6aa1c8faf5df"></a>
+### `CreatePlaceholder()`
+
+Kind: `method`
+
+```csharp
+public Electron2D.PlaceholderMesh CreatePlaceholder()
+```
+
+#### Summary
+
+Creates a caller-owned surface-free mesh retaining the current visibility bounds.
+
+#### Returns
+
+A new PlaceholderMesh with copied local bounds.
 
 <a id="member-8ee9945bd45e"></a>
 ### `Dispose(System.Boolean)`
@@ -95,7 +123,7 @@ Returns the axis-aligned visibility bounds of this two-dimensional mesh.
 
 #### Remarks
 
-Default bounds include stored vertices from every topology, including unreferenced vertices. Prepared custom surface snapshots are reused; live ArrayMesh positions are read without copied queries.
+Ordinary bounds include stored vertices from every topology, including unreferenced vertices. Packed server surfaces retain their explicitly authored visibility rectangles. Prepared custom surface snapshots are reused; live ArrayMesh positions are read without copied queries.
 
 #### Returns
 
@@ -104,6 +132,44 @@ A finite local rectangle, empty without vertices.
 #### Exceptions
 
 - `T:System.ArgumentException`: A custom bounds callback supplies an invalid rectangle.
+
+<a id="member-582334cf748d"></a>
+### `GetBlendShapeCount()`
+
+Kind: `method`
+
+```csharp
+public System.Int32 GetBlendShapeCount()
+```
+
+#### Summary
+
+Gets the number of named blend shapes.
+
+#### Returns
+
+A nonnegative count, zero for an unshaped mesh.
+
+<a id="member-6746cf40736c"></a>
+### `GetBlendShapeName(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.String GetBlendShapeName(System.Int32 index)
+```
+
+#### Summary
+
+Gets one shape's authored name.
+
+#### Returns
+
+A non-null name; empty names are permitted.
+
+#### Parameters
+
+- `index`: Existing zero-based shape index.
 
 <a id="member-d1218502c564"></a>
 ### `GetFaces()`
@@ -124,7 +190,7 @@ Indexed and sequential triangles and triangle strips are expanded in surface ord
 
 #### Returns
 
-Three vertices per face; point and line surfaces contribute no vertices.
+Three vertices per face; point, line and UseEmptyVertexArray surfaces contribute no vertices.
 
 #### Exceptions
 
@@ -190,6 +256,44 @@ Supplies the local two-dimensional visibility rectangle.
 
 Finite nonnegative local bounds; the default derives them from prepared surface positions.
 
+<a id="member-530944311b9f"></a>
+### `OnGetBlendShapeCount()`
+
+Kind: `method`
+
+```csharp
+protected virtual System.Int32 OnGetBlendShapeCount()
+```
+
+#### Summary
+
+Supplies the number of named shapes; unshaped meshes return zero.
+
+#### Returns
+
+A nonnegative count.
+
+<a id="member-711ec0e7d601"></a>
+### `OnGetBlendShapeName(System.Int32)`
+
+Kind: `method`
+
+```csharp
+protected virtual System.String OnGetBlendShapeName(System.Int32 index)
+```
+
+#### Summary
+
+Supplies a name for an existing shape.
+
+#### Returns
+
+A non-null name.
+
+#### Parameters
+
+- `index`: Existing zero-based shape index.
+
 <a id="member-e81ef945ae16"></a>
 ### `OnGetSurfaceCount()`
 
@@ -206,6 +310,24 @@ Supplies the authored surface count.
 #### Returns
 
 A nonnegative count.
+
+<a id="member-093ed54db2b5"></a>
+### `OnSetBlendShapeName(System.Int32, System.String)`
+
+Kind: `method`
+
+```csharp
+protected virtual System.Void OnSetBlendShapeName(System.Int32 index, System.String name)
+```
+
+#### Summary
+
+Renames an existing shape and publishes its resource change.
+
+#### Parameters
+
+- `index`: Existing zero-based shape index.
+- `name`: Non-null authored name.
 
 <a id="member-7f7de72a8cc1"></a>
 ### `OnSurfaceGetArrayIndexLen(System.Int32)`
@@ -270,6 +392,27 @@ Independent channel arrays.
 
 - `surfaceIndex`: Existing zero-based index.
 
+<a id="member-f3fd4a126a16"></a>
+### `OnSurfaceGetBlendShapeArrays(System.Int32)`
+
+Kind: `method`
+
+```csharp
+protected virtual Electron2D.MeshSurfaceData[] OnSurfaceGetBlendShapeArrays(System.Int32 surfaceIndex)
+```
+
+#### Summary
+
+Supplies copied shape payloads in the mesh's shape-index order.
+
+#### Returns
+
+Position/normal/tangent-only payloads, or empty when the mesh has no shapes.
+
+#### Parameters
+
+- `surfaceIndex`: Existing zero-based surface index.
+
 <a id="member-0360ba3648d9"></a>
 ### `OnSurfaceGetFormat(System.Int32)`
 
@@ -290,6 +433,27 @@ The format mask.
 #### Parameters
 
 - `surfaceIndex`: Existing zero-based index.
+
+<a id="member-ba5fcc70354c"></a>
+### `OnSurfaceGetLODs(System.Int32)`
+
+Kind: `method`
+
+```csharp
+protected virtual System.Collections.Generic.IReadOnlyDictionary<System.Single, System.Int32[]> OnSurfaceGetLODs(System.Int32 surfaceIndex)
+```
+
+#### Summary
+
+Supplies copied alternative index sets for one surface.
+
+#### Returns
+
+Positive finite local thresholds and independent index arrays; empty without LODs.
+
+#### Parameters
+
+- `surfaceIndex`: Existing zero-based surface index.
 
 <a id="member-5c03525f8203"></a>
 ### `OnSurfaceGetMaterial(System.Int32)`
@@ -350,6 +514,24 @@ Commits a borrowed surface material and reports its change.
 
 - `surfaceIndex`: Existing zero-based index.
 - `material`: Borrowed live material or null.
+
+<a id="member-862246b3acc2"></a>
+### `SetBlendShapeName(System.Int32, System.String)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetBlendShapeName(System.Int32 index, System.String name)
+```
+
+#### Summary
+
+Renames one shape without changing its index or payload.
+
+#### Parameters
+
+- `index`: Existing zero-based shape index.
+- `name`: Non-null authored name.
 
 <a id="member-63f4f97cf6f3"></a>
 ### `SurfaceGetArrayIndexLen(System.Int32)`
@@ -419,6 +601,27 @@ Caller-owned copies of the surface channels.
 - `T:System.ArgumentOutOfRangeException`: The index is outside the mesh.
 - `T:System.ObjectDisposedException`: The mesh is disposed.
 
+<a id="member-3b409936d76d"></a>
+### `SurfaceGetBlendShapeArrays(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public Electron2D.MeshSurfaceData[] SurfaceGetBlendShapeArrays(System.Int32 surfaceIndex)
+```
+
+#### Summary
+
+Gets copied position/normal/tangent payloads for all named shapes of one surface.
+
+#### Returns
+
+Independent payloads in shape-index order; empty for an unshaped mesh.
+
+#### Parameters
+
+- `surfaceIndex`: Existing zero-based surface index.
+
 <a id="member-46854fafab45"></a>
 ### `SurfaceGetFormat(System.Int32)`
 
@@ -439,6 +642,35 @@ The format mask.
 #### Parameters
 
 - `surfaceIndex`: Existing zero-based surface index.
+
+<a id="member-cade0ce38440"></a>
+### `SurfaceGetLODs(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Collections.Generic.IReadOnlyDictionary<System.Single, System.Int32[]> SurfaceGetLODs(System.Int32 surfaceIndex)
+```
+
+#### Summary
+
+Returns copied local edge-error thresholds and alternative vertex indices.
+
+#### Remarks
+
+Canvas drawing chooses the largest threshold whose transformed error is at most one framebuffer pixel. Base arrays, bounds and face queries keep the full authored geometry.
+
+#### Returns
+
+Ascending positive finite thresholds mapped to independent index arrays.
+
+#### Parameters
+
+- `surfaceIndex`: Existing zero-based surface index.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The surface index is outside the mesh.
 
 <a id="member-6530ea072b26"></a>
 ### `SurfaceGetMaterial(System.Int32)`

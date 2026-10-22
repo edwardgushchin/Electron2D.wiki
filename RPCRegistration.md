@@ -13,7 +13,7 @@
 
 ## Overview
 
-One immutable configured method and its policy, as returned by Node.GetNodeRPCConfig.
+One immutable configured method and its policy, used by Script declarations and Node configuration snapshots.
 
 ## Syntax
 

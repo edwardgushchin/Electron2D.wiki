@@ -13,13 +13,17 @@
 
 ## Overview
 
-A spatial scene object that owns collision filtering for physics shapes.
+A spatial scene object that owns collision filtering and motion-recovery priority for physics shapes.
 
 ## Syntax
 
 ```csharp
 public abstract class Electron2D.CollisionObject
 ```
+
+### Remarks
+
+Unchanged child geometry and policies retain their backend state on tree entry. Child entry clears server slot overrides and applies changed descriptors before the next interval.
 
 **Inherits:** [Entity](Entity)
 
@@ -30,6 +34,11 @@ public abstract class Electron2D.CollisionObject
 | Member | Kind | Summary |
 | --- | --- | --- |
 | [`protected CollisionObject()`](#member-51709426c611) | constructor | Creates an object in collision layer one with mask one. |
+| [`public event System.Action<Electron2D.Node, Electron2D.InputEvent, System.Int32> InputEvent`](#member-8624f1869537) | event | Occurs after the virtual input callback for a picked logical shape. |
+| [`public event System.Action MouseEntered`](#member-f7f0f2d89846) | event | Occurs when the pointer first enters this object's shapes. |
+| [`public event System.Action MouseExited`](#member-f348dd73a977) | event | Occurs when the pointer leaves all of this object's shapes. |
+| [`public event System.Action<System.Int32> MouseShapeEntered`](#member-72ff802cd664) | event | Occurs when the pointer enters a logical shape; the argument is its global shape index. |
+| [`public event System.Action<System.Int32> MouseShapeExited`](#member-b0e43e0f89e7) | event | Occurs when the pointer leaves a logical shape; the argument is its previously sampled global index. |
 | [`public System.UInt32 CreateShapeOwner(Electron2D.ElectronObject owner)`](#member-82110d15cf3d) | method | Creates an empty shape-owner group for a weakly referenced object identity. |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-2bd2162e4a00) | method |  |
 | [`public System.Boolean GetCollisionLayerValue(System.Int32 layerNumber)`](#member-4a9be56fc753) | method | Tests a one-based collision-layer bit. |
@@ -41,6 +50,11 @@ public abstract class Electron2D.CollisionObject
 | [`public System.UInt32[] GetShapeOwners()`](#member-5b67c7b1fbc8) | method | Returns a caller-owned array of current owner IDs in ascending order. |
 | [`public System.Boolean IsShapeOwnerDisabled(System.UInt32 ownerID)`](#member-32672f6985a9) | method | Tests a group's disabled policy. |
 | [`public System.Boolean IsShapeOwnerOneWayCollisionEnabled(System.UInt32 ownerID)`](#member-c29d7eb9aea5) | method | Tests a group's one-way policy. |
+| [`protected virtual System.Void OnInputEvent(Electron2D.Viewport viewport, Electron2D.InputEvent inputEvent, System.Int32 shapeIndex)`](#member-0dc03557e07e) | method | Receives an unhandled pointer event during the viewport's physics picking pass. |
+| [`protected virtual System.Void OnMouseEnter()`](#member-767c933e5915) | method | Runs before MouseEntered when the pointer first enters the object. |
+| [`protected virtual System.Void OnMouseExit()`](#member-acf5b8a5e929) | method | Runs before MouseExited when the pointer leaves the object. |
+| [`protected virtual System.Void OnMouseShapeEnter(System.Int32 shapeIndex)`](#member-0ee2aacb4934) | method | Runs before MouseShapeEntered for a newly entered shape. |
+| [`protected virtual System.Void OnMouseShapeExit(System.Int32 shapeIndex)`](#member-60cb900c32fa) | method | Runs before MouseShapeExited for a departed shape. |
 | [`protected override System.Void OnNotification(System.Int32 what)`](#member-e75f598f8458) | method |  |
 | [`public System.Void RemoveShapeOwner(System.UInt32 ownerID)`](#member-4f1b44598e88) | method | Removes an owner group and all its shapes, renumbering later global indices. |
 | [`public System.Void SetCollisionLayerValue(System.Int32 layerNumber, System.Boolean value)`](#member-f2c526b3b8d8) | method | Changes a one-based collision-layer bit. |
@@ -61,7 +75,9 @@ public abstract class Electron2D.CollisionObject
 | [`public System.Void ShapeOwnerSetTransform(System.UInt32 ownerID, Electron2D.Transform transform)`](#member-a8f655b2976b) | method | Sets a finite translated/rotated unit-scale local pose for all group shapes. |
 | [`public System.UInt32 CollisionLayer { get; set; }`](#member-5e5bdb62b975) | property | Gets or sets the 32-bit collision category mask. |
 | [`public System.UInt32 CollisionMask { get; set; }`](#member-c3b5f4c26abb) | property | Gets or sets the 32-bit categories accepted for collision. |
+| [`public System.Single CollisionPriority { get; set; }`](#member-c30379c224a5) | property | Gets or sets this collider's relative weight when another body recovers from penetration. |
 | [`public Electron2D.CollisionDisableMode DisableMode { get; set; }`](#member-1bdb9af977fd) | property | Gets or sets how effective disabled processing affects physics participation. |
+| [`public System.Boolean InputPickable { get; set; }`](#member-5d4cc18fae20) | property | Gets or sets whether unhandled viewport pointer events can pick this object's shapes. |
 
 ## Member Details
 
@@ -77,6 +93,91 @@ protected CollisionObject()
 #### Summary
 
 Creates an object in collision layer one with mask one.
+
+<a id="member-8624f1869537"></a>
+### `InputEvent`
+
+Kind: `event`
+
+```csharp
+public event System.Action<Electron2D.Node, Electron2D.InputEvent, System.Int32> InputEvent
+```
+
+#### Summary
+
+Occurs after the virtual input callback for a picked logical shape.
+
+#### Remarks
+
+Arguments are the receiving viewport node, its borrowed local event and the sampled global shape index. The event is valid only during delivery; duplicate it to retain it. Mark the viewport input handled to stop later hits. Handler order and duplicate entries are preserved in an emission snapshot. Subscription changes affect later emissions; prepared one-shot removal reuses handler capacity. Disposal clears publisher-owned handlers.
+
+<a id="member-f7f0f2d89846"></a>
+### `MouseEntered`
+
+Kind: `event`
+
+```csharp
+public event System.Action MouseEntered
+```
+
+#### Summary
+
+Occurs when the pointer first enters this object's shapes.
+
+#### Remarks
+
+Handler order and duplicate entries are preserved in an emission snapshot. Subscription changes affect later emissions; prepared one-shot removal reuses handler capacity. Disposal clears publisher-owned handlers.
+
+<a id="member-f348dd73a977"></a>
+### `MouseExited`
+
+Kind: `event`
+
+```csharp
+public event System.Action MouseExited
+```
+
+#### Summary
+
+Occurs when the pointer leaves all of this object's shapes.
+
+#### Remarks
+
+Handler order and duplicate entries are preserved in an emission snapshot. Subscription changes affect later emissions; prepared one-shot removal reuses handler capacity. Disposal clears publisher-owned handlers.
+
+<a id="member-72ff802cd664"></a>
+### `MouseShapeEntered`
+
+Kind: `event`
+
+```csharp
+public event System.Action<System.Int32> MouseShapeEntered
+```
+
+#### Summary
+
+Occurs when the pointer enters a logical shape; the argument is its global shape index.
+
+#### Remarks
+
+Handler order and duplicate entries are preserved in an emission snapshot. Subscription changes affect later emissions; prepared one-shot removal reuses handler capacity. Disposal clears publisher-owned handlers.
+
+<a id="member-b0e43e0f89e7"></a>
+### `MouseShapeExited`
+
+Kind: `event`
+
+```csharp
+public event System.Action<System.Int32> MouseShapeExited
+```
+
+#### Summary
+
+Occurs when the pointer leaves a logical shape; the argument is its previously sampled global index.
+
+#### Remarks
+
+Handler order and duplicate entries are preserved in an emission snapshot. Subscription changes affect later emissions; prepared one-shot removal reuses handler capacity. Disposal clears publisher-owned handlers.
 
 <a id="member-82110d15cf3d"></a>
 ### `CreateShapeOwner(Electron2D.ElectronObject)`
@@ -102,6 +203,10 @@ Zero when the registry is empty, otherwise one above its largest current owner I
 #### Parameters
 
 - `owner`: Owner object, or null; its lifetime does not control the group's shapes.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Attached access is off the space owner thread or the world has failed.
 
 <a id="member-2bd2162e4a00"></a>
 ### `Dispose(System.Boolean)`
@@ -201,6 +306,10 @@ Down by default, before group rotation.
 
 - `ownerID`: A current owner ID.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Attached access is off the space owner thread or the world has failed.
+
 <a id="member-e5c170704c01"></a>
 ### `GetShapeOwnerOneWayCollisionMargin(System.UInt32)`
 
@@ -222,6 +331,10 @@ Scene units; zero for a new manual group.
 
 - `ownerID`: A current owner ID.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Attached access is off the space owner thread or the world has failed.
+
 <a id="member-5b67c7b1fbc8"></a>
 ### `GetShapeOwners()`
 
@@ -238,6 +351,10 @@ Returns a caller-owned array of current owner IDs in ascending order.
 #### Returns
 
 Includes empty and disabled groups.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Attached access is off the space owner thread or the world has failed.
 
 <a id="member-32672f6985a9"></a>
 ### `IsShapeOwnerDisabled(System.UInt32)`
@@ -260,6 +377,10 @@ The stored disabled flag.
 
 - `ownerID`: A current owner ID.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Attached access is off the space owner thread or the world has failed.
+
 <a id="member-c29d7eb9aea5"></a>
 ### `IsShapeOwnerOneWayCollisionEnabled(System.UInt32)`
 
@@ -281,6 +402,89 @@ False for unconfigured groups and Area groups.
 
 - `ownerID`: A current owner ID.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Attached access is off the space owner thread or the world has failed.
+
+<a id="member-0dc03557e07e"></a>
+### `OnInputEvent(Electron2D.Viewport, Electron2D.InputEvent, System.Int32)`
+
+Kind: `method`
+
+```csharp
+protected virtual System.Void OnInputEvent(Electron2D.Viewport viewport, Electron2D.InputEvent inputEvent, System.Int32 shapeIndex)
+```
+
+#### Summary
+
+Receives an unhandled pointer event during the viewport's physics picking pass.
+
+#### Parameters
+
+- `viewport`: The viewport delivering the event.
+- `inputEvent`: A borrowed event in viewport coordinates.
+- `shapeIndex`: The global logical shape index.
+
+<a id="member-767c933e5915"></a>
+### `OnMouseEnter()`
+
+Kind: `method`
+
+```csharp
+protected virtual System.Void OnMouseEnter()
+```
+
+#### Summary
+
+Runs before MouseEntered when the pointer first enters the object.
+
+<a id="member-acf5b8a5e929"></a>
+### `OnMouseExit()`
+
+Kind: `method`
+
+```csharp
+protected virtual System.Void OnMouseExit()
+```
+
+#### Summary
+
+Runs before MouseExited when the pointer leaves the object.
+
+<a id="member-0ee2aacb4934"></a>
+### `OnMouseShapeEnter(System.Int32)`
+
+Kind: `method`
+
+```csharp
+protected virtual System.Void OnMouseShapeEnter(System.Int32 shapeIndex)
+```
+
+#### Summary
+
+Runs before MouseShapeEntered for a newly entered shape.
+
+#### Parameters
+
+- `shapeIndex`: The global logical shape index.
+
+<a id="member-60cb900c32fa"></a>
+### `OnMouseShapeExit(System.Int32)`
+
+Kind: `method`
+
+```csharp
+protected virtual System.Void OnMouseShapeExit(System.Int32 shapeIndex)
+```
+
+#### Summary
+
+Runs before MouseShapeExited for a departed shape.
+
+#### Parameters
+
+- `shapeIndex`: The previously sampled global shape index.
+
 <a id="member-e75f598f8458"></a>
 ### `OnNotification(System.Int32)`
 
@@ -289,6 +493,10 @@ Kind: `method`
 ```csharp
 protected override System.Void OnNotification(System.Int32 what)
 ```
+
+#### Remarks
+
+Canvas identity and enabled/disabled participation requests from the current processing group publish on the scene owner after the group joins. Numeric notifications do not change effective ProcessMode.
 
 <a id="member-4f1b44598e88"></a>
 ### `RemoveShapeOwner(System.UInt32)`
@@ -367,6 +575,7 @@ The owner ID of that logical slot.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The global index is absent.
+- `T:System.InvalidOperationException`: Attached access is off the space owner thread or the world has failed.
 
 <a id="member-b1fcf6870779"></a>
 ### `ShapeOwnerAddShape(System.UInt32, Electron2D.Shape)`
@@ -390,6 +599,7 @@ Adds a borrowed shape to an owner and appends one global collision slot.
 
 - `T:System.ArgumentNullException`: The shape is null.
 - `T:System.ObjectDisposedException`: The shape is disposed.
+- `T:System.InvalidOperationException`: The supplied resource's server data is borrowed; the owner remains unchanged.
 
 <a id="member-7b3397af23e9"></a>
 ### `ShapeOwnerClearShapes(System.UInt32)`
@@ -429,6 +639,10 @@ The live object, or null when absent, collected or disposed.
 
 - `ownerID`: A current owner ID.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Attached access is off the space owner thread or the world has failed.
+
 <a id="member-747f6336625e"></a>
 ### `ShapeOwnerGetShape(System.UInt32, System.Int32)`
 
@@ -455,6 +669,10 @@ The current borrowed resource identity; server-backed geometry belongs to its se
 - `ownerID`: A current owner ID.
 - `shapeIndex`: Zero-based group-local index.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Attached access is off the space owner thread or the world has failed.
+
 <a id="member-0cc8e7a1a755"></a>
 ### `ShapeOwnerGetShapeCount(System.UInt32)`
 
@@ -475,6 +693,10 @@ The logical shape count, independent of compound native fixtures.
 #### Parameters
 
 - `ownerID`: A current owner ID.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Attached access is off the space owner thread or the world has failed.
 
 <a id="member-5f90ff73a385"></a>
 ### `ShapeOwnerGetShapeIndex(System.UInt32, System.Int32)`
@@ -498,6 +720,10 @@ An append-order global index; later indices shift when any shape is removed.
 - `ownerID`: A current owner ID.
 - `shapeIndex`: Zero-based group-local index.
 
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Attached access is off the space owner thread or the world has failed.
+
 <a id="member-076cb0c30b7d"></a>
 ### `ShapeOwnerGetTransform(System.UInt32)`
 
@@ -518,6 +744,10 @@ The configured local pose.
 #### Parameters
 
 - `ownerID`: A current owner ID.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Attached access is off the space owner thread or the world has failed.
 
 <a id="member-debae93821d7"></a>
 ### `ShapeOwnerRemoveShape(System.UInt32, System.Int32)`
@@ -652,6 +882,10 @@ public System.UInt32 CollisionLayer { get; set; }
 
 Gets or sets the 32-bit collision category mask.
 
+#### Remarks
+
+Assignments update existing fixtures without rebuilding geometry. Body assignments also wake the body and contact neighbors, including for unchanged bits. A failed numerical update preserves authored bits. Queries and the next nonzero step retry the current effective filter before numerical publication.
+
 #### Value
 
 One by default.
@@ -669,9 +903,40 @@ public System.UInt32 CollisionMask { get; set; }
 
 Gets or sets the 32-bit categories accepted for collision.
 
+#### Remarks
+
+Each dynamic body responds when its own mask includes the other layer; either direction admits the pair. Body motion queries use only the moving mask against target layers. Body assignments wake the body and contact neighbors. Changed contact and overlap membership is published on the next physical step. A failed numerical update preserves authored bits. Queries and the next nonzero step retry the current effective filter before numerical publication.
+
 #### Value
 
 One by default.
+
+<a id="member-c30379c224a5"></a>
+### `CollisionPriority`
+
+Kind: `property`
+
+```csharp
+public System.Single CollisionPriority { get; set; }
+```
+
+#### Summary
+
+Gets or sets this collider's relative weight when another body recovers from penetration.
+
+#### Remarks
+
+A higher weight favors recovery out of this body. It does not alter rigid contact impulses. Area retains this property but does not obstruct body motion. Edits preserve sleep and fixture identity. Failed selected publication retains the new value; live query or nonzero-step preparation retries it before numerical use.
+
+#### Value
+
+A finite positive weight, one by default.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The value is nonfinite or not positive.
+- `T:System.InvalidOperationException`: Access violates the owner-thread or physics-step boundary.
+- `T:System.ObjectDisposedException`: The object is disposed.
 
 <a id="member-1bdb9af977fd"></a>
 ### `DisableMode`
@@ -688,7 +953,7 @@ Gets or sets how effective disabled processing affects physics participation.
 
 #### Remarks
 
-Applies synchronously to attached objects, including inherited disabled processing. Pausing the scene alone does not apply this policy. Area remains a sensor in MakeStatic mode. Removal retains RID and shape owners, invalidates live body views and reports peer overlap exits.
+Applies synchronously to attached objects, including inherited disabled processing. Pausing the scene alone does not apply this policy. Area remains a sensor in MakeStatic mode. Removal retains RID and shape owners, invalidates live body views and reports peer overlap exits. A partial selected Body role-publication error retains the committed policy and retries complete role preparation before numerical use.
 
 #### Value
 
@@ -700,3 +965,29 @@ Electron2D.CollisionDisableMode.Remove by default.
 - `T:System.InvalidOperationException`: Attached mutation is off the owner thread or the world is stepping.
 - `T:System.ObjectDisposedException`: The object is disposed.
 - `T:System.Exception`: A departure callback throws after the policy and membership change.
+
+<a id="member-5d4cc18fae20"></a>
+### `InputPickable`
+
+Kind: `property`
+
+```csharp
+public System.Boolean InputPickable { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether unhandled viewport pointer events can pick this object's shapes.
+
+#### Remarks
+
+Picking also requires a nonzero collision layer, visible active scene membership and processing eligibility. The selecting canvas must produce finite inverse query coordinates; a collapsed canvas exits mouse hover on the next pass. Changes affect the next physics picking pass, without changing simulation or ordinary queries.
+
+#### Value
+
+True for collision objects and areas; physics bodies default to false.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Attached mutation is off-owner, capture-owned, or the selected numerical implementation is borrowed.
+- `T:System.ObjectDisposedException`: The object is disposed.

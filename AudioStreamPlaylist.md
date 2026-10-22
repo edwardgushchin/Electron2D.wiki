@@ -270,6 +270,10 @@ public System.Double FadeTime { get; set; }
 
 Gets or sets the outgoing track fade duration in seconds.
 
+#### Remarks
+
+Live scalar reads and writes remain atomic on 32-bit hosts.
+
 #### Value
 
 0.3 initially; finite nonnegative seconds. Zero stops outgoing audio immediately.

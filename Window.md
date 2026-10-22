@@ -23,7 +23,7 @@ public class Electron2D.Window
 
 ### Remarks
 
-Pass a detached window to Electron2D.Engine.Run(Electron2D.Window). The runtime opens its native window before scene entry and releases it after scene teardown. One root window is supported. The client size uses pixels on Wayland and native window units elsewhere. The root canvas renders after scene processing; embedded windows are not implemented.
+Pass a detached window to Electron2D.Engine.Run(Electron2D.Window) or Electron2D.Engine.RunAsync(Electron2D.Window). The runtime opens its native window before scene entry and releases it after scene teardown. One native root window is supported. The client size uses pixels on Wayland, Android, iOS, tvOS and browsers, and native window units elsewhere. The root canvas renders after scene processing; embedded child windows use a containing viewport configured with GUIEmbedSubwindows.
 
 **Inherits:** [Viewport](Viewport)
 
@@ -34,17 +34,22 @@ Pass a detached window to Electron2D.Engine.Run(Electron2D.Window). The runtime 
 | Member | Kind | Summary |
 | --- | --- | --- |
 | [`public const System.Int32 NotificationThemeChanged = 32`](#member-89e13e890c7d) | constant | Identifies a theme refresh before cached values are invalidated and dependent state is updated. |
+| [`public const System.Int32 NotificationVisibilityChanged = 30`](#member-539a4fe2d98e) | constant | Notifies this window immediately before its visibility-change event. |
 | [`public Window()`](#member-3cd754a1aa2c) | constructor | Creates a detached visible window with an empty title and a 100 by 100 client area. |
-| [`public event System.Action CloseRequested`](#member-0dd08d188794) | event | Occurs when the system requests closure of this root window. |
+| [`public event System.Action AboutToPopup`](#member-a611dd91a28f) | event | Occurs before popup positioning, sizing and visibility changes. |
+| [`public event System.Action CloseRequested`](#member-0dd08d188794) | event | Occurs when the native system or embedded host requests window closure. |
 | [`public event System.Action DpiChanged`](#member-ce4c678a3598) | event | Occurs when the native window's display content scale changes. |
 | [`public event System.Action<System.Collections.Generic.IReadOnlyList<System.String>> FilesDropped`](#member-ef26e3af23f4) | event | Occurs when a native file drop completes, with paths in arrival order. |
-| [`public event System.Action FocusEntered`](#member-ad53a80cf21c) | event | Occurs when the window gains native keyboard focus. |
-| [`public event System.Action FocusExited`](#member-e3965abef584) | event | Occurs when the window loses native keyboard focus, before pressed input is released. |
-| [`public event System.Action MouseEntered`](#member-612cb66ae9ae) | event | Occurs on an effective native pointer entry before subsequent frame callbacks. |
-| [`public event System.Action MouseExited`](#member-a522da368876) | event | Occurs on an effective native pointer exit before subsequent frame callbacks. |
+| [`public event System.Action FocusEntered`](#member-ad53a80cf21c) | event | Occurs when the window gains keyboard focus, after containing-window notifications. |
+| [`public event System.Action FocusExited`](#member-e3965abef584) | event | Occurs when the window loses keyboard focus, after containing-window notifications and before pressed input is released. |
+| [`public event System.Action GoBackRequested`](#member-1f6beb5372a5) | event | Occurs when the Android system requests back navigation for this window. |
+| [`public event System.Action MouseEntered`](#member-612cb66ae9ae) | event | Occurs on an effective window pointer entry before subsequent frame callbacks. |
+| [`public event System.Action MouseExited`](#member-a522da368876) | event | Occurs on an effective window pointer exit before subsequent frame callbacks. |
+| [`public event System.Action<Electron2D.InputEvent> NonclientWindowInput`](#member-c73e87a1515a) | event | Occurs when a mouse event hits the custom decoration rectangle while an exclusive child blocks normal input. |
 | [`public event System.Action ThemeChanged`](#member-c29aeef0b413) | event | Occurs during a theme refresh, before the previous lookup cache is cleared. |
 | [`public event System.Action TitleChanged`](#member-37c827f65e31) | event | Occurs after Title commits a different value. |
 | [`public event System.Action VisibilityChanged`](#member-8f1af6f7ad2e) | event | Occurs synchronously after this window's visibility changes. |
+| [`public event System.Action<Electron2D.InputEvent> WindowInput`](#member-221cec6f82e1) | event | Occurs when this window receives a non-internal input event, before viewport input dispatch. |
 | [`public System.Void AddThemeColorOverride(System.String name, Electron2D.Color color)`](#member-4eca19c121a7) | method | Stores a local color override and refreshes this node's theme state. |
 | [`public System.Void AddThemeConstantOverride(System.String name, System.Int32 constant)`](#member-85cd6896f345) | method | Stores a local constant override and refreshes this node's theme state. |
 | [`public System.Void AddThemeFontOverride(System.String name, Electron2D.Font font)`](#member-d10d75ca9a2e) | method | Stores a local font override and refreshes this node's theme state. |
@@ -55,10 +60,12 @@ Pass a detached window to Electron2D.Engine.Run(Electron2D.Window). The runtime 
 | [`protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()`](#member-727737c91311) | method |  |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-2ee8e0768d80) | method |  |
 | [`public System.Void EndBulkThemeOverride()`](#member-9e1af39b649d) | method | Ends local override batching and emits one refresh while attached, even when no values changed. |
+| [`public Electron2D.Vector2 GetContentsMinimumSize()`](#member-ab659ad1bd1d) | method | Returns the maximum extent of direct child controls and their minimum sizes. |
 | [`public System.Boolean GetFlag(Electron2D.WindowFlag flag)`](#member-73d8d0e77b5c) | method | Gets a configured window policy. |
-| [`public Electron2D.Vector2i GetPositionWithDecorations()`](#member-1bfe1647136d) | method | Gets the outer window origin, including native borders when visible and active. |
+| [`public static Electron2D.Window GetFocusedWindow()`](#member-ad4ccbbb0006) | method | Returns the scene window that most recently received keyboard focus. |
+| [`public Electron2D.Vector2i GetPositionWithDecorations()`](#member-1bfe1647136d) | method | Gets the outer window origin, including visible native or embedded decoration margins. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-8f2fc74c90e0) | method |  |
-| [`public Electron2D.Vector2i GetSizeWithDecorations()`](#member-37bef7a96435) | method | Gets the outer window size, including native borders when visible and active. |
+| [`public Electron2D.Vector2i GetSizeWithDecorations()`](#member-37bef7a96435) | method | Gets the outer window size, including visible native or embedded decoration margins. |
 | [`public Electron2D.Color GetThemeColor(System.String name, System.String themeType = "")`](#member-281bb2136723) | method | Gets a typed theme color using local override, branch themes, native defaults and universal fallback. |
 | [`public System.Int32 GetThemeConstant(System.String name, System.String themeType = "")`](#member-33035e98ce17) | method | Gets a typed theme constant using local override, branch themes, native defaults and universal fallback. |
 | [`public System.Single GetThemeDefaultBaseScale()`](#member-27b6953973a7) | method | Gets the first positive branch/default theme scale, or the universal scale fallback. |
@@ -85,9 +92,22 @@ Pass a detached window to Electron2D.Engine.Run(Electron2D.Window). The runtime 
 | [`public System.Boolean HasThemeStyleBox(System.String name, System.String themeType = "")`](#member-c7d311e58fe2) | method | Tests whether an override or a branch/default theme provides a style box, excluding universal fallback. |
 | [`public System.Boolean HasThemeStyleBoxOverride(System.String name)`](#member-b2309efaf503) | method | Tests for a local style box override, without inherited lookup. |
 | [`public System.Void Hide()`](#member-901940110e88) | method | Hides this window without disposing it or its scene. |
+| [`public System.Boolean IsEmbedded()`](#member-35f228d918f3) | method | Reports whether this window uses an attached viewport's embedded host. |
+| [`public System.Boolean IsLayoutRTL()`](#member-350546e5ae65) | method | Reports whether the resolved window layout direction is right to left. |
 | [`public System.Boolean IsMaximizeAllowed()`](#member-5e374d448d10) | method | Reports whether the current resize policy permits native maximization. |
 | [`public System.Void MoveToCenter()`](#member-307ce9d0de54) | method | Requests centering of the active client area in its current screen's usable rectangle. |
+| [`protected virtual Electron2D.Vector2 OnGetContentsMinimumSize()`](#member-65fa436e2c2b) | method | Computes the minimum dimensions required by direct child controls. |
 | [`protected override System.Void OnNotification(System.Int32 what)`](#member-e0c4a192a618) | method |  |
+| [`public System.Void Popup(Electron2D.Rect2i rect = default)`](#member-5fe94977a1d6) | method | Shows this child window, applying an optional host-coordinate rectangle. |
+| [`public System.Void PopupCentered(Electron2D.Vector2i minSize = default)`](#member-240ec1da76d4) | method | Shows this window centered in its embedding viewport or the complete native parent display. |
+| [`public System.Void PopupCenteredClamped(Electron2D.Vector2i minSize = default, System.Single fallbackRatio = 0.75f)`](#member-87b35256cf6b) | method | Shows this window centered, limiting dimensions to an embedded-host or native-display ratio. |
+| [`public System.Void PopupCenteredRatio(System.Single ratio = 0.8f)`](#member-d935e5f9f16f) | method | Shows this window centered with dimensions proportional to its embedded host or native parent display. |
+| [`public System.Void PopupExclusive(Electron2D.Node fromNode, Electron2D.Rect2i rect = default)`](#member-87098eb70642) | method | Parents a detached dialog to the last exclusive window and shows it with an optional host-coordinate rectangle. |
+| [`public System.Void PopupExclusiveCentered(Electron2D.Node fromNode, Electron2D.Vector2i minSize = default)`](#member-bd761afed2fb) | method | Parents a detached dialog to the last exclusive window and shows it with centered dimensions. |
+| [`public System.Void PopupExclusiveCenteredClamped(Electron2D.Node fromNode, Electron2D.Vector2i minSize = default, System.Single fallbackRatio = 0.75f)`](#member-2cf43e269782) | method | Parents a detached dialog to the last exclusive window and shows it with clamped centered dimensions. |
+| [`public System.Void PopupExclusiveCenteredRatio(Electron2D.Node fromNode, System.Single ratio = 0.8f)`](#member-018acaeb4a3a) | method | Parents a detached dialog to the last exclusive window and shows it with a proportional host size. |
+| [`public System.Void PopupExclusiveOnParent(Electron2D.Node fromNode, Electron2D.Rect2i parentRect)`](#member-b135a60525be) | method | Parents a detached dialog to the last exclusive window and shows it with a parent-relative rectangle. |
+| [`public System.Void PopupOnParent(Electron2D.Rect2i parentRect)`](#member-2da7bfd85860) | method | Shows this window at a rectangle relative to its parent window. |
 | [`public System.Void RemoveThemeColorOverride(System.String name)`](#member-af25a69bfff0) | method | Removes a local color override and refreshes even when the key was absent. |
 | [`public System.Void RemoveThemeConstantOverride(System.String name)`](#member-ebe7b33d6206) | method | Removes a local constant override and refreshes even when the key was absent. |
 | [`public System.Void RemoveThemeFontOverride(System.String name)`](#member-2662dcb63166) | method | Removes a local font override and refreshes even when the key was absent. |
@@ -95,26 +115,47 @@ Pass a detached window to Electron2D.Engine.Run(Electron2D.Window). The runtime 
 | [`public System.Void RemoveThemeIconOverride(System.String name)`](#member-45c22ac52dbe) | method | Removes a local icon override and refreshes even when the key was absent. |
 | [`public System.Void RemoveThemeStyleBoxOverride(System.String name)`](#member-89236cb8d34f) | method | Removes a local style box override and refreshes even when the key was absent. |
 | [`public System.Void RequestAttention()`](#member-83cee095d693) | method | Requests a platform attention indication until this window is focused. |
+| [`public System.Void ResetSize()`](#member-905abee57a8c) | method | Requests the smallest client size permitted by the current window and content constraints. |
 | [`public System.Void SetFlag(Electron2D.WindowFlag flag, System.Boolean enabled)`](#member-fb5277fbf365) | method | Configures an executable policy and requests its native application when active. |
 | [`public System.Void SetIMEActive(System.Boolean active)`](#member-54774b0482ac) | method | Enables or disables native text input for the active window. |
 | [`public System.Void SetIMEPosition(Electron2D.Vector2i position)`](#member-26a4eac27b31) | method | Requests native IME candidate placement at a client-coordinate caret. |
 | [`public System.Void SetTaskbarProgressState(Electron2D.DisplayServer.ProgressState state)`](#member-c66d757df7cc) | method | Requests a native taskbar progress indication for the active window. |
 | [`public System.Void SetTaskbarProgressValue(System.Single value)`](#member-6795d4c92e73) | method | Requests a native taskbar progress fraction for the active window. |
+| [`public System.Void SetUnparentWhenInvisible(System.Boolean unparent)`](#member-bfeae147b0f7) | method | Configures automatic scene detachment when this window becomes hidden. |
 | [`public System.Void Show()`](#member-1dc820e0906c) | method | Shows this window, acquiring no native resources before Engine.Run. |
 | [`public System.Boolean AlwaysOnTop { get; set; }`](#member-59f29152cd01) | property | Gets or sets the policy requesting placement above ordinary windows. |
-| [`public System.Boolean Borderless { get; set; }`](#member-af0a162f6a77) | property | Gets or sets the policy removing native window borders and title bar. |
+| [`public System.Boolean Borderless { get; set; }`](#member-af0a162f6a77) | property | Gets or sets the policy removing native or embedded window borders and title bar. |
+| [`public Electron2D.ContentScaleAspect ContentScaleAspect { get; set; }`](#member-6daf794acce9) | property | Gets or sets the fitting policy for the content aspect ratio. |
+| [`public System.Single ContentScaleFactor { get; set; }`](#member-70cb19dcf5d6) | property | Gets or sets the positive finite content scale factor. |
+| [`public Electron2D.ContentScaleMode ContentScaleMode { get; set; }`](#member-6c90beff56be) | property | Gets or sets whether content uses client rasterization or a separate logical-resolution image. |
+| [`public Electron2D.Vector2i ContentScaleSize { get; set; }`](#member-580df99087c1) | property | Gets or sets the desired content resolution before aspect fitting and scale factor. |
+| [`public Electron2D.ContentScaleStretch ContentScaleStretch { get; set; }`](#member-9a142f404d87) | property | Gets or sets fractional or whole-number resolution fitting. |
 | [`public System.Int32 CurrentScreen { get; set; }`](#member-180d4a6b065c) | property | Gets the observed display index, or requests placement on a zero-based display index. |
+| [`public System.Boolean Exclusive { get; set; }`](#member-8363213fdc0f) | property | Gets or sets whether input outside this window is blocked while visible. |
+| [`public System.Boolean ForceNative { get; set; }`](#member-3cc022696c1a) | property | Gets or sets whether this child uses a native window despite a containing embedding viewport. |
+| [`public Electron2D.Window.WindowInitialPosition InitialPosition { get; set; }`](#member-3b8890152ccb) | property | Gets or sets the stored initial window-placement policy. |
+| [`public System.Boolean KeepTitleVisible { get; set; }`](#member-810ffe6c2013) | property | Gets or sets whether embedded window width expands to display its complete title. |
+| [`public Electron2D.LayoutDirection LayoutDirection { get; set; }`](#member-343303f86fa5) | property | Gets or sets the direction inherited by this window's controls. |
 | [`public Electron2D.Vector2i MaxSize { get; set; }`](#member-8ed4318c10a9) | property | Gets or sets nonnegative maximum client dimensions; zero means no limit on that axis. |
+| [`public System.Boolean MaximizeDisabled { get; set; }`](#member-b2adb3a2020e) | property | Gets or sets whether user maximization is disabled. |
 | [`public Electron2D.Vector2i MinSize { get; set; }`](#member-8c535fc13617) | property | Gets or sets nonnegative minimum client dimensions; zero means no limit on that axis. |
+| [`public System.Boolean MinimizeDisabled { get; set; }`](#member-b35a16df063f) | property | Gets or sets whether user minimization is disabled. |
 | [`public Electron2D.WindowMode Mode { get; set; }`](#member-d2f2918a9fc2) | property | Gets the observed native mode, or configures a presentation-mode request. |
-| [`public Electron2D.Vector2i Position { get; set; }`](#member-ebd1f5f5716f) | property | Gets or requests the client origin in native desktop coordinates. |
+| [`public Electron2D.Rect2i NonclientArea { get; set; }`](#member-83e3bf3cc7f8) | property | Gets or sets the custom decoration rectangle that receives mouse events while an exclusive child blocks normal input. |
+| [`public System.Boolean PopupWMHint { get; set; }`](#member-0e54f004921b) | property | Gets or sets the popup window-manager role, using an embedded host or a native parent-relative surface. |
+| [`public System.Boolean PopupWindow { get; set; }`](#member-d50ae1d254b3) | property | Gets or sets the popup input and outside-click close-request policy. |
+| [`public Electron2D.Vector2i Position { get; set; }`](#member-ebd1f5f5716f) | property | Gets or requests the client origin in native desktop or embedded-host coordinates. |
 | [`public Electron2D.Vector2i Size { get; set; }`](#member-2fd21d5209e5) | property | Gets the observed client size or requests a positive client size. |
 | [`public Electron2D.Theme Theme { get; set; }`](#member-aa113a0af7db) | property | Gets or sets the borrowed theme supplying this branch's typed appearance values. |
 | [`public System.String ThemeTypeVariation { get; set; }`](#member-7f33c9d86f3b) | property | Gets or sets the variation name used before this node's native type hierarchy. |
 | [`public System.String Title { get; set; }`](#member-0294a1f88ca3) | property | Gets or sets the native window title. |
+| [`public System.Boolean Transient { get; set; }`](#member-5260197560f9) | property | Gets or sets whether this window belongs to its containing parent window's transient chain. |
+| [`public System.Boolean TransientToFocused { get; set; }`](#member-94e6299dea51) | property | Gets or sets whether native activation chooses the currently focused window as transient owner. |
+| [`public System.Boolean Transparent { get; set; }`](#member-94e3ee2170a0) | property | Gets or sets transparent window composition, configured before native window creation. |
 | [`public System.Boolean Unfocusable { get; set; }`](#member-613f16077538) | property | Gets or sets the policy preventing keyboard focus. |
 | [`public System.Boolean Unresizable { get; set; }`](#member-539e1cac0cb0) | property | Gets or sets the policy preventing user border resizing. |
-| [`public System.Boolean Visible { get; set; }`](#member-79b8dd780262) | property | Gets or sets the root window's native visibility. |
+| [`public System.Boolean Visible { get; set; }`](#member-79b8dd780262) | property | Gets or sets native or embedded visibility. |
+| [`public System.Boolean WrapControls { get; set; }`](#member-f2c8c558ce23) | property | Gets or sets whether child control minimums constrain this window's size. |
 
 ## Member Details
 
@@ -130,6 +171,19 @@ public const System.Int32 NotificationThemeChanged = 32
 #### Summary
 
 Identifies a theme refresh before cached values are invalidated and dependent state is updated.
+
+<a id="member-539a4fe2d98e"></a>
+### `NotificationVisibilityChanged`
+
+Kind: `constant`
+
+```csharp
+public const System.Int32 NotificationVisibilityChanged = 30
+```
+
+#### Summary
+
+Notifies this window immediately before its visibility-change event.
 
 <a id="member-3cd754a1aa2c"></a>
 ### `Window()`
@@ -148,6 +202,19 @@ Creates a detached visible window with an empty title and a 100 by 100 client ar
 
 Initial pixel-snapping choices read active project settings. No native resources are acquired until Electron2D.Engine.Run(Electron2D.Window).
 
+<a id="member-a611dd91a28f"></a>
+### `AboutToPopup`
+
+Kind: `event`
+
+```csharp
+public event System.Action AboutToPopup
+```
+
+#### Summary
+
+Occurs before popup positioning, sizing and visibility changes.
+
 <a id="member-0dd08d188794"></a>
 ### `CloseRequested`
 
@@ -159,11 +226,11 @@ public event System.Action CloseRequested
 
 #### Summary
 
-Occurs when the system requests closure of this root window.
+Occurs when the native system or embedded host requests window closure.
 
 #### Remarks
 
-Handlers may disable SceneTree.AutoAcceptQuit to keep running, or call SceneTree.Quit with an exit code. The default quit decision follows the signal. Handler failures terminate Engine.Run with cleanup.
+Handlers may disable SceneTree.AutoAcceptQuit to keep running, or call SceneTree.Quit with an exit code. Containing-window notifications precede all signal delegates; failures are aggregated after remaining receivers. The root default quit decision follows delivery even on failure; a child request does not imply application quit. Handler failures terminate Engine.Run with cleanup.
 
 <a id="member-ce4c678a3598"></a>
 ### `DpiChanged`
@@ -180,7 +247,7 @@ Occurs when the native window's display content scale changes.
 
 #### Remarks
 
-Delivered in native order on the owner thread; this is not a physical-DPI measurement.
+Delivered after containing-window notifications in native order on the owner thread; this is not a physical-DPI measurement.
 
 <a id="member-ef26e3af23f4"></a>
 ### `FilesDropped`
@@ -210,7 +277,7 @@ public event System.Action FocusEntered
 
 #### Summary
 
-Occurs when the window gains native keyboard focus.
+Occurs when the window gains keyboard focus, after containing-window notifications.
 
 <a id="member-e3965abef584"></a>
 ### `FocusExited`
@@ -223,7 +290,24 @@ public event System.Action FocusExited
 
 #### Summary
 
-Occurs when the window loses native keyboard focus, before pressed input is released.
+Occurs when the window loses keyboard focus, after containing-window notifications and before pressed input is released.
+
+<a id="member-1f6beb5372a5"></a>
+### `GoBackRequested`
+
+Kind: `event`
+
+```csharp
+public event System.Action GoBackRequested
+```
+
+#### Summary
+
+Occurs when the Android system requests back navigation for this window.
+
+#### Remarks
+
+Containing-window notifications run first, stopping at nested windows. For the root window, SceneTree.QuitOnGoBack is evaluated next, before public subscribers. Notifications and later subscribers are attempted despite earlier callback errors. Blocking this window's signals suppresses subscribers and automatic quit, while notifications still run. Manual node notification does not emit this event.
 
 <a id="member-612cb66ae9ae"></a>
 ### `MouseEntered`
@@ -236,11 +320,11 @@ public event System.Action MouseEntered
 
 #### Summary
 
-Occurs on an effective native pointer entry before subsequent frame callbacks.
+Occurs on an effective window pointer entry before subsequent frame callbacks.
 
 #### Remarks
 
-Delivered synchronously on the owner thread. GUI occlusion and embedded viewports are absent.
+Delivered on the owner thread for native or embedded content entry after containing-window entry. Decoration and viewport entry remain separate; repeated observations are silent.
 
 <a id="member-a522da368876"></a>
 ### `MouseExited`
@@ -253,11 +337,28 @@ public event System.Action MouseExited
 
 #### Summary
 
-Occurs on an effective native pointer exit before subsequent frame callbacks.
+Occurs on an effective window pointer exit before subsequent frame callbacks.
 
 #### Remarks
 
-Delivered synchronously on the owner thread. GUI occlusion and embedded viewports are absent.
+Delivered on the owner thread for native or embedded content exit before containing-window exit. Decoration and viewport exit remain separate; repeated observations are silent.
+
+<a id="member-c73e87a1515a"></a>
+### `NonclientWindowInput`
+
+Kind: `event`
+
+```csharp
+public event System.Action<Electron2D.InputEvent> NonclientWindowInput
+```
+
+#### Summary
+
+Occurs when a mouse event hits the custom decoration rectangle while an exclusive child blocks normal input.
+
+#### Remarks
+
+The event is borrowed for synchronous delivery before ordinary WindowInput. Coordinates are window-client coordinates before final viewport localization; embedded delivery has already removed the receiving window position. Native blocked reception stops after this signal; embedded hosts can still forward to their child windows. Internal mouse events are included. Direct PushInput bypasses this reception signal. Pause and input disabling do not suppress a window reception that has already reached this window. Signal blocking and lifetime rules apply.
 
 <a id="member-c29aeef0b413"></a>
 ### `ThemeChanged`
@@ -305,6 +406,23 @@ Occurs synchronously after this window's visibility changes.
 #### Remarks
 
 Runs on the owner thread before canvas visibility propagation. Callback failures are aggregated after canvas roots are attempted.
+
+<a id="member-221cec6f82e1"></a>
+### `WindowInput`
+
+Kind: `event`
+
+```csharp
+public event System.Action<Electron2D.InputEvent> WindowInput
+```
+
+#### Summary
+
+Occurs when this window receives a non-internal input event, before viewport input dispatch.
+
+#### Remarks
+
+The event is borrowed for synchronous delivery. Positional coordinates are window-client coordinates, before this window's final viewport transform. Embedded delivery removes the window position from its embedder's coordinates. Direct PushInput on this window bypasses this event; forwarding to an embedded child does not. The signal runs independently of process pause and GUI input disabling. Use Node input callbacks or Control GUI input to consume events. Handler failures are collected while ordinary input delivery continues.
 
 <a id="member-4eca19c121a7"></a>
 ### `AddThemeColorOverride(System.String, Electron2D.Color)`
@@ -522,6 +640,23 @@ Ends local override batching and emits one refresh while attached, even when no 
 
 - `T:System.InvalidOperationException`: No batch is active, or mutation is off-owner/capture-owned.
 
+<a id="member-ab659ad1bd1d"></a>
+### `GetContentsMinimumSize()`
+
+Kind: `method`
+
+```csharp
+public Electron2D.Vector2 GetContentsMinimumSize()
+```
+
+#### Summary
+
+Returns the maximum extent of direct child controls and their minimum sizes.
+
+#### Returns
+
+Finite nonnegative content dimensions, independent of WrapControls.
+
 <a id="member-73d8d0e77b5c"></a>
 ### `GetFlag(Electron2D.WindowFlag)`
 
@@ -549,6 +684,31 @@ The last accepted request, initially false; native window-manager overrides do n
 - `T:System.NotSupportedException`: The defined policy has no executable integration.
 - `T:System.ObjectDisposedException`: The window is disposed.
 
+<a id="member-ad4ccbbb0006"></a>
+### `GetFocusedWindow()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Window GetFocusedWindow()
+```
+
+#### Summary
+
+Returns the scene window that most recently received keyboard focus.
+
+#### Remarks
+
+Focus events commit this identity before notifications and signals. Hiding, detachment and disposal retire it.
+
+#### Returns
+
+The borrowed live native or embedded window, or null while no scene window has focus.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The caller is not the active scene owner.
+
 <a id="member-1bfe1647136d"></a>
 ### `GetPositionWithDecorations()`
 
@@ -560,11 +720,11 @@ public Electron2D.Vector2i GetPositionWithDecorations()
 
 #### Summary
 
-Gets the outer window origin, including native borders when visible and active.
+Gets the outer window origin, including visible native or embedded decoration margins.
 
 #### Returns
 
-Desktop coordinates; Position while hidden or detached.
+Native desktop coordinates or embedded host coordinates. Hidden or detached windows return Position. Embedded margins use the maximum focused/unfocused style offsets, truncated before integer arithmetic.
 
 #### Exceptions
 
@@ -593,11 +753,11 @@ public Electron2D.Vector2i GetSizeWithDecorations()
 
 #### Summary
 
-Gets the outer window size, including native borders when visible and active.
+Gets the outer window size, including visible native or embedded decoration margins.
 
 #### Returns
 
-Native window units; on Wayland, client pixels because decoration extents are unavailable. Hidden or detached windows return Size.
+Native window units; a native Wayland root reports client pixels because decoration extents are unavailable. Embedded windows add the maximum focused/unfocused style minimum, truncated before integer arithmetic. Hidden or detached windows return Size.
 
 #### Exceptions
 
@@ -848,7 +1008,7 @@ Gets the native window identity while running.
 
 #### Returns
 
-Zero for the active root window; minus one while detached.
+Zero for the active native root, a positive identity for an active native child, and minus one while detached, embedded or a native child is hidden.
 
 #### Exceptions
 
@@ -1175,6 +1335,44 @@ Hides this window without disposing it or its scene.
 - `T:System.ObjectDisposedException`: The window is disposed.
 - `T:System.AggregateException`: Visibility callbacks fail after the new visibility commits.
 
+<a id="member-35f228d918f3"></a>
+### `IsEmbedded()`
+
+Kind: `method`
+
+```csharp
+public System.Boolean IsEmbedded()
+```
+
+#### Summary
+
+Reports whether this window uses an attached viewport's embedded host.
+
+#### Returns
+
+True only while attached to an embedding viewport.
+
+<a id="member-350546e5ae65"></a>
+### `IsLayoutRTL()`
+
+Kind: `method`
+
+```csharp
+public System.Boolean IsLayoutRTL()
+```
+
+#### Summary
+
+Reports whether the resolved window layout direction is right to left.
+
+#### Remarks
+
+Inherited nodes follow same-domain Window/Control ancestry, then the project root policy. Forced RTL applies to inherited and locale modes; explicit LTR/RTL remain authoritative. Tree policies are sampled at activation.
+
+#### Returns
+
+The explicit, inherited or translated locale direction.
+
 <a id="member-5e374d448d10"></a>
 ### `IsMaximizeAllowed()`
 
@@ -1221,6 +1419,23 @@ Requires global positioning. Wayland rejects the request.
 - `T:System.OverflowException`: The computed position exceeds integer coordinates.
 - `T:System.ObjectDisposedException`: The window is disposed.
 
+<a id="member-65fa436e2c2b"></a>
+### `OnGetContentsMinimumSize()`
+
+Kind: `method`
+
+```csharp
+protected virtual Electron2D.Vector2 OnGetContentsMinimumSize()
+```
+
+#### Summary
+
+Computes the minimum dimensions required by direct child controls.
+
+#### Returns
+
+The component-wise maximum of child positions plus bounded minimum sizes.
+
 <a id="member-e0c4a192a618"></a>
 ### `OnNotification(System.Int32)`
 
@@ -1229,6 +1444,246 @@ Kind: `method`
 ```csharp
 protected override System.Void OnNotification(System.Int32 what)
 ```
+
+<a id="member-5fe94977a1d6"></a>
+### `Popup(Electron2D.Rect2i)`
+
+Kind: `method`
+
+```csharp
+public System.Void Popup(Electron2D.Rect2i rect = default)
+```
+
+#### Summary
+
+Shows this child window, applying an optional host-coordinate rectangle.
+
+#### Remarks
+
+Requires an embedding viewport or active native desktop host. Native explicit rectangles use desktop coordinates; Wayland rejects unavailable global placement. PopupOnParent uses real relative native placement. AboutToPopup precedes geometry changes.
+
+#### Parameters
+
+- `rect`: An explicit position and size, or zero to retain configured geometry.
+
+<a id="member-240ec1da76d4"></a>
+### `PopupCentered(Electron2D.Vector2i)`
+
+Kind: `method`
+
+```csharp
+public System.Void PopupCentered(Electron2D.Vector2i minSize = default)
+```
+
+#### Summary
+
+Shows this window centered in its embedding viewport or the complete native parent display.
+
+#### Parameters
+
+- `minSize`: Requested dimensions, or zero to retain the current size.
+
+<a id="member-87b35256cf6b"></a>
+### `PopupCenteredClamped(Electron2D.Vector2i, System.Single)`
+
+Kind: `method`
+
+```csharp
+public System.Void PopupCenteredClamped(Electron2D.Vector2i minSize = default, System.Single fallbackRatio = 0.75f)
+```
+
+#### Summary
+
+Shows this window centered, limiting dimensions to an embedded-host or native-display ratio.
+
+#### Parameters
+
+- `minSize`: Requested dimensions, or zero to retain current dimensions.
+- `fallbackRatio`: A finite ratio greater than zero and at most one.
+
+<a id="member-d935e5f9f16f"></a>
+### `PopupCenteredRatio(System.Single)`
+
+Kind: `method`
+
+```csharp
+public System.Void PopupCenteredRatio(System.Single ratio = 0.8f)
+```
+
+#### Summary
+
+Shows this window centered with dimensions proportional to its embedded host or native parent display.
+
+#### Parameters
+
+- `ratio`: A finite ratio greater than zero and at most one.
+
+<a id="member-87098eb70642"></a>
+### `PopupExclusive(Electron2D.Node, Electron2D.Rect2i)`
+
+Kind: `method`
+
+```csharp
+public System.Void PopupExclusive(Electron2D.Node fromNode, Electron2D.Rect2i rect = default)
+```
+
+#### Summary
+
+Parents a detached dialog to the last exclusive window and shows it with an optional host-coordinate rectangle.
+
+#### Remarks
+
+Uses Electron2D.Node.GetLastExclusiveWindow and attempts detachment after attachment or popup failure.
+
+#### Parameters
+
+- `fromNode`: An attached node identifying the owning window.
+- `rect`: The popup geometry argument passed to Popup.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: fromNode is null.
+- `T:System.ObjectDisposedException`: This dialog or its source node is disposed.
+- `T:System.InvalidOperationException`: This dialog is already attached, or the source has no active containing window.
+- `T:System.Exception`: A callback fails. If detachment also fails, both errors are retained in an System.AggregateException.
+
+<a id="member-bd761afed2fb"></a>
+### `PopupExclusiveCentered(Electron2D.Node, Electron2D.Vector2i)`
+
+Kind: `method`
+
+```csharp
+public System.Void PopupExclusiveCentered(Electron2D.Node fromNode, Electron2D.Vector2i minSize = default)
+```
+
+#### Summary
+
+Parents a detached dialog to the last exclusive window and shows it with centered dimensions.
+
+#### Remarks
+
+Uses Electron2D.Node.GetLastExclusiveWindow and attempts detachment after attachment or popup failure.
+
+#### Parameters
+
+- `fromNode`: An attached node identifying the owning window.
+- `minSize`: The popup geometry argument passed to PopupCentered.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: fromNode is null.
+- `T:System.ObjectDisposedException`: This dialog or its source node is disposed.
+- `T:System.InvalidOperationException`: This dialog is already attached, or the source has no active containing window.
+- `T:System.Exception`: A callback fails. If detachment also fails, both errors are retained in an System.AggregateException.
+
+<a id="member-2cf43e269782"></a>
+### `PopupExclusiveCenteredClamped(Electron2D.Node, Electron2D.Vector2i, System.Single)`
+
+Kind: `method`
+
+```csharp
+public System.Void PopupExclusiveCenteredClamped(Electron2D.Node fromNode, Electron2D.Vector2i minSize = default, System.Single fallbackRatio = 0.75f)
+```
+
+#### Summary
+
+Parents a detached dialog to the last exclusive window and shows it with clamped centered dimensions.
+
+#### Remarks
+
+Uses Electron2D.Node.GetLastExclusiveWindow and attempts detachment after attachment or popup failure.
+
+#### Parameters
+
+- `fromNode`: An attached node identifying the owning window.
+- `minSize`: The popup geometry argument passed to PopupCenteredClamped.
+- `fallbackRatio`: The popup geometry argument passed to PopupCenteredClamped.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: fromNode is null.
+- `T:System.ObjectDisposedException`: This dialog or its source node is disposed.
+- `T:System.InvalidOperationException`: This dialog is already attached, or the source has no active containing window.
+- `T:System.Exception`: A callback fails. If detachment also fails, both errors are retained in an System.AggregateException.
+
+<a id="member-018acaeb4a3a"></a>
+### `PopupExclusiveCenteredRatio(Electron2D.Node, System.Single)`
+
+Kind: `method`
+
+```csharp
+public System.Void PopupExclusiveCenteredRatio(Electron2D.Node fromNode, System.Single ratio = 0.8f)
+```
+
+#### Summary
+
+Parents a detached dialog to the last exclusive window and shows it with a proportional host size.
+
+#### Remarks
+
+Uses Electron2D.Node.GetLastExclusiveWindow and attempts detachment after attachment or popup failure.
+
+#### Parameters
+
+- `fromNode`: An attached node identifying the owning window.
+- `ratio`: The popup geometry argument passed to PopupCenteredRatio.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: fromNode is null.
+- `T:System.ObjectDisposedException`: This dialog or its source node is disposed.
+- `T:System.InvalidOperationException`: This dialog is already attached, or the source has no active containing window.
+- `T:System.Exception`: A callback fails. If detachment also fails, both errors are retained in an System.AggregateException.
+
+<a id="member-b135a60525be"></a>
+### `PopupExclusiveOnParent(Electron2D.Node, Electron2D.Rect2i)`
+
+Kind: `method`
+
+```csharp
+public System.Void PopupExclusiveOnParent(Electron2D.Node fromNode, Electron2D.Rect2i parentRect)
+```
+
+#### Summary
+
+Parents a detached dialog to the last exclusive window and shows it with a parent-relative rectangle.
+
+#### Remarks
+
+Uses Electron2D.Node.GetLastExclusiveWindow and attempts detachment after attachment or popup failure.
+
+#### Parameters
+
+- `fromNode`: An attached node identifying the owning window.
+- `parentRect`: The popup geometry argument passed to PopupOnParent.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: fromNode is null.
+- `T:System.ObjectDisposedException`: This dialog or its source node is disposed.
+- `T:System.InvalidOperationException`: This dialog is already attached, or the source has no active containing window.
+- `T:System.Exception`: A callback fails. If detachment also fails, both errors are retained in an System.AggregateException.
+
+<a id="member-2da7bfd85860"></a>
+### `PopupOnParent(Electron2D.Rect2i)`
+
+Kind: `method`
+
+```csharp
+public System.Void PopupOnParent(Electron2D.Rect2i parentRect)
+```
+
+#### Summary
+
+Shows this window at a rectangle relative to its parent window.
+
+#### Parameters
+
+- `parentRect`: An embedded host rectangle, or native parent-client rectangle in public window units.
+
+#### Exceptions
+
+- `T:System.OverflowException`: The transformed rectangle exceeds native integer coordinates.
 
 <a id="member-af25a69bfff0"></a>
 ### `RemoveThemeColorOverride(System.String)`
@@ -1374,6 +1829,29 @@ Requests a platform attention indication until this window is focused.
 - `T:System.InvalidOperationException`: The window is inactive, accessed off-thread, or the native request fails.
 - `T:System.ObjectDisposedException`: The window is disposed.
 
+<a id="member-905abee57a8c"></a>
+### `ResetSize()`
+
+Kind: `method`
+
+```csharp
+public System.Void ResetSize()
+```
+
+#### Summary
+
+Requests the smallest client size permitted by the current window and content constraints.
+
+#### Remarks
+
+Combines MinSize with scaled content minimum when WrapControls is enabled and the title minimum when required, then applies nonzero MaxSize axes. The portable viewport has a one-pixel minimum per axis. Native size changes follow the normal asynchronous SizeChanged path and may be further constrained.
+
+#### Exceptions
+
+- `T:System.OverflowException`: Scaled content dimensions are not representable.
+- `T:System.InvalidOperationException`: The owner, capture, content hook or native request fails.
+- `T:System.ObjectDisposedException`: The window is disposed.
+
 <a id="member-fb5277fbf365"></a>
 ### `SetFlag(Electron2D.WindowFlag, System.Boolean)`
 
@@ -1504,6 +1982,32 @@ Requests a native taskbar progress fraction for the active window.
 - `T:System.InvalidOperationException`: The window is inactive, accessed off-thread, or the request fails.
 - `T:System.ObjectDisposedException`: The window is disposed.
 
+<a id="member-bfeae147b0f7"></a>
+### `SetUnparentWhenInvisible(System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetUnparentWhenInvisible(System.Boolean unparent)
+```
+
+#### Summary
+
+Configures automatic scene detachment when this window becomes hidden.
+
+#### Remarks
+
+False initially. Detachment preserves the object; keep a reference and dispose it explicitly or reattach it. The runtime-only request is not stored in scene archives.
+
+#### Parameters
+
+- `unparent`: True to remove the window from its parent on a later visibility notification.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Mutation violates scene ownership or capture rules.
+- `T:System.ObjectDisposedException`: The window is disposed.
+
 <a id="member-1dc820e0906c"></a>
 ### `Show()`
 
@@ -1556,7 +2060,7 @@ public System.Boolean Borderless { get; set; }
 
 #### Summary
 
-Gets or sets the policy removing native window borders and title bar.
+Gets or sets the policy removing native or embedded window borders and title bar.
 
 #### Remarks
 
@@ -1565,6 +2069,129 @@ Uses GetFlag and SetFlag, including their lifecycle and failure contract.
 #### Value
 
 False by default.
+
+<a id="member-6daf794acce9"></a>
+### `ContentScaleAspect`
+
+Kind: `property`
+
+```csharp
+public Electron2D.ContentScaleAspect ContentScaleAspect { get; set; }
+```
+
+#### Summary
+
+Gets or sets the fitting policy for the content aspect ratio.
+
+#### Value
+
+Ignore initially; Keep, KeepWidth, KeepHeight and Expand retain their distinct fitting rules.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The policy is undefined or calculated dimensions are unrepresentable.
+- `T:System.InvalidOperationException`: Mutation is off-owner or during native submission.
+- `T:System.ObjectDisposedException`: The window is disposed.
+
+<a id="member-70cb19dcf5d6"></a>
+### `ContentScaleFactor`
+
+Kind: `property`
+
+```csharp
+public System.Single ContentScaleFactor { get; set; }
+```
+
+#### Summary
+
+Gets or sets the positive finite content scale factor.
+
+#### Remarks
+
+Disabled/CanvasItems scale geometry; Viewport changes the raster image resolution. Equal assignments are silent.
+
+#### Value
+
+One initially. Integer stretching stores its floored value, clamped to one.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The factor is nonpositive, nonfinite or calculated dimensions are unrepresentable.
+- `T:System.InvalidOperationException`: Mutation is off-owner or during native submission.
+- `T:System.ObjectDisposedException`: The window is disposed.
+
+<a id="member-6c90beff56be"></a>
+### `ContentScaleMode`
+
+Kind: `property`
+
+```csharp
+public Electron2D.ContentScaleMode ContentScaleMode { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether content uses client rasterization or a separate logical-resolution image.
+
+#### Value
+
+Disabled initially. All three modes execute through the existing canvas renderer.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The mode is undefined or calculated dimensions are unrepresentable.
+- `T:System.InvalidOperationException`: Mutation is off-owner or during native submission.
+- `T:System.ObjectDisposedException`: The window is disposed.
+
+<a id="member-580df99087c1"></a>
+### `ContentScaleSize`
+
+Kind: `property`
+
+```csharp
+public Electron2D.Vector2i ContentScaleSize { get; set; }
+```
+
+#### Summary
+
+Gets or sets the desired content resolution before aspect fitting and scale factor.
+
+#### Remarks
+
+Changes reflow the viewport and notify texture and SizeChanged observers after committing.
+
+#### Value
+
+Zero initially. Either zero axis disables resolution fitting; negative axes are invalid.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: An axis is negative or calculated dimensions are unrepresentable.
+- `T:System.InvalidOperationException`: Mutation is off-owner or during native submission.
+- `T:System.ObjectDisposedException`: The window is disposed.
+
+<a id="member-9a142f404d87"></a>
+### `ContentScaleStretch`
+
+Kind: `property`
+
+```csharp
+public Electron2D.ContentScaleStretch ContentScaleStretch { get; set; }
+```
+
+#### Summary
+
+Gets or sets fractional or whole-number resolution fitting.
+
+#### Value
+
+Fractional initially. Integer floors ContentScaleFactor and clamps it to at least one.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The policy is undefined or calculated dimensions are unrepresentable.
+- `T:System.InvalidOperationException`: Mutation is off-owner or during native submission.
+- `T:System.ObjectDisposedException`: The window is disposed.
 
 <a id="member-180d4a6b065c"></a>
 ### `CurrentScreen`
@@ -1595,6 +2222,133 @@ The requested index while detached, or zero before configuration. No startup mov
 - `T:System.AggregateException`: Moving fails and restoring the native state also fails.
 - `T:System.ObjectDisposedException`: The window is disposed.
 
+<a id="member-8363213fdc0f"></a>
+### `Exclusive`
+
+Kind: `property`
+
+```csharp
+public System.Boolean Exclusive { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether input outside this window is blocked while visible.
+
+#### Remarks
+
+A visible attached transient window becomes its parent's active exclusive child. The latest activation wins when multiple siblings request exclusivity, with a diagnostic; clearing that selection does not reactivate older siblings.
+
+#### Value
+
+False initially.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: Disposal has started.
+- `T:System.InvalidOperationException`: Mutation violates the scene owner, capture or authoring scope.
+- `T:System.IO.IOException`: The diagnostic writer fails after a conflicting selection commits.
+
+<a id="member-3cc022696c1a"></a>
+### `ForceNative`
+
+Kind: `property`
+
+```csharp
+public System.Boolean ForceNative { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether this child uses a native window despite a containing embedding viewport.
+
+#### Remarks
+
+Change the policy while hidden. The root keeps its application-owned native host. Independent child surfaces require the active desktop scene host.
+
+#### Value
+
+False initially.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: A displayed child changes host policy, or mutation violates owner or submission rules.
+- `T:System.ObjectDisposedException`: The window is disposed.
+
+<a id="member-3b8890152ccb"></a>
+### `InitialPosition`
+
+Kind: `property`
+
+```csharp
+public Electron2D.Window.WindowInitialPosition InitialPosition { get; set; }
+```
+
+#### Summary
+
+Gets or sets the stored initial window-placement policy.
+
+#### Remarks
+
+Changing this value does not move an already visible window. Native root placement runs before scene entry and centers in full screen bounds. Wayland rejects explicit native positioning; embedded centering is available there. Native children apply the same policies when their host is created. Every valid assignment notifies PropertyListChanged after commitment, including an equal value.
+
+#### Value
+
+Absolute initially. Every centered mode uses the containing viewport for embedded windows.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The policy is undefined.
+- `T:System.Exception`: A property-list observer fails after policy commitment.
+- `T:System.InvalidOperationException`: Mutation violates scene ownership or capture guards.
+- `T:System.ObjectDisposedException`: The window is disposed.
+
+<a id="member-810ffe6c2013"></a>
+### `KeepTitleVisible`
+
+Kind: `property`
+
+```csharp
+public System.Boolean KeepTitleVisible { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether embedded window width expands to display its complete title.
+
+#### Remarks
+
+Uses the embedded title font, maximum focused/unfocused style minimum and close-button space. MaxSize still bounds the result. Native title measurement is unavailable and a native root rejects this enabled policy.
+
+#### Value
+
+False initially; AcceptDialog defaults to true.
+
+#### Exceptions
+
+- `T:System.NotSupportedException`: Enabled on an active native root.
+
+<a id="member-343303f86fa5"></a>
+### `LayoutDirection`
+
+Kind: `property`
+
+```csharp
+public Electron2D.LayoutDirection LayoutDirection { get; set; }
+```
+
+#### Summary
+
+Gets or sets the direction inherited by this window's controls.
+
+#### Value
+
+Inherited initially; roots use the project direction policy.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The direction is undefined or Max.
+
 <a id="member-8ed4318c10a9"></a>
 ### `MaxSize`
 
@@ -1615,9 +2369,26 @@ Zero by default.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: A component is negative or a nonzero maximum is below the minimum.
-- `T:System.NotSupportedException`: A nonzero Android window limit is configured before Engine.Run.
+- `T:System.NotSupportedException`: A nonzero Android, iOS, tvOS or browser limit is configured at native startup.
 - `T:System.InvalidOperationException`: The caller is not the owner or the native request fails.
 - `T:System.ObjectDisposedException`: The window is disposed.
+
+<a id="member-b2adb3a2020e"></a>
+### `MaximizeDisabled`
+
+Kind: `property`
+
+```csharp
+public System.Boolean MaximizeDisabled { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether user maximization is disabled.
+
+#### Value
+
+False initially; Popup defaults to true.
 
 <a id="member-8c535fc13617"></a>
 ### `MinSize`
@@ -1639,9 +2410,26 @@ Zero by default.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: A component is negative or exceeds a nonzero maximum.
-- `T:System.NotSupportedException`: A nonzero Android window limit is configured before Engine.Run.
+- `T:System.NotSupportedException`: A nonzero Android, iOS, tvOS or browser limit is configured at native startup.
 - `T:System.InvalidOperationException`: The caller is not the owner or the native request fails.
 - `T:System.ObjectDisposedException`: The window is disposed.
+
+<a id="member-b35a16df063f"></a>
+### `MinimizeDisabled`
+
+Kind: `property`
+
+```csharp
+public System.Boolean MinimizeDisabled { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether user minimization is disabled.
+
+#### Value
+
+False initially; Popup defaults to true.
 
 <a id="member-d2f2918a9fc2"></a>
 ### `Mode`
@@ -1667,8 +2455,72 @@ Windowed by default; the configured request while detached.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The mode is undefined.
-- `T:System.InvalidOperationException`: The caller is not the owner or the native request fails.
+- `T:System.InvalidOperationException`: The caller is not the owner, a transient window requests fullscreen, or the native request fails.
 - `T:System.ObjectDisposedException`: The window is disposed.
+
+<a id="member-83e3bf3cc7f8"></a>
+### `NonclientArea`
+
+Kind: `property`
+
+```csharp
+public Electron2D.Rect2i NonclientArea { get; set; }
+```
+
+#### Summary
+
+Gets or sets the custom decoration rectangle that receives mouse events while an exclusive child blocks normal input.
+
+#### Remarks
+
+Only positive width and height enable the rectangle. Integer hit testing includes its top/left edges and excludes its bottom/right edges. Changing this stored authoring value creates no native decoration.
+
+#### Value
+
+A window-client rectangle before the final viewport transform; initially empty.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Access violates the scene owner, mutation or capture policy.
+- `T:System.ObjectDisposedException`: This window is disposed.
+
+<a id="member-0e54f004921b"></a>
+### `PopupWMHint`
+
+Kind: `property`
+
+```csharp
+public System.Boolean PopupWMHint { get; set; }
+```
+
+#### Summary
+
+Gets or sets the popup window-manager role, using an embedded host or a native parent-relative surface.
+
+#### Value
+
+False initially; Popup defaults to true. Hide a native child before changing its role.
+
+<a id="member-d50ae1d254b3"></a>
+### `PopupWindow`
+
+Kind: `property`
+
+```csharp
+public System.Boolean PopupWindow { get; set; }
+```
+
+#### Summary
+
+Gets or sets the popup input and outside-click close-request policy.
+
+#### Value
+
+False initially; Popup defaults to true.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The policy changes while visible and attached.
 
 <a id="member-ebd1f5f5716f"></a>
 ### `Position`
@@ -1681,11 +2533,11 @@ public Electron2D.Vector2i Position { get; set; }
 
 #### Summary
 
-Gets or requests the client origin in native desktop coordinates.
+Gets or requests the client origin in native desktop or embedded-host coordinates.
 
 #### Remarks
 
-Leaving it unset lets the system place the window. A preconfigured position is applied at startup and can fail on an unsupported platform.
+Leaving it unset lets the system place the window. PackedScene preserves this unset policy; an explicit zero position remains an authored request. A preconfigured native root position is applied at startup and can fail on an unsupported platform. Embedded children use their containing viewport coordinates.
 
 #### Value
 
@@ -1712,7 +2564,7 @@ Gets the observed client size or requests a positive client size.
 
 #### Remarks
 
-Native changes may be asynchronous or constrained by the compositor and size limits. SizeChanged follows committed size changes; desktop position and child canvas transforms do not affect size. On Android the fullscreen surface determines the initial observed size, regardless of the requested size.
+Native changes may be asynchronous or constrained by the compositor and size limits. SizeChanged follows committed size changes; desktop position and child canvas transforms do not affect size. On Android, iOS, tvOS and browsers the native surface determines the initial observed size, regardless of the requested size. These profiles and Wayland expose physical client pixels.
 
 #### Value
 
@@ -1784,7 +2636,7 @@ Gets or sets the native window title.
 
 #### Remarks
 
-A changed title requests configuration-warning refresh after the native and managed values commit.
+A changed title requests configuration-warning refresh after the native and managed values commit. Undecorated native popups retain logical title metadata because their native role has no title bar.
 
 #### Value
 
@@ -1797,6 +2649,84 @@ An empty string by default.
 - `T:System.ArgumentException`: The title contains a null character.
 - `T:System.InvalidOperationException`: The caller is not the owner or the native request fails.
 - `T:System.ObjectDisposedException`: The window is disposed.
+
+<a id="member-5260197560f9"></a>
+### `Transient`
+
+Kind: `property`
+
+```csharp
+public System.Boolean Transient { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether this window belongs to its containing parent window's transient chain.
+
+#### Remarks
+
+While attached, the nearest parent window owns this link. Clearing it also removes this window's active exclusive selection. Roots and hierarchies without a parent window have no transient owner.
+
+#### Value
+
+False initially; Popup defaults to true. Popup methods enable it before showing.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: Disposal has started.
+- `T:System.InvalidOperationException`: Mutation violates the scene owner, capture or authoring scope.
+- `T:System.IO.IOException`: The diagnostic writer fails after a conflicting selection commits.
+
+<a id="member-94e6299dea51"></a>
+### `TransientToFocused`
+
+Kind: `property`
+
+```csharp
+public System.Boolean TransientToFocused { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether native activation chooses the currently focused window as transient owner.
+
+#### Remarks
+
+Requires Transient. The choice is made when showing; changing this stored policy does not relink an already visible window. An absent focused host falls back to scene ancestry. Embedded windows use scene ancestry.
+
+#### Value
+
+False initially.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Mutation violates scene ownership or capture rules.
+- `T:System.ObjectDisposedException`: The window is disposed.
+
+<a id="member-94e3ee2170a0"></a>
+### `Transparent`
+
+Kind: `property`
+
+```csharp
+public System.Boolean Transparent { get; set; }
+```
+
+#### Summary
+
+Gets or sets transparent window composition, configured before native window creation.
+
+#### Remarks
+
+Main and child native surfaces select alpha before creation. Compatibility presents native alpha; GPU requires permitted fallback or rejects startup. Changing native alpha while open is unsupported. Embedded composition retains its viewport host.
+
+#### Value
+
+False initially; PopupPanel defaults to true.
+
+#### Exceptions
+
+- `T:System.NotSupportedException`: Native alpha would change after creation or the backend cannot present it.
 
 <a id="member-613f16077538"></a>
 ### `Unfocusable`
@@ -1851,11 +2781,11 @@ public System.Boolean Visible { get; set; }
 
 #### Summary
 
-Gets or sets the root window's native visibility.
+Gets or sets native or embedded visibility.
 
 #### Remarks
 
-GPU work drains and root swapchain storage releases before hiding. Showing reclaims presentation storage; independent offscreen targets remain live. The current Wayland Vulkan profile rejects remapping a previously presented surface until native unmap acknowledgement is available.
+A native child destroys its host on hide and allocates a new identity on show, preserving the viewport texture. Hiding or retiring a native parent first retires its popup descendants, preserving independent native children. Popup observer failures are aggregated after required retirement and visibility changes. Transparent native children require the compatibility renderer. GPU work drains and root swapchain storage releases before hiding. Showing reclaims presentation storage; independent offscreen targets remain live. The current Wayland Vulkan profile rejects remapping a previously presented surface until native unmap acknowledgement is available.
 
 #### Value
 
@@ -1863,7 +2793,24 @@ True by default. A native failure leaves managed visibility unchanged.
 
 #### Exceptions
 
-- `T:System.NotSupportedException`: The active profile cannot safely remap a previously presented window.
+- `T:System.NotSupportedException`: The active profile cannot safely remap a previously presented window or present a requested transparent child.
 - `T:System.InvalidOperationException`: The caller is not the owner or the native request fails.
 - `T:System.ObjectDisposedException`: The window is disposed.
 - `T:System.AggregateException`: Visibility callbacks fail after the new visibility commits.
+
+<a id="member-f2c8c558ce23"></a>
+### `WrapControls`
+
+Kind: `property`
+
+```csharp
+public System.Boolean WrapControls { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether child control minimums constrain this window's size.
+
+#### Value
+
+False initially; Popup defaults to true.

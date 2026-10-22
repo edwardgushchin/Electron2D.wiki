@@ -23,13 +23,14 @@ public sealed class Electron2D.ConfigKey<T>
 
 ### Remarks
 
-Reuse one key instance for each logical setting. The empty section addresses entries before the first section header. Values are serialized with the declared type rather than a runtime-wide universal value container.
+Reuse one key instance for each logical setting. The empty section addresses entries before the first section header. Values are serialized with the declared type rather than a runtime-wide universal value container. Custom models in trimmed or ahead-of-time compiled hosts require the constructor that accepts compiled JSON metadata.
 
 ## Members
 
 | Member | Kind | Summary |
 | --- | --- | --- |
 | [`public ConfigKey(System.String section, System.String name)`](#member-fb5f74260cab) | constructor | Initializes a typed configuration key. |
+| [`public ConfigKey(System.String section, System.String name, JsonTypeInfo<T> typeInfo)`](#member-e279719ae8e9) | constructor | Initializes a typed key with compiled JSON serialization metadata. |
 | [`public override System.String ToString()`](#member-ceb68014dd5e) | method | Returns the section and entry name for diagnostics. |
 | [`public System.String Name { get;  }`](#member-936a6ee073d0) | property | Gets the case-sensitive entry name. |
 | [`public System.String Section { get;  }`](#member-8aa7a948ebd0) | property | Gets the case-sensitive section name. |
@@ -58,6 +59,35 @@ Initializes a typed configuration key.
 
 - `T:System.ArgumentNullException`: section or name is null.
 - `T:System.NotSupportedException`: T is an untyped JSON DOM value, System.Object, a delegate, or an engine object.
+
+<a id="member-e279719ae8e9"></a>
+### `ConfigKey<T>(System.String, System.String, JsonTypeInfo<T>)`
+
+Kind: `constructor`
+
+```csharp
+public ConfigKey(System.String section, System.String name, JsonTypeInfo<T> typeInfo)
+```
+
+#### Summary
+
+Initializes a typed key with compiled JSON serialization metadata.
+
+#### Remarks
+
+Use source-generated metadata for application models in trimmed or ahead-of-time compiled hosts.
+
+#### Parameters
+
+- `section`: The case-sensitive section name.
+- `name`: The case-sensitive entry name.
+- `typeInfo`: Metadata for the complete value schema, including its nested types.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: section, name or typeInfo is null.
+- `T:System.ArgumentException`: The metadata requests indented configuration tokens.
+- `T:System.NotSupportedException`: The metadata contains an untyped or engine-object member.
 
 <a id="member-ceb68014dd5e"></a>
 ### `ToString()`

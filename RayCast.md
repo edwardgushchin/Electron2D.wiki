@@ -23,7 +23,7 @@ public sealed class Electron2D.RayCast
 
 ### Remarks
 
-An enabled node updates in the internal fixed physics lane. Call Electron2D.RayCast.ForceRaycastUpdate to sample immediately, including while disabled. A detached node has no query world.
+An enabled node updates in the internal fixed physics lane. Call Electron2D.RayCast.ForceRaycastUpdate to sample immediately, including while disabled. A detached node has no query world. Options and exceptions permit owner/current-group writes; cached results permit owner/active-group reads with caller coordination. Sampling the numerical world requires the scene owner. Exception storage may grow on initial edits and reuses warmed capacity.
 
 **Inherits:** [Entity](Entity)
 
@@ -39,7 +39,7 @@ An enabled node updates in the internal fixed physics lane. Call Electron2D.RayC
 | [`public System.Void ClearExceptions()`](#member-16f92c3a153a) | method | Clears explicit exceptions, retaining an enabled direct-parent exception. |
 | [`protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()`](#member-d47091e1c78a) | method |  |
 | [`public System.Void ForceRaycastUpdate()`](#member-bb85e7760037) | method | Samples the current physics space immediately, regardless of Enabled. |
-| [`public Electron2D.ElectronObject GetCollider()`](#member-83419c1e442a) | method | Returns the last sampled scene collider when it is still alive. |
+| [`public Electron2D.ElectronObject GetCollider()`](#member-83419c1e442a) | method | Returns the live object association captured by the last ray sample. |
 | [`public Electron2D.RID GetColliderRID()`](#member-d780a7883da7) | method | Returns the RID retained from the most recent hit. |
 | [`public System.Int32 GetColliderShape()`](#member-6e2339380b0c) | method | Returns the last hit's shape-owner index. |
 | [`public System.Boolean GetCollisionMaskValue(System.Int32 layerNumber)`](#member-2369711a6b14) | method | Tests a one-based collision-layer bit. |
@@ -165,11 +165,11 @@ public Electron2D.ElectronObject GetCollider()
 
 #### Summary
 
-Returns the last sampled scene collider when it is still alive.
+Returns the live object association captured by the last ray sample.
 
 #### Returns
 
-A scene object, or null for a miss, server-only collider, or disposed scene object.
+The borrowed instance, or null for a miss or an unassigned, disposed or collected target.
 
 <a id="member-d780a7883da7"></a>
 ### `GetColliderRID()`

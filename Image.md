@@ -23,7 +23,7 @@ public sealed class Electron2D.Image
 
 ### Remarks
 
-Image state is held in a managed byte buffer. Reads and writes are serialized per image, mutations commit atomically, and Electron2D.Resource.Changed is raised synchronously after a successful commit. File and buffer codecs copy decoded native pixels into managed storage. VRAM compression and renderer handles require separate integration.
+Image state is held in a managed byte buffer. Reads and writes are serialized per image, mutations commit atomically, and Electron2D.Resource.Changed is raised synchronously after a successful commit. File and buffer codecs copy decoded native pixels into managed storage. BC1–BC7 compression/decompression and DDS/KTX loading preserve stored mip chains. Renderer handles remain separate.
 
 **Inherits:** [Resource](Resource)
 
@@ -42,16 +42,18 @@ Image state is held in a managed byte buffer. Reads and writes are serialized pe
 | [`public System.Void BlitRect(Electron2D.Image source, Electron2D.Rect2i sourceRect, Electron2D.Vector2i destination)`](#member-94a2123b1f62) | method | Copies a clipped source rectangle into this image without alpha blending. |
 | [`public System.Void BlitRectMask(Electron2D.Image source, Electron2D.Image mask, Electron2D.Rect2i sourceRect, Electron2D.Vector2i destination)`](#member-b54817249288) | method | Copies source pixels whose corresponding mask alpha is nonzero. |
 | [`public System.Void BumpMapToNormalMap(System.Single bumpScale = 1f)`](#member-8af3d1f301e5) | method | Converts a height image into a wrapping RGBA8 tangent-space normal map. |
-| [`public System.Void ClearMipmaps()`](#member-8c131d1eaf83) | method | Removes all mip levels while retaining the base image unchanged. |
+| [`public System.Void ClearMIPMaps()`](#member-502bda7c5b83) | method | Removes all mip levels while retaining the base image unchanged. |
+| [`public System.Void Compress(Electron2D.Image.CompressMode mode, Electron2D.Image.CompressSource source = Generic, Electron2D.Image.ASTCFormat astcFormat = Format4X4)`](#member-1b6470ced53d) | method | Compresses every stored mip level into a supported GPU block format. |
+| [`public System.Void CompressFromChannels(Electron2D.Image.CompressMode mode, Electron2D.Image.UsedChannels channels, Electron2D.Image.ASTCFormat astcFormat = Format4X4)`](#member-6b8c6d086293) | method | Compresses stored mip levels with an explicit channel role. |
 | [`public Electron2D.ImageMetrics ComputeImageMetrics(Electron2D.Image comparedImage, System.Boolean useLuma)`](#member-cbf07a6483b6) | method | Computes absolute-error metrics against another image over their common base-level area. |
 | [`public System.Void Convert(Electron2D.Image.Format format)`](#member-181d16096fbe) | method | Converts every stored level to another uncompressed pixel format. |
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-ec7d13bc9917) | method |  |
 | [`public System.Void CopyFrom(Electron2D.Image source)`](#member-c841657888cd) | method | Copies all image state from another image while preserving this resource's identity. |
-| [`public static Electron2D.Image Create(System.Int32 width, System.Int32 height, System.Boolean useMipmaps, Electron2D.Image.Format format)`](#member-0d36c1267cd0) | method | Creates a zero-filled image of the requested dimensions and format. |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-647c9b13ed66) | method |  |
 | [`public static Electron2D.Image CreateEmpty(System.Int32 width, System.Int32 height, System.Boolean useMipmaps, Electron2D.Image.Format format)`](#member-9b749caee7d6) | method | Creates a zero-filled image of the requested dimensions and format. |
 | [`public static Electron2D.Image CreateFromData(System.Int32 width, System.Int32 height, System.Boolean useMipmaps, Electron2D.Image.Format format, System.Byte[] data)`](#member-ed5b76c99774) | method | Creates an image by copying a complete raw base-level and optional mipmap buffer. |
 | [`public System.Void Crop(System.Int32 width, System.Int32 height)`](#member-d6f04d859dcd) | method | Crops or expands the image from its top-left corner, filling new pixels with transparent black. |
+| [`public System.Void Decompress()`](#member-1d29b6bec66d) | method | Decompresses BC, ETC/EAC and ASTC pixels while retaining dimensions and every stored mip level. |
 | [`public Electron2D.Image.AlphaMode DetectAlpha()`](#member-91c5f4e90231) | method | Classifies the alpha values used by the base level. |
 | [`public Electron2D.Image.UsedChannels DetectUsedChannels(Electron2D.Image.CompressSource source = Generic)`](#member-fbb977e7cfde) | method | Finds the smallest meaningful channel set used by the base level. |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-51ff613216d2) | method |  |
@@ -60,9 +62,9 @@ Image state is held in a managed byte buffer. Reads and writes are serialized pe
 | [`public System.Void FixAlphaEdges()`](#member-16f83039478e) | method | Copies nearby opaque RGB values into low-alpha pixels of an RGBA8 image. |
 | [`public System.Void FlipX()`](#member-4bb6abb05439) | method | Flips every stored level horizontally. |
 | [`public System.Void FlipY()`](#member-aca12a0a7b81) | method | Flips every stored level vertically. |
-| [`public System.Void GenerateMipmaps(System.Boolean renormalize = false)`](#member-0b098bc4b059) | method | Generates a complete lower-resolution mip chain from the base image. |
+| [`public System.Void GenerateMIPMaps(System.Boolean renormalize = false)`](#member-27bdc478a64d) | method | Generates a complete lower-resolution mip chain from the base image. |
 | [`public System.Byte[] GetData()`](#member-3571db48737c) | method | Returns an independent copy of the complete raw image buffer. |
-| [`public System.Int32 GetMipmapOffset(System.Int32 mipmap)`](#member-9e2912f4f85f) | method | Returns the byte offset of a base or mip level in the raw buffer. |
+| [`public System.Int32 GetMIPMapOffset(System.Int32 mipmap)`](#member-da2a5aedc295) | method | Returns the byte offset of a base or mip level in the raw buffer. |
 | [`public Electron2D.Color GetPixel(Electron2D.Vector2i point)`](#member-1644d0bfea00) | method | Gets the color stored at a base-level pixel coordinate. |
 | [`public Electron2D.Color GetPixel(System.Int32 x, System.Int32 y)`](#member-aa545229fd15) | method | Gets the color stored at a base-level pixel coordinate. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-895d7ea39d18) | method |  |
@@ -71,8 +73,11 @@ Image state is held in a managed byte buffer. Reads and writes are serialized pe
 | [`public System.Void LinearToSRGB()`](#member-a3d0f72cb673) | method | Converts RGB components from linear encoding to nonlinear sRGB encoding. |
 | [`public System.Void Load(System.String path)`](#member-f921f718ed8d) | method | Replaces this image with decoded pixels from a file. |
 | [`public System.Void LoadBMPFromBuffer(System.ReadOnlySpan<System.Byte> buffer)`](#member-3a3ae2078dd6) | method | Decodes a BMP buffer and replaces the image atomically. |
+| [`public System.Void LoadDDSFromBuffer(System.ReadOnlySpan<System.Byte> buffer)`](#member-fd39f64c56a9) | method | Loads the first image of a complete DDS source, preserving raw pixels and mip levels. |
+| [`public System.Void LoadEXRFromBuffer(System.ReadOnlySpan<System.Byte> buffer)`](#member-11d7d030ebe6) | method | Replaces this image with the base level of a flat OpenEXR image. |
 | [`public static Electron2D.Image LoadFromFile(System.String path)`](#member-9dff99c664bf) | method | Creates an image by decoding a supported file. |
 | [`public System.Void LoadJPGFromBuffer(System.ReadOnlySpan<System.Byte> buffer)`](#member-f56e87cad0ec) | method | Decodes a JPEG buffer and replaces the image atomically. |
+| [`public System.Void LoadKTXFromBuffer(System.ReadOnlySpan<System.Byte> buffer)`](#member-4e736d015aab) | method | Loads a KTX or KTX2 image, retaining its complete mip chain and channel precision. |
 | [`public System.Void LoadPNGFromBuffer(System.ReadOnlySpan<System.Byte> buffer)`](#member-9e552364920e) | method | Decodes a PNG buffer and replaces the image atomically. |
 | [`public System.Void LoadSVGFromBuffer(System.ReadOnlySpan<System.Byte> buffer, System.Single scale = 1f)`](#member-a69f62eeab2a) | method | Rasterizes an uncompressed UTF-8 SVG buffer and replaces the image atomically. |
 | [`public System.Void LoadSVGFromString(System.String svg, System.Single scale = 1f)`](#member-a38a8390809a) | method | Rasterizes an SVG string and replaces the image atomically. |
@@ -86,21 +91,27 @@ Image state is held in a managed byte buffer. Reads and writes are serialized pe
 | [`public System.Void Rotate180()`](#member-4b51fc74a584) | method | Rotates every stored level by 180 degrees. |
 | [`public System.Void Rotate90(Electron2D.ClockDirection direction)`](#member-5c473efd0d27) | method | Rotates the base image by 90 degrees and regenerates an existing mip chain. |
 | [`public System.Void SRGBToLinear()`](#member-e06494c69255) | method | Converts RGB components from nonlinear sRGB encoding to linear encoding. |
+| [`public System.Void SaveDDS(System.String path)`](#member-d699f1b76ffa) | method | Atomically saves exact pixels and mip levels to a DDS file. |
+| [`public System.Byte[] SaveDDSToBuffer()`](#member-7ed8203ac50c) | method | Saves this image's exact raw pixel and mip bytes in a DDS container. |
+| [`public System.Void SaveEXR(System.String path, System.Boolean grayscale = false, System.Boolean colorImage = false, System.Single maxLinearValue = -1f)`](#member-55f796f6fa2c) | method | Atomically saves the base image as a lossless OpenEXR file. |
+| [`public System.Byte[] SaveEXRToBuffer(System.Boolean grayscale = false, System.Boolean colorImage = false, System.Single maxLinearValue = -1f)`](#member-be4e21c5d482) | method | Encodes the base image as a lossless PIZ-compressed OpenEXR buffer. |
 | [`public System.Void SaveJPG(System.String path, System.Single quality = 0.75f)`](#member-0c911ddd3b5f) | method | Atomically saves the base image as JPEG, discarding alpha. |
 | [`public System.Byte[] SaveJPGToBuffer(System.Single quality = 0.75f)`](#member-0f160c4c7ce9) | method | Encodes the base image as JPEG bytes, discarding alpha. |
 | [`public System.Void SavePNG(System.String path)`](#member-2aae73d663db) | method | Atomically saves the base image to a PNG file. |
 | [`public System.Byte[] SavePNGToBuffer()`](#member-17001bfcbe5e) | method | Encodes the base image as a PNG byte array. |
+| [`public System.Void SaveWebP(System.String path, System.Boolean lossy = false, System.Single quality = 0.75f)`](#member-709cd01e1ae7) | method | Atomically saves the base image as a lossless or lossy WebP file. |
+| [`public System.Byte[] SaveWebPToBuffer(System.Boolean lossy = false, System.Single quality = 0.75f)`](#member-874b55114865) | method | Encodes the base image as WebP bytes. |
 | [`public System.Void SetData(System.Int32 width, System.Int32 height, System.Boolean useMipmaps, Electron2D.Image.Format format, System.Byte[] data)`](#member-3e9b3f66a44d) | method | Replaces the complete image state by copying a raw base-level and optional mipmap buffer. |
 | [`public System.Void SetPixel(Electron2D.Vector2i point, Electron2D.Color color)`](#member-66b63e281950) | method | Stores a color at a base-level pixel coordinate. |
 | [`public System.Void SetPixel(System.Int32 x, System.Int32 y, Electron2D.Color color)`](#member-01347821d7fd) | method | Stores a color at a base-level pixel coordinate. |
 | [`public System.Void ShrinkX2()`](#member-177050fee802) | method | Halves both dimensions using box filtering, clamped to one pixel, and regenerates existing mipmaps. |
 | [`public System.Int32 DataSize { get;  }`](#member-9e0844c0eae0) | property | Gets the number of bytes in the complete raw image buffer. |
-| [`public System.Boolean HasMipmaps { get;  }`](#member-2903591cb4d8) | property | Gets whether lower-resolution mip levels follow the base level in the raw buffer. |
+| [`public System.Boolean HasMIPMaps { get;  }`](#member-7a4558cc6063) | property | Gets whether lower-resolution mip levels follow the base level in the raw buffer. |
 | [`public System.Int32 Height { get;  }`](#member-5325c130e95b) | property | Gets the image height in pixels, or zero for an empty image. |
 | [`public System.Boolean IsCompressed { get;  }`](#member-e3050d3dddb6) | property | Gets whether the current format uses GPU block compression. |
 | [`public System.Boolean IsEmpty { get;  }`](#member-07f61077adb8) | property | Gets whether the image has no dimensions and no pixel data. |
 | [`public System.Boolean IsInvisible { get;  }`](#member-37f1a25e648a) | property | Gets whether every base-level pixel is fully transparent. |
-| [`public System.Int32 MipmapCount { get;  }`](#member-1eb34cd5bf73) | property | Gets the number of stored mip levels excluding the base level. |
+| [`public System.Int32 MIPMapCount { get;  }`](#member-9a5dca36f15c) | property | Gets the number of stored mip levels excluding the base level. |
 | [`public Electron2D.Image.Format PixelFormat { get;  }`](#member-ac4f76846d89) | property | Gets the raw pixel storage format. |
 | [`public Electron2D.Vector2i Size { get;  }`](#member-e3c8d6847072) | property | Gets the image dimensions in pixels. |
 | [`public System.Int32 Width { get;  }`](#member-b82f9d9321b0) | property | Gets the image width in pixels, or zero for an empty image. |
@@ -306,13 +317,13 @@ Converts a height image into a wrapping RGBA8 tangent-space normal map.
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 - `T:System.Exception`: A change subscriber throws after the conversion commits.
 
-<a id="member-8c131d1eaf83"></a>
-### `ClearMipmaps()`
+<a id="member-502bda7c5b83"></a>
+### `ClearMIPMaps()`
 
 Kind: `method`
 
 ```csharp
-public System.Void ClearMipmaps()
+public System.Void ClearMIPMaps()
 ```
 
 #### Summary
@@ -323,6 +334,68 @@ Removes all mip levels while retaining the base image unchanged.
 
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 - `T:System.Exception`: A change subscriber throws after the operation commits.
+
+<a id="member-1b6470ced53d"></a>
+### `Compress(Electron2D.Image.CompressMode, Electron2D.Image.CompressSource, Electron2D.Image.ASTCFormat)`
+
+Kind: `method`
+
+```csharp
+public System.Void Compress(Electron2D.Image.CompressMode mode, Electron2D.Image.CompressSource source = Generic, Electron2D.Image.ASTCFormat astcFormat = Format4X4)
+```
+
+#### Summary
+
+Compresses every stored mip level into a supported GPU block format.
+
+#### Remarks
+
+Preserves dimensions and existing mip levels. Invalid inputs and codec budget failures preserve the previous image. Successful publication emits Changed outside the image locks.
+
+#### Parameters
+
+- `mode`: S3TC, ETC1, ETC2/EAC, BPTC or ASTC compression family.
+- `source`: Color/data or normal-map channel policy.
+- `astcFormat`: ASTC block footprint; ignored by other families.
+
+#### Exceptions
+
+- `T:System.IO.InvalidDataException`: Pixels are nonfinite or the native encoder rejects them.
+- `T:System.IO.IOException`: The native encoder cannot allocate working memory.
+- `T:System.InvalidOperationException`: The image is empty, already compressed or exceeds the codec work budget.
+- `T:System.ArgumentOutOfRangeException`: An enum value is invalid.
+- `T:System.ObjectDisposedException`: The image is disposed.
+
+<a id="member-6b8c6d086293"></a>
+### `CompressFromChannels(Electron2D.Image.CompressMode, Electron2D.Image.UsedChannels, Electron2D.Image.ASTCFormat)`
+
+Kind: `method`
+
+```csharp
+public System.Void CompressFromChannels(Electron2D.Image.CompressMode mode, Electron2D.Image.UsedChannels channels, Electron2D.Image.ASTCFormat astcFormat = Format4X4)
+```
+
+#### Summary
+
+Compresses stored mip levels with an explicit channel role.
+
+#### Remarks
+
+Uses the same atomic publication, mip and work-budget rules as Compress.
+
+#### Parameters
+
+- `mode`: S3TC, ETC1, ETC2/EAC, BPTC or ASTC compression family.
+- `channels`: Channels that the encoder must retain.
+- `astcFormat`: ASTC block footprint; ignored by other families.
+
+#### Exceptions
+
+- `T:System.IO.InvalidDataException`: Pixels are nonfinite or the native encoder rejects them.
+- `T:System.IO.IOException`: The native encoder cannot allocate working memory.
+- `T:System.InvalidOperationException`: The image is empty, already compressed or exceeds the codec work budget.
+- `T:System.ArgumentOutOfRangeException`: An enum value is invalid.
+- `T:System.ObjectDisposedException`: The image is disposed.
 
 <a id="member-cbf07a6483b6"></a>
 ### `ComputeImageMetrics(Electron2D.Image, System.Boolean)`
@@ -407,34 +480,6 @@ Copies all image state from another image while preserving this resource's ident
 - `T:System.ArgumentNullException`: source is null.
 - `T:System.ObjectDisposedException`: Either image is disposing or disposed.
 - `T:System.Exception`: A change subscriber throws after the copied state commits.
-
-<a id="member-0d36c1267cd0"></a>
-### `Create(System.Int32, System.Int32, System.Boolean, Electron2D.Image.Format)`
-
-Kind: `method`
-
-```csharp
-public static Electron2D.Image Create(System.Int32 width, System.Int32 height, System.Boolean useMipmaps, Electron2D.Image.Format format)
-```
-
-#### Summary
-
-Creates a zero-filled image of the requested dimensions and format.
-
-#### Returns
-
-A new independent image.
-
-#### Parameters
-
-- `width`: The positive width in pixels.
-- `height`: The positive height in pixels.
-- `useMipmaps`: Whether to allocate the complete mip chain.
-- `format`: The raw storage format.
-
-#### Exceptions
-
-- `T:System.ArgumentOutOfRangeException`: A dimension or format is invalid, the pixel limit is exceeded, or the required buffer cannot be represented by a managed array.
 
 <a id="member-647c9b13ed66"></a>
 ### `CreateDuplicateInstance()`
@@ -528,6 +573,30 @@ Crops or expands the image from its top-left corner, filling new pixels with tra
 - `T:System.InvalidOperationException`: The image is empty or block-compressed.
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 - `T:System.Exception`: A change subscriber throws after the crop commits.
+
+<a id="member-1d29b6bec66d"></a>
+### `Decompress()`
+
+Kind: `method`
+
+```csharp
+public System.Void Decompress()
+```
+
+#### Summary
+
+Decompresses BC, ETC/EAC and ASTC pixels while retaining dimensions and every stored mip level.
+
+#### Remarks
+
+An uncompressed image is unchanged and emits no notification. Decode failures preserve the previous image. Signed/unsigned BC6 becomes RGB floating-point pixels; other BC and unsigned ETC/EAC formats become RGBA8. Signed EAC becomes normalized RGBA float; ASTC HDR becomes RGBA half. Codec work is bounded before expanded pixel allocation.
+
+#### Exceptions
+
+- `T:System.IO.InvalidDataException`: The compressed blocks are invalid.
+- `T:System.IO.IOException`: The decoder cannot allocate working memory.
+- `T:System.InvalidOperationException`: Expanded pixels exceed the codec work budget.
+- `T:System.ObjectDisposedException`: The image is disposed.
 
 <a id="member-91c5f4e90231"></a>
 ### `DetectAlpha()`
@@ -694,18 +763,22 @@ Flips every stored level vertically.
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 - `T:System.Exception`: A change subscriber throws after the flip commits.
 
-<a id="member-0b098bc4b059"></a>
-### `GenerateMipmaps(System.Boolean)`
+<a id="member-27bdc478a64d"></a>
+### `GenerateMIPMaps(System.Boolean)`
 
 Kind: `method`
 
 ```csharp
-public System.Void GenerateMipmaps(System.Boolean renormalize = false)
+public System.Void GenerateMIPMaps(System.Boolean renormalize = false)
 ```
 
 #### Summary
 
 Generates a complete lower-resolution mip chain from the base image.
+
+#### Remarks
+
+Without renormalization, byte channels use rounded encoded 2-by-2 averages; odd extents truncate and one-pixel axes repeat their sample.
 
 #### Parameters
 
@@ -738,13 +811,13 @@ The base level followed by all mip levels, or an empty array for an empty image.
 
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 
-<a id="member-9e2912f4f85f"></a>
-### `GetMipmapOffset(System.Int32)`
+<a id="member-da2a5aedc295"></a>
+### `GetMIPMapOffset(System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public System.Int32 GetMipmapOffset(System.Int32 mipmap)
+public System.Int32 GetMIPMapOffset(System.Int32 mipmap)
 ```
 
 #### Summary
@@ -911,11 +984,11 @@ Replaces this image with decoded pixels from a file.
 
 #### Remarks
 
-Input is bounded to 64 MiB. Decoding produces a copied RGBA8 base image without mipmaps. A failure preserves the previous image. Changed is emitted after a successful replacement. Formats requiring further codec integration are rejected explicitly.
+Input is bounded to 64 MiB. The six standard raster/vector decoders produce copied RGBA8 base pixels. DDS and KTX retain stored mip layouts; EXR and KTX retain applicable channel precision. Registered extensions may return other valid Image layouts. Their state is copied before publication. A failure preserves the previous image. Changed is emitted after a successful replacement. Custom decoders execute on this thread using borrowed temporary Image and FileAccess objects. Removal affects subsequent snapshots; retain registered decoders through pending calls.
 
 #### Parameters
 
-- `path`: An operating-system, res:// or user:// path to PNG, JPEG, WebP, BMP, TGA or SVG data.
+- `path`: An operating-system, res://, user:// or registered UID path to an image file.
 
 #### Exceptions
 
@@ -948,6 +1021,60 @@ Produces RGBA8 without mipmaps. Failure preserves pixels; success emits Changed.
 #### Exceptions
 
 - `T:System.IO.InvalidDataException`: Data is malformed or exceeds image limits.
+- `T:System.ObjectDisposedException`: The image is disposed.
+
+<a id="member-fd39f64c56a9"></a>
+### `LoadDDSFromBuffer(System.ReadOnlySpan<System.Byte>)`
+
+Kind: `method`
+
+```csharp
+public System.Void LoadDDSFromBuffer(System.ReadOnlySpan<System.Byte> buffer)
+```
+
+#### Summary
+
+Loads the first image of a complete DDS source, preserving raw pixels and mip levels.
+
+#### Remarks
+
+Supports BC1–BC7 and applicable raw color/HDR formats. Validates the complete payload before invoking the container reader. Arrays/cubes select their first face; volumes select the first slice at each mip. Failures preserve the previous image; observer failures retain publication.
+
+#### Parameters
+
+- `buffer`: Copied DDS bytes, bounded to sixty-four MiB.
+
+#### Exceptions
+
+- `T:System.IO.InvalidDataException`: The source is malformed, truncated or exceeds a source/dimension limit.
+- `T:System.NotSupportedException`: The source format is unsupported.
+- `T:System.ObjectDisposedException`: The image is disposed.
+
+<a id="member-11d7d030ebe6"></a>
+### `LoadEXRFromBuffer(System.ReadOnlySpan<System.Byte>)`
+
+Kind: `method`
+
+```csharp
+public System.Void LoadEXRFromBuffer(System.ReadOnlySpan<System.Byte> buffer)
+```
+
+#### Summary
+
+Replaces this image with the base level of a flat OpenEXR image.
+
+#### Remarks
+
+Preserves one through four R/G/B/A channels, or expands Y to RGB, and half/float precision. UINT samples convert numerically to float. Scanline and tiled base levels are supported; source mipmaps are not loaded. Metadata and decoded storage are bounded before allocation. Deep, multipart and unavailable compression reject. Failure preserves this image; success emits Changed after complete replacement.
+
+#### Parameters
+
+- `buffer`: Encoded EXR bytes, copied before parsing, at most 64 MiB.
+
+#### Exceptions
+
+- `T:System.IO.InvalidDataException`: The data is malformed or exceeds supported limits.
+- `T:System.NotSupportedException`: The file uses an unsupported image or compression role.
 - `T:System.ObjectDisposedException`: The image is disposed.
 
 <a id="member-9dff99c664bf"></a>
@@ -1005,6 +1132,34 @@ Produces RGBA8 with opaque alpha and no mipmaps. Failure preserves pixels; succe
 #### Exceptions
 
 - `T:System.IO.InvalidDataException`: Data is malformed or exceeds image limits.
+- `T:System.ObjectDisposedException`: The image is disposed.
+
+<a id="member-4e736d015aab"></a>
+### `LoadKTXFromBuffer(System.ReadOnlySpan<System.Byte>)`
+
+Kind: `method`
+
+```csharp
+public System.Void LoadKTXFromBuffer(System.ReadOnlySpan<System.Byte> buffer)
+```
+
+#### Summary
+
+Loads a KTX or KTX2 image, retaining its complete mip chain and channel precision.
+
+#### Remarks
+
+Accepts a flat image with one base level or a complete mip chain. Arrays, cubes and volumes are rejected. Basis Universal LDR and HDR data is transcoded to portable RGBA8 and RGB half pixels. Raw block formats retain their source bytes unless orientation or swizzle requires decoding. Uncompressed RGB8 sRGB content is converted to linear pixels. Source, raw output and conservative RGBA-float expansion are each bounded to sixty-four MiB. Key/value metadata is bounded to one MiB and 4096 entries. Failure preserves the previous image; success emits Changed after publication.
+
+#### Parameters
+
+- `buffer`: Copied container bytes, bounded to sixty-four MiB.
+
+#### Exceptions
+
+- `T:System.IO.InvalidDataException`: The container is malformed, incomplete or exceeds image limits.
+- `T:System.NotSupportedException`: The image role, storage format or required block transformation is unsupported.
+- `T:System.IO.IOException`: The native decoder cannot allocate its working data.
 - `T:System.ObjectDisposedException`: The image is disposed.
 
 <a id="member-9e552364920e"></a>
@@ -1315,6 +1470,126 @@ Converts RGB components from nonlinear sRGB encoding to linear encoding.
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 - `T:System.Exception`: A change subscriber throws after the conversion commits.
 
+<a id="member-d699f1b76ffa"></a>
+### `SaveDDS(System.String)`
+
+Kind: `method`
+
+```csharp
+public System.Void SaveDDS(System.String path)
+```
+
+#### Summary
+
+Atomically saves exact pixels and mip levels to a DDS file.
+
+#### Parameters
+
+- `path`: An operating-system, res:// or user:// file path; parent directories must exist.
+
+#### Exceptions
+
+- `T:System.IO.IOException`: The destination cannot be replaced.
+- `T:System.InvalidOperationException`: The image is empty or output exceeds the limit.
+- `T:System.NotSupportedException`: The pixel format has no DDS representation.
+- `T:System.ObjectDisposedException`: The image is disposed.
+
+<a id="member-7ed8203ac50c"></a>
+### `SaveDDSToBuffer()`
+
+Kind: `method`
+
+```csharp
+public System.Byte[] SaveDDSToBuffer()
+```
+
+#### Summary
+
+Saves this image's exact raw pixel and mip bytes in a DDS container.
+
+#### Remarks
+
+Preserves BC payloads without recompression. Raw supported formats retain channel precision.
+
+#### Returns
+
+An independent DDS byte buffer bounded to sixty-four MiB.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The image is empty or encoded output exceeds the limit.
+- `T:System.NotSupportedException`: The pixel format has no DDS representation.
+- `T:System.ObjectDisposedException`: The image is disposed.
+
+<a id="member-55f796f6fa2c"></a>
+### `SaveEXR(System.String, System.Boolean, System.Boolean, System.Single)`
+
+Kind: `method`
+
+```csharp
+public System.Void SaveEXR(System.String path, System.Boolean grayscale = false, System.Boolean colorImage = false, System.Single maxLinearValue = -1f)
+```
+
+#### Summary
+
+Atomically saves the base image as a lossless OpenEXR file.
+
+#### Remarks
+
+Uses SaveEXRToBuffer before replacing the file. Encoding failure preserves an existing destination.
+
+#### Parameters
+
+- `path`: Operating-system, res:// or user:// destination; its parent directory must exist.
+- `grayscale`: Names a single channel Y; multichannel input rejects.
+- `colorImage`: Clamps negative floating-point components to zero.
+- `maxLinearValue`: Upper component bound, or a negative value to disable the upper bound.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: Grayscale is requested for more than one channel.
+- `T:System.ArgumentOutOfRangeException`: The upper bound is NaN.
+- `T:System.InvalidOperationException`: The image is empty.
+- `T:System.NotSupportedException`: The source format is unsupported.
+- `T:System.IO.IOException`: Encoding or saving fails.
+- `T:System.ObjectDisposedException`: The image is disposed.
+
+<a id="member-be4e21c5d482"></a>
+### `SaveEXRToBuffer(System.Boolean, System.Boolean, System.Single)`
+
+Kind: `method`
+
+```csharp
+public System.Byte[] SaveEXRToBuffer(System.Boolean grayscale = false, System.Boolean colorImage = false, System.Single maxLinearValue = -1f)
+```
+
+#### Summary
+
+Encodes the base image as a lossless PIZ-compressed OpenEXR buffer.
+
+#### Remarks
+
+Accepts R/RG/RGB/RGBA 8-bit, half and float source formats. Byte components normalize to half; half and float sources retain their precision and channels. Clamp options also apply to alpha. Uses a stable base-level snapshot without changing source pixels, mipmaps or events. Base channel storage and encoded output are each bounded to 64 MiB.
+
+#### Returns
+
+Independent caller-owned EXR bytes.
+
+#### Parameters
+
+- `grayscale`: Uses the Y channel name for a single-channel image; multichannel input rejects.
+- `colorImage`: Clamps negative floating-point components to zero.
+- `maxLinearValue`: Upper component bound, or a negative value to leave the upper range unchanged.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: Grayscale is requested for more than one channel.
+- `T:System.ArgumentOutOfRangeException`: The upper bound is NaN.
+- `T:System.InvalidOperationException`: The image is empty.
+- `T:System.NotSupportedException`: The source format is unsupported.
+- `T:System.IO.IOException`: Encoding fails or exceeds supported limits.
+- `T:System.ObjectDisposedException`: The image is disposed.
+
 <a id="member-0c911ddd3b5f"></a>
 ### `SaveJPG(System.String, System.Single)`
 
@@ -1434,6 +1709,71 @@ Caller-owned encoded bytes.
 - `T:System.IO.IOException`: Encoding fails or its output exceeds 64 MiB.
 - `T:System.ObjectDisposedException`: The image is disposed.
 
+<a id="member-709cd01e1ae7"></a>
+### `SaveWebP(System.String, System.Boolean, System.Single)`
+
+Kind: `method`
+
+```csharp
+public System.Void SaveWebP(System.String path, System.Boolean lossy = false, System.Single quality = 0.75f)
+```
+
+#### Summary
+
+Atomically saves the base image as a lossless or lossy WebP file.
+
+#### Remarks
+
+Uses SaveWebPToBuffer, then atomically replaces the destination. Parent directories must exist. Encoding failures preserve an existing destination and the complete source image.
+
+#### Parameters
+
+- `path`: An operating-system, res:// or user:// destination path.
+- `lossy`: True for lossy RGB compression; false for exact RGBA8 compression.
+- `quality`: Finite lossy quality from zero through one; ignored for lossless encoding.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: Quality is not finite or is outside zero through one.
+- `T:System.InvalidOperationException`: The image is empty or block expansion exceeds the codec work budget.
+- `T:System.IO.InvalidDataException`: The source blocks or pixel values are invalid.
+- `T:System.IO.IOException`: Encoding or saving fails.
+- `T:System.ObjectDisposedException`: The image is disposed.
+
+<a id="member-874b55114865"></a>
+### `SaveWebPToBuffer(System.Boolean, System.Single)`
+
+Kind: `method`
+
+```csharp
+public System.Byte[] SaveWebPToBuffer(System.Boolean lossy = false, System.Single quality = 0.75f)
+```
+
+#### Summary
+
+Encodes the base image as WebP bytes.
+
+#### Remarks
+
+Lossless encoding preserves RGB beneath transparent pixels. Uses a stable snapshot converted to RGBA8; block-compressed formats are decompressed first. Mipmaps are not encoded. Does not mutate this image or emit Changed. Encoding uses ProjectSettings.WebPCompressionMethod and, for lossless output, WebPLosslessCompressionFactor. Each dimension is at most 16383; expanded RGBA8 input and encoded output are each bounded to 64 MiB.
+
+#### Returns
+
+An independent caller-owned encoded buffer.
+
+#### Parameters
+
+- `lossy`: True for lossy RGB compression; false for exact RGBA8 compression.
+- `quality`: Finite lossy quality from zero through one; ignored for lossless encoding.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: Quality is not finite or is outside zero through one.
+- `T:System.InvalidOperationException`: The image is empty or block expansion exceeds the codec work budget.
+- `T:System.IO.InvalidDataException`: The source blocks or pixel values are invalid.
+- `T:System.IO.IOException`: The image exceeds encoding limits or encoding fails.
+- `T:System.ObjectDisposedException`: The image is disposed.
+
 <a id="member-3e9b3f66a44d"></a>
 ### `SetData(System.Int32, System.Int32, System.Boolean, Electron2D.Image.Format, System.Byte[])`
 
@@ -1478,7 +1818,7 @@ Stores a color at a base-level pixel coordinate.
 
 #### Remarks
 
-Existing mip levels are not regenerated; call Electron2D.Image.GenerateMipmaps(System.Boolean) after a batch of pixel edits when they must reflect the base level.
+Existing mip levels are not regenerated; call Electron2D.Image.GenerateMIPMaps(System.Boolean) after a batch of pixel edits when they must reflect the base level.
 
 #### Parameters
 
@@ -1507,7 +1847,7 @@ Stores a color at a base-level pixel coordinate.
 
 #### Remarks
 
-Existing mip levels are not regenerated; call Electron2D.Image.GenerateMipmaps(System.Boolean) after a batch of pixel edits when they must reflect the base level.
+Existing mip levels are not regenerated; call Electron2D.Image.GenerateMIPMaps(System.Boolean) after a batch of pixel edits when they must reflect the base level.
 
 #### Parameters
 
@@ -1562,13 +1902,13 @@ Zero for an empty image; otherwise the base level and every mip level in bytes.
 
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 
-<a id="member-2903591cb4d8"></a>
-### `HasMipmaps`
+<a id="member-7a4558cc6063"></a>
+### `HasMIPMaps`
 
 Kind: `property`
 
 ```csharp
-public System.Boolean HasMipmaps { get;  }
+public System.Boolean HasMIPMaps { get;  }
 ```
 
 #### Summary
@@ -1667,13 +2007,13 @@ true for an empty image or when every alpha-capable base-level pixel has zero al
 
 - `T:System.ObjectDisposedException`: The image is disposing or disposed.
 
-<a id="member-1eb34cd5bf73"></a>
-### `MipmapCount`
+<a id="member-9a5dca36f15c"></a>
+### `MIPMapCount`
 
 Kind: `property`
 
 ```csharp
-public System.Int32 MipmapCount { get;  }
+public System.Int32 MIPMapCount { get;  }
 ```
 
 #### Summary

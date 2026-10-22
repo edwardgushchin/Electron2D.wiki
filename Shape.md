@@ -23,7 +23,7 @@ public abstract class Electron2D.Shape
 
 ### Remarks
 
-A Electron2D.CollisionShape borrows caller-owned geometry. Geometry obtained from a server-backed scene owner slot is borrowed from that server RID and cannot be disposed separately; data replacement retires that view.
+A Electron2D.CollisionShape borrows caller-owned geometry. Geometry obtained from a server-backed scene owner slot is borrowed from that server RID and cannot be disposed separately; data replacement retires that view. During a resource or selected shape-pair query, both operands reject geometry/policy mutation, inherited reset/copy and disposal. Server data reads, replacements and owned RID release also freeze the resource's collision consumers until their guarded operation ends. Ordinary Shape constructors supply usable geometry. A private view obtained from an unconfigured server RID retains template fields but cannot participate in collision queries or simulation until ShapeSetData succeeds.
 
 **Inherits:** [Resource](Resource)
 
@@ -38,10 +38,18 @@ A Electron2D.CollisionShape borrows caller-owned geometry. Geometry obtained fro
 | [`public Electron2D.Vector2[] CollideAndGetContacts(Electron2D.Transform localTransform, Electron2D.Shape withShape, Electron2D.Transform shapeTransform)`](#member-bcdbf1ce86a1) | method | Returns at most sixteen global boundary-contact pairs for two posed resources. |
 | [`public System.Boolean CollideWithMotion(Electron2D.Transform localTransform, Electron2D.Vector2 localMotion, Electron2D.Shape withShape, Electron2D.Transform shapeTransform, Electron2D.Vector2 shapeMotion)`](#member-6c8622217df2) | method | Tests the independently swept regions of two collision resources. |
 | [`public Electron2D.Vector2[] CollideWithMotionAndGetContacts(Electron2D.Transform localTransform, Electron2D.Vector2 localMotion, Electron2D.Shape withShape, Electron2D.Transform shapeTransform, Electron2D.Vector2 shapeMotion)`](#member-c7f86ae241ae) | method | Returns at most sixteen boundary-contact pairs for independently swept resource regions. |
+| [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-db40f6c7cd21) | method |  |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-075c1f3b6706) | method |  |
+| [`public System.Void Draw(Electron2D.RID canvasItem, Electron2D.Color color)`](#member-d8d9fe2d2ef7) | method | Appends this shape's local diagnostic geometry to a live canvas item. |
+| [`protected internal System.Void EmitGeometryChanged()`](#member-3eeb953ff53f) | method | Invalidates compiled geometry and notifies all borrowers after an authored geometry edit. |
+| [`protected System.Void EnsureGeometryChangeAccess()`](#member-c95c99867367) | method | Checks every borrower before changing this resource's authored geometry. |
+| [`protected abstract Electron2D.ShapeGeometry GetGeometryCore()`](#member-e1cd11f1334e) | method | Supplies immutable exact collision geometry for this resource. |
+| [`public Electron2D.ShapeGeometry GetGeometryData()`](#member-5c96b08bddee) | method | Gets immutable exact geometry for the current authored resource revision. |
+| [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-70c1e41dd1a9) | method |  |
 | [`public override Electron2D.RID GetRID()`](#member-e0a9f0c1de3a) | method | Returns the stable physics identity of this geometry. |
-| [`public abstract Electron2D.Rect2 GetRect()`](#member-b6d9aa5e7996) | method | Gets the local bounding rectangle of the shape. |
+| [`public virtual Electron2D.Rect2 GetRect()`](#member-b6d9aa5e7996) | method | Gets the local bounding rectangle of the shape. |
 | [`protected override System.Void ValidateDisposal()`](#member-2e9beb8df06a) | method | Preserves the lifetime of geometry borrowed from a caller-owned server shape. |
+| [`public System.Single CustomSolverBias { get; set; }`](#member-189fb049083e) | property | Gets or sets this shape's contact correction fraction, or zero to inherit the world's default. |
 
 ## Member Details
 
@@ -66,6 +74,10 @@ public System.Boolean Collide(Electron2D.Transform localTransform, Electron2D.Sh
 #### Summary
 
 Tests whether two resources intersect at their supplied global poses.
+
+#### Remarks
+
+Zero-radius point and segment cores must also overlap along their lengths; sharing an infinite line is insufficient.
 
 #### Returns
 
@@ -133,7 +145,7 @@ Tests the independently swept regions of two collision resources.
 
 #### Remarks
 
-These are independent swept volumes, without synchronized time fractions. Concave terrain motion is ignored. Separation rays extend only by their positive axial motion and ignore the counterpart's motion. Two concave resources or two separation rays do not collide. No scene, space or RID is required. Resources must not be mutated or disposed concurrently with a query.
+These are independent swept volumes, without synchronized time fractions. Concave terrain motion is ignored. Separation rays extend only by their positive axial motion and ignore the counterpart's motion. World boundaries take precedence: their motion is ignored and the other shape is tested at its final pose. Two concave resources, two separation rays or two world boundaries do not collide. No scene, space or RID is required. Resources must not be mutated or disposed concurrently with a query.
 
 #### Returns
 
@@ -190,6 +202,15 @@ A caller-owned even array, this region's point followed by the other region's po
 - `T:System.ArgumentException`: A pose is nonfinite, scaled or skewed.
 - `T:System.ArgumentOutOfRangeException`: Motion or transformed geometry exceeds the finite calculation range.
 
+<a id="member-db40f6c7cd21"></a>
+### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
+
+Kind: `method`
+
+```csharp
+protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)
+```
+
 <a id="member-075c1f3b6706"></a>
 ### `Dispose(System.Boolean)`
 
@@ -197,6 +218,130 @@ Kind: `method`
 
 ```csharp
 protected override System.Void Dispose(System.Boolean disposing)
+```
+
+<a id="member-d8d9fe2d2ef7"></a>
+### `Draw(Electron2D.RID, Electron2D.Color)`
+
+Kind: `method`
+
+```csharp
+public System.Void Draw(Electron2D.RID canvasItem, Electron2D.Color color)
+```
+
+#### Summary
+
+Appends this shape's local diagnostic geometry to a live canvas item.
+
+#### Remarks
+
+Commands copy current geometry and remain until the item is cleared or redrawn. Filled shapes use the project collision-outline setting; segments and rays remain lines and arrows. An infinite boundary uses a finite marker at its normalized plane. This operation neither creates nor queries a physics world. The rendering session and its owner thread must be active; drawing from an item's draw callback is supported.
+
+#### Parameters
+
+- `canvasItem`: A borrowed scene canvas-item RID or a caller-owned rendering canvas-item RID.
+- `color`: The finite fill or line color.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: This shape is disposed.
+- `T:System.ArgumentException`: The color is nonfinite or the RID is not a live canvas item.
+- `T:System.InvalidOperationException`: Rendering is unavailable, off-owner, or the item belongs to another session.
+
+<a id="member-3eeb953ff53f"></a>
+### `EmitGeometryChanged()`
+
+Kind: `method`
+
+```csharp
+protected internal System.Void EmitGeometryChanged()
+```
+
+#### Summary
+
+Invalidates compiled geometry and notifies all borrowers after an authored geometry edit.
+
+#### Remarks
+
+Call Electron2D.Shape.EnsureGeometryChangeAccess before committing private data. This publication checks owner/phase access without calling selected status hooks again. It cannot undo private subclass writes. The shape RID remains stable; the next query or step rebuilds affected attachments.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: This resource is disposed.
+- `T:System.InvalidOperationException`: An owner, phase or borrowed geometry/authoring hook or shape-pair use rejects publication.
+
+<a id="member-c95c99867367"></a>
+### `EnsureGeometryChangeAccess()`
+
+Kind: `method`
+
+```csharp
+protected System.Void EnsureGeometryChangeAccess()
+```
+
+#### Summary
+
+Checks every borrower before changing this resource's authored geometry.
+
+#### Remarks
+
+Call after validating input and before changing private data, including an equal assignment. Call Electron2D.Shape.EmitGeometryChanged after committing the edit. Access hooks run without resource locks.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: This resource is disposed.
+- `T:System.InvalidOperationException`: An owner, phase or borrowed geometry/authoring hook or shape-pair use rejects this edit.
+
+<a id="member-e1cd11f1334e"></a>
+### `GetGeometryCore()`
+
+Kind: `method`
+
+```csharp
+protected abstract Electron2D.ShapeGeometry GetGeometryCore()
+```
+
+#### Summary
+
+Supplies immutable exact collision geometry for this resource.
+
+#### Remarks
+
+This hook must not mutate or dispose the resource or recursively request its geometry. It runs on first geometry demand after an edit. The runtime uses the same data for physics, bounds and diagnostic drawing. Collider compilation, supported-geometry preflight and world query geometry preparation borrow the using world before this hook: numerical authoring, binding changes and disposal cannot reenter that world. Pure common input reads retain their existing guards. Unsupported collision algorithms require a solver implementation.
+
+#### Returns
+
+Validated geometry in local scene units; it is retained until EmitGeometryChanged.
+
+<a id="member-5c96b08bddee"></a>
+### `GetGeometryData()`
+
+Kind: `method`
+
+```csharp
+public Electron2D.ShapeGeometry GetGeometryData()
+```
+
+#### Summary
+
+Gets immutable exact geometry for the current authored resource revision.
+
+#### Returns
+
+The cached geometry data; retained data remains valid independently of later edits or resource disposal.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: This resource is disposed.
+- `T:System.InvalidOperationException`: The geometry hook recurses or returns null.
+
+<a id="member-70c1e41dd1a9"></a>
+### `GetPropertyDescriptors()`
+
+Kind: `method`
+
+```csharp
+protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()
 ```
 
 <a id="member-e0a9f0c1de3a"></a>
@@ -212,9 +357,13 @@ public override Electron2D.RID GetRID()
 
 Returns the stable physics identity of this geometry.
 
+#### Remarks
+
+The identifier alone does not retain caller-owned geometry. Raw Body/Area slots and typed query parameters retain their borrowed source while bound. Keep a resource reference when using an otherwise unbound RID. Server-created geometry remains owned until its RID is freed.
+
 #### Returns
 
-A borrowed shape RID retained across edits until resource disposal; server-owned views share their owning RID.
+A borrowed shape RID stable across edits while the resource is live; server-owned views share their owning RID.
 
 #### Exceptions
 
@@ -226,7 +375,7 @@ A borrowed shape RID retained across edits until resource disposal; server-owned
 Kind: `method`
 
 ```csharp
-public abstract Electron2D.Rect2 GetRect()
+public virtual Electron2D.Rect2 GetRect()
 ```
 
 #### Summary
@@ -252,4 +401,31 @@ Preserves the lifetime of geometry borrowed from a caller-owned server shape.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: The server RID owns this geometry; release that RID instead.
+- `T:System.InvalidOperationException`: The server RID owns this geometry, or its geometry, policy access hook or shape-pair use is borrowed.
+
+<a id="member-189fb049083e"></a>
+### `CustomSolverBias`
+
+Kind: `property`
+
+```csharp
+public System.Single CustomSolverBias { get; set; }
+```
+
+#### Summary
+
+Gets or sets this shape's contact correction fraction, or zero to inherit the world's default.
+
+#### Remarks
+
+One nonzero shape bias overrides the world; two nonzero biases are averaged. The fraction is distributed over substeps within the nominal physics tick. It affects positional correction, not restitution or query margins. Edits preserve geometry and are observed before the next query or step, waking affected bodies. All attached scene/raw owners are checked before mutation, including equal writes. Accepted equal writes are silent. This borrowed resource must remain live and unchanged during a step.
+
+#### Value
+
+A finite fraction from zero to one; zero by default.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The value is nonfinite or outside [0,1].
+- `T:System.InvalidOperationException`: An attached owner rejects authoring, or this resource's geometry or policy access hook is borrowed.
+- `T:System.ObjectDisposedException`: This resource is disposed.

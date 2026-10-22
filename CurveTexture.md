@@ -23,7 +23,7 @@ public sealed class Electron2D.CurveTexture
 
 ### Remarks
 
-Texel i samples Curve.SampleBaked(i / Width); the endpoint at one is not sampled. Curve changes synchronously replace the pixels before Changed. Values are not clamped or color-converted. CPU access needs no renderer; drawing requires native floating-point texture support. State is serialized; events run outside its lock. Coordinate multi-call edits, copying and disposal with other threads.
+Texel i samples Curve.SampleBaked(i / Width); the endpoint at one is not sampled. Curve changes synchronously replace the pixels before Changed. Values are not clamped or color-converted. CPU access needs no renderer; drawing requires native floating-point texture support. State is serialized; events run outside its lock. Coordinate multi-call edits, copying and disposal with other threads. Typed archives preserve authored curves and initialization state.
 
 **Inherits:** [Texture](Texture)
 

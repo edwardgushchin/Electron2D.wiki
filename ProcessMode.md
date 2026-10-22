@@ -23,7 +23,7 @@ public enum Electron2D.ProcessMode
 
 ### Remarks
 
-The values affect Electron2D's explicitly enabled host-driven process, physics-process, and scene-input callback lanes. They do not control rendering, audio, or a physics server.
+The values affect Electron2D's explicitly enabled host-driven process, physics-process, and scene-input callback lanes. Effective Disabled also applies each scene collision object's disable policy. Tree pause stops tree-driven numerical steps independently of callback eligibility; explicit owned-space steps, rendering and audio stay independent.
 
 [Detailed engine reference](https://github.com/edwardgushchin/Electron2D/blob/main/docs/classes/ProcessMode.md)
 
@@ -33,7 +33,7 @@ The values affect Electron2D's explicitly enabled host-driven process, physics-p
 | --- | --- | --- |
 | [`public const Electron2D.ProcessMode Always = 3`](#member-89c64d94b74a) | enumValue | Runs regardless of the scene tree pause state. |
 | [`public const Electron2D.ProcessMode Disabled = 4`](#member-fe8845a5447f) | enumValue | Never runs and disables descendants that inherit this mode. |
-| [`public const Electron2D.ProcessMode Inherit = 0`](#member-3fcd3d0633b3) | enumValue | Uses the nearest ancestor's resolved mode; hierarchy roots resolve to Electron2D.ProcessMode.Pausable. |
+| [`public const Electron2D.ProcessMode Inherit = 0`](#member-3fcd3d0633b3) | enumValue | Uses the nearest ancestor's resolved mode; an entering root replaces this with Electron2D.ProcessMode.Pausable. |
 | [`public const Electron2D.ProcessMode Pausable = 1`](#member-2caf40cbfce6) | enumValue | Runs only while the scene tree is not paused. |
 | [`public const Electron2D.ProcessMode WhenPaused = 2`](#member-162058350256) | enumValue | Runs only while the scene tree is paused. |
 
@@ -76,7 +76,7 @@ public const Electron2D.ProcessMode Inherit = 0
 
 #### Summary
 
-Uses the nearest ancestor's resolved mode; hierarchy roots resolve to Electron2D.ProcessMode.Pausable.
+Uses the nearest ancestor's resolved mode; an entering root replaces this with Electron2D.ProcessMode.Pausable.
 
 <a id="member-2caf40cbfce6"></a>
 ### `Pausable`

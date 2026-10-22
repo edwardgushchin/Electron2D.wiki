@@ -71,7 +71,7 @@ Gets the exclusive end of a numbered group, or -1 when absent.
 
 #### Returns
 
-The end position in Electron2D.RegExMatch.Subject, or -1.
+The code-point end position in Electron2D.RegExMatch.Subject, or -1.
 
 #### Parameters
 
@@ -96,7 +96,7 @@ Gets the exclusive end of a named group, or -1 when absent.
 
 #### Returns
 
-The end position in Electron2D.RegExMatch.Subject, or -1.
+The code-point end position in Electron2D.RegExMatch.Subject, or -1.
 
 #### Parameters
 
@@ -122,7 +122,7 @@ Gets the inclusive start of a numbered group, or -1 when absent.
 
 #### Returns
 
-The start position in Electron2D.RegExMatch.Subject, or -1.
+The code-point start position in Electron2D.RegExMatch.Subject, or -1.
 
 #### Parameters
 
@@ -147,7 +147,7 @@ Gets the inclusive start of a named group, or -1 when absent.
 
 #### Returns
 
-The start position in Electron2D.RegExMatch.Subject, or -1.
+The code-point start position in Electron2D.RegExMatch.Subject, or -1.
 
 #### Parameters
 

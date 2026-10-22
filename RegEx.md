@@ -23,7 +23,7 @@ public sealed class Electron2D.RegEx
 
 ### Remarks
 
-Patterns use the .NET regular-expression dialect. Matches retain their own result after this object is cleared.
+Patterns use PCRE2 and code-point positions. One owner serializes operations; results survive program retirement. Inputs/output are bounded to 16777216 code points, with a 32 MiB native match-heap cap, native work/depth limits and a five-second callout deadline. This is blocking/allocating text work outside frame hot paths.
 
 **Inherits:** [ElectronObject](ElectronObject)
 
@@ -35,9 +35,10 @@ Patterns use the .NET regular-expression dialect. Matches retain their own resul
 | --- | --- | --- |
 | [`public RegEx()`](#member-a1721af7e795) | constructor | Creates an uncompiled regular expression. |
 | [`public RegEx(System.String pattern)`](#member-9b9840c6bafc) | constructor | Creates and compiles a regular expression. |
-| [`public System.Void Clear()`](#member-2d8be3df7f8f) | method | Removes the compiled pattern and resets its text. |
+| [`public System.Void Clear()`](#member-2d8be3df7f8f) | method | Removes the compiled program, retaining the last attempted pattern text. |
 | [`public System.Void Compile(System.String pattern)`](#member-16b55475d889) | method | Compiles a pattern, replacing any previous pattern even when compilation fails. |
 | [`public static Electron2D.RegEx CreateFromString(System.String pattern)`](#member-90c3e77a961f) | method | Creates and compiles a regular expression. |
+| [`protected override System.Void Dispose(System.Boolean disposing)`](#member-c81324919bb0) | method |  |
 | [`public System.String[] GetNames()`](#member-97b7b28ecbd8) | method | Gets the distinct names of named capturing groups. |
 | [`public Electron2D.RegExMatch Search(System.String subject, System.Int32 offset = 0, System.Int32 end = -1)`](#member-7dcdb312e5e5) | method | Finds the first match within the specified region. |
 | [`public Electron2D.RegExMatch[] SearchAll(System.String subject, System.Int32 offset = 0, System.Int32 end = -1)`](#member-300e42441826) | method | Finds all nonoverlapping matches within the specified region. |
@@ -93,7 +94,7 @@ public System.Void Clear()
 
 #### Summary
 
-Removes the compiled pattern and resets its text.
+Removes the compiled program, retaining the last attempted pattern text.
 
 #### Exceptions
 
@@ -114,7 +115,7 @@ Compiles a pattern, replacing any previous pattern even when compilation fails.
 
 #### Parameters
 
-- `pattern`: The .NET regular-expression pattern.
+- `pattern`: The PCRE2 regular-expression pattern.
 
 #### Exceptions
 
@@ -141,12 +142,21 @@ A compiled expression owned by the caller.
 
 #### Parameters
 
-- `pattern`: The .NET regular-expression pattern.
+- `pattern`: The PCRE2 regular-expression pattern.
 
 #### Exceptions
 
 - `T:System.ArgumentNullException`: The pattern is null.
 - `T:System.ArgumentException`: The pattern is invalid.
+
+<a id="member-c81324919bb0"></a>
+### `Dispose(System.Boolean)`
+
+Kind: `method`
+
+```csharp
+protected override System.Void Dispose(System.Boolean disposing)
+```
 
 <a id="member-97b7b28ecbd8"></a>
 ### `GetNames()`
@@ -189,14 +199,15 @@ A match owned by the caller, or null when none exists.
 #### Parameters
 
 - `subject`: The original text.
-- `offset`: Inclusive starting position.
-- `end`: Exclusive ending position; a negative value means the full text.
+- `offset`: Inclusive code-point starting position.
+- `end`: Exclusive code-point ending position; a negative value means the full text.
 
 #### Exceptions
 
 - `T:System.ArgumentNullException`: The subject is null.
 - `T:System.ArgumentOutOfRangeException`: The offset is negative.
 - `T:System.InvalidOperationException`: No pattern is compiled.
+- `T:System.InvalidOperationException`: A native work/depth/heap or output budget is exhausted.
 - `T:System.Text.RegularExpressions.RegexMatchTimeoutException`: The match exceeds the five-second limit.
 - `T:System.ObjectDisposedException`: The expression has been disposed.
 
@@ -220,14 +231,15 @@ New match objects in source order.
 #### Parameters
 
 - `subject`: The original text.
-- `offset`: Inclusive starting position.
-- `end`: Exclusive ending position; a negative value means the full text.
+- `offset`: Inclusive code-point starting position.
+- `end`: Exclusive code-point ending position; a negative value means the full text.
 
 #### Exceptions
 
 - `T:System.ArgumentNullException`: The subject is null.
 - `T:System.ArgumentOutOfRangeException`: The offset is negative.
 - `T:System.InvalidOperationException`: No pattern is compiled.
+- `T:System.InvalidOperationException`: A native work/depth/heap or output budget is exhausted.
 - `T:System.Text.RegularExpressions.RegexMatchTimeoutException`: The match exceeds the five-second limit.
 - `T:System.ObjectDisposedException`: The expression has been disposed.
 
@@ -251,16 +263,17 @@ The replaced text.
 #### Parameters
 
 - `subject`: The original text.
-- `replacement`: Replacement text using .NET capture syntax such as `$1` or `${name}`.
+- `replacement`: Native capture tokens such as $1 or ${name}; unset/unknown groups become empty.
 - `all`: Replace every nonoverlapping match when true.
-- `offset`: Inclusive starting position.
-- `end`: Exclusive ending position; a negative value means the full text.
+- `offset`: Inclusive code-point starting position.
+- `end`: Exclusive code-point ending position; a negative value means the full text.
 
 #### Exceptions
 
 - `T:System.ArgumentNullException`: The subject or replacement is null.
 - `T:System.ArgumentOutOfRangeException`: The offset is negative.
 - `T:System.InvalidOperationException`: No pattern is compiled.
+- `T:System.InvalidOperationException`: A native work/depth/heap or output budget is exhausted.
 - `T:System.Text.RegularExpressions.RegexMatchTimeoutException`: Matching exceeds the five-second limit.
 - `T:System.ObjectDisposedException`: The expression has been disposed.
 

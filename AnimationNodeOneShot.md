@@ -47,7 +47,6 @@ Inputs are in and shot. Parameter cells and timers belong to each AnimationTree/
 | [`protected override System.String OnGetCaption()`](#member-1a03ce72ebaf) | method |  |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.AnimationParameter> OnGetParameterList()`](#member-119645a1e7d5) | method |  |
 | [`protected override System.Boolean OnHasFilter()`](#member-9a904f13cd35) | method |  |
-| [`protected override System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)`](#member-158d0eb18aec) | method |  |
 | [`public System.Boolean AbortOnReset { get; set; }`](#member-63aefedc1851) | property | Whether an internal reset aborts an already active action. |
 | [`public System.Boolean Autorestart { get; set; }`](#member-39aa7be1292c) | property | Whether a completed fired action schedules another start. |
 | [`public System.Double AutorestartDelay { get; set; }`](#member-fd11e9dcf678) | property | Finite automatic-restart delay in seconds; negative resulting timers do not restart. |
@@ -237,15 +236,6 @@ Kind: `method`
 
 ```csharp
 protected override System.Boolean OnHasFilter()
-```
-
-<a id="member-158d0eb18aec"></a>
-### `OnProcess(System.Double, System.Boolean, System.Boolean, System.Boolean)`
-
-Kind: `method`
-
-```csharp
-protected override System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)
 ```
 
 <a id="member-63aefedc1851"></a>

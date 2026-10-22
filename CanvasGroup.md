@@ -23,7 +23,7 @@ public class Electron2D.CanvasGroup
 
 ### Remarks
 
-The renderer fits a screen-space rectangle around submitted children and uses a native transparent backbuffer. SelfModulate applies to the completed group, avoiding repeated opacity in overlapping children. An assigned material replaces the default group shader. Nested groups share the backbuffer and are unsupported; GetConfigurationWarnings reports that boundary. Custom shaders and mipmap generation require the GPU profile.
+The renderer fits a screen-space rectangle around submitted children and uses a native transparent backbuffer. Mesh visibility overrides replace their CPU geometry bounds during fitting. SelfModulate applies to the completed group, avoiding repeated opacity in overlapping children. An assigned material replaces the default group shader. Nested groups share the backbuffer and are unsupported; GetConfigurationWarnings reports that boundary. Custom shaders and mipmap generation require the GPU profile.
 
 **Inherits:** [Entity](Entity)
 
@@ -38,7 +38,7 @@ The renderer fits a screen-space rectangle around submitted children and uses a 
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-5225450789af) | method |  |
 | [`public System.Single ClearMargin { get; set; }`](#member-22d95a7ffb69) | property | Gets or sets the additional screen-pixel expansion of the transparent clearing rectangle. |
 | [`public System.Single FitMargin { get; set; }`](#member-a80556c96ac0) | property | Gets or sets the screen-pixel expansion of the fitted drawable rectangle. |
-| [`public System.Boolean UseMipmaps { get; set; }`](#member-f54f1b228a9e) | property | Gets or sets whether native backbuffer mipmaps are generated before compositing. |
+| [`public System.Boolean UseMIPMaps { get; set; }`](#member-3fc7673e5d71) | property | Gets or sets whether native backbuffer mipmaps are generated before compositing. |
 
 ## Member Details
 
@@ -88,7 +88,7 @@ Gets or sets the additional screen-pixel expansion of the transparent clearing r
 
 #### Remarks
 
-The extra cleared border prevents stale backbuffer data from entering filtered group samples.
+Assignment republishes the authored group policy. The extra cleared border prevents stale backbuffer data from entering filtered group samples.
 
 #### Value
 
@@ -115,7 +115,7 @@ Gets or sets the screen-pixel expansion of the fitted drawable rectangle.
 
 #### Remarks
 
-Every assignment commits and requests redraw. Larger margins allow material effects outside child bounds.
+Every assignment commits, republishes the authored group policy and requests redraw. Larger margins allow material effects outside child bounds.
 
 #### Value
 
@@ -127,13 +127,13 @@ Ten initially; finite and nonnegative.
 - `T:System.InvalidOperationException`: Mutation is off-owner or during scene capture.
 - `T:System.ObjectDisposedException`: This node is disposed.
 
-<a id="member-f54f1b228a9e"></a>
-### `UseMipmaps`
+<a id="member-3fc7673e5d71"></a>
+### `UseMIPMaps`
 
 Kind: `property`
 
 ```csharp
-public System.Boolean UseMipmaps { get; set; }
+public System.Boolean UseMIPMaps { get; set; }
 ```
 
 #### Summary
@@ -142,7 +142,7 @@ Gets or sets whether native backbuffer mipmaps are generated before compositing.
 
 #### Remarks
 
-Generation is useful for explicit LOD sampling in a custom group shader. The compatibility profile rejects a submitted mipmapped group before native drawing rather than ignoring this policy.
+Assignment republishes the authored group policy. Generation is useful for explicit LOD sampling in a custom group shader. The compatibility profile rejects a submitted mipmapped group before native drawing rather than ignoring this policy.
 
 #### Value
 

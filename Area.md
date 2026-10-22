@@ -23,7 +23,7 @@ public sealed class Electron2D.Area
 
 ### Remarks
 
-Attach direct Electron2D.CollisionShape children and add the area to a scene tree. Overlap snapshots update after each nonzero fixed physics step; changing a transform does not update a snapshot immediately.
+Attach direct Electron2D.CollisionShape children and add the area to a scene tree. Overlap snapshots update after each nonzero fixed physics step; changing a transform does not update a snapshot immediately. Failed pose publication retries current authoring before live queries or a nonzero step, including a return to the previous pose. Authored transform reads do not force numerical preparation; detachment discards incomplete attachment publication. The sensor remains bound through TreeExiting and releases during engine membership cleanup before NodeRemoved and TreeExited. Failed initial attachment retires its partial binding and preserves the original preparation error alongside any cleanup errors. Physics attachment and preparation require a finite hierarchy-global transform, unit scale and zero skew. Finite local transforms can overflow through composition; correct authored transforms before retrying a failed physics operation.
 
 **Inherits:** [CollisionObject](CollisionObject)
 
@@ -50,7 +50,6 @@ Attach direct Electron2D.CollisionShape children and add the area to a scene tre
 | [`public System.Boolean HasOverlappingAreas()`](#member-81e41ed16429) | method | Tests whether the last fixed step found any overlapping areas. |
 | [`public System.Boolean HasOverlappingBodies()`](#member-697472c120e0) | method | Tests whether the last fixed step found any overlapping bodies. |
 | [`protected override System.Void OnEnterTree()`](#member-3b012f65da28) | method |  |
-| [`protected override System.Void OnExitTree()`](#member-afba828db078) | method |  |
 | [`public System.Boolean OverlapsArea(Electron2D.Node area)`](#member-d12338ffcc39) | method | Tests whether the given scene node is in the current area-overlap snapshot. |
 | [`public System.Boolean OverlapsBody(Electron2D.Node body)`](#member-36855c67ce8d) | method | Tests whether the given scene node is in the current body-overlap snapshot. |
 | [`public System.Single AngularDamp { get; set; }`](#member-5a477d0b5e5c) | property | Gets or sets the finite angular damping rate per second. |
@@ -97,6 +96,10 @@ public event System.Action<Electron2D.Area> AreaEntered
 
 Occurs after a fixed step when another area begins overlapping this area.
 
+#### Remarks
+
+Handler order and duplicate entries are preserved in an emission snapshot. Subscription changes affect later emissions; prepared one-shot removal reuses handler capacity. Disposal clears publisher-owned handlers.
+
 <a id="member-7c8cc10d114a"></a>
 ### `AreaExited`
 
@@ -109,6 +112,10 @@ public event System.Action<Electron2D.Area> AreaExited
 #### Summary
 
 Occurs after a fixed step when another area stops overlapping this area.
+
+#### Remarks
+
+Handler order and duplicate entries are preserved in an emission snapshot. Subscription changes affect later emissions; prepared one-shot removal reuses handler capacity. Disposal clears publisher-owned handlers.
 
 <a id="member-709e16c9ebec"></a>
 ### `AreaShapeEntered`
@@ -125,7 +132,7 @@ Occurs when a logical Area shape pair starts overlapping.
 
 #### Remarks
 
-Arguments are collider RID, nullable scene Area, collider global shape index and local global shape index. Server-only colliders have a null scene object. Monitoring must be enabled.
+Arguments are collider RID, nullable scene Area, collider global shape index and local global shape index. Server-only colliders have a null scene object. Monitoring must be enabled. Handler order and duplicate entries are preserved in an emission snapshot. Subscription changes affect later emissions; prepared one-shot removal reuses handler capacity. Disposal clears publisher-owned handlers.
 
 <a id="member-3d00fc2b0b9e"></a>
 ### `AreaShapeExited`
@@ -142,7 +149,7 @@ Occurs when a retained logical Area shape pair stops overlapping.
 
 #### Remarks
 
-Arguments preserve the departed RID and both sampled global shape indices.
+Arguments preserve the departed RID and both sampled global shape indices. Handler order and duplicate entries are preserved in an emission snapshot. Subscription changes affect later emissions; prepared one-shot removal reuses handler capacity. Disposal clears publisher-owned handlers.
 
 <a id="member-d609038542c8"></a>
 ### `BodyEntered`
@@ -157,6 +164,10 @@ public event System.Action<Electron2D.Entity> BodyEntered
 
 Occurs after a fixed step when a physics body begins overlapping this area.
 
+#### Remarks
+
+Handler order and duplicate entries are preserved in an emission snapshot. Subscription changes affect later emissions; prepared one-shot removal reuses handler capacity. Disposal clears publisher-owned handlers.
+
 <a id="member-022aa23d2752"></a>
 ### `BodyExited`
 
@@ -169,6 +180,10 @@ public event System.Action<Electron2D.Entity> BodyExited
 #### Summary
 
 Occurs after a fixed step when a physics body stops overlapping this area.
+
+#### Remarks
+
+Handler order and duplicate entries are preserved in an emission snapshot. Subscription changes affect later emissions; prepared one-shot removal reuses handler capacity. Disposal clears publisher-owned handlers.
 
 <a id="member-085dc281915b"></a>
 ### `BodyShapeEntered`
@@ -185,7 +200,7 @@ Occurs when a logical body/Area shape pair starts overlapping.
 
 #### Remarks
 
-Arguments are body RID, nullable spatial body, body global shape index and local global shape index.
+Arguments are body RID, nullable spatial body, body global shape index and local global shape index. Handler order and duplicate entries are preserved in an emission snapshot. Subscription changes affect later emissions; prepared one-shot removal reuses handler capacity. Disposal clears publisher-owned handlers.
 
 <a id="member-c774989bcf80"></a>
 ### `BodyShapeExited`
@@ -202,7 +217,7 @@ Occurs when a retained logical body/Area shape pair stops overlapping.
 
 #### Remarks
 
-Server-only bodies have a null scene object; departure preserves sampled indices.
+Server-only bodies have a null scene object; departure preserves sampled indices. Handler order and duplicate entries are preserved in an emission snapshot. Subscription changes affect later emissions; prepared one-shot removal reuses handler capacity. Disposal clears publisher-owned handlers.
 
 <a id="member-7743665693b1"></a>
 ### `CreateSceneInstanceFactory()`
@@ -259,7 +274,7 @@ Returns the current body-overlap snapshot.
 
 #### Returns
 
-A caller-owned array of spatial bodies updated from the last nonzero fixed step.
+A caller-owned deduplicated array of live associated spatial entities, including generated tile-layer owners, from the last nonzero fixed step.
 
 #### Exceptions
 
@@ -328,15 +343,6 @@ Kind: `method`
 protected override System.Void OnEnterTree()
 ```
 
-<a id="member-afba828db078"></a>
-### `OnExitTree()`
-
-Kind: `method`
-
-```csharp
-protected override System.Void OnExitTree()
-```
-
 <a id="member-d12338ffcc39"></a>
 ### `OverlapsArea(Electron2D.Node)`
 
@@ -378,7 +384,7 @@ Tests whether the given scene node is in the current body-overlap snapshot.
 
 #### Returns
 
-False for null, foreign, detached or nonbody nodes.
+False for null, unassociated, disposed or detached nodes.
 
 #### Parameters
 
@@ -561,6 +567,10 @@ public Electron2D.Vector2 GravityPointCenter { get; set; }
 
 Gets or sets the local attraction point used when Electron2D.Area.GravityPoint is true.
 
+#### Remarks
+
+Only exact coincidence yields zero gravity. Point transformation, coordinate subtraction and distance reduction use widened intermediates to avoid overflow/underflow; unrepresentable resolved forces still reject before publication.
+
 #### Value
 
 (0, 1) by default. Shares its stored vector with Electron2D.Area.GravityDirection.
@@ -583,6 +593,10 @@ public System.Single GravityPointUnitDistance { get; set; }
 #### Summary
 
 Gets or sets the distance at which point gravity has the configured strength.
+
+#### Remarks
+
+Finite authored values are accepted. The selected world rejects an unrepresentable final field before publishing body fields or applying motion. A started GPU field failure is terminal; CPU fields can be corrected before the next interval. Priority replacement may discard an earlier field contribution.
 
 #### Value
 
@@ -676,13 +690,17 @@ public System.Boolean Monitorable { get; set; }
 
 Gets or sets whether other monitoring areas can detect this area.
 
+#### Remarks
+
+Changed values reject during this Area's scene or server overlap callback; equal assignments remain harmless.
+
 #### Value
 
 True by default. Disabling takes effect on their next physics step.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: An attached area is changed off its scene owner thread.
+- `T:System.InvalidOperationException`: An owner, capture or numerical-borrow guard rejects the write, or a changed value is assigned during this Area's overlap callback.
 - `T:System.ObjectDisposedException`: The area has been disposed.
 
 <a id="member-4aeb9a3964a1"></a>
@@ -698,13 +716,17 @@ public System.Boolean Monitoring { get; set; }
 
 Gets or sets whether this area detects overlapping bodies and areas.
 
+#### Remarks
+
+Changed values reject during this Area's scene or server overlap callback; equal assignments remain harmless.
+
 #### Value
 
 True by default. Disabling takes effect on the next physics step.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: An attached area is changed off its scene owner thread.
+- `T:System.InvalidOperationException`: An owner, capture or numerical-borrow guard rejects the write, or a changed value is assigned during this Area's overlap callback.
 - `T:System.ObjectDisposedException`: The area has been disposed.
 
 <a id="member-8a8b6d131c10"></a>

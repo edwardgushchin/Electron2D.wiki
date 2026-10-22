@@ -33,7 +33,13 @@ This is the non-generic discovery surface used in property lists. It contains im
 | --- | --- | --- |
 | [`protected PropertyDescriptor(System.String name, System.Type ownerType, System.Type valueType, System.Boolean isReadOnly, System.Boolean isStored = false)`](#member-4b81f51a8cbe) | constructor | Initializes immutable metadata for a tooling property. |
 | [`public abstract System.Boolean CanRevert(Electron2D.ElectronObject owner)`](#member-75ff2dfa4e36) | method | Determines whether a compatible live owner's value currently differs from its revert value. |
+| [`public static PropertyDescriptor<TOwner, TValue> Element<TOwner, TValue>(PropertyDescriptor<TOwner, TValue[]> parent, System.Int32 index)`](#member-7dadc7287f4b) | method | Projects one typed array element through its owning property. |
+| [`public static PropertyDescriptor<TOwner, TValue> Key<TOwner, TKey, TValue>(PropertyDescriptor<TOwner, Dictionary<TKey, TValue>> parent, TKey key)`](#member-e712b90d03a0) | method |  |
+| [`public static PropertyDescriptor<TOwner, TValue> Member<TOwner, TCompound, TValue>(PropertyDescriptor<TOwner, TCompound> parent, System.String name, Func<TCompound, TValue> getter, Func<TCompound, TValue, TCompound> setter = null)`](#member-0708a9010ac8) | method | Composes a typed struct member into its owning property. |
 | [`public abstract System.Void Revert(Electron2D.ElectronObject owner)`](#member-829b7ffd84b9) | method | Restores a compatible live owner's property to its current revert value. |
+| [`public static PropertyDescriptor<TOwner, TValue> Through<TOwner, TChild, TValue>(PropertyDescriptor<TOwner, TChild> parent, PropertyDescriptor<TChild, TValue> property)`](#member-5cc2a8ba42c8) | method | Composes an object reference and its typed property into a live root-owner projection. |
+| [`public Electron2D.PropertyHint Hint { get; set; }`](#member-57e5f04ca5cd) | property | Gets the immutable advisory presentation hint. |
+| [`public System.String HintString { get; set; }`](#member-d545e1f56bee) | property | Gets the immutable hint-specific text supplied to tooling. |
 | [`public System.Boolean IsReadOnly { get;  }`](#member-b67a70611f8e) | property | Gets whether the property has no setter. |
 | [`public System.Boolean IsStored { get;  }`](#member-61b8000c189d) | property | Gets whether packed scenes should store this property when its owner is a node. |
 | [`public System.String Name { get;  }`](#member-35467744da28) | property | Gets the property name. |
@@ -93,8 +99,81 @@ true when the property can currently be reverted; otherwise false.
 
 - `T:System.ArgumentNullException`: owner is null.
 - `T:System.ArgumentException`: owner is not assignable to Electron2D.PropertyDescriptor.OwnerType.
-- `T:System.ObjectDisposedException`: Disposal of owner has started.
+- `T:System.ObjectDisposedException`: The owner is disposing on another thread or has finished disposing.
 - `T:System.Exception`: A configured getter or revert-value delegate throws.
+
+<a id="member-7dadc7287f4b"></a>
+### `Element(PropertyDescriptor<TOwner, TValue[]>, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static PropertyDescriptor<TOwner, TValue> Element<TOwner, TValue>(PropertyDescriptor<TOwner, TValue[]> parent, System.Int32 index)
+```
+
+#### Summary
+
+Projects one typed array element through its owning property.
+
+#### Remarks
+
+Bounds are checked on every access. Validation failure before parent commitment leaves the original array unchanged. Array covariance retains ordinary runtime element-type checks.
+
+#### Returns
+
+A non-stored projection; writes copy the current array before invoking its parent setter.
+
+#### Parameters
+
+- `parent`: The array descriptor.
+- `index`: The fixed nonnegative element index.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: Parent is null.
+- `T:System.ArgumentOutOfRangeException`: Index is negative.
+
+<a id="member-e712b90d03a0"></a>
+### `Key(PropertyDescriptor<TOwner, Dictionary<TKey, TValue>>, TKey)`
+
+Kind: `method`
+
+```csharp
+public static PropertyDescriptor<TOwner, TValue> Key<TOwner, TKey, TValue>(PropertyDescriptor<TOwner, Dictionary<TKey, TValue>> parent, TKey key)
+```
+
+<a id="member-0708a9010ac8"></a>
+### `Member(PropertyDescriptor<TOwner, TCompound>, System.String, Func<TCompound, TValue>, Func<TCompound, TValue, TCompound>)`
+
+Kind: `method`
+
+```csharp
+public static PropertyDescriptor<TOwner, TValue> Member<TOwner, TCompound, TValue>(PropertyDescriptor<TOwner, TCompound> parent, System.String name, Func<TCompound, TValue> getter, Func<TCompound, TValue, TCompound> setter = null)
+```
+
+#### Summary
+
+Composes a typed struct member into its owning property.
+
+#### Remarks
+
+No reflection or label-based dispatch is performed. The updater must return the updated value without mutating reference-shaped state held inside it.
+
+#### Returns
+
+A non-stored projection; writes validate and commit the complete updated compound through the parent setter.
+
+#### Parameters
+
+- `parent`: The compound property descriptor.
+- `name`: The member's metadata label.
+- `getter`: The compiled member reader.
+- `setter`: The compiled value-copy updater, or null for a readonly member.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: Parent or getter is null.
+- `T:System.ArgumentException`: The label is blank.
 
 <a id="member-829b7ffd84b9"></a>
 ### `Revert(Electron2D.ElectronObject)`
@@ -120,6 +199,78 @@ Restores a compatible live owner's property to its current revert value.
 - `T:System.InvalidOperationException`: The descriptor has no writable revert value.
 - `T:System.ObjectDisposedException`: Disposal of owner has started.
 - `T:System.Exception`: A configured getter, revert-value, validator, or setter delegate throws.
+
+<a id="member-5cc2a8ba42c8"></a>
+### `Through(PropertyDescriptor<TOwner, TChild>, PropertyDescriptor<TChild, TValue>)`
+
+Kind: `method`
+
+```csharp
+public static PropertyDescriptor<TOwner, TValue> Through<TOwner, TChild, TValue>(PropertyDescriptor<TOwner, TChild> parent, PropertyDescriptor<TChild, TValue> property)
+```
+
+#### Summary
+
+Composes an object reference and its typed property into a live root-owner projection.
+
+#### Remarks
+
+Each access resolves the current object. Writes invoke the child setter followed by the parent setter, retaining validation and notification behavior; an outer failure does not roll back a committed inner write.
+
+#### Returns
+
+A non-stored projection with no invented revert default; it is readonly when either descriptor is readonly.
+
+#### Parameters
+
+- `parent`: The current object-reference descriptor.
+- `property`: The leaf descriptor.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: A descriptor is null.
+
+<a id="member-57e5f04ca5cd"></a>
+### `Hint`
+
+Kind: `property`
+
+```csharp
+public Electron2D.PropertyHint Hint { get; set; }
+```
+
+#### Summary
+
+Gets the immutable advisory presentation hint.
+
+#### Value
+
+None unless supplied by the provider; hints do not clamp or validate values.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: Initialization supplies an undefined value or the count sentinel.
+
+<a id="member-d545e1f56bee"></a>
+### `HintString`
+
+Kind: `property`
+
+```csharp
+public System.String HintString { get; set; }
+```
+
+#### Summary
+
+Gets the immutable hint-specific text supplied to tooling.
+
+#### Value
+
+Empty initially. Numeric shader ranges use invariant minimum, maximum and optional step; integer choices retain their ordered label/value text. The text is advisory.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: Initialization supplies null.
 
 <a id="member-b67a70611f8e"></a>
 ### `IsReadOnly`

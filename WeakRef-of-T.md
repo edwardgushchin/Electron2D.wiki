@@ -23,7 +23,7 @@ public sealed class Electron2D.WeakRef<T>
 
 ### Remarks
 
-The wrapper does not keep its target alive or own its disposal. A disposed target is unavailable even while a strong managed reference still exists.
+The wrapper does not keep its target alive or own its disposal. A target is unavailable during a disposal attempt and after terminal cleanup, even while strongly referenced. An existing reference resolves again after a pre-delete veto returns.
 
 **Inherits:** [ElectronObject](ElectronObject)
 
@@ -31,8 +31,8 @@ The wrapper does not keep its target alive or own its disposal. A disposed targe
 
 | Member | Kind | Summary |
 | --- | --- | --- |
-| [`public WeakRef(T target)`](#member-a2596e4b34ad) | constructor | Creates a weak reference to a live object, or an empty reference for null or a disposed object. |
-| [`public T GetRef()`](#member-51dad99b1f3c) | method | Gets the live target when it still exists and has not begun disposal. |
+| [`public WeakRef(T target)`](#member-a2596e4b34ad) | constructor | Creates a weak reference to a live object, or an empty reference for null or an object in an active or terminal disposal state. |
+| [`public T GetRef()`](#member-51dad99b1f3c) | method | Gets the live target when it still exists and is not currently disposing or terminally disposed. |
 
 ## Member Details
 
@@ -47,7 +47,7 @@ public WeakRef(T target)
 
 #### Summary
 
-Creates a weak reference to a live object, or an empty reference for null or a disposed object.
+Creates a weak reference to a live object, or an empty reference for null or an object in an active or terminal disposal state.
 
 #### Parameters
 
@@ -64,11 +64,11 @@ public T GetRef()
 
 #### Summary
 
-Gets the live target when it still exists and has not begun disposal.
+Gets the live target when it still exists and is not currently disposing or terminally disposed.
 
 #### Returns
 
-The target, or null after disposal, collection, or empty construction.
+The target, or null during disposal, after terminal cleanup or collection, or after empty construction.
 
 #### Exceptions
 

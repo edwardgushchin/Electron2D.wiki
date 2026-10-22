@@ -13,7 +13,7 @@
 
 ## Overview
 
-Provides seekable binary and text access to ordinary and directory-backed virtual files.
+Provides binary and text access to ordinary files, mounted or directory-backed virtual files and process pipes.
 
 ## Syntax
 
@@ -23,7 +23,7 @@ public sealed class Electron2D.FileAccess
 
 ### Remarks
 
-Instances own their stream until Electron2D.FileAccess.Close or disposal. Individual operations are serialized, but a multi-call seek/read/write sequence is not atomic. File operations may block and are unsuitable for real-time frame callbacks. Compressed and encrypted files are authenticated or decoded completely before their contents are exposed.
+Instances own their stream until Electron2D.FileAccess.Close or disposal. Seekable operations are serialized; process pipes serialize each read/write direction independently. A multi-call seek/read/write sequence is not atomic. File operations may block and are unsuitable for real-time frame callbacks. Compressed and encrypted files are authenticated or decoded completely before their contents are exposed. Process pipes from OS.ExecuteWithPipe are non-seekable. Nonblocking ReadBytes returns currently available bytes; temporary emptiness is not EOF. Exact reads may consume a partial value before raising IOException. Nonblocking writes may raise PipeWriteException with an exact consumed prefix. Closing a pipe does not terminate its child.
 
 **Inherits:** [ElectronObject](ElectronObject)
 
@@ -33,7 +33,7 @@ Instances own their stream until Electron2D.FileAccess.Close or disposal. Indivi
 
 | Member | Kind | Summary |
 | --- | --- | --- |
-| [`public System.Void Close()`](#member-8775f0c3ddd6) | method | Closes the file, committing buffered transformed data when necessary. |
+| [`public System.Void Close()`](#member-8775f0c3ddd6) | method | Closes the file, committing transformed data or completed save-and-swap output when necessary. |
 | [`public static Electron2D.FileAccess CreateTemp(Electron2D.FileAccessModeFlags mode = ReadWrite, System.String prefix = "", System.String extension = "", System.Boolean keep = false)`](#member-5b8808ade964) | method | Creates a uniquely named temporary file and opens it. |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-5cc5c4f0a903) | method |  |
 | [`public static System.Boolean FileExists(System.String path)`](#member-7ab7c74840f6) | method | Determines whether a physical or directory-backed virtual file exists. |
@@ -90,7 +90,7 @@ Instances own their stream until Electron2D.FileAccess.Close or disposal. Indivi
 | [`public System.Void WriteUInt16(System.UInt16 value)`](#member-807a3666bae1) | method | Writes one unsigned 16-bit integer. |
 | [`public System.Void WriteUInt32(System.UInt32 value)`](#member-c31b10216aaa) | method | Writes one unsigned 32-bit integer. |
 | [`public System.Void WriteUInt64(System.UInt64 value)`](#member-ffacb6fa57b7) | method | Writes one unsigned 64-bit integer. |
-| [`public System.String AbsolutePath { get;  }`](#member-390b34ce6241) | property | Gets the normalized absolute operating-system path. |
+| [`public System.String AbsolutePath { get;  }`](#member-390b34ce6241) | property | Gets the current physical file path or mounted resource identity. |
 | [`public System.Boolean BigEndian { get; set; }`](#member-f70cfb695357) | property | Gets or sets whether multi-byte numeric values use big-endian byte order. |
 | [`public System.Boolean EOFReached { get;  }`](#member-0ce65aa77726) | property | Gets whether a read has attempted to move beyond the end of the file. |
 | [`public System.Boolean Hidden { get; set; }`](#member-30aefe19896c) | property | Gets or sets whether the physical file has the hidden attribute. |
@@ -114,7 +114,7 @@ public System.Void Close()
 
 #### Summary
 
-Closes the file, committing buffered transformed data when necessary.
+Closes the file, committing transformed data or completed save-and-swap output when necessary.
 
 #### Remarks
 
@@ -210,7 +210,7 @@ Flushes pending data to the physical file.
 
 #### Remarks
 
-Transformed data is encoded and atomically replaces the destination; ordinary streams are flushed to disk.
+Transformed data atomically replaces the destination. Save-and-swap streams flush staging without publishing it; ordinary streams flush to disk.
 
 #### Exceptions
 
@@ -619,6 +619,10 @@ public static Electron2D.FileAccess Open(System.String path, Electron2D.FileAcce
 
 Opens a file with the requested access mode.
 
+#### Remarks
+
+OS.SetUseFileAccessSaveAndSwap selects staging for the exact Write mode at open. Path retains the supplied name and AbsolutePath identifies staging. Close/disposal publishes completed output; Flush alone does not. I/O write failure aborts staging. A failed final replacement retains completed staging for recovery.
+
 #### Returns
 
 A new owner of the opened file stream.
@@ -651,7 +655,7 @@ Opens a whole-file compressed container.
 
 #### Remarks
 
-Changes are atomically encoded to the destination by Electron2D.FileAccess.Flush or Electron2D.FileAccess.Close.
+Changes are atomically encoded by Electron2D.FileAccess.Flush or Electron2D.FileAccess.Close. FastLZ and Zstandard require the matching native bundle and use bounded, checksummed blocks. Compression is not authentication.
 
 #### Returns
 
@@ -668,7 +672,7 @@ A seekable view of the decoded bytes.
 - `T:System.ArgumentNullException`: path is null.
 - `T:System.ArgumentException`: The path is empty or the mode is invalid.
 - `T:System.ArgumentOutOfRangeException`: compressionMode is unknown.
-- `T:System.NotSupportedException`: The selected codec has no runtime provider.
+- `T:System.PlatformNotSupportedException`: The selected native codec is unavailable in the packaged bridge.
 - `T:System.IO.InvalidDataException`: An existing container is malformed or uses another codec.
 - `T:System.IO.IOException`: The physical file cannot be read or replaced.
 - `T:System.UnauthorizedAccessException`: The caller lacks filesystem access.
@@ -814,7 +818,7 @@ Reads up to a requested number of bytes.
 
 #### Remarks
 
-Electron2D.FileAccess.EOFReached becomes true when fewer than length bytes are available.
+For files, EOFReached becomes true after an incomplete read. For a process pipe, temporary emptiness returns the available prefix without claiming EOF. Blocking pipes wait until the requested count or EOF.
 
 #### Returns
 
@@ -1636,11 +1640,11 @@ public System.String AbsolutePath { get;  }
 
 #### Summary
 
-Gets the normalized absolute operating-system path.
+Gets the current physical file path or mounted resource identity.
 
 #### Value
 
-The resolved path used for physical file operations.
+The staging path for save-and-swap writes, resolved native path otherwise, or res:// identity for a mounted read-only file.
 
 <a id="member-f70cfb695357"></a>
 ### `BigEndian`

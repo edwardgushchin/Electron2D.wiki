@@ -50,9 +50,9 @@ Views can be nested without copying GPU pixels. Drawing uses the region; materia
 | [`public Electron2D.Texture Atlas { get; set; }`](#member-6ae8ea276522) | property | Gets or sets the borrowed source texture. |
 | [`public System.Boolean FilterClip { get; set; }`](#member-5d406ceac4f9) | property | Gets or sets whether sampling is constrained to region texel centers. |
 | [`public System.Boolean HasAlpha { get;  }`](#member-71fca5f18796) | property |  |
-| [`public System.Boolean HasMipmaps { get;  }`](#member-5be031268ce3) | property |  |
+| [`public System.Boolean HasMIPMaps { get;  }`](#member-86b9ce9e316f) | property |  |
+| [`public System.Int32 MIPMapCount { get;  }`](#member-81fa2b1e2215) | property |  |
 | [`public Electron2D.Rect2 Margin { get; set; }`](#member-dc951655ed20) | property | Gets or sets the offset and total extra size around the drawn region. |
-| [`public System.Int32 MipmapCount { get;  }`](#member-b2ac3bea6e47) | property |  |
 | [`public Electron2D.Image.Format PixelFormat { get;  }`](#member-9cad1316b855) | property |  |
 | [`public Electron2D.Rect2 Region { get; set; }`](#member-674d862b0afa) | property | Gets or sets the source rectangle in pixels. |
 
@@ -292,18 +292,31 @@ Kind: `property`
 public System.Boolean HasAlpha { get;  }
 ```
 
-<a id="member-5be031268ce3"></a>
-### `HasMipmaps`
+<a id="member-86b9ce9e316f"></a>
+### `HasMIPMaps`
 
 Kind: `property`
 
 ```csharp
-public System.Boolean HasMipmaps { get;  }
+public System.Boolean HasMIPMaps { get;  }
 ```
 
 #### Remarks
 
 Always false: this view owns no mipmap chain. Rendering can still sample the source's mipmaps.
+
+<a id="member-81fa2b1e2215"></a>
+### `MIPMapCount`
+
+Kind: `property`
+
+```csharp
+public System.Int32 MIPMapCount { get;  }
+```
+
+#### Remarks
+
+Always zero for the view, independently of the source's rendered mip levels.
 
 <a id="member-dc951655ed20"></a>
 ### `Margin`
@@ -330,19 +343,6 @@ An empty rectangle by default; Position offsets the drawing and Size adds to non
 
 - `T:System.ArgumentException`: The rectangle is not finite.
 - `T:System.ObjectDisposedException`: This view is disposed.
-
-<a id="member-b2ac3bea6e47"></a>
-### `MipmapCount`
-
-Kind: `property`
-
-```csharp
-public System.Int32 MipmapCount { get;  }
-```
-
-#### Remarks
-
-Always zero for the view, independently of the source's rendered mip levels.
 
 <a id="member-9cad1316b855"></a>
 ### `PixelFormat`

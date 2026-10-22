@@ -23,7 +23,7 @@ public sealed class Electron2D.GradientRampTexture
 
 ### Remarks
 
-Pixel work is coalesced until image access or renderer use. Source edits invalidate pixels without emitting this texture's Changed event. Texture setting notifications are synchronous after mutation. Input and output resources remain caller-owned; copies follow the Resource graph policy. Native floats require backend support. Coordinate multi-call edits, resource copying and disposal across threads.
+Pixel work is coalesced until image access or renderer use. Source edits invalidate pixels without emitting this texture's Changed event. Texture setting notifications are synchronous after mutation. Input and output resources remain caller-owned; copies follow the Resource graph policy. Native floats require backend support. Coordinate multi-call edits, resource copying and disposal across threads. Typed archives preserve authored settings and detached cached pixels independently of logical dimensions.
 
 **Inherits:** [Texture](Texture)
 

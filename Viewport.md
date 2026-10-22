@@ -23,7 +23,7 @@ public abstract class Electron2D.Viewport
 
 ### Remarks
 
-A root Electron2D.Window owns native presentation; Electron2D.SubViewport supplies independent canvas targets and optional logical stretch. Canvas transforms, sampling and pixel-snapping policies apply to each target. Window input is localized through the inverse final transform.
+A root Electron2D.Window owns native presentation; Electron2D.SubViewport supplies independent canvas targets and optional logical stretch. Physics interpolation defaults to On independently of ancestor policy. Canvas transforms, sampling and pixel-snapping policies apply to each target. Window input is localized through the inverse final transform.
 
 **Inherits:** [Node](Node)
 
@@ -37,16 +37,20 @@ A root Electron2D.Window owns native presentation; Electron2D.SubViewport suppli
 | [`public event System.Action SizeChanged`](#member-603163e8ed10) | event | Occurs after the client size changes, before subsequent frame callbacks. |
 | [`public System.Void CancelGUIDrag()`](#member-c262a30d0a1b) | method | Cancels this connected viewport section's active drag, destroying its preview. |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-4308ea230379) | method |  |
+| [`public Electron2D.World FindWorld()`](#member-e18cef3004f8) | method | Returns the valid world supplying this viewport's canvas and physics space. |
 | [`public Electron2D.Control GUIGetHoveredControl()`](#member-ff418be6d4c0) | method | Returns this viewport's currently hovered control. |
 | [`public Electron2D.AudioListener GetAudioListener2D()`](#member-e897f11b1884) | method | Returns the active explicit two-dimensional listener, if any. |
 | [`public Electron2D.Camera GetCamera()`](#member-6a50262d3eaa) | method | Returns the active camera for this viewport's default canvas. |
 | [`public System.Boolean GetCanvasCullMaskBit(System.Int32 layer)`](#member-eed37875e2e2) | method | Returns whether a zero-based canvas cull-mask bit is enabled. |
+| [`public Electron2D.Window[] GetEmbeddedSubwindows()`](#member-fc35000890cb) | method | Returns the visible embedded child windows in back-to-front order. |
 | [`public Electron2D.Transform GetFinalTransform()`](#member-0d971d727518) | method | Returns the transform from viewport coordinates to the containing client area. |
 | [`public Electron2D.DragPayload GetGUIDragData()`](#member-7ca7d8af5168) | method | Gets the active borrowed drag payload, or null. |
 | [`public System.String GetGUIDragDescription()`](#member-a6ae52b18d6f) | method | Gets a description of the active drag for a host accessibility layer. |
 | [`public Electron2D.Control GetGUIFocusOwner()`](#member-1c4eb777b697) | method | Returns the control with keyboard focus in this viewport, or null. |
 | [`public Electron2D.Vector2 GetMousePosition()`](#member-9fc9944903fc) | method | Returns the current pointer position in viewport coordinates. |
+| [`public System.Single GetOversampling()`](#member-4e79b89d23a1) | method | Returns the effective font and scalable SVG raster factor for this viewport. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-117612d9c27b) | method |  |
+| [`public System.Int64 GetRenderInfo(Electron2D.ViewportRenderInfoType type, Electron2D.ViewportRenderInfo info)`](#member-d9a465f5bd14) | method | Reads one count from this viewport's last successfully completed canvas frame. |
 | [`public Electron2D.Transform GetScreenTransform()`](#member-0b561d0d86c3) | method | Returns the transform from viewport coordinates to its containing window. |
 | [`public Electron2D.ViewportTexture GetTexture()`](#member-c2c7c0066a04) | method | Returns this viewport's live scene-local texture view. |
 | [`public Electron2D.RID GetViewportRID()`](#member-f48ca651b666) | method | Returns this viewport's stable borrowed logical rendering identity. |
@@ -58,10 +62,12 @@ A root Electron2D.Window owns native presentation; Electron2D.SubViewport suppli
 | [`public System.Void NotifyMouseExited()`](#member-b5fad30a8f78) | method | Notifies this viewport that its pointer left, clearing embedded hover and tooltips. |
 | [`protected override System.Void OnNotification(System.Int32 what)`](#member-fe518ad1d106) | method |  |
 | [`public System.Void PushInput(Electron2D.InputEvent inputEvent, System.Boolean inLocalCoordinates = false)`](#member-e4c6daafb189) | method | Delivers a borrowed input event directly to this viewport's scene. |
+| [`public System.Void PushTextInput(System.String text)`](#member-b78ff823dc59) | method | Replaces the complete text of this viewport's focused text editor. |
 | [`public System.Void ReleaseGUIFocus()`](#member-af077f7fc3a0) | method | Releases keyboard focus from this viewport's control, if any. |
 | [`public System.Void SetCanvasCullMaskBit(System.Int32 layer, System.Boolean enable)`](#member-ca3808cbd78f) | method | Changes one canvas cull-mask bit without changing the other bits. |
 | [`public System.Void SetGUIDragDescription(System.String description)`](#member-4050a87617f2) | method | Sets an active drag's host-facing description. |
 | [`public System.Void SetInputAsHandled()`](#member-811ecdeeb859) | method | Marks the scene input event currently being dispatched as handled. |
+| [`public System.Void UpdateMouseCursorState()`](#member-04d95c554e40) | method | Refreshes pointer hover and cursor selection through the containing Window. |
 | [`protected override System.Void ValidateDisposal()`](#member-a10f3b2ea84c) | method |  |
 | [`public System.Void WarpMouse(Electron2D.Vector2 position)`](#member-41b412ddec02) | method | Requests a pointer move to a position in viewport coordinates. |
 | [`public Electron2D.Viewport.AnisotropicFiltering AnisotropicFilteringLevel { get; set; }`](#member-74df7b059aef) | property | Gets or sets the anisotropy limit used by anisotropic canvas filters. |
@@ -72,11 +78,24 @@ A root Electron2D.Window owns native presentation; Electron2D.SubViewport suppli
 | [`public Electron2D.Transform CanvasTransform { get; set; }`](#member-d2c3179709f1) | property | Gets or sets the transform from the default canvas to viewport coordinates. |
 | [`public System.Boolean GUIDisableInput { get; set; }`](#member-c337292ff1b5) | property | Gets or sets whether this viewport ignores input dispatch. |
 | [`public System.Int32 GUIDragThreshold { get; set; }`](#member-5f0212742915) | property | Gets or sets the pointer travel required before an automatic GUI drag is attempted. |
+| [`public System.Boolean GUIEmbedSubwindows { get; set; }`](#member-8ece6be5b9ed) | property | Gets or sets whether child windows are composed into this viewport. |
+| [`public System.Boolean GUISnapControlsToPixels { get; set; }`](#member-eb155493ce60) | property | Gets or sets whether attached controls round their local rendering translation to whole canvas units. |
 | [`public Electron2D.Transform GlobalCanvasTransform { get; set; }`](#member-27a81bc906a3) | property | Gets or sets the outer transform from viewport coordinates to the window's client coordinates. |
 | [`public System.Boolean HandleInputLocally { get; set; }`](#member-60fb342693f1) | property | Gets or sets whether handled input belongs to this viewport instead of its containing window or topmost viewport. |
+| [`public Electron2D.Viewport.MSAA MSAA2D { get; set; }`](#member-6b90fd35c131) | property | Gets or sets multisample antialiasing for this viewport's canvas geometry. |
+| [`public System.Boolean Oversampling { get; set; }`](#member-88bce48c9907) | property | Gets or sets whether font and scalable SVG rasterization follow viewport stretch. |
+| [`public System.Single OversamplingOverride { get; set; }`](#member-1887c1e13380) | property | Gets or sets a finite raster-scale override; nonpositive values select automatic scaling. |
+| [`public System.Boolean PhysicsObjectPicking { get; set; }`](#member-a3bea86e8b89) | property | Gets or sets whether unhandled pointer events are queued for physics object picking. |
+| [`public System.Boolean PhysicsObjectPickingFirstOnly { get; set; }`](#member-583a477e0fc9) | property | Gets or sets whether only the first eligible hit in each canvas receives a picking event. |
+| [`public System.Boolean PhysicsObjectPickingSort { get; set; }`](#member-aa5abcc18249) | property | Gets or sets whether selected hits are ordered by descending effective Z and reverse scene order. |
+| [`public Electron2D.CanvasSDFOversize SDFOversize { get; set; }`](#member-74b08adaf5a9) | property | Gets or sets the area sampled by shaders using the canvas distance field. |
+| [`public Electron2D.CanvasSDFScale SDFScale { get; set; }`](#member-0bb3ca385174) | property | Gets or sets canvas distance-field resolution independently of canvas drawing. |
 | [`public System.Boolean SnapTransformsToPixel { get; set; }`](#member-53abff467f08) | property | Gets or sets whether canvas transform translations round to whole pixels during rendering. |
 | [`public System.Boolean SnapVerticesToPixel { get; set; }`](#member-4573250bc33b) | property | Gets or sets whether final canvas primitive vertices round to framebuffer pixels. |
 | [`public System.Boolean TransparentBG { get; set; }`](#member-7c84db03f95f) | property | Gets or sets whether this viewport clears to transparent black instead of opaque clear color. |
+| [`public System.Boolean UseDebanding { get; set; }`](#member-1e9fe7d71735) | property | Gets or sets dithering before HDR canvas output is quantized for the screen. |
+| [`public System.Boolean UseHDR2D { get; set; }`](#member-630a99d9bc77) | property | Gets or sets linear high-dynamic-range canvas rendering. |
+| [`public Electron2D.World World { get; set; }`](#member-03d7c115c88e) | property | Gets or selects the borrowed world supplying this viewport's canvas and physics space. |
 
 ## Member Details
 
@@ -135,6 +154,28 @@ Kind: `method`
 ```csharp
 protected override System.Void Dispose(System.Boolean disposing)
 ```
+
+<a id="member-e18cef3004f8"></a>
+### `FindWorld()`
+
+Kind: `method`
+
+```csharp
+public Electron2D.World FindWorld()
+```
+
+#### Summary
+
+Returns the valid world supplying this viewport's canvas and physics space.
+
+#### Returns
+
+The live local world; ordinary viewports always have an independent default or explicit shared world.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: An attached viewport is accessed off-owner or shares a world with another scene tree.
+- `T:System.ObjectDisposedException`: The viewport is disposed.
 
 <a id="member-ff418be6d4c0"></a>
 ### `GUIGetHoveredControl()`
@@ -233,6 +274,23 @@ True when the selected bit in CanvasCullMask is set.
 - `T:System.InvalidOperationException`: An attached viewport is queried off-owner.
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 
+<a id="member-fc35000890cb"></a>
+### `GetEmbeddedSubwindows()`
+
+Kind: `method`
+
+```csharp
+public Electron2D.Window[] GetEmbeddedSubwindows()
+```
+
+#### Summary
+
+Returns the visible embedded child windows in back-to-front order.
+
+#### Returns
+
+A new array of borrowed window identities.
+
 <a id="member-0d971d727518"></a>
 ### `GetFinalTransform()`
 
@@ -252,7 +310,7 @@ Does not include CanvasTransform, native desktop placement or framebuffer pixel 
 
 #### Returns
 
-StretchTransform followed by GlobalCanvasTransform; native root content stretch is identity.
+Window presentation followed by content stretch and GlobalCanvasTransform.
 
 #### Exceptions
 
@@ -330,16 +388,33 @@ Returns the current pointer position in viewport coordinates.
 
 #### Remarks
 
-Requires a containing native Window. Does not alter input polling or use the last event supplied to PushInput. Fractional client coordinates are retained. CanvasTransform is not removed by this query.
+Sections connected to the scene root poll its native pointer, or the global input position for a headless/emulated host, then remove GetScreenTransform; a singular screen transform returns zero. Other sections use their own retained hover position. Mouse hover is published before node input callbacks. Attached containers/windows obtain it from their section's hover route; direct PushInput on an attached viewport does not replace it. This query does not alter global Input state. Fractional coordinates are retained. CanvasTransform is not removed by this query.
 
 #### Returns
 
-The native client pointer transformed by the inverse final transform; zero when it is singular.
+The section's current pointer in viewport units. A disconnected section retains its last local mouse point, initially zero.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: No containing native window is active, or the caller is not its owner.
+- `T:System.InvalidOperationException`: The viewport is detached or the caller is not its owner.
 - `T:System.ObjectDisposedException`: The viewport is disposed.
+
+<a id="member-4e79b89d23a1"></a>
+### `GetOversampling()`
+
+Kind: `method`
+
+```csharp
+public System.Single GetOversampling()
+```
+
+#### Summary
+
+Returns the effective font and scalable SVG raster factor for this viewport.
+
+#### Returns
+
+One when disabled, the positive override, or the maximum active stretch axis.
 
 <a id="member-117612d9c27b"></a>
 ### `GetPropertyDescriptors()`
@@ -349,6 +424,38 @@ Kind: `method`
 ```csharp
 protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()
 ```
+
+<a id="member-d9a465f5bd14"></a>
+### `GetRenderInfo(Electron2D.ViewportRenderInfoType, Electron2D.ViewportRenderInfo)`
+
+Kind: `method`
+
+```csharp
+public System.Int64 GetRenderInfo(Electron2D.ViewportRenderInfoType type, Electron2D.ViewportRenderInfo info)
+```
+
+#### Summary
+
+Reads one count from this viewport's last successfully completed canvas frame.
+
+#### Remarks
+
+Skipped or failed rendering retains prior values. Empty completed frames publish zeros. Counts describe submitted geometry, not fragments surviving clipping, depth or a shader. GPU-authored indirect visibility/LOD and particle activity use their requested capacity/base-geometry budget without device readback. Internal backend lighting/copy/resolve/presentation work and replay on secondary native surfaces are excluded. Detached viewports retain their last completed values. Separate reads are not an atomic snapshot. Attached reads require the scene owner.
+
+#### Returns
+
+Zero before the first completed frame; otherwise the retained completed count.
+
+#### Parameters
+
+- `type`: Canvas rendering domain.
+- `info`: Object, primitive or native draw-call count.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: A selector is not supported.
+- `T:System.ObjectDisposedException`: This viewport is disposed.
+- `T:System.InvalidOperationException`: An attached viewport is queried from a foreign thread.
 
 <a id="member-0b561d0d86c3"></a>
 ### `GetScreenTransform()`
@@ -573,7 +680,7 @@ Delivers a borrowed input event directly to this viewport's scene.
 
 #### Remarks
 
-Does not update global Input state or emulate pointer devices. For window coordinates, positional events are copied and disposed after synchronous dispatch; mouse GlobalPosition becomes its localized Position. Local input and non-positional events remain borrowed. Nested dispatch is rejected. CanvasTransform is removed separately by CanvasItem.MakeInputLocal when translating to an item's local coordinates.
+Does not update global Input state or emulate pointer devices. For window coordinates, positional events are copied and disposed after synchronous dispatch; mouse GlobalPosition becomes its localized Position. Local input and non-positional events remain borrowed. Direct injection bypasses WindowInput on the receiving window; popup actions still run on the final localized receiver, and forwarded embedded children receive their window event. Mouse hover and isolated pointer state are published before Node input callbacks. Attached container/window viewports obtain pointer state from their section's hover route; direct input does not replace it. Nested dispatch is rejected. CanvasTransform is removed separately by CanvasItem.MakeInputLocal when translating to an item's local coordinates.
 
 #### Parameters
 
@@ -587,6 +694,34 @@ Does not update global Input state or emulate pointer devices. For window coordi
 - `T:System.InvalidOperationException`: The viewport is detached, accessed off-thread, cannot accept input or needs a singular inverse transform.
 - `T:System.ObjectDisposedException`: The event, viewport, or tree is disposed.
 - `T:System.AggregateException`: Scene callbacks fail after dispatch.
+
+<a id="member-b78ff823dc59"></a>
+### `PushTextInput(System.String)`
+
+Kind: `method`
+
+```csharp
+public System.Void PushTextInput(System.String text)
+```
+
+#### Summary
+
+Replaces the complete text of this viewport's focused text editor.
+
+#### Remarks
+
+Focused embedded windows receive the replacement first. LineEdit, TextEdit and CodeEdit use their Text setter, including length, normalization, caret and history rules. This operation does not insert a native text commit, raise Control.TextInput, update Input state or emit TextChanged. TextEdit still emits TextSet. It works while paused or GUI input is disabled. A detached viewport, an absent focus owner or a focused control without an editor text contract is unchanged. SubViewportContainer does not forward this call: call the child viewport directly.
+
+#### Parameters
+
+- `text`: The replacement text, including an empty string to clear the editor.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The replacement is null.
+- `T:System.InvalidOperationException`: The attached scene is accessed off-owner or captured, or editor mutation is unavailable.
+- `T:System.ObjectDisposedException`: The viewport is disposed.
+- `T:System.AggregateException`: Multiline replacement observers fail after the text commits.
 
 <a id="member-af077f7fc3a0"></a>
 ### `ReleaseGUIFocus()`
@@ -621,7 +756,7 @@ Changes one canvas cull-mask bit without changing the other bits.
 
 #### Remarks
 
-The next submission uses the new mask without invalidating retained commands.
+The next submission uses the new mask without invalidating retained commands. Assignments republish any renderer-only cull-mask override.
 
 #### Parameters
 
@@ -673,6 +808,29 @@ Stops later scene input callbacks without changing the global polling state.
 - `T:System.InvalidOperationException`: The viewport is detached, no input is being dispatched, or the caller is not the owner.
 - `T:System.ObjectDisposedException`: The viewport or scene tree is disposed.
 
+<a id="member-04d95c554e40"></a>
+### `UpdateMouseCursorState()`
+
+Kind: `method`
+
+```csharp
+public System.Void UpdateMouseCursorState()
+```
+
+#### Summary
+
+Refreshes pointer hover and cursor selection through the containing Window.
+
+#### Remarks
+
+Uses the current native pointer and a temporary internal mouse-motion event. GUI routing, embedded windows, nested viewport hit testing and physics hover run normally; user Node input callbacks do not receive this internal event. A viewport without a containing Window is unchanged. Requests during frame/input/lifecycle delivery coalesce at the next safe point; a refresh callback cannot reenter refresh. This does not update global Input polling state.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The containing window is not active, the caller is off-owner, scene capture is active or the required global canvas inverse is singular.
+- `T:System.ObjectDisposedException`: The viewport is disposed.
+- `T:System.AggregateException`: GUI callbacks fail after dispatch.
+
 <a id="member-a10f3b2ea84c"></a>
 ### `ValidateDisposal()`
 
@@ -697,7 +855,7 @@ Requests a pointer move to a position in viewport coordinates.
 
 #### Remarks
 
-The final transform is applied; CanvasTransform is not. The native request truncates fractional client coordinates to integer units. Platform input policy may prevent movement even when the request is supported.
+The final transform is applied; CanvasTransform is not. The native request truncates fractional client coordinates to integer units. Embedded viewports resolve their containing Window and include container/stretch transforms. Embedded Windows forward the already transformed client position to the native root. Platform input policy may prevent movement even when the request is supported.
 
 #### Parameters
 
@@ -800,7 +958,7 @@ Gets or sets filtering used when no canvas ancestor selects an explicit filter.
 
 #### Remarks
 
-Changes affect the next frame and request redraw through direct inheriting canvas children. Mipmap modes require GPU rendering; the software compatibility driver rejects linear filtering. Detached settings become effective on tree entry.
+Changes affect the next frame and request redraw through direct inheriting canvas children. Mipmap modes require GPU rendering; the software compatibility driver rejects linear filtering. Detached settings become effective on tree entry. Valid assignments, including equal values, republish the matching renderer-only override.
 
 #### Value
 
@@ -827,7 +985,7 @@ Gets or sets addressing used when no canvas ancestor selects explicit repeat beh
 
 #### Remarks
 
-Changes affect the next frame and request redraw through direct inheriting canvas children. Mirror requires GPU rendering; unsupported fallback wrapping fails explicitly.
+Changes affect the next frame and request redraw through direct inheriting canvas children. Mirror requires GPU rendering; unsupported fallback wrapping fails explicitly. Valid assignments, including equal values, republish any renderer-only repeat override.
 
 #### Value
 
@@ -909,6 +1067,57 @@ A travel length must exceed the signed threshold. A negative value attempts on t
 
 Ten logical pixels initially, sampled from the active project setting at construction.
 
+<a id="member-8ece6be5b9ed"></a>
+### `GUIEmbedSubwindows`
+
+Kind: `property`
+
+```csharp
+public System.Boolean GUIEmbedSubwindows { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether child windows are composed into this viewport.
+
+#### Remarks
+
+Desktop children without embedding use the active native scene host. ForceNative overrides embedding. Changing the policy with affected children attached is rejected.
+
+#### Value
+
+False initially. Configure before attaching visible windows.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: An attached child window requires the current policy or mutation is off-owner.
+
+<a id="member-eb155493ce60"></a>
+### `GUISnapControlsToPixels`
+
+Kind: `property`
+
+```csharp
+public System.Boolean GUISnapControlsToPixels { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether attached controls round their local rendering translation to whole canvas units.
+
+#### Remarks
+
+Applies when the control's primary rotation is near a multiple of 45 degrees, before a visual-only offset transform. Half units round toward positive infinity. Logical transforms, layout, size, input and focus geometry remain fractional. Subsequent visual submissions sample this policy without rerecording commands. Entity transforms and the independent canvas transform/vertex snapping policies retain their own behavior.
+
+#### Value
+
+True initially; stored independently by each Window or SubViewport.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: An attached viewport is read outside the owner/processing scope or mutated off-owner or during capture.
+- `T:System.ObjectDisposedException`: The viewport is disposed.
+
 <a id="member-27a81bc906a3"></a>
 ### `GlobalCanvasTransform`
 
@@ -924,7 +1133,7 @@ Gets or sets the outer transform from viewport coordinates to the window's clien
 
 #### Remarks
 
-Applies after CanvasTransform and is removed from incoming window coordinates before input callbacks. Rendering changes need no redraw; logical node state remains unchanged. Runtime state is not stored by PackedScene.
+Applies after CanvasTransform and is removed from incoming window coordinates before input callbacks. Rendering changes need no redraw; logical node state remains unchanged. Assignments republish any renderer-only global transform. Runtime state is not stored by PackedScene.
 
 #### Value
 
@@ -957,6 +1166,180 @@ True initially. SubViewportContainer sets false on direct children.
 
 - `T:System.InvalidOperationException`: Mutation is off-owner or capture-owned.
 - `T:System.ObjectDisposedException`: This viewport is disposed.
+
+<a id="member-6b90fd35c131"></a>
+### `MSAA2D`
+
+Kind: `property`
+
+```csharp
+public Electron2D.Viewport.MSAA MSAA2D { get; set; }
+```
+
+#### Summary
+
+Gets or sets multisample antialiasing for this viewport's canvas geometry.
+
+#### Remarks
+
+Changes recreate native targets on the next submitted frame, preserving texture RID identity. Valid assignments republish a renderer-only override. GPU rendering and native support for the requested sample count are required; compatibility rendering rejects enabled MSAA. MSAA smooths geometry coverage without filtering texture texels.
+
+#### Value
+
+Disabled initially. The root window samples ProjectSettings.MSAA2D when Engine.Run starts unless explicitly assigned.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The selection is undefined or Max.
+- `T:System.InvalidOperationException`: Mutation is off-owner or during scene capture.
+- `T:System.ObjectDisposedException`: The viewport is disposed.
+
+<a id="member-88bce48c9907"></a>
+### `Oversampling`
+
+Kind: `property`
+
+```csharp
+public System.Boolean Oversampling { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether font and scalable SVG rasterization follow viewport stretch.
+
+#### Value
+
+True initially. False selects a raster factor of one.
+
+<a id="member-1887c1e13380"></a>
+### `OversamplingOverride`
+
+Kind: `property`
+
+```csharp
+public System.Single OversamplingOverride { get; set; }
+```
+
+#### Summary
+
+Gets or sets a finite raster-scale override; nonpositive values select automatic scaling.
+
+#### Value
+
+Zero initially. Effective only when Oversampling is enabled.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The value is not finite.
+
+<a id="member-a3bea86e8b89"></a>
+### `PhysicsObjectPicking`
+
+Kind: `property`
+
+```csharp
+public System.Boolean PhysicsObjectPicking { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether unhandled pointer events are queued for physics object picking.
+
+#### Remarks
+
+Delivery runs at the beginning of a physics frame, after its start notification and before node callbacks. Disabling clears pending events and hover. At most 64 eligible logical shape hits per canvas are selected before optional sorting. Canvases with zero or nonfinite determinants, or nonfinite inverse-mapped query positions, contribute no hits. Other canvases continue normally; mouse hover exits on that pass and resumes under a stationary pointer when mapping becomes valid.
+
+#### Value
+
+False initially. Scene activation samples the project default for an unauthored root viewport.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Mutation is off-owner or capture-owned.
+- `T:System.AggregateException`: Hover-exit callbacks fail after disabling commits.
+- `T:System.ObjectDisposedException`: The viewport is disposed.
+
+<a id="member-583a477e0fc9"></a>
+### `PhysicsObjectPickingFirstOnly`
+
+Kind: `property`
+
+```csharp
+public System.Boolean PhysicsObjectPickingFirstOnly { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether only the first eligible hit in each canvas receives a picking event.
+
+#### Value
+
+False initially. Combine with PhysicsObjectPickingSort for Z/tree priority.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Mutation is off-owner or capture-owned.
+- `T:System.ObjectDisposedException`: The viewport is disposed.
+
+<a id="member-aa5abcc18249"></a>
+### `PhysicsObjectPickingSort`
+
+Kind: `property`
+
+```csharp
+public System.Boolean PhysicsObjectPickingSort { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether selected hits are ordered by descending effective Z and reverse scene order.
+
+#### Remarks
+
+Sorting occurs after the 64-hit cap and cannot promote an omitted object.
+
+#### Value
+
+False initially; unsorted delivery order is unspecified.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Mutation is off-owner or capture-owned.
+- `T:System.ObjectDisposedException`: The viewport is disposed.
+
+<a id="member-74b08adaf5a9"></a>
+### `SDFOversize`
+
+Kind: `property`
+
+```csharp
+public Electron2D.CanvasSDFOversize SDFOversize { get; set; }
+```
+
+#### Summary
+
+Gets or sets the area sampled by shaders using the canvas distance field.
+
+#### Value
+
+Percent120 initially; native distance-field axes are bounded to 16384 pixels.
+
+<a id="member-0bb3ca385174"></a>
+### `SDFScale`
+
+Kind: `property`
+
+```csharp
+public Electron2D.CanvasSDFScale SDFScale { get; set; }
+```
+
+#### Summary
+
+Gets or sets canvas distance-field resolution independently of canvas drawing.
+
+#### Value
+
+Percent50 initially; distances remain expressed in framebuffer pixels at every resolution.
 
 <a id="member-53abff467f08"></a>
 ### `SnapTransformsToPixel`
@@ -1035,3 +1418,83 @@ False initially.
 
 - `T:System.ObjectDisposedException`: The viewport is disposed.
 - `T:System.InvalidOperationException`: Mutation occurs off-owner or during native submission.
+
+<a id="member-1e9fe7d71735"></a>
+### `UseDebanding`
+
+Kind: `property`
+
+```csharp
+public System.Boolean UseDebanding { get; set; }
+```
+
+#### Summary
+
+Gets or sets dithering before HDR canvas output is quantized for the screen.
+
+#### Remarks
+
+The GPU backend applies a stable, zero-centered RGB pattern of one byte quantization step after the root HDR canvas is encoded for SDR presentation. Alpha, linear viewport textures and movie capture remain unchanged. In the 2D domain this affects only the root viewport with UseHDR2D enabled; ordinary byte canvases and offscreen viewports retain their pixels. Compatibility rejects enabled debanding before drawing. Every valid assignment republishes the authored renderer selection.
+
+#### Value
+
+False initially. An unassigned root uses ProjectSettings.UseDebanding at startup.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Mutation violates owner or native-submission rules.
+- `T:System.ObjectDisposedException`: The viewport is disposed.
+
+<a id="member-630a99d9bc77"></a>
+### `UseHDR2D`
+
+Kind: `property`
+
+```csharp
+public System.Boolean UseHDR2D { get; set; }
+```
+
+#### Summary
+
+Gets or sets linear high-dynamic-range canvas rendering.
+
+#### Remarks
+
+Enabled targets store RGBA half-float values without normalized-color clamping. Native sampling, composition and readback retain linear values; screen presentation applies the output transfer function. Changes replace native targets at the next submission, preserving the logical texture RID and expiring borrowed device storage. Valid assignments republish renderer overrides. Compatibility rejects enabled HDR.
+
+#### Value
+
+False initially. An unassigned root window uses ProjectSettings.HDR2D at startup.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Mutation violates owner or native-submission rules.
+- `T:System.ObjectDisposedException`: The viewport is disposed.
+- `T:System.AggregateException`: A texture observer fails after publication; every view is still notified.
+
+<a id="member-03d7c115c88e"></a>
+### `World`
+
+Kind: `property`
+
+```csharp
+public Electron2D.World World { get; set; }
+```
+
+#### Summary
+
+Gets or selects the borrowed world supplying this viewport's canvas and physics space.
+
+#### Remarks
+
+Assign another viewport's world to share scene content and simulation. The current scene tree steps each selected runtime world once. Assignment preserves node RIDs and shape owners while moving bodies, areas and joints. Project setting changes affect later default worlds only. Explicit supplied worlds retain their own selection. This live association is not serialized. Disposing a wrapper while bound permits a replacement wrapper for the same identities.
+
+#### Value
+
+An independent world capturing the project physics selection and startup fallback. Null assignment captures fresh defaults.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Access/mutation is off-owner, during capture/physics/native submission, or the world belongs to another scene tree.
+- `T:System.ArgumentException`: The project physics implementation name is unknown when creating a default world.
+- `T:System.ObjectDisposedException`: The viewport or supplied world is disposed.

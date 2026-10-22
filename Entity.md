@@ -23,7 +23,7 @@ public class Electron2D.Entity
 
 ### Remarks
 
-Use this node as an empty spatial parent or derive a drawable game object from it. Transform setters commit immediately, including equal assignments. Enabled local notifications are synchronous while attached; global notifications coalesce until scene delivery or ForceUpdateTransform.
+Use this node as an empty spatial parent or derive a drawable game object from it. Transform setters commit immediately, including equal assignments. Logical transform reads and pure coordinate/angle queries permit the scene owner or an active processing-group thread; setters and mutating helpers permit the owner or this node's current processing group. Callers coordinate concurrent reads and writes. Enabled local notifications are synchronous while attached; global notifications coalesce until scene delivery or ForceUpdateTransform. Worker pose edits publish to the retained renderer and selected physics implementation after the joined scene stage, before owner queries or stepping. A physics body rejects transform assignments from a borrowed numerical implementation call before changing its pose.
 
 **Inherits:** [CanvasItem](CanvasItem)
 
@@ -97,7 +97,7 @@ Component-multiplies the local scale by a ratio.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: A ratio component is NaN or infinite.
-- `T:System.InvalidOperationException`: An attached node is mutated off the owner thread.
+- `T:System.InvalidOperationException`: An attached node is mutated outside the owner/current processing group.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the scale changes.
 
@@ -133,7 +133,7 @@ The angle of the inverse-transformed point multiplied by local scale, in radians
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: The global transform is singular, or an attached node is queried off the owner thread.
+- `T:System.InvalidOperationException`: The global transform is singular, or an attached query is outside the owner/processing groups.
 - `T:System.ArgumentOutOfRangeException`: A point component is NaN or infinite.
 - `T:System.ObjectDisposedException`: This node or an ancestor is disposing on another thread, or has finished disposing.
 
@@ -175,7 +175,7 @@ Identity for this node; otherwise the ordered product of local spatial transform
 
 - `T:System.ArgumentNullException`: parent is null.
 - `T:System.ArgumentException`: parent is not connected by an uninterrupted spatial-parent chain.
-- `T:System.InvalidOperationException`: An attached node is queried off the scene owner thread.
+- `T:System.InvalidOperationException`: An attached query is outside the owner/processing groups.
 - `T:System.ObjectDisposedException`: This node, parent, or a queried ancestor is disposing on another thread or has finished disposing.
 
 <a id="member-8ac6179f93f9"></a>
@@ -207,7 +207,7 @@ Moves this node by a hierarchy-global offset.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: An offset component is NaN or infinite.
-- `T:System.InvalidOperationException`: The global transform is singular, or mutation occurs off the owner thread.
+- `T:System.InvalidOperationException`: The global transform is singular, or mutation occurs outside the owner/current processing group.
 - `T:System.ObjectDisposedException`: This node or an ancestor is disposing on another thread, or has finished disposing.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the position changes.
 
@@ -235,7 +235,7 @@ A target equal to Electron2D.Entity.GlobalPosition adds a zero angle and leaves 
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: A point component is NaN or infinite.
-- `T:System.InvalidOperationException`: The global transform is singular, or mutation occurs off the owner thread.
+- `T:System.InvalidOperationException`: The global transform is singular, or mutation occurs outside the owner/current processing group.
 - `T:System.ObjectDisposedException`: This node or an ancestor is disposing on another thread, or has finished disposing.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the rotation changes.
 
@@ -264,7 +264,7 @@ An exactly zero or underflowed normalized axis causes no displacement, but still
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: delta is NaN or infinite.
-- `T:System.InvalidOperationException`: An attached node is mutated off the owner thread.
+- `T:System.InvalidOperationException`: An attached node is mutated outside the owner/current processing group.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the position changes.
 
@@ -293,7 +293,7 @@ An exactly zero or underflowed normalized axis causes no displacement, but still
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: delta is NaN or infinite.
-- `T:System.InvalidOperationException`: An attached node is mutated off the owner thread.
+- `T:System.InvalidOperationException`: An attached node is mutated outside the owner/current processing group.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the position changes.
 
@@ -326,7 +326,7 @@ Adds an angle to the local rotation.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: radians is NaN or infinite.
-- `T:System.InvalidOperationException`: An attached node is mutated off the owner thread.
+- `T:System.InvalidOperationException`: An attached node is mutated outside the owner/current processing group.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the rotation changes.
 
@@ -354,7 +354,7 @@ The point transformed by Electron2D.Entity.GlobalTransform.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: A point component is NaN or infinite.
-- `T:System.InvalidOperationException`: An attached node is queried off the owner thread.
+- `T:System.InvalidOperationException`: An attached query is outside the owner/processing groups.
 - `T:System.ObjectDisposedException`: This node or an ancestor is disposing on another thread, or has finished disposing.
 
 <a id="member-b1684a50de12"></a>
@@ -381,7 +381,7 @@ The point transformed by the inverse global transform.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: A point component is NaN or infinite.
-- `T:System.InvalidOperationException`: The global transform is singular, or an attached node is queried off the owner thread.
+- `T:System.InvalidOperationException`: The global transform is singular, or an attached query is outside the owner/processing groups.
 - `T:System.ObjectDisposedException`: This node or an ancestor is disposing on another thread, or has finished disposing.
 
 <a id="member-cc3fc9c67f3d"></a>
@@ -408,7 +408,7 @@ Scale and skew do not affect the offset.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: An offset component is NaN or infinite.
-- `T:System.InvalidOperationException`: An attached node is mutated off the owner thread.
+- `T:System.InvalidOperationException`: An attached node is mutated outside the owner/current processing group.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the position changes.
 
@@ -436,7 +436,7 @@ The translation component of Electron2D.Entity.GlobalTransform.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: An assigned component is NaN or infinite.
-- `T:System.InvalidOperationException`: The parent transform is singular, or an attached node is read or mutated off the owner thread.
+- `T:System.InvalidOperationException`: The parent transform is singular, or an attached read is outside the owner/processing groups or mutation is outside the owner/current processing group.
 - `T:System.ObjectDisposedException`: This node or an ancestor is disposing on another thread, or has finished disposing.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the position changes.
 
@@ -464,7 +464,7 @@ The canonical rotation decomposed from Electron2D.Entity.GlobalTransform.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The assigned angle is NaN or infinite.
-- `T:System.InvalidOperationException`: The parent transform is singular, or an attached node is read or mutated off the owner thread.
+- `T:System.InvalidOperationException`: The parent transform is singular, or an attached read is outside the owner/processing groups or mutation is outside the owner/current processing group.
 - `T:System.ObjectDisposedException`: This node or an ancestor is disposing on another thread, or has finished disposing.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the rotation changes.
 
@@ -488,7 +488,7 @@ Electron2D.Entity.GlobalRotation converted between radians and degrees.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The assigned angle is NaN or infinite.
-- `T:System.InvalidOperationException`: The parent transform is singular, or an attached node is read or mutated off the owner thread.
+- `T:System.InvalidOperationException`: The parent transform is singular, or an attached read is outside the owner/processing groups or mutation is outside the owner/current processing group.
 - `T:System.ObjectDisposedException`: This node or an ancestor is disposing on another thread, or has finished disposing.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the rotation changes.
 
@@ -516,7 +516,7 @@ The canonical scale decomposed from Electron2D.Entity.GlobalTransform.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: An assigned component is NaN or infinite.
-- `T:System.InvalidOperationException`: The parent transform is singular, or an attached node is read or mutated off the owner thread.
+- `T:System.InvalidOperationException`: The parent transform is singular, or an attached read is outside the owner/processing groups or mutation is outside the owner/current processing group.
 - `T:System.ObjectDisposedException`: This node or an ancestor is disposing on another thread, or has finished disposing.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the scale changes.
 
@@ -544,7 +544,7 @@ The canonical skew decomposed from Electron2D.Entity.GlobalTransform.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The assigned angle is NaN or infinite.
-- `T:System.InvalidOperationException`: The parent transform is singular, or an attached node is read or mutated off the owner thread.
+- `T:System.InvalidOperationException`: The parent transform is singular, or an attached read is outside the owner/processing groups or mutation is outside the owner/current processing group.
 - `T:System.ObjectDisposedException`: This node or an ancestor is disposing on another thread, or has finished disposing.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the skew changes.
 
@@ -568,7 +568,7 @@ The local transform composed with non-top-level ancestors.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: An assigned transform component is NaN or infinite.
-- `T:System.InvalidOperationException`: The parent transform is singular, or an attached node is read or mutated off the owner thread.
+- `T:System.InvalidOperationException`: The parent transform is singular, or an attached read is outside the owner/processing groups or mutation is outside the owner/current processing group.
 - `T:System.ObjectDisposedException`: This node or an ancestor is disposing on another thread, or has finished disposing.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the transform changes.
 
@@ -592,7 +592,7 @@ The translation component of Electron2D.Entity.Transform.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: An assigned component is NaN or infinite.
-- `T:System.InvalidOperationException`: An attached node is read or mutated off the owner thread.
+- `T:System.InvalidOperationException`: An attached read is outside the owner/processing groups, or mutation is outside the owner/current processing group.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the position changes.
 
@@ -616,7 +616,7 @@ The canonical rotation decomposed from Electron2D.Entity.Transform.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The assigned angle is NaN or infinite.
-- `T:System.InvalidOperationException`: An attached node is read or mutated off the owner thread.
+- `T:System.InvalidOperationException`: An attached read is outside the owner/processing groups, or mutation is outside the owner/current processing group.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the rotation changes.
 
@@ -640,7 +640,7 @@ Electron2D.Entity.Rotation converted between radians and degrees.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The assigned angle is NaN or infinite.
-- `T:System.InvalidOperationException`: An attached node is read or mutated off the owner thread.
+- `T:System.InvalidOperationException`: An attached read is outside the owner/processing groups, or mutation is outside the owner/current processing group.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the rotation changes.
 
@@ -668,7 +668,7 @@ The canonical scale decomposed from Electron2D.Entity.Transform.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: An assigned component is NaN or infinite.
-- `T:System.InvalidOperationException`: An attached node is read or mutated off the owner thread.
+- `T:System.InvalidOperationException`: An attached read is outside the owner/processing groups, or mutation is outside the owner/current processing group.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the scale changes.
 
@@ -692,7 +692,7 @@ The canonical angle between the transformed basis axes relative to an unskewed b
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The assigned angle is NaN or infinite.
-- `T:System.InvalidOperationException`: An attached node is read or mutated off the owner thread.
+- `T:System.InvalidOperationException`: An attached read is outside the owner/processing groups, or mutation is outside the owner/current processing group.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the skew changes.
 
@@ -716,6 +716,6 @@ A finite Electron2D.Transform; the default is Electron2D.Transform.Identity.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: An assigned transform component is NaN or infinite.
-- `T:System.InvalidOperationException`: An attached node is read or mutated from a thread other than the tree owner.
+- `T:System.InvalidOperationException`: An attached read is outside the owner/processing groups, or mutation is outside the owner/current processing group.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 - `T:System.Exception`: An enabled local-transform notification or event handler throws after the transform changes.

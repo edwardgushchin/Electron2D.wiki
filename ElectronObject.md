@@ -23,7 +23,7 @@ public abstract class Electron2D.ElectronObject
 
 ### Remarks
 
-The contract uses typed properties and events and deliberately omits dynamic calls, untyped metadata, generic signal registration, and script storage. Instances have deterministic System.IDisposable lifetime.
+The contract uses typed properties and events and deliberately omits dynamic calls, untyped metadata, generic signal registration, and script storage. Instances have deterministic System.IDisposable lifetime. Compiled subclasses provide custom typed iteration through the ordinary C# enumeration pattern or System.Collections.Generic.IEnumerable`1; each cursor owns its traversal state and normal lifetime guards.
 
 [Detailed engine reference](https://github.com/edwardgushchin/Electron2D/blob/main/docs/classes/ElectronObject.md)
 
@@ -33,21 +33,28 @@ The contract uses typed properties and events and deliberately omits dynamic cal
 | --- | --- | --- |
 | [`public const System.Int32 NotificationPostInitialize = 0`](#member-550e84cacb0b) | constant | Identifies the post-initialization notification. |
 | [`public const System.Int32 NotificationPreDelete = 1`](#member-f687eb3ea058) | constant | Identifies the notification delivered immediately before owned resources are released. |
-| [`protected ElectronObject()`](#member-bcca7f624701) | constructor |  |
+| [`protected ElectronObject()`](#member-bcca7f624701) | constructor | Initializes a new engine object with its independent process-local identity. |
 | [`public event System.Action<Electron2D.ElectronObject> Disposed`](#member-40cd71a67fb8) | event | Occurs once after the object's owned resources have been released successfully. |
 | [`public event System.Action<Electron2D.ElectronObject> PropertyListChanged`](#member-d3d45dfde413) | event | Occurs when Electron2D.ElectronObject.NotifyPropertyListChanged reports that the tooling property list changed. |
 | [`public event System.Action<Electron2D.ElectronObject> ScriptChanged`](#member-0915a9327ce9) | event | Occurs when a derived scripting component reports that this object's script attachment changed. |
+| [`protected TDelegate BeginEventEmission<TDelegate>(TDelegate handlers)`](#member-f13465a46aa9) | method | Selects the typed handler snapshot for one ordinary event emission. |
 | [`protected virtual System.Boolean CanRevertProperty(Electron2D.PropertyDescriptor property)`](#member-c5addf8fc9ea) | method | Determines whether a property has a distinct revert value. |
+| [`public System.Void CancelDisposal()`](#member-a9595bf9aeb4) | method | Vetoes this object's current automatic pre-delete disposal attempt. |
 | [`public virtual System.Void Dispose()`](#member-71aad85b688c) | method | Deterministically releases resources owned by this object. |
 | [`protected virtual System.Void Dispose(System.Boolean disposing)`](#member-f80790d46c2d) | method | Releases resources owned by a derived class. |
+| [`public TValue GetIndexed<TOwner, TValue>(PropertyDescriptor<TOwner, TValue> propertyPath)`](#member-681aa11c729b) | method | Reads a property or composed component through its compiled typed descriptor. |
 | [`protected virtual System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-159ab8c29377) | method | Returns the typed properties exposed to tooling before validation. |
 | [`public System.Collections.Generic.IReadOnlyList<Electron2D.PropertyDescriptor> GetPropertyList()`](#member-44fa15e35393) | method | Builds the current validated list of typed properties exposed to tooling. |
+| [`public System.Boolean IsBlockingSignals()`](#member-c4d1f952c46a) | method | Returns whether this object suppresses new ordinary event emissions. |
+| [`public System.Boolean IsClass(System.String className)`](#member-1b7f23899433) | method | Checks this object's runtime class and engine-object base classes by name. |
 | [`public System.Void Notify(System.Int32 what)`](#member-acb115e5ccd7) | method | Synchronously delivers a numeric engine notification to this object. |
-| [`protected System.Void NotifyPropertyListChanged()`](#member-a410160bcefe) | method | Synchronously raises Electron2D.ElectronObject.PropertyListChanged. |
+| [`public System.Void NotifyPropertyListChanged()`](#member-a410160bcefe) | method | Synchronously raises Electron2D.ElectronObject.PropertyListChanged. |
 | [`protected System.Void NotifyScriptChanged()`](#member-cd86c05a5d8d) | method | Synchronously raises Electron2D.ElectronObject.ScriptChanged. |
 | [`protected virtual System.Void OnNotification(System.Int32 what)`](#member-791e7cc7028f) | method | Handles an engine notification delivered to this object. |
 | [`public System.Boolean PropertyCanRevert(Electron2D.PropertyDescriptor property)`](#member-76e6a022fc0b) | method | Reports whether a tooling property currently differs from its revert value. |
 | [`public System.Void RevertProperty(Electron2D.PropertyDescriptor property)`](#member-e1c9216f3659) | method | Restores a tooling property to its current typed revert value. |
+| [`public System.Void SetBlockSignals(System.Boolean enable)`](#member-44559d138cee) | method | Controls whether this object may begin ordinary event emissions. |
+| [`public System.Void SetIndexed<TOwner, TValue>(PropertyDescriptor<TOwner, TValue> propertyPath, TValue value)`](#member-7689e093396a) | method | Writes a property or composed component through its compiled typed setters and validators. |
 | [`protected System.Void ThrowIfDisposed()`](#member-6c227bf45367) | method | Rejects access after disposal starts, except on the thread currently running disposal callbacks. |
 | [`public override System.String ToString()`](#member-ca900f2c2b7e) | method | Returns a diagnostic string containing the runtime class name and instance identifier. |
 | [`public System.String Tr(System.String message, System.String context = null)`](#member-f0bd711b8189) | method | Translates a singular message using this object's translation domain. |
@@ -58,7 +65,8 @@ The contract uses typed properties and events and deliberately omits dynamic cal
 | [`public System.Boolean CanTranslateMessages { get; set; }`](#member-cabe826c1315) | property | Gets or sets whether this object resolves messages through Electron2D.TranslationServer. |
 | [`public System.String ClassName { get;  }`](#member-3388f74c78cd) | property | Gets the unqualified runtime class name. |
 | [`public System.UInt64 InstanceID { get;  }`](#member-bbc06ac1af2c) | property | Gets this object's process-local instance identifier. |
-| [`public System.Boolean IsDisposed { get;  }`](#member-05cee0cbb8d7) | property | Gets whether deterministic disposal has started. |
+| [`public System.Boolean IsDisposed { get;  }`](#member-05cee0cbb8d7) | property | Gets whether a disposal attempt is active or terminal cleanup has completed. |
+| [`public System.Boolean IsQueuedForDeletion { get;  }`](#member-11bfebf5e2a8) | property | Gets whether a scene-tree deletion request is pending or executing for this object. |
 | [`public System.String TranslationDomain { get; set; }`](#member-c5cb7d26669b) | property | Gets or sets the translation domain used by this object. |
 
 ## Member Details
@@ -101,6 +109,14 @@ Kind: `constructor`
 ```csharp
 protected ElectronObject()
 ```
+
+#### Summary
+
+Initializes a new engine object with its independent process-local identity.
+
+#### Remarks
+
+Allocates a shared weak identity for lifetime diagnostics without retaining this object or invoking derived code. Committed disposal or collection removes it from diagnostic counts.
 
 <a id="member-40cd71a67fb8"></a>
 ### `Disposed`
@@ -151,7 +167,32 @@ Occurs when a derived scripting component reports that this object's script atta
 
 #### Remarks
 
-Electron2D does not yet provide a script attachment. The event reserves the typed notification contract for a future scripting component and is currently raised only through Electron2D.ElectronObject.NotifyScriptChanged.
+Electron2D does not yet provide a script attachment. The event reserves the typed notification contract for a future live script-assignment workflow and is currently raised only through Electron2D.ElectronObject.NotifyScriptChanged.
+
+<a id="member-f13465a46aa9"></a>
+### `BeginEventEmission(TDelegate)`
+
+Kind: `method`
+
+```csharp
+protected TDelegate BeginEventEmission<TDelegate>(TDelegate handlers)
+```
+
+#### Summary
+
+Selects the typed handler snapshot for one ordinary event emission.
+
+#### Remarks
+
+Derived publishers immediately invoke the returned delegate with their typed arguments. Selection happens once: changing the policy inside a handler affects later emissions, while the selected multicast snapshot retains its order and exception behavior. The operation allocates nothing and preserves custom delegate signatures, including borrowed spans. The publishing member retains responsibility for lifetime and thread validation. Direct CLR delegate calls remain ordinary language operations.
+
+#### Returns
+
+The same delegate when emissions are enabled; otherwise null.
+
+#### Parameters
+
+- `handlers`: The publisher's captured event delegate, or null when no listeners exist.
 
 <a id="member-c5addf8fc9ea"></a>
 ### `CanRevertProperty(Electron2D.PropertyDescriptor)`
@@ -174,6 +215,23 @@ true when the property can currently be reverted; otherwise false.
 
 - `property`: A descriptor already validated for this object.
 
+<a id="member-a9595bf9aeb4"></a>
+### `CancelDisposal()`
+
+Kind: `method`
+
+```csharp
+public System.Void CancelDisposal()
+```
+
+#### Summary
+
+Vetoes this object's current automatic pre-delete disposal attempt.
+
+#### Remarks
+
+Call from OnNotification during NotificationPreDelete on the exact disposing thread. The attempt remains IsDisposed until notification returns, then becomes live again without derived cleanup or subscriber clearing. Repeated calls are harmless. Calls outside that window, including manual notification, foreign threads and committed cleanup, have no effect and cannot arm a future veto. Notification failures still propagate after a veto; user callback side effects are not rolled back. Node.CancelFree separately cancels queued node work.
+
 <a id="member-71aad85b688c"></a>
 ### `Dispose()`
 
@@ -189,12 +247,12 @@ Deterministically releases resources owned by this object.
 
 #### Remarks
 
-Disposal is idempotent. The winning caller synchronously sends Electron2D.ElectronObject.NotificationPreDelete, invokes Electron2D.ElectronObject.Dispose(System.Boolean), publishes the final state, clears base event subscribers, and suppresses finalization. Callers that lose the atomic transition return without repeating cleanup, although caller-specific Electron2D.ElectronObject.ValidateDisposal may already have run and may throw before that transition. The disposing thread may access guarded state during pre-delete and cleanup callbacks; every other thread is rejected after disposal starts.
+Committed cleanup is idempotent. The winning caller synchronously sends Electron2D.ElectronObject.NotificationPreDelete, invokes Electron2D.ElectronObject.Dispose(System.Boolean), publishes the final state, clears base event subscribers, and suppresses finalization. Callers that lose the atomic transition return without repeating cleanup, although caller-specific Electron2D.ElectronObject.ValidateDisposal may already have run and may throw before that transition. The disposing thread may access guarded state during pre-delete and cleanup callbacks; every other thread is rejected after disposal starts. CancelDisposal during automatic pre-delete skips cleanup and restores live state after notification returns. A later call may retry a vetoed attempt; notification errors still propagate without forcing cleanup.
 
 #### Exceptions
 
 - `T:System.AggregateException`: Both notification delivery and derived cleanup fail.
-- `T:System.Exception`: Disposal validation, a pre-delete callback, derived cleanup, or a Electron2D.ElectronObject.Disposed handler fails. Validation failure leaves this caller from starting disposal; a Electron2D.ElectronObject.Disposed handler failure occurs after the final disposed state has been published.
+- `T:System.Exception`: Disposal validation, a pre-delete callback, derived cleanup, or a Electron2D.ElectronObject.Disposed handler fails. Validation failure leaves this caller from starting disposal. A veto restores live state before a notification error propagates; a Electron2D.ElectronObject.Disposed handler failure occurs after the final disposed state has been published.
 
 <a id="member-f80790d46c2d"></a>
 ### `Dispose(System.Boolean)`
@@ -216,6 +274,35 @@ Overrides release managed resources when disposing is true and then call the bas
 #### Parameters
 
 - `disposing`: true when called from Electron2D.ElectronObject.Dispose.
+
+<a id="member-681aa11c729b"></a>
+### `GetIndexed(PropertyDescriptor<TOwner, TValue>)`
+
+Kind: `method`
+
+```csharp
+public TValue GetIndexed<TOwner, TValue>(PropertyDescriptor<TOwner, TValue> propertyPath)
+```
+
+#### Summary
+
+Reads a property or composed component through its compiled typed descriptor.
+
+#### Returns
+
+The current value; references remain borrowed.
+
+#### Parameters
+
+- `propertyPath`: A direct or composed descriptor; its name is metadata, not a runtime lookup key.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The descriptor is null.
+- `T:System.ArgumentException`: This object does not match the declared owner.
+- `T:System.ObjectDisposedException`: This object or a traversed object is disposed.
+- `T:System.InvalidOperationException`: An attached query runs off-owner or a link is null.
+- `T:System.Exception`: A getter, component or collection operation fails.
 
 <a id="member-159ab8c29377"></a>
 ### `GetPropertyDescriptors()`
@@ -263,6 +350,60 @@ A read-only snapshot whose property names are unique using ordinal comparison.
 - `T:System.InvalidOperationException`: Two validated descriptors have the same name.
 - `T:System.Exception`: A derived property-discovery or validation hook throws.
 
+<a id="member-c4d1f952c46a"></a>
+### `IsBlockingSignals()`
+
+Kind: `method`
+
+```csharp
+public System.Boolean IsBlockingSignals()
+```
+
+#### Summary
+
+Returns whether this object suppresses new ordinary event emissions.
+
+#### Remarks
+
+This reads only the object's atomic delivery policy, without observing scene or backend state.
+
+#### Returns
+
+True when blocked; false by default.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The object is disposing on another thread or has finished disposing.
+
+<a id="member-1b7f23899433"></a>
+### `IsClass(System.String)`
+
+Kind: `method`
+
+```csharp
+public System.Boolean IsClass(System.String className)
+```
+
+#### Summary
+
+Checks this object's runtime class and engine-object base classes by name.
+
+#### Remarks
+
+Names follow Electron2D.ElectronObject.ClassName and include compiled subclasses. Registered script aliases, interfaces, assembly-qualified names and the CLR root class are not class names in this query. Like other identity observations, this operation remains available during and after disposal and does not inspect solver state.
+
+#### Returns
+
+true for this class or an Electron2D.ElectronObject ancestor; otherwise false.
+
+#### Parameters
+
+- `className`: An unqualified, case-sensitive C# class name.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: className is null.
+
 <a id="member-acb115e5ccd7"></a>
 ### `Notify(System.Int32)`
 
@@ -295,12 +436,16 @@ Delivery uses normal C# virtual dispatch. An override of Electron2D.ElectronObje
 Kind: `method`
 
 ```csharp
-protected System.Void NotifyPropertyListChanged()
+public System.Void NotifyPropertyListChanged()
 ```
 
 #### Summary
 
 Synchronously raises Electron2D.ElectronObject.PropertyListChanged.
+
+#### Remarks
+
+Publishes a tooling metadata notification on the caller's thread. Signal blocking suppresses delivery. This does not change properties, emit resource changes or grant additional access to event handlers.
 
 #### Exceptions
 
@@ -322,7 +467,7 @@ Synchronously raises Electron2D.ElectronObject.ScriptChanged.
 
 #### Remarks
 
-A future scripting component should call this when its script reference changes.
+A future live script-assignment workflow should call this when its script reference changes.
 
 #### Exceptions
 
@@ -400,8 +545,64 @@ Restores a tooling property to its current typed revert value.
 - `T:System.ArgumentNullException`: property is null.
 - `T:System.ArgumentException`: property is not compatible with this object.
 - `T:System.InvalidOperationException`: The descriptor has no writable revert value.
-- `T:System.ObjectDisposedException`: The object is disposing on another thread or has finished disposing.
+- `T:System.ObjectDisposedException`: Disposal of the object has started.
 - `T:System.Exception`: A descriptor delegate throws.
+
+<a id="member-44559d138cee"></a>
+### `SetBlockSignals(System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetBlockSignals(System.Boolean enable)
+```
+
+#### Summary
+
+Controls whether this object may begin ordinary event emissions.
+
+#### Remarks
+
+Blocking does not remove subscriptions, consume one-shot connections, cancel accepted deferred callbacks, pause processing, or suppress notifications and deterministic disposal. The initial value is false. The existing derived mutation validator applies before every assignment, including an unchanged value.
+
+#### Parameters
+
+- `enable`: True to suppress new emissions; false to allow them.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The object is disposing on another thread or has finished disposing.
+- `T:System.InvalidOperationException`: A derived mutation policy rejects the change.
+
+<a id="member-7689e093396a"></a>
+### `SetIndexed(PropertyDescriptor<TOwner, TValue>, TValue)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetIndexed<TOwner, TValue>(PropertyDescriptor<TOwner, TValue> propertyPath, TValue value)
+```
+
+#### Summary
+
+Writes a property or composed component through its compiled typed setters and validators.
+
+#### Remarks
+
+Composition may commit an inner object before an outer setter fails. Existing setter notifications and failure behavior remain observable.
+
+#### Parameters
+
+- `propertyPath`: A direct or composed descriptor.
+- `value`: The typed replacement value.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The descriptor is null.
+- `T:System.ArgumentException`: The owner or value is invalid.
+- `T:System.ObjectDisposedException`: This object or a traversed object is disposed.
+- `T:System.InvalidOperationException`: The path is readonly/null, or mutation violates owner/capture/lifetime rules.
+- `T:System.Exception`: A getter, setter, validator, component or collection operation fails.
 
 <a id="member-6c227bf45367"></a>
 ### `ThrowIfDisposed()`
@@ -620,11 +821,32 @@ public System.Boolean IsDisposed { get;  }
 
 #### Summary
 
-Gets whether deterministic disposal has started.
+Gets whether a disposal attempt is active or terminal cleanup has completed.
 
 #### Value
 
-true from the moment a caller wins the disposal transition; otherwise false.
+True during an active disposal attempt and after terminal cleanup; false again after a pre-delete veto returns.
+
+<a id="member-11bfebf5e2a8"></a>
+### `IsQueuedForDeletion`
+
+Kind: `property`
+
+```csharp
+public System.Boolean IsQueuedForDeletion { get;  }
+```
+
+#### Summary
+
+Gets whether a scene-tree deletion request is pending or executing for this object.
+
+#### Remarks
+
+Independent explicit requests survive node cancellation. A queued parent's children are not implicitly marked. This atomic observation remains available during and after disposal, does not access a physics backend, and is false after terminal cleanup. It does not authorize cancellation of an executing deletion.
+
+#### Value
+
+True for an accepted SceneTree.QueueDelete request or the current Node.QueueFree request until disposal finishes.
 
 <a id="member-c5cb7d26669b"></a>
 ### `TranslationDomain`

@@ -238,6 +238,10 @@ Kind: `method`
 public override System.Void SetMultiplayerAuthority(System.Int32 id, System.Boolean recursive = true)
 ```
 
+#### Remarks
+
+Nonpositive IDs reject before unregistering active synchronization.
+
 <a id="member-e26e3f7f18c2"></a>
 ### `SetVisibilityFor(System.Int32, System.Boolean)`
 
@@ -320,6 +324,10 @@ public Electron2D.SceneReplicationConfig ReplicationConfig { get; set; }
 
 Gets or sets the borrowed ordered property configuration.
 
+#### Remarks
+
+Attached replacements prepare their complete typed bindings before commit. Rejected lifetime, target and budget checks preserve the existing configuration, buffers and peer receipts. Detached resources prepare when attached.
+
 #### Value
 
 Null initially, providing no property updates.
@@ -353,6 +361,10 @@ public System.String RootPath { get; set; }
 #### Summary
 
 Gets or sets the relative target root path.
+
+#### Remarks
+
+A live replacement validates property targets and preparation limits before retiring the current binding. Invalid bindings leave the path and active registration unchanged. Empty or missing roots disable automatic visibility work.
 
 #### Value
 

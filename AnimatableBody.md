@@ -23,7 +23,7 @@ public sealed class Electron2D.AnimatableBody
 
 ### Remarks
 
-With Electron2D.AnimatableBody.SyncToPhysics enabled, a new transform is presented after the next nonzero fixed step. The body borrows child collision shapes and its inherited surface material.
+With Electron2D.AnimatableBody.SyncToPhysics enabled, a new transform is presented after the next nonzero fixed step. A direct PhysicsServer mode profile owns motion until scene role control returns. The body borrows child collision shapes and its inherited surface material.
 
 **Inherits:** [StaticBody](StaticBody)
 
@@ -92,6 +92,10 @@ Kind: `method`
 protected override System.Void OnExitTree()
 ```
 
+#### Remarks
+
+Releases pending motion targets on ordinary departure and during disposal.
+
 <a id="member-2a5c51e42c62"></a>
 ### `OnNotification(System.Int32)`
 
@@ -116,7 +120,7 @@ Gets or sets whether transform changes are presented after the next fixed physic
 
 #### Remarks
 
-Both modes send the target through the kinematic solver, deriving contact velocity from the change over one fixed step. Attached access requires the scene owner thread.
+Both modes send the target through the kinematic solver, deriving contact velocity from the change over one fixed step. Attached access permits the scene owner or this body's current processing group. Worker edits change presentation metadata immediately; the joined owner consumes the target before its next numerical step. Writes retain capture and physical-borrow validation, including equal values.
 
 #### Value
 
@@ -124,5 +128,5 @@ True by default. False shows a caller's transform change immediately.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: Attached access is off the scene owner thread.
+- `T:System.InvalidOperationException`: Access is outside the owner/current group, or a write occurs during scene capture or an incompatible physical borrow.
 - `T:System.ObjectDisposedException`: The body has been disposed.

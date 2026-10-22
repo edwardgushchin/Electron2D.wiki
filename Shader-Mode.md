@@ -28,6 +28,8 @@ public enum Electron2D.Shader.Mode
 | Member | Kind | Summary |
 | --- | --- | --- |
 | [`public const Electron2D.Shader.Mode CanvasItem = 1`](#member-c7af0643f7cd) | enumValue | A shader applied to canvas geometry. |
+| [`public const Electron2D.Shader.Mode Particles = 2`](#member-07db99351163) | enumValue | A compute program operating on two-dimensional particle state. |
+| [`public const Electron2D.Shader.Mode TextureBlit = 5`](#member-6bf3b2dbb94c) | enumValue | A fragment program drawing into writable textures. |
 
 ## Member Details
 
@@ -43,3 +45,29 @@ public const Electron2D.Shader.Mode CanvasItem = 1
 #### Summary
 
 A shader applied to canvas geometry.
+
+<a id="member-07db99351163"></a>
+### `Particles`
+
+Kind: `enumValue`
+
+```csharp
+public const Electron2D.Shader.Mode Particles = 2
+```
+
+#### Summary
+
+A compute program operating on two-dimensional particle state.
+
+<a id="member-6bf3b2dbb94c"></a>
+### `TextureBlit`
+
+Kind: `enumValue`
+
+```csharp
+public const Electron2D.Shader.Mode TextureBlit = 5
+```
+
+#### Summary
+
+A fragment program drawing into writable textures.

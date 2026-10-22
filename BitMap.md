@@ -23,7 +23,7 @@ public class Electron2D.BitMap
 
 ### Remarks
 
-Coordinates are zero based. Mutations are serialized per instance and raise Electron2D.Resource.Changed after commitment.
+Coordinates are zero based. Mutations are serialized per instance and raise Electron2D.Resource.Changed after commitment. Typed scene/resource storage preserves packed dimensions and pixels as one validated atomic payload.
 
 **Inherits:** [Resource](Resource)
 
@@ -42,6 +42,7 @@ Coordinates are zero based. Mutations are serialized per instance and raise Elec
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-ebf3ac198b8b) | method |  |
 | [`public System.Boolean GetBit(System.Int32 x, System.Int32 y)`](#member-52d6d5f33343) | method | Reads one bit. |
 | [`public System.Boolean GetBitv(Electron2D.Vector2i position)`](#member-baadb0382a6e) | method | Reads one bit by integer point. |
+| [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-b4520a04d25c) | method |  |
 | [`public Electron2D.Vector2i GetSize()`](#member-b4d51af572d9) | method | Returns the mask dimensions. |
 | [`public System.Int32 GetTrueBitCount()`](#member-f6e9dc067d82) | method | Counts set bits. |
 | [`public System.Void GrowMask(System.Int32 pixels, Electron2D.Rect2i rect)`](#member-401c2048931d) | method | Dilates a mask for positive pixels or erodes it for negative pixels within a region. |
@@ -200,6 +201,15 @@ Whether the bit is set.
 #### Parameters
 
 - `position`: The pixel coordinate.
+
+<a id="member-b4520a04d25c"></a>
+### `GetPropertyDescriptors()`
+
+Kind: `method`
+
+```csharp
+protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()
+```
 
 <a id="member-b4d51af572d9"></a>
 ### `GetSize()`

@@ -39,7 +39,6 @@ Custom timelines can offset, trim, stretch and loop a clip without modifying its
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-5ba9eb177115) | method |  |
 | [`protected override System.String OnGetCaption()`](#member-1d54c412ad9b) | method |  |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.AnimationParameter> OnGetParameterList()`](#member-50b570a683a9) | method |  |
-| [`protected override System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)`](#member-1f3092dd8185) | method |  |
 | [`public System.Boolean AdvanceOnStart { get; set; }`](#member-fcd1564d919c) | property | Gets or sets whether startup consumes the first supplied delta; defaults to false. |
 | [`public System.String Animation { get; set; }`](#member-dbf7683defe3) | property | Gets or sets the qualified animation name. |
 | [`public Electron2D.SpriteFrames.LoopMode LoopMode { get; set; }`](#member-7121c33bf35b) | property | Gets or sets the custom timeline endpoint loop mode. |
@@ -103,15 +102,6 @@ Kind: `method`
 
 ```csharp
 protected override System.Collections.Generic.IEnumerable<Electron2D.AnimationParameter> OnGetParameterList()
-```
-
-<a id="member-1f3092dd8185"></a>
-### `OnProcess(System.Double, System.Boolean, System.Boolean, System.Boolean)`
-
-Kind: `method`
-
-```csharp
-protected override System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)
 ```
 
 <a id="member-fcd1564d919c"></a>

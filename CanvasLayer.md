@@ -37,6 +37,7 @@ Layer order precedes item Z order. A layer has its own transform and optional vi
 | [`public event System.Action<Electron2D.CanvasLayer> VisibilityChanged`](#member-082dc50d7c8f) | event | Occurs after the visibility value changes and before child visibility propagation. |
 | [`protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()`](#member-73b0750aa73b) | method |  |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-e17144f85088) | method |  |
+| [`public Electron2D.RID GetCanvas()`](#member-ea21a9dced42) | method | Returns this layer's stable borrowed logical canvas identity. |
 | [`public Electron2D.Transform GetFinalTransform()`](#member-8ca30b503b19) | method | Returns the logical transform from layer to viewport coordinates. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-f2caa9248ea7) | method |  |
 | [`public System.Void Hide()`](#member-60dec67585f5) | method | Hides the layer's canvas children by setting Visible to false. |
@@ -104,6 +105,23 @@ protected override System.Void Dispose(System.Boolean disposing)
 #### Remarks
 
 Disposes owned children, then clears subscriptions and borrowed viewport references.
+
+<a id="member-ea21a9dced42"></a>
+### `GetCanvas()`
+
+Kind: `method`
+
+```csharp
+public Electron2D.RID GetCanvas()
+```
+
+#### Summary
+
+Returns this layer's stable borrowed logical canvas identity.
+
+#### Returns
+
+A scene-owned RID independent of renderer startup; FreeRID cannot release it.
 
 <a id="member-8ca30b503b19"></a>
 ### `GetFinalTransform()`
@@ -372,7 +390,7 @@ Gets or sets the layer transform before viewport following.
 
 #### Remarks
 
-Component queries lazily decompose this matrix. Setting Offset, Rotation or Scale afterward reconstructs rotation and scale, discarding skew. PackedScene stores this canonical matrix.
+Component queries lazily decompose this matrix. Setting Offset, Rotation or Scale afterward reconstructs rotation and scale, discarding skew. PackedScene stores this canonical matrix. Physics pointer picking skips a singular final canvas map; a valid restored map permits stationary hover again.
 
 #### Value
 

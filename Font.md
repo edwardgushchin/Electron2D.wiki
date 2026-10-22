@@ -13,7 +13,7 @@
 
 ## Overview
 
-Shapes, measures and draws scalable text with ordered fallback fonts.
+Shapes, measures and draws scalable or authored bitmap text with ordered fallback fonts.
 
 ## Syntax
 
@@ -42,10 +42,11 @@ Text positions specify the baseline. Fonts borrow fallback resources and forward
 | [`public System.Void DrawMultilineStringOutline(Electron2D.CanvasItem canvasItem, Electron2D.Vector2 position, System.String text, Electron2D.HorizontalAlignment alignment = Left, System.Single width = -1f, System.Int32 fontSize = 16, System.Int32 maxLines = -1, System.Int32 size = 1, System.Nullable<Electron2D.Color> modulate = null, Electron2D.TextLineBreakFlags breakFlags = Mandatory, WordBound, Electron2D.TextJustificationFlags justificationFlags = Kashida, WordBound, Electron2D.TextDirection direction = Auto, Electron2D.TextOrientation orientation = Horizontal, System.Single oversampling = 0f)`](#member-58dbf311c109) | method | Draws the outline of a Unicode-wrapped paragraph with its first line at the supplied baseline. |
 | [`public System.Void DrawString(Electron2D.CanvasItem canvasItem, Electron2D.Vector2 position, System.String text, Electron2D.HorizontalAlignment alignment = Left, System.Single width = -1f, System.Int32 fontSize = 16, System.Nullable<Electron2D.Color> modulate = null, Electron2D.TextJustificationFlags justificationFlags = Kashida, WordBound, Electron2D.TextDirection direction = Auto, Electron2D.TextOrientation orientation = Horizontal, System.Single oversampling = 0f)`](#member-9754f746f89e) | method | Draws a shaped single line at a baseline position. |
 | [`public System.Void DrawStringOutline(Electron2D.CanvasItem canvasItem, Electron2D.Vector2 position, System.String text, Electron2D.HorizontalAlignment alignment = Left, System.Single width = -1f, System.Int32 fontSize = 16, System.Int32 size = 1, System.Nullable<Electron2D.Color> modulate = null, Electron2D.TextJustificationFlags justificationFlags = Kashida, WordBound, Electron2D.TextDirection direction = Auto, Electron2D.TextOrientation orientation = Horizontal, System.Single oversampling = 0f)`](#member-ff9c1080b61a) | method | Draws the outline of a shaped single line at a baseline position. |
+| [`public Electron2D.FontVariation FindVariation(System.Collections.Generic.Dictionary<System.UInt32, System.Single> variationCoordinates = null, System.Int32 faceIndex = 0, System.Single strength = 0f, System.Nullable<Electron2D.Transform> transform = null, System.Int32 spacingTop = 0, System.Int32 spacingBottom = 0, System.Int32 spacingSpace = 0, System.Int32 spacingGlyph = 0, System.Single baselineOffset = 0f, System.Int32 paletteIndex = 0, Electron2D.Color[] customColors = null)`](#member-ff030c789b59) | method | Creates a caller-owned font variation borrowing this font and using independent native caches. |
 | [`public System.Single GetAscent(System.Int32 fontSize = 16)`](#member-81fbbe91036e) | method | Returns the maximum ascent across this font and its fallbacks. |
 | [`public Electron2D.Vector2 GetCharSize(System.Int32 character, System.Int32 fontSize)`](#member-739b1828354e) | method | Measures one character without kerning or contextual shaping. |
 | [`public System.Single GetDescent(System.Int32 fontSize = 16)`](#member-57eb99f90d74) | method | Returns the maximum descent across this font and its fallbacks. |
-| [`public System.Int32 GetFaceCount()`](#member-53fd74db0a19) | method | Returns the number of faces in the primary font collection. |
+| [`public virtual System.Int32 GetFaceCount()`](#member-53fd74db0a19) | method | Returns the number of faces in the primary font collection. |
 | [`public System.String GetFontName()`](#member-8c9270135309) | method | Returns the primary face's family name, or an empty name without data. |
 | [`public System.Int32 GetFontStretch()`](#member-b1c91f708f74) | method | Returns the primary face's width as a percentage of normal width. |
 | [`public Electron2D.FontStyle GetFontStyle()`](#member-379a18fe1db3) | method | Returns the primary face's intrinsic style flags. |
@@ -53,14 +54,24 @@ Text positions specify the baseline. Fonts borrow fallback resources and forward
 | [`public System.Int32 GetFontWeight()`](#member-0c656da5abeb) | method | Returns the primary face's weight class. |
 | [`public System.Single GetHeight(System.Int32 fontSize = 16)`](#member-113417d4ce09) | method | Returns the maximum face ascent-plus-descent, including top and bottom spacing. |
 | [`public Electron2D.Vector2 GetMultilineStringSize(System.String text, Electron2D.HorizontalAlignment alignment = Left, System.Single width = -1f, System.Int32 fontSize = 16, System.Int32 maxLines = -1, Electron2D.TextLineBreakFlags breakFlags = Mandatory, WordBound, Electron2D.TextJustificationFlags justificationFlags = Kashida, WordBound, Electron2D.TextDirection direction = Auto, Electron2D.TextOrientation orientation = Horizontal)`](#member-3f09c112df95) | method | Measures shaped text wrapped into lines according to Unicode boundaries. |
-| [`public System.Collections.Generic.Dictionary<System.String, System.Int32> GetOpenTypeFeatures()`](#member-ffab2c807c96) | method | Returns this font's span-level OpenType feature overrides. |
+| [`public System.Collections.Generic.Dictionary<System.String, System.Collections.Generic.Dictionary<System.String, System.String>> GetOTNameStrings()`](#member-b71b929fa3ae) | method | Copies localized OpenType name strings from the primary face. |
+| [`public virtual System.Collections.Generic.Dictionary<System.String, System.Int32> GetOpenTypeFeatures()`](#member-ffab2c807c96) | method | Returns this font's span-level OpenType feature overrides. |
+| [`public Electron2D.Color[] GetPaletteColors(System.Int32 index)`](#member-7b7a04612d48) | method | Copies a predefined palette, independently of instance overrides. |
+| [`public System.Int32 GetPaletteCount()`](#member-3761d0a54f68) | method | Returns the primary face's predefined palette count. |
+| [`public System.String GetPaletteName(System.Int32 index)`](#member-b418d2d62d40) | method | Reads a predefined palette's optional SFNT name. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-14c57a953f8b) | method |  |
+| [`public override Electron2D.RID GetRID()`](#member-7b6e72b34a8b) | method | Returns the borrowed identity of this font's primary native source cache. |
+| [`public Electron2D.RID[] GetRIDs()`](#member-c9cd102e8b0a) | method | Copies primary and explicit fallback source identities in their authored traversal order. |
 | [`public virtual System.Int32 GetSpacing(Electron2D.TextSpacingType spacing)`](#member-d45d2f595729) | method | Returns additional spacing supplied by this font. |
 | [`public Electron2D.Vector2 GetStringSize(System.String text, Electron2D.HorizontalAlignment alignment = Left, System.Single width = -1f, System.Int32 fontSize = 16, Electron2D.TextJustificationFlags justificationFlags = Kashida, WordBound, Electron2D.TextDirection direction = Auto, Electron2D.TextOrientation orientation = Horizontal)`](#member-1d80955bc4e1) | method | Measures a shaped single line, including kerning, bidi order and optional width trimming. |
 | [`public System.String GetSupportedChars()`](#member-c6feb6e44f1e) | method | Returns all supported Unicode characters, preserving face order and removing duplicates. |
+| [`public System.Collections.Generic.Dictionary<System.UInt32, Electron2D.FontFeatureInfo> GetSupportedFeatureList()`](#member-41d969784487) | method | Copies the primary face's supported OpenType shaping feature descriptions. |
+| [`public System.Collections.Generic.Dictionary<System.UInt32, Electron2D.FontVariationAxis> GetSupportedVariationList()`](#member-c652cfabdc9e) | method | Copies the primary face's OpenType axis design bounds. |
 | [`public System.Single GetUnderlinePosition(System.Int32 fontSize = 16)`](#member-64ef60cda6cf) | method | Returns the maximum underline position below the baseline, including top spacing. |
 | [`public System.Single GetUnderlineThickness(System.Int32 fontSize = 16)`](#member-477a9b0d0f35) | method | Returns the maximum underline thickness across this font and its fallbacks. |
 | [`public System.Boolean HasChar(System.Int32 character)`](#member-c0b7fac53d5f) | method | Tests whether this font or a fallback contains a Unicode scalar. |
+| [`public System.Boolean IsLanguageSupported(System.String language)`](#member-50653ad27890) | method | Tests the primary source's exact language support policy. |
+| [`public System.Boolean IsScriptSupported(System.String script)`](#member-6beff5f9578f) | method | Tests the primary source's writing-system support. |
 | [`protected override System.Void OnResetState()`](#member-ad3055701a43) | method |  |
 | [`public System.Void SetCacheCapacity(System.Int32 singleLine, System.Int32 multiLine)`](#member-903815035c45) | method | Sets the bounded least-recently-used layout cache capacities. |
 | [`public Electron2D.Font[] Fallbacks { get; set; }`](#member-09d1d669cc61) | property | Gets or sets the ordered borrowed fallback fonts, retaining null slots and repeated identities. |
@@ -122,7 +133,7 @@ The character advance, or zero when missing.
 - `character`: A Unicode scalar.
 - `fontSize`: Positive logical font size.
 - `modulate`: Finite modulation, or null for white.
-- `oversampling`: Positive raster scale, or a nonpositive value for automatic scale.
+- `oversampling`: Positive raster scale, or a nonpositive value for source/viewport automatic scale.
 
 #### Exceptions
 
@@ -157,7 +168,7 @@ The character advance.
 - `fontSize`: Positive logical font size.
 - `size`: Outline radius; nonpositive values draw the unexpanded glyph.
 - `modulate`: Finite modulation, or null for white.
-- `oversampling`: Positive raster scale, or a nonpositive value for automatic scale.
+- `oversampling`: Positive raster scale, or a nonpositive value for source/viewport automatic scale.
 
 #### Exceptions
 
@@ -192,7 +203,7 @@ Draws a Unicode-wrapped paragraph with the first line at the supplied baseline.
 - `justificationFlags`: Fill-spacing rules.
 - `direction`: Paragraph direction.
 - `orientation`: Advance axis.
-- `oversampling`: Positive raster scale, or a nonpositive value for automatic scale.
+- `oversampling`: Positive raster scale, or a nonpositive value for source/viewport automatic scale.
 - `maxLines`: Maximum visible lines, or a negative value for all lines.
 - `breakFlags`: Line-break rules.
 
@@ -229,7 +240,7 @@ Draws the outline of a Unicode-wrapped paragraph with its first line at the supp
 - `justificationFlags`: Fill-spacing rules.
 - `direction`: Paragraph direction.
 - `orientation`: Advance axis.
-- `oversampling`: Positive raster scale, or a nonpositive value for automatic scale.
+- `oversampling`: Positive raster scale, or a nonpositive value for source/viewport automatic scale.
 - `maxLines`: Maximum visible lines, or a negative value for all lines.
 - `breakFlags`: Line-break rules.
 - `size`: Outline radius; nonpositive values draw the unexpanded glyph.
@@ -267,7 +278,7 @@ Draws a shaped single line at a baseline position.
 - `justificationFlags`: Fill-spacing rules.
 - `direction`: Paragraph direction.
 - `orientation`: Advance axis.
-- `oversampling`: Positive raster scale, or a nonpositive value for automatic scale.
+- `oversampling`: Positive raster scale, or a nonpositive value for source/viewport automatic scale.
 
 #### Exceptions
 
@@ -302,7 +313,7 @@ Draws the outline of a shaped single line at a baseline position.
 - `justificationFlags`: Fill-spacing rules.
 - `direction`: Paragraph direction.
 - `orientation`: Advance axis.
-- `oversampling`: Positive raster scale, or a nonpositive value for automatic scale.
+- `oversampling`: Positive raster scale, or a nonpositive value for source/viewport automatic scale.
 - `size`: Outline radius; nonpositive values draw the unexpanded glyph.
 
 #### Exceptions
@@ -312,6 +323,42 @@ Draws the outline of a shaped single line at a baseline position.
 - `T:System.ArgumentOutOfRangeException`: Size, width, raster scale or an enum value is invalid.
 - `T:System.InvalidOperationException`: The canvas is not recording on its owner thread.
 - `T:System.ObjectDisposedException`: A required resource or canvas item is disposed.
+
+<a id="member-ff030c789b59"></a>
+### `FindVariation(System.Collections.Generic.Dictionary<System.UInt32, System.Single>, System.Int32, System.Single, System.Nullable<Electron2D.Transform>, System.Int32, System.Int32, System.Int32, System.Int32, System.Single, System.Int32, Electron2D.Color[])`
+
+Kind: `method`
+
+```csharp
+public Electron2D.FontVariation FindVariation(System.Collections.Generic.Dictionary<System.UInt32, System.Single> variationCoordinates = null, System.Int32 faceIndex = 0, System.Single strength = 0f, System.Nullable<Electron2D.Transform> transform = null, System.Int32 spacingTop = 0, System.Int32 spacingBottom = 0, System.Int32 spacingSpace = 0, System.Int32 spacingGlyph = 0, System.Single baselineOffset = 0f, System.Int32 paletteIndex = 0, Electron2D.Color[] customColors = null)
+```
+
+#### Summary
+
+Creates a caller-owned font variation borrowing this font and using independent native caches.
+
+#### Returns
+
+A new resource that the caller must dispose.
+
+#### Parameters
+
+- `variationCoordinates`: Optional copied numeric OpenType design coordinates.
+- `faceIndex`: Nonnegative collection face index.
+- `strength`: Finite synthetic embolden strength.
+- `transform`: Optional finite outline basis; translation is ignored.
+- `spacingTop`: Extra top pixels.
+- `spacingBottom`: Extra bottom pixels.
+- `spacingSpace`: Extra space width.
+- `spacingGlyph`: Extra glyph width.
+- `baselineOffset`: Finite fraction of native ascent plus descent.
+- `paletteIndex`: Predefined palette index, clamped during realization.
+- `customColors`: Optional copied palette colors; transparent black preserves entries.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: A configuration value is invalid.
+- `T:System.ObjectDisposedException`: This font is disposed.
 
 <a id="member-81fbbe91036e"></a>
 ### `GetAscent(System.Int32)`
@@ -398,7 +445,7 @@ Pixels below the baseline, including bottom spacing.
 Kind: `method`
 
 ```csharp
-public System.Int32 GetFaceCount()
+public virtual System.Int32 GetFaceCount()
 ```
 
 #### Summary
@@ -579,13 +626,39 @@ The visible paragraph size.
 - `T:System.ArgumentOutOfRangeException`: Size, width or an enum value is invalid.
 - `T:System.ObjectDisposedException`: The font or a required fallback is disposed.
 
+<a id="member-b71b929fa3ae"></a>
+### `GetOTNameStrings()`
+
+Kind: `method`
+
+```csharp
+public System.Collections.Generic.Dictionary<System.String, System.Collections.Generic.Dictionary<System.String, System.String>> GetOTNameStrings()
+```
+
+#### Summary
+
+Copies localized OpenType name strings from the primary face.
+
+#### Remarks
+
+Languages use native BCP 47 spellings. Name keys include family_name, full_name, version, license and other standard table roles; unrecognized IDs use unknown_ followed by their decimal ID. Empty strings are omitted. A 64 MiB UTF-16 text budget bounds each metadata capture before publication. No names are inferred from resource properties or fallback faces. Lookup may realize native data and allocates a snapshot.
+
+#### Returns
+
+A caller-owned language-to-name dictionary with independently copied inner dictionaries.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+- `T:System.IO.InvalidDataException`: Native source tables exceed a supported count or text range.
+
 <a id="member-ffab2c807c96"></a>
 ### `GetOpenTypeFeatures()`
 
 Kind: `method`
 
 ```csharp
-public System.Collections.Generic.Dictionary<System.String, System.Int32> GetOpenTypeFeatures()
+public virtual System.Collections.Generic.Dictionary<System.String, System.Int32> GetOpenTypeFeatures()
 ```
 
 #### Summary
@@ -600,6 +673,79 @@ An independent empty dictionary for a scalable font; file-level feature defaults
 
 - `T:System.ObjectDisposedException`: The font is disposed.
 
+<a id="member-7b7a04612d48"></a>
+### `GetPaletteColors(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public Electron2D.Color[] GetPaletteColors(System.Int32 index)
+```
+
+#### Summary
+
+Copies a predefined palette, independently of instance overrides.
+
+#### Returns
+
+Caller-owned colors.
+
+#### Parameters
+
+- `index`: Valid palette index.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font or required source is disposed.
+- `T:System.ArgumentOutOfRangeException`: The palette index is outside the available range.
+
+<a id="member-3761d0a54f68"></a>
+### `GetPaletteCount()`
+
+Kind: `method`
+
+```csharp
+public System.Int32 GetPaletteCount()
+```
+
+#### Summary
+
+Returns the primary face's predefined palette count.
+
+#### Returns
+
+Zero without color palette data.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font or required source is disposed.
+
+<a id="member-b418d2d62d40"></a>
+### `GetPaletteName(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.String GetPaletteName(System.Int32 index)
+```
+
+#### Summary
+
+Reads a predefined palette's optional SFNT name.
+
+#### Returns
+
+Palette name, or an empty string when unnamed.
+
+#### Parameters
+
+- `index`: Valid palette index.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font or required source is disposed.
+- `T:System.ArgumentOutOfRangeException`: The palette index is outside the available range.
+
 <a id="member-14c57a953f8b"></a>
 ### `GetPropertyDescriptors()`
 
@@ -608,6 +754,57 @@ Kind: `method`
 ```csharp
 protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()
 ```
+
+<a id="member-7b6e72b34a8b"></a>
+### `GetRID()`
+
+Kind: `method`
+
+```csharp
+public override Electron2D.RID GetRID()
+```
+
+#### Summary
+
+Returns the borrowed identity of this font's primary native source cache.
+
+#### Remarks
+
+Source configuration changes preserve the cache identity. Cache removal, full reset, file import and owner disposal retire it. TextServer can query and edit the cache; FreeRID cannot release a resource-owned source.
+
+#### Returns
+
+A live source identity, or an empty identity when no primary source resolves.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-c9cd102e8b0a"></a>
+### `GetRIDs()`
+
+Kind: `method`
+
+```csharp
+public Electron2D.RID[] GetRIDs()
+```
+
+#### Summary
+
+Copies primary and explicit fallback source identities in their authored traversal order.
+
+#### Remarks
+
+Automatic fallback sources appear in shaped glyph/run metadata after realization. Source caches remain borrowed and may retire after this query. Null fallbacks are skipped; fallback depth is bounded to sixty-four.
+
+#### Returns
+
+An independent array; repeated fallback entries retain repeated identities.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: A required font is disposed.
+- `T:System.InvalidOperationException`: A dependency changes continuously or the fallback graph is invalid.
 
 <a id="member-d45d2f595729"></a>
 ### `GetSpacing(Electron2D.TextSpacingType)`
@@ -689,6 +886,53 @@ A string containing the distinct supported scalars.
 
 - `T:System.ObjectDisposedException`: The font or a required fallback is disposed.
 
+<a id="member-41d969784487"></a>
+### `GetSupportedFeatureList()`
+
+Kind: `method`
+
+```csharp
+public System.Collections.Generic.Dictionary<System.UInt32, Electron2D.FontFeatureInfo> GetSupportedFeatureList()
+```
+
+#### Summary
+
+Copies the primary face's supported OpenType shaping feature descriptions.
+
+#### Remarks
+
+Includes GSUB and GPOS tags, with GPOS winning a duplicate. Labels use the tool locale captured when the native face was realized. Fallback features and configured feature overrides are not merged into this result. Lookup may realize native data and allocates the returned snapshot; retain it outside frame loops.
+
+#### Returns
+
+A caller-owned dictionary keyed by numeric four-byte tags; empty when the primary source has no feature tables.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+- `T:System.IO.InvalidDataException`: Native source tables exceed a supported count or text range.
+
+<a id="member-c652cfabdc9e"></a>
+### `GetSupportedVariationList()`
+
+Kind: `method`
+
+```csharp
+public System.Collections.Generic.Dictionary<System.UInt32, Electron2D.FontVariationAxis> GetSupportedVariationList()
+```
+
+#### Summary
+
+Copies the primary face's OpenType axis design bounds.
+
+#### Returns
+
+Numeric tag keys with minimum, maximum and default coordinates. Keys retain the four-byte OpenType tags.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font or required source is disposed.
+
 <a id="member-64ef60cda6cf"></a>
 ### `GetUnderlinePosition(System.Int32)`
 
@@ -766,6 +1010,66 @@ Whether a glyph is available.
 
 - `T:System.ArgumentOutOfRangeException`: The character is not a Unicode scalar.
 - `T:System.ObjectDisposedException`: The font or a required fallback is disposed.
+
+<a id="member-50653ad27890"></a>
+### `IsLanguageSupported(System.String)`
+
+Kind: `method`
+
+```csharp
+public System.Boolean IsLanguageSupported(System.String language)
+```
+
+#### Summary
+
+Tests the primary source's exact language support policy.
+
+#### Remarks
+
+Fallback coverage is independent of this primary-source query.
+
+#### Returns
+
+The explicit override, then wildcard override, then automatic true value; false when no primary source exists.
+
+#### Parameters
+
+- `language`: An exact ordinal language key. Unspecified language support defaults to true.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The key contains NUL, invalid UTF16 or exceeds 65536 units.
+- `T:System.ObjectDisposedException`: The font or its required source is disposed.
+
+<a id="member-6beff5f9578f"></a>
+### `IsScriptSupported(System.String)`
+
+Kind: `method`
+
+```csharp
+public System.Boolean IsScriptSupported(System.String script)
+```
+
+#### Summary
+
+Tests the primary source's writing-system support.
+
+#### Remarks
+
+Automatic lookup pads short keys with spaces and reads the first four ASCII characters; fallback sources are not queried.
+
+#### Returns
+
+The exact override, then wildcard override, then OpenType GSUB/GPOS script metadata. Bitmap sources have no automatic script metadata.
+
+#### Parameters
+
+- `script`: An exact ordinal key, ordinarily a four-letter ISO15924 tag.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The key contains NUL, invalid UTF16 or exceeds 65536 units.
+- `T:System.ObjectDisposedException`: The font or its required source is disposed.
 
 <a id="member-ad3055701a43"></a>
 ### `OnResetState()`

@@ -18,12 +18,12 @@ A live owner-thread view of one attached physics body and its last solved contac
 ## Syntax
 
 ```csharp
-public sealed class Electron2D.PhysicsDirectBodyState
+public class Electron2D.PhysicsDirectBodyState
 ```
 
 ### Remarks
 
-The server creates and caches this view. It owns no body or world. Detachment, replacement or disposal invalidates access; a later attachment receives a new view. Access is permitted outside native solver execution, including post-solver integration callbacks. Contact positions, normals and velocities use global axes; the word local identifies this body rather than the collider. Caller disposal affects only the view and is rejected inside a borrowed callback. Whole-step tangential contact impulse aggregation remains incomplete.
+Writes reject before mutation while a selected numerical implementation hook is borrowed. Ordinary post-solver callbacks and caller-created body-state extension forwarding retain their guarded write access. Construction and access retry incomplete direct body-mode preparation before acquiring, reading or changing numerical state. Numerical access also retries incomplete authored pose publication; repeated failures retain the pending pose and tick. Failed velocity or sleep publication retains the requested channels for retry before numerical access, without repeating Solve. Failed mass publication retains preceding authoring and prepares that profile before numerical reads; live access rejects inside the selected mass hook. The selected world owner creates cached views; caller-created consumer implementations derive from PhysicsDirectBodyStateExtension. It owns no body or world. Detachment, replacement or disposal invalidates access; a later attachment receives a new view. Access is permitted outside solver execution, including post-solver integration callbacks. Backend storage and contact traversal stay inside the attachment adapter; this view retains only its attachment identity and public contact values. Contact positions, normals and velocities use global axes; the word local identifies this body rather than the collider. Caller disposal affects only the view and is rejected inside a borrowed callback or while its world's numerical implementation is borrowed, including status and factory hooks. Solved contacts are fully captured before user callbacks and remain unchanged by subsequent pose or fixture edits. Contact-limit assignment explicitly clears the retained point count. Retaining an invalid view does not extend registered callback-data lifetime after body release. Live field reads retain the attachment internally and validate its lifetime before access; zero-contact views do not request contact snapshots. Contact impulses include all solver intervals of the completed outer physics step. Factory-provided contact extensions publish their validated snapshot on the owner after native capture; cached contact getters retain those values through later edits.
 
 **Inherits:** [ElectronObject](ElectronObject)
 
@@ -47,6 +47,7 @@ The server creates and caches this view. It owns no body or world. Detachment, r
 | [`public Electron2D.RID GetContactCollider(System.Int32 contactIndex)`](#member-30a2f319f3b3) | method | Gets the contact collider RID. |
 | [`public System.UInt64 GetContactColliderID(System.Int32 contactIndex)`](#member-e516f13c72c0) | method | Gets the collider instance ID, or zero for a server-only collider. |
 | [`public Electron2D.CollisionObject GetContactColliderObject(System.Int32 contactIndex)`](#member-b1d8ce0c6140) | method | Gets a live scene collider, or null for a server-only or released object. |
+| [`public T GetContactColliderObject<T>(System.Int32 contactIndex)`](#member-4a645a5e3deb) | method | Returns the sampled, weakly borrowed object association of a retained contact. |
 | [`public Electron2D.Vector2 GetContactColliderPosition(System.Int32 contactIndex)`](#member-68ce8c16a3ee) | method | Gets the collider contact position in global scene coordinates. |
 | [`public System.Int32 GetContactColliderShape(System.Int32 contactIndex)`](#member-e60b5fee4a65) | method | Gets the collider shape index. |
 | [`public Electron2D.Vector2 GetContactColliderVelocityAtPosition(System.Int32 contactIndex)`](#member-6a39e1a6b28e) | method | Gets the collider global-axis velocity at its contact point. |
@@ -348,6 +349,27 @@ Gets a live scene collider, or null for a server-only or released object.
 
 - `T:System.ArgumentOutOfRangeException`: The index is outside the retained snapshot.
 
+<a id="member-4a645a5e3deb"></a>
+### `GetContactColliderObject(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public T GetContactColliderObject<T>(System.Int32 contactIndex)
+```
+
+#### Summary
+
+Returns the sampled, weakly borrowed object association of a retained contact.
+
+#### Returns
+
+The live assigned object of that type, or null if absent, incompatible, disposed or collected.
+
+#### Parameters
+
+- `contactIndex`: Index in the completed contact snapshot.
+
 <a id="member-68ce8c16a3ee"></a>
 ### `GetContactColliderPosition(System.Int32)`
 
@@ -436,9 +458,13 @@ public System.Int32 GetContactCount()
 
 Gets the last solved contact-point count, capped by the body contact limit.
 
+#### Remarks
+
+Cached factory views read their retained snapshot without invoking implementation contact hooks. Independent caller-created extensions retain direct hook dispatch.
+
 #### Returns
 
-Gets the last solved contact-point count, capped by the body contact limit.
+The published contact-point count, initially zero for a newly cached view.
 
 <a id="member-807e1be21eca"></a>
 ### `GetContactImpulse(System.Int32)`
@@ -455,7 +481,7 @@ Gets the contact impulse applied to this body in scene units times kilograms per
 
 #### Remarks
 
-The normal component sums the solver substeps. The tangential component currently describes the final substep; the backend does not expose its whole-step aggregate.
+Normal and signed tangential impulses include warm starting and all solver substeps and internal kinematic intervals. Contacts that were not solved this frame report zero impulse.
 
 #### Returns
 
@@ -680,6 +706,10 @@ public System.Single AngularVelocity { get; set; }
 
 Gets or sets angular velocity in radians per second; assignment wakes a dynamic body.
 
+#### Remarks
+
+Reads include virtual surface rotation. On a StaticBody, assignment updates its stored constant surface speed; on an AnimatableBody it also replaces the current target-derived component.
+
 #### Value
 
 Angular velocity in radians per second; assignment wakes a dynamic body.
@@ -799,6 +829,10 @@ public Electron2D.Vector2 LinearVelocity { get; set; }
 
 Gets or sets global-axis velocity in scene units per second; assignment wakes a dynamic body.
 
+#### Remarks
+
+Reads include virtual surface motion. On a StaticBody, assignment updates its stored constant surface velocity; on an AnimatableBody it also replaces the current target-derived component.
+
 #### Value
 
 Global-axis velocity in scene units per second; assignment wakes a dynamic body.
@@ -815,6 +849,10 @@ public System.Boolean Sleeping { get; set; }
 #### Summary
 
 Gets or sets whether the body is asleep; setting false wakes it.
+
+#### Remarks
+
+Explicit sleep clears dynamic velocity. Static and kinematic roles ignore sleep assignments.
 
 #### Value
 
@@ -900,6 +938,10 @@ public Electron2D.Transform Transform { get; set; }
 #### Summary
 
 Gets or sets finite global body pose; assignment requires unit scale and zero skew.
+
+#### Remarks
+
+Raw kinematic transforms after their first pose queue a target for the next nonzero active step. Scene bodies retain their own transform presentation policy.
 
 #### Value
 

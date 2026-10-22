@@ -23,7 +23,7 @@ public class Electron2D.Camera
 
 ### Remarks
 
-One camera is current per viewport. The first enabled camera becomes current on entry. Tracking uses internal process/physics notifications and the inherited pause policy. Camera state does not change node transforms. Finite values are required; rendering overflow fails before changing the viewport. Editor overlays, physics interpolation and independent offscreen viewports are not implemented.
+One camera is current per viewport. The first enabled camera becomes current on entry. Tracking uses internal process/physics notifications and the inherited pause policy. Camera state does not change node transforms. Finite values are required; rendering overflow fails before changing the viewport. Worker tracking and forced transform notifications publish viewport changes on the scene owner after the processing stage joins. Ordered position/rotation snapshots preserve scroll/reset/scroll history endpoints; user transform and reset notifications remain synchronous on their calling group.
 
 **Inherits:** [Entity](Entity)
 

@@ -112,7 +112,7 @@ Gets or sets the signed distance from the groove origin to its far endpoint.
 
 #### Remarks
 
-Negative values reverse the groove direction. An attached change updates both solver limits immediately while retaining the current body-local anchors. The solver accepts magnitudes through ten million scene units.
+Negative values reverse the groove direction. An attached change updates both solver limits immediately while retaining the current body-local anchors. The solver accepts magnitudes through ten million scene units. A selected publication error retains the requested length; an equal setter or world query/capture/active positive step retries the complete limits.
 
 #### Value
 

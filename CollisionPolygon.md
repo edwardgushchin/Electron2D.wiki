@@ -44,7 +44,7 @@ The node owns its generated shape resources. Its polygon coordinates are local t
 | [`public System.Boolean Disabled { get; set; }`](#member-43dd20237dc1) | property | Gets or sets whether the polygon contributes fixtures to its collision owner. |
 | [`public System.Boolean OneWayCollision { get; set; }`](#member-4f7735148070) | property | Gets or sets whether body contacts are accepted only from the configured side. |
 | [`public Electron2D.Vector2 OneWayCollisionDirection { get; set; }`](#member-2656164c6de2) | property | Gets or sets the local pass-through direction for one-way body contacts. |
-| [`public System.Single OneWayCollisionMargin { get; set; }`](#member-1dee62e45c11) | property | Gets or sets the maximum accepted one-way recovery depth in scene units. |
+| [`public System.Single OneWayCollisionMargin { get; set; }`](#member-1dee62e45c11) | property | Gets or sets the base accepted one-way recovery depth in scene units. |
 | [`public Electron2D.Vector2[] Polygon { get; set; }`](#member-1ed3b040d171) | property | Gets or sets the caller-owned closed polygon contour in local coordinates. |
 
 ## Member Details
@@ -115,6 +115,10 @@ Kind: `method`
 ```csharp
 protected override System.Void OnNotification(System.Int32 what)
 ```
+
+#### Remarks
+
+Parent and unparent notifications require the scene owner before changing canvas or geometry ownership.
 
 <a id="member-f40a30636722"></a>
 ### `BuildMode`
@@ -203,11 +207,11 @@ public System.Single OneWayCollisionMargin { get; set; }
 
 #### Summary
 
-Gets or sets the maximum accepted one-way recovery depth in scene units.
+Gets or sets the base accepted one-way recovery depth in scene units.
 
 #### Value
 
-One by default; body motion uses at least its own recovery margin.
+One by default; body motion uses at least its own recovery margin, extended by a moving obstacle's linear approach over the last physical step.
 
 #### Exceptions
 

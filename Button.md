@@ -290,7 +290,7 @@ Gets or sets the borrowed icon override.
 
 #### Value
 
-Null initially, using the optional theme icon. Equal identities are silent.
+Null initially, using the optional theme icon. Equal identities are silent. Disposed borrowed icons read as null and are cleared during owner processing.
 
 #### Exceptions
 

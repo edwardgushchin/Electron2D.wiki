@@ -216,6 +216,10 @@ public Electron2D.Vector2 RepeatSize { get; set; }
 
 Gets or sets the local spacing between repeated copies of the canvas subtree.
 
+#### Remarks
+
+A changed authored period republishes repetition after a live renderer override.
+
 #### Value
 
 Zero initially. Negative components clamp to zero; a zero axis does not repeat.
@@ -238,6 +242,10 @@ public System.Int32 RepeatTimes { get; set; }
 #### Summary
 
 Gets or sets the number of additional copies along each enabled repeat axis.
+
+#### Remarks
+
+Assignment republishes repetition after a live renderer override.
 
 #### Value
 

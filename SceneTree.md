@@ -23,7 +23,7 @@ public sealed class Electron2D.SceneTree
 
 ### Remarks
 
-The creating thread becomes the owner thread for scene mutation, frame execution, flushing, and disposal. Canvas transform notifications coalesce in owner-thread queues. Idle frames deliver after the frame event, after node processing and after timers, tweens and deferred actions; physics frames deliver before the frame event and after those updates. Delivery precedes queued deletion and follows pending-list order; callback failures and cancellation do not skip other pending items. Electron2D does not create a frame-pump thread. A host can drive the loop through Electron2D.Engine.AdvanceFrame(System.Double), call Electron2D.MainLoop.Process(System.Double) and Electron2D.MainLoop.PhysicsProcess(System.Double) directly, or use this class's wrappers.
+The creating thread becomes the owner thread for scene mutation, frame execution, flushing, and disposal. Canvas transform notifications coalesce in owner-thread queues. Idle frames deliver after the frame event, after node processing and after timers, tweens and deferred actions; physics frames deliver before the frame event and after those updates. Delivery precedes queued deletion and follows pending-list order; callback failures and cancellation do not skip other pending items. The first worker stage prepares work-gate contention with one temporary joined helper, without game callbacks or caller execution context. This cold preparation does not create a frame-pump thread. A host can drive the loop through Electron2D.Engine.AdvanceFrame(System.Double), call Electron2D.MainLoop.Process(System.Double) and Electron2D.MainLoop.PhysicsProcess(System.Double) directly, or use this class's wrappers.
 
 **Inherits:** [MainLoop](MainLoop)
 
@@ -36,8 +36,8 @@ The creating thread becomes the owner thread for scene mutation, frame execution
 | [`public SceneTree(Electron2D.Node root)`](#member-b8721abac885) | constructor | Creates and immediately activates a scene tree rooted at root. |
 | [`public event System.Action<Electron2D.SceneTree, Electron2D.Node> NodeAdded`](#member-7e011a1417a3) | event | Occurs after a node enters this tree. |
 | [`public event System.Action<Electron2D.SceneTree, Electron2D.Node> NodeConfigurationWarningChanged`](#member-994d67b0f90a) | event | Occurs when a node in EditedSceneRoot's subtree requests a configuration-warning refresh. |
-| [`public event System.Action<Electron2D.SceneTree, Electron2D.Node> NodeRemoved`](#member-acf5f603e201) | event | Occurs after a node exits this tree. |
-| [`public event System.Action<Electron2D.SceneTree, Electron2D.Node> NodeRenamed`](#member-dbd0d7e35373) | event | Occurs after an active node is renamed. |
+| [`public event System.Action<Electron2D.SceneTree, Electron2D.Node> NodeRemoved`](#member-acf5f603e201) | event | Occurs after exit callbacks and engine membership release, before the node clears its tree association. |
+| [`public event System.Action<Electron2D.SceneTree, Electron2D.Node> NodeRenamed`](#member-dbd0d7e35373) | event | Occurs after an active node accepts a name assignment, including an unchanged name. |
 | [`public event System.Action<Electron2D.SceneTree> PhysicsFrameStarted`](#member-b1f24638b67d) | event | Occurs after pending transform delivery and before eligible node physics-process callbacks. |
 | [`public event System.Action<Electron2D.SceneTree> ProcessFrameStarted`](#member-1d04a32d276a) | event | Occurs before the idle transform-delivery phase and eligible node process callbacks. |
 | [`public event System.Action<Electron2D.SceneTree> SceneChanged`](#member-d98b9b1716df) | event | Occurs after a pending scene has entered the tree successfully. |
@@ -49,7 +49,7 @@ The creating thread becomes the owner thread for scene mutation, frame execution
 | [`public Electron2D.SceneTreeTimer CreateTimer(System.Double timeSeconds, System.Boolean processAlways = true, System.Boolean processInPhysics = false, System.Boolean ignoreTimeScale = false)`](#member-dcb7e3301e32) | method | Creates a one-shot timer owned and processed by this tree. |
 | [`public Electron2D.Tween CreateTween()`](#member-d38e385c8ab7) | method | Creates a valid tween processed by this tree. |
 | [`public System.Void Defer(System.Action action)`](#member-b4ee766c9330) | method | Thread-safely queues an action for a future deferred flush while the tree remains live. |
-| [`public System.Void FlushDeferred()`](#member-5a5794cd1aad) | method | Executes one captured deferred-action batch followed by one captured deletion batch. |
+| [`public System.Void FlushDeferred()`](#member-5a5794cd1aad) | method | Drains deferred actions until their queue is empty, then executes one captured deletion batch. |
 | [`public Electron2D.Node GetFirstNodeInGroup(System.String group)`](#member-29a2ab55350e) | method | Returns the first current node in a group using depth-first pre-order. |
 | [`public Electron2D.MultiplayerAPI GetMultiplayer(System.String forPath = "")`](#member-82c74a431a2e) | method | Gets a branch-specific override or the tree's default multiplayer interface. |
 | [`public System.Int32 GetNodeCountInGroup(System.String group)`](#member-08183b084bc5) | method | Gets the number of current nodes in a group. |
@@ -77,12 +77,15 @@ The creating thread becomes the owner thread for scene mutation, frame execution
 | [`protected override System.Void ValidateFinalization()`](#member-1292f0fb5f30) | method |  |
 | [`public System.Boolean AutoAcceptQuit { get; set; }`](#member-c41665ec3f21) | property | Gets or sets whether a root window close request automatically requests quit after its signal. |
 | [`public Electron2D.Node CurrentScene { get; set; }`](#member-c71fafcfb616) | property | Gets or selects the active scene child of Electron2D.SceneTree.Root. |
+| [`public System.Boolean DebugCollisionsHint { get; set; }`](#member-914285d4cd61) | property | Gets or sets whether scene collision geometry, casts, joint markers and contact points are drawn. |
+| [`public System.Boolean DebugNavigationHint { get; set; }`](#member-4c924ff200e2) | property | Gets or sets whether tile navigation polygons are drawn when their visibility mode is Default. |
 | [`public System.Boolean DebugPathsHint { get; set; }`](#member-21d79a55fb12) | property | Gets or sets whether paths draw their curves and tangent direction markers. |
-| [`public Electron2D.Node EditedSceneRoot { get; set; }`](#member-5b010ccb08cd) | property | Gets or selects the root of the scene whose configuration warnings are being inspected. |
+| [`public Electron2D.Node EditedSceneRoot { get; set; }`](#member-5b010ccb08cd) | property | Gets or selects the root of the scene selected for configuration warnings and control authoring previews. |
 | [`public System.Boolean MultiplayerPoll { get; set; }`](#member-04597d844662) | property | Gets or sets automatic process-frame multiplayer polling. |
 | [`public System.Int32 NodeCount { get;  }`](#member-f5c97ef7e333) | property | Gets the number of nodes currently inside this tree. |
 | [`public System.Boolean Paused { get; set; }`](#member-2e8cdca9c8c2) | property | Gets or sets whether pause-aware processing and timers are paused. |
 | [`public System.Boolean PhysicsInterpolation { get; set; }`](#member-05b5e1cf264b) | property | Gets or sets whether the scene presents eligible canvas transforms between physics ticks. |
+| [`public System.Boolean QuitOnGoBack { get; set; }`](#member-72ec30296a3d) | property | Gets or sets whether the root window's system back signal requests application quit. |
 | [`public Electron2D.Node Root { get;  }`](#member-9201e5937225) | property | Gets the root node owned by this tree. |
 
 ## Member Details
@@ -131,7 +134,7 @@ Occurs after a node enters this tree.
 
 #### Remarks
 
-The first argument is this tree and the second is the entering node. Delivery is synchronous after the node's own enter event and before descendant entry. A throwing subscriber stops later subscribers of this event invocation, but the failure is aggregated after remaining lifecycle work.
+The first argument is this tree and the second is the entering node. Delivery is synchronous after the node's own enter event, before the parent's child-entered event and before descendant entry. A throwing subscriber stops later subscribers of this event invocation, but the failure is aggregated after remaining lifecycle work.
 
 <a id="member-994d67b0f90a"></a>
 ### `NodeConfigurationWarningChanged`
@@ -161,11 +164,11 @@ public event System.Action<Electron2D.SceneTree, Electron2D.Node> NodeRemoved
 
 #### Summary
 
-Occurs after a node exits this tree.
+Occurs after exit callbacks and engine membership release, before the node clears its tree association.
 
 #### Remarks
 
-The node's Electron2D.Node.Tree is already null when handlers run. Delivery is child-first; a throwing subscriber stops later subscribers of this event invocation, but the failure is aggregated after remaining exit work.
+The node's Electron2D.Node.Tree remains assigned until its parent's child-exiting event completes. Siblings exit in reverse order, children before parents. A throwing subscriber stops later subscribers of this event invocation, but the failure is aggregated after remaining exit work.
 
 <a id="member-dbd0d7e35373"></a>
 ### `NodeRenamed`
@@ -178,7 +181,7 @@ public event System.Action<Electron2D.SceneTree, Electron2D.Node> NodeRenamed
 
 #### Summary
 
-Occurs after an active node is renamed.
+Occurs after an active node accepts a name assignment, including an unchanged name.
 
 #### Remarks
 
@@ -271,13 +274,13 @@ Immediate operations require the owner thread. Deferred operations may be reques
 
 #### Parameters
 
-- `group`: The nonblank, case-sensitive group name.
+- `group`: The literal, case-sensitive group identifier; an empty identifier matches no nodes.
 - `action`: The action to invoke for every eligible node.
 - `flags`: Ordering and scheduling behavior.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: group is blank or flags is invalid.
+- `T:System.ArgumentException`: flags is invalid.
 - `T:System.ArgumentNullException`: group or action is null.
 - `T:System.InvalidOperationException`: An immediate operation is called off the owner thread.
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
@@ -298,7 +301,7 @@ Loads a typed file scene and replaces the current scene at its ordinary deferred
 
 #### Remarks
 
-Existing cached templates remain borrowed. A newly loaded temporary template releases its graph owner after the new scene acquires its lease.
+Existing caller-owned cached templates remain borrowed. A newly loaded template and its graph are retained internally by created scenes until their final lease ends.
 
 #### Parameters
 
@@ -433,7 +436,7 @@ Thread-safely queues an action for a future deferred flush while the tree remain
 
 #### Remarks
 
-An action queued during a captured flush batch waits for a later flush. Queue acceptance is atomic with the start of tree finalization: a successful call is either captured by a future flush or intentionally discarded by later finalization; a call that loses that race throws and does not enqueue. Two synchronized action queues exchange enqueue/captured roles and reuse their prepared capacity; later capacity growth may allocate.
+Actions queued by deferred callbacks run in FIFO order during the same flush until the queue is empty. A callback that continually queues itself can prevent the flush from completing. Queue acceptance is atomic with the start of tree finalization: a successful call is either captured by a future flush or intentionally discarded by later finalization; a call that loses that race throws and does not enqueue. Two synchronized action queues exchange enqueue/captured roles and reuse their prepared capacity; later capacity growth may allocate.
 
 #### Parameters
 
@@ -455,11 +458,11 @@ public System.Void FlushDeferred()
 
 #### Summary
 
-Executes one captured deferred-action batch followed by one captured deletion batch.
+Drains deferred actions until their queue is empty, then executes one captured deletion batch.
 
 #### Remarks
 
-Every captured entry is attempted. Deferred actions queued after action capture wait for a later flush. The deletion batch is captured after those actions, so deletion requested by a captured action runs in the same flush. Re-entrant execution and execution during node lifecycle or pause delivery are rejected. Failures are reported after both phases.
+Every accepted action is attempted before the queue is observed empty, including nested submissions. The deletion batch is captured after deferred work drains, so deletion requested by an action runs in the same flush. Re-entrant execution and execution during node lifecycle or pause delivery are rejected. Failures are reported after both phases. Deletions queued after deletion capture wait for a later flush. Canceled entries cannot consume a newly issued request. Captured queues retain their prepared capacity after draining.
 
 #### Exceptions
 
@@ -486,11 +489,10 @@ The first matching node, or null when the group has no current member.
 
 #### Parameters
 
-- `group`: The nonblank, case-sensitive group name.
+- `group`: The literal, case-sensitive group identifier; an empty identifier matches no nodes.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: group is empty or consists only of whitespace.
 - `T:System.ArgumentNullException`: group is null.
 - `T:System.InvalidOperationException`: The method is called from a thread other than the owner thread.
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
@@ -535,11 +537,10 @@ The current number of matching nodes.
 
 #### Parameters
 
-- `group`: The nonblank, case-sensitive group name.
+- `group`: The literal, case-sensitive group identifier; an empty identifier matches no nodes.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: group is empty or consists only of whitespace.
 - `T:System.ArgumentNullException`: group is null.
 - `T:System.InvalidOperationException`: The method is called from a thread other than the owner thread.
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
@@ -563,11 +564,10 @@ A read-only snapshot of matching nodes.
 
 #### Parameters
 
-- `group`: The nonblank, case-sensitive group name.
+- `group`: The literal, case-sensitive group identifier; an empty identifier matches no nodes.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: group is empty or consists only of whitespace.
 - `T:System.ArgumentNullException`: group is null.
 - `T:System.InvalidOperationException`: The method is called from a thread other than the owner thread.
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
@@ -626,11 +626,10 @@ true when at least one current node belongs to the group.
 
 #### Parameters
 
-- `group`: The nonblank, case-sensitive group name.
+- `group`: The literal, case-sensitive group identifier; an empty identifier matches no nodes.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: group is empty or consists only of whitespace.
 - `T:System.ArgumentNullException`: group is null.
 - `T:System.InvalidOperationException`: The method is called from a thread other than the owner thread.
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
@@ -676,13 +675,13 @@ Immediate execution requires the owner thread. Deferred execution may be request
 
 #### Parameters
 
-- `group`: The nonblank, case-sensitive group name.
+- `group`: The literal, case-sensitive group identifier; an empty identifier matches no nodes.
 - `notification`: The notification identifier.
 - `flags`: Ordering and scheduling behavior.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: group is blank or flags is invalid.
+- `T:System.ArgumentException`: flags is invalid.
 - `T:System.ArgumentNullException`: group is null.
 - `T:System.InvalidOperationException`: An immediate operation is called off the owner thread.
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
@@ -712,7 +711,7 @@ protected override System.Void OnNotification(System.Int32 what)
 
 #### Remarks
 
-System lifecycle notifications are propagated through a depth-first snapshot of the live hierarchy after inherited handling. Removed or disposed candidates are skipped and callback failures are reported together.
+System lifecycle notifications are propagated through a depth-first snapshot of the live hierarchy after inherited handling. Removed or disposed candidates are skipped and callback failures are reported together. Reentrant delivery retains independent buffers per nesting depth. References are cleared after every attempt; prepared hierarchy and nesting capacities require no managed allocation on successful delivery.
 
 <a id="member-b1e2105eb810"></a>
 ### `OnPhysicsProcess(System.Double)`
@@ -807,7 +806,7 @@ Thread-safely queues an engine object for deterministic disposal at a future del
 
 #### Remarks
 
-A node attached to this tree is detached before disposal. Detached objects are allowed. This method does not provide cancellation; use Electron2D.Node.QueueFree and Electron2D.Node.CancelFree for cancellable node deletion.
+The target reports IsQueuedForDeletion until execution completes or this tree discards its request. Duplicate requests are independent and cannot be canceled with Node.CancelFree.
 
 #### Parameters
 
@@ -877,7 +876,7 @@ Thread-safely queues a typed setter invocation for a future deferred flush.
 
 #### Remarks
 
-Has the same atomic lifetime and captured-batch behavior as Electron2D.SceneTree.Defer(System.Action).
+Has the same atomic lifetime and queue-draining behavior as Electron2D.SceneTree.Defer(System.Action). A scene-owned typed slot retains the supplied value until callback completion or discard, then clears references and is reused. Value/reference ownership is unchanged. Prepared capacity avoids per-submission capture allocation; first type/capacity growth and allocations performed by the setter remain separate.
 
 #### Parameters
 
@@ -908,14 +907,14 @@ With Electron2D.GroupCallFlags.Unique, the group and setter identify equality; d
 
 #### Parameters
 
-- `group`: The nonblank, case-sensitive group name.
+- `group`: The literal, case-sensitive group identifier; an empty identifier matches no nodes.
 - `setter`: The typed setter to invoke for every eligible node.
 - `value`: The value captured for this operation.
 - `flags`: Ordering and scheduling behavior.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: group is blank or flags is invalid.
+- `T:System.ArgumentException`: flags is invalid.
 - `T:System.ArgumentNullException`: group or setter is null.
 - `T:System.InvalidOperationException`: An immediate operation is called off the owner thread.
 - `T:System.ObjectDisposedException`: The tree has been finalized, or disposal has started or finished.
@@ -999,11 +998,11 @@ protected override System.Void ValidateDisposal()
 
 #### Remarks
 
-Requires the owner thread and rejects disposal re-entered from a frame, input, flush, lifecycle, pause, or scene-change callback.
+Requires the owner thread and rejects disposal re-entered from a frame, input, flush, lifecycle, pause, scene-change callback or a borrowed physics implementation hook.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: The caller is not the owner thread or execution is active.
+- `T:System.InvalidOperationException`: The caller is not the owner thread, execution is active or a physics implementation borrows the tree.
 
 <a id="member-1292f0fb5f30"></a>
 ### `ValidateFinalization()`
@@ -1016,11 +1015,11 @@ protected override System.Void ValidateFinalization()
 
 #### Remarks
 
-Rejects finalization during construction, a frame, input dispatch, a flush, lifecycle, pause, or scene-change delivery.
+Rejects finalization during construction, a frame, input dispatch, a flush, lifecycle, pause, scene-change delivery or a borrowed physics implementation hook.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: Construction is incomplete or execution is active.
+- `T:System.InvalidOperationException`: Construction is incomplete, execution is active or a physics implementation borrows the tree.
 
 <a id="member-c41665ec3f21"></a>
 ### `AutoAcceptQuit`
@@ -1037,7 +1036,7 @@ Gets or sets whether a root window close request automatically requests quit aft
 
 #### Value
 
-True by default.
+Initially sampled from ProjectSettings.AutoAcceptQuit, true by default.
 
 #### Exceptions
 
@@ -1070,6 +1069,51 @@ The selected direct child, or null when no scene is selected.
 - `T:System.ArgumentException`: The assigned node is not a direct child of Electron2D.SceneTree.Root.
 - `T:System.InvalidOperationException`: The caller is not the owner thread.
 - `T:System.ObjectDisposedException`: The tree or assigned node is disposed.
+
+<a id="member-914285d4cd61"></a>
+### `DebugCollisionsHint`
+
+Kind: `property`
+
+```csharp
+public System.Boolean DebugCollisionsHint { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether scene collision geometry, casts, joint markers and contact points are drawn.
+
+#### Remarks
+
+Changes invalidate attached diagnostic nodes, including hidden ones, for their next canvas recording. Ordinary visibility, modulation, clipping, transforms and canvas routing still apply. Drawing consumes authored geometry, cached cast results and bounded contact snapshots from the last completed physics step. GPU worlds read only selected point coordinates when contact diagnostics are enabled; no renderer is started on a server. The tree samples the project shape color at construction; CollisionShape uses its own DebugColor. Contact color and point limit are sampled from project settings at tree construction. If enabling fails, every world receives a disable attempt; the original error precedes any rollback errors. A later frame retries remaining disabled requests before solving. No game controls are added.
+
+#### Value
+
+False initially; diagnostics work in every build configuration.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The tree is finalized or disposed.
+- `T:System.InvalidOperationException`: The caller is not the scene owner thread, a world is stepping or failed, or diagnostic GPU preparation fails.
+- `T:System.ArgumentOutOfRangeException`: The sampled contact limit exceeds addressable diagnostic storage.
+- `T:System.AggregateException`: Diagnostic preparation and one or more rollback operations failed.
+
+<a id="member-4c924ff200e2"></a>
+### `DebugNavigationHint`
+
+Kind: `property`
+
+```csharp
+public System.Boolean DebugNavigationHint { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether tile navigation polygons are drawn when their visibility mode is Default.
+
+#### Remarks
+
+Changes invalidate attached tile canvases. Ordinary visibility, transforms and clipping still apply.
 
 <a id="member-21d79a55fb12"></a>
 ### `DebugPathsHint`
@@ -1108,11 +1152,11 @@ public Electron2D.Node EditedSceneRoot { get; set; }
 
 #### Summary
 
-Gets or selects the root of the scene whose configuration warnings are being inspected.
+Gets or selects the root of the scene selected for configuration warnings and control authoring previews.
 
 #### Remarks
 
-This is a borrowed tooling selection, independent of packed-scene ownership. It enables warning change events only for the selected subtree, without enabling an editor or changing processing. Exiting the tree clears the selection before NodeRemoved. Selection itself emits no warning-change event.
+This is a borrowed tooling selection, independent of packed-scene ownership. It enables warning change events, node authoring-state observations and control-specific authoring previews only for the selected subtree, without enabling an editor or changing general scene processing policy. Exiting the tree clears the selection before NodeRemoved. Selection itself emits no warning-change event.
 
 #### Value
 
@@ -1178,7 +1222,7 @@ Gets or sets whether pause-aware processing and timers are paused.
 
 #### Remarks
 
-On an actual change, the new state is stored first and the hierarchy is synchronously traversed depth-first. Each node's child snapshot is taken only after that node's notification returns, so re-entrant hierarchy changes can affect the remainder of the same traversal. A live attached node is notified at most once even when it is reparented, and removed or disposed candidates are skipped. Notification failures do not roll the state back and are collected after traversal completes.
+On an actual change, the new state is stored first and the hierarchy is synchronously traversed depth-first. Only changes in callback eligibility notify: Pausable/Inherit pause while WhenPaused unpauses, and conversely on resume. Always/Disabled remain silent. Tree-driven numerical integration stops while paused even for Always callbacks; explicit steps of caller-owned physics spaces remain independent. Prepared traversal capacity is retained. Each node's child snapshot is taken only after that node's notification returns, so re-entrant hierarchy changes can affect the remainder of the same traversal. A live attached node is notified at most once even when it is reparented, and removed or disposed candidates are skipped. Notification failures do not roll the state back and are collected after traversal completes.
 
 #### Value
 
@@ -1215,7 +1259,33 @@ Sampled from Electron2D.ProjectSettings.PhysicsInterpolation at construction; fa
 
 - `T:System.InvalidOperationException`: The caller is not the scene owner thread.
 - `T:System.ObjectDisposedException`: The scene tree is finalized or disposed.
-- `T:System.AggregateException`: A reset notification callback failed after later descendants were attempted.
+- `T:System.AggregateException`: A retained transform getter or reset callback failed after later resets and descendants were attempted.
+
+<a id="member-72ec30296a3d"></a>
+### `QuitOnGoBack`
+
+Kind: `property`
+
+```csharp
+public System.Boolean QuitOnGoBack { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether the root window's system back signal requests application quit.
+
+#### Remarks
+
+The policy is evaluated after containing-window notifications and before public GoBackRequested subscribers. A notification handler can disable it; a later signal handler can request its own exit code. Blocking the root window's signals suppresses this policy as well as its signal subscribers. Requests for child windows do not quit this tree.
+
+#### Value
+
+Initially sampled from ProjectSettings.QuitOnGoBack, true by default, independently of AutoAcceptQuit.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The caller is not the owner thread.
+- `T:System.ObjectDisposedException`: The tree is finalized or disposed.
 
 <a id="member-9201e5937225"></a>
 ### `Root`

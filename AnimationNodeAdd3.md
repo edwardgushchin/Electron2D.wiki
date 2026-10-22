@@ -35,7 +35,6 @@ public sealed class Electron2D.AnimationNodeAdd3
 | [`protected override System.String OnGetCaption()`](#member-6840e10d534b) | method |  |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.AnimationParameter> OnGetParameterList()`](#member-445eaaa4ab2c) | method |  |
 | [`protected override System.Boolean OnHasFilter()`](#member-1e2eadf79e56) | method |  |
-| [`protected override System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)`](#member-1ac0811b4a7f) | method |  |
 
 ## Member Details
 
@@ -103,13 +102,4 @@ Kind: `method`
 
 ```csharp
 protected override System.Boolean OnHasFilter()
-```
-
-<a id="member-1ac0811b4a7f"></a>
-### `OnProcess(System.Double, System.Boolean, System.Boolean, System.Boolean)`
-
-Kind: `method`
-
-```csharp
-protected override System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)
 ```

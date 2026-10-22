@@ -38,7 +38,6 @@ Catalogs remain caller-owned. Their edits and locale changes are visible without
 | [`public System.Void Clear()`](#member-08b336219fd4) | method | Unregisters all catalogs without disposing them. |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-2fdec9e3627f) | method |  |
 | [`public Electron2D.Translation[] FindTranslations(System.String locale, System.Boolean exact)`](#member-22eb58e6de6a) | method | Returns a snapshot of catalogs matching a locale exactly or by language. |
-| [`public Electron2D.Translation GetTranslationObject(System.String locale)`](#member-0400c842e78c) | method | Gets the highest-scoring matching catalog, or null when none matches. |
 | [`public Electron2D.Translation[] GetTranslations()`](#member-dca766e997a5) | method | Returns a snapshot of registered catalogs in registration order. |
 | [`public System.Boolean HasTranslation(Electron2D.Translation translation)`](#member-e50e048f68fb) | method | Reports whether a resource is registered by identity. |
 | [`public System.Boolean HasTranslationForLocale(System.String locale, System.Boolean exact)`](#member-81b505d60c6c) | method | Reports whether any catalog matches a locale. |
@@ -130,23 +129,6 @@ Returns a snapshot of catalogs matching a locale exactly or by language.
 - `locale`: The requested locale.
 - `exact`: Whether a normalized exact match is required.
 
-<a id="member-0400c842e78c"></a>
-### `GetTranslationObject(System.String)`
-
-Kind: `method`
-
-```csharp
-public Electron2D.Translation GetTranslationObject(System.String locale)
-```
-
-#### Summary
-
-Gets the highest-scoring matching catalog, or null when none matches.
-
-#### Parameters
-
-- `locale`: The requested locale.
-
 <a id="member-dca766e997a5"></a>
 ### `GetTranslations()`
 
@@ -208,9 +190,23 @@ public System.String Pseudolocalize(System.String message)
 
 Applies this domain's configured pseudolocalization transforms to a string.
 
+#### Remarks
+
+Override and padding count Unicode code points; unpaired UTF-16 units each count as one and remain unchanged outside override. Empty input bypasses affixes. Enabled state does not affect this explicit operation. First use of an input identity or changed transform values prepares an output outside a hot interval. Weak keys do not retain retired inputs, and disposal clears prepared results. Catalog lookup results remain live.
+
+#### Returns
+
+The transformed string, reusing the prepared result for the same input object and transform options.
+
 #### Parameters
 
 - `message`: The string to transform.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The message is null.
+- `T:System.ObjectDisposedException`: The domain is disposed.
+- `T:System.OverflowException`: The padding length cannot be represented.
 
 <a id="member-b18640ceedd2"></a>
 ### `RemoveTranslation(Electron2D.Translation)`
@@ -242,6 +238,10 @@ public System.String Translate(System.String message, System.String context = ""
 
 Resolves a singular message using this domain's catalogs, effective culture and project fallback.
 
+#### Remarks
+
+Catalogs compete by default-aware locale score before the configured fallback. Live edits remain visible; prepared locale identities and registration snapshots avoid repeated managed allocations.
+
 #### Parameters
 
 - `message`: The source message.
@@ -259,6 +259,10 @@ public System.String TranslatePlural(System.String singular, System.String plura
 #### Summary
 
 Resolves a plural message using this domain's catalogs, effective culture and project fallback.
+
+#### Remarks
+
+Catalogs compete by default-aware locale score before the configured fallback. Live edits remain visible; prepared locale identities and registration snapshots avoid repeated managed allocations.
 
 #### Parameters
 

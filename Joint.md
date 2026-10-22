@@ -23,7 +23,7 @@ public abstract class Electron2D.Joint
 
 ### Remarks
 
-Node paths resolve from this node. A valid connection is built after both bodies enter the tree and is removed before either backend body leaves. The anchor is sampled at connection time; moving this node alone does not retune it. Concrete engine-owned subclasses supply the constraint.
+Node paths resolve from this node. A valid connection is built after both bodies enter the tree and is removed before either backend body leaves. The anchor is sampled at connection time; moving this node alone does not retune it. Concrete engine-owned subclasses supply the constraint. Path, geometry and parameter writes reject while a selected numerical hook is borrowed, including initial attachment and unchanged assignments. Server clear and connection replacement share this guard. Accepted server make/clear ownership survives selected factory, attachment and cleanup errors. A started clear commits an empty connection even when cleanup reports failure. Ordinary game callbacks may author the next interval. Scene departure retains the joint through TreeExiting; engine membership cleanup then releases it even when a user exit callback fails. NodeA/NodeB also allow managed path authoring from the current processing group. Native connection work remains on the owner before the next fixed step; other joint parameters retain their numerical guards. Typed parameter writes retain their requested value after selected publication errors and retry pending channels before a world query, capture or active positive step; equal setters also retry.
 
 **Inherits:** [Entity](Entity)
 
@@ -38,10 +38,13 @@ Node paths resolve from this node. A valid connection is built after both bodies
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-27da130bc726) | method |  |
 | [`public Electron2D.RID GetRID()`](#member-c507d08528ef) | method | Gets the stable physics server identity of this scene joint. |
 | [`protected override System.Void OnEnterTree()`](#member-1d2c56b59b7b) | method |  |
-| [`protected override System.Void OnExitTree()`](#member-dced7462789d) | method |  |
+| [`protected override System.Void OnNotification(System.Int32 what)`](#member-5017211e43ce) | method |  |
 | [`protected override System.Void OnReady()`](#member-98a483ab2305) | method |  |
 | [`protected override System.Void ValidateDisposal()`](#member-46e3cc2a9f80) | method | Checks scene and dependent joint world ownership before beginning disposal. |
+| [`public System.Single Bias { get; set; }`](#member-4a2e4d7ada92) | property | Gets or sets the fraction of positional joint error requested for correction per substep. |
 | [`public System.Boolean DisableCollision { get; set; }`](#member-2f6dd4b09a33) | property | Gets or sets whether the connected bodies omit mutual contacts. |
+| [`public System.Single MaxBias { get; set; }`](#member-3774551ed48e) | property | Gets or sets the maximum positional correction speed. |
+| [`public System.Single MaxForce { get; set; }`](#member-df0932ee11be) | property | Gets or sets the joint's per-second impulse budget. |
 | [`public System.String NodeA { get; set; }`](#member-827135097eec) | property | Gets or sets the node path to the first physics body. |
 | [`public System.String NodeB { get; set; }`](#member-1df185851396) | property | Gets or sets the node path to the second physics body. |
 
@@ -116,14 +119,18 @@ Kind: `method`
 protected override System.Void OnEnterTree()
 ```
 
-<a id="member-dced7462789d"></a>
-### `OnExitTree()`
+<a id="member-5017211e43ce"></a>
+### `OnNotification(System.Int32)`
 
 Kind: `method`
 
 ```csharp
-protected override System.Void OnExitTree()
+protected override System.Void OnNotification(System.Int32 what)
 ```
+
+#### Remarks
+
+Records local pin, groove or spring anchor markers when scene collision diagnostics are enabled.
 
 <a id="member-98a483ab2305"></a>
 ### `OnReady()`
@@ -151,6 +158,31 @@ Checks scene and dependent joint world ownership before beginning disposal.
 
 - `T:System.InvalidOperationException`: A related active world is off-owner or stepping.
 
+<a id="member-4a2e4d7ada92"></a>
+### `Bias`
+
+Kind: `property`
+
+```csharp
+public System.Single Bias { get; set; }
+```
+
+#### Summary
+
+Gets or sets the fraction of positional joint error requested for correction per substep.
+
+#### Remarks
+
+Pin and groove use this for anchor and limit recovery. Springs use their force coefficients and have no positional recovery rows. Live changes wake connected bodies; sampled anchors remain unchanged.
+
+#### Value
+
+A finite value from zero to one. Zero inherits the space constraint bias, initially 0.2.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The value is outside the finite zero-to-one range.
+
 <a id="member-2f6dd4b09a33"></a>
 ### `DisableCollision`
 
@@ -166,7 +198,7 @@ Gets or sets whether the connected bodies omit mutual contacts.
 
 #### Remarks
 
-Changing this value refreshes endpoint fixtures and the pair contribution used by body motion tests. Other joints and explicit body exceptions can independently retain suppression.
+Changing this value refreshes contact policy and the pair contribution used by body motion tests. Numerical implementation hooks reject writes before changing this policy. Other joints and explicit body exceptions can independently retain suppression. A selected publication failure retains this requested flag and its common contribution for retry before a world query, capture or active positive step; an equal setter retries too.
 
 #### Value
 
@@ -174,7 +206,57 @@ True by default. A change updates contact policy without resampling the local an
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: An attached write is off the owner thread or occurs during a solver step.
+- `T:System.InvalidOperationException`: An attached write violates owner, solver-phase, numerical-borrow or failed-world access rules.
+
+<a id="member-3774551ed48e"></a>
+### `MaxBias`
+
+Kind: `property`
+
+```csharp
+public System.Single MaxBias { get; set; }
+```
+
+#### Summary
+
+Gets or sets the maximum positional correction speed.
+
+#### Remarks
+
+The vector cap is additionally bounded by the world's 200-unit correction guard. Zero disables positional recovery while preserving velocity constraints. Springs have no positional recovery rows. This projects the shared server setting and is stored in packed scenes.
+
+#### Value
+
+A finite nonnegative cap in scene units per second for linear correction and radians per second for angular stops; defaults to System.Single.MaxValue.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The value is negative or nonfinite.
+
+<a id="member-df0932ee11be"></a>
+### `MaxForce`
+
+Kind: `property`
+
+```csharp
+public System.Single MaxForce { get; set; }
+```
+
+#### Summary
+
+Gets or sets the joint's per-second impulse budget.
+
+#### Remarks
+
+Linear impulse uses kilograms times scene units per second, and the separate pure-angular channel uses kilograms times squared scene units per second. Each substep permits this value times its duration in each channel. All linear axes share a vector budget. Springs cap their combined elastic and damping impulse. The pin motor torque limit remains an additional cap. Live edits wake connected bodies and clear old impulses. This projects the shared server setting and is stored in packed scenes.
+
+#### Value
+
+A finite nonnegative scalar, or the default System.Single.MaxValue for no cap.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The value is negative or nonfinite.
 
 <a id="member-827135097eec"></a>
 ### `NodeA`
@@ -200,7 +282,7 @@ An empty path by default. An unresolved or non-body path leaves the joint unconf
 #### Exceptions
 
 - `T:System.ArgumentNullException`: The assigned path is null.
-- `T:System.InvalidOperationException`: An attached write is off the owner thread or occurs during a solver step.
+- `T:System.InvalidOperationException`: The joint is outside the current processing group or a numerical hook is borrowed.
 
 <a id="member-1df185851396"></a>
 ### `NodeB`
@@ -226,4 +308,4 @@ An empty path by default. Both paths must resolve to distinct attached bodies.
 #### Exceptions
 
 - `T:System.ArgumentNullException`: The assigned path is null.
-- `T:System.InvalidOperationException`: An attached write is off the owner thread or occurs during a solver step.
+- `T:System.InvalidOperationException`: The joint is outside the current processing group or a numerical hook is borrowed.

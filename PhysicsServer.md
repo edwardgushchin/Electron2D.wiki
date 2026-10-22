@@ -23,7 +23,7 @@ public sealed class Electron2D.PhysicsServer
 
 ### Remarks
 
-Public static operations delegate to the retained service object; its state, identity and ownership remain object-scoped.
+Public static operations delegate to the retained service object; its state, identity and ownership remain object-scoped. Body/Area shape-slot and filter writes, shared server-shape data replacement and release reject while an attached implementation hook is borrowed, before changing retained authoring. This includes partial initial attachment. Body force, mass, integration, motion, sleep and callback authoring, Area/default-world fields, and all common/concrete joint parameters reject writes during selected numerical hooks, including initial attachment and unchanged assignments. Scene paths, geometry, clear and connection replacement use the same guard. Both incoming body owners are checked before preparing either body for a new connection. Authored parameter reads do not prepare solver state. Automatic inertia/center reads may prepare current geometry and reject numerical borrowing before doing so. Shared shape correction policy preflights every scene/raw user before mutation, including equal writes; accepted edits preserve exact geometry. Guarded authored reads remain available; ordinary body-state extension forwarding and post-solver callbacks keep their write access. Caller-owned release preflights access before mutation, then completes retirement and preserves all cleanup errors. Departure observers cannot rebind or recursively release the retiring collider. World sleep/contact profiles, solver iterations and default constraint bias retain accepted input through publication errors. Equal writes retry an incomplete family; live queries, checkpoint/portable preparation and active positive steps finish pending policy before numerical use. Authored getters remain non-preparing; skipped steps and retirement do not retry.
 
 **Inherits:** [ElectronObject](ElectronObject)
 
@@ -34,10 +34,13 @@ Public static operations delegate to the retained service object; its state, ide
 | Member | Kind | Summary |
 | --- | --- | --- |
 | [`public static System.Void AreaAddShape(Electron2D.RID area, Electron2D.RID shape, System.Nullable<Electron2D.Transform> transform = null, System.Boolean disabled = false)`](#member-a292aa8eb912) | method | Adds a typed server shape to an Area sensor as one indexed owner slot. |
+| [`public static System.Void AreaAttachCanvasInstanceID(Electron2D.RID area, System.UInt64 id)`](#member-d21e08fe8b18) | method | Assigns an Area's exact canvas association for point queries. |
+| [`public static System.Void AreaAttachObject(Electron2D.RID area, Electron2D.ElectronObject instance)`](#member-8b901242de17) | method | Borrows the object instance reported for an Area in queries and overlap callbacks. |
 | [`public static System.Void AreaClearShapes(Electron2D.RID area)`](#member-bae2fa7f1a7b) | method | Removes all Area slots and sensor fixtures without freeing their shape resources. |
 | [`public static Electron2D.RID AreaCreate()`](#member-9eb5f32ad7c9) | method | Creates a detached sensor Area with layer and mask one. |
 | [`public static System.Single AreaGetAngularDamp(Electron2D.RID area)`](#member-4721a06bae58) | method | Gets signed angular damping in inverse seconds. |
 | [`public static Electron2D.Area.SpaceOverride AreaGetAngularDampSpaceOverride(Electron2D.RID area)`](#member-ed98ca1aede9) | method | Gets the angular damping reduction mode. |
+| [`public static System.UInt64 AreaGetCanvasInstanceID(Electron2D.RID area)`](#member-146b890ef923) | method | Gets an Area's retained canvas association for point queries. |
 | [`public static System.UInt32 AreaGetCollisionLayer(Electron2D.RID area)`](#member-f9b283b23615) | method | Gets the Area's 32 collision-layer bits. |
 | [`public static System.UInt32 AreaGetCollisionMask(Electron2D.RID area)`](#member-c27f28176c53) | method | Gets the Area's directional overlap mask. |
 | [`public static System.Single AreaGetGravity(Electron2D.RID area)`](#member-5bf78d3c5af5) | method | Gets signed gravity strength in scene units per second squared. |
@@ -47,6 +50,7 @@ Public static operations delegate to the retained service object; its state, ide
 | [`public static Electron2D.Vector2 AreaGetGravityVector(Electron2D.RID area)`](#member-0692b83b5c07) | method | Gets the unnormalized direction or local point center. |
 | [`public static System.Single AreaGetLinearDamp(Electron2D.RID area)`](#member-d955323fc7eb) | method | Gets signed linear damping in inverse seconds. |
 | [`public static Electron2D.Area.SpaceOverride AreaGetLinearDampSpaceOverride(Electron2D.RID area)`](#member-cdca9b8a84aa) | method | Gets the linear damping reduction mode. |
+| [`public static System.UInt64 AreaGetObjectInstanceID(Electron2D.RID area)`](#member-072e88ef66c1) | method | Gets an Area's retained object instance ID. |
 | [`public static System.Int32 AreaGetPriority(Electron2D.RID area)`](#member-0804356ff4a6) | method | Gets the integer reduction priority; larger values run first. |
 | [`public static Electron2D.RID AreaGetShape(Electron2D.RID area, System.Int32 index)`](#member-37f4c979d522) | method | Returns the current shape resource RID at an Area's global logical index. |
 | [`public static System.Int32 AreaGetShapeCount(Electron2D.RID area)`](#member-4e0804343b72) | method | Gets the number of indexed shape slots on an Area, including disabled slots. |
@@ -67,7 +71,7 @@ Public static operations delegate to the retained service object; its state, ide
 | [`public static System.Void AreaSetLinearDamp(Electron2D.RID area, System.Single value)`](#member-58b8e9bce57f) | method | Sets signed linear damping in inverse seconds. |
 | [`public static System.Void AreaSetLinearDampSpaceOverride(Electron2D.RID area, Electron2D.Area.SpaceOverride value)`](#member-f26e182925a4) | method | Sets the linear damping reduction mode. |
 | [`public static System.Void AreaSetMonitorCallback(Electron2D.RID area, System.Action<Electron2D.PhysicsServer.AreaBodyStatus, Electron2D.RID, System.UInt64, System.Int32, System.Int32> callback)`](#member-2a3f0e1e063b) | method | Sets or clears the receiver's body-pair overlap callback. |
-| [`public static System.Void AreaSetMonitorable(Electron2D.RID area, System.Boolean monitorable)`](#member-063269da581d) | method | Sets whether scene monitoring Areas may detect a server-created Area. |
+| [`public static System.Void AreaSetMonitorable(Electron2D.RID area, System.Boolean monitorable)`](#member-063269da581d) | method | Sets whether other monitoring Areas may detect this scene or server Area. |
 | [`public static System.Void AreaSetPriority(Electron2D.RID area, System.Int32 value)`](#member-8e7d9767618c) | method | Sets the integer reduction priority; larger values run first. |
 | [`public static System.Void AreaSetShape(Electron2D.RID area, System.Int32 index, Electron2D.RID shape)`](#member-e919e9a2a94e) | method | Replaces one Area's slot resource while retaining its index and local policies. |
 | [`public static System.Void AreaSetShapeDisabled(Electron2D.RID area, System.Int32 index, System.Boolean disabled)`](#member-a622571f9337) | method | Enables or disables one indexed Area shape slot. |
@@ -85,40 +89,61 @@ Public static operations delegate to the retained service object; its state, ide
 | [`public static System.Void BodyApplyImpulse(Electron2D.RID body, Electron2D.Vector2 impulse, Electron2D.Vector2 position = default)`](#member-bdaacac154fc) | method | Applies an instantaneous positioned impulse using the current mass profile. |
 | [`public static System.Void BodyApplyTorque(Electron2D.RID body, System.Single torque)`](#member-c34d405ec893) | method | Applies torque for the next eligible fixed step. |
 | [`public static System.Void BodyApplyTorqueImpulse(Electron2D.RID body, System.Single impulse)`](#member-65248f2dc7bd) | method | Applies an instantaneous angular impulse. |
+| [`public static System.Void BodyAttachCanvasInstanceID(Electron2D.RID body, System.UInt64 id)`](#member-1d4728e90ec6) | method | Assigns a body's exact canvas association for point queries. |
+| [`public static System.Void BodyAttachObject(Electron2D.RID body, Electron2D.ElectronObject instance)`](#member-9235ff3c0558) | method | Borrows the object instance reported by a body's queries and contacts. |
 | [`public static System.Void BodyClearShapes(Electron2D.RID body)`](#member-338676a58112) | method | Removes all body slots and fixtures without freeing their shape resources. |
+| [`public static System.Boolean BodyCollideShape(Electron2D.RID body, System.Int32 index, Electron2D.RID shape, Electron2D.Transform pose, Electron2D.Vector2 motion, System.Span<Electron2D.Vector2> contacts, out System.Int32 count)`](#member-f7a80902c352) | method | Tests one logical body shape slot against an independently swept shape resource. |
 | [`public static Electron2D.RID BodyCreate()`](#member-eafddba1bb5b) | method | Creates a detached rigid body with layer and mask one. |
 | [`public static System.Single BodyGetAngularDamp(Electron2D.RID body)`](#member-736cde9f8f19) | method | Gets configured angular damping in inverse seconds. |
 | [`public static Electron2D.RigidBody.DampMode BodyGetAngularDampMode(Electron2D.RID body)`](#member-f63eb66fdb9c) | method | Gets the angular damping combination policy. |
+| [`public static System.Single BodyGetAngularVelocity(Electron2D.RID body)`](#member-547f8c53d21c) | method | Gets current angular contact velocity, including virtual surface and completed target motion. |
 | [`public static System.Single BodyGetBounce(Electron2D.RID body)`](#member-5e9ba7421829) | method | Gets effective signed restitution, including the scene material projection. |
+| [`public static System.Boolean BodyGetCanSleep(Electron2D.RID body)`](#member-f3145383642a) | method | Gets retained automatic sleep permission. |
+| [`public static System.UInt64 BodyGetCanvasInstanceID(Electron2D.RID body)`](#member-0ab40b4148e4) | method | Gets a body's retained canvas association for point queries. |
 | [`public static Electron2D.Vector2 BodyGetCenterOfMass(Electron2D.RID body)`](#member-ad21542ced19) | method | Gets the configured or most recently resolved local center of mass. |
+| [`public static System.UInt32 BodyGetCollisionLayer(Electron2D.RID body)`](#member-ef8322c388fe) | method | Gets a body's complete 32-bit collision-layer mask. |
+| [`public static System.UInt32 BodyGetCollisionMask(Electron2D.RID body)`](#member-a2b448f5b94c) | method | Gets a body's complete 32-bit collision-mask value. |
+| [`public static System.Single BodyGetCollisionPriority(Electron2D.RID body)`](#member-0cf0946129b0) | method | Gets a scene or server body's relative penetration-recovery priority. |
 | [`public static Electron2D.Vector2 BodyGetConstantForce(Electron2D.RID body)`](#member-e5569b28529f) | method | Returns the persistent global force in scene units. |
 | [`public static System.Single BodyGetConstantTorque(Electron2D.RID body)`](#member-763e5168b650) | method | Returns persistent torque in scene units. |
+| [`public static System.Single BodyGetContactsReportedDepthThreshold(Electron2D.RID body)`](#member-942e75e0f1d6) | method | Gets a body's retained scene-unit contact reporting threshold. |
+| [`public static Electron2D.CCDMode BodyGetContinuousCollisionDetectionMode(Electron2D.RID body)`](#member-45ffe83339aa) | method | Returns a scene or server body's configured continuous collision detection mode. |
 | [`public static Electron2D.PhysicsDirectBodyState BodyGetDirectState(Electron2D.RID body)`](#member-75915482dd78) | method | Gets a live owner-thread view of an attached body, or null while detached. |
 | [`public static System.Single BodyGetFriction(Electron2D.RID body)`](#member-f28cdcd32251) | method | Gets effective signed friction, including a scene material projection. |
 | [`public static System.Single BodyGetGravityScale(Electron2D.RID body)`](#member-1189acd338b9) | method | Gets the body's configured gravity multiplier. |
 | [`public static System.Single BodyGetInertia(Electron2D.RID body)`](#member-3742aba06f2d) | method | Gets configured or most recently resolved rotational inertia in scene units. |
 | [`public static System.Single BodyGetLinearDamp(Electron2D.RID body)`](#member-a066c705ffcc) | method | Gets configured linear damping in inverse seconds. |
 | [`public static Electron2D.RigidBody.DampMode BodyGetLinearDampMode(Electron2D.RID body)`](#member-66d3189fa9c9) | method | Gets the linear damping combination policy. |
+| [`public static Electron2D.Vector2 BodyGetLinearVelocity(Electron2D.RID body)`](#member-8d9eeebc0332) | method | Gets current linear contact velocity, including virtual surface and completed target motion. |
 | [`public static System.Single BodyGetMass(Electron2D.RID body)`](#member-9db2f00145d6) | method | Gets the body's configured mass in kilograms. |
 | [`public static System.Int32 BodyGetMaxContactsReported(Electron2D.RID body)`](#member-2f0d98acb484) | method | Gets the body's configured contact-point limit. |
 | [`public static Electron2D.PhysicsServer.BodyMode BodyGetMode(Electron2D.RID body)`](#member-915ce41d1f57) | method | Gets the body's current motion mode. |
+| [`public static System.UInt64 BodyGetObjectInstanceID(Electron2D.RID body)`](#member-4625e15f0c30) | method | Gets a body's retained object instance ID. |
 | [`public static Electron2D.RID BodyGetShape(Electron2D.RID body, System.Int32 index)`](#member-dc8c93c3e5a5) | method | Returns the current shape resource RID at a body's global logical index. |
 | [`public static System.Int32 BodyGetShapeCount(Electron2D.RID body)`](#member-92587ee5bcdd) | method | Gets the number of indexed shape slots on a body, including disabled slots. |
 | [`public static Electron2D.Transform BodyGetShapeTransform(Electron2D.RID body, System.Int32 index)`](#member-7fa41fa16c5a) | method | Returns a body's effective slot-local translation and rotation. |
+| [`public static System.Boolean BodyGetSleeping(Electron2D.RID body)`](#member-d0c3b4b12270) | method | Gets whether the current body is inactive in the solver. |
 | [`public static Electron2D.RID BodyGetSpace(Electron2D.RID body)`](#member-0fae46b0329d) | method | Gets the current body space, or an empty RID while detached. |
-| [`public static Electron2D.Transform BodyGetTransform(Electron2D.RID body)`](#member-d9b0e189eab2) | method | Returns the body's current solver transform. |
+| [`public static Electron2D.Transform BodyGetTransform(Electron2D.RID body)`](#member-d9b0e189eab2) | method | Returns current scene presentation or the server body's current solver transform. |
+| [`public static System.Void BodyGetTransform(Electron2D.RID space, System.ReadOnlySpan<Electron2D.RID> bodies, System.Span<Electron2D.Transform> transforms)`](#member-84ee0a1bf0f6) | method | Copies current poses for a caller-selected body sequence attached to one space. |
 | [`public static System.Boolean BodyIsOmittingForceIntegration(Electron2D.RID body)`](#member-22ae4e91f9e7) | method | Tests whether a body omits automatic force integration. |
 | [`public static System.Void BodyRemoveCollisionException(Electron2D.RID body, Electron2D.RID exceptedBody)`](#member-1b4eb0a56f58) | method | Removes one body-owned collision exception entry. |
 | [`public static System.Void BodyRemoveShape(Electron2D.RID body, System.Int32 index)`](#member-98e5d645d52a) | method | Removes one indexed body shape slot and its fixtures. |
 | [`public static System.Void BodyResetMassProperties(Electron2D.RID body)`](#member-1e557b7c1c40) | method | Restores automatic center and inertia while retaining configured body mass. |
 | [`public static System.Void BodySetAngularDamp(Electron2D.RID body, System.Single damp)`](#member-84ba2cbed31c) | method | Sets signed angular damping in inverse seconds. |
 | [`public static System.Void BodySetAngularDampMode(Electron2D.RID body, Electron2D.RigidBody.DampMode mode)`](#member-0c49afcb1d67) | method | Chooses whether body angular damping combines with or replaces selected fields. |
+| [`public static System.Void BodySetAngularVelocity(Electron2D.RID body, System.Single velocity)`](#member-040ef16f1cf8) | method | Sets finite angular velocity, or virtual surface rotation for a static or kinematic body. |
+| [`public static System.Void BodySetAxisVelocity(Electron2D.RID body, Electron2D.Vector2 axisVelocity)`](#member-04c97d7e783a) | method | Replaces linear velocity along the supplied axis, preserving its perpendicular component. |
 | [`public static System.Void BodySetBounce(Electron2D.RID body, System.Single bounce)`](#member-f81e52b21e4f) | method | Sets signed restitution; negative values project absorbent-surface subtraction. |
+| [`public static System.Void BodySetCanSleep(Electron2D.RID body, System.Boolean canSleep)`](#member-e908d6a1ecfc) | method | Sets automatic sleep permission, waking a dynamic body when disabled. |
 | [`public static System.Void BodySetCenterOfMass(Electron2D.RID body, Electron2D.Vector2 center)`](#member-b19c35e1ecd1) | method | Sets a custom center of mass relative to body origin in local scene units. |
-| [`public static System.Void BodySetCollisionLayer(Electron2D.RID body, System.UInt32 layer)`](#member-f8a683a5943b) | method | Sets a body's 32 collision-layer bits. |
-| [`public static System.Void BodySetCollisionMask(Electron2D.RID body, System.UInt32 mask)`](#member-78e2daf9362c) | method | Sets a body's 32 collision-mask bits. |
+| [`public static System.Void BodySetCollisionLayer(Electron2D.RID body, System.UInt32 layer)`](#member-f8a683a5943b) | method | Sets a body's 32 collision-layer bits without replacing its geometry. |
+| [`public static System.Void BodySetCollisionMask(Electron2D.RID body, System.UInt32 mask)`](#member-78e2daf9362c) | method | Sets a body's 32 collision-mask bits without replacing its geometry. |
+| [`public static System.Void BodySetCollisionPriority(Electron2D.RID body, System.Single priority)`](#member-c88051a3f1ce) | method | Sets how strongly body-motion recovery favors separation from this body. |
 | [`public static System.Void BodySetConstantForce(Electron2D.RID body, Electron2D.Vector2 force)`](#member-2b010dfdc541) | method | Replaces the persistent global force. |
 | [`public static System.Void BodySetConstantTorque(Electron2D.RID body, System.Single torque)`](#member-0508e05ad793) | method | Replaces the persistent torque. |
+| [`public static System.Void BodySetContactsReportedDepthThreshold(Electron2D.RID body, System.Single threshold)`](#member-5285ef714826) | method | Sets the minimum signed penetration depth included in future body contact reports. |
+| [`public static System.Void BodySetContinuousCollisionDetectionMode(Electron2D.RID body, Electron2D.CCDMode mode)`](#member-ab6cec7897b0) | method | Sets a scene or server body's continuous collision detection mode. |
 | [`public static System.Void BodySetForceIntegrationCallback(Electron2D.RID body, System.Action<Electron2D.PhysicsDirectBodyState> callback)`](#member-5bfac7b1fdb7) | method | Sets or clears the body's post-solver force-integration callback. |
 | [`public static System.Void BodySetForceIntegrationCallback<T>(Electron2D.RID body, Action<Electron2D.PhysicsDirectBodyState, T> callback, T userData)`](#member-eca8e07c5ca4) | method | Sets a post-solver force callback with strongly typed user data. |
 | [`public static System.Void BodySetFriction(Electron2D.RID body, System.Single friction)`](#member-28ebc1432292) | method | Sets signed friction; negative values project rough-surface precedence. |
@@ -126,7 +151,7 @@ Public static operations delegate to the retained service object; its state, ide
 | [`public static System.Void BodySetInertia(Electron2D.RID body, System.Single inertia)`](#member-7e18f65f9379) | method | Sets rotational inertia in kilograms times squared scene units. |
 | [`public static System.Void BodySetLinearDamp(Electron2D.RID body, System.Single damp)`](#member-a0d8096e6cc9) | method | Sets signed linear damping in inverse seconds. |
 | [`public static System.Void BodySetLinearDampMode(Electron2D.RID body, Electron2D.RigidBody.DampMode mode)`](#member-bd6c85be064b) | method | Chooses whether body linear damping combines with or replaces selected fields. |
-| [`public static System.Void BodySetLinearVelocity(Electron2D.RID body, Electron2D.Vector2 velocity)`](#member-2905c2757f99) | method | Sets the body's finite linear velocity in scene units per second. |
+| [`public static System.Void BodySetLinearVelocity(Electron2D.RID body, Electron2D.Vector2 velocity)`](#member-2905c2757f99) | method | Sets finite linear velocity, or virtual surface velocity for a static or kinematic body. |
 | [`public static System.Void BodySetMass(Electron2D.RID body, System.Single mass)`](#member-2fb247fe74c5) | method | Sets a body's positive finite mass in kilograms. |
 | [`public static System.Void BodySetMaxContactsReported(Electron2D.RID body, System.Int32 amount)`](#member-31d3d450c8b5) | method | Sets the maximum retained contact-point count for a body. |
 | [`public static System.Void BodySetMode(Electron2D.RID body, Electron2D.PhysicsServer.BodyMode mode)`](#member-aef6a8520e63) | method | Changes a body among static, kinematic and dynamic modes. |
@@ -135,14 +160,16 @@ Public static operations delegate to the retained service object; its state, ide
 | [`public static System.Void BodySetShapeAsOneWayCollision(Electron2D.RID body, System.Int32 index, System.Boolean enable, System.Single margin, System.Nullable<Electron2D.Vector2> direction = null)`](#member-5d78afed0157) | method | Changes one body slot's one-way policy for contacts and body motion tests. |
 | [`public static System.Void BodySetShapeDisabled(Electron2D.RID body, System.Int32 index, System.Boolean disabled)`](#member-74a2879df9a8) | method | Enables or disables one indexed body shape slot. |
 | [`public static System.Void BodySetShapeTransform(Electron2D.RID body, System.Int32 index, Electron2D.Transform transform)`](#member-1458ef12eb76) | method | Changes one body slot's local pose without moving the body or other slots. |
+| [`public static System.Void BodySetSleeping(Electron2D.RID body, System.Boolean sleeping)`](#member-197bcfec29c0) | method | Sets dynamic sleep state; sleeping clears velocity and waking retains pending forces. |
 | [`public static System.Void BodySetSpace(Electron2D.RID body, Electron2D.RID space)`](#member-f36b0f27c7d9) | method | Moves a body into a live space, or detaches it with an empty RID. |
 | [`public static System.Void BodySetStateSyncCallback(Electron2D.RID body, System.Action<Electron2D.PhysicsDirectBodyState> callback)`](#member-ca9ea8b5ee9a) | method | Sets or clears an owner-thread observer of the body's solved state. |
 | [`public static System.Void BodySetTransform(Electron2D.RID body, Electron2D.Transform transform)`](#member-e9aeef070444) | method | Changes a body's translation and rotation in scene units. |
-| [`public static System.Boolean BodyTestMotion(Electron2D.RID body, Electron2D.PhysicsTestMotionParameters2D parameters, Electron2D.PhysicsTestMotionResult2D result = null)`](#member-50f3005ec257) | method | Tests a live body's shapes through their owning space without moving that body. |
-| [`public static Electron2D.RID CapsuleShapeCreate()`](#member-049ee16299a6) | method | Creates a caller-owned capsule shape with its default geometry. |
-| [`public static Electron2D.RID CircleShapeCreate()`](#member-e30b82b7c553) | method | Creates a caller-owned circle shape with its default geometry. |
-| [`public static Electron2D.RID ConcavePolygonShapeCreate()`](#member-70fa68091826) | method | Creates a caller-owned empty paired-segment shape. |
-| [`public static Electron2D.RID ConvexPolygonShapeCreate()`](#member-bab09e140095) | method | Creates a caller-owned empty convex polygon shape. |
+| [`public static System.Boolean BodyTestMotion(Electron2D.RID body, Electron2D.PhysicsTestMotionParameters parameters, Electron2D.PhysicsTestMotionResult result = null)`](#member-6248d56c4ab7) | method | Tests a live body's shapes through their owning space without moving that body. |
+| [`public static Electron2D.RID CapsuleShapeCreate()`](#member-049ee16299a6) | method | Creates a caller-owned unconfigured capsule shape. |
+| [`public static Electron2D.RID CircleShapeCreate()`](#member-e30b82b7c553) | method | Creates a caller-owned unconfigured circle shape. |
+| [`public static Electron2D.RID ConcavePolygonShapeCreate()`](#member-70fa68091826) | method | Creates a caller-owned unconfigured paired-segment shape. |
+| [`public static Electron2D.RID ConvexPolygonShapeCreate()`](#member-bab09e140095) | method | Creates a caller-owned unconfigured convex polygon shape. |
+| [`public static Electron2D.RID CustomShapeCreate(Electron2D.ShapeGeometry geometry)`](#member-7f28e90aa963) | method | Creates a server-owned initialized custom shape with immutable authoring data. |
 | [`public static System.Single DampedSpringJointGetDamping(Electron2D.RID joint)`](#member-f4aae155d160) | method | Returns nonnegative axial drag coefficient in kilograms per second. |
 | [`public static System.Single DampedSpringJointGetRestLength(Electron2D.RID joint)`](#member-4e627ba976f2) | method | Returns nonnegative relaxed separation in scene units; server zero is literal. |
 | [`public static System.Single DampedSpringJointGetStiffness(Electron2D.RID joint)`](#member-f6db5d73a50c) | method | Returns nonnegative Hooke coefficient in kilograms per second squared. |
@@ -150,38 +177,78 @@ Public static operations delegate to the retained service object; its state, ide
 | [`public static System.Void DampedSpringJointSetRestLength(Electron2D.RID joint, System.Single value)`](#member-a685146c38a3) | method | Changes nonnegative relaxed separation in scene units; server zero is literal. |
 | [`public static System.Void DampedSpringJointSetStiffness(Electron2D.RID joint, System.Single value)`](#member-f089a3933dda) | method | Changes nonnegative Hooke coefficient in kilograms per second squared. |
 | [`public static System.Void FreeRID(Electron2D.RID rid)`](#member-1eaa64edc518) | method | Frees a server-owned space, collider, shape or joint RID. |
+| [`public static System.Int32 GetProcessInfo(Electron2D.PhysicsServer.ProcessInfo processInfo)`](#member-f8ca539c19b5) | method | Reads aggregated completed-step statistics from active registered spaces. |
 | [`public static System.Void JointClear(Electron2D.RID joint)`](#member-3046d7d55979) | method | Clears the body connection while retaining the RID and collision policy. |
 | [`public static Electron2D.RID JointCreate()`](#member-ec51693b7281) | method | Creates an empty caller-owned joint identity. |
 | [`public static System.Void JointDisableCollisionsBetweenBodies(Electron2D.RID joint, System.Boolean disable)`](#member-d29dd84f7a2b) | method | Changes mutual contact suppression without changing the local anchors. |
+| [`public static System.Single JointGetBias(Electron2D.RID joint)`](#member-f46e75167bbf) | method | Gets the positional correction fraction. |
+| [`public static System.Single JointGetMaxBias(Electron2D.RID joint)`](#member-fb89065fa845) | method | Gets the positional correction speed cap. |
+| [`public static System.Single JointGetMaxForce(Electron2D.RID joint)`](#member-a42b5b670e1f) | method | Gets the per-second impulse budget. |
 | [`public static Electron2D.PhysicsServer.JointType JointGetType(Electron2D.RID joint)`](#member-8e05f1b33c53) | method | Returns the current configured role, including Empty for an unconnected resource. |
 | [`public static System.Boolean JointIsDisabledCollisionsBetweenBodies(Electron2D.RID joint)`](#member-e07b1907b2db) | method | Returns the joint's stored mutual collision policy. |
 | [`public static System.Void JointMakeDampedSpring(Electron2D.RID joint, Electron2D.Vector2 anchorA, Electron2D.Vector2 anchorB, Electron2D.RID bodyA, Electron2D.RID bodyB = default)`](#member-874f458a3a39) | method | Configures spring force between two sampled body-local anchors. |
 | [`public static System.Void JointMakeGroove(Electron2D.RID joint, Electron2D.Vector2 groove1A, Electron2D.Vector2 groove2A, Electron2D.Vector2 anchorB, Electron2D.RID bodyA = default, Electron2D.RID bodyB = default)`](#member-8b7064e8ec63) | method | Configures a finite body-A groove and a freely rotating body-B anchor. |
 | [`public static System.Void JointMakePin(Electron2D.RID joint, Electron2D.Vector2 anchor, Electron2D.RID bodyA, Electron2D.RID bodyB = default)`](#member-32749475a553) | method | Configures a pin at a finite global anchor. |
+| [`public static System.Void JointSetBias(Electron2D.RID joint, System.Single value)`](#member-957586961044) | method | Sets the positional correction fraction. |
+| [`public static System.Void JointSetMaxBias(Electron2D.RID joint, System.Single value)`](#member-d05cbc7f4a89) | method | Sets the positional correction speed cap. |
+| [`public static System.Void JointSetMaxForce(Electron2D.RID joint, System.Single value)`](#member-68554775e8bb) | method | Sets the per-second impulse budget. |
 | [`public static System.Boolean PinJointGetAngularLimitEnabled(Electron2D.RID joint)`](#member-d479e0bc24f9) | method | Returns whether the relative angle is limited. |
 | [`public static System.Single PinJointGetAngularLimitLower(Electron2D.RID joint)`](#member-1d8b6527f980) | method | Returns lower relative angle in radians. |
 | [`public static System.Single PinJointGetAngularLimitUpper(Electron2D.RID joint)`](#member-a201eefcdb1f) | method | Returns upper relative angle in radians. |
 | [`public static System.Boolean PinJointGetMotorEnabled(Electron2D.RID joint)`](#member-2fa6eb655842) | method | Returns whether the angular motor runs. |
 | [`public static System.Single PinJointGetMotorMaxTorque(Electron2D.RID joint)`](#member-1e21a929bc69) | method | Returns finite nonnegative torque cap in newton-meters. |
 | [`public static System.Single PinJointGetMotorTargetVelocity(Electron2D.RID joint)`](#member-61bb17cbb852) | method | Returns desired relative radians per second. |
+| [`public static System.Single PinJointGetSoftness(Electron2D.RID joint)`](#member-bc61d28f1f95) | method | Gets the linear anchor compliance. |
 | [`public static System.Void PinJointSetAngularLimitEnabled(Electron2D.RID joint, System.Boolean value)`](#member-fe65a349d026) | method | Changes whether the relative angle is limited. |
 | [`public static System.Void PinJointSetAngularLimitLower(Electron2D.RID joint, System.Single value)`](#member-010e752b1cce) | method | Changes lower relative angle in radians. |
 | [`public static System.Void PinJointSetAngularLimitUpper(Electron2D.RID joint, System.Single value)`](#member-e21107c088e1) | method | Changes upper relative angle in radians. |
 | [`public static System.Void PinJointSetMotorEnabled(Electron2D.RID joint, System.Boolean value)`](#member-8021374d5c1d) | method | Changes whether the angular motor runs. |
 | [`public static System.Void PinJointSetMotorMaxTorque(Electron2D.RID joint, System.Single value)`](#member-12cc0e6c3e54) | method | Changes finite nonnegative torque cap in newton-meters. |
 | [`public static System.Void PinJointSetMotorTargetVelocity(Electron2D.RID joint, System.Single value)`](#member-500d45ff80ac) | method | Changes desired relative radians per second. |
-| [`public static Electron2D.RID RectangleShapeCreate()`](#member-7f56e219b850) | method | Creates a caller-owned rectangle shape with its default geometry. |
-| [`public static Electron2D.RID SegmentShapeCreate()`](#member-c85bd18fa289) | method | Creates a caller-owned segment shape with its default geometry. |
-| [`public static Electron2D.RID SeparationRayShapeCreate()`](#member-1b370b378ddd) | method | Creates a caller-owned twenty-unit directed separation ray. |
+| [`public static System.Void PinJointSetSoftness(Electron2D.RID joint, System.Single value)`](#member-3dc0e04e7bca) | method | Sets the linear anchor compliance. |
+| [`public static Electron2D.RID RectangleShapeCreate()`](#member-7f56e219b850) | method | Creates a caller-owned unconfigured rectangle shape. |
+| [`public static Electron2D.RID SegmentShapeCreate()`](#member-c85bd18fa289) | method | Creates a caller-owned unconfigured segment shape. |
+| [`public static Electron2D.RID SeparationRayShapeCreate()`](#member-1b370b378ddd) | method | Creates a caller-owned unconfigured directed separation ray. |
 | [`public static System.Void SetActive(System.Boolean active)`](#member-fbf5468ed6fc) | method | Enables or suspends subsequent physics-world steps process-wide. |
-| [`public static Electron2D.Shape ShapeGetData(Electron2D.RID shape)`](#member-70eb1ba7b610) | method | Returns a caller-owned duplicate of server shape geometry. |
+| [`public static System.Boolean ShapeCollide(Electron2D.RID space, Electron2D.RID first, Electron2D.Transform firstPose, Electron2D.Vector2 firstMotion, Electron2D.RID second, Electron2D.Transform secondPose, Electron2D.Vector2 secondMotion, System.Span<Electron2D.Vector2> contacts, out System.Int32 count)`](#member-315ff4fc7777) | method | Tests two independently swept collision resources through a selected physics space. |
+| [`public static Electron2D.Shape ShapeGetData(Electron2D.RID shape)`](#member-70eb1ba7b610) | method | Returns a caller-owned concrete copy of shape geometry. |
+| [`public static Electron2D.PhysicsServer.ShapeType ShapeGetType(Electron2D.RID shape)`](#member-ddcd1c363711) | method | Returns the concrete geometry type of an owned or borrowed shape RID. |
 | [`public static System.Void ShapeSetData(Electron2D.RID shape, Electron2D.Shape data)`](#member-9e0a0c912c55) | method | Copies typed geometry into a server-owned shape RID. |
 | [`public static Electron2D.RID SpaceCreate()`](#member-0540f017e5e3) | method | Creates an inactive physics space independent of any scene tree. |
+| [`public static Electron2D.RID SpaceCreate(Electron2D.PhysicsServer.Backend backend, System.Boolean allowCPUFallback = false)`](#member-e709c2de5715) | method | Creates an inactive physics space using an explicitly selected implementation. |
+| [`public static Electron2D.RID SpaceCreate(System.String backendName, System.Boolean allowCPUFallback = false)`](#member-7c5f008c9be7) | method | Creates an inactive space using a captured named registration. |
+| [`public static Electron2D.PhysicsCheckpoint SpaceCreateCheckpoint(Electron2D.RID space)`](#member-8f972f4804be) | method | Captures a reusable local rewind point for a live scene-owned or server-owned physics space. |
+| [`public static Electron2D.PhysicsServer.Backend SpaceGetBackend(Electron2D.RID space)`](#member-f16241019b8d) | method | Gets the implementation actually used by a space. |
+| [`public static System.String SpaceGetBackendFallbackReason(Electron2D.RID space)`](#member-0bf7eba0f2ab) | method | Gets the startup GPU failure that caused an allowed CPU fallback. |
+| [`public static System.String SpaceGetBackendName(Electron2D.RID space)`](#member-74bc8f192a98) | method | Gets the actual implementation registration used by a live space. |
+| [`public static System.Single SpaceGetBodyAngularVelocitySleepThreshold(Electron2D.RID space)`](#member-231e5fd59d63) | method | Gets the world's quiet velocity threshold in radians per second. |
+| [`public static System.Single SpaceGetBodyLinearVelocitySleepThreshold(Electron2D.RID space)`](#member-37169d7ebf7f) | method | Gets the world's quiet velocity threshold in scene units per second. |
+| [`public static System.Single SpaceGetBodyTimeToSleep(Electron2D.RID space)`](#member-443edf2a255c) | method | Gets the world's quiet duration in seconds. |
+| [`public static System.Single SpaceGetConstraintDefaultBias(Electron2D.RID space)`](#member-005074b391e8) | method | Gets the joint positional correction fraction. |
+| [`public static System.Single SpaceGetContactDefaultBias(Electron2D.RID space)`](#member-aeee5fa760cd) | method | Gets the world's outer-tick contact correction fraction. |
+| [`public static System.Single SpaceGetContactMaxAllowedPenetration(Electron2D.RID space)`](#member-585940db27b3) | method | Gets the world's contact penetration slack. |
+| [`public static System.Single SpaceGetContactMaxSeparation(Electron2D.RID space)`](#member-d7b2feaea854) | method | Gets the world's maximum normal separation or tangential drift of cached contacts. |
+| [`public static System.Single SpaceGetContactRecycleRadius(Electron2D.RID space)`](#member-cf2fe69f9bb7) | method | Gets the world's body-local radius for reusing cached contact impulses. |
 | [`public static Electron2D.PhysicsDirectSpaceState SpaceGetDirectState(Electron2D.RID space)`](#member-7c8cc0b4a0be) | method | Returns a live direct-query view of a physics space. |
+| [`public static Electron2D.PhysicsServer.Backend SpaceGetRequestedBackend(Electron2D.RID space)`](#member-688864ef79b4) | method | Gets the implementation requested when the space was created. |
+| [`public static System.String SpaceGetRequestedBackendName(Electron2D.RID space)`](#member-eee29a693e01) | method | Gets the original named selection of a live space. |
+| [`public static System.Int32 SpaceGetSolverIterations(Electron2D.RID space)`](#member-51487ca48863) | method | Gets the number of contact and joint solver sweeps per simulation substep. |
+| [`public static System.UInt64 SpaceGetTick(Electron2D.RID space)`](#member-f72b5b48a127) | method | Gets the current simulation tick of a live physics space. |
 | [`public static System.Boolean SpaceIsActive(Electron2D.RID space)`](#member-f4c576166dd9) | method | Returns a physics space's local activation policy. |
+| [`public static System.Boolean SpaceIsFlushingQueries(Electron2D.RID space)`](#member-5aaa779deff9) | method | Tests whether a live physics space is delivering completed physics notifications. |
 | [`public static System.Void SpaceSetActive(Electron2D.RID space, System.Boolean active)`](#member-b1a3c346a5a1) | method | Enables or suspends one live scene or caller-owned physics space. |
+| [`public static System.Void SpaceSetBodyAngularVelocitySleepThreshold(Electron2D.RID space, System.Single value)`](#member-e5cc9e1f86aa) | method | Sets the world's quiet velocity threshold in radians per second. |
+| [`public static System.Void SpaceSetBodyLinearVelocitySleepThreshold(Electron2D.RID space, System.Single value)`](#member-f649a6b80d96) | method | Sets the world's quiet velocity threshold in scene units per second. |
+| [`public static System.Void SpaceSetBodyTimeToSleep(Electron2D.RID space, System.Single value)`](#member-0e687a367583) | method | Sets the world's quiet duration in seconds. |
+| [`public static System.Void SpaceSetConstraintDefaultBias(Electron2D.RID space, System.Single value)`](#member-5b47ce2a6f9a) | method | Sets the joint positional correction fraction. |
+| [`public static System.Void SpaceSetContactDefaultBias(Electron2D.RID space, System.Single value)`](#member-ab1e81bc1730) | method | Sets the world's outer-tick contact correction fraction. |
+| [`public static System.Void SpaceSetContactMaxAllowedPenetration(Electron2D.RID space, System.Single value)`](#member-018d1cb92d75) | method | Sets the world's contact penetration slack. |
+| [`public static System.Void SpaceSetContactMaxSeparation(Electron2D.RID space, System.Single value)`](#member-acc140a6d8aa) | method | Sets the world's maximum normal separation or tangential drift of cached contacts. |
+| [`public static System.Void SpaceSetContactRecycleRadius(Electron2D.RID space, System.Single value)`](#member-43cd2e22a77a) | method | Sets the world's body-local radius for reusing cached contact impulses. |
+| [`public static System.Void SpaceSetSolverIterations(Electron2D.RID space, System.Int32 value)`](#member-b9ebdd5a405e) | method | Sets the number of contact and joint solver sweeps per simulation substep. |
 | [`public static System.Void SpaceStep(Electron2D.RID space, System.Double delta)`](#member-e4a4489a4a05) | method | Advances one explicitly created space by a finite nonnegative fixed delta. |
 | [`protected override System.Void ValidateDisposal()`](#member-c5ac6d877dd5) | method |  |
+| [`public static Electron2D.RID WorldBoundaryShapeCreate()`](#member-8acb54e05052) | method | Creates a caller-owned unconfigured infinite half-plane shape. |
 
 ## Member Details
 
@@ -198,12 +265,76 @@ public static System.Void AreaAddShape(Electron2D.RID area, Electron2D.RID shape
 
 Adds a typed server shape to an Area sensor as one indexed owner slot.
 
+#### Remarks
+
+Raw server slot edits restore previous authoring after a failed rebuild and attempt numerical restoration. If restoration fails, preparation retries before a later query or step. Scene slots use deferred preparation.
+
 #### Parameters
 
 - `area`: A live scene or server Area RID.
 - `shape`: A live server shape RID.
 - `transform`: Finite local pose, or null for identity.
 - `disabled`: Whether this slot initially contributes no fixtures.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: An attached world is off-owner, stepping or borrowing an implementation hook; authoring is unchanged.
+- `T:System.AggregateException`: The raw slot rebuild and its restoration both fail; both errors are retained.
+
+<a id="member-d21e08fe8b18"></a>
+### `AreaAttachCanvasInstanceID(Electron2D.RID, System.UInt64)`
+
+Kind: `method`
+
+```csharp
+public static System.Void AreaAttachCanvasInstanceID(Electron2D.RID area, System.UInt64 id)
+```
+
+#### Summary
+
+Assigns an Area's exact canvas association for point queries.
+
+#### Remarks
+
+The numeric association borrows no object and does not change pose or overlaps. Scene canvas entry and exit replace it with the scene's current association. A selected publication failure retains committed authoring and object lifetime guards; live query or nonzero-step preparation retries the complete current metadata.
+
+#### Parameters
+
+- `area`: A live scene or server Area RID.
+- `id`: CanvasLayer instance ID, or zero for the default canvas.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID does not identify a live Area.
+- `T:System.InvalidOperationException`: Access violates the scene/world owner or solver boundary.
+
+<a id="member-8b901242de17"></a>
+### `AreaAttachObject(Electron2D.RID, Electron2D.ElectronObject)`
+
+Kind: `method`
+
+```csharp
+public static System.Void AreaAttachObject(Electron2D.RID area, Electron2D.ElectronObject instance)
+```
+
+#### Summary
+
+Borrows the object instance reported for an Area in queries and overlap callbacks.
+
+#### Remarks
+
+Stores the instance ID and a weak reference without changing geometry or existing snapshots. A selected publication failure retains committed authoring and object lifetime guards; live query or nonzero-step preparation retries the complete current metadata.
+
+#### Parameters
+
+- `area`: A live scene or server Area RID.
+- `instance`: A live engine object, or null to clear the association.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is not a live Area.
+- `T:System.ObjectDisposedException`: The supplied instance is disposed.
+- `T:System.InvalidOperationException`: Access violates an owner-thread or solver boundary.
 
 <a id="member-bae2fa7f1a7b"></a>
 ### `AreaClearShapes(Electron2D.RID)`
@@ -220,7 +351,7 @@ Removes all Area slots and sensor fixtures without freeing their shape resources
 
 #### Remarks
 
-Scene owner identities and child nodes remain; a later child resource edit can rebuild its group.
+Scene owner identities and child nodes remain; a later child resource edit can rebuild its group. Raw server slot edits restore previous authoring after a failed rebuild and attempt numerical restoration. If restoration fails, preparation retries before a later query or step. Scene slots use deferred preparation.
 
 #### Parameters
 
@@ -229,7 +360,8 @@ Scene owner identities and child nodes remain; a later child resource edit can r
 #### Exceptions
 
 - `T:System.ArgumentException`: The owner RID is stale or not an Area.
-- `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
+- `T:System.InvalidOperationException`: An attached world is off-owner, stepping or borrowing an implementation hook; authoring is unchanged.
+- `T:System.AggregateException`: The raw slot rebuild and its restoration both fail; both errors are retained.
 
 <a id="member-9eb5f32ad7c9"></a>
 ### `AreaCreate()`
@@ -244,9 +376,13 @@ public static Electron2D.RID AreaCreate()
 
 Creates a detached sensor Area with layer and mask one.
 
+#### Remarks
+
+No numerical backend is called during detached construction. Numerical attachment is deferred until AreaSetSpace. Failed initial preparation retires its partial binding; the original error and any cleanup errors propagate without discarding the Area RID, authored pose or shapes.
+
 #### Returns
 
-A caller-owned Area RID.
+A fresh caller-owned Area RID with no space or shapes.
 
 <a id="member-4721a06bae58"></a>
 ### `AreaGetAngularDamp(Electron2D.RID)`
@@ -263,7 +399,7 @@ Gets signed angular damping in inverse seconds.
 
 #### Remarks
 
-Space initial values are sampled from the corresponding ProjectSettings override when the world is created.
+Space initial values are sampled from the corresponding ProjectSettings override when the world is created. Configured input reads are permitted in this owning world's selected numerical hook. Ordinary reads retain owner, lifetime and failed-world guards; no live solver query or device transfer is required.
 
 #### Returns
 
@@ -276,7 +412,7 @@ The stored value; default one.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live Area or space.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access violates the owner or current solver/failure phase.
 
 <a id="member-ed98ca1aede9"></a>
 ### `AreaGetAngularDampSpaceOverride(Electron2D.RID)`
@@ -291,6 +427,10 @@ public static Electron2D.Area.SpaceOverride AreaGetAngularDampSpaceOverride(Elec
 
 Gets the angular damping reduction mode.
 
+#### Remarks
+
+Configured input reads are permitted in this owning world's selected numerical hook. Ordinary reads retain owner, lifetime and failed-world guards; no live solver query or device transfer is required.
+
 #### Returns
 
 The stored value; default Disabled.
@@ -302,7 +442,37 @@ The stored value; default Disabled.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live Area or space.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access violates the owner or current solver/failure phase.
+
+<a id="member-146b890ef923"></a>
+### `AreaGetCanvasInstanceID(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.UInt64 AreaGetCanvasInstanceID(Electron2D.RID area)
+```
+
+#### Summary
+
+Gets an Area's retained canvas association for point queries.
+
+#### Remarks
+
+Reads common prepared authoring without a solver query, including from the selected implementation's owner or borrowed numerical hook.
+
+#### Returns
+
+The assigned ID; zero denotes the default canvas.
+
+#### Parameters
+
+- `area`: A live scene or server Area RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID does not identify a live Area.
+- `T:System.InvalidOperationException`: The attached world has failed or access is outside its owner or borrowed numerical hook.
 
 <a id="member-f9b283b23615"></a>
 ### `AreaGetCollisionLayer(Electron2D.RID)`
@@ -317,6 +487,10 @@ public static System.UInt32 AreaGetCollisionLayer(Electron2D.RID area)
 
 Gets the Area's 32 collision-layer bits.
 
+#### Remarks
+
+Reads common prepared authoring without a solver query, including from the selected implementation's owner or borrowed numerical hook.
+
 #### Returns
 
 Current categories; default one.
@@ -328,7 +502,7 @@ Current categories; default one.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live Area.
-- `T:System.InvalidOperationException`: Attached access is off-owner, solver-owned, or receiver configuration is mutated from its own callback.
+- `T:System.InvalidOperationException`: The attached world has failed or access is outside its owner or borrowed numerical hook.
 
 <a id="member-c27f28176c53"></a>
 ### `AreaGetCollisionMask(Electron2D.RID)`
@@ -343,6 +517,10 @@ public static System.UInt32 AreaGetCollisionMask(Electron2D.RID area)
 
 Gets the Area's directional overlap mask.
 
+#### Remarks
+
+Reads common prepared authoring without a solver query, including from the selected implementation's owner or borrowed numerical hook.
+
 #### Returns
 
 Current accepted category bits; default one.
@@ -354,7 +532,7 @@ Current accepted category bits; default one.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live Area.
-- `T:System.InvalidOperationException`: Attached access is off-owner, solver-owned, or receiver configuration is mutated from its own callback.
+- `T:System.InvalidOperationException`: The attached world has failed or access is outside its owner or borrowed numerical hook.
 
 <a id="member-5bf78d3c5af5"></a>
 ### `AreaGetGravity(Electron2D.RID)`
@@ -371,7 +549,7 @@ Gets signed gravity strength in scene units per second squared.
 
 #### Remarks
 
-Space initial values are sampled from the corresponding ProjectSettings override when the world is created.
+Space initial values are sampled from the corresponding ProjectSettings override when the world is created. Configured input reads are permitted in this owning world's selected numerical hook. Ordinary reads retain owner, lifetime and failed-world guards; no live solver query or device transfer is required.
 
 #### Returns
 
@@ -384,7 +562,7 @@ The stored value; default 9.80665 for server-only Areas; 980 for scene Areas.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live Area or space.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access violates the owner or current solver/failure phase.
 
 <a id="member-8d00c599a4e2"></a>
 ### `AreaGetGravityPoint(Electron2D.RID)`
@@ -399,6 +577,10 @@ public static System.Boolean AreaGetGravityPoint(Electron2D.RID area)
 
 Gets whether the vector is a transformed attraction center.
 
+#### Remarks
+
+Configured input reads are permitted in this owning world's selected numerical hook. Ordinary reads retain owner, lifetime and failed-world guards; no live solver query or device transfer is required.
+
 #### Returns
 
 The stored value; default false.
@@ -410,7 +592,7 @@ The stored value; default false.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live Area or space.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access violates the owner or current solver/failure phase.
 
 <a id="member-756d637d2753"></a>
 ### `AreaGetGravityPointUnitDistance(Electron2D.RID)`
@@ -425,6 +607,10 @@ public static System.Single AreaGetGravityPointUnitDistance(Electron2D.RID area)
 
 Gets the unit distance of inverse-square point gravity; nonpositive means constant strength.
 
+#### Remarks
+
+Configured input reads are permitted in this owning world's selected numerical hook. Ordinary reads retain owner, lifetime and failed-world guards; no live solver query or device transfer is required.
+
 #### Returns
 
 The stored value; default zero.
@@ -436,7 +622,7 @@ The stored value; default zero.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live Area or space.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access violates the owner or current solver/failure phase.
 
 <a id="member-cc8614dd8589"></a>
 ### `AreaGetGravitySpaceOverride(Electron2D.RID)`
@@ -451,6 +637,10 @@ public static Electron2D.Area.SpaceOverride AreaGetGravitySpaceOverride(Electron
 
 Gets the gravity reduction mode.
 
+#### Remarks
+
+Configured input reads are permitted in this owning world's selected numerical hook. Ordinary reads retain owner, lifetime and failed-world guards; no live solver query or device transfer is required.
+
 #### Returns
 
 The stored value; default Disabled.
@@ -462,7 +652,7 @@ The stored value; default Disabled.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live Area or space.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access violates the owner or current solver/failure phase.
 
 <a id="member-0692b83b5c07"></a>
 ### `AreaGetGravityVector(Electron2D.RID)`
@@ -479,7 +669,7 @@ Gets the unnormalized direction or local point center.
 
 #### Remarks
 
-Space initial values are sampled from the corresponding ProjectSettings override when the world is created.
+Space initial values are sampled from the corresponding ProjectSettings override when the world is created. Configured input reads are permitted in this owning world's selected numerical hook. Ordinary reads retain owner, lifetime and failed-world guards; no live solver query or device transfer is required.
 
 #### Returns
 
@@ -492,7 +682,7 @@ The stored value; default (0, -1) for server-only Areas; (0, 1) for scene Areas.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live Area or space.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access violates the owner or current solver/failure phase.
 
 <a id="member-d955323fc7eb"></a>
 ### `AreaGetLinearDamp(Electron2D.RID)`
@@ -509,7 +699,7 @@ Gets signed linear damping in inverse seconds.
 
 #### Remarks
 
-Space initial values are sampled from the corresponding ProjectSettings override when the world is created.
+Space initial values are sampled from the corresponding ProjectSettings override when the world is created. Configured input reads are permitted in this owning world's selected numerical hook. Ordinary reads retain owner, lifetime and failed-world guards; no live solver query or device transfer is required.
 
 #### Returns
 
@@ -522,7 +712,7 @@ The stored value; default 0.1.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live Area or space.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access violates the owner or current solver/failure phase.
 
 <a id="member-cdca9b8a84aa"></a>
 ### `AreaGetLinearDampSpaceOverride(Electron2D.RID)`
@@ -537,6 +727,10 @@ public static Electron2D.Area.SpaceOverride AreaGetLinearDampSpaceOverride(Elect
 
 Gets the linear damping reduction mode.
 
+#### Remarks
+
+Configured input reads are permitted in this owning world's selected numerical hook. Ordinary reads retain owner, lifetime and failed-world guards; no live solver query or device transfer is required.
+
 #### Returns
 
 The stored value; default Disabled.
@@ -548,7 +742,37 @@ The stored value; default Disabled.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live Area or space.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access violates the owner or current solver/failure phase.
+
+<a id="member-072e88ef66c1"></a>
+### `AreaGetObjectInstanceID(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.UInt64 AreaGetObjectInstanceID(Electron2D.RID area)
+```
+
+#### Summary
+
+Gets an Area's retained object instance ID.
+
+#### Remarks
+
+Reads common prepared authoring without a solver query, including from the selected implementation's owner or borrowed numerical hook.
+
+#### Returns
+
+Zero when unassigned; an assigned ID survives target disposal until explicitly replaced.
+
+#### Parameters
+
+- `area`: A live scene or server Area RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is not a live Area.
+- `T:System.InvalidOperationException`: The attached world has failed or access is outside its owner or borrowed numerical hook.
 
 <a id="member-0804356ff4a6"></a>
 ### `AreaGetPriority(Electron2D.RID)`
@@ -563,6 +787,10 @@ public static System.Int32 AreaGetPriority(Electron2D.RID area)
 
 Gets the integer reduction priority; larger values run first.
 
+#### Remarks
+
+Configured input reads are permitted in this owning world's selected numerical hook. Ordinary reads retain owner, lifetime and failed-world guards; no live solver query or device transfer is required.
+
 #### Returns
 
 The stored value; default zero for a bounded Area, -1 for a space.
@@ -574,7 +802,7 @@ The stored value; default zero for a bounded Area, -1 for a space.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live Area or space.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access violates the owner or current solver/failure phase.
 
 <a id="member-37f4c979d522"></a>
 ### `AreaGetShape(Electron2D.RID, System.Int32)`
@@ -589,6 +817,10 @@ public static Electron2D.RID AreaGetShape(Electron2D.RID area, System.Int32 inde
 
 Returns the current shape resource RID at an Area's global logical index.
 
+#### Remarks
+
+Reads common prepared authoring without a solver query, including from the selected implementation's borrowed numerical hook.
+
 #### Returns
 
 The borrowed shape RID, or empty for a retained disposed resource slot.
@@ -602,7 +834,7 @@ The borrowed shape RID, or empty for a retained disposed resource slot.
 
 - `T:System.ArgumentOutOfRangeException`: The index is absent.
 - `T:System.ArgumentException`: The owner RID is stale or not an Area.
-- `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
+- `T:System.InvalidOperationException`: The attached world has failed or access is outside its owner or borrowed numerical hook.
 
 <a id="member-4e0804343b72"></a>
 ### `AreaGetShapeCount(Electron2D.RID)`
@@ -617,6 +849,10 @@ public static System.Int32 AreaGetShapeCount(Electron2D.RID area)
 
 Gets the number of indexed shape slots on an Area, including disabled slots.
 
+#### Remarks
+
+Reads common prepared authoring without a solver query. The selected implementation may read it during its numerical hook, including on its borrowed solver thread.
+
 #### Returns
 
 The current slot count.
@@ -624,6 +860,10 @@ The current slot count.
 #### Parameters
 
 - `area`: A live scene or server Area RID.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The attached world has failed or access is outside its owner or borrowed numerical hook.
 
 <a id="member-b5e693c15ee9"></a>
 ### `AreaGetShapeTransform(Electron2D.RID, System.Int32)`
@@ -638,6 +878,10 @@ public static Electron2D.Transform AreaGetShapeTransform(Electron2D.RID area, Sy
 
 Returns an Area's effective slot-local translation and rotation.
 
+#### Remarks
+
+Reads common prepared authoring without a solver query, including from the selected implementation's borrowed numerical hook.
+
 #### Returns
 
 The configured local pose, including a raw per-slot override.
@@ -651,7 +895,7 @@ The configured local pose, including a raw per-slot override.
 
 - `T:System.ArgumentOutOfRangeException`: The index is absent.
 - `T:System.ArgumentException`: The owner RID is stale or not an Area.
-- `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
+- `T:System.InvalidOperationException`: The attached world has failed or access is outside its owner or borrowed numerical hook.
 
 <a id="member-05f5226a0d98"></a>
 ### `AreaGetSpace(Electron2D.RID)`
@@ -666,13 +910,22 @@ public static Electron2D.RID AreaGetSpace(Electron2D.RID area)
 
 Gets the current Area space, or an empty RID while detached.
 
+#### Remarks
+
+Reports the actual attachment, independently of a scene node's World descriptor. Reads common prepared authoring without a solver query, including from the selected implementation's owner or borrowed numerical hook.
+
 #### Returns
 
 The current space identity or default.
 
 #### Parameters
 
-- `area`: A live server Area RID.
+- `area`: A live scene or server Area RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID has the wrong resource kind or is not live.
+- `T:System.InvalidOperationException`: The attached world has failed or access is outside its owner or borrowed numerical hook.
 
 <a id="member-5559cf9adfe2"></a>
 ### `AreaGetTransform(Electron2D.RID)`
@@ -687,6 +940,10 @@ public static Electron2D.Transform AreaGetTransform(Electron2D.RID area)
 
 Gets the Area's current global scene-unit pose.
 
+#### Remarks
+
+The owning numerical hook may read its prepared global pose without observing live solver state. Ordinary scene reads retain current authored presentation and do not prepare incomplete publication. Physics attachment/preparation rejects a nonfinite composed global pose; a getter does not repair invalid ancestor authoring.
+
 #### Returns
 
 Stored scene or server translation and rotation.
@@ -698,7 +955,7 @@ Stored scene or server translation and rotation.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live Area.
-- `T:System.InvalidOperationException`: Attached access is off-owner, solver-owned, or receiver configuration is mutated from its own callback.
+- `T:System.InvalidOperationException`: The attached world has failed or access is outside its owner or borrowed numerical hook.
 
 <a id="member-e651f2add6da"></a>
 ### `AreaRemoveShape(Electron2D.RID, System.Int32)`
@@ -713,10 +970,19 @@ public static System.Void AreaRemoveShape(Electron2D.RID area, System.Int32 inde
 
 Removes one indexed Area shape slot and its fixtures.
 
+#### Remarks
+
+Raw server slot edits restore previous authoring after a failed rebuild and attempt numerical restoration. If restoration fails, preparation retries before a later query or step. Scene slots use deferred preparation.
+
 #### Parameters
 
 - `area`: A live scene or server Area RID.
 - `index`: Zero-based shape-owner slot index.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: An attached world is off-owner, stepping or borrowing an implementation hook; authoring is unchanged.
+- `T:System.AggregateException`: The raw slot rebuild and its restoration both fail; both errors are retained.
 
 <a id="member-07b4b0b2f0e8"></a>
 ### `AreaSetAngularDamp(Electron2D.RID, System.Single)`
@@ -743,7 +1009,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live Area or space.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access is off-owner, during solver ownership or from a selected numerical hook; fields are unchanged.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite or the mode is undefined.
 
 <a id="member-981d9944f45e"></a>
@@ -771,7 +1037,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live Area or space.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access is off-owner, during solver ownership or from a selected numerical hook; fields are unchanged.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite or the mode is undefined.
 
 <a id="member-a312b97ac4bf"></a>
@@ -789,7 +1055,7 @@ Sets or clears the receiver's monitorable-Area pair callback.
 
 #### Remarks
 
-Replacing either callback resets both pair histories. Only monitorable other Areas enter this lane.
+Successfully replacing either callback resets both pair histories, including repeated or null assignments. Capacity preparation completes before publication. If preparation fails, the previous callbacks, histories and queued deliveries remain unchanged. Only monitorable other Areas enter this lane.
 
 #### Parameters
 
@@ -814,10 +1080,18 @@ public static System.Void AreaSetCollisionLayer(Electron2D.RID area, System.UInt
 
 Sets an Area's 32 collision-layer bits.
 
+#### Remarks
+
+A failed numerical update preserves authored bits. Query or nonzero-step preparation retries the current effective filter before numerical publication.
+
 #### Parameters
 
 - `area`: A live scene or server Area RID.
 - `layer`: All accepted layer bits, including zero and bit 32.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: An attached world is off-owner, stepping or borrowing an implementation hook, or receiver configuration changes from its own callback; authoring is unchanged.
 
 <a id="member-3fcc61b2b28c"></a>
 ### `AreaSetCollisionMask(Electron2D.RID, System.UInt32)`
@@ -832,6 +1106,10 @@ public static System.Void AreaSetCollisionMask(Electron2D.RID area, System.UInt3
 
 Sets the Area's directional body/Area detection mask.
 
+#### Remarks
+
+A failed numerical update preserves authored bits. Query or nonzero-step preparation retries the current effective filter before numerical publication.
+
 #### Parameters
 
 - `area`: A live Area RID.
@@ -840,7 +1118,7 @@ Sets the Area's directional body/Area detection mask.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live Area.
-- `T:System.InvalidOperationException`: Attached access is off-owner, solver-owned, or receiver configuration is mutated from its own callback.
+- `T:System.InvalidOperationException`: An attached world is off-owner, stepping or borrowing an implementation hook, or receiver configuration changes from its own callback; authoring is unchanged.
 
 <a id="member-599054e96ec7"></a>
 ### `AreaSetGravity(Electron2D.RID, System.Single)`
@@ -867,7 +1145,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live Area or space.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access is off-owner, during solver ownership or from a selected numerical hook; fields are unchanged.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite or the mode is undefined.
 
 <a id="member-fa1f347b40bd"></a>
@@ -895,7 +1173,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live Area or space.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access is off-owner, during solver ownership or from a selected numerical hook; fields are unchanged.
 
 <a id="member-5274369eaa75"></a>
 ### `AreaSetGravityPointUnitDistance(Electron2D.RID, System.Single)`
@@ -912,7 +1190,7 @@ Sets the unit distance of inverse-square point gravity; nonpositive means consta
 
 #### Remarks
 
-Shares the scene owner's stored field state; a space addresses its default Area. Changes affect the next nonzero physics reduction, independently of monitor callbacks and monitorability; no overlap history is reset. Space defaults start from sampled ProjectSettings, with priority -1; their modes/priority are stored but do not gate the final fallback.
+Shares the scene owner's stored field state; a space addresses its default Area. Changes affect the next nonzero physics reduction, independently of monitor callbacks and monitorability; no overlap history is reset. Space defaults start from sampled ProjectSettings, with priority -1; their modes/priority are stored but do not gate the final fallback. Point-field reduction avoids intermediate squared-distance overflow/underflow; a genuinely unrepresentable resolved force still fails before field publication.
 
 #### Parameters
 
@@ -922,7 +1200,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live Area or space.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access is off-owner, during solver ownership or from a selected numerical hook; fields are unchanged.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite or the mode is undefined.
 
 <a id="member-8aac7f815516"></a>
@@ -950,7 +1228,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live Area or space.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access is off-owner, during solver ownership or from a selected numerical hook; fields are unchanged.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite or the mode is undefined.
 
 <a id="member-1a93ded30292"></a>
@@ -978,7 +1256,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live Area or space.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access is off-owner, during solver ownership or from a selected numerical hook; fields are unchanged.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite or the mode is undefined.
 
 <a id="member-58b8e9bce57f"></a>
@@ -1006,7 +1284,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live Area or space.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access is off-owner, during solver ownership or from a selected numerical hook; fields are unchanged.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite or the mode is undefined.
 
 <a id="member-f26e182925a4"></a>
@@ -1034,7 +1312,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live Area or space.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access is off-owner, during solver ownership or from a selected numerical hook; fields are unchanged.
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite or the mode is undefined.
 
 <a id="member-2a3f0e1e063b"></a>
@@ -1052,12 +1330,12 @@ Sets or clears the receiver's body-pair overlap callback.
 
 #### Remarks
 
-Registration resets pending pair history; current overlaps enter at the next nonzero scan. Scene-owned overlap snapshots/events remain mandatory and independent of this observer.
+Successful registration resets both pending pair histories; current overlaps enter at the next nonzero scan. Capacity preparation completes before publication. If preparation fails, the previous callbacks, histories and queued deliveries remain unchanged. Scene-owned overlap snapshots/events remain mandatory and independent of this observer.
 
 #### Parameters
 
 - `area`: A live scene or server Area RID.
-- `callback`: Status, other RID, object instance ID (zero for server-only), other logical shape and local shape; null clears.
+- `callback`: Status, other RID, object instance ID (zero when unassigned), other logical shape and local shape; null clears.
 
 #### Exceptions
 
@@ -1075,11 +1353,11 @@ public static System.Void AreaSetMonitorable(Electron2D.RID area, System.Boolean
 
 #### Summary
 
-Sets whether scene monitoring Areas may detect a server-created Area.
+Sets whether other monitoring Areas may detect this scene or server Area.
 
 #### Remarks
 
-The next nonzero overlap scan adopts the policy. Attached changes require the space owner thread.
+The next nonzero overlap scan adopts the policy. It does not disable this Area's own monitoring or callbacks. Attached changes require the space owner thread and reject numerical borrowing or receiver configuration changes from its own callback.
 
 #### Parameters
 
@@ -1111,7 +1389,7 @@ Shares the scene owner's stored field state; a space addresses its default Area.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live Area or space.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access is off-owner, during solver ownership or from a selected numerical hook; fields are unchanged.
 
 <a id="member-e919e9a2a94e"></a>
 ### `AreaSetShape(Electron2D.RID, System.Int32, Electron2D.RID)`
@@ -1128,7 +1406,7 @@ Replaces one Area's slot resource while retaining its index and local policies.
 
 #### Remarks
 
-The collider borrows geometry; it does not free either resource. Child node properties are unchanged.
+The collider borrows geometry; it does not free either resource. Child node properties are unchanged. Raw server slot edits restore previous authoring after a failed rebuild and attempt numerical restoration. If restoration fails, preparation retries before a later query or step. Scene slots use deferred preparation.
 
 #### Parameters
 
@@ -1140,7 +1418,8 @@ The collider borrows geometry; it does not free either resource. Child node prop
 
 - `T:System.ArgumentOutOfRangeException`: The index is absent.
 - `T:System.ArgumentException`: An owner or shape RID is stale or has the wrong kind.
-- `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
+- `T:System.InvalidOperationException`: An attached world is off-owner, stepping or borrowing an implementation hook; authoring is unchanged.
+- `T:System.AggregateException`: The raw slot rebuild and its restoration both fail; both errors are retained.
 
 <a id="member-a622571f9337"></a>
 ### `AreaSetShapeDisabled(Electron2D.RID, System.Int32, System.Boolean)`
@@ -1155,11 +1434,20 @@ public static System.Void AreaSetShapeDisabled(Electron2D.RID area, System.Int32
 
 Enables or disables one indexed Area shape slot.
 
+#### Remarks
+
+Raw server slot edits restore previous authoring after a failed rebuild and attempt numerical restoration. If restoration fails, preparation retries before a later query or step. Scene slots use deferred preparation.
+
 #### Parameters
 
 - `area`: A live scene or server Area RID.
 - `index`: Zero-based shape-owner slot index.
 - `disabled`: Whether the slot contributes no sensor fixtures.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: An attached world is off-owner, stepping or borrowing an implementation hook; authoring is unchanged.
+- `T:System.AggregateException`: The raw slot rebuild and its restoration both fail; both errors are retained.
 
 <a id="member-058af00dd051"></a>
 ### `AreaSetShapeTransform(Electron2D.RID, System.Int32, Electron2D.Transform)`
@@ -1176,7 +1464,7 @@ Changes one Area slot's local pose without moving the Area or other slots.
 
 #### Remarks
 
-A later group or child transform edit replaces its slot overrides.
+A later group or child transform edit replaces its slot overrides. Raw server slot edits restore previous authoring after a failed rebuild and attempt numerical restoration. If restoration fails, preparation retries before a later query or step. Scene slots use deferred preparation.
 
 #### Parameters
 
@@ -1188,7 +1476,8 @@ A later group or child transform edit replaces its slot overrides.
 
 - `T:System.ArgumentOutOfRangeException`: The index is absent.
 - `T:System.ArgumentException`: The pose is nonfinite/scaled/skewed or the RID has the wrong kind.
-- `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
+- `T:System.InvalidOperationException`: An attached world is off-owner, stepping or borrowing an implementation hook; authoring is unchanged.
+- `T:System.AggregateException`: The raw slot rebuild and its restoration both fail; both errors are retained.
 
 <a id="member-4b28df182a4a"></a>
 ### `AreaSetSpace(Electron2D.RID, Electron2D.RID)`
@@ -1203,10 +1492,20 @@ public static System.Void AreaSetSpace(Electron2D.RID area, Electron2D.RID space
 
 Moves an Area into a live space, or detaches it with an empty RID.
 
+#### Remarks
+
+Changes physics membership without changing scene hierarchy or the World descriptor. Scene entry and viewport world replacement reclaim the scene-selected binding. Unsupported geometry rejects before detachment. A failed target attachment is retired before restoring the previous space; cleanup and restoration errors aggregate. Read AreaGetSpace after a lifecycle callback failure. World step ownership is unchanged.
+
 #### Parameters
 
-- `area`: A live server Area RID.
+- `area`: A live scene or server Area RID.
 - `space`: A live space RID, or default to detach.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A RID has the wrong resource kind or is not live.
+- `T:System.InvalidOperationException`: An owner thread, solver, extension-borrow or geometry-lifetime guard rejects the change.
+- `T:System.AggregateException`: Attachment cleanup or restoration fails in addition to the original error.
 
 <a id="member-c85d3e61a540"></a>
 ### `AreaSetTransform(Electron2D.RID, Electron2D.Transform)`
@@ -1220,6 +1519,10 @@ public static System.Void AreaSetTransform(Electron2D.RID area, Electron2D.Trans
 #### Summary
 
 Changes an Area's translation and rotation in scene units.
+
+#### Remarks
+
+Authored reads remain non-preparing. Failed selected publication retries before live queries or a nonzero step; detachment retains the authored pose without repairing the retired attachment.
 
 #### Parameters
 
@@ -1239,6 +1542,10 @@ public static System.Void BodyAddCollisionException(Electron2D.RID body, Electro
 
 Excludes two bodies from ordinary contact and motion tests when either body lists the other.
 
+#### Remarks
+
+Every valid call requests dynamic-body wakeup, including duplicate or absent entries. Numerical implementation hooks cannot change this authoring.
+
 #### Parameters
 
 - `body`: The live scene or server body that owns the exception entry.
@@ -1247,7 +1554,7 @@ Excludes two bodies from ordinary contact and motion tests when either body list
 #### Exceptions
 
 - `T:System.ArgumentException`: The owner RID is not a live body.
-- `T:System.InvalidOperationException`: The attached body is off-owner or its world is stepping.
+- `T:System.InvalidOperationException`: The owner is off-thread, its world is stepping or failed, or a numerical implementation is borrowed.
 
 <a id="member-bcab17bc9ed2"></a>
 ### `BodyAddConstantCentralForce(Electron2D.RID, Electron2D.Vector2)`
@@ -1270,7 +1577,7 @@ Adds a persistent central force without changing torque.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
+- `T:System.InvalidOperationException`: Attached access is off-owner, inside a numerical hook or after the world has failed.
 
 <a id="member-f9305d14676c"></a>
 ### `BodyAddConstantForce(Electron2D.RID, Electron2D.Vector2, Electron2D.Vector2)`
@@ -1298,7 +1605,7 @@ The moment is captured at this call and persists independently of later center o
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
+- `T:System.InvalidOperationException`: Attached access is off-owner, inside a numerical hook or after the world has failed.
 
 <a id="member-09fc8ddba4f6"></a>
 ### `BodyAddConstantTorque(Electron2D.RID, System.Single)`
@@ -1321,7 +1628,7 @@ Adds persistent torque without changing force.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
+- `T:System.InvalidOperationException`: Attached access is off-owner, inside a numerical hook or after the world has failed.
 
 <a id="member-dfaea0e0d8a5"></a>
 ### `BodyAddShape(Electron2D.RID, Electron2D.RID, System.Nullable<Electron2D.Transform>, System.Boolean)`
@@ -1336,12 +1643,21 @@ public static System.Void BodyAddShape(Electron2D.RID body, Electron2D.RID shape
 
 Adds a typed server shape to a body as one indexed owner slot.
 
+#### Remarks
+
+Raw server slot edits restore previous authoring after a failed rebuild and attempt numerical restoration. If restoration fails, preparation retries before a later query or step. Scene slots use deferred preparation.
+
 #### Parameters
 
 - `body`: A live scene or server body RID.
 - `shape`: A live server shape RID.
 - `transform`: Finite local pose, or null for identity.
 - `disabled`: Whether this slot initially contributes no fixtures.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: An attached world is off-owner, stepping or borrowing an implementation hook; authoring is unchanged.
+- `T:System.AggregateException`: The raw slot rebuild and its restoration both fail; both errors are retained.
 
 <a id="member-d0267cfb5d8f"></a>
 ### `BodyApplyCentralForce(Electron2D.RID, Electron2D.Vector2)`
@@ -1368,7 +1684,7 @@ Pending input survives removal, static and dormant participation. Omission clear
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
+- `T:System.InvalidOperationException`: Attached access is off-owner, inside a numerical hook or after the world has failed.
 
 <a id="member-84293cd2fc3c"></a>
 ### `BodyApplyCentralImpulse(Electron2D.RID, Electron2D.Vector2)`
@@ -1391,7 +1707,7 @@ Applies an instantaneous impulse without adding angular motion.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
+- `T:System.InvalidOperationException`: Attached access is off-owner, inside a numerical hook or after the world has failed.
 
 <a id="member-35c728139e43"></a>
 ### `BodyApplyForce(Electron2D.RID, Electron2D.Vector2, Electron2D.Vector2)`
@@ -1415,7 +1731,7 @@ Applies a positioned force for the next eligible fixed step.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
+- `T:System.InvalidOperationException`: Attached access is off-owner, inside a numerical hook or after the world has failed.
 
 <a id="member-bdaacac154fc"></a>
 ### `BodyApplyImpulse(Electron2D.RID, Electron2D.Vector2, Electron2D.Vector2)`
@@ -1443,7 +1759,7 @@ Detached resource geometry resolves without creating a native body or world; sta
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
+- `T:System.InvalidOperationException`: Attached access is off-owner, inside a numerical hook or after the world has failed.
 
 <a id="member-c34d405ec893"></a>
 ### `BodyApplyTorque(Electron2D.RID, System.Single)`
@@ -1466,7 +1782,7 @@ Applies torque for the next eligible fixed step.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
+- `T:System.InvalidOperationException`: Attached access is off-owner, inside a numerical hook or after the world has failed.
 
 <a id="member-65248f2dc7bd"></a>
 ### `BodyApplyTorqueImpulse(Electron2D.RID, System.Single)`
@@ -1489,7 +1805,62 @@ Applies an instantaneous angular impulse.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
+- `T:System.InvalidOperationException`: Attached access is off-owner, inside a numerical hook or after the world has failed.
+
+<a id="member-1d4728e90ec6"></a>
+### `BodyAttachCanvasInstanceID(Electron2D.RID, System.UInt64)`
+
+Kind: `method`
+
+```csharp
+public static System.Void BodyAttachCanvasInstanceID(Electron2D.RID body, System.UInt64 id)
+```
+
+#### Summary
+
+Assigns a body's exact canvas association for point queries.
+
+#### Remarks
+
+The numeric association borrows no object and does not change pose or collisions. Scene canvas entry and exit replace it with the scene's current association. A selected publication failure retains committed authoring and object lifetime guards; live query or nonzero-step preparation retries the complete current metadata.
+
+#### Parameters
+
+- `body`: A live scene or server body RID.
+- `id`: CanvasLayer instance ID, or zero for the default canvas.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID does not identify a live body.
+- `T:System.InvalidOperationException`: Access violates the scene/world owner or solver boundary.
+
+<a id="member-9235ff3c0558"></a>
+### `BodyAttachObject(Electron2D.RID, Electron2D.ElectronObject)`
+
+Kind: `method`
+
+```csharp
+public static System.Void BodyAttachObject(Electron2D.RID body, Electron2D.ElectronObject instance)
+```
+
+#### Summary
+
+Borrows the object instance reported by a body's queries and contacts.
+
+#### Remarks
+
+Stores the instance ID and a weak reference. Does not move, wake or recreate the body. Existing query/contact snapshots retain their sampled association. A selected publication failure retains committed authoring and object lifetime guards; live query or nonzero-step preparation retries the complete current metadata.
+
+#### Parameters
+
+- `body`: A live scene or server body RID.
+- `instance`: A live engine object, or null to clear the association.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is not a live body.
+- `T:System.ObjectDisposedException`: The supplied instance is disposed.
+- `T:System.InvalidOperationException`: Access violates an owner-thread or solver boundary.
 
 <a id="member-338676a58112"></a>
 ### `BodyClearShapes(Electron2D.RID)`
@@ -1506,7 +1877,7 @@ Removes all body slots and fixtures without freeing their shape resources.
 
 #### Remarks
 
-Scene owner identities and child nodes remain; a later child resource edit can rebuild its group.
+Scene owner identities and child nodes remain; a later child resource edit can rebuild its group. Raw server slot edits restore previous authoring after a failed rebuild and attempt numerical restoration. If restoration fails, preparation retries before a later query or step. Scene slots use deferred preparation.
 
 #### Parameters
 
@@ -1515,7 +1886,46 @@ Scene owner identities and child nodes remain; a later child resource edit can r
 #### Exceptions
 
 - `T:System.ArgumentException`: The owner RID is stale or not a body.
-- `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
+- `T:System.InvalidOperationException`: An attached world is off-owner, stepping or borrowing an implementation hook; authoring is unchanged.
+- `T:System.AggregateException`: The raw slot rebuild and its restoration both fail; both errors are retained.
+
+<a id="member-f7a80902c352"></a>
+### `BodyCollideShape(Electron2D.RID, System.Int32, Electron2D.RID, Electron2D.Transform, Electron2D.Vector2, System.Span<Electron2D.Vector2>, ref System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Boolean BodyCollideShape(Electron2D.RID body, System.Int32 index, Electron2D.RID shape, Electron2D.Transform pose, Electron2D.Vector2 motion, System.Span<Electron2D.Vector2> contacts, out System.Int32 count)
+```
+
+#### Summary
+
+Tests one logical body shape slot against an independently swept shape resource.
+
+#### Remarks
+
+Composes the current body and authored slot poses and requires their result to be finite, unit-scale and zero-skew before invoking the selected implementation. Filters, slot enablement and other world objects do not affect this explicit pair. Attached bodies use their actual selected implementation; detached bodies use resource geometry. Pending motion, mode and pose publication on this body retries before the selected query; retry failure preserves caller contacts and count without advancing the physics tick. Output is validated atomically and unused tails remain unchanged.
+
+#### Returns
+
+Whether the applicable regions intersect, including when no output pairs fit.
+
+#### Parameters
+
+- `body`: A live scene or server body, attached or detached.
+- `index`: The logical body shape-slot index, including disabled slots.
+- `shape`: The other live shape RID.
+- `pose`: The other shape's finite unit-scale global pose.
+- `motion`: The other shape's finite global displacement.
+- `contacts`: Caller storage for alternating body/other global points; its length must be even.
+- `count`: The number of complete pairs written on success.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A RID, pose or output capacity is invalid.
+- `T:System.ArgumentOutOfRangeException`: The slot, motion or transformed geometry is invalid.
+- `T:System.InvalidOperationException`: Owner/solver/failure access is forbidden or output is invalid.
+- `T:System.ObjectDisposedException`: The service, body, space or shape is disposed.
 
 <a id="member-eafddba1bb5b"></a>
 ### `BodyCreate()`
@@ -1530,9 +1940,13 @@ public static Electron2D.RID BodyCreate()
 
 Creates a detached rigid body with layer and mask one.
 
+#### Remarks
+
+No numerical backend is called during detached construction. Numerical attachment is deferred until BodySetSpace. Failed initial preparation retires its partial binding; the original error and any cleanup errors propagate without discarding the body RID or authored shapes. Failed creation preserves authored pose, motion and sleep instead of sampling incomplete numerical state; ordinary retirement still retains accepted solver motion.
+
 #### Returns
 
-A caller-owned body RID.
+A fresh caller-owned body RID with no space or shapes.
 
 <a id="member-736cde9f8f19"></a>
 ### `BodyGetAngularDamp(Electron2D.RID)`
@@ -1547,6 +1961,10 @@ public static System.Single BodyGetAngularDamp(Electron2D.RID body)
 
 Gets configured angular damping in inverse seconds.
 
+#### Remarks
+
+Reads retained authoring without solver queries, including inside selected numerical implementation hooks. Owner, lifetime and ordinary failed-world guards apply.
+
 #### Returns
 
 Finite signed value; default zero.
@@ -1558,7 +1976,7 @@ Finite signed value; default zero.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access is off-owner or the world has failed.
 
 <a id="member-f63eb66fdb9c"></a>
 ### `BodyGetAngularDampMode(Electron2D.RID)`
@@ -1573,6 +1991,10 @@ public static Electron2D.RigidBody.DampMode BodyGetAngularDampMode(Electron2D.RI
 
 Gets the angular damping combination policy.
 
+#### Remarks
+
+Reads retained authoring without solver queries, including inside selected numerical implementation hooks. Owner, lifetime and ordinary failed-world guards apply.
+
 #### Returns
 
 Combine/default or Replace.
@@ -1584,7 +2006,28 @@ Combine/default or Replace.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access is off-owner or the world has failed.
+
+<a id="member-547f8c53d21c"></a>
+### `BodyGetAngularVelocity(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Single BodyGetAngularVelocity(Electron2D.RID body)
+```
+
+#### Summary
+
+Gets current angular contact velocity, including virtual surface and completed target motion.
+
+#### Returns
+
+Radians per second; detached bodies return retained configuration.
+
+#### Parameters
+
+- `body`: A live scene or server body RID.
 
 <a id="member-5e9ba7421829"></a>
 ### `BodyGetBounce(Electron2D.RID)`
@@ -1599,6 +2042,10 @@ public static System.Single BodyGetBounce(Electron2D.RID body)
 
 Gets effective signed restitution, including the scene material projection.
 
+#### Remarks
+
+Reads retained authoring without solver queries, including inside selected numerical implementation hooks. Owner, lifetime and ordinary failed-world guards apply.
+
 #### Returns
 
 Finite signed coefficient; default zero.
@@ -1610,7 +2057,62 @@ Finite signed coefficient; default zero.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access is off-owner or the world has failed.
+
+<a id="member-f3145383642a"></a>
+### `BodyGetCanSleep(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Boolean BodyGetCanSleep(Electron2D.RID body)
+```
+
+#### Summary
+
+Gets retained automatic sleep permission.
+
+#### Remarks
+
+Reads retained authoring without solver queries, including inside selected numerical implementation hooks. Owner, lifetime and ordinary failed-world guards apply.
+
+#### Returns
+
+True by default; explicit sleep assignments remain available when false.
+
+#### Parameters
+
+- `body`: A live scene or server body RID.
+
+<a id="member-0ab40b4148e4"></a>
+### `BodyGetCanvasInstanceID(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.UInt64 BodyGetCanvasInstanceID(Electron2D.RID body)
+```
+
+#### Summary
+
+Gets a body's retained canvas association for point queries.
+
+#### Remarks
+
+Reads common prepared authoring without a solver query, including from the selected implementation's owner or borrowed numerical hook.
+
+#### Returns
+
+The assigned ID; zero denotes the default canvas.
+
+#### Parameters
+
+- `body`: A live scene or server body RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID does not identify a live body.
+- `T:System.InvalidOperationException`: The attached world has failed or access is outside its owner or borrowed numerical hook.
 
 <a id="member-ad21542ced19"></a>
 ### `BodyGetCenterOfMass(Electron2D.RID)`
@@ -1625,6 +2127,10 @@ public static Electron2D.Vector2 BodyGetCenterOfMass(Electron2D.RID body)
 
 Gets the configured or most recently resolved local center of mass.
 
+#### Remarks
+
+Reads retained authoring without solver queries, including inside selected numerical implementation hooks. Automatic geometry values synchronize pending shapes only outside numerical borrowing. Owner, lifetime and ordinary failed-world guards apply.
+
 #### Returns
 
 Local scene-unit center, or zero before automatic geometry is first resolved.
@@ -1636,7 +2142,97 @@ Local scene-unit center, or zero before automatic geometry is first resolved.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access is off-owner, the world has failed or automatic geometry requires numerical preparation inside a borrowed hook.
+
+<a id="member-ef8322c388fe"></a>
+### `BodyGetCollisionLayer(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.UInt32 BodyGetCollisionLayer(Electron2D.RID body)
+```
+
+#### Summary
+
+Gets a body's complete 32-bit collision-layer mask.
+
+#### Remarks
+
+Reads common prepared authoring without a solver query, including from the selected implementation's owner or borrowed numerical hook.
+
+#### Returns
+
+The authored category bits, including while detached or without active shapes.
+
+#### Parameters
+
+- `body`: A live scene or server body RID, including a generated tile body.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is not a live body.
+- `T:System.InvalidOperationException`: The attached world has failed or access is outside its owner or borrowed numerical hook.
+
+<a id="member-a2b448f5b94c"></a>
+### `BodyGetCollisionMask(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.UInt32 BodyGetCollisionMask(Electron2D.RID body)
+```
+
+#### Summary
+
+Gets a body's complete 32-bit collision-mask value.
+
+#### Remarks
+
+Reads common prepared authoring without a solver query, including from the selected implementation's owner or borrowed numerical hook.
+
+#### Returns
+
+The authored accepted-category bits, including while detached or without active shapes.
+
+#### Parameters
+
+- `body`: A live scene or server body RID, including a generated tile body.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is not a live body.
+- `T:System.InvalidOperationException`: The attached world has failed or access is outside its owner or borrowed numerical hook.
+
+<a id="member-0cf0946129b0"></a>
+### `BodyGetCollisionPriority(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Single BodyGetCollisionPriority(Electron2D.RID body)
+```
+
+#### Summary
+
+Gets a scene or server body's relative penetration-recovery priority.
+
+#### Remarks
+
+Reads common prepared authoring without a solver query, including from the selected implementation's owner or borrowed numerical hook.
+
+#### Returns
+
+The finite positive weight, initially one.
+
+#### Parameters
+
+- `body`: A live body RID, including a detached body.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID does not identify a live body.
+- `T:System.InvalidOperationException`: The attached world has failed or access is outside its owner or borrowed numerical hook.
 
 <a id="member-e5569b28529f"></a>
 ### `BodyGetConstantForce(Electron2D.RID)`
@@ -1651,6 +2247,10 @@ public static Electron2D.Vector2 BodyGetConstantForce(Electron2D.RID body)
 
 Returns the persistent global force in scene units.
 
+#### Remarks
+
+Reads retained authoring without solver queries, including inside selected numerical implementation hooks. Owner, lifetime and ordinary failed-world guards apply.
+
 #### Returns
 
 Force in scene units times kilograms per squared second.
@@ -1662,7 +2262,7 @@ Force in scene units times kilograms per squared second.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
+- `T:System.InvalidOperationException`: Attached access is off-owner or the world has failed.
 
 <a id="member-763e5168b650"></a>
 ### `BodyGetConstantTorque(Electron2D.RID)`
@@ -1677,6 +2277,10 @@ public static System.Single BodyGetConstantTorque(Electron2D.RID body)
 
 Returns persistent torque in scene units.
 
+#### Remarks
+
+Reads retained authoring without solver queries, including inside selected numerical implementation hooks. Owner, lifetime and ordinary failed-world guards apply.
+
 #### Returns
 
 Kilograms times squared scene units per squared second.
@@ -1688,7 +2292,67 @@ Kilograms times squared scene units per squared second.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
+- `T:System.InvalidOperationException`: Attached access is off-owner or the world has failed.
+
+<a id="member-942e75e0f1d6"></a>
+### `BodyGetContactsReportedDepthThreshold(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Single BodyGetContactsReportedDepthThreshold(Electron2D.RID body)
+```
+
+#### Summary
+
+Gets a body's retained scene-unit contact reporting threshold.
+
+#### Remarks
+
+Reads retained authoring without solver queries, including inside selected numerical implementation hooks. Owner, lifetime and ordinary failed-world guards apply.
+
+#### Returns
+
+Finite nonnegative threshold; zero disables filtering.
+
+#### Parameters
+
+- `body`: A live scene/server body RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is not a live body.
+- `T:System.InvalidOperationException`: Attached access is off-owner or the world has failed.
+
+<a id="member-45ffe83339aa"></a>
+### `BodyGetContinuousCollisionDetectionMode(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.CCDMode BodyGetContinuousCollisionDetectionMode(Electron2D.RID body)
+```
+
+#### Summary
+
+Returns a scene or server body's configured continuous collision detection mode.
+
+#### Remarks
+
+Reads retained authoring without solver queries, including inside selected numerical implementation hooks. Owner, lifetime and ordinary failed-world guards apply.
+
+#### Returns
+
+The stored mode, Disabled by default, including while detached or not dynamic.
+
+#### Parameters
+
+- `body`: The live body identity.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity does not refer to a live body.
+- `T:System.InvalidOperationException`: Attached access is off-owner or the world has failed.
 
 <a id="member-75915482dd78"></a>
 ### `BodyGetDirectState(Electron2D.RID)`
@@ -1702,6 +2366,10 @@ public static Electron2D.PhysicsDirectBodyState BodyGetDirectState(Electron2D.RI
 #### Summary
 
 Gets a live owner-thread view of an attached body, or null while detached.
+
+#### Remarks
+
+Synchronizes the requested body's pending pose and geometry. Whole-space queries synchronize their world separately; acquiring body views does not scan other bodies. GPU views refresh the selected body's resolved fields and participate in current completion while live; unobserved raw bodies remain resident. Incomplete body-mode preparation finishes before resolved fields or a selected view factory are invoked. A repeated preparation failure preserves its original error and does not create a view or advance the step tick.
 
 #### Returns
 
@@ -1729,6 +2397,10 @@ public static System.Single BodyGetFriction(Electron2D.RID body)
 
 Gets effective signed friction, including a scene material projection.
 
+#### Remarks
+
+Reads retained authoring without solver queries, including inside selected numerical implementation hooks. Owner, lifetime and ordinary failed-world guards apply.
+
 #### Returns
 
 Finite signed coefficient; default one.
@@ -1740,7 +2412,7 @@ Finite signed coefficient; default one.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access is off-owner or the world has failed.
 
 <a id="member-1189acd338b9"></a>
 ### `BodyGetGravityScale(Electron2D.RID)`
@@ -1755,6 +2427,10 @@ public static System.Single BodyGetGravityScale(Electron2D.RID body)
 
 Gets the body's configured gravity multiplier.
 
+#### Remarks
+
+Reads retained authoring without solver queries, including inside selected numerical implementation hooks. Owner, lifetime and ordinary failed-world guards apply.
+
 #### Returns
 
 Finite signed multiplier; default one.
@@ -1766,7 +2442,7 @@ Finite signed multiplier; default one.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access is off-owner or the world has failed.
 
 <a id="member-3742aba06f2d"></a>
 ### `BodyGetInertia(Electron2D.RID)`
@@ -1781,6 +2457,10 @@ public static System.Single BodyGetInertia(Electron2D.RID body)
 
 Gets configured or most recently resolved rotational inertia in scene units.
 
+#### Remarks
+
+Reads retained authoring without solver queries, including inside selected numerical implementation hooks. Automatic geometry values synchronize pending shapes only outside numerical borrowing. Owner, lifetime and ordinary failed-world guards apply.
+
 #### Returns
 
 An explicit override or geometry-derived kilograms times squared scene units; zero before an automatic profile is first resolved by attachment or a geometry-dependent force call.
@@ -1792,7 +2472,7 @@ An explicit override or geometry-derived kilograms times squared scene units; ze
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access is off-owner, the world has failed or automatic geometry requires numerical preparation inside a borrowed hook.
 
 <a id="member-a066c705ffcc"></a>
 ### `BodyGetLinearDamp(Electron2D.RID)`
@@ -1807,6 +2487,10 @@ public static System.Single BodyGetLinearDamp(Electron2D.RID body)
 
 Gets configured linear damping in inverse seconds.
 
+#### Remarks
+
+Reads retained authoring without solver queries, including inside selected numerical implementation hooks. Owner, lifetime and ordinary failed-world guards apply.
+
 #### Returns
 
 Finite signed value; default zero.
@@ -1818,7 +2502,7 @@ Finite signed value; default zero.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access is off-owner or the world has failed.
 
 <a id="member-66d3189fa9c9"></a>
 ### `BodyGetLinearDampMode(Electron2D.RID)`
@@ -1833,6 +2517,10 @@ public static Electron2D.RigidBody.DampMode BodyGetLinearDampMode(Electron2D.RID
 
 Gets the linear damping combination policy.
 
+#### Remarks
+
+Reads retained authoring without solver queries, including inside selected numerical implementation hooks. Owner, lifetime and ordinary failed-world guards apply.
+
 #### Returns
 
 Combine/default or Replace.
@@ -1844,7 +2532,28 @@ Combine/default or Replace.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is not a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access is off-owner or the world has failed.
+
+<a id="member-8d9eeebc0332"></a>
+### `BodyGetLinearVelocity(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Vector2 BodyGetLinearVelocity(Electron2D.RID body)
+```
+
+#### Summary
+
+Gets current linear contact velocity, including virtual surface and completed target motion.
+
+#### Returns
+
+Global scene units per second; detached bodies return retained configuration.
+
+#### Parameters
+
+- `body`: A live scene or server body RID.
 
 <a id="member-9db2f00145d6"></a>
 ### `BodyGetMass(Electron2D.RID)`
@@ -1859,6 +2568,10 @@ public static System.Single BodyGetMass(Electron2D.RID body)
 
 Gets the body's configured mass in kilograms.
 
+#### Remarks
+
+Reads retained authoring without solver queries, including inside selected numerical implementation hooks. Owner, lifetime and ordinary failed-world guards apply.
+
 #### Returns
 
 Configured positive mass, including while static, kinematic or detached.
@@ -1870,7 +2583,7 @@ Configured positive mass, including while static, kinematic or detached.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
+- `T:System.InvalidOperationException`: Attached access is off-owner or the world has failed.
 
 <a id="member-2f0d98acb484"></a>
 ### `BodyGetMaxContactsReported(Electron2D.RID)`
@@ -1885,9 +2598,13 @@ public static System.Int32 BodyGetMaxContactsReported(Electron2D.RID body)
 
 Gets the body's configured contact-point limit.
 
+#### Remarks
+
+Reads retained authoring without solver queries, including inside selected numerical implementation hooks. Owner, lifetime and ordinary failed-world guards apply.
+
 #### Returns
 
-The nonnegative limit; zero disables contact snapshots.
+The configured limit, from zero through 4095; zero disables contact snapshots.
 
 #### Parameters
 
@@ -1906,13 +2623,47 @@ public static Electron2D.PhysicsServer.BodyMode BodyGetMode(Electron2D.RID body)
 
 Gets the body's current motion mode.
 
+#### Remarks
+
+Reads retained authoring without solver queries, including inside selected numerical implementation hooks. Owner, lifetime and ordinary failed-world guards apply.
+
 #### Returns
 
-The current mode.
+The current effective mode, including a temporary MakeStatic role.
 
 #### Parameters
 
-- `body`: A live server body RID.
+- `body`: A live scene or server body RID.
+
+<a id="member-4625e15f0c30"></a>
+### `BodyGetObjectInstanceID(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.UInt64 BodyGetObjectInstanceID(Electron2D.RID body)
+```
+
+#### Summary
+
+Gets a body's retained object instance ID.
+
+#### Remarks
+
+Reads common prepared authoring without a solver query, including from the selected implementation's owner or borrowed numerical hook.
+
+#### Returns
+
+Zero when unassigned; an assigned ID survives target disposal until explicitly replaced.
+
+#### Parameters
+
+- `body`: A live scene or server body RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is not a live body.
+- `T:System.InvalidOperationException`: The attached world has failed or access is outside its owner or borrowed numerical hook.
 
 <a id="member-dc8c93c3e5a5"></a>
 ### `BodyGetShape(Electron2D.RID, System.Int32)`
@@ -1927,6 +2678,10 @@ public static Electron2D.RID BodyGetShape(Electron2D.RID body, System.Int32 inde
 
 Returns the current shape resource RID at a body's global logical index.
 
+#### Remarks
+
+Reads common prepared authoring without a solver query, including from the selected implementation's borrowed numerical hook.
+
 #### Returns
 
 The borrowed shape RID, or empty for a retained disposed resource slot.
@@ -1940,7 +2695,7 @@ The borrowed shape RID, or empty for a retained disposed resource slot.
 
 - `T:System.ArgumentOutOfRangeException`: The index is absent.
 - `T:System.ArgumentException`: The owner RID is stale or not a body.
-- `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
+- `T:System.InvalidOperationException`: The attached world has failed or access is outside its owner or borrowed numerical hook.
 
 <a id="member-92587ee5bcdd"></a>
 ### `BodyGetShapeCount(Electron2D.RID)`
@@ -1955,6 +2710,10 @@ public static System.Int32 BodyGetShapeCount(Electron2D.RID body)
 
 Gets the number of indexed shape slots on a body, including disabled slots.
 
+#### Remarks
+
+Reads common prepared authoring without a solver query. The selected implementation may read it during its numerical hook, including on its borrowed solver thread.
+
 #### Returns
 
 The current slot count.
@@ -1962,6 +2721,10 @@ The current slot count.
 #### Parameters
 
 - `body`: A live scene or server body RID.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The attached world has failed or access is outside its owner or borrowed numerical hook.
 
 <a id="member-7fa41fa16c5a"></a>
 ### `BodyGetShapeTransform(Electron2D.RID, System.Int32)`
@@ -1976,6 +2739,10 @@ public static Electron2D.Transform BodyGetShapeTransform(Electron2D.RID body, Sy
 
 Returns a body's effective slot-local translation and rotation.
 
+#### Remarks
+
+Reads common prepared authoring without a solver query, including from the selected implementation's borrowed numerical hook.
+
 #### Returns
 
 The configured local pose, including a raw per-slot override.
@@ -1989,7 +2756,28 @@ The configured local pose, including a raw per-slot override.
 
 - `T:System.ArgumentOutOfRangeException`: The index is absent.
 - `T:System.ArgumentException`: The owner RID is stale or not a body.
-- `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
+- `T:System.InvalidOperationException`: The attached world has failed or access is outside its owner or borrowed numerical hook.
+
+<a id="member-d0c3b4b12270"></a>
+### `BodyGetSleeping(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Boolean BodyGetSleeping(Electron2D.RID body)
+```
+
+#### Summary
+
+Gets whether the current body is inactive in the solver.
+
+#### Returns
+
+The live or retained sleep state; static bodies remain inactive while detached, including frozen and inactive scene roles.
+
+#### Parameters
+
+- `body`: A live scene or server body RID.
 
 <a id="member-0fae46b0329d"></a>
 ### `BodyGetSpace(Electron2D.RID)`
@@ -2004,13 +2792,22 @@ public static Electron2D.RID BodyGetSpace(Electron2D.RID body)
 
 Gets the current body space, or an empty RID while detached.
 
+#### Remarks
+
+Reports the actual attachment, independently of a scene node's World descriptor. Reads common prepared authoring without a solver query, including from the selected implementation's owner or borrowed numerical hook.
+
 #### Returns
 
 The current space identity or default.
 
 #### Parameters
 
-- `body`: A live server body RID.
+- `body`: A live scene or server body RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID has the wrong resource kind or is not live.
+- `T:System.InvalidOperationException`: The attached world has failed or access is outside its owner or borrowed numerical hook.
 
 <a id="member-d9b0e189eab2"></a>
 ### `BodyGetTransform(Electron2D.RID)`
@@ -2023,7 +2820,7 @@ public static Electron2D.Transform BodyGetTransform(Electron2D.RID body)
 
 #### Summary
 
-Returns the body's current solver transform.
+Returns current scene presentation or the server body's current solver transform.
 
 #### Returns
 
@@ -2031,7 +2828,36 @@ The current scene-unit pose, including solved dynamic movement.
 
 #### Parameters
 
-- `body`: A live server body RID.
+- `body`: A live scene or server body RID.
+
+<a id="member-84ee0a1bf0f6"></a>
+### `BodyGetTransform(Electron2D.RID, System.ReadOnlySpan<Electron2D.RID>, System.Span<Electron2D.Transform>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void BodyGetTransform(Electron2D.RID space, System.ReadOnlySpan<Electron2D.RID> bodies, System.Span<Electron2D.Transform> transforms)
+```
+
+#### Summary
+
+Copies current poses for a caller-selected body sequence attached to one space.
+
+#### Remarks
+
+Matches the scalar getter's scene presentation and raw solver pose semantics. All identities, membership and access guards are checked before any destination write. Prepared scratch is retained by the space. GPU raw poses use one compact read without creating body views or mirroring velocity, fields or sleep state.
+
+#### Parameters
+
+- `space`: The live space shared by every requested scene or server body.
+- `bodies`: Live physical body RIDs; duplicates preserve their input order.
+- `transforms`: Caller-owned destination with capacity for every body; unused elements remain unchanged.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A RID is invalid, is not a body in the selected space, or the destination is too small.
+- `T:System.InvalidOperationException`: Access violates the owning thread, solver, failed-world or nested batch guard.
+- `T:System.ObjectDisposedException`: The owning world has been disposed.
 
 <a id="member-22ae4e91f9e7"></a>
 ### `BodyIsOmittingForceIntegration(Electron2D.RID)`
@@ -2045,6 +2871,10 @@ public static System.Boolean BodyIsOmittingForceIntegration(Electron2D.RID body)
 #### Summary
 
 Tests whether a body omits automatic force integration.
+
+#### Remarks
+
+Reads retained authoring without solver queries, including inside selected numerical implementation hooks. Owner, lifetime and ordinary failed-world guards apply.
 
 #### Returns
 
@@ -2067,15 +2897,19 @@ public static System.Void BodyRemoveCollisionException(Electron2D.RID body, Elec
 
 Removes one body-owned collision exception entry.
 
+#### Remarks
+
+Every valid call requests dynamic-body wakeup, including duplicate or absent entries. Numerical implementation hooks cannot change this authoring.
+
 #### Parameters
 
 - `body`: The live scene or server body that owns the entry.
-- `exceptedBody`: The RID to remove; an absent entry is a no-op.
+- `exceptedBody`: The RID to remove; an absent entry leaves the list unchanged but still requests wakeup.
 
 #### Exceptions
 
 - `T:System.ArgumentException`: The owner RID is not a live body.
-- `T:System.InvalidOperationException`: The attached body is off-owner or its world is stepping.
+- `T:System.InvalidOperationException`: The owner is off-thread, its world is stepping or failed, or a numerical implementation is borrowed.
 
 <a id="member-98e5d645d52a"></a>
 ### `BodyRemoveShape(Electron2D.RID, System.Int32)`
@@ -2090,10 +2924,19 @@ public static System.Void BodyRemoveShape(Electron2D.RID body, System.Int32 inde
 
 Removes one indexed body shape slot and its fixtures.
 
+#### Remarks
+
+Raw server slot edits restore previous authoring after a failed rebuild and attempt numerical restoration. If restoration fails, preparation retries before a later query or step. Scene slots use deferred preparation.
+
 #### Parameters
 
 - `body`: A live scene or server body RID.
 - `index`: Zero-based shape-owner slot index.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: An attached world is off-owner, stepping or borrowing an implementation hook; authoring is unchanged.
+- `T:System.AggregateException`: The raw slot rebuild and its restoration both fail; both errors are retained.
 
 <a id="member-1e557b7c1c40"></a>
 ### `BodyResetMassProperties(Electron2D.RID)`
@@ -2110,7 +2953,7 @@ Restores automatic center and inertia while retaining configured body mass.
 
 #### Remarks
 
-Scene RigidBody stored Inertia becomes zero and CenterOfMassMode becomes Auto with a zero stored center.
+Scene RigidBody stored Inertia becomes zero and CenterOfMassMode becomes Auto with a zero stored center. A selected publication failure preserves the preceding configured profile; later numerical access prepares it again before use. Configured reads do not perform that repair.
 
 #### Parameters
 
@@ -2167,6 +3010,59 @@ Chooses whether body angular damping combines with or replaces selected fields.
 - `T:System.ArgumentException`: The RID is not a live body.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
+<a id="member-040ef16f1cf8"></a>
+### `BodySetAngularVelocity(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void BodySetAngularVelocity(Electron2D.RID body, System.Single velocity)
+```
+
+#### Summary
+
+Sets finite angular velocity, or virtual surface rotation for a static or kinematic body.
+
+#### Remarks
+
+Preserves selected linear motion. Incomplete publication retains the requested write for preparation retry. Retirement retains requested channels and unaffected selected motion without repairing the discarded attachment.
+
+#### Parameters
+
+- `body`: A live scene or server body RID.
+- `velocity`: Finite radians per second.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The velocity is nonfinite.
+
+<a id="member-04c97d7e783a"></a>
+### `BodySetAxisVelocity(Electron2D.RID, Electron2D.Vector2)`
+
+Kind: `method`
+
+```csharp
+public static System.Void BodySetAxisVelocity(Electron2D.RID body, Electron2D.Vector2 axisVelocity)
+```
+
+#### Summary
+
+Replaces linear velocity along the supplied axis, preserving its perpendicular component.
+
+#### Remarks
+
+Active bodies preserve the perpendicular component of current selected motion, including impulse effects not yet synchronized to scene properties. Inactive native rigid roles project their retained future velocity. Eligible dynamics wake even for a zero axis. Failed publication retains the requested velocity for ordinary motion preparation retry.
+
+#### Parameters
+
+- `body`: A live scene or server body RID.
+- `axisVelocity`: Finite direction and magnitude in scene units per second; zero retains current velocity.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The input or resulting velocity is nonfinite.
+- `T:System.InvalidOperationException`: Attached mutation is off-owner, inside a numerical hook or after world failure.
+
 <a id="member-f81e52b21e4f"></a>
 ### `BodySetBounce(Electron2D.RID, System.Single)`
 
@@ -2190,6 +3086,28 @@ Sets signed restitution; negative values project absorbent-surface subtraction.
 - `T:System.ArgumentException`: The RID is not a live body.
 - `T:System.InvalidOperationException`: Attached access is off-owner or during solver ownership.
 
+<a id="member-e908d6a1ecfc"></a>
+### `BodySetCanSleep(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void BodySetCanSleep(Electron2D.RID body, System.Boolean canSleep)
+```
+
+#### Summary
+
+Sets automatic sleep permission, waking a dynamic body when disabled.
+
+#### Remarks
+
+Retains authored permission before selected publication; its getter stays non-preparing after failure. Incomplete permission/wake publication retries as one requested write before numerical preparation.
+
+#### Parameters
+
+- `body`: A live scene or server body RID.
+- `canSleep`: Whether an idle dynamic body may sleep.
+
 <a id="member-b19c35e1ecd1"></a>
 ### `BodySetCenterOfMass(Electron2D.RID, Electron2D.Vector2)`
 
@@ -2205,7 +3123,7 @@ Sets a custom center of mass relative to body origin in local scene units.
 
 #### Remarks
 
-Scene RigidBody switches to Custom mode. The profile is committed before property-list callbacks.
+Scene RigidBody switches to Custom mode. The profile is committed before property-list callbacks. A selected publication failure preserves the preceding configured profile; later numerical access prepares it again before use. Configured reads do not perform that repair.
 
 #### Parameters
 
@@ -2229,12 +3147,21 @@ public static System.Void BodySetCollisionLayer(Electron2D.RID body, System.UInt
 
 #### Summary
 
-Sets a body's 32 collision-layer bits.
+Sets a body's 32 collision-layer bits without replacing its geometry.
+
+#### Remarks
+
+Assignments wake the body and its contact neighbors, even for unchanged bits. Queries observe changes immediately; contacts and overlap events update on the next step. Ordinary direct-body-state extension writes may forward this operation; numerical implementation hooks and borrowed geometry/lifetime mutation remain guarded. A failed numerical update preserves authored bits. Query or nonzero-step preparation retries the current effective filter before numerical publication.
 
 #### Parameters
 
-- `body`: A live server body RID.
-- `layer`: All accepted layer bits, including zero and bit 32.
+- `body`: A live scene or server body RID, including a generated tile body.
+- `layer`: All layer bits, including zero and bit 32.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is not a live body.
+- `T:System.InvalidOperationException`: An attached world is off-owner, stepping or borrowing an implementation hook; authoring is unchanged.
 
 <a id="member-78e2daf9362c"></a>
 ### `BodySetCollisionMask(Electron2D.RID, System.UInt32)`
@@ -2247,12 +3174,49 @@ public static System.Void BodySetCollisionMask(Electron2D.RID body, System.UInt3
 
 #### Summary
 
-Sets a body's 32 collision-mask bits.
+Sets a body's 32 collision-mask bits without replacing its geometry.
+
+#### Remarks
+
+Assignments wake the body and its contact neighbors, even for unchanged bits. Motion queries observe changes immediately; contacts and overlap events update on the next step. Ordinary direct-body-state extension writes may forward this operation; numerical implementation hooks and borrowed geometry/lifetime mutation remain guarded. A failed numerical update preserves authored bits. Query or nonzero-step preparation retries the current effective filter before numerical publication.
 
 #### Parameters
 
-- `body`: A live server body RID.
-- `mask`: All accepted mask bits, including zero and bit 32.
+- `body`: A live scene or server body RID, including a generated tile body.
+- `mask`: All accepted category bits, including zero and bit 32.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is not a live body.
+- `T:System.InvalidOperationException`: An attached world is off-owner, stepping or borrowing an implementation hook; authoring is unchanged.
+
+<a id="member-c88051a3f1ce"></a>
+### `BodySetCollisionPriority(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void BodySetCollisionPriority(Electron2D.RID body, System.Single priority)
+```
+
+#### Summary
+
+Sets how strongly body-motion recovery favors separation from this body.
+
+#### Remarks
+
+Applies to penetration recovery in BodyTestMotion and scene movement. It does not change rigid contact impulses, sleep or fixture identity. Scene-owned bodies expose the same value. A selected publication failure retains committed authoring and object lifetime guards; live query or nonzero-step preparation retries the complete current metadata.
+
+#### Parameters
+
+- `body`: A live body RID, including a detached body.
+- `priority`: A finite positive relative weight.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID does not identify a live body.
+- `T:System.ArgumentOutOfRangeException`: The weight is nonfinite or not positive.
+- `T:System.InvalidOperationException`: Attached access violates owner-thread or solver-phase rules.
 
 <a id="member-2b010dfdc541"></a>
 ### `BodySetConstantForce(Electron2D.RID, Electron2D.Vector2)`
@@ -2275,7 +3239,7 @@ Replaces the persistent global force.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
+- `T:System.InvalidOperationException`: Attached access is off-owner, inside a numerical hook or after the world has failed.
 
 <a id="member-0508e05ad793"></a>
 ### `BodySetConstantTorque(Electron2D.RID, System.Single)`
@@ -2298,7 +3262,63 @@ Replaces the persistent torque.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live body.
-- `T:System.InvalidOperationException`: Attached access is off-owner or the solver owns the world.
+- `T:System.InvalidOperationException`: Attached access is off-owner, inside a numerical hook or after the world has failed.
+
+<a id="member-5285ef714826"></a>
+### `BodySetContactsReportedDepthThreshold(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void BodySetContactsReportedDepthThreshold(Electron2D.RID body, System.Single threshold)
+```
+
+#### Summary
+
+Sets the minimum signed penetration depth included in future body contact reports.
+
+#### Remarks
+
+Zero disables depth filtering. Positive thresholds retain equal/deeper candidates before capped publication. The policy uses scene units, survives detach/reentry and does not alter solving or the completed contact snapshot. Numerical write preflight precedes selected status observation or pending body preparation, including equal writes.
+
+#### Parameters
+
+- `body`: A live scene/server body RID.
+- `threshold`: Finite nonnegative scene-unit depth; zero initially.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is not a live body.
+- `T:System.ArgumentOutOfRangeException`: The threshold is negative or nonfinite.
+- `T:System.InvalidOperationException`: Owner, solver or numerical-borrow guards reject before mutation.
+
+<a id="member-ab6cec7897b0"></a>
+### `BodySetContinuousCollisionDetectionMode(Electron2D.RID, Electron2D.CCDMode)`
+
+Kind: `method`
+
+```csharp
+public static System.Void BodySetContinuousCollisionDetectionMode(Electron2D.RID body, Electron2D.CCDMode mode)
+```
+
+#### Summary
+
+Sets a scene or server body's continuous collision detection mode.
+
+#### Remarks
+
+The mode survives detachment and static/kinematic roles. A changed mode wakes dynamic motion without changing other bodies' modes. Valid mode checks allocate no managed memory, including after garbage collection.
+
+#### Parameters
+
+- `body`: The live body identity; Areas and shapes are rejected.
+- `mode`: Disabled, a leading CastRay, or the complete CastShape trajectory.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity does not refer to a live body.
+- `T:System.ArgumentOutOfRangeException`: The mode is undefined.
+- `T:System.InvalidOperationException`: The caller is off-owner or the world is stepping.
 
 <a id="member-5bfac7b1fdb7"></a>
 ### `BodySetForceIntegrationCallback(Electron2D.RID, System.Action<Electron2D.PhysicsDirectBodyState>)`
@@ -2315,7 +3335,7 @@ Sets or clears the body's post-solver force-integration callback.
 
 #### Remarks
 
-Scene bodies retain their tree-owned pose synchronization. Registration does not enable custom integration.
+Scene bodies retain their tree-owned pose synchronization. Registration does not enable custom integration. Detachment retains the registration for reentry; replacing, clearing or releasing the body releases the previous callback reference.
 
 #### Parameters
 
@@ -2337,7 +3357,7 @@ Sets a post-solver force callback with strongly typed user data.
 
 #### Remarks
 
-The adapter is allocated at registration; invocation does not box value-type data.
+The adapter is allocated at registration; invocation does not box value-type data. Replacing, clearing or releasing the body releases this registration's retained data, even when an invalid attachment view is retained.
 
 #### Parameters
 
@@ -2385,6 +3405,10 @@ public static System.Void BodySetGravityScale(Electron2D.RID body, System.Single
 
 Sets the signed multiplier of resolved Area/world gravity.
 
+#### Remarks
+
+A scene rigid body retains the new authored gravity or omission flag after selected gravity publication fails. Later numerical access prepares its effective native multiplier; configured reads do not perform that repair.
+
 #### Parameters
 
 - `body`: A live body RID.
@@ -2407,6 +3431,10 @@ public static System.Void BodySetInertia(Electron2D.RID body, System.Single iner
 #### Summary
 
 Sets rotational inertia in kilograms times squared scene units.
+
+#### Remarks
+
+A selected publication failure preserves the preceding configured profile; later numerical access prepares it again before use. Configured reads do not perform that repair.
 
 #### Parameters
 
@@ -2476,11 +3504,15 @@ public static System.Void BodySetLinearVelocity(Electron2D.RID body, Electron2D.
 
 #### Summary
 
-Sets the body's finite linear velocity in scene units per second.
+Sets finite linear velocity, or virtual surface velocity for a static or kinematic body.
+
+#### Remarks
+
+Preserves the other selected motion channel, including motion added by impulses. Incomplete selected publication retains this requested write for retry before numerical access, queries or a nonzero step.
 
 #### Parameters
 
-- `body`: A live server body RID.
+- `body`: A live scene or server body RID.
 - `velocity`: Finite global scene units per second.
 
 <a id="member-2fb247fe74c5"></a>
@@ -2498,7 +3530,7 @@ Sets a body's positive finite mass in kilograms.
 
 #### Remarks
 
-Retains center and inertia policy. Detached configuration is applied on attachment.
+Retains center and inertia policy. Detached configuration is applied on attachment. A selected publication failure preserves the preceding configured profile; later numerical access prepares it again before use. Configured reads do not perform that repair.
 
 #### Parameters
 
@@ -2524,14 +3556,18 @@ public static System.Void BodySetMaxContactsReported(Electron2D.RID body, System
 
 Sets the maximum retained contact-point count for a body.
 
+#### Remarks
+
+Contact reports include overlapping kinematic/static and kinematic/kinematic pairs without impulse response. Two static bodies do not create a pair. Enabling reports keeps a kinematic body active immediately; contact membership is refreshed on the next completed physics step.
+
 #### Parameters
 
 - `body`: A live body RID.
-- `amount`: Nonnegative cap; zero disables contact snapshots.
+- `amount`: A cap from zero through 4095; zero disables snapshots. Assignment clears the old point count.
 
 #### Exceptions
 
-- `T:System.ArgumentOutOfRangeException`: The cap is negative.
+- `T:System.ArgumentOutOfRangeException`: The cap is outside zero through 4095.
 
 <a id="member-aef6a8520e63"></a>
 ### `BodySetMode(Electron2D.RID, Electron2D.PhysicsServer.BodyMode)`
@@ -2546,14 +3582,19 @@ public static System.Void BodySetMode(Electron2D.RID body, Electron2D.PhysicsSer
 
 Changes a body among static, kinematic and dynamic modes.
 
+#### Remarks
+
+A scene assignment retains a direct runtime mode without changing its concrete type, Freeze or LockRotation descriptors. Later scene role edits restore scene control; MakeStatic temporarily overrides the retained mode. Direct assignments survive reentry and participate in checkpoints and portable state; scene packing uses its configured descriptors. A selected publication failure preserves the committed mode and queues full mode, motion and geometry preparation. Numerical body access, live space queries and nonzero steps retry preparation; failure leaves the step tick unchanged. Detachment discards retired attachment debt without sampling its incomplete motion.
+
 #### Parameters
 
-- `body`: A live server body RID.
+- `body`: A live scene or server body RID.
 - `mode`: One of the four declared body modes.
 
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The mode is undefined.
+- `T:System.InvalidOperationException`: Attached mutation is off-owner, during solver ownership or a numerical implementation hook.
 
 <a id="member-ff55890c8e5a"></a>
 ### `BodySetOmitForceIntegration(Electron2D.RID, System.Boolean)`
@@ -2567,6 +3608,10 @@ public static System.Void BodySetOmitForceIntegration(Electron2D.RID body, Syste
 #### Summary
 
 Enables or disables omission of automatic gravity, damping and accumulated forces.
+
+#### Remarks
+
+A scene rigid body retains the new authored gravity or omission flag after selected gravity publication fails. Later numerical access prepares its effective native multiplier; configured reads do not perform that repair.
 
 #### Parameters
 
@@ -2588,7 +3633,7 @@ Replaces one body's slot resource while retaining its index and local policies.
 
 #### Remarks
 
-The collider borrows geometry; it does not free either resource. Child node properties are unchanged.
+The collider borrows geometry; it does not free either resource. Child node properties are unchanged. Raw server slot edits restore previous authoring after a failed rebuild and attempt numerical restoration. If restoration fails, preparation retries before a later query or step. Scene slots use deferred preparation.
 
 #### Parameters
 
@@ -2600,7 +3645,8 @@ The collider borrows geometry; it does not free either resource. Child node prop
 
 - `T:System.ArgumentOutOfRangeException`: The index is absent.
 - `T:System.ArgumentException`: An owner or shape RID is stale or has the wrong kind.
-- `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
+- `T:System.InvalidOperationException`: An attached world is off-owner, stepping or borrowing an implementation hook; authoring is unchanged.
+- `T:System.AggregateException`: The raw slot rebuild and its restoration both fail; both errors are retained.
 
 <a id="member-5d78afed0157"></a>
 ### `BodySetShapeAsOneWayCollision(Electron2D.RID, System.Int32, System.Boolean, System.Single, System.Nullable<Electron2D.Vector2>)`
@@ -2615,19 +3661,24 @@ public static System.Void BodySetShapeAsOneWayCollision(Electron2D.RID body, Sys
 
 Changes one body slot's one-way policy for contacts and body motion tests.
 
+#### Remarks
+
+Raw server slot edits restore previous authoring after a failed rebuild and attempt numerical restoration. If restoration fails, preparation retries before a later query or step. Scene slots use deferred preparation.
+
 #### Parameters
 
 - `body`: A live scene or server body RID.
 - `index`: Zero-based global logical slot.
 - `enable`: Whether the slot permits directional pass-through.
-- `margin`: Finite nonnegative recovery depth in scene units.
+- `margin`: Finite nonnegative base recovery depth in scene units; current kinematic/dynamic linear approach over the last physical step extends it.
 - `direction`: Finite slot-local direction, normalized once; null selects downward and zero remains zero.
 
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The index is absent or margin is invalid.
 - `T:System.ArgumentException`: Direction is nonfinite, or the RID is stale/wrong-kind.
-- `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
+- `T:System.InvalidOperationException`: An attached world is off-owner, stepping or borrowing an implementation hook; authoring is unchanged.
+- `T:System.AggregateException`: The raw slot rebuild and its restoration both fail; both errors are retained.
 
 <a id="member-74a2879df9a8"></a>
 ### `BodySetShapeDisabled(Electron2D.RID, System.Int32, System.Boolean)`
@@ -2642,11 +3693,20 @@ public static System.Void BodySetShapeDisabled(Electron2D.RID body, System.Int32
 
 Enables or disables one indexed body shape slot.
 
+#### Remarks
+
+Raw server slot edits restore previous authoring after a failed rebuild and attempt numerical restoration. If restoration fails, preparation retries before a later query or step. Scene slots use deferred preparation.
+
 #### Parameters
 
 - `body`: A live scene or server body RID.
 - `index`: Zero-based shape-owner slot index.
 - `disabled`: Whether the slot contributes no fixtures.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: An attached world is off-owner, stepping or borrowing an implementation hook; authoring is unchanged.
+- `T:System.AggregateException`: The raw slot rebuild and its restoration both fail; both errors are retained.
 
 <a id="member-1458ef12eb76"></a>
 ### `BodySetShapeTransform(Electron2D.RID, System.Int32, Electron2D.Transform)`
@@ -2663,7 +3723,7 @@ Changes one body slot's local pose without moving the body or other slots.
 
 #### Remarks
 
-A later group or child transform edit replaces its slot overrides.
+A later group or child transform edit replaces its slot overrides. Raw server slot edits restore previous authoring after a failed rebuild and attempt numerical restoration. If restoration fails, preparation retries before a later query or step. Scene slots use deferred preparation.
 
 #### Parameters
 
@@ -2675,7 +3735,30 @@ A later group or child transform edit replaces its slot overrides.
 
 - `T:System.ArgumentOutOfRangeException`: The index is absent.
 - `T:System.ArgumentException`: The pose is nonfinite/scaled/skewed or the RID has the wrong kind.
-- `T:System.InvalidOperationException`: The attached world is off-owner or stepping.
+- `T:System.InvalidOperationException`: An attached world is off-owner, stepping or borrowing an implementation hook; authoring is unchanged.
+- `T:System.AggregateException`: The raw slot rebuild and its restoration both fail; both errors are retained.
+
+<a id="member-197bcfec29c0"></a>
+### `BodySetSleeping(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void BodySetSleeping(Electron2D.RID body, System.Boolean sleeping)
+```
+
+#### Summary
+
+Sets dynamic sleep state; sleeping clears velocity and waking retains pending forces.
+
+#### Remarks
+
+Commits requested sleep input before selected publication. A partial failure retries the complete requested write before numerical access or a nonzero step; a failed retry preserves its error and does not advance the tick.
+
+#### Parameters
+
+- `body`: A live scene or server body RID.
+- `sleeping`: True to sleep; false to wake. Static and kinematic roles ignore this assignment.
 
 <a id="member-f36b0f27c7d9"></a>
 ### `BodySetSpace(Electron2D.RID, Electron2D.RID)`
@@ -2690,10 +3773,20 @@ public static System.Void BodySetSpace(Electron2D.RID body, Electron2D.RID space
 
 Moves a body into a live space, or detaches it with an empty RID.
 
+#### Remarks
+
+Changes actual physics membership without changing a scene node's hierarchy or World descriptor. Scene entry and viewport world replacement reclaim the scene-selected binding. World step ownership is unchanged. Unsupported geometry rejects before detachment. Failed target attachment is retired before restoring the old space; failures during restoration or cleanup are aggregated. Read BodyGetSpace after a lifecycle callback failure.
+
 #### Parameters
 
-- `body`: A live server body RID.
+- `body`: A live scene or server body RID.
 - `space`: A live space RID, or default to detach.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A RID has the wrong resource kind or is not live.
+- `T:System.InvalidOperationException`: An owner thread, solver, extension-borrow or geometry-lifetime guard rejects the change.
+- `T:System.AggregateException`: Attachment cleanup or restoration fails in addition to the original error.
 
 <a id="member-ca9ea8b5ee9a"></a>
 ### `BodySetStateSyncCallback(Electron2D.RID, System.Action<Electron2D.PhysicsDirectBodyState>)`
@@ -2710,7 +3803,7 @@ Sets or clears an owner-thread observer of the body's solved state.
 
 #### Remarks
 
-A previous user callback is replaced. Scene-owned pose synchronization remains mandatory.
+A previous user callback is replaced. Scene-owned pose synchronization remains mandatory. Detachment retains the registration for reentry; releasing the body clears its callback references even when cleanup reports an error.
 
 #### Parameters
 
@@ -2730,23 +3823,35 @@ public static System.Void BodySetTransform(Electron2D.RID body, Electron2D.Trans
 
 Changes a body's translation and rotation in scene units.
 
+#### Remarks
+
+Server kinematic targets after the first pose take effect on the next nonzero active step. Scene synchronization policy is retained. Moving a static support wakes touching bodies. A selected pose-publication failure retains authored input for retry before numerical queries, body-view access or a nonzero step. Scene presentation reads remain non-preparing; raw body reads repair incomplete publication. Detachment preserves the authored pose and discards the retired attachment's pending publication.
+
 #### Parameters
 
-- `body`: A live server body RID.
+- `body`: A live scene or server body RID.
 - `transform`: Finite global pose with unit scale and zero skew.
 
-<a id="member-50f3005ec257"></a>
-### `BodyTestMotion(Electron2D.RID, Electron2D.PhysicsTestMotionParameters2D, Electron2D.PhysicsTestMotionResult2D)`
+#### Exceptions
+
+- `T:System.ArgumentException`: The pose is invalid or the RID is not a live body.
+
+<a id="member-6248d56c4ab7"></a>
+### `BodyTestMotion(Electron2D.RID, Electron2D.PhysicsTestMotionParameters, Electron2D.PhysicsTestMotionResult)`
 
 Kind: `method`
 
 ```csharp
-public static System.Boolean BodyTestMotion(Electron2D.RID body, Electron2D.PhysicsTestMotionParameters2D parameters, Electron2D.PhysicsTestMotionResult2D result = null)
+public static System.Boolean BodyTestMotion(Electron2D.RID body, Electron2D.PhysicsTestMotionParameters parameters, Electron2D.PhysicsTestMotionResult result = null)
 ```
 
 #### Summary
 
 Tests a live body's shapes through their owning space without moving that body.
+
+#### Remarks
+
+Selected collision output must belong to the requested moving body. Invalid implementation results reject before replacing caller output, including when no caller result is supplied.
 
 #### Returns
 
@@ -2757,6 +3862,10 @@ Whether motion or requested recovery reached a body contact.
 - `body`: A scene or server-created body RID.
 - `parameters`: Global starting pose, motion, margin and exclusions.
 - `result`: Optional caller-owned result updated after a successful test.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The body is detached, world access is invalid, motion is recursive, or the selected implementation returns invalid output.
 
 <a id="member-049ee16299a6"></a>
 ### `CapsuleShapeCreate()`
@@ -2769,7 +3878,11 @@ public static Electron2D.RID CapsuleShapeCreate()
 
 #### Summary
 
-Creates a caller-owned capsule shape with its default geometry.
+Creates a caller-owned unconfigured capsule shape.
+
+#### Remarks
+
+Call ShapeSetData to configure geometry. ShapeGetType is available immediately. Added slots remain inactive until configuration succeeds.
 
 #### Returns
 
@@ -2786,7 +3899,11 @@ public static Electron2D.RID CircleShapeCreate()
 
 #### Summary
 
-Creates a caller-owned circle shape with its default geometry.
+Creates a caller-owned unconfigured circle shape.
+
+#### Remarks
+
+Call ShapeSetData to configure geometry. ShapeGetType is available immediately. Added slots remain inactive until configuration succeeds.
 
 #### Returns
 
@@ -2803,7 +3920,11 @@ public static Electron2D.RID ConcavePolygonShapeCreate()
 
 #### Summary
 
-Creates a caller-owned empty paired-segment shape.
+Creates a caller-owned unconfigured paired-segment shape.
+
+#### Remarks
+
+Call ShapeSetData to configure geometry. ShapeGetType is available immediately. Added slots remain inactive until configuration succeeds.
 
 #### Returns
 
@@ -2820,11 +3941,40 @@ public static Electron2D.RID ConvexPolygonShapeCreate()
 
 #### Summary
 
-Creates a caller-owned empty convex polygon shape.
+Creates a caller-owned unconfigured convex polygon shape.
+
+#### Remarks
+
+Call ShapeSetData to configure geometry. ShapeGetType is available immediately. Added slots remain inactive until configuration succeeds.
 
 #### Returns
 
 A live convex-polygon-shape RID.
+
+<a id="member-7f28e90aa963"></a>
+### `CustomShapeCreate(Electron2D.ShapeGeometry)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID CustomShapeCreate(Electron2D.ShapeGeometry geometry)
+```
+
+#### Summary
+
+Creates a server-owned initialized custom shape with immutable authoring data.
+
+#### Returns
+
+A caller-owned shape RID. ShapeGetData returns an independent CustomShape wrapper; release with FreeRID.
+
+#### Parameters
+
+- `geometry`: Complete Custom geometry understood by a registered world implementation.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: Geometry is null or represents a built-in primitive.
 
 <a id="member-f4aae155d160"></a>
 ### `DampedSpringJointGetDamping(Electron2D.RID)`
@@ -2919,7 +4069,7 @@ Changes nonnegative axial drag coefficient in kilograms per second.
 
 #### Remarks
 
-Updates the shared scene/server settings and active backend before the next solve.
+Updates the shared scene/server settings and active backend before the next solve. A selected publication error retains the latest requested value. An equal setter, world query, local or portable capture, or active positive step retries the pending complete parameter channel before numerical use; configured reads and skipped intervals do not repair it.
 
 #### Parameters
 
@@ -2947,7 +4097,7 @@ Changes nonnegative relaxed separation in scene units; server zero is literal.
 
 #### Remarks
 
-Updates the shared scene/server settings and active backend before the next solve.
+Updates the shared scene/server settings and active backend before the next solve. A selected publication error retains the latest requested value. An equal setter, world query, local or portable capture, or active positive step retries the pending complete parameter channel before numerical use; configured reads and skipped intervals do not repair it.
 
 #### Parameters
 
@@ -2975,7 +4125,7 @@ Changes nonnegative Hooke coefficient in kilograms per second squared.
 
 #### Remarks
 
-Updates the shared scene/server settings and active backend before the next solve.
+Updates the shared scene/server settings and active backend before the next solve. A selected publication error retains the latest requested value. An equal setter, world query, local or portable capture, or active positive step retries the pending complete parameter channel before numerical use; configured reads and skipped intervals do not repair it.
 
 #### Parameters
 
@@ -3003,7 +4153,7 @@ Frees a server-owned space, collider, shape or joint RID.
 
 #### Remarks
 
-Scene-owned spaces, collision objects and joints are released by their scene owners. Freeing a body clears dependent joint connections before removing its identity.
+Scene-owned spaces, collision objects and joints are released by their scene owners. Freeing a body clears dependent joint connections before removing its identity. After a backend failure, colliders and joints can still be released; their raw storage is reclaimed with the failed space without traversing partially published simulation graphs. Space release rejects during live physics callbacks. Once cleanup starts, all owned participants and the selected solver are attempted. Kind, ownership, thread and borrowing checks precede mutation. Once caller-owned retirement starts, the RID is unregistered even when dependent, motion, attachment, shape-user or observer cleanup reports errors. A collider being freed cannot rebind or recursively free itself from departure callbacks. Shared shape-user preparation failures retain dirty authoring for the next query or step. Owned shape release checks all users before status hooks, then borrows the shape's consumer membership and every participating world through slot removal and private-view retirement. Hooks cannot attach incoming consumers, recursively release the shape or mutate other participating worlds. A status-preflight failure preserves the live resource and its slots. Once removal starts, all users and geometry retirement are attempted and the RID is unregistered even when cleanup reports errors. Unrelated slots retain their identities. A single error preserves its original instance, type and throwing stack, including world/implementation cleanup; multiple cleanup errors aggregate.
 
 #### Parameters
 
@@ -3012,7 +4162,38 @@ Scene-owned spaces, collision objects and joints are released by their scene own
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is stale or has no server-owned resource.
-- `T:System.InvalidOperationException`: The RID belongs to a scene owner or the space is being stepped.
+- `T:System.InvalidOperationException`: The RID belongs to a scene owner or the space is being stepped or dispatching callbacks.
+- `T:System.AggregateException`: Multiple resource cleanup actions failed after all required attempts.
+
+<a id="member-f8ca539c19b5"></a>
+### `GetProcessInfo(Electron2D.PhysicsServer.ProcessInfo)`
+
+Kind: `method`
+
+```csharp
+public static System.Int32 GetProcessInfo(Electron2D.PhysicsServer.ProcessInfo processInfo)
+```
+
+#### Summary
+
+Reads aggregated completed-step statistics from active registered spaces.
+
+#### Remarks
+
+Safe on any thread. Reads do not step, synchronize devices or allocate. Zero-time and globally suspended steps retain samples. Local inactive spaces are excluded. Candidate counts and constraint grouping reflect each backend's actual work.
+
+#### Returns
+
+The sum of each currently active world's latest published sample.
+
+#### Parameters
+
+- `processInfo`: The requested physical count.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The selector is undefined.
+- `T:System.OverflowException`: The aggregate exceeds the supported signed count range.
 
 <a id="member-3046d7d55979"></a>
 ### `JointClear(Electron2D.RID)`
@@ -3029,7 +4210,7 @@ Clears the body connection while retaining the RID and collision policy.
 
 #### Remarks
 
-A scene joint remains cleared until scene path/geometry edits or reentry configure it again.
+A scene joint remains cleared until scene path/geometry edits or reentry configure it again. Once clearing begins, the resource commits Empty and forgets its endpoints even if selected cleanup throws. Scene server ownership also remains committed; validation/borrow failures before clearing preserve the prior request.
 
 #### Parameters
 
@@ -3038,7 +4219,7 @@ A scene joint remains cleared until scene path/geometry edits or reentry configu
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is stale, has the wrong kind or lacks the requested joint role.
-- `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
+- `T:System.InvalidOperationException`: A related or incoming world is off-owner, stepping or borrowed by a numerical hook, or a scene joint would change its concrete role/world.
 
 <a id="member-ec51693b7281"></a>
 ### `JointCreate()`
@@ -3070,6 +4251,10 @@ public static System.Void JointDisableCollisionsBetweenBodies(Electron2D.RID joi
 
 Changes mutual contact suppression without changing the local anchors.
 
+#### Remarks
+
+A selected publication error retains the requested flag and complete common pair contribution. An equal setter, world query, capture or active positive step retries publication before numerical use.
+
 #### Parameters
 
 - `joint`: A live joint RID.
@@ -3079,6 +4264,84 @@ Changes mutual contact suppression without changing the local anchors.
 
 - `T:System.ArgumentException`: The RID is stale, has the wrong kind or lacks the requested joint role.
 - `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
+
+<a id="member-f46e75167bbf"></a>
+### `JointGetBias(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Single JointGetBias(Electron2D.RID joint)
+```
+
+#### Summary
+
+Gets the positional correction fraction.
+
+#### Returns
+
+A finite zero-to-one value; zero inherits the space default.
+
+#### Parameters
+
+- `joint`: A live joint RID, including an unconfigured joint.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or has the wrong resource or joint role.
+- `T:System.InvalidOperationException`: Access violates the owning world thread or phase.
+
+<a id="member-fb89065fa845"></a>
+### `JointGetMaxBias(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Single JointGetMaxBias(Electron2D.RID joint)
+```
+
+#### Summary
+
+Gets the positional correction speed cap.
+
+#### Returns
+
+Nonnegative scene units/s for linear correction and radians/s for angular stops; float.MaxValue by default, additionally bounded by the world correction guard.
+
+#### Parameters
+
+- `joint`: A live joint RID, including an unconfigured joint.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or has the wrong resource or joint role.
+- `T:System.InvalidOperationException`: Access violates the owning world thread or phase.
+
+<a id="member-a42b5b670e1f"></a>
+### `JointGetMaxForce(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Single JointGetMaxForce(Electron2D.RID joint)
+```
+
+#### Summary
+
+Gets the per-second impulse budget.
+
+#### Returns
+
+Nonnegative; float.MaxValue means unlimited. Linear and pure-angular channels use scene-unit and squared-scene-unit force units respectively.
+
+#### Parameters
+
+- `joint`: A live joint RID, including an unconfigured joint.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or has the wrong resource or joint role.
+- `T:System.InvalidOperationException`: Access violates the owning world thread or phase.
 
 <a id="member-8e05f1b33c53"></a>
 ### `JointGetType(Electron2D.RID)`
@@ -3147,7 +4410,7 @@ Configures spring force between two sampled body-local anchors.
 
 #### Remarks
 
-Resets relaxed length to anchor separation, stiffness to 20 and damping to 1.5 kg/s.
+Resets relaxed length to anchor separation, stiffness to 20 and damping to 1.5 kg/s. Current joint and both incoming bodies reject numerical borrowing before any body preparation or connection change. A failed selected attachment retains the validated role and server-authored scene ownership for explicit retry or endpoint reentry; its cleanup errors are preserved.
 
 #### Parameters
 
@@ -3160,7 +4423,7 @@ Resets relaxed length to anchor separation, stiffness to 20 and damping to 1.5 k
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is stale, has the wrong kind or lacks the requested joint role.
-- `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
+- `T:System.InvalidOperationException`: A related or incoming world is off-owner, stepping or borrowed by a numerical hook, or a scene joint would change its concrete role/world.
 - `T:System.ArgumentOutOfRangeException`: Numeric input is nonfinite, outside the backend extent, or violates the active physical parameter range.
 
 <a id="member-8b7064e8ec63"></a>
@@ -3176,6 +4439,10 @@ public static System.Void JointMakeGroove(Electron2D.RID joint, Electron2D.Vecto
 
 Configures a finite body-A groove and a freely rotating body-B anchor.
 
+#### Remarks
+
+Current joint and both incoming bodies reject numerical borrowing before any body preparation or connection change. A failed selected attachment retains the validated role and server-authored scene ownership for explicit retry or endpoint reentry; its cleanup errors are preserved.
+
 #### Parameters
 
 - `joint`: A live joint RID; a scene owner must have the GrooveJoint role.
@@ -3188,7 +4455,7 @@ Configures a finite body-A groove and a freely rotating body-B anchor.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is stale, has the wrong kind or lacks the requested joint role.
-- `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
+- `T:System.InvalidOperationException`: A related or incoming world is off-owner, stepping or borrowed by a numerical hook, or a scene joint would change its concrete role/world.
 - `T:System.ArgumentOutOfRangeException`: Numeric input is nonfinite, outside the backend extent, or violates the active physical parameter range.
 
 <a id="member-32749475a553"></a>
@@ -3206,7 +4473,7 @@ Configures a pin at a finite global anchor.
 
 #### Remarks
 
-Body-local frames are sampled once. Detached bodies connect when they later share a space.
+Body-local frames are sampled once. Detached bodies connect when they later share a space. Current joint and both incoming bodies reject numerical borrowing before any body preparation or connection change. A failed selected attachment retains the validated role and server-authored scene ownership for explicit retry or endpoint reentry; its cleanup errors are preserved.
 
 #### Parameters
 
@@ -3218,8 +4485,92 @@ Body-local frames are sampled once. Detached bodies connect when they later shar
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is stale, has the wrong kind or lacks the requested joint role.
-- `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
+- `T:System.InvalidOperationException`: A related or incoming world is off-owner, stepping or borrowed by a numerical hook, or a scene joint would change its concrete role/world.
 - `T:System.ArgumentOutOfRangeException`: Numeric input is nonfinite, outside the backend extent, or violates the active physical parameter range.
+
+<a id="member-957586961044"></a>
+### `JointSetBias(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void JointSetBias(Electron2D.RID joint, System.Single value)
+```
+
+#### Summary
+
+Sets the positional correction fraction.
+
+#### Remarks
+
+Preserves sampled anchors and identity, wakes connected bodies and clears old impulses. General settings survive clear and concrete-role replacement. A selected publication error retains the latest requested value. An equal setter, world query, local or portable capture, or active positive step retries the pending complete parameter channel before numerical use; configured reads and skipped intervals do not repair it.
+
+#### Parameters
+
+- `joint`: A live joint RID, including an unconfigured joint.
+- `value`: A finite zero-to-one value; zero inherits the space default.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or has the wrong resource or joint role.
+- `T:System.ArgumentOutOfRangeException`: The value is outside the documented finite range.
+- `T:System.InvalidOperationException`: Access violates the owning world thread or phase.
+
+<a id="member-d05cbc7f4a89"></a>
+### `JointSetMaxBias(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void JointSetMaxBias(Electron2D.RID joint, System.Single value)
+```
+
+#### Summary
+
+Sets the positional correction speed cap.
+
+#### Remarks
+
+Preserves sampled anchors and identity, wakes connected bodies and clears old impulses. All linear axes share a vector cap; springs have no positional recovery rows. General settings survive clear and concrete-role replacement. A selected publication error retains the latest requested value. An equal setter, world query, local or portable capture, or active positive step retries the pending complete parameter channel before numerical use; configured reads and skipped intervals do not repair it.
+
+#### Parameters
+
+- `joint`: A live joint RID, including an unconfigured joint.
+- `value`: Nonnegative scene units/s for linear correction and radians/s for angular stops; float.MaxValue by default, additionally bounded by the world correction guard.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or has the wrong resource or joint role.
+- `T:System.ArgumentOutOfRangeException`: The value is outside the documented finite range.
+- `T:System.InvalidOperationException`: Access violates the owning world thread or phase.
+
+<a id="member-68554775e8bb"></a>
+### `JointSetMaxForce(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void JointSetMaxForce(Electron2D.RID joint, System.Single value)
+```
+
+#### Summary
+
+Sets the per-second impulse budget.
+
+#### Remarks
+
+Preserves sampled anchors and identity, wakes connected bodies and clears old impulses. Each substep permits the value times its duration; all linear axes share a vector budget. Springs cap their combined elastic and damping impulse. MotorMaxTorque remains an additional cap. General settings survive clear and concrete-role replacement. A selected publication error retains the latest requested value. An equal setter, world query, local or portable capture, or active positive step retries the pending complete parameter channel before numerical use; configured reads and skipped intervals do not repair it.
+
+#### Parameters
+
+- `joint`: A live joint RID, including an unconfigured joint.
+- `value`: Nonnegative; float.MaxValue means unlimited. Linear and pure-angular channels use scene-unit and squared-scene-unit force units respectively.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or has the wrong resource or joint role.
+- `T:System.ArgumentOutOfRangeException`: The value is outside the documented finite range.
+- `T:System.InvalidOperationException`: Access violates the owning world thread or phase.
 
 <a id="member-d479e0bc24f9"></a>
 ### `PinJointGetAngularLimitEnabled(Electron2D.RID)`
@@ -3377,6 +4728,32 @@ Desired relative radians per second.
 - `T:System.ArgumentException`: The RID is stale, has the wrong kind or lacks the requested joint role.
 - `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
 
+<a id="member-bc61d28f1f95"></a>
+### `PinJointGetSoftness(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Single PinJointGetSoftness(Electron2D.RID joint)
+```
+
+#### Summary
+
+Gets the linear anchor compliance.
+
+#### Returns
+
+Finite nonnegative inverse-kilogram softness, zero by default.
+
+#### Parameters
+
+- `joint`: A live pin RID or unconfigured scene PinJoint RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or has the wrong resource or joint role.
+- `T:System.InvalidOperationException`: Access violates the owning world thread or phase.
+
 <a id="member-fe65a349d026"></a>
 ### `PinJointSetAngularLimitEnabled(Electron2D.RID, System.Boolean)`
 
@@ -3392,7 +4769,7 @@ Changes whether the relative angle is limited.
 
 #### Remarks
 
-Updates the shared scene/server settings and active backend before the next solve.
+Updates the shared scene/server settings and active backend before the next solve. A selected publication error retains the latest requested value. An equal setter, world query, local or portable capture, or active positive step retries the pending complete parameter channel before numerical use; configured reads and skipped intervals do not repair it.
 
 #### Parameters
 
@@ -3420,7 +4797,7 @@ Changes lower relative angle in radians.
 
 #### Remarks
 
-Updates the shared scene/server settings and active backend before the next solve.
+Updates the shared scene/server settings and active backend before the next solve. A selected publication error retains the latest requested value. An equal setter, world query, local or portable capture, or active positive step retries the pending complete parameter channel before numerical use; configured reads and skipped intervals do not repair it.
 
 #### Parameters
 
@@ -3448,7 +4825,7 @@ Changes upper relative angle in radians.
 
 #### Remarks
 
-Updates the shared scene/server settings and active backend before the next solve.
+Updates the shared scene/server settings and active backend before the next solve. A selected publication error retains the latest requested value. An equal setter, world query, local or portable capture, or active positive step retries the pending complete parameter channel before numerical use; configured reads and skipped intervals do not repair it.
 
 #### Parameters
 
@@ -3476,7 +4853,7 @@ Changes whether the angular motor runs.
 
 #### Remarks
 
-Updates the shared scene/server settings and active backend before the next solve.
+Updates the shared scene/server settings and active backend before the next solve. A selected publication error retains the latest requested value. An equal setter, world query, local or portable capture, or active positive step retries the pending complete parameter channel before numerical use; configured reads and skipped intervals do not repair it.
 
 #### Parameters
 
@@ -3503,7 +4880,7 @@ Changes finite nonnegative torque cap in newton-meters.
 
 #### Remarks
 
-Updates the shared scene/server settings and active backend before the next solve.
+Updates the shared scene/server settings and active backend before the next solve. A selected publication error retains the latest requested value. An equal setter, world query, local or portable capture, or active positive step retries the pending complete parameter channel before numerical use; configured reads and skipped intervals do not repair it.
 
 #### Parameters
 
@@ -3531,7 +4908,7 @@ Changes desired relative radians per second.
 
 #### Remarks
 
-Updates the shared scene/server settings and active backend before the next solve.
+Updates the shared scene/server settings and active backend before the next solve. A selected publication error retains the latest requested value. An equal setter, world query, local or portable capture, or active positive step retries the pending complete parameter channel before numerical use; configured reads and skipped intervals do not repair it.
 
 #### Parameters
 
@@ -3544,6 +4921,34 @@ Updates the shared scene/server settings and active backend before the next solv
 - `T:System.InvalidOperationException`: A related active world is off-owner or stepping, or a scene joint would change its concrete role/world.
 - `T:System.ArgumentOutOfRangeException`: Numeric input is nonfinite, outside the backend extent, or violates the active physical parameter range.
 
+<a id="member-3dc0e04e7bca"></a>
+### `PinJointSetSoftness(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void PinJointSetSoftness(Electron2D.RID joint, System.Single value)
+```
+
+#### Summary
+
+Sets the linear anchor compliance.
+
+#### Remarks
+
+Preserves sampled anchors and identity, wakes connected bodies and clears old impulses. This affects linear anchors, not an angular spring. A raw concrete-role replacement resets pin-specific softness. A selected publication error retains the latest requested value. An equal setter, world query, local or portable capture, or active positive step retries the pending complete parameter channel before numerical use; configured reads and skipped intervals do not repair it.
+
+#### Parameters
+
+- `joint`: A live pin RID or unconfigured scene PinJoint RID.
+- `value`: Finite nonnegative inverse-kilogram softness, zero by default.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or has the wrong resource or joint role.
+- `T:System.ArgumentOutOfRangeException`: The value is outside the documented finite range.
+- `T:System.InvalidOperationException`: Access violates the owning world thread or phase.
+
 <a id="member-7f56e219b850"></a>
 ### `RectangleShapeCreate()`
 
@@ -3555,7 +4960,11 @@ public static Electron2D.RID RectangleShapeCreate()
 
 #### Summary
 
-Creates a caller-owned rectangle shape with its default geometry.
+Creates a caller-owned unconfigured rectangle shape.
+
+#### Remarks
+
+Call ShapeSetData to configure geometry. ShapeGetType is available immediately. Added slots remain inactive until configuration succeeds.
 
 #### Returns
 
@@ -3572,7 +4981,11 @@ public static Electron2D.RID SegmentShapeCreate()
 
 #### Summary
 
-Creates a caller-owned segment shape with its default geometry.
+Creates a caller-owned unconfigured segment shape.
+
+#### Remarks
+
+Call ShapeSetData to configure geometry. ShapeGetType is available immediately. Added slots remain inactive until configuration succeeds.
 
 #### Returns
 
@@ -3589,7 +5002,11 @@ public static Electron2D.RID SeparationRayShapeCreate()
 
 #### Summary
 
-Creates a caller-owned twenty-unit directed separation ray.
+Creates a caller-owned unconfigured directed separation ray.
+
+#### Remarks
+
+Call ShapeSetData to configure geometry. ShapeGetType is available immediately. Added slots remain inactive until configuration succeeds.
 
 #### Returns
 
@@ -3616,6 +5033,46 @@ The server starts enabled. This atomic policy can change on any thread and takes
 
 - `active`: True advances locally active worlds; false retains their solver state without simulation.
 
+<a id="member-315ff4fc7777"></a>
+### `ShapeCollide(Electron2D.RID, Electron2D.RID, Electron2D.Transform, Electron2D.Vector2, Electron2D.RID, Electron2D.Transform, Electron2D.Vector2, System.Span<Electron2D.Vector2>, ref System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Boolean ShapeCollide(Electron2D.RID space, Electron2D.RID first, Electron2D.Transform firstPose, Electron2D.Vector2 firstMotion, Electron2D.RID second, Electron2D.Transform secondPose, Electron2D.Vector2 secondMotion, System.Span<Electron2D.Vector2> contacts, out System.Int32 count)
+```
+
+#### Summary
+
+Tests two independently swept collision resources through a selected physics space.
+
+#### Remarks
+
+Uses the same independent swept-region rules as Shape.CollideWithMotion. Shape resources need not be attached to the space. Output changes only after complete result validation; unused tails remain unchanged. Empty output still executes the query. Space owner, lifetime, solver and failure guards apply. Both shape resources are borrowed through result validation; geometry/policy edits, reset/copy, RID replacement and retirement reject. Warmed engine staging is reused; implementation callbacks control their own allocations.
+
+#### Returns
+
+Whether the applicable swept regions intersect, including when no output pairs fit.
+
+#### Parameters
+
+- `space`: The live space whose implementation evaluates the pair.
+- `first`: The first live shape RID.
+- `firstPose`: The first shape's finite unit-scale global pose.
+- `firstMotion`: The first shape's finite global displacement.
+- `second`: The second live shape RID.
+- `secondPose`: The second shape's finite unit-scale global pose.
+- `secondMotion`: The second shape's finite global displacement.
+- `contacts`: Caller storage for alternating first/second global contact points; its length must be even.
+- `count`: The number of complete pairs written on success.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A RID is invalid, a pose is unsupported, or output length is odd.
+- `T:System.ArgumentOutOfRangeException`: Motion or transformed geometry is nonfinite or exceeds calculation limits.
+- `T:System.InvalidOperationException`: Space access is forbidden or the implementation returns invalid output.
+- `T:System.ObjectDisposedException`: The service, space or a shape is disposed.
+
 <a id="member-70eb1ba7b610"></a>
 ### `ShapeGetData(Electron2D.RID)`
 
@@ -3627,7 +5084,11 @@ public static Electron2D.Shape ShapeGetData(Electron2D.RID shape)
 
 #### Summary
 
-Returns a caller-owned duplicate of server shape geometry.
+Returns a caller-owned concrete copy of shape geometry.
+
+#### Remarks
+
+Borrowed procedural resources export the same immutable geometry and common resource settings as ShapeSetData, without requiring a subclass duplicate factory. Source-world authoring, lifetime and consumer membership remain borrowed while status hooks and suppliers run, including incoming resource/RID bindings from unrelated worlds.
 
 #### Returns
 
@@ -3636,6 +5097,37 @@ An independent caller-owned Shape resource.
 #### Parameters
 
 - `shape`: A live server shape RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or does not identify a shape.
+- `T:System.ObjectDisposedException`: The service or source resource is disposed.
+- `T:System.InvalidOperationException`: The raw shape is unconfigured, a using world is inaccessible or the procedural supplier violates its geometry contract.
+
+<a id="member-ddcd1c363711"></a>
+### `ShapeGetType(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.PhysicsServer.ShapeType ShapeGetType(Electron2D.RID shape)
+```
+
+#### Summary
+
+Returns the concrete geometry type of an owned or borrowed shape RID.
+
+#### Returns
+
+The declared geometry type, including before the first ShapeSetData call, independent of attached bodies and backend.
+
+#### Parameters
+
+- `shape`: A live physics shape RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or does not identify a shape.
 
 <a id="member-9e0a0c912c55"></a>
 ### `ShapeSetData(Electron2D.RID, Electron2D.Shape)`
@@ -3650,15 +5142,21 @@ public static System.Void ShapeSetData(Electron2D.RID shape, Electron2D.Shape da
 
 Copies typed geometry into a server-owned shape RID.
 
+#### Remarks
+
+On a rebuild failure, authoring is restored and every borrower is prepared for rollback or retry. Rejected private geometry is retired even if rollback fails. A committed replacement remains committed if old-view retirement fails. Procedural resources supply immutable geometry and solver policy without a duplicate factory; the server copies these into a concrete engine resource. Common resource name, local-to-scene and translation settings are retained; subclass-specific fields and resource path/scene identity are not server data. Geometry suppliers run while all destination worlds and the source geometry are borrowed; they cannot mutate authoring or lifetime. Pure owner/phase checks precede selected status observation; every participating world is borrowed before status hooks run. World borrowing continues through numerical rebuilding, rollback and rejected-copy retirement. The shape's consumer membership is frozen, including detached users and incoming slots in unrelated worlds. Borrowed resource views follow the same guard. The old committed view retires after borrowing ends, permitting ordinary binding and mutation in its callbacks.
+
 #### Parameters
 
-- `shape`: A live server shape of the same concrete type as the supplied resource.
+- `shape`: A live server shape of the same represented geometry type as the supplied resource.
 - `data`: Caller-owned source geometry; later edits do not affect the server copy.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: The RID is not a live shape or the resource has another concrete type.
+- `T:System.ArgumentException`: The RID is not a live shape or the resource represents another geometry type.
 - `T:System.ObjectDisposedException`: The supplied resource is disposed.
+- `T:System.InvalidOperationException`: An attached world is off-owner, stepping or borrowing an implementation hook; authoring is unchanged.
+- `T:System.AggregateException`: Replacement, rollback or rejected-view retirement reports multiple errors.
 
 <a id="member-0540f017e5e3"></a>
 ### `SpaceCreate()`
@@ -3673,9 +5171,423 @@ public static Electron2D.RID SpaceCreate()
 
 Creates an inactive physics space independent of any scene tree.
 
+#### Remarks
+
+Uses CPU independently of named defaults and captures the feature-aware separate numerical thread setting. The returned space is inactive with tick zero; its owner thread controls stepping and release.
+
 #### Returns
 
 A caller-owned space RID; activate it with SpaceSetActive before advancing simulation.
+
+#### Exceptions
+
+- `T:System.PlatformNotSupportedException`: The project requests an unavailable separate numerical thread.
+
+<a id="member-e709c2de5715"></a>
+### `SpaceCreate(Electron2D.PhysicsServer.Backend, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID SpaceCreate(Electron2D.PhysicsServer.Backend backend, System.Boolean allowCPUFallback = false)
+```
+
+#### Summary
+
+Creates an inactive physics space using an explicitly selected implementation.
+
+#### Remarks
+
+Fallback occurs only during creation. A failed GPU step never replays on CPU. Captures the feature-aware separate numerical thread setting for this space; publication and callbacks retain the owner. The returned space is inactive with tick zero. Named defaults do not replace this explicit built-in choice.
+
+#### Returns
+
+A caller-owned RID; activate with SpaceSetActive and release with FreeRID.
+
+#### Parameters
+
+- `backend`: Requested CPU or GPU implementation, independently of the renderer.
+- `allowCPUFallback`: Allows CPU startup when the requested GPU cannot initialize. False by default.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The backend is not a selectable built-in implementation.
+- `T:System.InvalidOperationException`: GPU initialization fails and fallback is disabled.
+- `T:System.PlatformNotSupportedException`: The project requests an unavailable separate numerical thread.
+
+<a id="member-7c5f008c9be7"></a>
+### `SpaceCreate(System.String, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID SpaceCreate(System.String backendName, System.Boolean allowCPUFallback = false)
+```
+
+#### Summary
+
+Creates an inactive space using a captured named registration.
+
+#### Remarks
+
+Captures the registration and feature-aware separate numerical thread setting; later edits affect new spaces only. Factories run outside registry locks. The implementation initializes against its registered inactive context; readonly direct-space queries are available after binding, while stepping, activation, attachment and release reject until initialization completes. The returned space is inactive with tick zero. Failed creation retires its registrations and retained implementation, preserving initialization and cleanup errors; a rejected implementation already owned by another world remains with that owner. Custom factory or initialization errors propagate without CPU fallback.
+
+#### Returns
+
+A caller-owned space RID released with FreeRID.
+
+#### Parameters
+
+- `backendName`: A registered name, CPU, GPU or DEFAULT.
+- `allowCPUFallback`: Allows startup fallback only for built-in GPU.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The name is null.
+- `T:System.ArgumentException`: The registration is unknown or empty.
+- `T:System.InvalidOperationException`: The factory returns an unusable implementation or GPU startup fails without permitted fallback.
+- `T:System.PlatformNotSupportedException`: The project requests an unavailable separate numerical thread.
+
+<a id="member-8f972f4804be"></a>
+### `SpaceCreateCheckpoint(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.PhysicsCheckpoint SpaceCreateCheckpoint(Electron2D.RID space)
+```
+
+#### Summary
+
+Captures a reusable local rewind point for a live scene-owned or server-owned physics space.
+
+#### Remarks
+
+Requires a completed physics interval and scene frame. Both CPU and GPU retain their own solver history together with scene/server observer state. No simulation tick is advanced.
+
+#### Returns
+
+A caller-owned checkpoint also released when its source world is disposed.
+
+#### Parameters
+
+- `space`: The borrowed local space identity; it is never a portable network identity.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity does not refer to a live physics space.
+- `T:System.InvalidOperationException`: The world failed, access is off-owner, or an interval/callback/scene capture is active.
+
+<a id="member-f16241019b8d"></a>
+### `SpaceGetBackend(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.PhysicsServer.Backend SpaceGetBackend(Electron2D.RID space)
+```
+
+#### Summary
+
+Gets the implementation actually used by a space.
+
+#### Returns
+
+The selected implementation, including CPU after allowed startup fallback.
+
+#### Parameters
+
+- `space`: A live scene or explicitly created space RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is not a live space.
+
+<a id="member-0bf7eba0f2ab"></a>
+### `SpaceGetBackendFallbackReason(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.String SpaceGetBackendFallbackReason(Electron2D.RID space)
+```
+
+#### Summary
+
+Gets the startup GPU failure that caused an allowed CPU fallback.
+
+#### Returns
+
+A diagnostic message, or null when no fallback occurred.
+
+#### Parameters
+
+- `space`: A live scene or explicitly created space RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is not a live space.
+
+<a id="member-74bc8f192a98"></a>
+### `SpaceGetBackendName(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.String SpaceGetBackendName(Electron2D.RID space)
+```
+
+#### Summary
+
+Gets the actual implementation registration used by a live space.
+
+#### Returns
+
+The captured registration name or CPU after permitted startup fallback.
+
+#### Parameters
+
+- `space`: Live scene or caller-owned space RID.
+
+<a id="member-231e5fd59d63"></a>
+### `SpaceGetBodyAngularVelocitySleepThreshold(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Single SpaceGetBodyAngularVelocitySleepThreshold(Electron2D.RID space)
+```
+
+#### Summary
+
+Gets the world's quiet velocity threshold in radians per second.
+
+#### Remarks
+
+Reads retained configuration without numerical queries or publication. Borrowed implementation inputs are readable on the world owner or captured solver thread; ordinary reads retain failure guards.
+
+#### Returns
+
+The finite nonnegative value sampled from ProjectSettings.Physics2DSleepThresholdAngular at world creation, or its later override.
+
+#### Parameters
+
+- `space`: A live scene-owned or server-created space RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or does not identify a space.
+- `T:System.InvalidOperationException`: Ordinary access violates the world owner-thread or failed-world rules.
+
+<a id="member-37169d7ebf7f"></a>
+### `SpaceGetBodyLinearVelocitySleepThreshold(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Single SpaceGetBodyLinearVelocitySleepThreshold(Electron2D.RID space)
+```
+
+#### Summary
+
+Gets the world's quiet velocity threshold in scene units per second.
+
+#### Remarks
+
+Reads retained configuration without numerical queries or publication. Borrowed implementation inputs are readable on the world owner or captured solver thread; ordinary reads retain failure guards.
+
+#### Returns
+
+The finite nonnegative value sampled from ProjectSettings.Physics2DSleepThresholdLinear at world creation, or its later override.
+
+#### Parameters
+
+- `space`: A live scene-owned or server-created space RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or does not identify a space.
+- `T:System.InvalidOperationException`: Ordinary access violates the world owner-thread or failed-world rules.
+
+<a id="member-443edf2a255c"></a>
+### `SpaceGetBodyTimeToSleep(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Single SpaceGetBodyTimeToSleep(Electron2D.RID space)
+```
+
+#### Summary
+
+Gets the world's quiet duration in seconds.
+
+#### Remarks
+
+Reads retained configuration without numerical queries or publication. Borrowed implementation inputs are readable on the world owner or captured solver thread; ordinary reads retain failure guards.
+
+#### Returns
+
+The finite nonnegative value sampled from ProjectSettings.Physics2DTimeBeforeSleep at world creation, or its later override.
+
+#### Parameters
+
+- `space`: A live scene-owned or server-created space RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or does not identify a space.
+- `T:System.InvalidOperationException`: Ordinary access violates the world owner-thread or failed-world rules.
+
+<a id="member-005074b391e8"></a>
+### `SpaceGetConstraintDefaultBias(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Single SpaceGetConstraintDefaultBias(Electron2D.RID space)
+```
+
+#### Summary
+
+Gets the joint positional correction fraction.
+
+#### Remarks
+
+Reads retained configuration without numerical queries or publication. Borrowed implementation inputs are readable on the world owner or captured solver thread; ordinary reads retain failure guards.
+
+#### Returns
+
+A finite fraction from zero to one; initially sampled from ProjectSettings.Physics2DDefaultConstraintBias.
+
+#### Parameters
+
+- `space`: A live space RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or has the wrong resource or joint role.
+- `T:System.InvalidOperationException`: Ordinary access violates the world owner-thread or failed-world rules.
+
+<a id="member-aeee5fa760cd"></a>
+### `SpaceGetContactDefaultBias(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Single SpaceGetContactDefaultBias(Electron2D.RID space)
+```
+
+#### Summary
+
+Gets the world's outer-tick contact correction fraction.
+
+#### Remarks
+
+Reads retained configuration without numerical queries or publication. Borrowed implementation inputs are readable on the world owner or captured solver thread; ordinary reads retain failure guards.
+
+#### Returns
+
+The current value as a fraction in [0,1], initially sampled from project defaults.
+
+#### Parameters
+
+- `space`: A live scene-owned or server-created space RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or does not identify a space.
+- `T:System.InvalidOperationException`: Ordinary access violates the world owner-thread or failed-world rules.
+
+<a id="member-585940db27b3"></a>
+### `SpaceGetContactMaxAllowedPenetration(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Single SpaceGetContactMaxAllowedPenetration(Electron2D.RID space)
+```
+
+#### Summary
+
+Gets the world's contact penetration slack.
+
+#### Remarks
+
+Reads retained configuration without numerical queries or publication. Borrowed implementation inputs are readable on the world owner or captured solver thread; ordinary reads retain failure guards.
+
+#### Returns
+
+The current value as a nonnegative scene-unit distance, initially sampled from project defaults.
+
+#### Parameters
+
+- `space`: A live scene-owned or server-created space RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or does not identify a space.
+- `T:System.InvalidOperationException`: Ordinary access violates the world owner-thread or failed-world rules.
+
+<a id="member-d7b2feaea854"></a>
+### `SpaceGetContactMaxSeparation(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Single SpaceGetContactMaxSeparation(Electron2D.RID space)
+```
+
+#### Summary
+
+Gets the world's maximum normal separation or tangential drift of cached contacts.
+
+#### Remarks
+
+Reads retained configuration without numerical queries or publication. Borrowed implementation inputs are readable on the world owner or captured solver thread; ordinary reads retain failure guards.
+
+#### Returns
+
+The configured nonnegative scene-unit distance.
+
+#### Parameters
+
+- `space`: A live scene-owned or server-created space RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID does not identify a live space.
+- `T:System.InvalidOperationException`: Ordinary access violates the world owner-thread or failed-world rules.
+
+<a id="member-cf2fe69f9bb7"></a>
+### `SpaceGetContactRecycleRadius(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Single SpaceGetContactRecycleRadius(Electron2D.RID space)
+```
+
+#### Summary
+
+Gets the world's body-local radius for reusing cached contact impulses.
+
+#### Remarks
+
+Reads retained configuration without numerical queries or publication. Borrowed implementation inputs are readable on the world owner or captured solver thread; ordinary reads retain failure guards.
+
+#### Returns
+
+The configured nonnegative scene-unit distance.
+
+#### Parameters
+
+- `space`: A live scene-owned or server-created space RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID does not identify a live space.
+- `T:System.InvalidOperationException`: Ordinary access violates the world owner-thread or failed-world rules.
 
 <a id="member-7c8cc0b4a0be"></a>
 ### `SpaceGetDirectState(Electron2D.RID)`
@@ -3701,6 +5613,113 @@ The cached query view, or a fresh view if a caller disposed the previous one.
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID does not identify a live physics space.
+- `T:System.InvalidOperationException`: The caller is off-owner, the solver is executing, or the space has failed.
+
+<a id="member-688864ef79b4"></a>
+### `SpaceGetRequestedBackend(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.PhysicsServer.Backend SpaceGetRequestedBackend(Electron2D.RID space)
+```
+
+#### Summary
+
+Gets the implementation requested when the space was created.
+
+#### Returns
+
+The original requested implementation, including after startup fallback.
+
+#### Parameters
+
+- `space`: A live scene or explicitly created space RID.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is not a live space.
+
+<a id="member-eee29a693e01"></a>
+### `SpaceGetRequestedBackendName(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.String SpaceGetRequestedBackendName(Electron2D.RID space)
+```
+
+#### Summary
+
+Gets the original named selection of a live space.
+
+#### Returns
+
+The requested name, including DEFAULT when supplied.
+
+#### Parameters
+
+- `space`: Live scene or caller-owned space RID.
+
+<a id="member-51487ca48863"></a>
+### `SpaceGetSolverIterations(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Int32 SpaceGetSolverIterations(Electron2D.RID space)
+```
+
+#### Summary
+
+Gets the number of contact and joint solver sweeps per simulation substep.
+
+#### Remarks
+
+Reads retained configuration without numerical queries or publication. Borrowed implementation inputs are readable on the world owner or captured solver thread; ordinary reads retain failure guards.
+
+#### Returns
+
+A positive count sampled from project settings when the space was created, initially sixteen.
+
+#### Parameters
+
+- `space`: A live scene-owned or server-created physics space.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID does not identify a live space.
+- `T:System.InvalidOperationException`: Ordinary access violates the world owner-thread or failed-world rules.
+
+<a id="member-f72b5b48a127"></a>
+### `SpaceGetTick(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.UInt64 SpaceGetTick(Electron2D.RID space)
+```
+
+#### Summary
+
+Gets the current simulation tick of a live physics space.
+
+#### Remarks
+
+Empty intervals advance. Inactive/zero-duration intervals do not. Result-callback failure does not undo a solved interval. Use a fixed step duration for network ticks; this counter does not enforce one. Checkpoint restoration rewinds this world's counter without changing scene/global clocks.
+
+#### Returns
+
+The number of active positive-duration intervals since creation, or the tick last restored.
+
+#### Parameters
+
+- `space`: The borrowed local scene-owned or server-owned space identity.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity does not refer to a live physics space.
+- `T:System.InvalidOperationException`: The world failed, access is off-owner, or solving is active.
 
 <a id="member-f4c576166dd9"></a>
 ### `SpaceIsActive(Electron2D.RID)`
@@ -3715,6 +5734,10 @@ public static System.Boolean SpaceIsActive(Electron2D.RID space)
 
 Returns a physics space's local activation policy.
 
+#### Remarks
+
+Observes the committed local policy without retrying an incomplete selected activation.
+
 #### Returns
 
 The local flag, independent of the process-wide suspension policy.
@@ -3727,6 +5750,37 @@ The local flag, independent of the process-wide suspension policy.
 
 - `T:System.ArgumentException`: The RID is stale or not a physics space.
 - `T:System.InvalidOperationException`: The space is off-owner or currently solving.
+
+<a id="member-5aaa779deff9"></a>
+### `SpaceIsFlushingQueries(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Boolean SpaceIsFlushingQueries(Electron2D.RID space)
+```
+
+#### Summary
+
+Tests whether a live physics space is delivering completed physics notifications.
+
+#### Remarks
+
+The flag is scoped to the addressed world and restored after callback errors. This lifecycle read allocates nothing, observes no numerical state and remains available during terminal-error cleanup. Nested queries preserve an ongoing delivery phase; another world has independent status.
+
+#### Returns
+
+True during body force/integration/state and sleep callbacks, selected query flushing, and contact/Area notification delivery; false when this world has no active delivery phase.
+
+#### Parameters
+
+- `space`: The live scene-owned or explicitly created physics space.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is not a live physics space.
+- `T:System.InvalidOperationException`: The caller is off the space owner thread.
+- `T:System.ObjectDisposedException`: The physics service or addressed space is disposed.
 
 <a id="member-b1a3c346a5a1"></a>
 ### `SpaceSetActive(Electron2D.RID, System.Boolean)`
@@ -3743,7 +5797,7 @@ Enables or suspends one live scene or caller-owned physics space.
 
 #### Remarks
 
-SpaceCreate starts inactive; the SceneTree activates its own world. Local policy survives global suspension. Queries and configuration work while inactive; reactivation consumes no skipped time.
+SpaceCreate starts inactive; the SceneTree activates its own world. Local policy survives global suspension. Queries and configuration work while inactive; reactivation consumes no skipped time. A failed selected publication preserves the last committed flag. An equal assignment retries incomplete publication; space queries, history and active positive steps restore that committed policy before numerical use. Skipped intervals and cleanup do not retry.
 
 #### Parameters
 
@@ -3753,7 +5807,259 @@ SpaceCreate starts inactive; the SceneTree activates its own world. Local policy
 #### Exceptions
 
 - `T:System.ArgumentException`: The RID is stale or not a physics space.
-- `T:System.InvalidOperationException`: The space is off-owner or currently solving.
+- `T:System.InvalidOperationException`: Access violates owner-thread or solver-phase rules, or a numerical implementation hook is borrowed. Borrowed writes reject before mutation, including equal values.
+
+<a id="member-e5cc9e1f86aa"></a>
+### `SpaceSetBodyAngularVelocitySleepThreshold(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SpaceSetBodyAngularVelocitySleepThreshold(Electron2D.RID space, System.Single value)
+```
+
+#### Summary
+
+Sets the world's quiet velocity threshold in radians per second.
+
+#### Remarks
+
+Changed settings wake dynamic bodies and restart their quiet timers. Equal completed writes are silent; an incomplete publication retries the current family. Automatic sleep requires both speeds strictly below their thresholds for longer than the duration. A zero velocity threshold disables automatic sleep; zero duration allows sleep after one eligible positive step. Explicit body sleep and CanSleep remain independent. Inactive worlds do not accumulate quiet time.
+
+#### Parameters
+
+- `space`: A live scene-owned or server-created space RID.
+- `value`: A finite nonnegative value within the backend's representable range.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or does not identify a space.
+- `T:System.ArgumentOutOfRangeException`: The value is negative, nonfinite or unrepresentable.
+- `T:System.InvalidOperationException`: Access violates owner-thread or solver-phase rules, or a numerical implementation hook is borrowed. Borrowed writes reject before mutation, including equal values.
+
+<a id="member-f649a6b80d96"></a>
+### `SpaceSetBodyLinearVelocitySleepThreshold(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SpaceSetBodyLinearVelocitySleepThreshold(Electron2D.RID space, System.Single value)
+```
+
+#### Summary
+
+Sets the world's quiet velocity threshold in scene units per second.
+
+#### Remarks
+
+Changed settings wake dynamic bodies and restart their quiet timers. Equal completed writes are silent; an incomplete publication retries the current family. Automatic sleep requires both speeds strictly below their thresholds for longer than the duration. A zero velocity threshold disables automatic sleep; zero duration allows sleep after one eligible positive step. Explicit body sleep and CanSleep remain independent. Inactive worlds do not accumulate quiet time.
+
+#### Parameters
+
+- `space`: A live scene-owned or server-created space RID.
+- `value`: A finite nonnegative value within the backend's representable range.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or does not identify a space.
+- `T:System.ArgumentOutOfRangeException`: The value is negative, nonfinite or unrepresentable.
+- `T:System.InvalidOperationException`: Access violates owner-thread or solver-phase rules, or a numerical implementation hook is borrowed. Borrowed writes reject before mutation, including equal values.
+
+<a id="member-0e687a367583"></a>
+### `SpaceSetBodyTimeToSleep(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SpaceSetBodyTimeToSleep(Electron2D.RID space, System.Single value)
+```
+
+#### Summary
+
+Sets the world's quiet duration in seconds.
+
+#### Remarks
+
+Changed settings wake dynamic bodies and restart their quiet timers. Equal completed writes are silent; an incomplete publication retries the current family. Automatic sleep requires both speeds strictly below their thresholds for longer than the duration. A zero velocity threshold disables automatic sleep; zero duration allows sleep after one eligible positive step. Explicit body sleep and CanSleep remain independent. Inactive worlds do not accumulate quiet time.
+
+#### Parameters
+
+- `space`: A live scene-owned or server-created space RID.
+- `value`: A finite nonnegative value within the backend's representable range.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or does not identify a space.
+- `T:System.ArgumentOutOfRangeException`: The value is negative, nonfinite or unrepresentable.
+- `T:System.InvalidOperationException`: Access violates owner-thread or solver-phase rules, or a numerical implementation hook is borrowed. Borrowed writes reject before mutation, including equal values.
+
+<a id="member-5b47ce2a6f9a"></a>
+### `SpaceSetConstraintDefaultBias(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SpaceSetConstraintDefaultBias(Electron2D.RID space, System.Single value)
+```
+
+#### Summary
+
+Sets the joint positional correction fraction.
+
+#### Remarks
+
+Updates and wakes zero-bias joints. Explicit nonzero joint bias is preserved; contact-separation bias is separate. Publication errors retain the requested bias for retry before live queries, history preparation or an active positive step. An equal write retries incomplete publication.
+
+#### Parameters
+
+- `space`: A live space RID.
+- `value`: A finite fraction from zero to one; initially sampled from ProjectSettings.Physics2DDefaultConstraintBias.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or has the wrong resource or joint role.
+- `T:System.ArgumentOutOfRangeException`: The value is outside the documented finite range.
+- `T:System.InvalidOperationException`: Access violates owner-thread or solver-phase rules, or a numerical implementation hook is borrowed. Borrowed writes reject before mutation, including equal values.
+
+<a id="member-ab1e81bc1730"></a>
+### `SpaceSetContactDefaultBias(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SpaceSetContactDefaultBias(Electron2D.RID space, System.Single value)
+```
+
+#### Summary
+
+Sets the world's outer-tick contact correction fraction.
+
+#### Remarks
+
+Changed values wake dynamics without replacing shapes, contacts or borrowed views. Equal completed writes are silent; an incomplete publication retries the current family. Shape.CustomSolverBias overrides the default fraction. Slack affects only positional correction, not collision/query eligibility. Positional correction is distributed over the tick's actual substep durations.
+
+#### Parameters
+
+- `space`: A live scene-owned or server-created space RID.
+- `value`: A finite value as a fraction in [0,1], within the backend range.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or does not identify a space.
+- `T:System.ArgumentOutOfRangeException`: The value is nonfinite, negative or outside its documented range.
+- `T:System.InvalidOperationException`: Access violates owner-thread or solver-phase rules, or a numerical implementation hook is borrowed. Borrowed writes reject before mutation, including equal values.
+
+<a id="member-018d1cb92d75"></a>
+### `SpaceSetContactMaxAllowedPenetration(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SpaceSetContactMaxAllowedPenetration(Electron2D.RID space, System.Single value)
+```
+
+#### Summary
+
+Sets the world's contact penetration slack.
+
+#### Remarks
+
+Changed values wake dynamics without replacing shapes, contacts or borrowed views. Equal completed writes are silent; an incomplete publication retries the current family. Shape.CustomSolverBias overrides the default fraction. Slack affects only positional correction, not collision/query eligibility. Positional correction is distributed over the tick's actual substep durations.
+
+#### Parameters
+
+- `space`: A live scene-owned or server-created space RID.
+- `value`: A finite value as a nonnegative scene-unit distance, within the backend range.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or does not identify a space.
+- `T:System.ArgumentOutOfRangeException`: The value is nonfinite, negative or outside its documented range.
+- `T:System.InvalidOperationException`: Access violates owner-thread or solver-phase rules, or a numerical implementation hook is borrowed. Borrowed writes reject before mutation, including equal values.
+
+<a id="member-acc140a6d8aa"></a>
+### `SpaceSetContactMaxSeparation(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SpaceSetContactMaxSeparation(Electron2D.RID space, System.Single value)
+```
+
+#### Summary
+
+Sets the world's maximum normal separation or tangential drift of cached contacts.
+
+#### Remarks
+
+Fresh collision geometry is still computed every interval. This setting controls history reuse, not query margins or collision-event hysteresis. Changed values wake dynamics; equal writes preserve sleep.
+
+#### Parameters
+
+- `space`: A live scene-owned or server-created space RID.
+- `value`: A finite nonnegative distance with representable squared value and backend conversion.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID does not identify a live space.
+- `T:System.ArgumentOutOfRangeException`: The value is negative, nonfinite or outside its representable range.
+- `T:System.InvalidOperationException`: Access violates owner-thread or solver-phase rules, or a numerical implementation hook is borrowed. Borrowed writes reject before mutation, including equal values.
+
+<a id="member-43cd2e22a77a"></a>
+### `SpaceSetContactRecycleRadius(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SpaceSetContactRecycleRadius(Electron2D.RID space, System.Single value)
+```
+
+#### Summary
+
+Sets the world's body-local radius for reusing cached contact impulses.
+
+#### Remarks
+
+Fresh collision geometry is still computed every interval. This setting controls history reuse, not query margins or collision-event hysteresis. Changed values wake dynamics; equal writes preserve sleep.
+
+#### Parameters
+
+- `space`: A live scene-owned or server-created space RID.
+- `value`: A finite nonnegative distance with representable squared value and backend conversion.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID does not identify a live space.
+- `T:System.ArgumentOutOfRangeException`: The value is negative, nonfinite or outside its representable range.
+- `T:System.InvalidOperationException`: Access violates owner-thread or solver-phase rules, or a numerical implementation hook is borrowed. Borrowed writes reject before mutation, including equal values.
+
+<a id="member-b9ebdd5a405e"></a>
+### `SpaceSetSolverIterations(Electron2D.RID, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SpaceSetSolverIterations(Electron2D.RID space, System.Int32 value)
+```
+
+#### Summary
+
+Sets the number of contact and joint solver sweeps per simulation substep.
+
+#### Remarks
+
+The setting does not change the number of time substeps, elapsed time, force or correction budgets. A changed value wakes dynamics and resets quiet timers; an equal value preserves them.
+
+#### Parameters
+
+- `space`: A live scene-owned or server-created physics space.
+- `value`: A positive number of sweeps. Higher counts increase convergence work and step cost.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID does not identify a live space.
+- `T:System.ArgumentOutOfRangeException`: The count is not positive.
+- `T:System.InvalidOperationException`: Access violates owner-thread or solver-phase rules, or a numerical implementation hook is borrowed. Borrowed writes reject before mutation, including equal values.
 
 <a id="member-e4a4489a4a05"></a>
 ### `SpaceStep(Electron2D.RID, System.Double)`
@@ -3786,3 +6092,24 @@ Kind: `method`
 ```csharp
 protected override System.Void ValidateDisposal()
 ```
+
+<a id="member-8acb54e05052"></a>
+### `WorldBoundaryShapeCreate()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID WorldBoundaryShapeCreate()
+```
+
+#### Summary
+
+Creates a caller-owned unconfigured infinite half-plane shape.
+
+#### Remarks
+
+Call ShapeSetData to configure geometry. ShapeGetType is available immediately. Added slots remain inactive until configuration succeeds.
+
+#### Returns
+
+A shape RID released with FreeRID; typed data can be copied through ShapeSetData.

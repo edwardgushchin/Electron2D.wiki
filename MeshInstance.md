@@ -37,9 +37,13 @@ Mesh and texture resources remain caller-owned. Live mesh geometry is read durin
 | [`public event System.Action TextureChanged`](#member-40b5573551e4) | event | Occurs after replacing the borrowed texture and scheduling redraw. |
 | [`protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()`](#member-9c284e143391) | method |  |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-6e4abb1cf5da) | method |  |
+| [`public System.Single GetBlendShapeValue(System.Int32 index)`](#member-91bd750f333e) | method | Gets the finite deformation weight of one shape on this instance. |
 | [`public override System.String[] GetConfigurationWarnings()`](#member-83ee415bac3e) | method | Reports a missing mesh along with inherited scene warnings. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-8e46d183eb61) | method |  |
 | [`protected override System.Void OnDraw()`](#member-a106cbec5b43) | method |  |
+| [`public System.Void SetBlendShapeValue(System.Int32 index, System.Single value)`](#member-603be4a7e8a5) | method | Sets one finite deformation weight and validates resulting local geometry before mutation. |
+| [`protected override System.Void ValidateDisposal()`](#member-f0810c2fa51f) | method |  |
+| [`protected override System.Void ValidateMutation()`](#member-e61beaacc2b4) | method |  |
 | [`public Electron2D.Mesh Mesh { get; set; }`](#member-55a928e5ea7a) | property | Gets or sets the borrowed mesh. |
 | [`public Electron2D.Texture Texture { get; set; }`](#member-bd6f932e8ec6) | property | Gets or sets the optional borrowed surface texture. |
 
@@ -89,6 +93,27 @@ Kind: `method`
 protected override System.Void Dispose(System.Boolean disposing)
 ```
 
+<a id="member-91bd750f333e"></a>
+### `GetBlendShapeValue(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Single GetBlendShapeValue(System.Int32 index)
+```
+
+#### Summary
+
+Gets the finite deformation weight of one shape on this instance.
+
+#### Returns
+
+Zero initially; weights belong to this node independently of shared mesh resources.
+
+#### Parameters
+
+- `index`: Existing zero-based shape index.
+
 <a id="member-83ee415bac3e"></a>
 ### `GetConfigurationWarnings()`
 
@@ -122,6 +147,46 @@ Kind: `method`
 
 ```csharp
 protected override System.Void OnDraw()
+```
+
+<a id="member-603be4a7e8a5"></a>
+### `SetBlendShapeValue(System.Int32, System.Single)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetBlendShapeValue(System.Int32 index, System.Single value)
+```
+
+#### Summary
+
+Sets one finite deformation weight and validates resulting local geometry before mutation.
+
+#### Remarks
+
+Normalized and relative modes use the mesh's selected policy. Changes update this node's live positions before skinning; numerical normal/tangent, material, UV/custom and skin channels remain inherited. Prepared scalar changes and drawing reuse node-owned geometry storage.
+
+#### Parameters
+
+- `index`: Existing zero-based shape index.
+- `value`: Finite weight; values are not clamped or renormalized; absolute values at most 0.0001 have no drawing contribution.
+
+<a id="member-f0810c2fa51f"></a>
+### `ValidateDisposal()`
+
+Kind: `method`
+
+```csharp
+protected override System.Void ValidateDisposal()
+```
+
+<a id="member-e61beaacc2b4"></a>
+### `ValidateMutation()`
+
+Kind: `method`
+
+```csharp
+protected override System.Void ValidateMutation()
 ```
 
 <a id="member-55a928e5ea7a"></a>

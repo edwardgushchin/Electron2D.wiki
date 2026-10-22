@@ -96,6 +96,10 @@ public Electron2D.Vector2 MotionMirroring { get; set; }
 
 Gets or sets the per-axis interval for one additional repeated copy.
 
+#### Remarks
+
+Assignment republishes repetition after a live renderer override.
+
 #### Value
 
 Zero initially. Negative components clamp to zero; repetition is unavailable on a zero axis.

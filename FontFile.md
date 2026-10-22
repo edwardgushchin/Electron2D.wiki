@@ -9,11 +9,11 @@
 | Full name | `Electron2D.FontFile` |
 | Namespace | `Electron2D` |
 | Kind | `class` |
-| Category | [API Resources](API-Resources) |
+| Category | [API Rendering](API-Rendering) |
 
 ## Overview
 
-Owns scalable font bytes, shaping configuration and independent native glyph caches.
+Owns scalable or bitmap font data, authored indexed caches and independent shaping/raster instances.
 
 ## Syntax
 
@@ -23,7 +23,7 @@ public class Electron2D.FontFile
 
 ### Remarks
 
-Data and file replacement validate a new face before committing it. Successful data or OpenType replacement invalidates cached text and emits Changed; metadata-only assignments are silent. Fallback resources remain borrowed. A newly constructed empty font does not initialize native libraries.
+Data and file replacement validate a new face before committing it. Successful data or OpenType replacement invalidates cached text and emits Changed; metadata-only assignments are silent. Bitmap loading and manual indexed authoring share ordinary Font measurement, clipping and drawing. Fallback resources remain borrowed. A newly constructed empty font does not initialize native libraries.
 
 **Inherits:** [Font](Font)
 
@@ -34,20 +34,97 @@ Data and file replacement validate a new face before committing it. Successful d
 | Member | Kind | Summary |
 | --- | --- | --- |
 | [`public FontFile()`](#member-77082ef0d76d) | constructor | Creates an empty font with light hinting, automatic subpixel positioning and remainder preservation. |
+| [`public System.Void ClearCache()`](#member-f6a0d1d08f65) | method | Removes all font cache entries. |
+| [`public System.Void ClearGlyphs(System.Int32 cacheIndex, Electron2D.Vector2i size)`](#member-626f4d83c292) | method | Removes all rendered glyph information from the cache entry. |
+| [`public System.Void ClearKerningMap(System.Int32 cacheIndex, System.Int32 size)`](#member-c59a896778d1) | method | Removes all kerning overrides. |
+| [`public System.Void ClearSizeCache(System.Int32 cacheIndex)`](#member-c72143be6503) | method | Removes all font sizes from the cache entry. |
+| [`public System.Void ClearTextures(System.Int32 cacheIndex, Electron2D.Vector2i size)`](#member-7511e66cb15d) | method | Removes all textures from font cache entry. |
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-b997fa3b0876) | method |  |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-165563c48f8f) | method |  |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-18a7c9fd5c70) | method |  |
+| [`public System.Single GetCacheAscent(System.Int32 cacheIndex, System.Int32 size)`](#member-63ac18e0ab03) | method | Returns the font ascent (number of pixels above the baseline). |
+| [`public System.Int32 GetCacheCount()`](#member-434c9fff2f8c) | method | Returns number of the font cache entries. |
+| [`public System.Single GetCacheDescent(System.Int32 cacheIndex, System.Int32 size)`](#member-621843462323) | method | Returns the font descent (number of pixels below the baseline). |
+| [`public System.Single GetCacheScale(System.Int32 cacheIndex, System.Int32 size)`](#member-48617fb88bdc) | method | Returns scaling factor of the color bitmap font. |
+| [`public System.Single GetCacheUnderlinePosition(System.Int32 cacheIndex, System.Int32 size)`](#member-a66f2ee8fc26) | method | Returns pixel offset of the underline below the baseline. |
+| [`public System.Single GetCacheUnderlineThickness(System.Int32 cacheIndex, System.Int32 size)`](#member-4c3044928e87) | method | Returns thickness of the underline in pixels. |
+| [`public System.Int32 GetCharFromGlyphIndex(System.Int32 size, System.Int32 glyph)`](#member-2dce64911ad3) | method | Returns character code associated with the glyph index, or [code]0[/code] if the glyph index is invalid. |
+| [`public System.Single GetEmbolden(System.Int32 cacheIndex)`](#member-fd6b922e343d) | method | Returns embolden strength, if is not equal to zero, emboldens the font outlines. Negative values reduce the outline thickness. |
+| [`public System.Single GetExtraBaselineOffset(System.Int32 cacheIndex)`](#member-dbb6647a0253) | method | Returns extra baseline offset (as a fraction of font height). |
+| [`public System.Int32 GetExtraSpacing(System.Int32 cacheIndex, Electron2D.TextSpacingType spacing)`](#member-185e4dd10a7f) | method | Returns spacing for the spacing category in pixels (not relative to the font size). |
+| [`public System.Int32 GetFaceIndex(System.Int32 cacheIndex)`](#member-49112024b7a9) | method | Returns an active face index in the TrueType / OpenType collection. |
+| [`public Electron2D.Vector2 GetGlyphAdvance(System.Int32 cacheIndex, System.Int32 size, System.Int32 glyph)`](#member-5008b5efd7d9) | method | Returns glyph advance (offset of the next glyph). |
+| [`public System.Int32 GetGlyphIndex(System.Int32 size, System.Int32 character, System.Int32 variationSelector)`](#member-42f63b3f021e) | method | Returns the glyph index of a the character, optionally modified by the the variation selector. |
+| [`public System.Int32[] GetGlyphList(System.Int32 cacheIndex, Electron2D.Vector2i size)`](#member-66f4fe86885e) | method | Returns list of rendered glyphs in the cache entry. |
+| [`public Electron2D.Vector2 GetGlyphOffset(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 glyph)`](#member-374baa9aa1ad) | method | Returns glyph offset from the baseline. |
+| [`public Electron2D.Vector2 GetGlyphSize(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 glyph)`](#member-2f05aaac476a) | method | Returns glyph size. |
+| [`public System.Int32 GetGlyphTextureIndex(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 glyph)`](#member-7eadfabeb636) | method | Returns index of the cache texture containing the glyph. |
+| [`public Electron2D.Rect2 GetGlyphUVRect(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 glyph)`](#member-7c5377a34804) | method | Returns rectangle in the cache texture containing the glyph. |
+| [`public Electron2D.Vector2 GetKerning(System.Int32 cacheIndex, System.Int32 size, Electron2D.Vector2i glyphPair)`](#member-520d95ca324a) | method | Returns kerning for the pair of glyphs. |
+| [`public Electron2D.Vector2i[] GetKerningList(System.Int32 cacheIndex, System.Int32 size)`](#member-4dc673f32132) | method | Returns list of the kerning overrides. |
+| [`public System.Boolean GetLanguageSupportOverride(System.String language)`](#member-80f8cd45a255) | method | Gets an explicit language override without creating a missing entry. |
+| [`public System.String[] GetLanguageSupportOverrides()`](#member-62c930142c3e) | method | Copies every explicit language key, including false values, in insertion order. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-ec7a31079a62) | method |  |
+| [`public System.Boolean GetScriptSupportOverride(System.String script)`](#member-c0894484f880) | method | Gets an explicit script override without creating a missing entry. |
+| [`public System.String[] GetScriptSupportOverrides()`](#member-6df4308fe14e) | method | Copies every explicit script key, including false values, in insertion order. |
+| [`public Electron2D.Vector2i[] GetSizeCacheList(System.Int32 cacheIndex)`](#member-30e4f0eb98be) | method | Returns list of the font sizes in the cache. Each size is [Vector2i] with font size and outline size. |
+| [`public override System.Int32 GetSpacing(Electron2D.TextSpacingType spacing)`](#member-05e92ee73922) | method |  |
+| [`public System.Int32 GetTextureCount(System.Int32 cacheIndex, Electron2D.Vector2i size)`](#member-d26d9fbc806d) | method | Returns number of textures used by font cache entry. |
+| [`public Electron2D.Image GetTextureImage(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 textureIndex)`](#member-548b3b05fcc5) | method | Returns a copy of the font cache texture image. |
+| [`public System.Int32[] GetTextureOffsets(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 textureIndex)`](#member-8b53d0e5cb5c) | method | Returns a copy of the array containing glyph packing data. |
+| [`public Electron2D.Transform GetTransform(System.Int32 cacheIndex)`](#member-e393bfcf16cd) | method | Returns transform, applied to the font outlines, can be used for slanting, flipping and rotating glyphs. |
+| [`public System.Collections.Generic.Dictionary<System.UInt32, System.Single> GetVariationCoordinates(System.Int32 cacheIndex)`](#member-8ddfaaae5c60) | method | Returns variation coordinates for the specified font cache entry. |
+| [`public System.Void LoadBitmapFont(System.String path)`](#member-2579e796a515) | method | Atomically imports a text or binary version-three AngelCode BMFont and its image pages. |
 | [`public System.Void LoadDynamicFont(System.String path)`](#member-cd88056a3294) | method | Atomically loads a scalable font from an operating-system, res:// or user:// file. |
 | [`protected override System.Void OnResetState()`](#member-94bf828a4079) | method |  |
+| [`public System.Void RemoveCache(System.Int32 cacheIndex)`](#member-d5163610ec13) | method | Removes specified font cache entry. |
+| [`public System.Void RemoveGlyph(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 glyph)`](#member-19ac1c4e3d6b) | method | Removes specified rendered glyph information from the cache entry. |
+| [`public System.Void RemoveKerning(System.Int32 cacheIndex, System.Int32 size, Electron2D.Vector2i glyphPair)`](#member-967bd56a487a) | method | Removes kerning override for the pair of glyphs. |
+| [`public System.Void RemoveLanguageSupportOverride(System.String language)`](#member-fcbe7d44ae8c) | method | Removes a language override and restores automatic/wildcard ranking. |
+| [`public System.Void RemoveScriptSupportOverride(System.String script)`](#member-ebb849eb8c90) | method | Removes a script override and restores automatic/wildcard ranking. |
+| [`public System.Void RemoveSizeCache(System.Int32 cacheIndex, Electron2D.Vector2i size)`](#member-c38879b14792) | method | Removes specified font size from the cache entry. |
+| [`public System.Void RemoveTexture(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 textureIndex)`](#member-c3e2e6fbdacf) | method | Removes specified texture from the cache entry. |
+| [`public System.Void RenderGlyph(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 glyph)`](#member-77a734a46c63) | method | Renders specified glyph to the font cache texture. |
+| [`public System.Void RenderRange(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 start, System.Int32 end)`](#member-305857ee724e) | method | Renders the range of characters to the font cache texture. |
+| [`public System.Void SetCacheAscent(System.Int32 cacheIndex, System.Int32 size, System.Single value)`](#member-b94afe8a7b3e) | method | Sets the font ascent (number of pixels above the baseline). |
+| [`public System.Void SetCacheDescent(System.Int32 cacheIndex, System.Int32 size, System.Single value)`](#member-8a5109629334) | method | Sets the font descent (number of pixels below the baseline). |
+| [`public System.Void SetCacheScale(System.Int32 cacheIndex, System.Int32 size, System.Single value)`](#member-9f6ecade3a51) | method | Sets scaling factor of the color bitmap font. |
+| [`public System.Void SetCacheUnderlinePosition(System.Int32 cacheIndex, System.Int32 size, System.Single value)`](#member-aeff990c02af) | method | Sets pixel offset of the underline below the baseline. |
+| [`public System.Void SetCacheUnderlineThickness(System.Int32 cacheIndex, System.Int32 size, System.Single value)`](#member-9dfc18b092ba) | method | Sets thickness of the underline in pixels. |
+| [`public System.Void SetEmbolden(System.Int32 cacheIndex, System.Single value)`](#member-9c1d7d74e0fc) | method | Sets embolden strength, if is not equal to zero, emboldens the font outlines. Negative values reduce the outline thickness. |
+| [`public System.Void SetExtraBaselineOffset(System.Int32 cacheIndex, System.Single value)`](#member-44841e3e45b3) | method | Sets extra baseline offset (as a fraction of font height). |
+| [`public System.Void SetExtraSpacing(System.Int32 cacheIndex, Electron2D.TextSpacingType spacing, System.Int32 value)`](#member-6176ea3e9d63) | method | Sets the spacing for the spacing category to [param value] in pixels (not relative to the font size). |
+| [`public System.Void SetFaceIndex(System.Int32 cacheIndex, System.Int32 value)`](#member-e34c7332718e) | method | Sets an active face index in the TrueType / OpenType collection. |
+| [`public System.Void SetGlyphAdvance(System.Int32 cacheIndex, System.Int32 size, System.Int32 glyph, Electron2D.Vector2 advance)`](#member-883046c28a55) | method | Sets glyph advance (offset of the next glyph). |
+| [`public System.Void SetGlyphOffset(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 glyph, Electron2D.Vector2 offset)`](#member-83a850211d92) | method | Sets glyph offset from the baseline. |
+| [`public System.Void SetGlyphSize(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 glyph, Electron2D.Vector2 glyphSize)`](#member-4e2ac6794cce) | method | Sets glyph size. |
+| [`public System.Void SetGlyphTextureIndex(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 glyph, System.Int32 textureIndex)`](#member-b46ec0f5b12a) | method | Sets index of the cache texture containing the glyph. |
+| [`public System.Void SetGlyphUVRect(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 glyph, Electron2D.Rect2 uvRect)`](#member-f28c74eecc55) | method | Sets rectangle in the cache texture containing the glyph. |
+| [`public System.Void SetKerning(System.Int32 cacheIndex, System.Int32 size, Electron2D.Vector2i glyphPair, Electron2D.Vector2 value)`](#member-f9e38b2ee0d0) | method | Sets kerning for the pair of glyphs. |
+| [`public System.Void SetLanguageSupportOverride(System.String language, System.Boolean supported)`](#member-eeff6dd2beba) | method | Overrides language support used to rank fallback faces. |
+| [`public System.Void SetScriptSupportOverride(System.String script, System.Boolean supported)`](#member-7d03f93bcdee) | method | Overrides writing-system support used to rank fallback faces. |
+| [`public System.Void SetTextureImage(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 textureIndex, Electron2D.Image image)`](#member-fa3680f2de7f) | method | Sets font cache texture image. |
+| [`public System.Void SetTextureOffsets(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 textureIndex, System.Int32[] offsets)`](#member-faaaa6a09226) | method | Sets array containing glyph packing data. |
+| [`public System.Void SetTransform(System.Int32 cacheIndex, Electron2D.Transform value)`](#member-de910e39bbca) | method | Sets transform, applied to the font outlines, can be used for slanting, flipping, and rotating glyphs. |
+| [`public System.Void SetVariationCoordinates(System.Int32 cacheIndex, System.Collections.Generic.Dictionary<System.UInt32, System.Single> value)`](#member-2a66a96c1a29) | method | Sets variation coordinates for the specified font cache entry. |
+| [`public System.Boolean AllowSystemFallback { get; set; }`](#member-8f7761d59b82) | property | Gets or sets whether missing text glyphs may use owned platform font fallbacks. |
+| [`public Electron2D.FontAntialiasing Antialiasing { get; set; }`](#member-ca0c6e79f5b5) | property | Gets or sets native glyph coverage generation. |
 | [`public System.Byte[] Data { get; set; }`](#member-a9c20f8c3304) | property | Gets a copied font source or atomically replaces it with copied, validated scalable font data. |
+| [`public System.Boolean DisableEmbeddedBitmaps { get; set; }`](#member-dfa0fa877a72) | property | Gets or sets whether native monochrome bitmap strikes are bypassed. |
+| [`public System.Int32 FixedSize { get; set; }`](#member-ddee761d393e) | property | Gets or sets the bitmap source size. |
+| [`public Electron2D.FixedSizeScaleMode FixedSizeScaleMode { get; set; }`](#member-7fdf96a2aa3e) | property | Gets or sets fixed bitmap-size scaling. |
 | [`public System.String FontName { get; set; }`](#member-af4b8bf10e9e) | property | Gets or overrides the face family name without changing glyph shapes. |
 | [`public System.Int32 FontStretch { get; set; }`](#member-5720c916aafe) | property | Gets or overrides the descriptive width percentage. |
 | [`public Electron2D.FontStyle FontStyle { get; set; }`](#member-faa6b8912a32) | property | Gets or overrides descriptive style flags without synthesizing bold or italic glyphs. |
 | [`public System.Int32 FontWeight { get; set; }`](#member-b879c67c806e) | property | Gets or overrides the descriptive weight class. |
+| [`public System.Boolean ForceAutohinter { get; set; }`](#member-8f54c1260c10) | property | Gets or sets forced FreeType automatic hinting for native glyph rasterization. |
+| [`public System.Boolean GenerateMIPMaps { get; set; }`](#member-449217fb982a) | property | Gets or sets mipmap generation for glyph textures and indexed image pages. |
 | [`public Electron2D.FontHinting Hinting { get; set; }`](#member-c891e47d6c3b) | property | Gets or sets glyph raster hinting. |
 | [`public System.Boolean KeepRoundingRemainders { get; set; }`](#member-ef6ef166c60f) | property | Gets or sets whether whole-pixel advance rounding carries the residual error across glyphs. |
+| [`public System.Int32 MSDFPixelRange { get; set; }`](#member-0d9e6dadc9ad) | property | Gets or sets the distance range encoded into MSDF glyph pixels. |
+| [`public System.Int32 MSDFSize { get; set; }`](#member-a036cce66df5) | property | Gets or sets the source size used for a shared MSDF glyph image. |
 | [`public System.Boolean ModulateColorGlyphs { get; set; }`](#member-63afaf43d8b3) | property | Gets or sets whether intrinsic color glyphs also receive the requested text RGB modulation. |
+| [`public System.Boolean MultichannelSignedDistanceField { get; set; }`](#member-b60b63c46363) | property | Gets or sets native multichannel signed distance generation. |
 | [`public System.Collections.Generic.Dictionary<System.String, System.Int32> OpenTypeFeatureOverrides { get; set; }`](#member-c6c2cba81e88) | property | Gets or replaces typed OpenType feature overrides. |
 | [`public System.Single Oversampling { get; set; }`](#member-174a45a73a33) | property | Gets or sets the finite font raster oversampling override. |
 | [`public System.String StyleName { get; set; }`](#member-37ecb068706b) | property | Gets or overrides the face style name without changing glyph shapes. |
@@ -67,6 +144,130 @@ public FontFile()
 #### Summary
 
 Creates an empty font with light hinting, automatic subpixel positioning and remainder preservation.
+
+<a id="member-f6a0d1d08f65"></a>
+### `ClearCache()`
+
+Kind: `method`
+
+```csharp
+public System.Void ClearCache()
+```
+
+#### Summary
+
+Removes all font cache entries.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-626f4d83c292"></a>
+### `ClearGlyphs(System.Int32, Electron2D.Vector2i)`
+
+Kind: `method`
+
+```csharp
+public System.Void ClearGlyphs(System.Int32 cacheIndex, Electron2D.Vector2i size)
+```
+
+#### Summary
+
+Removes all rendered glyph information from the cache entry.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-c59a896778d1"></a>
+### `ClearKerningMap(System.Int32, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Void ClearKerningMap(System.Int32 cacheIndex, System.Int32 size)
+```
+
+#### Summary
+
+Removes all kerning overrides.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-c72143be6503"></a>
+### `ClearSizeCache(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Void ClearSizeCache(System.Int32 cacheIndex)
+```
+
+#### Summary
+
+Removes all font sizes from the cache entry.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-7511e66cb15d"></a>
+### `ClearTextures(System.Int32, Electron2D.Vector2i)`
+
+Kind: `method`
+
+```csharp
+public System.Void ClearTextures(System.Int32 cacheIndex, Electron2D.Vector2i size)
+```
+
+#### Summary
+
+Removes all textures from font cache entry.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-b997fa3b0876"></a>
 ### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
@@ -95,6 +296,652 @@ Kind: `method`
 protected override System.Void Dispose(System.Boolean disposing)
 ```
 
+<a id="member-63ac18e0ab03"></a>
+### `GetCacheAscent(System.Int32, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Single GetCacheAscent(System.Int32 cacheIndex, System.Int32 size)
+```
+
+#### Summary
+
+Returns the font ascent (number of pixels above the baseline).
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-434c9fff2f8c"></a>
+### `GetCacheCount()`
+
+Kind: `method`
+
+```csharp
+public System.Int32 GetCacheCount()
+```
+
+#### Summary
+
+Returns number of the font cache entries.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-621843462323"></a>
+### `GetCacheDescent(System.Int32, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Single GetCacheDescent(System.Int32 cacheIndex, System.Int32 size)
+```
+
+#### Summary
+
+Returns the font descent (number of pixels below the baseline).
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-48617fb88bdc"></a>
+### `GetCacheScale(System.Int32, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Single GetCacheScale(System.Int32 cacheIndex, System.Int32 size)
+```
+
+#### Summary
+
+Returns scaling factor of the color bitmap font.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-a66f2ee8fc26"></a>
+### `GetCacheUnderlinePosition(System.Int32, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Single GetCacheUnderlinePosition(System.Int32 cacheIndex, System.Int32 size)
+```
+
+#### Summary
+
+Returns pixel offset of the underline below the baseline.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-4c3044928e87"></a>
+### `GetCacheUnderlineThickness(System.Int32, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Single GetCacheUnderlineThickness(System.Int32 cacheIndex, System.Int32 size)
+```
+
+#### Summary
+
+Returns thickness of the underline in pixels.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-2dce64911ad3"></a>
+### `GetCharFromGlyphIndex(System.Int32, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Int32 GetCharFromGlyphIndex(System.Int32 size, System.Int32 glyph)
+```
+
+#### Summary
+
+Returns character code associated with the glyph index, or [code]0[/code] if the glyph index is invalid.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `glyph`: Nonnegative source glyph index.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-fd6b922e343d"></a>
+### `GetEmbolden(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Single GetEmbolden(System.Int32 cacheIndex)
+```
+
+#### Summary
+
+Returns embolden strength, if is not equal to zero, emboldens the font outlines. Negative values reduce the outline thickness.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-dbb6647a0253"></a>
+### `GetExtraBaselineOffset(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Single GetExtraBaselineOffset(System.Int32 cacheIndex)
+```
+
+#### Summary
+
+Returns extra baseline offset (as a fraction of font height).
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-185e4dd10a7f"></a>
+### `GetExtraSpacing(System.Int32, Electron2D.TextSpacingType)`
+
+Kind: `method`
+
+```csharp
+public System.Int32 GetExtraSpacing(System.Int32 cacheIndex, Electron2D.TextSpacingType spacing)
+```
+
+#### Summary
+
+Returns spacing for the spacing category in pixels (not relative to the font size).
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `spacing`: Valid text spacing category.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-49112024b7a9"></a>
+### `GetFaceIndex(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Int32 GetFaceIndex(System.Int32 cacheIndex)
+```
+
+#### Summary
+
+Returns an active face index in the TrueType / OpenType collection.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-5008b5efd7d9"></a>
+### `GetGlyphAdvance(System.Int32, System.Int32, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public Electron2D.Vector2 GetGlyphAdvance(System.Int32 cacheIndex, System.Int32 size, System.Int32 glyph)
+```
+
+#### Summary
+
+Returns glyph advance (offset of the next glyph).
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `glyph`: Nonnegative source glyph index.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-42f63b3f021e"></a>
+### `GetGlyphIndex(System.Int32, System.Int32, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Int32 GetGlyphIndex(System.Int32 size, System.Int32 character, System.Int32 variationSelector)
+```
+
+#### Summary
+
+Returns the glyph index of a the character, optionally modified by the the variation selector.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `character`: Valid Unicode scalar.
+- `variationSelector`: Zero or a valid Unicode variation selector.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-66f4fe86885e"></a>
+### `GetGlyphList(System.Int32, Electron2D.Vector2i)`
+
+Kind: `method`
+
+```csharp
+public System.Int32[] GetGlyphList(System.Int32 cacheIndex, Electron2D.Vector2i size)
+```
+
+#### Summary
+
+Returns list of rendered glyphs in the cache entry.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-374baa9aa1ad"></a>
+### `GetGlyphOffset(System.Int32, Electron2D.Vector2i, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public Electron2D.Vector2 GetGlyphOffset(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 glyph)
+```
+
+#### Summary
+
+Returns glyph offset from the baseline.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `glyph`: Nonnegative source glyph index.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-2f05aaac476a"></a>
+### `GetGlyphSize(System.Int32, Electron2D.Vector2i, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public Electron2D.Vector2 GetGlyphSize(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 glyph)
+```
+
+#### Summary
+
+Returns glyph size.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `glyph`: Nonnegative source glyph index.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-7eadfabeb636"></a>
+### `GetGlyphTextureIndex(System.Int32, Electron2D.Vector2i, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Int32 GetGlyphTextureIndex(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 glyph)
+```
+
+#### Summary
+
+Returns index of the cache texture containing the glyph.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `glyph`: Nonnegative source glyph index.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-7c5377a34804"></a>
+### `GetGlyphUVRect(System.Int32, Electron2D.Vector2i, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public Electron2D.Rect2 GetGlyphUVRect(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 glyph)
+```
+
+#### Summary
+
+Returns rectangle in the cache texture containing the glyph.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `glyph`: Nonnegative source glyph index.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-520d95ca324a"></a>
+### `GetKerning(System.Int32, System.Int32, Electron2D.Vector2i)`
+
+Kind: `method`
+
+```csharp
+public Electron2D.Vector2 GetKerning(System.Int32 cacheIndex, System.Int32 size, Electron2D.Vector2i glyphPair)
+```
+
+#### Summary
+
+Returns kerning for the pair of glyphs.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `glyphPair`: Pair of nonnegative source glyph indices.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-4dc673f32132"></a>
+### `GetKerningList(System.Int32, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public Electron2D.Vector2i[] GetKerningList(System.Int32 cacheIndex, System.Int32 size)
+```
+
+#### Summary
+
+Returns list of the kerning overrides.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-80f8cd45a255"></a>
+### `GetLanguageSupportOverride(System.String)`
+
+Kind: `method`
+
+```csharp
+public System.Boolean GetLanguageSupportOverride(System.String language)
+```
+
+#### Summary
+
+Gets an explicit language override without creating a missing entry.
+
+#### Returns
+
+True for an explicit true value; false for false or absent keys.
+
+#### Parameters
+
+- `language`: The exact ordinal stored key.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The key contains NUL, invalid UTF16 or exceeds 65536 units.
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-62c930142c3e"></a>
+### `GetLanguageSupportOverrides()`
+
+Kind: `method`
+
+```csharp
+public System.String[] GetLanguageSupportOverrides()
+```
+
+#### Summary
+
+Copies every explicit language key, including false values, in insertion order.
+
+#### Returns
+
+An independent array of exact stored keys.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
 <a id="member-ec7a31079a62"></a>
 ### `GetPropertyDescriptors()`
 
@@ -103,6 +950,268 @@ Kind: `method`
 ```csharp
 protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()
 ```
+
+<a id="member-c0894484f880"></a>
+### `GetScriptSupportOverride(System.String)`
+
+Kind: `method`
+
+```csharp
+public System.Boolean GetScriptSupportOverride(System.String script)
+```
+
+#### Summary
+
+Gets an explicit script override without creating a missing entry.
+
+#### Returns
+
+True for an explicit true value; false for false or absent keys.
+
+#### Parameters
+
+- `script`: The exact ordinal stored key.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The key contains NUL, invalid UTF16 or exceeds 65536 units.
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-6df4308fe14e"></a>
+### `GetScriptSupportOverrides()`
+
+Kind: `method`
+
+```csharp
+public System.String[] GetScriptSupportOverrides()
+```
+
+#### Summary
+
+Copies every explicit script key, including false values, in insertion order.
+
+#### Returns
+
+An independent array of exact stored keys.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-30e4f0eb98be"></a>
+### `GetSizeCacheList(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public Electron2D.Vector2i[] GetSizeCacheList(System.Int32 cacheIndex)
+```
+
+#### Summary
+
+Returns list of the font sizes in the cache. Each size is [Vector2i] with font size and outline size.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-05e92ee73922"></a>
+### `GetSpacing(Electron2D.TextSpacingType)`
+
+Kind: `method`
+
+```csharp
+public override System.Int32 GetSpacing(Electron2D.TextSpacingType spacing)
+```
+
+<a id="member-d26d9fbc806d"></a>
+### `GetTextureCount(System.Int32, Electron2D.Vector2i)`
+
+Kind: `method`
+
+```csharp
+public System.Int32 GetTextureCount(System.Int32 cacheIndex, Electron2D.Vector2i size)
+```
+
+#### Summary
+
+Returns number of textures used by font cache entry.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-548b3b05fcc5"></a>
+### `GetTextureImage(System.Int32, Electron2D.Vector2i, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public Electron2D.Image GetTextureImage(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 textureIndex)
+```
+
+#### Summary
+
+Returns a copy of the font cache texture image.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+Independent caller-owned image copy, or null for an absent page.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `textureIndex`: Texture slot between zero and 65535.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-8b53d0e5cb5c"></a>
+### `GetTextureOffsets(System.Int32, Electron2D.Vector2i, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Int32[] GetTextureOffsets(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 textureIndex)
+```
+
+#### Summary
+
+Returns a copy of the array containing glyph packing data.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `textureIndex`: Texture slot between zero and 65535.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-e393bfcf16cd"></a>
+### `GetTransform(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public Electron2D.Transform GetTransform(System.Int32 cacheIndex)
+```
+
+#### Summary
+
+Returns transform, applied to the font outlines, can be used for slanting, flipping and rotating glyphs.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-8ddfaaae5c60"></a>
+### `GetVariationCoordinates(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Collections.Generic.Dictionary<System.UInt32, System.Single> GetVariationCoordinates(System.Int32 cacheIndex)
+```
+
+#### Summary
+
+Returns variation coordinates for the specified font cache entry.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Returns
+
+A typed value or independent snapshot of the current cache state.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-2579e796a515"></a>
+### `LoadBitmapFont(System.String)`
+
+Kind: `method`
+
+```csharp
+public System.Void LoadBitmapFont(System.String path)
+```
+
+#### Summary
+
+Atomically imports a text or binary version-three AngelCode BMFont and its image pages.
+
+#### Remarks
+
+Loads copied pixels, metrics, scalar glyph indices, kerning, packed channels and supplied outlines. Missing/malformed pages and invalid records preserve the previous font. Bitmap loading selects its fixed size, disables hinting/subpixel positioning and clears scalable bytes; fallbacks and feature defaults remain borrowed/preserved.
+
+#### Parameters
+
+- `path`: Operating-system, res:// or user:// font descriptor path.
+
+#### Exceptions
+
+- `T:System.IO.InvalidDataException`: The descriptor, image or record is malformed or exceeds its budget.
+- `T:System.IO.IOException`: A descriptor or page cannot be read.
+- `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-cd88056a3294"></a>
 ### `LoadDynamicFont(System.String)`
@@ -119,7 +1228,7 @@ Atomically loads a scalable font from an operating-system, res:// or user:// fil
 
 #### Remarks
 
-Input is bounded to sixty-four MiB. Success resets hinting to Light, subpixel positioning to Disabled, remainder preservation to true, modulation to false and oversampling to zero; feature overrides and fallbacks remain. Read or decode failures preserve the previous font. Success emits Changed after the replacement is committed.
+Input is bounded to sixty-four MiB including auxiliary metrics. PFB/PFA sources attach the first existing paired PFM or AFM file, with PFM taking precedence. A PFM/AFM path resolves a same-name PFB then PFA outline file, accepting lowercase or uppercase extensions. Malformed pairs fail before publication. Success resets hinting to Light, subpixel positioning to Disabled, remainder preservation to true, modulation to false and oversampling to zero; feature overrides and fallbacks remain. Read or decode failures preserve the previous font. Success emits Changed after the replacement is committed.
 
 #### Parameters
 
@@ -140,6 +1249,857 @@ Kind: `method`
 protected override System.Void OnResetState()
 ```
 
+<a id="member-d5163610ec13"></a>
+### `RemoveCache(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Void RemoveCache(System.Int32 cacheIndex)
+```
+
+#### Summary
+
+Removes specified font cache entry.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-19ac1c4e3d6b"></a>
+### `RemoveGlyph(System.Int32, Electron2D.Vector2i, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Void RemoveGlyph(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 glyph)
+```
+
+#### Summary
+
+Removes specified rendered glyph information from the cache entry.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `glyph`: Nonnegative source glyph index.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-967bd56a487a"></a>
+### `RemoveKerning(System.Int32, System.Int32, Electron2D.Vector2i)`
+
+Kind: `method`
+
+```csharp
+public System.Void RemoveKerning(System.Int32 cacheIndex, System.Int32 size, Electron2D.Vector2i glyphPair)
+```
+
+#### Summary
+
+Removes kerning override for the pair of glyphs.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `glyphPair`: Pair of nonnegative source glyph indices.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-fcbe7d44ae8c"></a>
+### `RemoveLanguageSupportOverride(System.String)`
+
+Kind: `method`
+
+```csharp
+public System.Void RemoveLanguageSupportOverride(System.String language)
+```
+
+#### Summary
+
+Removes a language override and restores automatic/wildcard ranking.
+
+#### Parameters
+
+- `language`: The exact ordinal stored key; missing keys are ignored.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The key contains NUL, invalid UTF16 or exceeds 65536 units.
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-ebb849eb8c90"></a>
+### `RemoveScriptSupportOverride(System.String)`
+
+Kind: `method`
+
+```csharp
+public System.Void RemoveScriptSupportOverride(System.String script)
+```
+
+#### Summary
+
+Removes a script override and restores automatic/wildcard ranking.
+
+#### Parameters
+
+- `script`: The exact ordinal stored key; missing keys are ignored.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The key contains NUL, invalid UTF16 or exceeds 65536 units.
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-c38879b14792"></a>
+### `RemoveSizeCache(System.Int32, Electron2D.Vector2i)`
+
+Kind: `method`
+
+```csharp
+public System.Void RemoveSizeCache(System.Int32 cacheIndex, Electron2D.Vector2i size)
+```
+
+#### Summary
+
+Removes specified font size from the cache entry.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-c3e2e6fbdacf"></a>
+### `RemoveTexture(System.Int32, Electron2D.Vector2i, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Void RemoveTexture(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 textureIndex)
+```
+
+#### Summary
+
+Removes specified texture from the cache entry.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `textureIndex`: Texture slot between zero and 65535.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-77a734a46c63"></a>
+### `RenderGlyph(System.Int32, Electron2D.Vector2i, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Void RenderGlyph(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 glyph)
+```
+
+#### Summary
+
+Renders specified glyph to the font cache texture.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `glyph`: Nonnegative source glyph index.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-305857ee724e"></a>
+### `RenderRange(System.Int32, Electron2D.Vector2i, System.Int32, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Void RenderRange(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 start, System.Int32 end)
+```
+
+#### Summary
+
+Renders the range of characters to the font cache texture.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `start`: Typed start value.
+- `end`: Typed end value.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-b94afe8a7b3e"></a>
+### `SetCacheAscent(System.Int32, System.Int32, System.Single)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetCacheAscent(System.Int32 cacheIndex, System.Int32 size, System.Single value)
+```
+
+#### Summary
+
+Sets the font ascent (number of pixels above the baseline).
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `value`: New typed value.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-8a5109629334"></a>
+### `SetCacheDescent(System.Int32, System.Int32, System.Single)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetCacheDescent(System.Int32 cacheIndex, System.Int32 size, System.Single value)
+```
+
+#### Summary
+
+Sets the font descent (number of pixels below the baseline).
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `value`: New typed value.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-9f6ecade3a51"></a>
+### `SetCacheScale(System.Int32, System.Int32, System.Single)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetCacheScale(System.Int32 cacheIndex, System.Int32 size, System.Single value)
+```
+
+#### Summary
+
+Sets scaling factor of the color bitmap font.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `value`: New typed value.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-aeff990c02af"></a>
+### `SetCacheUnderlinePosition(System.Int32, System.Int32, System.Single)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetCacheUnderlinePosition(System.Int32 cacheIndex, System.Int32 size, System.Single value)
+```
+
+#### Summary
+
+Sets pixel offset of the underline below the baseline.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `value`: New typed value.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-9dfc18b092ba"></a>
+### `SetCacheUnderlineThickness(System.Int32, System.Int32, System.Single)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetCacheUnderlineThickness(System.Int32 cacheIndex, System.Int32 size, System.Single value)
+```
+
+#### Summary
+
+Sets thickness of the underline in pixels.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `value`: New typed value.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-9c1d7d74e0fc"></a>
+### `SetEmbolden(System.Int32, System.Single)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetEmbolden(System.Int32 cacheIndex, System.Single value)
+```
+
+#### Summary
+
+Sets embolden strength, if is not equal to zero, emboldens the font outlines. Negative values reduce the outline thickness.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `value`: New typed value.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-44841e3e45b3"></a>
+### `SetExtraBaselineOffset(System.Int32, System.Single)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetExtraBaselineOffset(System.Int32 cacheIndex, System.Single value)
+```
+
+#### Summary
+
+Sets extra baseline offset (as a fraction of font height).
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `value`: New typed value.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-6176ea3e9d63"></a>
+### `SetExtraSpacing(System.Int32, Electron2D.TextSpacingType, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetExtraSpacing(System.Int32 cacheIndex, Electron2D.TextSpacingType spacing, System.Int32 value)
+```
+
+#### Summary
+
+Sets the spacing for the spacing category to [param value] in pixels (not relative to the font size).
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `spacing`: Valid text spacing category.
+- `value`: New typed value.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-e34c7332718e"></a>
+### `SetFaceIndex(System.Int32, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetFaceIndex(System.Int32 cacheIndex, System.Int32 value)
+```
+
+#### Summary
+
+Sets an active face index in the TrueType / OpenType collection.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `value`: New typed value.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-883046c28a55"></a>
+### `SetGlyphAdvance(System.Int32, System.Int32, System.Int32, Electron2D.Vector2)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetGlyphAdvance(System.Int32 cacheIndex, System.Int32 size, System.Int32 glyph, Electron2D.Vector2 advance)
+```
+
+#### Summary
+
+Sets glyph advance (offset of the next glyph).
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `glyph`: Nonnegative source glyph index.
+- `advance`: Finite horizontal and vertical advances in pixels.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-83a850211d92"></a>
+### `SetGlyphOffset(System.Int32, Electron2D.Vector2i, System.Int32, Electron2D.Vector2)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetGlyphOffset(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 glyph, Electron2D.Vector2 offset)
+```
+
+#### Summary
+
+Sets glyph offset from the baseline.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `glyph`: Nonnegative source glyph index.
+- `offset`: Finite offset from the baseline in pixels.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-4e2ac6794cce"></a>
+### `SetGlyphSize(System.Int32, Electron2D.Vector2i, System.Int32, Electron2D.Vector2)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetGlyphSize(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 glyph, Electron2D.Vector2 glyphSize)
+```
+
+#### Summary
+
+Sets glyph size.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `glyph`: Nonnegative source glyph index.
+- `glyphSize`: Finite nonnegative glyph dimensions in pixels.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-b46ec0f5b12a"></a>
+### `SetGlyphTextureIndex(System.Int32, Electron2D.Vector2i, System.Int32, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetGlyphTextureIndex(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 glyph, System.Int32 textureIndex)
+```
+
+#### Summary
+
+Sets index of the cache texture containing the glyph.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `glyph`: Nonnegative source glyph index.
+- `textureIndex`: Texture slot between zero and 65535.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-f28c74eecc55"></a>
+### `SetGlyphUVRect(System.Int32, Electron2D.Vector2i, System.Int32, Electron2D.Rect2)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetGlyphUVRect(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 glyph, Electron2D.Rect2 uvRect)
+```
+
+#### Summary
+
+Sets rectangle in the cache texture containing the glyph.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `glyph`: Nonnegative source glyph index.
+- `uvRect`: Finite nonnegative pixel rectangle within the page.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-f9e38b2ee0d0"></a>
+### `SetKerning(System.Int32, System.Int32, Electron2D.Vector2i, Electron2D.Vector2)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetKerning(System.Int32 cacheIndex, System.Int32 size, Electron2D.Vector2i glyphPair, Electron2D.Vector2 value)
+```
+
+#### Summary
+
+Sets kerning for the pair of glyphs.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `glyphPair`: Pair of nonnegative source glyph indices.
+- `value`: New typed value.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-eeff6dd2beba"></a>
+### `SetLanguageSupportOverride(System.String, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetLanguageSupportOverride(System.String language, System.Boolean supported)
+```
+
+#### Summary
+
+Overrides language support used to rank fallback faces.
+
+#### Remarks
+
+The primary face remains first. This preference never creates glyphs or forbids a last-resort face. Equal writes are ignored; committed changes notify layouts after releasing storage locks.
+
+#### Parameters
+
+- `language`: An exact ordinal language key or * wildcard; empty keys are preserved.
+- `supported`: True selects the script-supported priority; false lowers language priority.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The key contains NUL, invalid UTF16 or exceeds 65536 units.
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-7d03f93bcdee"></a>
+### `SetScriptSupportOverride(System.String, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetScriptSupportOverride(System.String script, System.Boolean supported)
+```
+
+#### Summary
+
+Overrides writing-system support used to rank fallback faces.
+
+#### Remarks
+
+The primary face remains first; unsupported fallback faces remain available as last resort.
+
+#### Parameters
+
+- `script`: An exact ISO15924 tag or * wildcard; other stored keys remain queryable.
+- `supported`: True gives script-supported priority; false moves the face to the last tier.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The key contains NUL, invalid UTF16 or exceeds 65536 units.
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-fa3680f2de7f"></a>
+### `SetTextureImage(System.Int32, Electron2D.Vector2i, System.Int32, Electron2D.Image)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetTextureImage(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 textureIndex, Electron2D.Image image)
+```
+
+#### Summary
+
+Sets font cache texture image.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `textureIndex`: Texture slot between zero and 65535.
+- `image`: Image copied immediately; ownership remains with the caller.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-faaaa6a09226"></a>
+### `SetTextureOffsets(System.Int32, Electron2D.Vector2i, System.Int32, System.Int32[])`
+
+Kind: `method`
+
+```csharp
+public System.Void SetTextureOffsets(System.Int32 cacheIndex, Electron2D.Vector2i size, System.Int32 textureIndex, System.Int32[] offsets)
+```
+
+#### Summary
+
+Sets array containing glyph packing data.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `size`: Positive pixel size, or pixel size and nonnegative outline thickness. MSDF image/geometry operations share the configured source size and zero-outline cache; fixed-size entries address their configured source size.
+- `textureIndex`: Texture slot between zero and 65535.
+- `offsets`: Typed offsets value.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-de910e39bbca"></a>
+### `SetTransform(System.Int32, Electron2D.Transform)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetTransform(System.Int32 cacheIndex, Electron2D.Transform value)
+```
+
+#### Summary
+
+Sets transform, applied to the font outlines, can be used for slanting, flipping, and rotating glyphs.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `value`: New typed value.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-2a66a96c1a29"></a>
+### `SetVariationCoordinates(System.Int32, System.Collections.Generic.Dictionary<System.UInt32, System.Single>)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetVariationCoordinates(System.Int32 cacheIndex, System.Collections.Generic.Dictionary<System.UInt32, System.Single> value)
+```
+
+#### Summary
+
+Sets variation coordinates for the specified font cache entry.
+
+#### Remarks
+
+Authored edits invalidate text and emit Changed after committing. Image and collection queries return independent copies; cache raster queries honor font oversampling. Invalid geometry or indices fail before publication.
+
+#### Parameters
+
+- `cacheIndex`: Nonnegative cache index; absent entries are created, up to 4095.
+- `value`: New typed value.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-8f7761d59b82"></a>
+### `AllowSystemFallback`
+
+Kind: `property`
+
+```csharp
+public System.Boolean AllowSystemFallback { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether missing text glyphs may use owned platform font fallbacks.
+
+#### Remarks
+
+Discovery/loading occurs on first use outside a prepared interval. Cached fallback faces follow source policy, reader retirement and native ownership.
+
+#### Value
+
+True initially. Explicit fallback resources retain precedence; unavailable platform catalogs leave missing-glyph output.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-ca0c6e79f5b5"></a>
+### `Antialiasing`
+
+Kind: `property`
+
+```csharp
+public Electron2D.FontAntialiasing Antialiasing { get; set; }
+```
+
+#### Summary
+
+Gets or sets native glyph coverage generation.
+
+#### Remarks
+
+Changes retire native glyph caches after active reads, preserve authored bitmap entries and invalidate dependent text and variations. Shaping metrics remain unhinted. LCD drawing requires the GPU canvas profile; a None subpixel layout selects grayscale instead. Equal assignments are silent.
+
+#### Value
+
+Gray initially. Unknown numeric values are retained and use grayscale rendering.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
 <a id="member-a9c20f8c3304"></a>
 ### `Data`
 
@@ -155,7 +2115,7 @@ Gets a copied font source or atomically replaces it with copied, validated scala
 
 #### Remarks
 
-Nonempty bytes must contain a supported SFNT font, including decompressed TTF/OTF/TTC or WOFF/WOFF2. Replacement refreshes intrinsic metadata. Failure preserves all previous state; success emits Changed even for equal bytes. Active readers retain the old native face until they finish; recorded glyph pixels remain independent canvas snapshots.
+Nonempty bytes must contain a supported SFNT font (TTF/OTF/TTC or WOFF/WOFF2) or Type 1 PFB/PFA outlines. Assigning bytes clears previously attached auxiliary metrics; archives and duplicates retain their complete source pair. Replacement refreshes intrinsic metadata. Failure preserves all previous state; success emits Changed even for equal bytes. Active readers retain the old native face until they finish; recorded glyph pixels remain independent canvas snapshots.
 
 #### Value
 
@@ -165,6 +2125,75 @@ Empty initially. At most sixty-four MiB; an empty assignment clears the face whi
 
 - `T:System.ArgumentNullException`: The supplied array is null.
 - `T:System.IO.InvalidDataException`: The source is malformed, unsupported or exceeds the size limit.
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-dfa0fa877a72"></a>
+### `DisableEmbeddedBitmaps`
+
+Kind: `property`
+
+```csharp
+public System.Boolean DisableEmbeddedBitmaps { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether native monochrome bitmap strikes are bypassed.
+
+#### Remarks
+
+Changes preserve authored bitmap records, replace native raster data and invalidate dependent layouts. Data assignment preserves policy; dynamic/bitmap file loading and ResetState restore defaults.
+
+#### Value
+
+True initially. Color strikes remain available; stroke rasterization always uses outlines.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-ddee761d393e"></a>
+### `FixedSize`
+
+Kind: `property`
+
+```csharp
+public System.Int32 FixedSize { get; set; }
+```
+
+#### Summary
+
+Gets or sets the bitmap source size.
+
+#### Value
+
+Zero disables fixed-size selection; valid values are zero through 16384. Scalable faces retain their ordinary size behavior.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The size is outside its supported range.
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-7fdf96a2aa3e"></a>
+### `FixedSizeScaleMode`
+
+Kind: `property`
+
+```csharp
+public Electron2D.FixedSizeScaleMode FixedSizeScaleMode { get; set; }
+```
+
+#### Summary
+
+Gets or sets fixed bitmap-size scaling.
+
+#### Value
+
+Disable initially. IntegerOnly rounds positive ratios away from zero at the half boundary, including zero below one half.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The mode is unknown.
 - `T:System.ObjectDisposedException`: The font is disposed.
 
 <a id="member-af4b8bf10e9e"></a>
@@ -252,6 +2281,56 @@ Intrinsic weight after loading; initially four hundred. Assignments clamp to one
 
 - `T:System.ObjectDisposedException`: The font is disposed.
 
+<a id="member-8f54c1260c10"></a>
+### `ForceAutohinter`
+
+Kind: `property`
+
+```csharp
+public System.Boolean ForceAutohinter { get; set; }
+```
+
+#### Summary
+
+Gets or sets forced FreeType automatic hinting for native glyph rasterization.
+
+#### Remarks
+
+Changes replace native raster data while preserving authored records and active old readers. Equal assignments are silent; Changed observers run outside locks after committing.
+
+#### Value
+
+False initially. Unhinted shaping advances remain independent of raster hinting.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-449217fb982a"></a>
+### `GenerateMIPMaps`
+
+Kind: `property`
+
+```csharp
+public System.Boolean GenerateMIPMaps { get; set; }
+```
+
+#### Summary
+
+Gets or sets mipmap generation for glyph textures and indexed image pages.
+
+#### Remarks
+
+Both ordinary glyph images and indexed pages publish complete mip chains. Changes invalidate dependent layouts and retire previous texture residency after active source reads finish. Recorded pixels remain valid.
+
+#### Value
+
+False initially. Mipmap sampling requires a canvas filter with mipmaps.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
 <a id="member-c891e47d6c3b"></a>
 ### `Hinting`
 
@@ -294,6 +2373,56 @@ True initially. Equal assignments are silent.
 
 - `T:System.ObjectDisposedException`: The font is disposed.
 
+<a id="member-0d9e6dadc9ad"></a>
+### `MSDFPixelRange`
+
+Kind: `property`
+
+```csharp
+public System.Int32 MSDFPixelRange { get; set; }
+```
+
+#### Summary
+
+Gets or sets the distance range encoded into MSDF glyph pixels.
+
+#### Remarks
+
+Changes retire generated images after active readers, preserve authored entries and invalidate dependent text and variations. MSDF shares source pixels across drawn sizes, ignores oversampling and subpixel phases, and requires the GPU canvas profile. Data assignment preserves preferences; file imports and ResetState restore defaults. Equal assignments are silent.
+
+#### Value
+
+16 initially. Values are stored preferences; generation requires positive bounded size and range.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-a036cce66df5"></a>
+### `MSDFSize`
+
+Kind: `property`
+
+```csharp
+public System.Int32 MSDFSize { get; set; }
+```
+
+#### Summary
+
+Gets or sets the source size used for a shared MSDF glyph image.
+
+#### Remarks
+
+Changes retire generated images after active readers, preserve authored entries and invalidate dependent text and variations. MSDF shares source pixels across drawn sizes, ignores oversampling and subpixel phases, and requires the GPU canvas profile. Data assignment preserves preferences; file imports and ResetState restore defaults. Equal assignments are silent.
+
+#### Value
+
+48 initially. Values are stored preferences; generation requires positive bounded size and range.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
 <a id="member-63afaf43d8b3"></a>
 ### `ModulateColorGlyphs`
 
@@ -314,6 +2443,31 @@ Outline drawing always preserves intrinsic glyph RGB, regardless of this setting
 #### Value
 
 False initially. Alpha modulation always applies; equal assignments are silent.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The font is disposed.
+
+<a id="member-b60b63c46363"></a>
+### `MultichannelSignedDistanceField`
+
+Kind: `property`
+
+```csharp
+public System.Boolean MultichannelSignedDistanceField { get; set; }
+```
+
+#### Summary
+
+Gets or sets native multichannel signed distance generation.
+
+#### Remarks
+
+Changes retire generated images after active readers, preserve authored entries and invalidate dependent text and variations. MSDF shares source pixels across drawn sizes, ignores oversampling and subpixel phases, and requires the GPU canvas profile. Data assignment preserves preferences; file imports and ResetState restore defaults. Equal assignments are silent.
+
+#### Value
+
+false initially. Values are stored preferences; generation requires positive bounded size and range.
 
 #### Exceptions
 

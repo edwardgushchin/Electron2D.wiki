@@ -23,7 +23,7 @@ public sealed class Electron2D.SeparationRayShape
 
 ### Remarks
 
-The caller owns this resource. Body motion and sensing use directed separation contacts. Ray and point queries cannot intersect it. Its zero-density sensor fixture contributes no inertia; ordinary dynamic solver separation impulses and contact reports remain incomplete.
+The caller owns this resource. Body motion and sensing use directed separation contacts. Ray and point queries cannot intersect it. Body constraints use directed contacts with ordinary material impulses, sleep and reporting. A contact search margin does not extend the physical ray. The ray bypasses another shape's one-way response; its own one-way setting still filters ordinary counterparts. The ray contributes no geometric mass or rotational inertia.
 
 **Inherits:** [Shape](Shape)
 
@@ -36,6 +36,8 @@ The caller owns this resource. Body motion and sensing use directed separation c
 | [`public SeparationRayShape()`](#member-69bd12a73a1e) | constructor | Creates a twenty-unit downward separation ray. |
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-203daf628972) | method |  |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-17577ead27a7) | method |  |
+| [`protected override Electron2D.ShapeGeometry GetGeometryCore()`](#member-8110574471cd) | method |  |
+| [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-0c317fe2c21f) | method |  |
 | [`public override Electron2D.Rect2 GetRect()`](#member-53201e2fc001) | method | Gets the local drawing envelope of the directed ray. |
 | [`public System.Single Length { get; set; }`](#member-7409199bc94b) | property | Gets or sets the finite nonnegative local ray length in scene units. |
 | [`public System.Boolean SlideOnSlope { get; set; }`](#member-b15293058202) | property | Gets or sets whether separation follows the hit surface normal. |
@@ -71,6 +73,24 @@ Kind: `method`
 
 ```csharp
 protected override Electron2D.Resource CreateDuplicateInstance()
+```
+
+<a id="member-8110574471cd"></a>
+### `GetGeometryCore()`
+
+Kind: `method`
+
+```csharp
+protected override Electron2D.ShapeGeometry GetGeometryCore()
+```
+
+<a id="member-0c317fe2c21f"></a>
+### `GetPropertyDescriptors()`
+
+Kind: `method`
+
+```csharp
+protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()
 ```
 
 <a id="member-53201e2fc001"></a>
@@ -114,6 +134,7 @@ Twenty by default; zero contributes no separation contact.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The value is negative, nonfinite or exceeds the squared backend geometry range.
+- `T:System.InvalidOperationException`: A borrower owner, phase or geometry/authoring hook rejects the edit before mutation.
 
 <a id="member-b15293058202"></a>
 ### `SlideOnSlope`
@@ -131,3 +152,7 @@ Gets or sets whether separation follows the hit surface normal.
 #### Value
 
 False by default, which separates opposite the ray direction.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: A borrower owner, phase or geometry/authoring hook rejects the edit before mutation.

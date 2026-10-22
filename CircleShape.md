@@ -21,6 +21,10 @@ A circular collision shape with a configurable radius.
 public sealed class Electron2D.CircleShape
 ```
 
+### Remarks
+
+Coincident-center contacts retain a unit normal; the arbitrary side is backend-specific.
+
 **Inherits:** [Shape](Shape)
 
 [Detailed engine reference](https://github.com/edwardgushchin/Electron2D/blob/main/docs/classes/CircleShape.md)
@@ -32,6 +36,7 @@ public sealed class Electron2D.CircleShape
 | [`public CircleShape()`](#member-3743939b3ee7) | constructor | Creates a circle with the default ten-unit radius. |
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-70b2c5012903) | method |  |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-acf3a7c8a403) | method |  |
+| [`protected override Electron2D.ShapeGeometry GetGeometryCore()`](#member-27c973720bd5) | method |  |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-a980710500c7) | method |  |
 | [`public override Electron2D.Rect2 GetRect()`](#member-f09c19a0144e) | method |  |
 | [`public System.Single Radius { get; set; }`](#member-297d817676b7) | property | Gets or sets the positive finite radius in scene units. |
@@ -67,6 +72,15 @@ Kind: `method`
 
 ```csharp
 protected override Electron2D.Resource CreateDuplicateInstance()
+```
+
+<a id="member-27c973720bd5"></a>
+### `GetGeometryCore()`
+
+Kind: `method`
+
+```csharp
+protected override Electron2D.ShapeGeometry GetGeometryCore()
 ```
 
 <a id="member-a980710500c7"></a>
@@ -107,3 +121,4 @@ Ten by default.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The value is not positive and finite, or its diameter would overflow.
+- `T:System.InvalidOperationException`: A borrower owner, phase or geometry/authoring hook or shape-pair use rejects the edit before mutation.

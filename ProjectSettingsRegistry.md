@@ -52,7 +52,7 @@ Use ProjectSettings for the permanent runtime registry. Caller-created registrie
 | [`public T GetWithOverride<T>(ProjectSetting<T> setting)`](#member-026b55178a16) | method | Gets a setting after applying the first override matching an active platform, build, or custom feature. |
 | [`public T GetWithOverride<T>(ProjectSetting<T> setting, System.Collections.Generic.IEnumerable<System.String> features)`](#member-f87bddf98906) | method | Gets a setting after applying overrides against caller-supplied feature tags. |
 | [`public System.String GlobalizePath(System.String path)`](#member-381bb406ff8b) | method | Converts a virtual or ordinary path to an absolute native operating-system path. |
-| [`public System.Boolean HasFeature(System.String feature)`](#member-77721bd609a9) | method | Determines whether a platform, build, architecture, or custom feature is active. |
+| [`public System.Boolean HasFeature(System.String feature)`](#member-77721bd609a9) | method | Determines whether a host, build, architecture/device-family, or runtime-managed custom feature is active. |
 | [`public System.Boolean HasSetting<T>(ProjectSetting<T> setting)`](#member-c9822d38b30b) | method | Determines whether the exact setting definition is registered. |
 | [`public System.Boolean IsBasic<T>(ProjectSetting<T> setting)`](#member-20a5eed91650) | method | Gets whether a setting should appear in a reduced basic-settings view. |
 | [`public System.Boolean IsInternal<T>(ProjectSetting<T> setting)`](#member-7182589ee896) | method | Gets whether a setting is hidden from ordinary tooling discovery. |
@@ -566,7 +566,7 @@ public System.Boolean HasFeature(System.String feature)
 
 #### Summary
 
-Determines whether a platform, build, architecture, or custom feature is active.
+Determines whether a host, build, architecture/device-family, or runtime-managed custom feature is active.
 
 #### Returns
 
@@ -1024,7 +1024,7 @@ New overrides have lower priority than existing overrides for the same setting.
 #### Parameters
 
 - `setting`: The exact registered definition.
-- `feature`: The platform, build, architecture, or custom feature tag.
+- `feature`: The host, build, architecture/device-family, or runtime-managed custom feature tag.
 - `value`: The non-null value to validate and snapshot.
 
 #### Exceptions

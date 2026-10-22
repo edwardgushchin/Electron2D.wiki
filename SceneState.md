@@ -35,7 +35,14 @@ Instances are created by Electron2D.PackedScene.GetState. A live state object tr
 | --- | --- | --- |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-27b7368bc5a8) | method |  |
 | [`public Electron2D.SceneState GetBaseSceneState()`](#member-67bd679ddb85) | method | Gets the inherited base scene state. |
-| [`public System.Int32 GetConnectionCount()`](#member-3a885d82d6ff) | method | Gets the number of persistent connections stored in this state. |
+| [`public TBindings GetConnectionBinds<TBindings>(System.Int32 connectionIndex)`](#member-2f446a157ffa) | method | Reads an independent snapshot of the exact typed bound payload. |
+| [`public System.Int32 GetConnectionCount()`](#member-3a885d82d6ff) | method | Gets the number of persistent authored connections, including inactive recovery records, captured in this state. |
+| [`public System.Int32 GetConnectionFlags(System.Int32 connectionIndex)`](#member-a5dde979d36b) | method | Gets persistent (2), deferred (1) and one-shot (4) delivery bits. |
+| [`public System.String GetConnectionMethod(System.Int32 connectionIndex)`](#member-de96f2a20168) | method | Gets the registered diagnostic handler label. |
+| [`public System.String GetConnectionSignal(System.Int32 connectionIndex)`](#member-7734071e4ab4) | method | Gets the registered diagnostic event label. |
+| [`public System.String GetConnectionSource(System.Int32 connectionIndex)`](#member-9df585a5cc4b) | method | Gets the publisher's path relative to the packed root. |
+| [`public System.String GetConnectionTarget(System.Int32 connectionIndex)`](#member-0550c2dfe28d) | method | Gets the receiver's path relative to the packed root. |
+| [`public System.Int32 GetConnectionUnbinds(System.Int32 connectionIndex)`](#member-d873a5fb289b) | method | Gets the event argument count omitted by the compiled adapter. |
 | [`public System.Int32 GetNodeCount()`](#member-32de15d095f0) | method | Gets the number of stored nodes. |
 | [`public System.Collections.Generic.IReadOnlyList<System.String> GetNodeGroups(System.Int32 nodeIndex)`](#member-5f94fa673150) | method | Gets the persistent groups stored for a node. |
 | [`public System.Int32 GetNodeIndex(System.Int32 nodeIndex)`](#member-c97d874d0e5a) | method | Gets the stored sibling index used by an instanced subscene override. |
@@ -83,6 +90,27 @@ Always null until scene inheritance is available.
 
 - `T:System.ObjectDisposedException`: This state has been disposed.
 
+<a id="member-2f446a157ffa"></a>
+### `GetConnectionBinds(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public TBindings GetConnectionBinds<TBindings>(System.Int32 connectionIndex)
+```
+
+#### Summary
+
+Reads an independent snapshot of the exact typed bound payload.
+
+#### Parameters
+
+- `connectionIndex`: The zero-based captured connection index.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The requested payload type is incompatible.
+
 <a id="member-3a885d82d6ff"></a>
 ### `GetConnectionCount()`
 
@@ -94,15 +122,147 @@ public System.Int32 GetConnectionCount()
 
 #### Summary
 
-Gets the number of persistent connections stored in this state.
+Gets the number of persistent authored connections, including inactive recovery records, captured in this state.
 
 #### Returns
 
-Zero because typed persistent connection endpoints are not yet part of the runtime contract.
+The current persistent connection-record count.
 
 #### Exceptions
 
-- `T:System.ObjectDisposedException`: This state has been disposed.
+- `T:System.ObjectDisposedException`: This state is disposed.
+
+<a id="member-a5dde979d36b"></a>
+### `GetConnectionFlags(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Int32 GetConnectionFlags(System.Int32 connectionIndex)
+```
+
+#### Summary
+
+Gets persistent (2), deferred (1) and one-shot (4) delivery bits.
+
+#### Parameters
+
+- `connectionIndex`: The zero-based captured connection index.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The index is outside the captured table.
+- `T:System.ObjectDisposedException`: This state is disposed.
+
+<a id="member-de96f2a20168"></a>
+### `GetConnectionMethod(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.String GetConnectionMethod(System.Int32 connectionIndex)
+```
+
+#### Summary
+
+Gets the registered diagnostic handler label.
+
+#### Parameters
+
+- `connectionIndex`: The zero-based captured connection index.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The index is outside the captured table.
+- `T:System.ObjectDisposedException`: This state is disposed.
+
+<a id="member-7734071e4ab4"></a>
+### `GetConnectionSignal(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.String GetConnectionSignal(System.Int32 connectionIndex)
+```
+
+#### Summary
+
+Gets the registered diagnostic event label.
+
+#### Parameters
+
+- `connectionIndex`: The zero-based captured connection index.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The index is outside the captured table.
+- `T:System.ObjectDisposedException`: This state is disposed.
+
+<a id="member-9df585a5cc4b"></a>
+### `GetConnectionSource(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.String GetConnectionSource(System.Int32 connectionIndex)
+```
+
+#### Summary
+
+Gets the publisher's path relative to the packed root.
+
+#### Parameters
+
+- `connectionIndex`: The zero-based captured connection index.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The index is outside the captured table.
+- `T:System.ObjectDisposedException`: This state is disposed.
+
+<a id="member-0550c2dfe28d"></a>
+### `GetConnectionTarget(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.String GetConnectionTarget(System.Int32 connectionIndex)
+```
+
+#### Summary
+
+Gets the receiver's path relative to the packed root.
+
+#### Parameters
+
+- `connectionIndex`: The zero-based captured connection index.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The index is outside the captured table.
+- `T:System.ObjectDisposedException`: This state is disposed.
+
+<a id="member-d873a5fb289b"></a>
+### `GetConnectionUnbinds(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Int32 GetConnectionUnbinds(System.Int32 connectionIndex)
+```
+
+#### Summary
+
+Gets the event argument count omitted by the compiled adapter.
+
+#### Parameters
+
+- `connectionIndex`: The zero-based captured connection index.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The index is outside the captured table.
+- `T:System.ObjectDisposedException`: This state is disposed.
 
 <a id="member-32de15d095f0"></a>
 ### `GetNodeCount()`
@@ -166,7 +326,7 @@ Gets the stored sibling index used by an instanced subscene override.
 
 #### Returns
 
-`-1` for ordinary locally captured nodes.
+The captured position for additions or overrides inside an instance; `-1` for ordinary local nodes.
 
 #### Parameters
 
@@ -192,7 +352,7 @@ Gets the nested packed scene associated with a node.
 
 #### Returns
 
-The nested scene, or null for a locally captured node.
+The borrowed linked template, or null for a local node or reused child override.
 
 #### Parameters
 
@@ -218,7 +378,7 @@ Gets the resource path represented by a node placeholder.
 
 #### Returns
 
-An empty string because runtime-authored placeholders are not supported.
+The late scene path for a deferred root, or empty for other records.
 
 #### Parameters
 
@@ -404,7 +564,7 @@ Gets a stored node's runtime type name.
 
 #### Returns
 
-The unqualified runtime type name captured by the scene.
+The unqualified runtime type name for a fresh local node; empty for a linked root or reused override.
 
 #### Parameters
 
@@ -451,7 +611,7 @@ Gets whether a stored node is an instance placeholder.
 
 #### Returns
 
-false for every runtime-authored node.
+True when this record stores a deferred scene path.
 
 #### Parameters
 

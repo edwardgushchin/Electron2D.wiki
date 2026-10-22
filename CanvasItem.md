@@ -23,7 +23,7 @@ public abstract class Electron2D.CanvasItem
 
 ### Remarks
 
-Only direct canvas children inherit canvas state. Derived types define their own local transform model.
+Only direct canvas children inherit canvas state. Derived types define their own local transform model. Transform-cache publication and canvas identity use one reentrant gate per item. Virtual transform getters and transform notifications execute outside that gate.
 
 **Inherits:** [Node](Node)
 
@@ -41,6 +41,7 @@ Only direct canvas children inherit canvas state. Derived types define their own
 | [`public const System.Int32 NotificationLocalTransformChanged = 35`](#member-39037b055261) | constant | Identifies a local-transform change notification when local notification delivery is enabled. |
 | [`public const System.Int32 NotificationTransformChanged = 2000`](#member-d796203e6f80) | constant | Identifies a global-transform notification queued on tree entry or on enabled global invalidation. |
 | [`public const System.Int32 NotificationVisibilityChanged = 31`](#member-4de8cdfbf241) | constant | Identifies the notification propagated after local or inherited visibility changes. |
+| [`public const System.Int32 NotificationWorldChanged = 36`](#member-325e1e1743bd) | constant | Notifies an attached canvas item after its viewport selects a different world. |
 | [`protected CanvasItem()`](#member-a23389c8fe68) | constructor | Initializes a detached canvas item with visibility enabled, white modulation and no material. |
 | [`public event System.Action<Electron2D.CanvasItem> Draw`](#member-bb6082b6d30a) | event | Occurs during recording, after NotificationDraw and before OnDraw. |
 | [`public event System.Action<Electron2D.CanvasItem> Hidden`](#member-86f48f896f03) | event | Occurs after visibility delivery when this item becomes hidden in its tree. |
@@ -59,7 +60,9 @@ Only direct canvas children inherit canvas state. Derived types define their own
 | [`public System.Void DrawEllipse(Electron2D.Vector2 position, System.Single major, System.Single minor, Electron2D.Color color, System.Boolean filled = true, System.Single width = -1f, System.Boolean antialiased = false)`](#member-c9fb3e6b03b7) | method | Records a filled ellipse or elliptical outline. |
 | [`public System.Void DrawEllipseArc(Electron2D.Vector2 center, System.Single major, System.Single minor, System.Single startAngle, System.Single endAngle, System.Int32 pointCount, Electron2D.Color color, System.Single width = -1f, System.Boolean antialiased = false)`](#member-cba2e1422f62) | method | Records a sampled elliptical arc. |
 | [`public System.Void DrawEndAnimation()`](#member-2e2d78152643) | method | Restores unrestricted drawing for subsequent commands in this recording. |
+| [`public System.Void DrawLCDTextureRectRegion(Electron2D.Texture texture, Electron2D.Rect2 rect, Electron2D.Rect2 sourceRect, System.Nullable<Electron2D.Color> modulate = null)`](#member-84504df55f85) | method | Records a texture region whose RGB channels encode independent subpixel coverage. |
 | [`public System.Void DrawLine(Electron2D.Vector2 from, Electron2D.Vector2 to, Electron2D.Color color, System.Single width = -1f, System.Boolean antialiased = false)`](#member-07a7c5fdbd91) | method | Records a straight line during canvas recording. |
+| [`public System.Void DrawMSDFTextureRectRegion(Electron2D.Texture texture, Electron2D.Rect2 rect, Electron2D.Rect2 sourceRect, System.Nullable<Electron2D.Color> modulate = null, System.Single outline = 0f, System.Single pixelRange = 4f, System.Single scale = 1f)`](#member-279bfbf03f9b) | method | Records an RGB signed-distance texture region with derivative-scaled coverage and an optional outline. |
 | [`public System.Void DrawMesh(Electron2D.Mesh mesh, Electron2D.Texture texture = null, System.Nullable<Electron2D.Transform> transform = null, System.Nullable<Electron2D.Color> modulate = null)`](#member-d44bff25971b) | method | Records a borrowed mesh with live surface geometry during canvas recording. |
 | [`public System.Void DrawMesh(Electron2D.RID mesh, Electron2D.RID texture = default, System.Nullable<Electron2D.Transform> transform = null, System.Nullable<Electron2D.Color> modulate = null)`](#member-8e3aab3c8678) | method | Records a borrowed mesh identity through the same typed canvas path. |
 | [`public System.Void DrawMultiMesh(Electron2D.MultiMesh multiMesh, Electron2D.Texture texture = null)`](#member-446522037feb) | method | Records a borrowed instance resource with live packed data and mesh surfaces. |
@@ -85,20 +88,23 @@ Only direct canvas children inherit canvas state. Derived types define their own
 | [`public System.Void DrawTextureRectRegion(Electron2D.RID texture, Electron2D.Rect2 rect, Electron2D.Rect2 sourceRect, System.Nullable<Electron2D.Color> modulate = null, System.Boolean transpose = false, System.Boolean clipUV = true)`](#member-61d52496b3c2) | method | Draws a source region from a rendering texture identity. |
 | [`public System.Void DrawTextureRectRegion(Electron2D.Texture texture, Electron2D.Rect2 rect, Electron2D.Rect2 sourceRect, System.Nullable<Electron2D.Color> modulate = null, System.Boolean transpose = false, System.Boolean clipUV = true)`](#member-5c0c5f4773da) | method | Stretches a source region of a borrowed texture over a local rectangle during canvas recording. |
 | [`public System.Void ForceUpdateTransform()`](#member-1a1fd75bc8ba) | method | Immediately delivers this item's pending global-transform notification, if any. |
+| [`public Electron2D.RID GetCanvas()`](#member-228161b18cfc) | method | Returns the borrowed canvas identity selected by this item's scene membership. |
+| [`public Electron2D.RID GetCanvasItem()`](#member-172817837a2b) | method | Returns this scene-owned stable weak canvas identity, independent of native startup. |
 | [`public Electron2D.CanvasLayer GetCanvasLayerNode()`](#member-847c9fd77001) | method | Returns the canvas layer associated with this item's actual canvas membership. |
 | [`public Electron2D.Transform GetCanvasTransform()`](#member-b75adc7955df) | method | Returns the transform from this item's canvas to viewport coordinates. |
 | [`public override System.String[] GetConfigurationWarnings()`](#member-5ac3254f10f8) | method |  |
 | [`public Electron2D.Vector2 GetGlobalMousePosition()`](#member-0b47f511e75c) | method | Returns the current pointer in this item's canvas coordinates. |
 | [`public Electron2D.Transform GetGlobalTransform()`](#member-3797e254829b) | method | Returns the transform composed through the direct canvas-parent chain. |
 | [`public Electron2D.Transform GetGlobalTransformWithCanvas()`](#member-404ce9942918) | method | Returns this item's local-to-viewport transform, including its canvas. |
+| [`public Nullable<T> GetInstanceShaderParameter<T>(System.String name)`](#member-fe0605624cc2) | method | Reads this item's override or the current shader's default value. |
 | [`public Electron2D.Vector2 GetLocalMousePosition()`](#member-381b07864387) | method | Returns the current pointer in this item's local coordinates. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-685aa53d3996) | method |  |
-| [`public Electron2D.Transform GetScreenTransform()`](#member-d1e03628f459) | method | Returns this item's local-to-screen transform, including native window placement. |
+| [`public Electron2D.Transform GetScreenTransform()`](#member-d1e03628f459) | method | Returns this item's local-to-screen transform in its popup host's coordinate space. |
 | [`public abstract Electron2D.Transform GetTransform()`](#member-0ae9cf68a898) | method | Returns the local transform supplied by this item's placement model. |
 | [`public Electron2D.Rect2 GetViewportRect()`](#member-aa0e0fbe0690) | method | Returns the containing viewport's visible rectangle. |
-| [`public Electron2D.Transform GetViewportTransform()`](#member-b39ede279397) | method | Returns the transform from this item's canvas to the containing window's client coordinates. |
+| [`public Electron2D.Transform GetViewportTransform()`](#member-b39ede279397) | method | Returns the transform from this item's canvas to its owning viewport's output coordinates. |
 | [`public System.Boolean GetVisibilityLayerBit(System.Int32 layer)`](#member-71b8f88272e4) | method | Returns whether a zero-based rendering visibility bit is enabled. |
-| [`public Electron2D.World2D GetWorld2D()`](#member-a03ca745e6e2) | method | Gets the two-dimensional physics world of this item's scene tree. |
+| [`public Electron2D.World GetWorld()`](#member-f934b2759566) | method | Gets the canvas and physics world selected by this item's viewport. |
 | [`public System.Void Hide()`](#member-9ee6628fed19) | method | Sets Electron2D.CanvasItem.Visible to false. |
 | [`public Electron2D.Vector2 MakeCanvasPositionLocal(Electron2D.Vector2 viewportPoint)`](#member-7b633454efb1) | method | Converts a point in viewport coordinates to this item's local coordinates. |
 | [`public Electron2D.InputEvent MakeInputLocal(Electron2D.InputEvent inputEvent)`](#member-e92df6209c85) | method | Converts a viewport input event to this item's local coordinates. |
@@ -108,14 +114,17 @@ Only direct canvas children inherit canvas state. Derived types define their own
 | [`protected virtual System.Void OnDraw()`](#member-b17a3eae0e05) | method | Records this node's retained canvas commands before its first visible frame and after QueueRedraw. |
 | [`protected override System.Void OnNotification(System.Int32 what)`](#member-f4ea5058b3cc) | method |  |
 | [`public System.Void QueueRedraw()`](#member-6b6972154d29) | method | Requests regeneration of this node's retained drawing commands before a later visible frame. |
+| [`public System.Void SetInstanceShaderParameter<T>(System.String name, Nullable<T> value)`](#member-17a892413151) | method | Assigns one scalar or vector shader value to this canvas item. |
 | [`public System.Void SetVisibilityLayerBit(System.Int32 layer, System.Boolean enabled)`](#member-711ecc1cdb44) | method | Changes one rendering visibility bit without changing the other bits. |
 | [`public System.Void Show()`](#member-6c77724c278d) | method | Sets Electron2D.CanvasItem.Visible to true. |
 | [`public Electron2D.ClipChildrenMode ClipChildren { get; set; }`](#member-476e9b667db3) | property | Gets or sets how drawn alpha masks same-Z canvas descendants. |
 | [`public System.Boolean IsVisibleInTree { get;  }`](#member-88dd8bb519c0) | property | Gets whether this node is active and locally visible through its direct canvas ancestor chain. |
+| [`public System.UInt32 LightMask { get; set; }`](#member-94b42392c6c0) | property | Gets or sets point-light receiving membership independently of visibility. |
 | [`public Electron2D.Material Material { get; set; }`](#member-6511a0ef52f1) | property | Gets or sets the borrowed material for this node's canvas commands. |
 | [`public Electron2D.Color Modulate { get; set; }`](#member-2000b7ad83fa) | property | Gets or sets the color multiplier inherited by this node's descendants. |
 | [`public System.Boolean NotifyLocalTransformChanges { get; set; }`](#member-440b43021dfb) | property | Gets or sets whether local transform changes dispatch Electron2D.CanvasItem.NotificationLocalTransformChanged. |
 | [`public System.Boolean NotifyTransformChanges { get; set; }`](#member-1ab500f83f01) | property | Gets or sets whether global transform changes dispatch Electron2D.CanvasItem.NotificationTransformChanged. |
+| [`public Electron2D.OversamplingWithScale OversamplingWithScale { get; set; }`](#member-b1f5d18feaf4) | property | Gets or sets whether scalable fonts and SVG textures follow the item's scale. |
 | [`public Electron2D.Color SelfModulate { get; set; }`](#member-3b348fa93a40) | property | Gets or sets the color multiplier applied only to this node's drawing. |
 | [`public System.Boolean ShowBehindParent { get; set; }`](#member-5c12dc4cf990) | property | Gets or sets whether this canvas subtree draws before its canvas parent. |
 | [`public Electron2D.TextureFilter TextureFilter { get; set; }`](#member-0b278e903a0f) | property | Gets or sets filtering for this item's built-in texture sampler. |
@@ -237,6 +246,23 @@ public const System.Int32 NotificationVisibilityChanged = 31
 #### Summary
 
 Identifies the notification propagated after local or inherited visibility changes.
+
+<a id="member-325e1e1743bd"></a>
+### `NotificationWorldChanged`
+
+Kind: `constant`
+
+```csharp
+public const System.Int32 NotificationWorldChanged = 36
+```
+
+#### Summary
+
+Notifies an attached canvas item after its viewport selects a different world.
+
+#### Remarks
+
+Value 36. Delivery follows committed canvas/physics association, in parent-first order; observer failures do not prevent later deliveries.
 
 <a id="member-a23389c8fe68"></a>
 ### `CanvasItem()`
@@ -447,7 +473,7 @@ Draws one unshaped Unicode character during this item's recording.
 - `character`: Exactly one Unicode scalar, encoded as one or two UTF-16 code units.
 - `fontSize`: Positive logical font size.
 - `modulate`: Finite color multiplier, or null for white.
-- `oversampling`: Positive raster scale, or a nonpositive value for automatic scale.
+- `oversampling`: Positive raster scale, or a nonpositive value for source/viewport automatic scale.
 
 #### Exceptions
 
@@ -477,7 +503,7 @@ Draws the outline of one unshaped Unicode character during this item's recording
 - `fontSize`: Positive logical font size.
 - `size`: Outline radius; nonpositive values draw an unexpanded glyph.
 - `modulate`: Finite color multiplier, or null for white.
-- `oversampling`: Positive raster scale, or a nonpositive value for automatic scale.
+- `oversampling`: Positive raster scale, or a nonpositive value for source/viewport automatic scale.
 
 #### Exceptions
 
@@ -673,6 +699,37 @@ Does not reset the last executed drawing transform. Interval state resets before
 - `T:System.InvalidOperationException`: Called outside this item's recording scope or off its owner thread.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
+<a id="member-84504df55f85"></a>
+### `DrawLCDTextureRectRegion(Electron2D.Texture, Electron2D.Rect2, Electron2D.Rect2, System.Nullable<Electron2D.Color>)`
+
+Kind: `method`
+
+```csharp
+public System.Void DrawLCDTextureRectRegion(Electron2D.Texture texture, Electron2D.Rect2 rect, Electron2D.Rect2 sourceRect, System.Nullable<Electron2D.Color> modulate = null)
+```
+
+#### Summary
+
+Records a texture region whose RGB channels encode independent subpixel coverage.
+
+#### Remarks
+
+Uses the texture identity and explicit source bounds. LCD sampling requires a supported native component-blend backend.
+
+#### Parameters
+
+- `texture`: The borrowed coverage texture.
+- `rect`: Finite destination bounds; signed dimensions flip around the origin.
+- `sourceRect`: Finite logical texture-pixel region; signed dimensions toggle flipping.
+- `modulate`: Finite command tint, or null for white.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: Geometry or modulation is nonfinite.
+- `T:System.InvalidOperationException`: Recording or owner rules reject the call.
+- `T:System.ObjectDisposedException`: The node or borrowed texture is disposed.
+- `T:System.ArgumentNullException`: The texture is null.
+
 <a id="member-07a7c5fdbd91"></a>
 ### `DrawLine(Electron2D.Vector2, Electron2D.Vector2, Electron2D.Color, System.Single, System.Boolean)`
 
@@ -704,6 +761,41 @@ Lines use flat caps. Coincident endpoints or zero width draw nothing. Feather wi
 - `T:System.InvalidOperationException`: Called outside this item's recording scope or off its owner thread.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
+<a id="member-279bfbf03f9b"></a>
+### `DrawMSDFTextureRectRegion(Electron2D.Texture, Electron2D.Rect2, Electron2D.Rect2, System.Nullable<Electron2D.Color>, System.Single, System.Single, System.Single)`
+
+Kind: `method`
+
+```csharp
+public System.Void DrawMSDFTextureRectRegion(Electron2D.Texture texture, Electron2D.Rect2 rect, Electron2D.Rect2 sourceRect, System.Nullable<Electron2D.Color> modulate = null, System.Single outline = 0f, System.Single pixelRange = 4f, System.Single scale = 1f)
+```
+
+#### Summary
+
+Records an RGB signed-distance texture region with derivative-scaled coverage and an optional outline.
+
+#### Remarks
+
+Consumes encoded RGB distances and optional alpha distance data; it does not generate glyph images. Outline is truncated to an integer before scale conversion. Uses the backing texture RID and explicit source bounds without a virtual texture drawing hook.
+
+#### Parameters
+
+- `texture`: The borrowed encoded distance texture.
+- `rect`: Finite destination bounds.
+- `sourceRect`: Finite logical texture-pixel region.
+- `modulate`: Finite tint, or null for white.
+- `outline`: Finite source outline size; nonpositive values select ordinary coverage.
+- `pixelRange`: Positive finite encoded distance range.
+- `scale`: Positive finite source scale.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: Geometry, tint or resulting parameters are nonfinite.
+- `T:System.ArgumentOutOfRangeException`: Range or scale is not positive and finite.
+- `T:System.InvalidOperationException`: Recording or owner rules reject the call.
+- `T:System.ObjectDisposedException`: The node or texture is disposed.
+- `T:System.ArgumentNullException`: The texture is null.
+
 <a id="member-d44bff25971b"></a>
 ### `DrawMesh(Electron2D.Mesh, Electron2D.Texture, System.Nullable<Electron2D.Transform>, System.Nullable<Electron2D.Color>)`
 
@@ -719,7 +811,7 @@ Records a borrowed mesh with live surface geometry during canvas recording.
 
 #### Remarks
 
-Retained draws observe surface edits without rerecording. Per-surface materials override this item's material; transforms, clip, order, sampling and modulation remain inherited canvas policies.
+Retained draws observe surface edits without rerecording. Geometry lifetime is rechecked after virtual atlas identity resolution. Per-surface materials override this item's material; transforms, clip, order, sampling and modulation remain inherited canvas policies.
 
 #### Parameters
 
@@ -774,7 +866,7 @@ Records a borrowed instance resource with live packed data and mesh surfaces.
 
 #### Remarks
 
-Replays the visible prefix in surface/instance order; transforms, instance colors, shader data and eligible physics interpolation are read during replay rather than copied into drawing commands.
+Replays the visible prefix in surface/instance order; transforms, instance colors, shader data and eligible physics interpolation are read during replay rather than copied into drawing commands. Eligible GPU triangle surfaces use hardware instances; other canvas policies retain expanded geometry. Instance storage lifetime is rechecked after virtual atlas identity resolution.
 
 #### Parameters
 
@@ -895,7 +987,7 @@ Draws a shaped Unicode paragraph during this item's recording.
 - `justificationFlags`: Fill-spacing rules.
 - `direction`: Paragraph direction.
 - `orientation`: The glyph advance axis.
-- `oversampling`: Positive raster scale, or a nonpositive value for automatic scale.
+- `oversampling`: Positive raster scale, or a nonpositive value for source/viewport automatic scale.
 
 #### Exceptions
 
@@ -932,7 +1024,7 @@ Draws the outline of a shaped Unicode paragraph during this item's recording.
 - `justificationFlags`: Fill-spacing rules.
 - `direction`: Paragraph direction.
 - `orientation`: The glyph advance axis.
-- `oversampling`: Positive raster scale, or a nonpositive value for automatic scale.
+- `oversampling`: Positive raster scale, or a nonpositive value for source/viewport automatic scale.
 
 #### Exceptions
 
@@ -1046,7 +1138,7 @@ Records a point, one-pixel line, triangle or quad from one through four vertices
 
 #### Remarks
 
-Copies supplied data. Points and lines remain one framebuffer pixel wide under scaling and have no antialias fringe. A coincident two-point line draws nothing. Primitive UVs do not remap atlas regions.
+Copies supplied data. Points and lines remain one framebuffer pixel wide under scaling and have no antialias fringe. GPU rendering retains native point/line topology. Compatibility rendering uses native untextured points and uniform-color lines; textured or interpolated-color primitives retain triangle footprints with backend-specific subpixel coverage. A coincident two-point line draws nothing. Primitive UVs do not remap atlas regions.
 
 #### Parameters
 
@@ -1169,7 +1261,7 @@ Draws one shaped line during this item's recording.
 - `justificationFlags`: Fill-spacing rules.
 - `direction`: Paragraph direction.
 - `orientation`: The glyph advance axis.
-- `oversampling`: Positive raster scale, or a nonpositive value for automatic scale.
+- `oversampling`: Positive raster scale, or a nonpositive value for source/viewport automatic scale.
 
 #### Exceptions
 
@@ -1204,7 +1296,7 @@ Draws the outline of one shaped line during this item's recording.
 - `justificationFlags`: Fill-spacing rules.
 - `direction`: Paragraph direction.
 - `orientation`: The glyph advance axis.
-- `oversampling`: Positive raster scale, or a nonpositive value for automatic scale.
+- `oversampling`: Positive raster scale, or a nonpositive value for source/viewport automatic scale.
 
 #### Exceptions
 
@@ -1420,13 +1512,52 @@ Immediately delivers this item's pending global-transform notification, if any.
 
 #### Remarks
 
-Requires active tree membership. Removes the pending entry before calling user code. Does not flush descendants, change the transform, clear its invalidation state or request redraw. A second call without a new pending entry does nothing. Callback failure leaves the consumed entry removed.
+Requires active tree membership. Removes the pending entry before calling user code. Does not flush descendants, change the transform, clear its invalidation state or request redraw. A second call without a new pending entry does nothing. Callback failure leaves the consumed entry removed. The scene owner or current processing group may force delivery; numeric and typed callbacks execute immediately on the caller outside the queue gate. Built-in camera and tile consumers publish viewport/backend changes after the group joins.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: The item is detached, accessed off-owner, or a scene capture is active.
+- `T:System.InvalidOperationException`: The item is detached, accessed outside the owner/current processing group, or a scene capture is active.
 - `T:System.ObjectDisposedException`: The item is disposed.
 - `T:System.Exception`: A transform notification callback throws.
+
+<a id="member-228161b18cfc"></a>
+### `GetCanvas()`
+
+Kind: `method`
+
+```csharp
+public Electron2D.RID GetCanvas()
+```
+
+#### Summary
+
+Returns the borrowed canvas identity selected by this item's scene membership.
+
+#### Returns
+
+The layer or viewport default canvas; an empty RID while detached.
+
+<a id="member-172817837a2b"></a>
+### `GetCanvasItem()`
+
+Kind: `method`
+
+```csharp
+public Electron2D.RID GetCanvasItem()
+```
+
+#### Summary
+
+Returns this scene-owned stable weak canvas identity, independent of native startup.
+
+#### Returns
+
+A borrowed RID valid until node disposal; renderer FreeRID cannot release scene ownership.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: An attached node is read off-owner.
+- `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-847c9fd77001"></a>
 ### `GetCanvasLayerNode()`
@@ -1443,7 +1574,7 @@ Returns the canvas layer associated with this item's actual canvas membership.
 
 #### Remarks
 
-Search stops at the containing viewport. Neutral parents and TopLevel do not remove layer membership.
+Search stops at the containing viewport. Neutral parents and TopLevel do not remove layer membership. Logical membership may be read by the scene owner or an active processing group with caller coordination.
 
 #### Returns
 
@@ -1451,7 +1582,7 @@ A borrowed CanvasLayer, or null for the default canvas and detached items.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: The attached item is queried off-owner.
+- `T:System.InvalidOperationException`: The attached item is queried outside the owner or active processing groups.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-b75adc7955df"></a>
@@ -1506,13 +1637,17 @@ public Electron2D.Vector2 GetGlobalMousePosition()
 
 Returns the current pointer in this item's canvas coordinates.
 
+#### Remarks
+
+Uses the owning viewport's native, emulated or isolated-section pointer policy.
+
 #### Returns
 
 The viewport pointer transformed by the inverse canvas transform.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: There is no active native viewport, the caller is off-owner or the canvas transform is singular.
+- `T:System.InvalidOperationException`: There is no active viewport, the caller is off-owner or the canvas transform is singular.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-3797e254829b"></a>
@@ -1530,7 +1665,7 @@ Returns the transform composed through the direct canvas-parent chain.
 
 #### Remarks
 
-Resolves global invalidation without consuming an already queued notification. Global values are current immediately; ForceUpdateTransform controls notification delivery, not mathematical composition.
+Resolves global invalidation without consuming an already queued notification. Global values are current immediately; ForceUpdateTransform controls notification delivery, not mathematical composition. The scene owner or any active processing group may read logical transforms. Coordinate concurrent writes; these reads are not an atomic hierarchy snapshot. Virtual getters execute before shared cache publication.
 
 #### Returns
 
@@ -1538,7 +1673,7 @@ The local transform when the parent is non-canvas or TopLevel is enabled.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: An attached item is queried off-owner.
+- `T:System.InvalidOperationException`: An attached query is outside the owner/processing groups.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-404ce9942918"></a>
@@ -1567,6 +1702,33 @@ CanvasTransform times GetGlobalTransform while attached; otherwise the logical g
 - `T:System.InvalidOperationException`: An attached item is queried off-owner or has no viewport.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
+<a id="member-fe0605624cc2"></a>
+### `GetInstanceShaderParameter(System.String)`
+
+Kind: `method`
+
+```csharp
+public Nullable<T> GetInstanceShaderParameter<T>(System.String name)
+```
+
+#### Summary
+
+Reads this item's override or the current shader's default value.
+
+#### Returns
+
+The effective value, or null when neither an override nor a declaration exists.
+
+#### Parameters
+
+- `name`: Case-sensitive parameter name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The name or requested type is invalid.
+- `T:System.InvalidOperationException`: The caller is not the scene owner.
+- `T:System.ObjectDisposedException`: The item is disposed.
+
 <a id="member-381b07864387"></a>
 ### `GetLocalMousePosition()`
 
@@ -1580,13 +1742,17 @@ public Electron2D.Vector2 GetLocalMousePosition()
 
 Returns the current pointer in this item's local coordinates.
 
+#### Remarks
+
+Uses the owning viewport's native, emulated or isolated-section pointer policy.
+
 #### Returns
 
 The inverse logical global transform applied to GetGlobalMousePosition.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: There is no active native viewport, the caller is off-owner or an inverse transform is singular.
+- `T:System.InvalidOperationException`: There is no active viewport, the caller is off-owner or an inverse transform is singular.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-685aa53d3996"></a>
@@ -1609,19 +1775,19 @@ public Electron2D.Transform GetScreenTransform()
 
 #### Summary
 
-Returns this item's local-to-screen transform, including native window placement.
+Returns this item's local-to-screen transform in its popup host's coordinate space.
 
 #### Remarks
 
-Native desktop placement is unavailable on Wayland and fails explicitly. No fabricated screen origin is returned.
+A viewport that embeds windows stops the popup-base chain before its own final transform. Other windows include their position and final transform through the embedder; offscreen containers include their item, shrink and child final transforms. Native desktop placement is included only when the chain reaches a native window without an embedding boundary. Wayland rejects that desktop lookup explicitly. Viewport.GetScreenTransform instead projects through the complete containing-client chain.
 
 #### Returns
 
-The native client origin, viewport final transform and local-to-canvas transform composed in order.
+The viewport popup-base transform followed by this item's canvas and logical global transforms.
 
 #### Exceptions
 
-- `T:System.NotSupportedException`: The native backend cannot report the window's desktop position.
+- `T:System.NotSupportedException`: Required native desktop placement is unavailable.
 - `T:System.InvalidOperationException`: The item has no active viewport or is queried off-owner.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
@@ -1644,7 +1810,7 @@ The transform relative to the direct canvas parent.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: An attached item is queried off its scene owner thread; concrete overrides enforce this guard.
+- `T:System.InvalidOperationException`: An attached item is queried outside the scene owner or active processing groups; concrete overrides enforce this guard.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-aa0e0fbe0690"></a>
@@ -1680,11 +1846,11 @@ public Electron2D.Transform GetViewportTransform()
 
 #### Summary
 
-Returns the transform from this item's canvas to the containing window's client coordinates.
+Returns the transform from this item's canvas to its owning viewport's output coordinates.
 
 #### Remarks
 
-Does not include this item's own transform, native desktop placement or framebuffer pixel density.
+Does not include this item's own transform, ancestor viewport/container placement, native desktop placement or framebuffer pixel density.
 
 #### Returns
 
@@ -1722,22 +1888,22 @@ True when the selected bit in VisibilityLayer is set.
 - `T:System.InvalidOperationException`: An attached item is queried off-owner.
 - `T:System.ObjectDisposedException`: The item is disposed.
 
-<a id="member-a03ca745e6e2"></a>
-### `GetWorld2D()`
+<a id="member-f934b2759566"></a>
+### `GetWorld()`
 
 Kind: `method`
 
 ```csharp
-public Electron2D.World2D GetWorld2D()
+public Electron2D.World GetWorld()
 ```
 
 #### Summary
 
-Gets the two-dimensional physics world of this item's scene tree.
+Gets the canvas and physics world selected by this item's viewport.
 
 #### Returns
 
-The tree's shared world, or null while this item is detached.
+The selected Electron2D.World, or null while this item is detached.
 
 #### Exceptions
 
@@ -1872,7 +2038,7 @@ Commit the geometry first. Delivery is synchronous, including while hidden or de
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: The caller is not the scene owner or a capture is active.
+- `T:System.InvalidOperationException`: The caller is outside the owner/current processing group, a capture is active, or physical state is borrowed.
 - `T:System.ObjectDisposedException`: The item is disposed.
 - `T:System.Exception`: An ItemRectChanged subscriber throws.
 
@@ -1891,11 +2057,11 @@ Invalidates global transforms and delivers an enabled local-transform notificati
 
 #### Remarks
 
-Commit the local transform first. Global invalidation stops at neutral and TopLevel descendants. Global notifications coalesce in the scene queue; local notification and its typed event are synchronous, only while attached and NotifyLocalTransformChanges is enabled. Even equal assignments notify.
+Commit the local transform first. Global invalidation stops at neutral and TopLevel descendants. Global notifications coalesce in the scene queue; local notification and its typed event are synchronous, only while attached and NotifyLocalTransformChanges is enabled. Even equal assignments notify. The owner or current processing group may commit placement; callbacks run outside the cache/notification queue gates.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: The caller is not the scene owner or a capture is active.
+- `T:System.InvalidOperationException`: The caller is outside the owner/current processing group, a capture is active, or physical state is borrowed.
 - `T:System.ObjectDisposedException`: The item is disposed.
 - `T:System.Exception`: A local notification callback throws after global invalidation.
 
@@ -1914,7 +2080,7 @@ Records this node's retained canvas commands before its first visible frame and 
 
 #### Remarks
 
-Runs on the scene owner thread during rendering. Geometry, texture and drawing-transform calls are valid during NotificationDraw, synchronous Draw handlers and this callback. The command list is cleared before entry. Transform and interval state start fresh on each replay.
+Runs on the scene owner thread during rendering. Geometry, texture and drawing-transform calls are valid during NotificationDraw, synchronous Draw handlers and this callback, in that order. Recording starts with an empty command list shared by all three stages. Repeated redraw requests coalesce; an in-scope request belongs to the current recording. A failed stage discards partial commands and retains a pending retry. Hidden items do not record; showing or reattaching requests a fresh recording. Transform and interval state start fresh on each replay.
 
 <a id="member-f4ea5058b3cc"></a>
 ### `OnNotification(System.Int32)`
@@ -1946,6 +2112,34 @@ Detached calls do nothing. Requests coalesce. Hidden nodes retain the request un
 
 - `T:System.InvalidOperationException`: An attached node is mutated off its owner thread or during scene capture.
 - `T:System.ObjectDisposedException`: The node is disposed.
+
+<a id="member-17a892413151"></a>
+### `SetInstanceShaderParameter(System.String, Nullable<T>)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetInstanceShaderParameter<T>(System.String name, Nullable<T> value)
+```
+
+#### Summary
+
+Assigns one scalar or vector shader value to this canvas item.
+
+#### Remarks
+
+Values may be authored before a material is assigned. Live matching Instance members use the override independently of shared materials, without rerecording geometry. Floating values must be finite. Textures, arrays and matrices are not per-item parameters. Unset parameters follow the compiled shader default, with implicit zero when absent; explicit values survive compatible reloads. Prepared names retain their typed storage and descriptor so repeated set/clear cycles allocate no managed memory. Each MultiMesh node owns one parameter set shared by its hardware instances. Compatible surface materials also consume it.
+
+#### Parameters
+
+- `name`: Case-sensitive member name.
+- `value`: Copied value, or null to reset to the shader default.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The name/type is invalid or the value is nonfinite.
+- `T:System.InvalidOperationException`: The caller is not the scene owner or a capture is active.
+- `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-711ecc1cdb44"></a>
 ### `SetVisibilityLayerBit(System.Int32, System.Boolean)`
@@ -2009,7 +2203,7 @@ Gets or sets how drawn alpha masks same-Z canvas descendants.
 
 #### Remarks
 
-Only takes color from the children and alpha from this item's geometry, texture and tint. AndDraw additionally draws this item before children. Without recorded commands, children draw normally; without a captured same-Z child range, this item draws normally. CanvasGroup stores the policy but keeps its group compositor. Equal assignments are silent; changed assignments commit before warning refresh. Nested masks and groups share storage and cannot render together.
+Only takes color from the children and alpha from this item's geometry, texture and tint. AndDraw additionally draws this item before children. Without recorded commands, children draw normally; without a captured same-Z child range, this item draws normally. CanvasGroup stores the policy but keeps its group compositor. Equal assignments are silent; changed assignments republish authored policy and commit before warning refresh. Nested masks and groups share storage and cannot render together.
 
 #### Value
 
@@ -2046,6 +2240,23 @@ true only inside a tree when this node and its direct canvas visibility chain ar
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: This node or a queried ancestor is disposing on another thread, or has finished disposing.
+
+<a id="member-94b42392c6c0"></a>
+### `LightMask`
+
+Kind: `property`
+
+```csharp
+public System.UInt32 LightMask { get; set; }
+```
+
+#### Summary
+
+Gets or sets point-light receiving membership independently of visibility.
+
+#### Value
+
+One initially; zero rejects point lights. Directional lights ignore this mask.
 
 <a id="member-6511a0ef52f1"></a>
 ### `Material`
@@ -2110,13 +2321,17 @@ public System.Boolean NotifyLocalTransformChanges { get; set; }
 
 Gets or sets whether local transform changes dispatch Electron2D.CanvasItem.NotificationLocalTransformChanged.
 
+#### Remarks
+
+Policy reads permit any active processing group; writes permit the owner/current group, including physical nodes. These transient flags do not alter stored scene state or native numerical state.
+
 #### Value
 
 False by default. Enables both the numeric local notification and its typed event while attached.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: Attached access is off-owner, or mutation occurs during scene capture.
+- `T:System.InvalidOperationException`: A read is outside the owner/active processing groups, or a write is outside the owner/current group or occurs during capture.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 
 <a id="member-1ab500f83f01"></a>
@@ -2134,7 +2349,7 @@ Gets or sets whether global transform changes dispatch Electron2D.CanvasItem.Not
 
 #### Remarks
 
-Enabling while attached resolves the current global transform without queuing. Disabling does not cancel an already queued notification. Delivery includes the typed TransformChanged event.
+Enabling while attached resolves the current global transform without queuing. Disabling does not cancel an already queued notification. Delivery includes the typed TransformChanged event. Policy reads permit any active processing group; writes permit the owner/current group. The policy is transient scene metadata.
 
 #### Value
 
@@ -2142,8 +2357,35 @@ False by default. Enables queuing on global invalidation; initial tree entry alw
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: Attached access is off-owner, or mutation occurs during scene capture.
+- `T:System.InvalidOperationException`: A read is outside the owner/active processing groups, or a write is outside the owner/current group or occurs during capture.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
+
+<a id="member-b1f5d18feaf4"></a>
+### `OversamplingWithScale`
+
+Kind: `property`
+
+```csharp
+public Electron2D.OversamplingWithScale OversamplingWithScale { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether scalable fonts and SVG textures follow the item's scale.
+
+#### Remarks
+
+Uses the current logical global transform, excluding camera, canvas-layer and drawing transforms. Explicit font raster factors and MSDF fonts retain their own policies. Scale variants preserve logical sizes; changing scale can allocate raster storage. Stable retained replay reuses that storage.
+
+#### Value
+
+ParentNode initially. TopLevel and non-canvas parents end inheritance.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The value is invalid or Max.
+- `T:System.InvalidOperationException`: Mutation occurs off-owner or during scene capture.
+- `T:System.ObjectDisposedException`: The item is disposed.
 
 <a id="member-3b348fa93a40"></a>
 ### `SelfModulate`
@@ -2209,7 +2451,7 @@ Gets or sets filtering for this item's built-in texture sampler.
 
 #### Remarks
 
-An actual change requests redraw for attached inheriting canvas descendants, then raises PropertyListChanged on this item. Detached changes take effect on tree entry. Mipmaps and anisotropy require GPU rendering; the software compatibility driver also rejects linear filtering. Images without mipmaps use their sole level. Arbitrary material texture parameters retain their own sampler contract.
+An actual change requests redraw for attached inheriting canvas descendants, then raises PropertyListChanged on this item. Detached changes take effect on tree entry. MIPMaps and anisotropy require GPU rendering; the software compatibility driver also rejects linear filtering. Images without mipmaps use their sole level. Arbitrary material texture parameters retain their own sampler contract.
 
 #### Value
 
@@ -2265,7 +2507,7 @@ Gets or sets whether this node ignores its parent's transform.
 
 #### Remarks
 
-The local transform stays unchanged; global coordinates are recomputed against the new canvas boundary. This item becomes a separate canvas root, drawn after the preceding root's entire canvas subtree at the same Z. Canvas roots retain scene order; Z still takes precedence. Logical visibility continues to follow direct canvas ancestors. Attached changes deliver NotificationExitCanvas before committing the mode and NotificationEnterCanvas afterward, scheduling redraw. Callback failures are aggregated after the transition; recursive rebinding is rejected.
+The local transform stays unchanged; global coordinates are recomputed against the new canvas boundary. This item becomes a separate canvas root, drawn after the preceding root's entire canvas subtree at the same Z. Canvas roots retain scene order; Z still takes precedence. Logical visibility continues to follow direct canvas ancestors. Attached changes deliver NotificationExitCanvas before committing the mode and NotificationEnterCanvas afterward, scheduling redraw. With scene interpolation enabled, the completed transition resets this node's and all descendants' presentation history. Callback failures are aggregated after the transition; recursive rebinding is rejected.
 
 #### Value
 

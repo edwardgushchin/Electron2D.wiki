@@ -6,6 +6,7 @@
 
 # Audio
 
+- [AudioBusLayout](AudioBusLayout)
 - [AudioDefaultPlaybackType](AudioDefaultPlaybackType)
 - [AudioEffect](AudioEffect)
 - [AudioEffectAmplify](AudioEffectAmplify)

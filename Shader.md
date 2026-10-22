@@ -13,17 +13,17 @@
 
 ## Overview
 
-A canvas fragment program loaded from compiled SPIR-V bytecode.
+A compiled canvas, writable-texture fragment or particle compute program.
 
 ## Syntax
 
 ```csharp
-public sealed class Electron2D.Shader
+public class Electron2D.Shader
 ```
 
 ### Remarks
 
-HLSL and GLSL source is compiled during import or build. Runtime loading checks module structure and reflected interfaces without compiling source; it does not perform full instruction-level semantic validation. This interface accepts optional float4 color at location zero, float2 UV at location one, raw float4 instance data at location two, framebuffer position, and one float4 color output. TEXTURE at set two, binding zero samples the current canvas command, or opaque white for untextured geometry; it is not a material parameter. SCREEN_TEXTURE at any contiguous sampled binding consumes the current viewport screen snapshot; an optional float2 SCREEN_PIXEL_SIZE uniform supplies inverse native target dimensions. Both are renderer-owned and excluded from material/default parameter access. The first ordinary screen-reading draw snapshots the canvas unless BackBufferCopy already supplied a region; a group material reads its completed transparent group image. An optional non-array float32 uniform named TIME receives render seconds, scaled by Engine.TimeScale and wrapped by ProjectSettings.RenderingTimeRolloverSeconds. It continues during scene pause and is not a material parameter. Logical boolean types are retained by validated metadata in the imported SPIR-V payload. External modules may supply the same metadata; unannotated unsigned storage retains its numeric type. Material uniforms use validated std140 buffers at descriptor set three and sampled 2D textures at set two. Named textures use linear/base-level/clamp sampling, independently of canvas properties. Sampler configuration, matrices other than float2x2, nested uniform structs and user vertex programs remain pending.
+HLSL and GLSL source is compiled during import or build. Runtime loading checks module structure and reflected interfaces without compiling source; it does not perform full instruction-level semantic validation. Paired vertex programs preserve original mesh surface indices through gl_VertexIndex or SV_VertexID, including expanded primitives, LODs and instances. Other canvas geometry retains native stream indices. This interface accepts optional float4 color at location zero, float2 UV at location one, raw float4 instance data at location two, float2 secondary UV at location four, mesh-local float3 normal at five and float4 tangent at six, framebuffer position, and one float4 color output. TEXTURE at set two, binding zero samples the current canvas command, or opaque white for untextured geometry; it is not a material parameter. SCREEN_TEXTURE at any contiguous sampled binding consumes the current viewport screen snapshot; an optional float2 SCREEN_PIXEL_SIZE uniform supplies inverse native target dimensions. Both are renderer-owned and excluded from material/default parameter access. The first ordinary screen-reading draw snapshots the canvas unless BackBufferCopy already supplied a region; a group material reads its completed transparent group image. An optional non-array float32 uniform named TIME receives render seconds, scaled by Engine.TimeScale and wrapped by ProjectSettings.RenderingTimeRolloverSeconds. It continues during scene pause and is not a material parameter. Logical boolean types are retained by validated metadata in the imported SPIR-V payload. External modules may supply the same metadata; unannotated unsigned storage retains its numeric type. A stage uniform block named Instance (type.Instance in imported HLSL) owns at most sixteen scalar/vector per-item fields. CanvasItem and RenderingServer instance access is independent of shared material values. Instance arrays, matrices and renderer-owned fields are rejected. Validated compiled metadata retains authored numeric defaults for material and instance fields; absent values use numeric zero or matrix identity. Material uniforms use validated std140 buffers at descriptor set three and sampled 2D or image-array textures at set two. Named textures default to linear/base-level/clamp sampling, independently of canvas properties; SetTextureSamplerState supplies copied explicit sampling for any reflected image. The paired-stage API adds vertex Frame at set one/binding zero, material blocks at set one/bindings one through three and sampled textures at set zero. Shared names use one typed parameter namespace across stages. Nested uniform structs remain pending. Blit fragments use the explicit TextureBlit domain and have their own source/output interface. Particles selects a 64-thread compute stage with fixed particle storage at set one, ParticleFrame at set two/binding zero, three further typed uniform blocks and up to sixteen sampled bindings at set zero. The portable particle includes define its state and optional bounded subemission ABI. Export its Compute stage to RenderingDevice for explicit execution; this resource does not schedule emission or draw particles. It cannot be used for canvas or writable-texture drawing.
 
 **Inherits:** [Resource](Resource)
 
@@ -37,13 +37,25 @@ HLSL and GLSL source is compiled during import or build. Runtime loading checks 
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-1a7cdd18ac09) | method |  |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-85665974e904) | method |  |
 | [`public static Electron2D.Shader CreateFromSPIRV(System.ReadOnlySpan<System.Byte> bytecode)`](#member-175577c9e833) | method | Creates a canvas fragment shader from a copied SPIR-V module. |
+| [`public static Electron2D.Shader CreateFromSPIRV(System.ReadOnlySpan<System.Byte> bytecode, Electron2D.Shader.Mode mode)`](#member-7fadc9326469) | method | Creates a compiled fragment or particle compute program for a selected executing shader domain. |
+| [`public static Electron2D.Shader CreateFromSPIRV(System.ReadOnlySpan<System.Byte> vertexBytecode, System.ReadOnlySpan<System.Byte> fragmentBytecode)`](#member-762d5047160d) | method | Creates a canvas program from copied vertex and fragment SPIR-V modules. |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-751cba850bab) | method |  |
-| [`public Electron2D.Texture GetDefaultTextureParameter(System.String name, System.Int32 index = 0)`](#member-a1c79c739d7b) | method | Gets the borrowed default texture for a reflected sampled 2D parameter. |
-| [`public Electron2D.Shader.Mode GetMode()`](#member-2ca6af636bee) | method | Gets this shader's canvas domain. |
+| [`public Electron2D.TextureLayered GetDefaultLayeredTextureParameter(System.String name, System.Int32 index = 0)`](#member-5c554c6e1090) | method | Gets the borrowed default layered image for one reflected sampled parameter element. |
+| [`public Electron2D.Texture GetDefaultTextureParameter(System.String name, System.Int32 index = 0)`](#member-a1c79c739d7b) | method | Gets the borrowed default texture for one reflected sampled 2D parameter element. |
+| [`public virtual Electron2D.Shader.Mode GetMode()`](#member-2ca6af636bee) | method | Gets this shader's executing domain. |
+| [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-6791b3c6b571) | method |  |
+| [`public override Electron2D.RID GetRID()`](#member-7a4d4cfe68c0) | method | Returns the stable borrowed logical program identity, independent of native startup. |
 | [`public System.Byte[] GetSPIRV()`](#member-30f955e407e9) | method | Returns an independent copy of this program's compiled SPIR-V bytecode. |
+| [`public System.Byte[] GetSPIRV(Electron2D.RenderingDevice.ShaderStage stage)`](#member-942d33db249d) | method | Returns an independent copy of a selected authored shader stage. |
 | [`public System.Collections.Generic.IReadOnlyList<Electron2D.PropertyDescriptor> GetShaderUniformList()`](#member-f4649769371c) | method | Returns typed material property descriptors for this program's reflected uniforms. |
-| [`public System.Void SetDefaultTextureParameter(System.String name, Electron2D.Texture texture, System.Int32 index = 0)`](#member-432f0e4c9bf0) | method | Sets the borrowed default texture for a reflected sampled 2D parameter. |
+| [`public Electron2D.RDSamplerState GetTextureSamplerState(System.String name, System.Int32 index = 0)`](#member-ca0ffa32dfef) | method | Returns an independent copy of this binding's explicit sampler state. |
+| [`protected override System.Void RemapResourceReferences(System.Func<Electron2D.Resource, Electron2D.Resource> remap)`](#member-180435913ea2) | method |  |
+| [`public System.Void SetDefaultLayeredTextureParameter(System.String name, Electron2D.TextureLayered texture, System.Int32 index = 0)`](#member-f5d8c3215912) | method | Sets the borrowed default layered image for one reflected sampled parameter element. |
+| [`public System.Void SetDefaultTextureParameter(System.String name, Electron2D.Texture texture, System.Int32 index = 0)`](#member-432f0e4c9bf0) | method | Sets the borrowed default texture for one reflected sampled 2D parameter element. |
 | [`public System.Void SetSPIRV(System.ReadOnlySpan<System.Byte> bytecode)`](#member-5489e05fc413) | method | Replaces the program after copying the input and checking its structure and reflected interface. |
+| [`public System.Void SetSPIRV(System.ReadOnlySpan<System.Byte> bytecode, Electron2D.Shader.Mode mode)`](#member-f6e0527d0504) | method | Atomically replaces a compiled fragment or particle compute program and its shader domain. |
+| [`public System.Void SetSPIRV(System.ReadOnlySpan<System.Byte> vertexBytecode, System.ReadOnlySpan<System.Byte> fragmentBytecode)`](#member-cdf4882fdb82) | method | Atomically replaces both canvas stages after copying and validating their complete interface. |
+| [`public System.Void SetTextureSamplerState(System.String name, Electron2D.RDSamplerState state, System.Int32 index = 0)`](#member-966f85d647e7) | method | Copies explicit filtering, addressing and mip selection for a reflected sampled-image element. |
 
 ## Member Details
 
@@ -91,6 +103,10 @@ public static Electron2D.Shader CreateFromSPIRV(System.ReadOnlySpan<System.Byte>
 
 Creates a canvas fragment shader from a copied SPIR-V module.
 
+#### Remarks
+
+No active renderer is required. The selected platform package supplies native reflection and shader toolchain libraries.
+
 #### Returns
 
 A shader owning an immutable copy of the validated bytecode.
@@ -104,6 +120,69 @@ A shader owning an immutable copy of the validated bytecode.
 - `T:System.ArgumentException`: The bytecode is malformed or reflection fails.
 - `T:System.NotSupportedException`: The module uses unsupported stages, capabilities or interfaces.
 
+<a id="member-7fadc9326469"></a>
+### `CreateFromSPIRV(System.ReadOnlySpan<System.Byte>, Electron2D.Shader.Mode)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Shader CreateFromSPIRV(System.ReadOnlySpan<System.Byte> bytecode, Electron2D.Shader.Mode mode)
+```
+
+#### Summary
+
+Creates a compiled fragment or particle compute program for a selected executing shader domain.
+
+#### Remarks
+
+Blit fragments accept optional float4 MODULATE at location zero and float2 UV at one, with float4 outputs at zero through three. Reserved scalar float samplers SOURCE_TEXTURE0 through SOURCE_TEXTURE3 receive the call's sources. Other uniforms, sampled parameters and globals retain their typed material interfaces. There is no authored vertex, scene instance, screen or lighting input. Compile HLSL/GLSL with ShaderImport --texture-blit or --particles for the selected profile. Particle compute modules use the portable particle ABI and export through GetSPIRV(Compute) for explicit RenderingDevice execution. Their three user uniform slots follow ParticleFrame. Runtime loading never compiles source.
+
+#### Returns
+
+A resource owning the validated program.
+
+#### Parameters
+
+- `bytecode`: A copied SPIR-V module, at most sixteen MiB.
+- `mode`: CanvasItem, TextureBlit or Particles.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The module is malformed.
+- `T:System.ArgumentOutOfRangeException`: The mode is undefined.
+- `T:System.NotSupportedException`: The module's interface is unsupported by the selected domain.
+
+<a id="member-762d5047160d"></a>
+### `CreateFromSPIRV(System.ReadOnlySpan<System.Byte>, System.ReadOnlySpan<System.Byte>)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Shader CreateFromSPIRV(System.ReadOnlySpan<System.Byte> vertexBytecode, System.ReadOnlySpan<System.Byte> fragmentBytecode)
+```
+
+#### Summary
+
+Creates a canvas program from copied vertex and fragment SPIR-V modules.
+
+#### Remarks
+
+Each module is bounded to sixteen MiB. Shared parameter names require matching logical types. Hardware instance, lighting and glyph variants belong to the renderer. VertexIndex (GLSL gl_VertexIndex or HLSL SV_VertexID) identifies the original surface vertex for mesh and triangle-array drawing, including indices, LODs, expanded primitives and instances. Other canvas geometry retains native stream indices. Position-free mesh input is zero; authored local pixel positions use Frame size for clip conversion, then the renderer applies homogeneous canvas, command, instance and skin transforms and optional pixel snapping. Supplied-position geometry keeps framebuffer-pixel input. Vertex deformation does not update retained CPU bounds. No active renderer is required.
+
+#### Returns
+
+A shader owning both validated modules and one shared typed parameter namespace.
+
+#### Parameters
+
+- `vertexBytecode`: A vertex module using the canvas attribute and renderer-owned Frame interface.
+- `fragmentBytecode`: A fragment module consuming matching canvas varyings.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A module or cross-stage parameter/interface is invalid.
+- `T:System.NotSupportedException`: A module uses an unsupported canvas interface.
+
 <a id="member-751cba850bab"></a>
 ### `Dispose(System.Boolean)`
 
@@ -112,6 +191,34 @@ Kind: `method`
 ```csharp
 protected override System.Void Dispose(System.Boolean disposing)
 ```
+
+<a id="member-5c554c6e1090"></a>
+### `GetDefaultLayeredTextureParameter(System.String, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public Electron2D.TextureLayered GetDefaultLayeredTextureParameter(System.String name, System.Int32 index = 0)
+```
+
+#### Summary
+
+Gets the borrowed default layered image for one reflected sampled parameter element.
+
+#### Returns
+
+The assigned resource, or null.
+
+#### Parameters
+
+- `name`: The exact parameter name.
+- `index`: Zero for scalar bindings, otherwise the zero-based fixed descriptor array element.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The parameter is not a layered sampled image.
+- `T:System.ArgumentOutOfRangeException`: The index is outside the reflected element count.
+- `T:System.ObjectDisposedException`: The shader is disposed.
 
 <a id="member-a1c79c739d7b"></a>
 ### `GetDefaultTextureParameter(System.String, System.Int32)`
@@ -124,7 +231,7 @@ public Electron2D.Texture GetDefaultTextureParameter(System.String name, System.
 
 #### Summary
 
-Gets the borrowed default texture for a reflected sampled 2D parameter.
+Gets the borrowed default texture for one reflected sampled 2D parameter element.
 
 #### Returns
 
@@ -133,12 +240,12 @@ The assigned default, or null.
 #### Parameters
 
 - `name`: The exact texture parameter name.
-- `index`: Zero; arrays of texture bindings are not integrated.
+- `index`: Zero for scalar bindings, otherwise the zero-based fixed descriptor array element.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: The parameter is not a sampled texture.
-- `T:System.ArgumentOutOfRangeException`: The index is not zero.
+- `T:System.ArgumentException`: The parameter is not an ordinary sampled image.
+- `T:System.ArgumentOutOfRangeException`: The index is outside the reflected element count.
 - `T:System.ObjectDisposedException`: The shader is disposed.
 
 <a id="member-2ca6af636bee"></a>
@@ -147,16 +254,46 @@ The assigned default, or null.
 Kind: `method`
 
 ```csharp
-public Electron2D.Shader.Mode GetMode()
+public virtual Electron2D.Shader.Mode GetMode()
 ```
 
 #### Summary
 
-Gets this shader's canvas domain.
+Gets this shader's executing domain.
 
 #### Returns
 
-Mode.CanvasItem.
+CanvasItem, TextureBlit or Particles. VisualShader overrides this with its authored source domain.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The shader is disposed.
+
+<a id="member-6791b3c6b571"></a>
+### `GetPropertyDescriptors()`
+
+Kind: `method`
+
+```csharp
+protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()
+```
+
+<a id="member-7a4d4cfe68c0"></a>
+### `GetRID()`
+
+Kind: `method`
+
+```csharp
+public override Electron2D.RID GetRID()
+```
+
+#### Summary
+
+Returns the stable borrowed logical program identity, independent of native startup.
+
+#### Returns
+
+A resource-owned RID; server mutation and FreeRID reject borrowed ownership.
 
 #### Exceptions
 
@@ -177,10 +314,37 @@ Returns an independent copy of this program's compiled SPIR-V bytecode.
 
 #### Returns
 
-The compiled shader payload, suitable for later binary loading.
+The copied fragment payload, suitable for fragment-only loading. Particle programs return their compute module. Use the stage overload to export an authored vertex module.
 
 #### Exceptions
 
+- `T:System.ObjectDisposedException`: The shader is disposed.
+
+<a id="member-942d33db249d"></a>
+### `GetSPIRV(Electron2D.RenderingDevice.ShaderStage)`
+
+Kind: `method`
+
+```csharp
+public System.Byte[] GetSPIRV(Electron2D.RenderingDevice.ShaderStage stage)
+```
+
+#### Summary
+
+Returns an independent copy of a selected authored shader stage.
+
+#### Returns
+
+The selected module; an empty vertex payload selects the renderer's built-in vertex program.
+
+#### Parameters
+
+- `stage`: Vertex or Fragment for canvas/blit, Compute for particles.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The stage is undefined.
+- `T:System.NotSupportedException`: The selected stage does not belong to the current shader domain.
 - `T:System.ObjectDisposedException`: The shader is disposed.
 
 <a id="member-f4649769371c"></a>
@@ -202,11 +366,82 @@ Descriptors access ShaderMaterial values through its typed parameter methods. Bu
 
 #### Returns
 
-An immutable list with case-sensitive member names. Float4 values use Vector4 descriptors; material access also accepts Color and Rect2. Float2x2 uses Transform with an identity revert value. Float3 uses Vector3; material access also accepts Color with alpha one on read. Signed/unsigned integer vectors use Vector2i, Vector3i or Vector4i with preserved component bits. Logical bool uses bool; boolean vectors use int component masks. Fixed arrays use array-valued descriptors; sampled images use Texture descriptors. The built-in command TEXTURE and render TIME are omitted.
+An immutable list with case-sensitive member names. Float4 values use Vector4 descriptors; material access also accepts Color and Rect2. Float2x2 uses Transform. Revert values use each compiled default, with implicit numeric zero/matrix identity when absent. Float3 uses Vector3; material access also accepts Color with alpha one on read. Signed/unsigned integer vectors use Vector2i, Vector3i or Vector4i with preserved component bits. Logical bool uses bool; boolean vectors use int component masks. Fixed numeric and sampled descriptor arrays use array-valued descriptors; scalar sampled images use Texture or TextureLayered, matched by image role and float/signed/unsigned scalar type. Renderer-owned command/blit sources and render TIME are omitted.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The shader is disposed.
+
+<a id="member-ca0ffa32dfef"></a>
+### `GetTextureSamplerState(System.String, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public Electron2D.RDSamplerState GetTextureSamplerState(System.String name, System.Int32 index = 0)
+```
+
+#### Summary
+
+Returns an independent copy of this binding's explicit sampler state.
+
+#### Remarks
+
+This is an allocating authoring query. Mutating or disposing the result never changes the shader.
+
+#### Returns
+
+A caller-owned disposable copy, or null when the ordinary binding policy is active.
+
+#### Parameters
+
+- `name`: The exact reflected binding name.
+- `index`: The descriptor-array element.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The binding name is absent.
+- `T:System.ArgumentOutOfRangeException`: The element is invalid.
+- `T:System.ObjectDisposedException`: The shader is disposed.
+
+<a id="member-180435913ea2"></a>
+### `RemapResourceReferences(System.Func<Electron2D.Resource, Electron2D.Resource>)`
+
+Kind: `method`
+
+```csharp
+protected override System.Void RemapResourceReferences(System.Func<Electron2D.Resource, Electron2D.Resource> remap)
+```
+
+<a id="member-f5d8c3215912"></a>
+### `SetDefaultLayeredTextureParameter(System.String, Electron2D.TextureLayered, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetDefaultLayeredTextureParameter(System.String name, Electron2D.TextureLayered texture, System.Int32 index = 0)
+```
+
+#### Summary
+
+Sets the borrowed default layered image for one reflected sampled parameter element.
+
+#### Remarks
+
+Material overrides take precedence per element. Changed follows mutation. Reload drops defaults whose descriptor shape, length or scalar type changes.
+
+#### Parameters
+
+- `name`: The exact parameter name.
+- `texture`: A live layered resource, or null to clear its default.
+- `index`: Zero for scalar bindings, otherwise the zero-based fixed descriptor array element.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The parameter requires a different image shape or sampled scalar type.
+- `T:System.ArgumentOutOfRangeException`: The index is outside the reflected element count.
+- `T:System.InvalidOperationException`: Texture validation replaces the program or reenters a default update.
+- `T:System.ObjectDisposedException`: The shader or supplied resource is disposed.
 
 <a id="member-432f0e4c9bf0"></a>
 ### `SetDefaultTextureParameter(System.String, Electron2D.Texture, System.Int32)`
@@ -219,22 +454,23 @@ public System.Void SetDefaultTextureParameter(System.String name, Electron2D.Tex
 
 #### Summary
 
-Sets the borrowed default texture for a reflected sampled 2D parameter.
+Sets the borrowed default texture for one reflected sampled 2D parameter element.
 
 #### Remarks
 
-A material override takes precedence. Changes emit Changed; texture ownership remains with the caller.
+A material override takes precedence per element. Changes emit Changed after mutation; ownership remains with the caller.
 
 #### Parameters
 
 - `name`: The exact texture parameter name.
 - `texture`: The default texture, or null to clear it.
-- `index`: Zero; arrays of texture bindings are not integrated.
+- `index`: Zero for scalar bindings, otherwise the zero-based fixed descriptor array element.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: The parameter is not a sampled texture.
-- `T:System.ArgumentOutOfRangeException`: The index is not zero.
+- `T:System.ArgumentException`: The parameter is not an ordinary sampled image or its sampled scalar type differs.
+- `T:System.ArgumentOutOfRangeException`: The index is outside the reflected element count.
+- `T:System.InvalidOperationException`: Texture validation replaces the program or reenters a default update.
 - `T:System.ObjectDisposedException`: The shader or supplied texture is disposed.
 
 <a id="member-5489e05fc413"></a>
@@ -252,7 +488,7 @@ Replaces the program after copying the input and checking its structure and refl
 
 #### Remarks
 
-A failure preserves the prior program. A successful replacement emits Changed. Native pipelines are rebuilt by the renderer on demand; the resource itself owns no device handles.
+A failure preserves the prior program. Success selects the built-in vertex stage and emits Changed. Native pipelines are rebuilt by the renderer on demand; the resource itself owns no device handles. Native reflection resolves the selected platform package independently of renderer startup.
 
 #### Parameters
 
@@ -263,3 +499,90 @@ A failure preserves the prior program. A successful replacement emits Changed. N
 - `T:System.ArgumentException`: The bytecode is malformed or reflection fails.
 - `T:System.NotSupportedException`: The module uses unsupported stages, capabilities or interfaces.
 - `T:System.ObjectDisposedException`: The shader is disposed.
+
+<a id="member-f6e0527d0504"></a>
+### `SetSPIRV(System.ReadOnlySpan<System.Byte>, Electron2D.Shader.Mode)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetSPIRV(System.ReadOnlySpan<System.Byte> bytecode, Electron2D.Shader.Mode mode)
+```
+
+#### Summary
+
+Atomically replaces a compiled fragment or particle compute program and its shader domain.
+
+#### Remarks
+
+Failure preserves the prior program. Matching typed material parameters migrate on next access.
+
+#### Parameters
+
+- `bytecode`: The copied compiled fragment or compute module.
+- `mode`: CanvasItem, TextureBlit or Particles.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The module is malformed.
+- `T:System.ArgumentOutOfRangeException`: The mode is undefined.
+- `T:System.NotSupportedException`: The reflected interface is unsupported.
+- `T:System.ObjectDisposedException`: The shader is disposed.
+
+<a id="member-cdf4882fdb82"></a>
+### `SetSPIRV(System.ReadOnlySpan<System.Byte>, System.ReadOnlySpan<System.Byte>)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetSPIRV(System.ReadOnlySpan<System.Byte> vertexBytecode, System.ReadOnlySpan<System.Byte> fragmentBytecode)
+```
+
+#### Summary
+
+Atomically replaces both canvas stages after copying and validating their complete interface.
+
+#### Remarks
+
+Failure preserves both old stages. Success publishes one immutable version and emits Changed once unless signals are blocked. Material and per-item values still migrate by name and logical type, independently of stage bindings or event delivery. Vertex builtins preserve the original surface index for mesh/triangle-array drawing, as in the paired factory.
+
+#### Parameters
+
+- `vertexBytecode`: The replacement vertex SPIR-V module.
+- `fragmentBytecode`: The replacement fragment SPIR-V module.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A module or shared parameter/interface is invalid.
+- `T:System.NotSupportedException`: A module uses an unsupported canvas interface.
+- `T:System.ObjectDisposedException`: The shader is disposed.
+
+<a id="member-966f85d647e7"></a>
+### `SetTextureSamplerState(System.String, Electron2D.RDSamplerState, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetTextureSamplerState(System.String name, Electron2D.RDSamplerState state, System.Int32 index = 0)
+```
+
+#### Summary
+
+Copies explicit filtering, addressing and mip selection for a reflected sampled-image element.
+
+#### Remarks
+
+Later state edits/disposal do not change the shader. Settings belong to this shader, independently of the image bound by a material or default. They persist and copy with it. Compatible program replacement retains them; removed or differently typed bindings lose them. Native sampler creation occurs during renderer preparation. Compatibility cannot execute custom shader programs. Nonzero LOD bias remains unavailable on Metal; relaxed devices can reject anisotropy. Configure the input state without concurrent mutation.
+
+#### Parameters
+
+- `name`: The exact reflected binding name, including renderer-owned and GLOBAL_ names.
+- `state`: The caller-owned state to copy, or null to restore this binding's ordinary sampler policy.
+- `index`: The zero-based descriptor-array element, or zero for a single image.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The name is absent, the LOD interval is invalid, or an integer image requests linear filtering.
+- `T:System.ArgumentOutOfRangeException`: The element or a configuration value is invalid.
+- `T:System.NotSupportedException`: Border/mirror-clamp addressing or comparison sampling requires another shader capability.
+- `T:System.ObjectDisposedException`: This shader or the supplied state is disposed.

@@ -13,7 +13,7 @@
 
 ## Overview
 
-Applies a programmable fragment shader to a node's canvas commands.
+Applies a compiled shader to canvas commands, writable-texture blit passes or particle data.
 
 ## Syntax
 
@@ -23,7 +23,7 @@ public sealed class Electron2D.ShaderMaterial
 
 ### Remarks
 
-A null shader uses normal color drawing. An assigned shader requires the GPU backend, including an identity shader. Shader resources are borrowed; resource duplication follows the requested graph policy. Reserved TIME and SCREEN_PIXEL_SIZE uniforms and SCREEN_TEXTURE sampling are filled by the renderer and excluded from parameter access, stored properties and value migration.
+A null shader uses normal color drawing. An assigned shader requires the GPU backend, including an identity shader. Shader resources are borrowed; resource duplication follows the requested graph policy. Reserved TIME and SCREEN_PIXEL_SIZE uniforms and SCREEN_TEXTURE sampling are filled by the renderer and excluded from parameter access, stored properties and value migration. Scene lights compose the authored fragment color before blend while preserving discard and parameters. Normal/specular channels and point masks share the native sixteen-sampler stage capacity; overflow rejects before drawing. All four fragment uniform-buffer slots remain available; an authored vertex stage has three material slots after its renderer-owned Frame. Matching parameter names share typed values across both stages. Particle shaders retain the same typed material schema, with three user buffers after ParticleFrame; they reject canvas and writable-texture draw submission. Explicit RenderingDevice execution binds its own frame, storage and parameter buffers.
 
 **Inherits:** [Material](Material)
 
@@ -35,16 +35,28 @@ A null shader uses normal color drawing. An assigned shader requires the GPU bac
 | --- | --- | --- |
 | [`public ShaderMaterial()`](#member-3fd76761e1db) | constructor | Creates a material using ordinary canvas colors. |
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-d56948b12926) | method |  |
+| [`public System.Void CopyShaderLayeredParameterArray(System.String name, System.Span<Electron2D.TextureLayered> destination)`](#member-d3e387b1cd66) | method | Copies layered-image overrides into exact-length caller storage without prepared allocation. |
+| [`public System.Void CopyShaderMatrixParameter(System.String name, System.Span<System.Single> destination)`](#member-68b390e977a9) | method | Copies a numeric mat3/mat4 uniform or fixed array into an exact-size destination without allocation after preparation. |
+| [`public System.Void CopyShaderParameterArray<T>(System.String name, Span<T> destination)`](#member-02fcac3e8c79) | method | Copies a reflected fixed-size uniform array into caller-owned storage. |
+| [`public System.Void CopyShaderTextureParameterArray(System.String name, System.Span<Electron2D.Texture> destination)`](#member-38fd5b4f6240) | method | Copies ordinary-image overrides into exact-length caller storage without prepared allocation. |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-c18dcffaa216) | method |  |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-dc4a7e2cf5fe) | method |  |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-85e6aee8bd14) | method |  |
-| [`public Electron2D.Texture GetShaderParameter(System.String name)`](#member-0d2f5bf4cdc2) | method | Gets the explicitly assigned texture override for a sampled 2D shader parameter. |
+| [`public Electron2D.TextureLayered GetShaderLayeredParameter(System.String name)`](#member-3192b6a8e6c8) | method | Gets the explicit layered image override for a scalar sampled descriptor. |
+| [`public Electron2D.TextureLayered[] GetShaderLayeredParameterArray(System.String name)`](#member-0e1626c78ab6) | method | Returns a copied fixed array of borrowed layered-image overrides. |
+| [`public System.Single[] GetShaderMatrixParameter(System.String name)`](#member-359cdfdef670) | method | Returns an independent column-major copy of a numeric mat3/mat4 uniform or fixed array. |
+| [`public Electron2D.Texture GetShaderParameter(System.String name)`](#member-0d2f5bf4cdc2) | method | Gets the explicit ordinary image override for a scalar sampled descriptor. |
 | [`public T GetShaderParameter<T>(System.String name)`](#member-08cc30ab39aa) | method | Reads a typed scalar, vector or matrix material uniform. |
 | [`public T[] GetShaderParameterArray<T>(System.String name)`](#member-003e3fc63e57) | method | Returns a copy of a fixed-size array uniform. |
-| [`public System.Void SetShaderParameter(System.String name, Electron2D.Texture texture)`](#member-2e0ea9063992) | method | Sets a borrowed texture override for a sampled 2D shader parameter. |
+| [`public Electron2D.Texture[] GetShaderTextureParameterArray(System.String name)`](#member-be0411ca76ae) | method | Returns a copied fixed array of borrowed ordinary-image overrides. |
+| [`public System.Void SetShaderLayeredParameter(System.String name, Electron2D.TextureLayered texture)`](#member-8506ee080f15) | method | Sets a borrowed layered image override for a scalar sampled descriptor. |
+| [`public System.Void SetShaderLayeredParameterArray(System.String name, System.ReadOnlySpan<Electron2D.TextureLayered> textures)`](#member-f929b01ea1c0) | method | Replaces every borrowed layered-image override in a fixed descriptor array. |
+| [`public System.Void SetShaderMatrixParameter(System.String name, System.ReadOnlySpan<System.Single> values)`](#member-095952025239) | method | Replaces a numeric mat3/mat4 uniform or its entire fixed array. |
+| [`public System.Void SetShaderParameter(System.String name, Electron2D.Texture texture)`](#member-2e0ea9063992) | method | Sets a borrowed ordinary image override, or clears a named parameter override. |
 | [`public System.Void SetShaderParameter<T>(System.String name, ReadOnlySpan<T> values)`](#member-a59723fdc4a3) | method | Replaces every element of a fixed-size array uniform. |
 | [`public System.Void SetShaderParameter<T>(System.String name, T value)`](#member-9d0aaabfec81) | method | Sets a typed scalar, vector or matrix material uniform. |
-| [`public Electron2D.Shader Shader { get; set; }`](#member-dc0ba82bdd00) | property | Gets or sets the borrowed shader applied to canvas fragments. |
+| [`public System.Void SetShaderTextureParameterArray(System.String name, System.ReadOnlySpan<Electron2D.Texture> textures)`](#member-1d5524de287f) | method | Replaces every borrowed ordinary-image override in a fixed descriptor array. |
+| [`public Electron2D.Shader Shader { get; set; }`](#member-dc0ba82bdd00) | property | Gets or sets the borrowed program selecting canvas, writable-texture fragments or particle compute. |
 
 ## Member Details
 
@@ -69,6 +81,106 @@ Kind: `method`
 ```csharp
 protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)
 ```
+
+<a id="member-d3e387b1cd66"></a>
+### `CopyShaderLayeredParameterArray(System.String, System.Span<Electron2D.TextureLayered>)`
+
+Kind: `method`
+
+```csharp
+public System.Void CopyShaderLayeredParameterArray(System.String name, System.Span<Electron2D.TextureLayered> destination)
+```
+
+#### Summary
+
+Copies layered-image overrides into exact-length caller storage without prepared allocation.
+
+#### Parameters
+
+- `name`: The exact reflected sampled-image array name.
+- `destination`: Storage with exactly the reflected array length; null elements select shader defaults.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The name, image role, descriptor shape or destination length differs.
+- `T:System.InvalidOperationException`: No shader is assigned.
+- `T:System.ObjectDisposedException`: The material or shader is disposed.
+
+<a id="member-68b390e977a9"></a>
+### `CopyShaderMatrixParameter(System.String, System.Span<System.Single>)`
+
+Kind: `method`
+
+```csharp
+public System.Void CopyShaderMatrixParameter(System.String name, System.Span<System.Single> destination)
+```
+
+#### Summary
+
+Copies a numeric mat3/mat4 uniform or fixed array into an exact-size destination without allocation after preparation.
+
+#### Parameters
+
+- `name`: The exact, case-sensitive material member name.
+- `destination`: Receives column-major values: nine/sixteen per matrix, concatenated for arrays.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The name, matrix role or destination length is invalid; the destination is unchanged.
+- `T:System.InvalidOperationException`: No shader is assigned.
+- `T:System.ObjectDisposedException`: The material or shader is disposed.
+
+<a id="member-02fcac3e8c79"></a>
+### `CopyShaderParameterArray(System.String, Span<T>)`
+
+Kind: `method`
+
+```csharp
+public System.Void CopyShaderParameterArray<T>(System.String name, Span<T> destination)
+```
+
+#### Summary
+
+Copies a reflected fixed-size uniform array into caller-owned storage.
+
+#### Remarks
+
+Initializes/migrates state by the same policy as other typed getters; prepared copies allocate no managed memory.
+
+#### Parameters
+
+- `name`: Exact case-sensitive array parameter name.
+- `destination`: Storage with exactly the reflected array length.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: Name, type, array shape or destination length is invalid.
+- `T:System.InvalidOperationException`: No shader is assigned.
+- `T:System.ObjectDisposedException`: The material or shader is disposed.
+
+<a id="member-38fd5b4f6240"></a>
+### `CopyShaderTextureParameterArray(System.String, System.Span<Electron2D.Texture>)`
+
+Kind: `method`
+
+```csharp
+public System.Void CopyShaderTextureParameterArray(System.String name, System.Span<Electron2D.Texture> destination)
+```
+
+#### Summary
+
+Copies ordinary-image overrides into exact-length caller storage without prepared allocation.
+
+#### Parameters
+
+- `name`: The exact reflected sampled-image array name.
+- `destination`: Storage with exactly the reflected array length; null elements select shader defaults.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The name, image role, descriptor shape or destination length differs.
+- `T:System.InvalidOperationException`: No shader is assigned.
+- `T:System.ObjectDisposedException`: The material or shader is disposed.
 
 <a id="member-c18dcffaa216"></a>
 ### `CreateDuplicateInstance()`
@@ -97,6 +209,87 @@ Kind: `method`
 protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()
 ```
 
+<a id="member-3192b6a8e6c8"></a>
+### `GetShaderLayeredParameter(System.String)`
+
+Kind: `method`
+
+```csharp
+public Electron2D.TextureLayered GetShaderLayeredParameter(System.String name)
+```
+
+#### Summary
+
+Gets the explicit layered image override for a scalar sampled descriptor.
+
+#### Returns
+
+The borrowed override, or null when the shader default is used.
+
+#### Parameters
+
+- `name`: The exact sampler parameter name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The parameter is not a layered scalar sampled descriptor or the supplied sampled scalar type differs.
+- `T:System.InvalidOperationException`: No shader is assigned.
+- `T:System.ObjectDisposedException`: The material or shader is disposed.
+
+<a id="member-0e1626c78ab6"></a>
+### `GetShaderLayeredParameterArray(System.String)`
+
+Kind: `method`
+
+```csharp
+public Electron2D.TextureLayered[] GetShaderLayeredParameterArray(System.String name)
+```
+
+#### Summary
+
+Returns a copied fixed array of borrowed layered-image overrides.
+
+#### Returns
+
+One override per element; null selects that element's shader default.
+
+#### Parameters
+
+- `name`: The exact reflected sampled-image array name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The name, image role or descriptor shape differs.
+- `T:System.InvalidOperationException`: No shader is assigned.
+- `T:System.ObjectDisposedException`: The material or shader is disposed.
+
+<a id="member-359cdfdef670"></a>
+### `GetShaderMatrixParameter(System.String)`
+
+Kind: `method`
+
+```csharp
+public System.Single[] GetShaderMatrixParameter(System.String name)
+```
+
+#### Summary
+
+Returns an independent column-major copy of a numeric mat3/mat4 uniform or fixed array.
+
+#### Returns
+
+Nine/sixteen components per matrix, concatenated for arrays; initially the shader default or implicit identity.
+
+#### Parameters
+
+- `name`: The exact, case-sensitive material member name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The name does not identify a numeric mat3/mat4 material parameter.
+- `T:System.InvalidOperationException`: No shader is assigned.
+- `T:System.ObjectDisposedException`: The material or shader is disposed.
+
 <a id="member-0d2f5bf4cdc2"></a>
 ### `GetShaderParameter(System.String)`
 
@@ -108,7 +301,7 @@ public Electron2D.Texture GetShaderParameter(System.String name)
 
 #### Summary
 
-Gets the explicitly assigned texture override for a sampled 2D shader parameter.
+Gets the explicit ordinary image override for a scalar sampled descriptor.
 
 #### Returns
 
@@ -120,7 +313,7 @@ The borrowed texture override, or null when the Shader default will be used.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: The parameter is not a sampled texture.
+- `T:System.ArgumentException`: The parameter is not an ordinary scalar sampled descriptor or the supplied sampled scalar type differs.
 - `T:System.InvalidOperationException`: No shader is assigned.
 - `T:System.ObjectDisposedException`: The material or shader is disposed.
 
@@ -178,6 +371,117 @@ An independent array with the reflected length; initially identity matrices or z
 - `T:System.InvalidOperationException`: No shader is assigned.
 - `T:System.ObjectDisposedException`: The material or shader is disposed.
 
+<a id="member-be0411ca76ae"></a>
+### `GetShaderTextureParameterArray(System.String)`
+
+Kind: `method`
+
+```csharp
+public Electron2D.Texture[] GetShaderTextureParameterArray(System.String name)
+```
+
+#### Summary
+
+Returns a copied fixed array of borrowed ordinary-image overrides.
+
+#### Returns
+
+One override per element; null selects that element's shader default.
+
+#### Parameters
+
+- `name`: The exact reflected sampled-image array name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The name, image role or descriptor shape differs.
+- `T:System.InvalidOperationException`: No shader is assigned.
+- `T:System.ObjectDisposedException`: The material or shader is disposed.
+
+<a id="member-8506ee080f15"></a>
+### `SetShaderLayeredParameter(System.String, Electron2D.TextureLayered)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetShaderLayeredParameter(System.String name, Electron2D.TextureLayered texture)
+```
+
+#### Summary
+
+Sets a borrowed layered image override for a scalar sampled descriptor.
+
+#### Remarks
+
+Sampling uses linear float or nearest integer filtering, clamp addressing and base-level LOD. Changes need no geometry rerecording. An unbound parameter fails before drawing. Ownership remains with the caller.
+
+#### Parameters
+
+- `name`: The exact sampler parameter name.
+- `texture`: A live layered resource, or null to clear any named material parameter override.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The parameter is not a layered scalar sampled descriptor or the supplied sampled scalar type differs.
+- `T:System.InvalidOperationException`: No shader is assigned, or texture validation reenters mutation or replaces the program.
+- `T:System.ObjectDisposedException`: The material, shader or array is disposed.
+
+<a id="member-f929b01ea1c0"></a>
+### `SetShaderLayeredParameterArray(System.String, System.ReadOnlySpan<Electron2D.TextureLayered>)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetShaderLayeredParameterArray(System.String name, System.ReadOnlySpan<Electron2D.TextureLayered> textures)
+```
+
+#### Summary
+
+Replaces every borrowed layered-image override in a fixed descriptor array.
+
+#### Remarks
+
+Validates all elements before committing and emits Changed once. References are copied and remain caller-owned.
+
+#### Parameters
+
+- `name`: The exact reflected sampled-image array name.
+- `textures`: Exactly the reflected element count. Null elements select their respective shader defaults.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The name, image role, scalar type, descriptor shape or array length differs.
+- `T:System.InvalidOperationException`: No shader is assigned, validation replaces the program or reenters an array update.
+- `T:System.ObjectDisposedException`: The material, shader or supplied image is disposed.
+
+<a id="member-095952025239"></a>
+### `SetShaderMatrixParameter(System.String, System.ReadOnlySpan<System.Single>)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetShaderMatrixParameter(System.String name, System.ReadOnlySpan<System.Single> values)
+```
+
+#### Summary
+
+Replaces a numeric mat3/mat4 uniform or its entire fixed array.
+
+#### Remarks
+
+Every component must be finite. Shape and all values are validated before mutation; successful writes emit Changed. Values start at the authored shader default, or identity when absent. Explicit values migrate across compatible shader layouts. Prepared updates allocate no managed memory.
+
+#### Parameters
+
+- `name`: The exact, case-sensitive material member name.
+- `values`: Copied column-major elements: nine for mat3, sixteen for mat4, concatenated for arrays.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The name, matrix role, component count or a value is invalid.
+- `T:System.InvalidOperationException`: No shader is assigned.
+- `T:System.ObjectDisposedException`: The material or shader is disposed.
+
 <a id="member-2e0ea9063992"></a>
 ### `SetShaderParameter(System.String, Electron2D.Texture)`
 
@@ -189,21 +493,21 @@ public System.Void SetShaderParameter(System.String name, Electron2D.Texture tex
 
 #### Summary
 
-Sets a borrowed texture override for a sampled 2D shader parameter.
+Sets a borrowed ordinary image override, or clears a named parameter override.
 
 #### Remarks
 
-An unbound parameter without a Shader default fails explicitly before drawing. Textures are sampled with linear filtering, clamped coordinates and LOD restricted to the base level, independently of canvas sampling properties. Configurable named sampler state remains pending. Changes emit Changed.
+An unbound parameter without a Shader default fails explicitly before drawing. Textures are sampled with linear float or nearest integer filtering, clamped coordinates and LOD restricted to the base level, independently of canvas sampling properties. A numeric reset removes explicit ownership, so later compatible reloads follow new shader defaults. An image-array reset clears every element. Changes emit Changed.
 
 #### Parameters
 
-- `name`: The exact, case-sensitive texture parameter name.
-- `texture`: A live texture, or null to use the Shader default.
+- `name`: The exact, case-sensitive material parameter name.
+- `texture`: A live ordinary scalar texture, or null to reset a numeric, matrix, array or image parameter to its shader default.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: The parameter is not a sampled texture.
-- `T:System.InvalidOperationException`: No shader is assigned.
+- `T:System.ArgumentException`: The parameter is absent, or a nonnull image does not match an ordinary scalar sampled descriptor.
+- `T:System.InvalidOperationException`: No shader is assigned, or texture validation reenters mutation or replaces the program.
 - `T:System.ObjectDisposedException`: The material, shader or supplied texture is disposed.
 
 <a id="member-a59723fdc4a3"></a>
@@ -262,6 +566,34 @@ Matrices start at identity; other stored components start at zero. Updates affec
 - `T:System.InvalidOperationException`: No shader is assigned.
 - `T:System.ObjectDisposedException`: The material or shader is disposed.
 
+<a id="member-1d5524de287f"></a>
+### `SetShaderTextureParameterArray(System.String, System.ReadOnlySpan<Electron2D.Texture>)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetShaderTextureParameterArray(System.String name, System.ReadOnlySpan<Electron2D.Texture> textures)
+```
+
+#### Summary
+
+Replaces every borrowed ordinary-image override in a fixed descriptor array.
+
+#### Remarks
+
+Validates the entire input before committing and emits Changed once. Copies references without taking ownership. Prepared updates allocate no managed memory. Sampling type, ordinary/layered role and descriptor array shape must match.
+
+#### Parameters
+
+- `name`: The exact reflected sampled-image array name.
+- `textures`: Exactly the reflected element count. Null elements select their respective shader defaults.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The name, image role, scalar type, descriptor shape or array length differs.
+- `T:System.InvalidOperationException`: No shader is assigned, validation replaces the program or reenters an array update.
+- `T:System.ObjectDisposedException`: The material, shader or supplied image is disposed.
+
 <a id="member-dc0ba82bdd00"></a>
 ### `Shader`
 
@@ -273,7 +605,7 @@ public Electron2D.Shader Shader { get; set; }
 
 #### Summary
 
-Gets or sets the borrowed shader applied to canvas fragments.
+Gets or sets the borrowed program selecting canvas, writable-texture fragments or particle compute.
 
 #### Value
 

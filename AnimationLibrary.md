@@ -45,6 +45,7 @@ Names are ordinal and exclude slash, colon, comma and opening bracket. Replaceme
 | [`public Electron2D.Animation GetAnimation(System.String name)`](#member-43ace6b0e57b) | method | Returns a borrowed animation, or throws for a missing name. |
 | [`public System.String[] GetAnimationList()`](#member-71813433e5f2) | method | Returns an independent ordinal-sorted name array. |
 | [`public System.Int32 GetAnimationListSize()`](#member-631020436013) | method | Returns the animation count. |
+| [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-b9baf43a6a4d) | method |  |
 | [`public System.Boolean HasAnimation(System.String name)`](#member-0fa0371ac5d1) | method | Tests exact name membership. |
 | [`public System.Void RemoveAnimation(System.String name)`](#member-10152806ec88) | method | Removes a name and detaches its resource observer. |
 | [`public System.Void RenameAnimation(System.String name, System.String newName)`](#member-9257d1dc46f9) | method | Renames an animation, rejecting invalid or occupied names before mutation. |
@@ -199,6 +200,15 @@ public System.Int32 GetAnimationListSize()
 #### Summary
 
 Returns the animation count.
+
+<a id="member-b9baf43a6a4d"></a>
+### `GetPropertyDescriptors()`
+
+Kind: `method`
+
+```csharp
+protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()
+```
 
 <a id="member-0fa0371ac5d1"></a>
 ### `HasAnimation(System.String)`

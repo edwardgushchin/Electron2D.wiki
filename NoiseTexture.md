@@ -23,7 +23,7 @@ public sealed class Electron2D.NoiseTexture
 
 ### Remarks
 
-Settings and source changes invalidate the image. The next image or renderer read bakes a coherent snapshot; the texture never disposes its noise or color ramp. Generation may call user-defined Noise methods.
+Scene changes coalesce into deferred generation; following images compute on workers and publish Changed on the scene owner. Reads retain completed pixels. Without a running scene loop, reads generate synchronously. Sources are borrowed; custom Noise image methods must support worker execution and coordinated state.
 
 **Inherits:** [Texture](Texture)
 
@@ -42,10 +42,11 @@ Settings and source changes invalidate the image. The next image or renderer rea
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-6b5bbd6c242e) | method |  |
 | [`public override Electron2D.Vector2 GetSize()`](#member-cac81b7ecde9) | method |  |
 | [`public override System.Int32 GetWidth()`](#member-0f345c6f885e) | method |  |
+| [`protected override System.Void ValidateDisposal()`](#member-960701b6c57f) | method |  |
 | [`public System.Boolean AsNormalMap { get; set; }`](#member-ac359b4fb9f8) | property | Gets or sets whether the sampled image becomes a wrapping tangent-space normal map. |
 | [`public System.Single BumpStrength { get; set; }`](#member-ae8b0efbcd6b) | property | Gets or sets the finite normal-map bump multiplier. |
 | [`public Electron2D.Gradient ColorRamp { get; set; }`](#member-e8247a399689) | property | Gets or sets the borrowed gradient applied to sampled luminance. |
-| [`public System.Boolean GenerateMipmaps { get; set; }`](#member-330aa5dafe87) | property | Gets or sets whether the generated image contains a complete mipmap chain. |
+| [`public System.Boolean GenerateMIPMaps { get; set; }`](#member-9ddfc46293cb) | property | Gets or sets whether the generated image contains a complete mipmap chain. |
 | [`public System.Boolean HasAlpha { get;  }`](#member-8bbfc616a1d3) | property | Reports no alpha in the noise texture's declared sampling contract. |
 | [`public System.Int32 Height { get; set; }`](#member-cfc80e572995) | property | Gets or sets the generated image height in pixels. |
 | [`public System.Boolean Invert { get; set; }`](#member-9f098a7c0f93) | property | Gets or sets whether sampled grayscale values are inverted before further processing. |
@@ -142,6 +143,19 @@ Kind: `method`
 public override System.Int32 GetWidth()
 ```
 
+<a id="member-960701b6c57f"></a>
+### `ValidateDisposal()`
+
+Kind: `method`
+
+```csharp
+protected override System.Void ValidateDisposal()
+```
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: A sampler disposes its generating texture, or a worker callback disposes unfinished generation.
+
 <a id="member-ac359b4fb9f8"></a>
 ### `AsNormalMap`
 
@@ -193,13 +207,13 @@ Gets or sets the borrowed gradient applied to sampled luminance.
 
 Null by default; a null ramp leaves the sampled image unchanged.
 
-<a id="member-330aa5dafe87"></a>
-### `GenerateMipmaps`
+<a id="member-9ddfc46293cb"></a>
+### `GenerateMIPMaps`
 
 Kind: `property`
 
 ```csharp
-public System.Boolean GenerateMipmaps { get; set; }
+public System.Boolean GenerateMIPMaps { get; set; }
 ```
 
 #### Summary

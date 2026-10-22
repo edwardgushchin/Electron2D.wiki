@@ -35,7 +35,6 @@ Resource lifetime uses the managed runtime together with Electron2D.ElectronObje
 | --- | --- | --- |
 | [`public Resource()`](#member-2a9d6ea58332) | constructor |  |
 | [`public event System.Action<Electron2D.Resource> Changed`](#member-64418a0a3535) | event | Occurs when this resource reports a meaningful content change. |
-| [`public event System.Action<Electron2D.Resource> SetupLocalToSceneRequested`](#member-0ecb529f9833) | event | Occurs immediately before Electron2D.Resource.OnSetupLocalToScene is invoked. |
 | [`protected virtual System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-8ec88a119d72) | method | Copies derived stored state into a duplicate or copy target. |
 | [`public System.Void CopyFromResource(Electron2D.Resource source)`](#member-e94ddc7e7256) | method | Copies stored data from another resource of the exact same runtime type while preserving this resource's path and scene ID. |
 | [`protected virtual Electron2D.Resource CreateDuplicateInstance()`](#member-477bd7650669) | method | Creates a fresh default instance used as the target of duplication. |
@@ -44,6 +43,7 @@ Resource lifetime uses the managed runtime together with Electron2D.ElectronObje
 | [`public Electron2D.Resource DuplicateDeep(Electron2D.DeepDuplicateMode subresourceMode = Internal)`](#member-add025491971) | method | Creates a deep duplicate with explicit nested-resource policy. |
 | [`public System.Void EmitChanged()`](#member-c42d4f9d0b7a) | method | Synchronously reports that this resource's meaningful content changed. |
 | [`public static System.String GenerateSceneUniqueID()`](#member-5264807ba8e3) | method | Generates a compact scene-relative resource identifier. |
+| [`public System.String GetIDForPath(System.String path)`](#member-3fbed90b8fb3) | method | Returns the authoring ID for this resource's current path in a referring file. |
 | [`public Electron2D.Node GetLocalScene()`](#member-a2418077fe58) | method | Gets the root node whose scene instance owns this scene-local resource. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-4a9511dfda46) | method |  |
 | [`public virtual Electron2D.RID GetRID()`](#member-50bf188854f2) | method | Returns a resource's typed backend identity, or empty when it has no registered backend role. |
@@ -51,9 +51,10 @@ Resource lifetime uses the managed runtime together with Electron2D.ElectronObje
 | [`protected virtual System.Void OnResetState()`](#member-50865d6151c8) | method | Clears non-stored state when Electron2D.Resource.ResetState or Electron2D.Resource.CopyFromResource(Electron2D.Resource) requests it. |
 | [`protected virtual System.Void OnResourcePathChanged(System.String path)`](#member-cf25cad1c048) | method | Handles any committed change to this resource's visible path. |
 | [`protected virtual System.Void OnSetupLocalToScene()`](#member-ef6f6c06f10c) | method | Customizes a newly duplicated scene-local resource. |
+| [`protected virtual System.Void RemapResourceReferences(System.Func<Electron2D.Resource, Electron2D.Resource> remap)`](#member-0709d8183636) | method | Remaps resource references in freshly prepared data before cache publication. |
 | [`public System.Void ResetState()`](#member-dba0fd8adeb3) | method | Clears non-stored state through Electron2D.Resource.OnResetState. |
+| [`public System.Void SetIDForPath(System.String path, System.String id)`](#member-fb623da63a31) | method | Stores or clears the authoring ID for this resource's current path in a referring file. |
 | [`public System.Void SetPathCache(System.String path)`](#member-023e2035a1bb) | method | Sets the path value without registering it in the process-wide resource cache. |
-| [`public System.Void SetupLocalToScene()`](#member-6413d50c6093) | method | Invokes scene-local setup callbacks for a resource duplicated by a scene-instancing component. |
 | [`public System.Void TakeOverPath(System.String path)`](#member-3d2819d3a927) | method | Transfers ownership of a process-wide resource path to this resource. |
 | [`public override System.String ToString()`](#member-609b2b08956e) | method | Returns a diagnostic string containing the optional resource name, path, runtime class, and instance identifier. |
 | [`public System.Boolean IsBuiltIn { get;  }`](#member-a8f2ba8ae261) | property | Gets whether this resource is embedded rather than represented by a standalone external path. |
@@ -89,23 +90,6 @@ Occurs when this resource reports a meaningful content change.
 #### Remarks
 
 Delivery is synchronous on the calling thread. Custom resource setters should call Electron2D.Resource.EmitChanged after committing a meaningful change. A throwing handler stops later handlers and propagates to the caller.
-
-<a id="member-0ecb529f9833"></a>
-### `SetupLocalToSceneRequested`
-
-Kind: `event`
-
-```csharp
-public event System.Action<Electron2D.Resource> SetupLocalToSceneRequested
-```
-
-#### Summary
-
-Occurs immediately before Electron2D.Resource.OnSetupLocalToScene is invoked.
-
-#### Remarks
-
-Packed-scene instantiation raises this after assigning the local scene; overrides are preferred.
 
 <a id="member-8ec88a119d72"></a>
 ### `CopyCustomStateTo(Electron2D.Resource, System.Boolean, Electron2D.DeepDuplicateMode, System.Func<Electron2D.Resource, Electron2D.Resource>, System.Func<Electron2D.Resource, Electron2D.Resource>)`
@@ -151,7 +135,7 @@ Copies stored data from another resource of the exact same runtime type while pr
 
 #### Remarks
 
-Copying is shallow: nested resources and collection instances remain shared unless a derived override explicitly defines other behavior. Electron2D.Resource.ResetState runs first. Change notifications raised while copying are coalesced into one final Electron2D.Resource.Changed event. Batches targeting the same resource are serialized, but derived state still requires caller coordination. The operation is not transactional if a derived callback fails.
+Copying is shallow: nested resources and collection instances remain shared unless a derived override explicitly defines other behavior. Electron2D.Resource.ResetState runs first. Change notifications raised while copying are coalesced into one final Electron2D.Resource.Changed event. Batches targeting the same resource are serialized, but derived state still requires caller coordination. The operation is not transactional if a derived callback fails. A reset or copy failure still attempts one final change event. Operation and final handler failures are aggregated in that order. Nested batches publish at the outer boundary; a final handler may start a new batch. Stored base state includes inherited Electron2D.ElectronObject.CanTranslateMessages and Electron2D.ElectronObject.TranslationDomain; both are copied before the final change event.
 
 #### Parameters
 
@@ -162,6 +146,7 @@ Copying is shallow: nested resources and collection instances remain shared unle
 - `T:System.ArgumentException`: source has a different runtime type.
 - `T:System.ArgumentNullException`: source is null.
 - `T:System.ObjectDisposedException`: Either resource is disposing or disposed.
+- `T:System.InvalidOperationException`: An engine resource's current authoring policy rejects the copy before any state or notification changes.
 - `T:System.Exception`: A reset, copy, setter, or final change handler fails.
 
 <a id="member-477bd7650669"></a>
@@ -179,7 +164,7 @@ Creates a fresh default instance used as the target of duplication.
 
 #### Remarks
 
-The base implementation supports only an exact Electron2D.Resource instance. Every derived class must override this method, even when it adds no state, so duplication support is explicit.
+The base implementation supports only an exact Electron2D.Resource instance. Every derived class must override this method, even when it adds no state, so duplication support is explicit. Construct the target within this invocation's execution context or engine worker tasks. Returning a borrowed resource is rejected before copying or taking ownership of it; a newly constructed invalid target is released during failure cleanup.
 
 #### Returns
 
@@ -215,6 +200,10 @@ public Electron2D.Resource Duplicate(System.Boolean deep = false)
 
 Creates a shallow or internally deep duplicate of this resource.
 
+#### Remarks
+
+Stored base state includes inherited translation policy and domain. Resource identity and runtime subscribers are not copied. Each nested edge selects sharing or duplication before cached targets are considered. A forced copy does not replace an ordinary shared reference. Ordinary nested Electron2D.Script assets stay shared, including built-in paths. Explicit force-copy properties retain their separate policy.
+
 #### Returns
 
 A new live resource of the exact same runtime type with an empty path and scene ID.
@@ -245,7 +234,7 @@ Creates a deep duplicate with explicit nested-resource policy.
 
 #### Remarks
 
-Repeated and cyclic resource references preserve graph identity. Derived resources remain responsible for cloning their typed collection containers and passing nested resources to the appropriate supplied duplication delegate.
+Repeated and cyclic references across duplicated edges preserve graph identity. Shared edges retain their original references, including references to the source root for None or external roots under Internal. Selection precedes cached targets, so force-copy order does not change an ordinary edge's policy. Derived resources remain responsible for cloning their typed collection containers and passing nested resources to the appropriate supplied duplication delegate. Inherited translation policy and domain are copied with stored resource base state. Ordinary nested Electron2D.Script assets stay shared in every mode. Explicit root or force-copy duplication may create an independent script wrapper; scene-local duplication follows its local flag.
 
 #### Returns
 
@@ -278,7 +267,7 @@ Synchronously reports that this resource's meaningful content changed.
 
 #### Remarks
 
-Calls made inside a copy batch are coalesced into one event when the outermost batch ends.
+Calls made inside a copy batch are coalesced into one event when the outermost batch ends. Revisions advance even when Electron2D.ElectronObject.SetBlockSignals(System.Boolean) suppresses publication; unblocking does not replay it. Ordinary publication runs handlers in subscription order on the publishing thread. Handler failures stop subsequent handlers and propagate; a reentrant publication uses its own captured subscription list.
 
 #### Exceptions
 
@@ -300,11 +289,41 @@ Generates a compact scene-relative resource identifier.
 
 #### Remarks
 
-The result is probabilistically unique; a future scene saver must still detect and resolve collisions.
+The result is probabilistically unique; graph saving reserves authored IDs and resolves collisions before persistence.
 
 #### Returns
 
 A five-character string composed of lowercase letters `a` through `y` and digits `0` through `8`.
+
+<a id="member-3fbed90b8fb3"></a>
+### `GetIDForPath(System.String)`
+
+Kind: `method`
+
+```csharp
+public System.String GetIDForPath(System.String path)
+```
+
+#### Summary
+
+Returns the authoring ID for this resource's current path in a referring file.
+
+#### Remarks
+
+The process-wide cache is shared by resources with the same ResourcePath, including unregistered aliases. It retains strings rather than resource instances and is available to format extensions without an editor UI.
+
+#### Returns
+
+The cached ID, or an empty string when this path pair has no entry.
+
+#### Parameters
+
+- `path`: The exact referring path; no normalization is applied.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: path is null.
+- `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-a2418077fe58"></a>
 ### `GetLocalScene()`
@@ -321,11 +340,11 @@ Gets the root node whose scene instance owns this scene-local resource.
 
 #### Remarks
 
-The association is assigned before Electron2D.Resource.OnSetupLocalToScene runs. Replacing the owning root through Electron2D.Node.ReplaceBy(Electron2D.Node,System.Boolean) transfers it to the replacement; otherwise it remains until disposal.
+The association is assigned before Electron2D.Resource.OnSetupLocalToScene runs. Replacing the owning root through Electron2D.Node.ReplaceBy(Electron2D.Node,System.Boolean) transfers it to the replacement. The association borrows immutable object identity without retaining the root; it returns null once root disposal starts or the root is collected.
 
 #### Returns
 
-The owning scene root after scene instantiation, or null for other resources.
+The live owning scene root after scene instantiation, or null for other resources or retired roots.
 
 #### Exceptions
 
@@ -359,11 +378,11 @@ Returns a resource's typed backend identity, or empty when it has no registered 
 
 #### Remarks
 
-Overrides project an existing backend role. Rendering resource RID registration remains incomplete.
+Overrides project their concrete backend role and lifetime. Base resources have no registered backend identity.
 
 #### Returns
 
-Empty for base managed resources; Shape overrides return stable physics shape identities.
+Empty for base managed resources; concrete overrides return their physics, rendering or text-source identity.
 
 #### Exceptions
 
@@ -437,6 +456,27 @@ Customizes a newly duplicated scene-local resource.
 
 The owning scene is available through Electron2D.Resource.GetLocalScene while this callback runs.
 
+<a id="member-0709d8183636"></a>
+### `RemapResourceReferences(System.Func<Electron2D.Resource, Electron2D.Resource>)`
+
+Kind: `method`
+
+```csharp
+protected virtual System.Void RemapResourceReferences(System.Func<Electron2D.Resource, Electron2D.Resource> remap)
+```
+
+#### Summary
+
+Remaps resource references in freshly prepared data before cache publication.
+
+#### Remarks
+
+The default follows stored property descriptors. Override for opaque reference storage, and call the base implementation for descriptor-backed state. Publication invokes this hook on its owner thread.
+
+#### Parameters
+
+- `remap`: Selects the final live identity for each borrowed or prepared resource reference.
+
 <a id="member-dba0fd8adeb3"></a>
 ### `ResetState()`
 
@@ -457,7 +497,35 @@ The base implementation does not change stored properties and does not raise Ele
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The resource is disposing on another thread or has finished disposing.
+- `T:System.InvalidOperationException`: An engine resource's authoring policy rejects resetting before its custom hook runs.
 - `T:System.Exception`: Electron2D.Resource.OnResetState throws.
+
+<a id="member-fb623da63a31"></a>
+### `SetIDForPath(System.String, System.String)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetIDForPath(System.String path, System.String id)
+```
+
+#### Summary
+
+Stores or clears the authoring ID for this resource's current path in a referring file.
+
+#### Remarks
+
+Does not emit Changed, modify ResourceSceneUniqueID or persist the cache. Format extensions own saving and restoring their IDs. Changing ResourcePath selects another cache key.
+
+#### Parameters
+
+- `path`: The exact referring path; empty paths are permitted.
+- `id`: An opaque ID, or an empty string to remove the entry.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: path or id is null.
+- `T:System.ObjectDisposedException`: The resource is disposed.
 
 <a id="member-023e2035a1bb"></a>
 ### `SetPathCache(System.String)`
@@ -474,7 +542,7 @@ Sets the path value without registering it in the process-wide resource cache.
 
 #### Remarks
 
-This loader-oriented operation may produce the same visible path on multiple resources. It first removes this resource's previously registered path, then invokes Electron2D.Resource.OnPathCacheSet(System.String) after committing the value.
+This loader-oriented operation may produce the same visible path on multiple resources. It first removes this resource's previously registered path, then invokes Electron2D.Resource.OnPathCacheSet(System.String) after committing the value. Equal raw assignments also invoke the hook. The general path-change hook is attempted after it; both failures are aggregated without rolling back metadata or acquiring a cache entry.
 
 #### Parameters
 
@@ -485,29 +553,6 @@ This loader-oriented operation may produce the same visible path on multiple res
 - `T:System.ArgumentNullException`: path is null.
 - `T:System.ObjectDisposedException`: The resource is disposing on another thread or has finished disposing.
 - `T:System.Exception`: Electron2D.Resource.OnPathCacheSet(System.String) throws after the path has been committed.
-
-<a id="member-6413d50c6093"></a>
-### `SetupLocalToScene()`
-
-Kind: `method`
-
-```csharp
-public System.Void SetupLocalToScene()
-```
-
-#### Summary
-
-Invokes scene-local setup callbacks for a resource duplicated by a scene-instancing component.
-
-#### Remarks
-
-Packed-scene instantiation invokes this automatically for each duplicated scene-local resource.
-
-#### Exceptions
-
-- `T:System.ObjectDisposedException`: The resource is disposing on another thread or has finished disposing.
-- `T:System.AggregateException`: Both the compatibility event and virtual callback fail.
-- `T:System.Exception`: The compatibility event or virtual callback fails.
 
 <a id="member-3d2819d3a927"></a>
 ### `TakeOverPath(System.String)`
@@ -524,7 +569,7 @@ Transfers ownership of a process-wide resource path to this resource.
 
 #### Remarks
 
-A displaced live resource atomically receives an empty path.
+A displaced live resource atomically receives an empty path. Displaced and new-owner path hooks observe committed cache ownership. Both are attempted; failures aggregate without rolling back ownership.
 
 #### Parameters
 
@@ -534,6 +579,7 @@ A displaced live resource atomically receives an empty path.
 
 - `T:System.ArgumentNullException`: path is null.
 - `T:System.ObjectDisposedException`: The resource is disposing on another thread or has finished disposing.
+- `T:System.Exception`: A displaced or new-owner path hook throws after ownership is committed.
 
 <a id="member-609b2b08956e"></a>
 ### `ToString()`
@@ -651,6 +697,7 @@ An opaque, case-sensitive path, or an empty string when the resource has no regi
 - `T:System.ArgumentNullException`: The assigned value is null.
 - `T:System.InvalidOperationException`: Another live resource owns the assigned nonempty path.
 - `T:System.ObjectDisposedException`: The resource is disposing on another thread or has finished disposing.
+- `T:System.Exception`: A path hook throws after the new registered path is committed.
 
 <a id="member-c83fba4f2691"></a>
 ### `ResourceSceneUniqueID`
@@ -667,7 +714,7 @@ Gets or sets the identifier used when this resource is embedded in a serialized 
 
 #### Remarks
 
-Assignments do not raise Electron2D.Resource.Changed. Scene saving and collision resolution are not implemented yet.
+Assignments do not raise Electron2D.Resource.Changed. Successful graph saving assigns missing IDs and resolves duplicate IDs after atomic persistence; the first encountered authored ID is preserved.
 
 #### Value
 

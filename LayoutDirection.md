@@ -13,7 +13,7 @@
 
 ## Overview
 
-Chooses the horizontal direction used to resolve a control's layout rectangle.
+Chooses the horizontal direction used to resolve a control or window's layout rectangle.
 
 ## Syntax
 
@@ -28,9 +28,8 @@ public enum Electron2D.LayoutDirection
 | Member | Kind | Summary |
 | --- | --- | --- |
 | [`public const Electron2D.LayoutDirection ApplicationLocale = 1`](#member-8c915dace4e3) | enumValue | Use the active application translation locale. |
-| [`public const Electron2D.LayoutDirection Inherited = 0`](#member-ad394f96d099) | enumValue | Inherit from the nearest control in the same translation domain. |
+| [`public const Electron2D.LayoutDirection Inherited = 0`](#member-ad394f96d099) | enumValue | Inherit from the nearest control or window in the same translation domain. |
 | [`public const Electron2D.LayoutDirection LTR = 2`](#member-9f4646737903) | enumValue | Resolve from left to right. |
-| [`public const Electron2D.LayoutDirection Locale = 1`](#member-91d64b638fc9) | enumValue | Deprecated alias for Electron2D.LayoutDirection.ApplicationLocale. |
 | [`public const Electron2D.LayoutDirection Max = 5`](#member-2002160504e6) | enumValue | Sentinel above the valid selectable directions. |
 | [`public const Electron2D.LayoutDirection RTL = 3`](#member-f0c7ee6f7c70) | enumValue | Resolve from right to left. |
 | [`public const Electron2D.LayoutDirection SystemLocale = 4`](#member-13f9b5ab83cf) | enumValue | Use the current system UI culture. |
@@ -61,7 +60,7 @@ public const Electron2D.LayoutDirection Inherited = 0
 
 #### Summary
 
-Inherit from the nearest control in the same translation domain.
+Inherit from the nearest control or window in the same translation domain.
 
 <a id="member-9f4646737903"></a>
 ### `LTR`
@@ -75,19 +74,6 @@ public const Electron2D.LayoutDirection LTR = 2
 #### Summary
 
 Resolve from left to right.
-
-<a id="member-91d64b638fc9"></a>
-### `Locale`
-
-Kind: `enumValue`
-
-```csharp
-public const Electron2D.LayoutDirection Locale = 1
-```
-
-#### Summary
-
-Deprecated alias for Electron2D.LayoutDirection.ApplicationLocale.
 
 <a id="member-2002160504e6"></a>
 ### `Max`

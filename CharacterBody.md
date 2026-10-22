@@ -35,12 +35,14 @@ public class Electron2D.CharacterBody
 | [`public System.Single GetFloorAngle(System.Nullable<Electron2D.Vector2> upDirection = null)`](#member-b19bafea4902) | method | Returns the positive angle between the last floor normal and an up direction. |
 | [`public Electron2D.Vector2 GetFloorNormal()`](#member-10779d1537f1) | method | Returns the last classified floor normal in global coordinates. |
 | [`public Electron2D.Vector2 GetLastMotion()`](#member-ca369dc5058a) | method | Returns the travel of the last slide in scene units. |
-| [`public Electron2D.KinematicCollision2D GetLastSlideCollision()`](#member-fd03c971bbfe) | method | Returns a caller-owned copy of the final slide contact. |
+| [`public Electron2D.KinematicCollision GetLastSlideCollision()`](#member-fd03c971bbfe) | method | Returns a caller-owned copy of the final slide contact. |
+| [`public System.Boolean GetLastSlideCollision(Electron2D.KinematicCollision result)`](#member-3e76048a5822) | method | Copies the final slide contact into a reusable caller-owned snapshot. |
 | [`public Electron2D.Vector2 GetPlatformVelocity()`](#member-a25999a0aa86) | method | Returns the last contacted platform's point velocity in scene units per second. |
 | [`public Electron2D.Vector2 GetPositionDelta()`](#member-1692e17a0716) | method | Returns global translation since the start of the last MoveAndSlide. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-6a593b1e81ed) | method |  |
 | [`public Electron2D.Vector2 GetRealVelocity()`](#member-eb51d7a45fff) | method | Returns realized velocity from the last MoveAndSlide in scene units per second. |
-| [`public Electron2D.KinematicCollision2D GetSlideCollision(System.Int32 index)`](#member-180cfc7438cf) | method | Returns a caller-owned copy of one slide contact. |
+| [`public Electron2D.KinematicCollision GetSlideCollision(System.Int32 index)`](#member-180cfc7438cf) | method | Returns a caller-owned copy of one slide contact. |
+| [`public System.Void GetSlideCollision(System.Int32 index, Electron2D.KinematicCollision result)`](#member-28f6033a1d49) | method | Copies one slide contact into a reusable caller-owned snapshot. |
 | [`public System.Int32 GetSlideCollisionCount()`](#member-3afcbced81b1) | method | Returns the number of contacts recorded by the last MoveAndSlide. |
 | [`public Electron2D.Vector2 GetWallNormal()`](#member-a6f4d2d50952) | method | Returns the last classified wall normal in global coordinates. |
 | [`public System.Boolean IsOnCeiling()`](#member-362b2d84b2a3) | method | Returns whether the last MoveAndSlide touched a ceiling. |
@@ -173,7 +175,7 @@ Last slide travel, or zero before movement.
 Kind: `method`
 
 ```csharp
-public Electron2D.KinematicCollision2D GetLastSlideCollision()
+public Electron2D.KinematicCollision GetLastSlideCollision()
 ```
 
 #### Summary
@@ -183,6 +185,32 @@ Returns a caller-owned copy of the final slide contact.
 #### Returns
 
 Null when no collision was recorded.
+
+<a id="member-3e76048a5822"></a>
+### `GetLastSlideCollision(Electron2D.KinematicCollision)`
+
+Kind: `method`
+
+```csharp
+public System.Boolean GetLastSlideCollision(Electron2D.KinematicCollision result)
+```
+
+#### Summary
+
+Copies the final slide contact into a reusable caller-owned snapshot.
+
+#### Returns
+
+True when a contact was copied, false when the destination was cleared.
+
+#### Parameters
+
+- `result`: Live destination; cleared when there was no contact.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The destination is null.
+- `T:System.ObjectDisposedException`: The body or destination is disposed.
 
 <a id="member-a25999a0aa86"></a>
 ### `GetPlatformVelocity()`
@@ -250,7 +278,7 @@ Last actual displacement divided by its frame delta.
 Kind: `method`
 
 ```csharp
-public Electron2D.KinematicCollision2D GetSlideCollision(System.Int32 index)
+public Electron2D.KinematicCollision GetSlideCollision(System.Int32 index)
 ```
 
 #### Summary
@@ -268,6 +296,30 @@ The contact snapshot.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The index is outside the last slide list.
+
+<a id="member-28f6033a1d49"></a>
+### `GetSlideCollision(System.Int32, Electron2D.KinematicCollision)`
+
+Kind: `method`
+
+```csharp
+public System.Void GetSlideCollision(System.Int32 index, Electron2D.KinematicCollision result)
+```
+
+#### Summary
+
+Copies one slide contact into a reusable caller-owned snapshot.
+
+#### Parameters
+
+- `index`: Zero-based contact index.
+- `result`: Live destination snapshot.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The destination is null.
+- `T:System.ArgumentOutOfRangeException`: The index is outside the last slide list.
+- `T:System.ObjectDisposedException`: The body or destination is disposed.
 
 <a id="member-3afcbced81b1"></a>
 ### `GetSlideCollisionCount()`
@@ -417,6 +469,10 @@ public System.Boolean MoveAndSlide()
 #### Summary
 
 Moves the body by Velocity over the current frame, sliding and classifying contacts.
+
+#### Remarks
+
+Uses the attached tree's physical duration during a physics frame and its process duration otherwise, independent of this body's callback enablement. Zero duration contributes no velocity travel.
 
 #### Returns
 

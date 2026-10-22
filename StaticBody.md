@@ -21,6 +21,10 @@ A stationary collision body that constrains simulated dynamic bodies.
 public class Electron2D.StaticBody
 ```
 
+### Remarks
+
+Surface velocity authoring commits before selected publication. A partial failure retries current requested values before numerical access, live queries or a nonzero step, including an equal-property assignment after failure. Owner, numerical-borrow and solver/failure preconditions reject before authoring changes, including unchanged assignments. This includes the common terminal state after a local or portable restore failure. Authoring getters remain non-preparing; detachment retains the requested values without repairing the retired attachment.
+
 **Inherits:** [PhysicsBody](PhysicsBody)
 
 [Detailed engine reference](https://github.com/edwardgushchin/Electron2D/blob/main/docs/classes/StaticBody.md)
@@ -32,6 +36,8 @@ public class Electron2D.StaticBody
 | [`public StaticBody()`](#member-377836293023) | constructor | Creates a detached static body with no collision shapes. |
 | [`protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()`](#member-d885ffdcbb80) | method |  |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-b4c49749d494) | method |  |
+| [`public System.Single ConstantAngularVelocity { get; set; }`](#member-b370049f980a) | property | Gets or sets surface rotation speed without rotating the body. |
+| [`public Electron2D.Vector2 ConstantLinearVelocity { get; set; }`](#member-55ae5a010315) | property | Gets or sets global-axis surface velocity without translating the body. |
 | [`public Electron2D.PhysicsMaterial PhysicsMaterialOverride { get; set; }`](#member-413a0fc0006d) | property | Gets or sets a borrowed surface material for every child collision shape. |
 
 ## Member Details
@@ -67,6 +73,60 @@ Kind: `method`
 protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()
 ```
 
+<a id="member-b370049f980a"></a>
+### `ConstantAngularVelocity`
+
+Kind: `property`
+
+```csharp
+public System.Single ConstantAngularVelocity { get; set; }
+```
+
+#### Summary
+
+Gets or sets surface rotation speed without rotating the body.
+
+#### Remarks
+
+Point velocity includes angular speed around the body center of mass. On an AnimatableBody it adds to target motion without changing the target pose. Edits wake touching bodies.
+
+#### Value
+
+Finite radians per second; zero by default. Positive values follow the scene rotation direction.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The velocity is not finite.
+- `T:System.InvalidOperationException`: Access violates the owner thread or solver phase.
+- `T:System.ObjectDisposedException`: The body has been disposed.
+
+<a id="member-55ae5a010315"></a>
+### `ConstantLinearVelocity`
+
+Kind: `property`
+
+```csharp
+public Electron2D.Vector2 ConstantLinearVelocity { get; set; }
+```
+
+#### Summary
+
+Gets or sets global-axis surface velocity without translating the body.
+
+#### Remarks
+
+Contact response and point-velocity queries include this velocity. On an AnimatableBody it adds to target motion without changing the target pose. Edits wake touching bodies.
+
+#### Value
+
+Finite scene units per second; zero by default.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The velocity is not finite.
+- `T:System.InvalidOperationException`: Access violates the owner thread or solver phase.
+- `T:System.ObjectDisposedException`: The body has been disposed.
+
 <a id="member-413a0fc0006d"></a>
 ### `PhysicsMaterialOverride`
 
@@ -91,3 +151,4 @@ Null by default, which uses friction one and bounce zero.
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The assigned material or body has been disposed.
+- `T:System.InvalidOperationException`: Attached mutation is off-owner, inside a numerical hook or after the world has failed, including equal assignments.

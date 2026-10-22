@@ -21,15 +21,19 @@ Controls which nested resources are copied during deep resource duplication.
 public enum Electron2D.DeepDuplicateMode
 ```
 
+### Remarks
+
+The policy applies to ordinary resource edges. Explicit force/never-copy fields override it; ordinary nested Electron2D.Script assets stay shared. Derived hooks copy typed containers independently.
+
 [Detailed engine reference](https://github.com/edwardgushchin/Electron2D/blob/main/docs/classes/DeepDuplicateMode.md)
 
 ## Members
 
 | Member | Kind | Summary |
 | --- | --- | --- |
-| [`public const Electron2D.DeepDuplicateMode All = 2`](#member-29f7c9fde545) | enumValue | Duplicates every nested resource, including resources with external paths. |
-| [`public const Electron2D.DeepDuplicateMode Internal = 1`](#member-2c01ba2d115b) | enumValue | Duplicates only nested resources that are embedded or do not have an external path. |
-| [`public const Electron2D.DeepDuplicateMode None = 0`](#member-71bb1a0997a1) | enumValue | Shares every nested resource while still allowing derived resources to copy their collection containers. |
+| [`public const Electron2D.DeepDuplicateMode All = 2`](#member-29f7c9fde545) | enumValue | Duplicates ordinary nested resources, including external resources, except script assets. |
+| [`public const Electron2D.DeepDuplicateMode Internal = 1`](#member-2c01ba2d115b) | enumValue | Duplicates ordinary built-in nested resources except script assets. |
+| [`public const Electron2D.DeepDuplicateMode None = 0`](#member-71bb1a0997a1) | enumValue | Shares ordinary nested resources while derived hooks copy their collection containers. |
 
 ## Member Details
 
@@ -44,7 +48,7 @@ public const Electron2D.DeepDuplicateMode All = 2
 
 #### Summary
 
-Duplicates every nested resource, including resources with external paths.
+Duplicates ordinary nested resources, including external resources, except script assets.
 
 <a id="member-2c01ba2d115b"></a>
 ### `Internal`
@@ -57,7 +61,7 @@ public const Electron2D.DeepDuplicateMode Internal = 1
 
 #### Summary
 
-Duplicates only nested resources that are embedded or do not have an external path.
+Duplicates ordinary built-in nested resources except script assets.
 
 <a id="member-71bb1a0997a1"></a>
 ### `None`
@@ -70,4 +74,4 @@ public const Electron2D.DeepDuplicateMode None = 0
 
 #### Summary
 
-Shares every nested resource while still allowing derived resources to copy their collection containers.
+Shares ordinary nested resources while derived hooks copy their collection containers.

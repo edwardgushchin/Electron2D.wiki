@@ -34,16 +34,26 @@ The texture is borrowed. Vertex and contour arrays are copied in both directions
 | Member | Kind | Summary |
 | --- | --- | --- |
 | [`public Polygon()`](#member-ffb7d328da96) | constructor | Creates an empty white polygon. |
+| [`public System.Void AddBone(System.String path, System.Single[] weights)`](#member-546c175f5ec4) | method | Appends a bone path and copied per-source-vertex weights. |
+| [`public System.Void ClearBones()`](#member-7787dc88e7b8) | method | Removes every authored bone record. |
 | [`protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()`](#member-50b9dd79596f) | method |  |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-9f9f23252297) | method |  |
+| [`public System.Void EraseBone(System.Int32 index)`](#member-50a1ec7285a9) | method | Removes an indexed record and compacts later records. |
+| [`public System.Int32 GetBoneCount()`](#member-70ced6c52427) | method | Returns the number of authored records, independent of resolved palette membership. |
+| [`public System.String GetBonePath(System.Int32 index)`](#member-b3e712b202fc) | method | Returns a record's path relative to the skeleton. |
+| [`public System.Single[] GetBoneWeights(System.Int32 index)`](#member-a3a3997647c9) | method | Returns an independent copy of a record's weights. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-59689e4276e2) | method |  |
 | [`protected override System.Void OnDraw()`](#member-6444f57ec3d8) | method |  |
+| [`public System.Void SetBonePath(System.Int32 index, System.String path)`](#member-ed05a2a9d2ea) | method | Replaces a record path. |
+| [`public System.Void SetBoneWeights(System.Int32 index, System.Single[] weights)`](#member-4b6cb5ce7211) | method | Replaces a record's copied weights. |
+| [`public System.Boolean Antialiased { get; set; }`](#member-69b2f5d0ccb3) | property | Gets or sets a one-framebuffer-pixel transparent fringe along filled polygon boundaries. |
 | [`public Electron2D.Color Color { get; set; }`](#member-86b533b71c21) | property | Gets or sets the finite uniform fill color used when VertexColors has no complete vertex set. |
 | [`public System.Int32 InternalVertexCount { get; set; }`](#member-49995f4ebc1c) | property | Gets or sets how many trailing vertices are omitted from the default contour. |
 | [`public System.Single InvertBorder { get; set; }`](#member-1ca30566960a) | property | Gets or sets the finite padding of the bounding rectangle used for inverted fill. |
 | [`public System.Boolean InvertEnabled { get; set; }`](#member-96dce6586d53) | property | Gets or sets whether the filled region extends outside the vertex contour to its padded bounds. |
 | [`public Electron2D.Vector2 Offset { get; set; }`](#member-17d2994752c6) | property | Gets or sets the finite local translation applied to every vertex before drawing. |
 | [`public System.Int32[][] Polygons { get; set; }`](#member-a45aeb2add6d) | property | Gets or replaces copied index contours into Vertices. |
+| [`public System.String Skeleton { get; set; }`](#member-48b8713188c3) | property | Gets or sets the scene path of the borrowed skeleton. |
 | [`public Electron2D.Texture Texture { get; set; }`](#member-28d2e8ce4253) | property | Gets or sets the borrowed fill texture. |
 | [`public Electron2D.Vector2 TextureOffset { get; set; }`](#member-a87779c1b412) | property | Gets or sets the finite translation applied to pixel-space texture coordinates. |
 | [`public System.Single TextureRotation { get; set; }`](#member-4b7669ae3480) | property | Gets or sets the finite clockwise texture rotation in radians. |
@@ -67,6 +77,41 @@ public Polygon()
 
 Creates an empty white polygon.
 
+<a id="member-546c175f5ec4"></a>
+### `AddBone(System.String, System.Single[])`
+
+Kind: `method`
+
+```csharp
+public System.Void AddBone(System.String path, System.Single[] weights)
+```
+
+#### Summary
+
+Appends a bone path and copied per-source-vertex weights.
+
+#### Remarks
+
+Weights must match the selected source point count to participate; mismatched records remain authored. Entries are bounded to 4096.
+
+#### Parameters
+
+- `path`: Path relative to the selected skeleton.
+- `weights`: Finite weights; nonpositive values do not contribute. At most four strongest positive influences survive per vertex.
+
+<a id="member-7787dc88e7b8"></a>
+### `ClearBones()`
+
+Kind: `method`
+
+```csharp
+public System.Void ClearBones()
+```
+
+#### Summary
+
+Removes every authored bone record.
+
 <a id="member-50b9dd79596f"></a>
 ### `CreateSceneInstanceFactory()`
 
@@ -85,6 +130,82 @@ Kind: `method`
 protected override System.Void Dispose(System.Boolean disposing)
 ```
 
+<a id="member-50a1ec7285a9"></a>
+### `EraseBone(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Void EraseBone(System.Int32 index)
+```
+
+#### Summary
+
+Removes an indexed record and compacts later records.
+
+#### Parameters
+
+- `index`: Valid record index.
+
+<a id="member-70ced6c52427"></a>
+### `GetBoneCount()`
+
+Kind: `method`
+
+```csharp
+public System.Int32 GetBoneCount()
+```
+
+#### Summary
+
+Returns the number of authored records, independent of resolved palette membership.
+
+#### Returns
+
+Zero initially.
+
+<a id="member-b3e712b202fc"></a>
+### `GetBonePath(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.String GetBonePath(System.Int32 index)
+```
+
+#### Summary
+
+Returns a record's path relative to the skeleton.
+
+#### Returns
+
+The authored path.
+
+#### Parameters
+
+- `index`: Valid record index.
+
+<a id="member-a3a3997647c9"></a>
+### `GetBoneWeights(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Single[] GetBoneWeights(System.Int32 index)
+```
+
+#### Summary
+
+Returns an independent copy of a record's weights.
+
+#### Returns
+
+Copied finite weights.
+
+#### Parameters
+
+- `index`: Valid record index.
+
 <a id="member-59689e4276e2"></a>
 ### `GetPropertyDescriptors()`
 
@@ -102,6 +223,63 @@ Kind: `method`
 ```csharp
 protected override System.Void OnDraw()
 ```
+
+<a id="member-ed05a2a9d2ea"></a>
+### `SetBonePath(System.Int32, System.String)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetBonePath(System.Int32 index, System.String path)
+```
+
+#### Summary
+
+Replaces a record path.
+
+#### Parameters
+
+- `index`: Valid record index.
+- `path`: Scene path relative to the skeleton.
+
+<a id="member-4b6cb5ce7211"></a>
+### `SetBoneWeights(System.Int32, System.Single[])`
+
+Kind: `method`
+
+```csharp
+public System.Void SetBoneWeights(System.Int32 index, System.Single[] weights)
+```
+
+#### Summary
+
+Replaces a record's copied weights.
+
+#### Parameters
+
+- `index`: Valid record index.
+- `weights`: Finite values; mismatched counts do not contribute.
+
+<a id="member-69b2f5d0ccb3"></a>
+### `Antialiased`
+
+Kind: `property`
+
+```csharp
+public System.Boolean Antialiased { get; set; }
+```
+
+#### Summary
+
+Gets or sets a one-framebuffer-pixel transparent fringe along filled polygon boundaries.
+
+#### Remarks
+
+Runs after skinning, transforms and pixel snapping on both canvas backends. Interior triangles and shared contour edges retain their original fill. Texture coordinates and colors extend from each boundary; authored vertex shaders may alter the final width, and custom fragments must preserve interpolated color alpha. Joins are bounded to four framebuffer pixels. Rendering rejects multiply blending, which do not consume coverage alpha.
+
+#### Value
+
+False initially.
 
 <a id="member-86b533b71c21"></a>
 ### `Color`
@@ -225,6 +403,27 @@ Empty by default, meaning one contour in vertex order. Contours with fewer than 
 
 - `T:System.ArgumentNullException`: The outer array or a contour is null.
 - `T:System.ArgumentOutOfRangeException`: A contour index is negative.
+
+<a id="member-48b8713188c3"></a>
+### `Skeleton`
+
+Kind: `property`
+
+```csharp
+public System.String Skeleton { get; set; }
+```
+
+#### Summary
+
+Gets or sets the scene path of the borrowed skeleton.
+
+#### Remarks
+
+Inverted polygons ignore skinning. Bone paths are relative to the selected Skeleton.
+
+#### Value
+
+Empty initially. Paths resolve relative to this polygon; missing or detached skeletons leave its geometry undeformed.
 
 <a id="member-28d2e8ce4253"></a>
 ### `Texture`

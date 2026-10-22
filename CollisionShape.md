@@ -40,10 +40,11 @@ The direct parent must be a Electron2D.CollisionObject for this shape to partici
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-7da409579790) | method |  |
 | [`protected override System.Void OnEnterTree()`](#member-4fa6c57aec73) | method |  |
 | [`protected override System.Void OnNotification(System.Int32 what)`](#member-b0c1b58a084f) | method |  |
+| [`public Electron2D.Color DebugColor { get; set; }`](#member-a99304c4a519) | property | Gets or sets the local geometry color used when scene collision diagnostics are enabled. |
 | [`public System.Boolean Disabled { get; set; }`](#member-b58d18049a50) | property | Gets or sets whether this node contributes collision geometry. |
 | [`public System.Boolean OneWayCollision { get; set; }`](#member-b5848bfeff90) | property | Gets or sets whether a physics body collides only on the side opposite the configured direction. |
 | [`public Electron2D.Vector2 OneWayCollisionDirection { get; set; }`](#member-194ee049996b) | property | Gets or sets the local direction through a one-way collision surface. |
-| [`public System.Single OneWayCollisionMargin { get; set; }`](#member-41b063cc390b) | property | Gets or sets the maximum accepted one-way recovery depth in scene units. |
+| [`public System.Single OneWayCollisionMargin { get; set; }`](#member-41b063cc390b) | property | Gets or sets the base accepted one-way recovery depth in scene units. |
 | [`public Electron2D.Shape Shape { get; set; }`](#member-c6eabc5b642d) | property | Gets or sets the borrowed shape resource, or null to remove collision geometry. |
 
 ## Member Details
@@ -115,6 +116,37 @@ Kind: `method`
 protected override System.Void OnNotification(System.Int32 what)
 ```
 
+#### Remarks
+
+Parent and unparent notifications require the scene owner before changing canvas or geometry ownership.
+
+<a id="member-a99304c4a519"></a>
+### `DebugColor`
+
+Kind: `property`
+
+```csharp
+public Electron2D.Color DebugColor { get; set; }
+```
+
+#### Summary
+
+Gets or sets the local geometry color used when scene collision diagnostics are enabled.
+
+#### Remarks
+
+Disabled geometry uses gray with half the configured alpha. Resource edits and color changes invalidate retained drawing without changing collision participation. The shape resource remains borrowed.
+
+#### Value
+
+The project collision shape color sampled at construction; stored in packed scenes.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A channel is nonfinite.
+- `T:System.ObjectDisposedException`: This node is disposed.
+- `T:System.InvalidOperationException`: The caller is off the scene owner thread.
+
 <a id="member-b58d18049a50"></a>
 ### `Disabled`
 
@@ -185,11 +217,11 @@ public System.Single OneWayCollisionMargin { get; set; }
 
 #### Summary
 
-Gets or sets the maximum accepted one-way recovery depth in scene units.
+Gets or sets the base accepted one-way recovery depth in scene units.
 
 #### Value
 
-One by default; body motion uses at least its own recovery margin.
+One by default; body motion uses at least its own recovery margin, extended by a moving obstacle's linear approach over the last physical step.
 
 #### Exceptions
 
@@ -215,3 +247,4 @@ Null by default. The caller owns any assigned resource.
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The assigned shape or node has been disposed.
+- `T:System.InvalidOperationException`: The assigned resource's server data is borrowed; the property remains unchanged.

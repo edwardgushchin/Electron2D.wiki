@@ -36,6 +36,8 @@ Each consecutive pair of Electron2D.ConcavePolygonShape.Segments forms one fixtu
 | [`public ConcavePolygonShape()`](#member-6bedb1d707b2) | constructor | Creates an empty segment collection with no collision fixtures. |
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-2b30ca4658a6) | method |  |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-e126af7e4d1d) | method |  |
+| [`protected override Electron2D.ShapeGeometry GetGeometryCore()`](#member-30afbf162b07) | method |  |
+| [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-b99e80d8b644) | method |  |
 | [`public override Electron2D.Rect2 GetRect()`](#member-c806d48f3fa3) | method |  |
 | [`public Electron2D.Vector2[] Segments { get; set; }`](#member-8dcfc893f9a3) | property | Gets or sets paired local endpoints for the hollow contour. |
 
@@ -72,6 +74,24 @@ Kind: `method`
 protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
+<a id="member-30afbf162b07"></a>
+### `GetGeometryCore()`
+
+Kind: `method`
+
+```csharp
+protected override Electron2D.ShapeGeometry GetGeometryCore()
+```
+
+<a id="member-b99e80d8b644"></a>
+### `GetPropertyDescriptors()`
+
+Kind: `method`
+
+```csharp
+protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()
+```
+
 <a id="member-c806d48f3fa3"></a>
 ### `GetRect()`
 
@@ -106,3 +126,4 @@ Empty by default. Every consecutive pair forms one independent segment.
 
 - `T:System.ArgumentNullException`: The assigned array is null.
 - `T:System.ArgumentException`: The array has odd length or a coordinate or span exceeds the finite range.
+- `T:System.InvalidOperationException`: A borrower owner, phase or geometry/authoring hook rejects the edit before mutation.

@@ -49,6 +49,7 @@ Messages are copied into this resource and can be registered with Electron2D.Tra
 | [`protected virtual System.String OnGetMessage(System.String source, System.String context)`](#member-71f9fc83ae03) | method | Allows a derived catalog to resolve a singular message before local storage is queried. |
 | [`protected virtual System.String OnGetPluralMessage(System.String source, System.String plural, System.Int64 count, System.String context)`](#member-03cd7f1a3a52) | method | Allows a derived catalog to resolve a plural message before local storage is queried. |
 | [`public System.String Locale { get; set; }`](#member-ba3f6bc026b1) | property | Gets or sets the locale of this catalog. |
+| [`public System.String PluralRulesOverride { get; set; }`](#member-0d2e86b18486) | property | Gets or sets a gettext plural definition overriding the locale rule. |
 | [`public System.Func<System.Int64, System.Int32> PluralSelector { get; set; }`](#member-9f914dead71e) | property | Gets or sets the locale-specific plural-form index selector. |
 
 ## Member Details
@@ -247,7 +248,7 @@ The selected translated form, or an empty string when absent or the count is neg
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: A non-English catalog has multiple forms but no plural selector, or a selector returns an invalid index.
+- `T:System.InvalidOperationException`: The catalog has no applicable plural rule, an expression fails arithmetic, or a selector returns an invalid index.
 - `T:System.ArgumentNullException`: A supplied string is null.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
@@ -346,6 +347,32 @@ A normalized culture name; the default is `en`.
 - `T:System.ArgumentNullException`: The locale is null.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 
+<a id="member-0d2e86b18486"></a>
+### `PluralRulesOverride`
+
+Kind: `property`
+
+```csharp
+public System.String PluralRulesOverride { get; set; }
+```
+
+#### Summary
+
+Gets or sets a gettext plural definition overriding the locale rule.
+
+#### Remarks
+
+Empty or invalid definitions use the automatic locale rule. A caller PluralSelector takes priority. The definition is prepared on assignment and retained in copies and catalog archives.
+
+#### Value
+
+A definition such as `nplurals=2; plural=n!=1;`; initially empty.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The definition is null.
+- `T:System.ObjectDisposedException`: The resource is disposed.
+
 <a id="member-9f914dead71e"></a>
 ### `PluralSelector`
 
@@ -361,11 +388,11 @@ Gets or sets the locale-specific plural-form index selector.
 
 #### Remarks
 
-Supply a selector before resolving plural messages in other locales. The delegate is borrowed and copied by reference.
+Supply a selector to override known rules or resolve an unknown locale. The delegate is borrowed and copied by reference.
 
 #### Value
 
-A selector returning an index into registered forms; null uses English rules only for English locales.
+A selector returning an index into registered forms; null uses an imported definition or the fixed locale-specific catalog rule.
 
 #### Exceptions
 

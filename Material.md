@@ -13,7 +13,7 @@
 
 ## Overview
 
-A resource selecting how canvas geometry is shaded.
+A resource selecting how canvas geometry, writable texture pixels or particle data are shaded.
 
 ## Syntax
 
@@ -28,3 +28,42 @@ Materials are borrowed by nodes; disposing a node does not dispose shared materi
 **Inherits:** [Resource](Resource)
 
 [Detailed engine reference](https://github.com/edwardgushchin/Electron2D/blob/main/docs/classes/Material.md)
+
+## Members
+
+| Member | Kind | Summary |
+| --- | --- | --- |
+| [`protected override System.Void Dispose(System.Boolean disposing)`](#member-51ce5777c974) | method |  |
+| [`public override Electron2D.RID GetRID()`](#member-82aca524cf27) | method | Returns the stable borrowed canvas-material identity, independent of native startup. |
+
+## Member Details
+
+<a id="member-51ce5777c974"></a>
+### `Dispose(System.Boolean)`
+
+Kind: `method`
+
+```csharp
+protected override System.Void Dispose(System.Boolean disposing)
+```
+
+<a id="member-82aca524cf27"></a>
+### `GetRID()`
+
+Kind: `method`
+
+```csharp
+public override Electron2D.RID GetRID()
+```
+
+#### Summary
+
+Returns the stable borrowed canvas-material identity, independent of native startup.
+
+#### Returns
+
+A resource-owned RID for programmable or built-in material consumers.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The material is disposed.

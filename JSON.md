@@ -38,6 +38,7 @@ System.Text.Json.Nodes.JsonNode values belong to this JSON boundary. They are mu
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-5a543cea4e35) | method |  |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-883079bfb2b5) | method |  |
 | [`public static System.Text.Json.Nodes.JsonNode FromNative<T>(T value)`](#member-a305f6d2151b) | method | Converts an explicitly typed native value into JSON-only data. |
+| [`public static System.Text.Json.Nodes.JsonNode FromNative<T>(T value, JsonTypeInfo<T> typeInfo)`](#member-a9ea733477a1) | method | Converts a typed value using compiled JSON metadata. |
 | [`public System.Int32 GetErrorLine()`](#member-e67bb84fcf2d) | method | Gets the zero-based source line of the most recent parse error, or zero after success. |
 | [`public System.String GetErrorMessage()`](#member-ff34e1caa352) | method | Gets the document parser's most recent error, or an empty string after success. |
 | [`public System.String GetParsedText()`](#member-2796b8a449ae) | method | Gets the last source supplied with text retention enabled. |
@@ -45,6 +46,7 @@ System.Text.Json.Nodes.JsonNode values belong to this JSON boundary. They are mu
 | [`public static System.Text.Json.Nodes.JsonNode ParseString(System.String jsonText)`](#member-3fd0f5f9cefa) | method | Parses one document value with the same syntax as Electron2D.JSON.Parse(System.String,System.Boolean), returning null for malformed text and for a valid JSON null. |
 | [`public static System.String Stringify(System.Text.Json.Nodes.JsonNode data, System.String indent = "", System.Boolean sortKeys = true, System.Boolean fullPrecision = false)`](#member-d2bc95aaeb0c) | method | Formats a JSON tree, optionally sorting keys and inserting an arbitrary indent string. |
 | [`public static T ToNative<T>(System.Text.Json.Nodes.JsonNode json)`](#member-fe6c90d35b4e) | method | Converts JSON-only data into a caller-selected native type. |
+| [`public static T ToNative<T>(System.Text.Json.Nodes.JsonNode json, JsonTypeInfo<T> typeInfo)`](#member-fc4fc1c6b18d) | method | Decodes JSON using compiled native-value metadata. |
 | [`public System.Text.Json.Nodes.JsonNode Data { get; set; }`](#member-5155aadb5bac) | property | Gets or replaces the live parsed JSON tree. |
 
 ## Member Details
@@ -104,7 +106,7 @@ Converts an explicitly typed native value into JSON-only data.
 
 #### Remarks
 
-Engine object identity is deliberately not serialized. The caller chooses the model type at compile time.
+Engine object identity is deliberately not serialized. Built-in value types use compiled metadata. Custom models require explicit metadata when JSON reflection is disabled by trimming or ahead-of-time compilation.
 
 #### Returns
 
@@ -117,6 +119,38 @@ An independent mutable JSON tree, or null for a null value.
 #### Exceptions
 
 - `T:System.NotSupportedException`: The type is an engine object or an untyped object container.
+- `T:System.Text.Json.JsonException`: The value cannot be serialized.
+
+<a id="member-a9ea733477a1"></a>
+### `FromNative(T, JsonTypeInfo<T>)`
+
+Kind: `method`
+
+```csharp
+public static System.Text.Json.Nodes.JsonNode FromNative<T>(T value, JsonTypeInfo<T> typeInfo)
+```
+
+#### Summary
+
+Converts a typed value using compiled JSON metadata.
+
+#### Remarks
+
+Property, collection and registered polymorphic derived-type schemas are validated and frozen before conversion.
+
+#### Returns
+
+An independent mutable JSON tree, or null.
+
+#### Parameters
+
+- `value`: The value to snapshot.
+- `typeInfo`: The complete source-generated or explicitly configured serialization schema.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: typeInfo is null.
+- `T:System.NotSupportedException`: The schema contains an untyped or engine-object value.
 - `T:System.Text.Json.JsonException`: The value cannot be serialized.
 
 <a id="member-e67bb84fcf2d"></a>
@@ -266,7 +300,7 @@ Converts JSON-only data into a caller-selected native type.
 
 #### Remarks
 
-The generic destination type is required; arbitrary engine objects and runtime type names are not constructed from JSON.
+The generic destination type is required; arbitrary engine objects and runtime type names are not constructed from JSON. Custom models require explicit metadata when JSON reflection is disabled.
 
 #### Returns
 
@@ -280,6 +314,38 @@ A decoded native value, or the selected type's default for JSON null, including 
 
 - `T:System.NotSupportedException`: The destination is an engine object or an untyped object container.
 - `T:System.Text.Json.JsonException`: The JSON value does not match T.
+
+<a id="member-fc4fc1c6b18d"></a>
+### `ToNative(System.Text.Json.Nodes.JsonNode, JsonTypeInfo<T>)`
+
+Kind: `method`
+
+```csharp
+public static T ToNative<T>(System.Text.Json.Nodes.JsonNode json, JsonTypeInfo<T> typeInfo)
+```
+
+#### Summary
+
+Decodes JSON using compiled native-value metadata.
+
+#### Remarks
+
+Registered polymorphic derived types must satisfy the same concrete non-engine schema boundary.
+
+#### Returns
+
+The decoded value, or the destination default for JSON null.
+
+#### Parameters
+
+- `json`: The JSON tree, or null.
+- `typeInfo`: The complete source-generated or explicitly configured deserialization schema.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: typeInfo is null.
+- `T:System.NotSupportedException`: The schema contains an untyped or engine-object value.
+- `T:System.Text.Json.JsonException`: The document does not match the schema.
 
 <a id="member-5155aadb5bac"></a>
 ### `Data`

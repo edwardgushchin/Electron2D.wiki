@@ -29,9 +29,9 @@ public enum Electron2D.FileCompressionMode
 | --- | --- | --- |
 | [`public const Electron2D.FileCompressionMode Brotli = 4`](#member-8770585377af) | enumValue | Uses the Brotli codec. |
 | [`public const Electron2D.FileCompressionMode Deflate = 1`](#member-d51f5e1dbdda) | enumValue | Uses the DEFLATE codec. |
-| [`public const Electron2D.FileCompressionMode FastLz = 0`](#member-201a550379c3) | enumValue | Uses the FastLZ codec. The current runtime has no FastLZ provider. |
+| [`public const Electron2D.FileCompressionMode FastLz = 0`](#member-201a550379c3) | enumValue | Uses the native FastLZ codec in bounded checksummed file blocks. |
 | [`public const Electron2D.FileCompressionMode Gzip = 3`](#member-97d5b8847edb) | enumValue | Uses the GZip container and DEFLATE codec. |
-| [`public const Electron2D.FileCompressionMode Zstandard = 2`](#member-2b7c4a6dd040) | enumValue | Uses the Zstandard codec. The current runtime has no Zstandard provider. |
+| [`public const Electron2D.FileCompressionMode Zstandard = 2`](#member-2b7c4a6dd040) | enumValue | Uses the native Zstandard codec in bounded checksummed file blocks. |
 
 ## Member Details
 
@@ -72,7 +72,7 @@ public const Electron2D.FileCompressionMode FastLz = 0
 
 #### Summary
 
-Uses the FastLZ codec. The current runtime has no FastLZ provider.
+Uses the native FastLZ codec in bounded checksummed file blocks.
 
 <a id="member-97d5b8847edb"></a>
 ### `Gzip`
@@ -98,4 +98,4 @@ public const Electron2D.FileCompressionMode Zstandard = 2
 
 #### Summary
 
-Uses the Zstandard codec. The current runtime has no Zstandard provider.
+Uses the native Zstandard codec in bounded checksummed file blocks.

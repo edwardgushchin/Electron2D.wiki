@@ -23,7 +23,7 @@ public sealed class Electron2D.Animation
 
 ### Remarks
 
-Author on the scene owner thread. Tracks carry immutable typed descriptors and relative node paths; they never own target nodes. Keys are sorted, equal times replace, and copies have independent containers. Continuous tracks interpolate; discrete tracks hold the last key. Method keys invoke typed callbacks; scalar Bézier keys use time/value handle geometry; child-animation keys control relative players. Capture is evaluated by AnimationMixer. Edits raise Changed except imported metadata. Length defaults to one second.
+Author on the scene owner thread. Tracks carry immutable typed descriptors and relative node paths; they never own target nodes. Keys are sorted, equal times replace, and copies have independent containers. Continuous tracks interpolate; discrete tracks hold the last key. Method keys invoke typed callbacks; scalar Bézier keys use time/value handle geometry; child-animation keys control relative players. Capture is evaluated by AnimationMixer. Edits raise Changed except imported metadata. Length defaults to one second. Resource files require registered typed property and method bindings; audio and child-animation cues use their built-in schemas.
 
 **Inherits:** [Resource](Resource)
 
@@ -77,6 +77,7 @@ Author on the scene owner thread. Tracks carry immutable typed descriptors and r
 | [`public System.Boolean HasMarker(System.String name)`](#member-56e2bb9a170a) | method | Tests marker membership. |
 | [`public System.String MethodTrackGetName(System.Int32 track, System.Int32 key)`](#member-cc27a049c592) | method | Returns a method key's diagnostic name. |
 | [`public TArguments MethodTrackGetParams<TArguments>(System.Int32 track, System.Int32 key)`](#member-08ce616cebc5) | method | Returns a method key's exact typed argument payload. |
+| [`public System.Void Optimize(System.Double allowedVelocityError = 0.01, System.Double allowedAngularError = 0.01, System.Int32 precision = 3)`](#member-dc0bc300c6ee) | method | Removes redundant keys from built-in float, double and Vector2 property curves. |
 | [`public System.Void RemoveMarker(System.String name)`](#member-7dd9ed08f24d) | method | Removes a marker if it exists. |
 | [`public System.Void RemoveTrack(System.Int32 track)`](#member-585d4195f0bc) | method | Removes one track and emits Changed. |
 | [`public System.Void SetMarkerColor(System.String name, Electron2D.Color color)`](#member-0567d086dff7) | method | Changes a marker's finite color. |
@@ -1095,6 +1096,33 @@ The typed payload; custom references remain borrowed.
 - `T:System.ArgumentOutOfRangeException`: An index is invalid or a numeric argument is nonfinite.
 - `T:System.InvalidOperationException`: The track kind differs from the requested operation.
 - `T:System.InvalidCastException`: The track receiver or key payload type differs.
+
+<a id="member-dc0bc300c6ee"></a>
+### `Optimize(System.Double, System.Double, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Void Optimize(System.Double allowedVelocityError = 0.01, System.Double allowedAngularError = 0.01, System.Int32 precision = 3)
+```
+
+#### Summary
+
+Removes redundant keys from built-in float, double and Vector2 property curves.
+
+#### Remarks
+
+Linear, linear-angle and nearest curves participate. Discrete events, cubic curves, custom interpolators and eased segments retain their keys. Nonconstant endpoints remain; constant curves may retain only their first key. Tolerances test adjacent segments and do not bound total positional error. All changes commit before one Changed notification.
+
+#### Parameters
+
+- `allowedVelocityError`: Relative speed tolerance, between zero and one.
+- `allowedAngularError`: Direction tolerance, between zero and one; a dot product must be at least one minus twice this value.
+- `precision`: Decimal precision from zero through fifteen; absolute tolerance is ten to its negative power.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: A tolerance is not finite or outside zero through one, or precision is outside zero through fifteen.
 
 <a id="member-7dd9ed08f24d"></a>
 ### `RemoveMarker(System.String)`

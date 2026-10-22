@@ -23,7 +23,7 @@ public sealed class Electron2D.Engine
 
 ### Remarks
 
-The retained engine object is created once for the process and cannot be disposed. Public operations are static delegates to that object. Use Run to own a windowed scene lifecycle. For embedding, a host attaches one Electron2D.Engine.MainLoop, supplies finite elapsed time to Electron2D.Engine.AdvanceFrame(System.Double), and finally calls Electron2D.Engine.Stop. Runtime lifecycle and frame execution have owner-thread affinity. Configuration properties, metric reads, and named-singleton operations are safe from other threads. Fixed-step and time-scale properties use the process-wide Electron2D.ProjectSettings registry, including active feature overrides. A frame uses one configuration snapshot.
+The retained engine object is created once for the process and cannot be disposed. Public operations are static delegates to that object. Use Run to own a windowed scene lifecycle. For embedding, a host attaches one Electron2D.Engine.MainLoop, supplies finite elapsed time to Electron2D.Engine.AdvanceFrame(System.Double), and finally calls Electron2D.Engine.Stop. Runtime lifecycle and frame execution have owner-thread affinity. Configuration properties, metric reads, and named-singleton operations are safe from other threads. Floating-point snapshots are atomic on 32-bit hosts too. Fixed-step and time-scale properties use the process-wide Electron2D.ProjectSettings registry, including active feature overrides. A frame uses one configuration snapshot.
 
 **Inherits:** [ElectronObject](ElectronObject)
 
@@ -34,27 +34,43 @@ The retained engine object is created once for the process and cannot be dispose
 | Member | Kind | Summary |
 | --- | --- | --- |
 | [`public static System.Boolean AdvanceFrame(System.Double elapsedSeconds)`](#member-423ca24728f7) | method | Advances fixed-step callbacks followed by one process callback. |
+| [`public static Electron2D.ScriptBacktrace[] CaptureScriptBacktraces()`](#member-0a46d8fe8c90) | method | Captures available C# stack metadata for the calling thread. |
+| [`public static System.UInt64 GetFramesDrawn()`](#member-ea82f7bf0325) | method | Gets the number of completed canvas frames since this process-wide engine was created. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-ffc0226eaa75) | method |  |
 | [`public static Electron2D.ElectronObject GetSingleton(System.String name)`](#member-8240a5445753) | method | Gets a named engine singleton. |
 | [`public static T GetSingleton<T>(System.String name)`](#member-48f3caa58888) | method | Gets a named engine singleton and validates its type. |
 | [`public static System.Collections.Generic.IReadOnlyList<System.String> GetSingletonList()`](#member-e772c4bff712) | method | Gets the current engine-singleton names in registration order. |
+| [`public static System.String GetWriteMoviePath()`](#member-2cd5eadc4870) | method | Returns the requested output path during a movie Window lifecycle. |
 | [`public static System.Boolean HasSingleton(System.String name)`](#member-6e64b5a59699) | method | Reports whether a named engine singleton is registered. |
 | [`public static System.Void RegisterSingleton(System.String name, Electron2D.ElectronObject instance)`](#member-f0c8ecfb725f) | method | Registers a named, non-owned engine singleton. |
 | [`public static System.Int32 Run(Electron2D.Window window)`](#member-a3717a617cde) | method | Runs a root window and its scene on the calling main thread until quit or failure. |
+| [`public static System.Int32 Run(Electron2D.Window window, System.String moviePath, System.Int32 fps = 60)`](#member-b2ab508b2282) | method | Runs and consumes a root Window while recording fixed-duration rendered frames and synchronous audio. |
+| [`public static System.Int32 Run(System.Action<Electron2D.Window, System.UInt64> beforeFrame, Electron2D.Window window)`](#member-b5f172f9eab4) | method | Runs a native root with a host input boundary before each scheduler step. |
+| [`public static System.Int32 Run(System.Action<Electron2D.Window, System.UInt64> beforeFrame, Electron2D.Window window, System.String moviePath, System.Int32 fps = 60)`](#member-b9477e13badc) | method | Records fixed-duration frames with host input committed before each scheduler step. |
+| [`public static System.Threading.Tasks.Task<System.Int32> RunAsync(Electron2D.Window window)`](#member-eb5ae14899f2) | method | Runs a root window while yielding to the platform application event loop. |
+| [`public static System.Threading.Tasks.Task<System.Int32> RunAsync(Electron2D.Window window, System.String moviePath, System.Int32 fps = 60)`](#member-6e8471b8cc28) | method | Records a root Window while yielding to its application synchronization context. |
+| [`public static System.Threading.Tasks.Task<System.Int32> RunAsync(System.Action<Electron2D.Window, System.UInt64> beforeFrame, Electron2D.Window window)`](#member-c18daa90f852) | method | Runs an asynchronous native root with a host input boundary before each scheduler step. |
+| [`public static System.Threading.Tasks.Task<System.Int32> RunAsync(System.Action<Electron2D.Window, System.UInt64> beforeFrame, Electron2D.Window window, System.String moviePath, System.Int32 fps = 60)`](#member-340734354f9d) | method | Records asynchronous fixed-duration frames with a host input boundary. |
+| [`public static System.Int32 RunMovie(Electron2D.Window window)`](#member-a459df9cc89f) | method | Records a root Window using the configured movie output path and cadence. |
+| [`public static System.Int32 RunMovie(System.Action<Electron2D.Window, System.UInt64> beforeFrame, Electron2D.Window window)`](#member-5c5377feea9e) | method | Records the configured movie with a host input boundary before every scheduler step. |
+| [`public static System.Threading.Tasks.Task<System.Int32> RunMovieAsync(Electron2D.Window window)`](#member-35974ffd72e8) | method | Records a configured movie while yielding to the application synchronization context. |
+| [`public static System.Threading.Tasks.Task<System.Int32> RunMovieAsync(System.Action<Electron2D.Window, System.UInt64> beforeFrame, Electron2D.Window window)`](#member-de08621149c2) | method | Records the configured asynchronous movie with a host input boundary. |
 | [`public static System.Void Start(Electron2D.MainLoop mainLoop)`](#member-c3d396a19eaf) | method | Attaches and, when necessary, initializes one application loop. |
 | [`public static System.Void Stop()`](#member-30ecbe7da7a1) | method | Finalizes and detaches the current application loop. |
 | [`public static System.Void UnregisterSingleton(System.String name)`](#member-de750d5d6898) | method | Unregisters a named engine singleton without disposing it. |
 | [`protected override System.Void ValidateDisposal()`](#member-4fc852121951) | method |  |
 | [`public static System.String ArchitectureName { get;  }`](#member-ccb76dddc118) | property | Gets the architecture targeted by the current Electron2D process. |
 | [`public static System.Double FramesPerSecond { get;  }`](#member-69cd6e0add53) | property | Gets the most recently measured process-frame rate. |
-| [`public static System.Boolean IsInPhysicsFrame { get;  }`](#member-a7e3e7f880a7) | property | Gets whether the current thread is executing a fixed-step callback. |
+| [`public static System.Boolean IsInPhysicsFrame { get;  }`](#member-a7e3e7f880a7) | property | Gets whether the engine is executing a fixed-step callback. |
 | [`public static Electron2D.MainLoop MainLoop { get;  }`](#member-fa80492d26a7) | property | Gets the currently attached application loop. |
-| [`public static System.Int32 MaxFPS { get; set; }`](#member-0ae53df15e0b) | property | Gets or sets the maximum process cadence used by Run. |
+| [`public static System.Int32 MaxFPS { get; set; }`](#member-0ae53df15e0b) | property | Gets or sets the maximum process cadence used by Run and RunAsync. |
 | [`public static System.Int32 MaxPhysicsStepsPerFrame { get; set; }`](#member-fb938081e18e) | property | Gets or sets the maximum number of fixed-step callbacks run during one process frame. |
 | [`public static System.UInt64 PhysicsFrames { get;  }`](#member-dab68839d402) | property | Gets the number of fixed-step callbacks started since the process-wide engine was created. |
 | [`public static System.Double PhysicsInterpolationFraction { get;  }`](#member-cef72bf4d0b3) | property | Gets the fraction of the current fixed interval remaining after the latest scheduling decision. |
 | [`public static System.Double PhysicsJitterFix { get; set; }`](#member-5b0d158a8983) | property | Gets or sets the tolerance used to smooth fixed-step boundaries against variable frame timing. |
 | [`public static System.Int32 PhysicsTicksPerSecond { get; set; }`](#member-6fb1d8bbbe55) | property | Gets or sets the fixed-step callback frequency. |
+| [`public static System.Boolean PrintErrorMessages { get; set; }`](#member-e6638039dc4e) | property | Gets or sets whether physical engine stderr diagnostics are printed. |
+| [`public static System.Boolean PrintToSTDOUT { get; set; }`](#member-c10c113ec8ac) | property | Gets or sets whether physical engine stdout messages are printed. |
 | [`public static System.UInt64 ProcessFrames { get;  }`](#member-55c8f1c9b74a) | property | Gets the number of process callbacks completed since the process-wide engine was created. |
 | [`public static System.Double TimeScale { get; set; }`](#member-6cb52c736a24) | property | Gets or sets the rate at which game time advances relative to unscaled host time. |
 | [`public static Electron2D.EngineVersionInfo VersionInfo { get;  }`](#member-fdfcdeea2f72) | property | Gets immutable version information for the loaded Electron2D assembly. |
@@ -91,6 +107,48 @@ true if either callback lane asks the host to stop; otherwise false.
 - `T:System.ArgumentOutOfRangeException`: elapsedSeconds is negative, NaN, or infinite.
 - `T:System.InvalidOperationException`: The runtime is not running, the caller is not its owner thread, frame execution is re-entered, or the current time scale would produce a non-finite callback delta.
 - `T:System.Exception`: A loop callback or project-settings event handler throws.
+
+<a id="member-0a46d8fe8c90"></a>
+### `CaptureScriptBacktraces()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.ScriptBacktrace[] CaptureScriptBacktraces()
+```
+
+#### Summary
+
+Captures available C# stack metadata for the calling thread.
+
+#### Remarks
+
+Capture allocates and may block. Source locations require symbols, and trimmed metadata may be unavailable. Live locals/member/global values require a CLR debugger adapter and are not captured.
+
+#### Returns
+
+A caller-owned array containing an immutable snapshot.
+
+<a id="member-ea82f7bf0325"></a>
+### `GetFramesDrawn()`
+
+Kind: `method`
+
+```csharp
+public static System.UInt64 GetFramesDrawn()
+```
+
+#### Summary
+
+Gets the number of completed canvas frames since this process-wide engine was created.
+
+#### Remarks
+
+Headless processing and a disabled automatic render loop add no frames. Explicit ForceDraw still executes and counts a frame. A completed native frame remains counted when a subsequent observer or callback throws.
+
+#### Returns
+
+A thread-safe process-lifetime count, including manual frames and all viewports in one frame.
 
 <a id="member-ffc0226eaa75"></a>
 ### `GetPropertyDescriptors()`
@@ -173,6 +231,23 @@ Gets the current engine-singleton names in registration order.
 
 An immutable snapshot using ordinal, case-sensitive names.
 
+<a id="member-2cd5eadc4870"></a>
+### `GetWriteMoviePath()`
+
+Kind: `method`
+
+```csharp
+public static System.String GetWriteMoviePath()
+```
+
+#### Summary
+
+Returns the requested output path during a movie Window lifecycle.
+
+#### Returns
+
+The unchanged path, or an empty string outside recording startup/teardown.
+
 <a id="member-6e64b5a59699"></a>
 ### `HasSingleton(System.String)`
 
@@ -243,7 +318,7 @@ Runs a root window and its scene on the calling main thread until quit or failur
 
 #### Remarks
 
-The runtime owns the window and children after validation and successful reservation of the idle engine, including failed native startup or scene activation. It opens the native window before ready, pumps events before frames, limits cadence with MaxFPS, finalizes and disposes the scene, then releases native resources. A new window may be run after successful cleanup. Native services opened directly through DisplayServer must finish before teardown; pending asynchronous dialogs can reject native disposal and the error is reported. Manual Start/AdvanceFrame/Stop cannot interfere with this run. Canvas frames are submitted after each successful process step. Project locale and pseudolocalization settings are sampled before native window and scene activation. It does not install process-wide console or termination handlers.
+The runtime owns the window and children after validation and successful reservation of the idle engine, including failed native startup or scene activation. It prepares registered project shader globals while opening the renderer before ready, pumps events before frames, limits cadence with MaxFPS, finalizes and disposes the scene, then releases native resources. A new window may be run after successful cleanup. Native services opened directly through DisplayServer must finish before teardown; pending asynchronous dialogs can reject native disposal and the error is reported. Manual Start/AdvanceFrame/Stop cannot interfere with this run. Canvas frames are submitted after each successful process step. Project locale and pseudolocalization settings are sampled before native window and scene activation. It does not install process-wide console or termination handlers.
 
 #### Returns
 
@@ -258,8 +333,360 @@ The exit code supplied by SceneTree.Quit, or zero for an automatically accepted 
 - `T:System.ArgumentNullException`: window is null.
 - `T:System.ObjectDisposedException`: The supplied window is disposed.
 - `T:System.InvalidOperationException`: The window is not detached, another lifecycle is active, the caller is not the native main thread, or startup fails.
+- `T:System.NotSupportedException`: Browser, iOS and tvOS applications require RunAsync.
 - `T:System.AggregateException`: Several callbacks or cleanup operations fail; all owned cleanup is attempted.
 - `T:System.Exception`: A callback or platform operation fails. All owned cleanup stages are attempted before the error escapes.
+
+<a id="member-b2ab508b2282"></a>
+### `Run(Electron2D.Window, System.String, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Int32 Run(Electron2D.Window window, System.String moviePath, System.Int32 fps = 60)
+```
+
+#### Summary
+
+Runs and consumes a root Window while recording fixed-duration rendered frames and synchronous audio.
+
+#### Remarks
+
+Uses the ordinary window lifecycle, process/physics scheduler and actual renderer. Process delta is 1/fps before TimeScale. Audio mixes synchronously without an output device. MaxFPS waiting is disabled. MovieWriterDisableVSync is sampled before startup and applied before renderer creation. Hook failures abort and cleanup is attempted. Readback/encoding may allocate and block. Other Run ownership rules apply.
+
+#### Returns
+
+The SceneTree quit code after writer, scene and native cleanup.
+
+#### Parameters
+
+- `window`: A live detached root, owned after successful runtime reservation.
+- `moviePath`: Output path accepted by a registered MovieWriter; .png selects PNG/WAV; .avi selects MJPEG/PCM; .ogv selects Theora/Vorbis.
+- `fps`: Positive recording frames per second, initially 60.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The output path is empty.
+- `T:System.ArgumentOutOfRangeException`: FPS is not positive.
+- `T:System.NotSupportedException`: No writer accepts the path, or the platform needs RunAsync.
+- `T:System.Exception`: A lifecycle, writer, rendering or audio operation fails.
+
+<a id="member-b5f172f9eab4"></a>
+### `Run(System.Action<Electron2D.Window, System.UInt64>, Electron2D.Window)`
+
+Kind: `method`
+
+```csharp
+public static System.Int32 Run(System.Action<Electron2D.Window, System.UInt64> beforeFrame, Electron2D.Window window)
+```
+
+#### Summary
+
+Runs a native root with a host input boundary before each scheduler step.
+
+#### Remarks
+
+The callback runs after native event pumping and complete scene readiness, outside scene callbacks and before physics/process. Input.ParseInputEvent commits and delivers before the first step. A quit request skips the pending step. Callback failures follow ordinary owned cleanup. Manual lifecycle reentry rejects. The callback adds no hidden frame, thread or wait; real-time elapsed input includes its duration.
+
+#### Returns
+
+The scene quit code after all owned cleanup.
+
+#### Parameters
+
+- `beforeFrame`: Owner-thread callback receiving the root and the one-based next process-frame index.
+- `window`: A detached root whose ownership follows Run(Window).
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The callback or window is null.
+- `T:System.Exception`: A Run precondition, callback, native operation or cleanup fails.
+
+<a id="member-b9477e13badc"></a>
+### `Run(System.Action<Electron2D.Window, System.UInt64>, Electron2D.Window, System.String, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Int32 Run(System.Action<Electron2D.Window, System.UInt64> beforeFrame, Electron2D.Window window, System.String moviePath, System.Int32 fps = 60)
+```
+
+#### Summary
+
+Records fixed-duration frames with host input committed before each scheduler step.
+
+#### Remarks
+
+Uses the ordinary recording Run lifecycle and fixed cadence. The callback runs after native input pumping and before physics/process, including the first frame; its wall time does not change fixed deltas.
+
+#### Returns
+
+The scene quit code after writer, scene and native cleanup.
+
+#### Parameters
+
+- `beforeFrame`: Owner-thread callback receiving the root and one-based next process-frame index.
+- `window`: A detached root consumed by the recording host.
+- `moviePath`: Output accepted by a registered MovieWriter.
+- `fps`: Positive fixed recording frames per second, initially 60.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The callback or window is null.
+- `T:System.Exception`: A recording precondition, callback, writer or cleanup fails.
+
+<a id="member-eb5ae14899f2"></a>
+### `RunAsync(Electron2D.Window)`
+
+Kind: `method`
+
+```csharp
+public static System.Threading.Tasks.Task<System.Int32> RunAsync(Electron2D.Window window)
+```
+
+#### Summary
+
+Runs a root window while yielding to the platform application event loop.
+
+#### Remarks
+
+Use this entry point on browser, iOS and tvOS main threads. Browser scheduling retains the opening thread; UIKit applications must resume every frame through their main-thread synchronization context. Android applications call it from Application.OnCreate before the runtime's org.electron2d.GameActivity launcher starts; that internal activity runs the scene on its native video thread. Other platforms require a main-thread application synchronization context; console applications use Run instead. Borrowed textures and fonts must remain alive until the task completes. No background game thread is created except the Android platform's required native video entry thread. MaxFPS also applies to asynchronous runs. Registered project shader globals prepare with the renderer before scene readiness. Manual lifecycle operations cannot interfere with an active run, including pending Android startup. If the Android activity is destroyed before native startup, the task is cancelled after its root is disposed and the engine reservation is released. Asynchronous scheduling yields at least once per frame even when MaxFPS is zero.
+
+#### Returns
+
+A task containing the SceneTree quit code after all owned cleanup completes.
+
+#### Parameters
+
+- `window`: A live detached root, whose scene and native resources the runtime owns after startup reservation.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The window is null.
+- `T:System.ObjectDisposedException`: The window is disposed.
+- `T:System.InvalidOperationException`: The window is attached, another run is active, or the application context cannot preserve the native thread.
+- `T:System.AggregateException`: Several callbacks or cleanup stages fail.
+- `T:System.Exception`: A startup, frame or platform operation fails after owned cleanup.
+
+<a id="member-6e8471b8cc28"></a>
+### `RunAsync(Electron2D.Window, System.String, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Threading.Tasks.Task<System.Int32> RunAsync(Electron2D.Window window, System.String moviePath, System.Int32 fps = 60)
+```
+
+#### Summary
+
+Records a root Window while yielding to its application synchronization context.
+
+#### Remarks
+
+Shares RunAsync's main-thread requirements and the recording Run overload's frame/audio contract.
+
+#### Returns
+
+The quit code after all owned cleanup.
+
+#### Parameters
+
+- `window`: A detached root owned after startup reservation.
+- `moviePath`: Output accepted by a registered writer.
+- `fps`: Positive recording cadence.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The path is empty.
+- `T:System.ArgumentOutOfRangeException`: FPS is not positive.
+- `T:System.InvalidOperationException`: No application synchronization context retains the native main thread.
+- `T:System.Exception`: A lifecycle, writer, rendering or audio operation fails.
+
+<a id="member-c18daa90f852"></a>
+### `RunAsync(System.Action<Electron2D.Window, System.UInt64>, Electron2D.Window)`
+
+Kind: `method`
+
+```csharp
+public static System.Threading.Tasks.Task<System.Int32> RunAsync(System.Action<Electron2D.Window, System.UInt64> beforeFrame, Electron2D.Window window)
+```
+
+#### Summary
+
+Runs an asynchronous native root with a host input boundary before each scheduler step.
+
+#### Remarks
+
+Shares the synchronous host callback ordering and RunAsync's platform synchronization requirements. Android retains the callback through pending startup and releases it on cancellation or terminal cleanup.
+
+#### Returns
+
+The scene quit code after all owned cleanup.
+
+#### Parameters
+
+- `beforeFrame`: Owner-thread callback receiving the root and one-based next process-frame index.
+- `window`: A detached root whose ownership follows RunAsync(Window).
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The callback or window is null.
+- `T:System.Exception`: A RunAsync precondition, callback, native operation or cleanup fails.
+
+<a id="member-340734354f9d"></a>
+### `RunAsync(System.Action<Electron2D.Window, System.UInt64>, Electron2D.Window, System.String, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Threading.Tasks.Task<System.Int32> RunAsync(System.Action<Electron2D.Window, System.UInt64> beforeFrame, Electron2D.Window window, System.String moviePath, System.Int32 fps = 60)
+```
+
+#### Summary
+
+Records asynchronous fixed-duration frames with a host input boundary.
+
+#### Remarks
+
+Shares recording and asynchronous platform requirements; no callback executes before scene readiness.
+
+#### Returns
+
+The scene quit code after all owned cleanup.
+
+#### Parameters
+
+- `beforeFrame`: Owner-thread callback receiving the root and one-based next process-frame index.
+- `window`: A detached root consumed by the recording host.
+- `moviePath`: Output accepted by a registered MovieWriter.
+- `fps`: Positive fixed recording frames per second, initially 60.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The callback or window is null.
+- `T:System.Exception`: A recording precondition, callback, writer or cleanup fails.
+
+<a id="member-a459df9cc89f"></a>
+### `RunMovie(Electron2D.Window)`
+
+Kind: `method`
+
+```csharp
+public static System.Int32 RunMovie(Electron2D.Window window)
+```
+
+#### Summary
+
+Records a root Window using the configured movie output path and cadence.
+
+#### Remarks
+
+Samples MovieWriterFile and MovieWriterFPS with active feature overrides before startup. Setting a movie path does not enable recording for ordinary Run calls. Explicit recording Run arguments take precedence over these settings. Shares the recording Run lifecycle and failure contract.
+
+#### Returns
+
+The scene quit code after writer, scene and native cleanup.
+
+#### Parameters
+
+- `window`: A detached root owned after successful runtime reservation.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The configured movie file is blank.
+- `T:System.Exception`: A recording Run precondition, lifecycle or output operation fails.
+
+<a id="member-5c5377feea9e"></a>
+### `RunMovie(System.Action<Electron2D.Window, System.UInt64>, Electron2D.Window)`
+
+Kind: `method`
+
+```csharp
+public static System.Int32 RunMovie(System.Action<Electron2D.Window, System.UInt64> beforeFrame, Electron2D.Window window)
+```
+
+#### Summary
+
+Records the configured movie with a host input boundary before every scheduler step.
+
+#### Remarks
+
+Samples the same path and FPS settings as RunMovie(Window), retaining the callback ordering above.
+
+#### Returns
+
+The scene quit code after all owned cleanup.
+
+#### Parameters
+
+- `beforeFrame`: Owner-thread callback receiving the root and one-based next process-frame index.
+- `window`: A detached root consumed by the recording host.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The callback or window is null.
+- `T:System.Exception`: Configuration, recording, callbacks or cleanup fail.
+
+<a id="member-35974ffd72e8"></a>
+### `RunMovieAsync(Electron2D.Window)`
+
+Kind: `method`
+
+```csharp
+public static System.Threading.Tasks.Task<System.Int32> RunMovieAsync(Electron2D.Window window)
+```
+
+#### Summary
+
+Records a configured movie while yielding to the application synchronization context.
+
+#### Remarks
+
+Samples the same project settings as RunMovie. Shares RunAsync's native-main-thread requirements.
+
+#### Returns
+
+The quit code after all owned cleanup.
+
+#### Parameters
+
+- `window`: A detached root owned after successful runtime reservation.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The configured movie file is blank.
+- `T:System.Exception`: A recording RunAsync precondition, lifecycle or output operation fails.
+
+<a id="member-de08621149c2"></a>
+### `RunMovieAsync(System.Action<Electron2D.Window, System.UInt64>, Electron2D.Window)`
+
+Kind: `method`
+
+```csharp
+public static System.Threading.Tasks.Task<System.Int32> RunMovieAsync(System.Action<Electron2D.Window, System.UInt64> beforeFrame, Electron2D.Window window)
+```
+
+#### Summary
+
+Records the configured asynchronous movie with a host input boundary.
+
+#### Remarks
+
+Samples RunMovieAsync(Window)'s configuration and retains the asynchronous recording contract.
+
+#### Returns
+
+The scene quit code after all owned cleanup.
+
+#### Parameters
+
+- `beforeFrame`: Owner-thread callback receiving the root and one-based next process-frame index.
+- `window`: A detached root consumed by the recording host.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The callback or window is null.
+- `T:System.Exception`: Configuration, recording, callbacks or cleanup fail.
 
 <a id="member-c3d396a19eaf"></a>
 ### `Start(Electron2D.MainLoop)`
@@ -398,7 +825,11 @@ public static System.Boolean IsInPhysicsFrame { get;  }
 
 #### Summary
 
-Gets whether the current thread is executing a fixed-step callback.
+Gets whether the engine is executing a fixed-step callback.
+
+#### Remarks
+
+This process-wide phase snapshot does not grant the calling thread access to owner-thread scene or physics operations.
 
 #### Value
 
@@ -432,7 +863,7 @@ public static System.Int32 MaxFPS { get; set; }
 
 #### Summary
 
-Gets or sets the maximum process cadence used by Run.
+Gets or sets the maximum process cadence used by Run and RunAsync.
 
 #### Remarks
 
@@ -461,7 +892,7 @@ Gets or sets the maximum number of fixed-step callbacks run during one process f
 
 #### Remarks
 
-Limiting catch-up avoids an unbounded spiral after a long host stall. Excess whole fixed steps are discarded; the remaining fractional time is preserved for interpolation. Assignment writes Electron2D.ProjectSettings.MaxPhysicsStepsPerFrame.
+Limiting catch-up avoids an unbounded spiral after a long host stall. Excess whole fixed steps are discarded; the remaining fractional time is preserved for interpolation. Assignment writes Electron2D.ProjectSettings.MaxPhysicsStepsPerFrame. The effective value is sampled once at the start of each host frame; a callback edit affects the next host frame.
 
 #### Value
 
@@ -524,7 +955,7 @@ Gets or sets the tolerance used to smooth fixed-step boundaries against variable
 
 #### Remarks
 
-A value of zero disables tolerance-based clock adjustment. Values above `2` are accepted but can make timing noticeably less responsive. Custom interpolation commonly uses zero. Assignment writes Electron2D.ProjectSettings.PhysicsJitterFix; negative input is clamped to zero before storage.
+A value of zero disables tolerance-based clock adjustment. Values above `2` are accepted but can make timing noticeably less responsive. Custom interpolation commonly uses zero. Assignment writes Electron2D.ProjectSettings.PhysicsJitterFix; negative input is clamped to zero before storage. The effective value is sampled once at the start of each host frame.
 
 #### Value
 
@@ -559,6 +990,44 @@ The number of physics callback opportunities per unscaled second. The default is
 
 - `T:System.ArgumentOutOfRangeException`: The assigned value is less than or equal to zero.
 
+<a id="member-e6638039dc4e"></a>
+### `PrintErrorMessages`
+
+Kind: `property`
+
+```csharp
+public static System.Boolean PrintErrorMessages { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether physical engine stderr diagnostics are printed.
+
+#### Value
+
+True initially. Registered loggers still receive errors when false.
+
+<a id="member-c10c113ec8ac"></a>
+### `PrintToSTDOUT`
+
+Kind: `property`
+
+```csharp
+public static System.Boolean PrintToSTDOUT { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether physical engine stdout messages are printed.
+
+#### Remarks
+
+Applies to engine ingress and an attached native log stream; arbitrary host Console writes retain ordinary C# behavior. Changing the flag does not initialize a native window.
+
+#### Value
+
+True initially. Registered loggers still receive messages when false.
+
 <a id="member-55c8f1c9b74a"></a>
 ### `ProcessFrames`
 
@@ -591,7 +1060,7 @@ Gets or sets the rate at which game time advances relative to unscaled host time
 
 #### Remarks
 
-This multiplier changes the deltas supplied to process and fixed-step callbacks. It does not change how often those callbacks are scheduled. Extremely large values reduce temporal precision and should be avoided.
+This multiplier changes the deltas supplied to process and fixed-step callbacks. It does not change how often those callbacks are scheduled. It is sampled once per host frame, so all catch-up callbacks retain the same multiplier even when a callback edits it. Extremely large values reduce temporal precision and should be avoided.
 
 #### Value
 

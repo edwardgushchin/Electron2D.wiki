@@ -34,7 +34,6 @@ public sealed class Electron2D.AnimationNodeTimeScale
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-9514c50d576e) | method |  |
 | [`protected override System.String OnGetCaption()`](#member-1a2bdef1e984) | method |  |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.AnimationParameter> OnGetParameterList()`](#member-a794a7c7ed35) | method |  |
-| [`protected override System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)`](#member-cf8b88a3d18e) | method |  |
 
 ## Member Details
 
@@ -93,13 +92,4 @@ Kind: `method`
 
 ```csharp
 protected override System.Collections.Generic.IEnumerable<Electron2D.AnimationParameter> OnGetParameterList()
-```
-
-<a id="member-cf8b88a3d18e"></a>
-### `OnProcess(System.Double, System.Boolean, System.Boolean, System.Boolean)`
-
-Kind: `method`
-
-```csharp
-protected override System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)
 ```

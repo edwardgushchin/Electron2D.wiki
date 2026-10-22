@@ -194,6 +194,7 @@ A new caller-owned playback that borrows this resource.
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The stream is disposed.
+- `T:System.InvalidOperationException`: The factory returns invalid state or composite callbacks exceed their recursion bounds.
 
 <a id="member-7deb0dbe1bb0"></a>
 ### `IsMetaStream()`

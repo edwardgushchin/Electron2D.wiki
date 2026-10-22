@@ -23,7 +23,7 @@ public class Electron2D.AnimationTree
 
 ### Remarks
 
-Graph assets are borrowed. Parameter cells, clocks, connections and scratch belong to each tree/path. Defaults are deterministic blending and nearest continuous sampling of discrete tracks. Topology edits prepare a new graph before evaluation. No scene factory or disk format is supplied for graph state.
+Graph assets are borrowed. Parameter cells, clocks, connections and scratch belong to each tree/path. Defaults are deterministic blending and nearest continuous sampling of discrete tracks. Topology edits prepare a new graph before evaluation. Exact built-in scene files store graph definitions and authored writable cells; clocks, read-only diagnostics and per-path playback owners remain transient.
 
 **Inherits:** [AnimationMixer](AnimationMixer)
 
@@ -35,13 +35,12 @@ Graph assets are borrowed. Parameter cells, clocks, connections and scratch belo
 | --- | --- | --- |
 | [`public AnimationTree()`](#member-16af00ad541a) | constructor | Initializes deterministic mixing and ForceContinuous discrete evaluation. |
 | [`public event System.Action AnimationPlayerChanged`](#member-66f5922458d1) | event | Occurs after assigning the animation-player path. |
+| [`protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()`](#member-bc71af2e17cd) | method |  |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-b7d45b19b59b) | method |  |
 | [`public TValue GetParameter<TValue>(System.String nodePath, AnimationParameter<TValue> parameter)`](#member-5d05211ea28a) | method | Reads a declared typed parameter at a graph-node path. |
-| [`public Electron2D.AnimationMixer.AnimationCallbackModeProcess GetProcessCallback()`](#member-397b13188e75) | method | Returns the inherited automatic animation update phase. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-8827b39e6e59) | method |  |
 | [`protected override System.Void OnNotification(System.Int32 what)`](#member-743dd227feac) | method |  |
 | [`public System.Void SetParameter<TValue>(System.String nodePath, AnimationParameter<TValue> parameter, TValue value)`](#member-f133cbb5cd92) | method | Writes a declared, externally writable typed graph parameter. |
-| [`public System.Void SetProcessCallback(Electron2D.AnimationMixer.AnimationCallbackModeProcess mode)`](#member-711f78676212) | method | Sets the inherited automatic animation update phase. |
 | [`public System.String AnimPlayer { get; set; }`](#member-f36dc1c3e476) | property | Gets or sets the relative scene path to an optional AnimationPlayer library provider. |
 | [`public Electron2D.AnimationRootNode TreeRoot { get; set; }`](#member-7b584cefb567) | property | Gets or sets the borrowed graph root; null disables graph output. |
 
@@ -76,6 +75,15 @@ public event System.Action AnimationPlayerChanged
 #### Summary
 
 Occurs after assigning the animation-player path.
+
+<a id="member-bc71af2e17cd"></a>
+### `CreateSceneInstanceFactory()`
+
+Kind: `method`
+
+```csharp
+protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
+```
 
 <a id="member-b7d45b19b59b"></a>
 ### `Dispose(System.Boolean)`
@@ -114,27 +122,6 @@ The per-tree value.
 - `T:System.InvalidOperationException`: Processing context is absent, an input is disconnected, or an external write targets a read-only slot.
 - `T:System.Collections.Generic.KeyNotFoundException`: The graph-node path is absent.
 - `T:System.ArgumentException`: The typed key is absent from the selected node schema.
-
-<a id="member-397b13188e75"></a>
-### `GetProcessCallback()`
-
-Kind: `method`
-
-```csharp
-public Electron2D.AnimationMixer.AnimationCallbackModeProcess GetProcessCallback()
-```
-
-#### Summary
-
-Returns the inherited automatic animation update phase.
-
-#### Returns
-
-The current phase.
-
-#### Exceptions
-
-- `T:System.ObjectDisposedException`: This resource/controller or a required borrowed resource has been disposed.
 
 <a id="member-8827b39e6e59"></a>
 ### `GetPropertyDescriptors()`
@@ -178,27 +165,6 @@ Writes a declared, externally writable typed graph parameter.
 - `T:System.ObjectDisposedException`: This resource/controller or a required borrowed resource has been disposed.
 - `T:System.InvalidOperationException`: Processing context is absent, an input is disconnected, or an external write targets a read-only slot.
 - `T:System.ArgumentException`: The typed key is absent from the selected node schema.
-
-<a id="member-711f78676212"></a>
-### `SetProcessCallback(Electron2D.AnimationMixer.AnimationCallbackModeProcess)`
-
-Kind: `method`
-
-```csharp
-public System.Void SetProcessCallback(Electron2D.AnimationMixer.AnimationCallbackModeProcess mode)
-```
-
-#### Summary
-
-Sets the inherited automatic animation update phase.
-
-#### Parameters
-
-- `mode`: A defined phase.
-
-#### Exceptions
-
-- `T:System.ObjectDisposedException`: This resource/controller or a required borrowed resource has been disposed.
 
 <a id="member-f36dc1c3e476"></a>
 ### `AnimPlayer`

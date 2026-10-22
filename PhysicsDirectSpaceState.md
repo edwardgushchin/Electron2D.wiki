@@ -18,12 +18,12 @@ Queries the live solver state of one two-dimensional physics space.
 ## Syntax
 
 ```csharp
-public sealed class Electron2D.PhysicsDirectSpaceState
+public class Electron2D.PhysicsDirectSpaceState
 ```
 
 ### Remarks
 
-A view becomes unusable when its owning space is freed. Queries require that space's owner thread and cannot run during its solver step.
+A view becomes unusable when its owning space is freed. Queries require that space's owner thread and cannot run during its solver step. Built-in views use that space's selected implementation and prepared scratch storage. Consumer implementations derive from PhysicsDirectSpaceStateExtension; inherited public queries dispatch its guarded typed hooks. Disposal rejects while the bound world's numerical implementation is borrowed, including status and factory hooks. A bound backend may use readonly queries during initialization; its context remains inactive and cannot step, bind colliders or release until initialization completes.
 
 **Inherits:** [ElectronObject](ElectronObject)
 
@@ -33,43 +33,51 @@ A view becomes unusable when its owning space is freed. Queries require that spa
 
 | Member | Kind | Summary |
 | --- | --- | --- |
-| [`public System.ValueTuple<System.Single, System.Single> CastMotion(Electron2D.PhysicsShapeQueryParameters2D parameters)`](#member-9a405f5a7680) | method | Finds safe and unsafe fractions of a shape's requested global motion. |
-| [`public Electron2D.Vector2[] CollideShape(Electron2D.PhysicsShapeQueryParameters2D parameters, System.Int32 maxResults = 32)`](#member-1155bbd5d9d4) | method | Returns contact-point pairs between a shape and eligible space colliders. |
-| [`public System.Nullable<Electron2D.PhysicsRestInfo2D> GetRestInfo(Electron2D.PhysicsShapeQueryParameters2D parameters)`](#member-14fecd2de161) | method | Returns the deepest contact across the shape's pose and motion, with collider velocity. |
-| [`public Electron2D.PhysicsPointResult2D[] IntersectPoint(Electron2D.PhysicsPointQueryParameters2D parameters, System.Int32 maxResults = 32)`](#member-c95fffb7635c) | method | Finds filled shapes containing a global point. |
-| [`public System.Nullable<Electron2D.PhysicsRayResult2D> IntersectRay(Electron2D.PhysicsRayQueryParameters2D parameters)`](#member-53902fd065ed) | method | Finds the nearest eligible collider along a ray. |
-| [`public Electron2D.PhysicsShapeResult2D[] IntersectShape(Electron2D.PhysicsShapeQueryParameters2D parameters, System.Int32 maxResults = 32)`](#member-7c977081d3a5) | method | Finds collider shape owners intersected by a query shape or its motion. |
+| [`public System.ValueTuple<System.Single, System.Single> CastMotion(Electron2D.PhysicsShapeQueryParameters parameters)`](#member-43778f53a472) | method | Finds safe and unsafe fractions of a shape's requested global motion. |
+| [`public Electron2D.Vector2[] CollideShape(Electron2D.PhysicsShapeQueryParameters parameters, System.Int32 maxResults = 32)`](#member-83b6fe43e5c6) | method | Returns contact-point pairs between a shape and eligible space colliders. |
+| [`public System.Int32 CollideShape(Electron2D.PhysicsShapeQueryParameters parameters, System.Span<Electron2D.Vector2> results)`](#member-e5003f7f33b5) | method | Copies ordered query/collider contact-point pairs into caller-owned storage. |
+| [`public System.Nullable<Electron2D.PhysicsRestInfo> GetRestInfo(Electron2D.PhysicsShapeQueryParameters parameters)`](#member-f2987f247f98) | method | Returns the deepest contact across the shape's pose and motion, with collider velocity. |
+| [`public Electron2D.PhysicsPointResult[] IntersectPoint(Electron2D.PhysicsPointQueryParameters parameters, System.Int32 maxResults = 32)`](#member-4a373e2f8c2b) | method | Finds filled shapes containing a global point. |
+| [`public System.Int32 IntersectPoint(Electron2D.PhysicsPointQueryParameters parameters, System.Span<Electron2D.PhysicsPointResult> results)`](#member-4598b7186d7b) | method | Copies ordered unique point-query hits into caller-owned storage. |
+| [`public System.Nullable<Electron2D.PhysicsRayResult> IntersectRay(Electron2D.PhysicsRayQueryParameters parameters)`](#member-28c04cbc6019) | method | Finds the nearest eligible collider along a ray. |
+| [`public Electron2D.PhysicsShapeResult[] IntersectShape(Electron2D.PhysicsShapeQueryParameters parameters, System.Int32 maxResults = 32)`](#member-466e4a026822) | method | Finds collider shape owners intersected by a query shape or its motion. |
+| [`public System.Int32 IntersectShape(Electron2D.PhysicsShapeQueryParameters parameters, System.Span<Electron2D.PhysicsShapeResult> results)`](#member-c68651b697f1) | method | Copies ordered unique collider shape-owner hits into caller-owned storage. |
+| [`protected override System.Void ValidateDisposal()`](#member-952b03060be4) | method |  |
 
 ## Member Details
 
-<a id="member-9a405f5a7680"></a>
-### `CastMotion(Electron2D.PhysicsShapeQueryParameters2D)`
+<a id="member-43778f53a472"></a>
+### `CastMotion(Electron2D.PhysicsShapeQueryParameters)`
 
 Kind: `method`
 
 ```csharp
-public System.ValueTuple<System.Single, System.Single> CastMotion(Electron2D.PhysicsShapeQueryParameters2D parameters)
+public System.ValueTuple<System.Single, System.Single> CastMotion(Electron2D.PhysicsShapeQueryParameters parameters)
 ```
 
 #### Summary
 
 Finds safe and unsafe fractions of a shape's requested global motion.
 
+#### Remarks
+
+Built-in shape sweeps bracket geometric boundaries; the safe/unsafe interval uses eight adaptive refinements, with closer refinement near either endpoint and a more accurate first-touch sample where available. Circle sweeps retain geometric entry over displacements much larger than their radius. Initial overlap uses the authored margin and geometric distance tolerance, independently of solver contact padding. Displacement follows the resource-family rules of PhysicsShapeQueryParameters.Motion.
+
 #### Returns
 
-(1, 1) when no new collision occurs; initial overlaps are ignored.
+(1, 1) when no new collision occurs; initial overlaps are ignored across every piece of each logical collider shape.
 
 #### Parameters
 
 - `parameters`: A live query shape, pose, motion, margin and filters.
 
-<a id="member-1155bbd5d9d4"></a>
-### `CollideShape(Electron2D.PhysicsShapeQueryParameters2D, System.Int32)`
+<a id="member-83b6fe43e5c6"></a>
+### `CollideShape(Electron2D.PhysicsShapeQueryParameters, System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public Electron2D.Vector2[] CollideShape(Electron2D.PhysicsShapeQueryParameters2D parameters, System.Int32 maxResults = 32)
+public Electron2D.Vector2[] CollideShape(Electron2D.PhysicsShapeQueryParameters parameters, System.Int32 maxResults = 32)
 ```
 
 #### Summary
@@ -89,18 +97,55 @@ A caller-owned even array: query point first, collider point second for each pai
 
 - `T:System.ArgumentOutOfRangeException`: The maximum is negative.
 
-<a id="member-14fecd2de161"></a>
-### `GetRestInfo(Electron2D.PhysicsShapeQueryParameters2D)`
+<a id="member-e5003f7f33b5"></a>
+### `CollideShape(Electron2D.PhysicsShapeQueryParameters, System.Span<Electron2D.Vector2>)`
 
 Kind: `method`
 
 ```csharp
-public System.Nullable<Electron2D.PhysicsRestInfo2D> GetRestInfo(Electron2D.PhysicsShapeQueryParameters2D parameters)
+public System.Int32 CollideShape(Electron2D.PhysicsShapeQueryParameters parameters, System.Span<Electron2D.Vector2> results)
+```
+
+#### Summary
+
+Copies ordered query/collider contact-point pairs into caller-owned storage.
+
+#### Remarks
+
+Reuses prepared query scratch capacity and creates no output array. Pair ordering and query errors match the array overload.
+
+#### Returns
+
+The number of pairs written, at most half the destination length. Unused elements are unchanged.
+
+#### Parameters
+
+- `parameters`: The live shape, pose, motion, margin and filters.
+- `results`: Destination points; only complete pairs are written.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: Parameters are null.
+- `T:System.ArgumentException`: The shape RID is invalid or query geometry is invalid.
+- `T:System.InvalidOperationException`: The caller is off-owner or the space is stepping.
+- `T:System.ObjectDisposedException`: The view or required shape/parameters are disposed.
+
+<a id="member-f2987f247f98"></a>
+### `GetRestInfo(Electron2D.PhysicsShapeQueryParameters)`
+
+Kind: `method`
+
+```csharp
+public System.Nullable<Electron2D.PhysicsRestInfo> GetRestInfo(Electron2D.PhysicsShapeQueryParameters parameters)
 ```
 
 #### Summary
 
 Returns the deepest contact across the shape's pose and motion, with collider velocity.
+
+#### Remarks
+
+Displacement follows the resource-family rules of PhysicsShapeQueryParameters.Motion; boundary contacts use the finite shape endpoint.
 
 #### Returns
 
@@ -110,13 +155,13 @@ A typed contact, or null when the shape touches no eligible collider.
 
 - `parameters`: A live shape, pose, global motion, margin and filters.
 
-<a id="member-c95fffb7635c"></a>
-### `IntersectPoint(Electron2D.PhysicsPointQueryParameters2D, System.Int32)`
+<a id="member-4a373e2f8c2b"></a>
+### `IntersectPoint(Electron2D.PhysicsPointQueryParameters, System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public Electron2D.PhysicsPointResult2D[] IntersectPoint(Electron2D.PhysicsPointQueryParameters2D parameters, System.Int32 maxResults = 32)
+public Electron2D.PhysicsPointResult[] IntersectPoint(Electron2D.PhysicsPointQueryParameters parameters, System.Int32 maxResults = 32)
 ```
 
 #### Summary
@@ -139,18 +184,54 @@ A caller-owned array of typed collider hits, empty when none qualify.
 - `T:System.InvalidOperationException`: The caller is off-owner or the world is stepping.
 - `T:System.ObjectDisposedException`: The view has been disposed.
 
-<a id="member-53902fd065ed"></a>
-### `IntersectRay(Electron2D.PhysicsRayQueryParameters2D)`
+<a id="member-4598b7186d7b"></a>
+### `IntersectPoint(Electron2D.PhysicsPointQueryParameters, System.Span<Electron2D.PhysicsPointResult>)`
 
 Kind: `method`
 
 ```csharp
-public System.Nullable<Electron2D.PhysicsRayResult2D> IntersectRay(Electron2D.PhysicsRayQueryParameters2D parameters)
+public System.Int32 IntersectPoint(Electron2D.PhysicsPointQueryParameters parameters, System.Span<Electron2D.PhysicsPointResult> results)
+```
+
+#### Summary
+
+Copies ordered unique point-query hits into caller-owned storage.
+
+#### Remarks
+
+Reuses prepared query scratch capacity and creates no output array.
+
+#### Returns
+
+The written count. Remaining elements are unchanged; excess hits are truncated in RID/index order.
+
+#### Parameters
+
+- `parameters`: The global point and collider filters.
+- `results`: Destination storage; its length is the maximum result count.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: Parameters are null.
+- `T:System.InvalidOperationException`: The caller is off-owner or the world is stepping.
+- `T:System.ObjectDisposedException`: The view has been disposed.
+
+<a id="member-28c04cbc6019"></a>
+### `IntersectRay(Electron2D.PhysicsRayQueryParameters)`
+
+Kind: `method`
+
+```csharp
+public System.Nullable<Electron2D.PhysicsRayResult> IntersectRay(Electron2D.PhysicsRayQueryParameters parameters)
 ```
 
 #### Summary
 
 Finds the nearest eligible collider along a ray.
+
+#### Remarks
+
+Origin containment applies to the complete logical shape, including compound polygon pieces. Inside hits are skipped unless enabled; enabled inside hits use the origin and a zero normal.
 
 #### Returns
 
@@ -166,13 +247,13 @@ The nearest typed hit, or null when the ray finds none.
 - `T:System.InvalidOperationException`: The caller is off-owner or the world is stepping.
 - `T:System.ObjectDisposedException`: The view has been disposed.
 
-<a id="member-7c977081d3a5"></a>
-### `IntersectShape(Electron2D.PhysicsShapeQueryParameters2D, System.Int32)`
+<a id="member-466e4a026822"></a>
+### `IntersectShape(Electron2D.PhysicsShapeQueryParameters, System.Int32)`
 
 Kind: `method`
 
 ```csharp
-public Electron2D.PhysicsShapeResult2D[] IntersectShape(Electron2D.PhysicsShapeQueryParameters2D parameters, System.Int32 maxResults = 32)
+public Electron2D.PhysicsShapeResult[] IntersectShape(Electron2D.PhysicsShapeQueryParameters parameters, System.Int32 maxResults = 32)
 ```
 
 #### Summary
@@ -191,3 +272,45 @@ A caller-owned array of unique collider shape-owner results.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The maximum count is negative.
+
+<a id="member-c68651b697f1"></a>
+### `IntersectShape(Electron2D.PhysicsShapeQueryParameters, System.Span<Electron2D.PhysicsShapeResult>)`
+
+Kind: `method`
+
+```csharp
+public System.Int32 IntersectShape(Electron2D.PhysicsShapeQueryParameters parameters, System.Span<Electron2D.PhysicsShapeResult> results)
+```
+
+#### Summary
+
+Copies ordered unique collider shape-owner hits into caller-owned storage.
+
+#### Remarks
+
+Reuses prepared query scratch when switching live resources; no output array is created. Ownership and query errors match the array overload.
+
+#### Returns
+
+The written count. Remaining elements are unchanged; excess hits are truncated in RID/index order.
+
+#### Parameters
+
+- `parameters`: The live shape, pose, motion, margin and filters.
+- `results`: Destination storage; its length is the maximum result count.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: Parameters are null.
+- `T:System.ArgumentException`: The shape RID is invalid or query geometry is invalid.
+- `T:System.InvalidOperationException`: The caller is off-owner or the space is stepping.
+- `T:System.ObjectDisposedException`: The view or required shape/parameters are disposed.
+
+<a id="member-952b03060be4"></a>
+### `ValidateDisposal()`
+
+Kind: `method`
+
+```csharp
+protected override System.Void ValidateDisposal()
+```

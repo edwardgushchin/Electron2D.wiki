@@ -23,13 +23,14 @@ public sealed class Electron2D.ProjectSetting<T>
 
 ### Remarks
 
-Reuse one instance for each logical setting. Names are case-sensitive paths such as `application/config/name`. Values are serialized snapshots, so mutable values returned from Electron2D.ProjectSetting`1.DefaultValue do not mutate the stored default. A validator can run concurrently on caller threads; it must therefore be deterministic, thread-safe, and free of registry mutations.
+Reuse one instance for each logical setting. Names are case-sensitive paths such as `application/config/name`. Values are serialized snapshots, so mutable values returned from Electron2D.ProjectSetting`1.DefaultValue do not mutate the stored default. A validator can run concurrently on caller threads; it must therefore be deterministic, thread-safe, and free of registry mutations. Custom models in trimmed or ahead-of-time compiled hosts require explicit JSON metadata at construction.
 
 ## Members
 
 | Member | Kind | Summary |
 | --- | --- | --- |
 | [`public ProjectSetting(System.String name, T defaultValue, Func<T, System.Boolean> validator = null)`](#member-1eb5cc53f425) | constructor | Initializes a strongly typed project setting. |
+| [`public ProjectSetting(System.String name, T defaultValue, Func<T, System.Boolean> validator, JsonTypeInfo<T> typeInfo)`](#member-fb3e353c9cff) | constructor | Initializes a setting with optional compiled JSON metadata. |
 | [`public T DefaultValue { get;  }`](#member-b5023acaf9f0) | property | Gets an independent copy of the default value. |
 | [`public System.String Name { get;  }`](#member-b0a91ffe6cce) | property | Gets the full setting path. |
 | [`public System.Type ValueType { get;  }`](#member-00a6a6d9b608) | property | Gets the declared value type. |
@@ -62,6 +63,38 @@ Initializes a strongly typed project setting.
 - `T:System.ArgumentOutOfRangeException`: validator rejects defaultValue.
 - `T:System.NotSupportedException`: T is not a supported configuration value type.
 - `T:System.Text.Json.JsonException`: defaultValue cannot be serialized as T.
+
+<a id="member-fb3e353c9cff"></a>
+### `ProjectSetting<T>(System.String, T, Func<T, System.Boolean>, JsonTypeInfo<T>)`
+
+Kind: `constructor`
+
+```csharp
+public ProjectSetting(System.String name, T defaultValue, Func<T, System.Boolean> validator, JsonTypeInfo<T> typeInfo)
+```
+
+#### Summary
+
+Initializes a setting with optional compiled JSON metadata.
+
+#### Remarks
+
+Pass source-generated metadata for custom models in trimmed or ahead-of-time compiled hosts.
+
+#### Parameters
+
+- `name`: The full case-sensitive category path.
+- `defaultValue`: The non-null initial value.
+- `validator`: An optional pure validation predicate.
+- `typeInfo`: Compiled metadata for a custom model, or null for the built-in schema or reflection-enabled host.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: name or defaultValue is null.
+- `T:System.ArgumentException`: The name is invalid or metadata requests indented tokens.
+- `T:System.ArgumentOutOfRangeException`: The validator rejects the initial value.
+- `T:System.NotSupportedException`: The value or metadata schema is unsupported.
+- `T:System.Text.Json.JsonException`: The default cannot be serialized.
 
 <a id="member-b5023acaf9f0"></a>
 ### `DefaultValue`

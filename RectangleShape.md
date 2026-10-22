@@ -32,6 +32,7 @@ public sealed class Electron2D.RectangleShape
 | [`public RectangleShape()`](#member-9dbbb7c4e40f) | constructor | Creates a rectangle with the default twenty-unit dimensions. |
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-c120bdecfbae) | method |  |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-0247cb7fdf8e) | method |  |
+| [`protected override Electron2D.ShapeGeometry GetGeometryCore()`](#member-7137fb73b2c6) | method |  |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-67c78ccb4b9a) | method |  |
 | [`public override Electron2D.Rect2 GetRect()`](#member-c81ef0b97c7a) | method |  |
 | [`public Electron2D.Vector2 Size { get; set; }`](#member-acac5d681ac8) | property | Gets or sets the finite positive width and height in scene units. |
@@ -67,6 +68,15 @@ Kind: `method`
 
 ```csharp
 protected override Electron2D.Resource CreateDuplicateInstance()
+```
+
+<a id="member-7137fb73b2c6"></a>
+### `GetGeometryCore()`
+
+Kind: `method`
+
+```csharp
+protected override Electron2D.ShapeGeometry GetGeometryCore()
 ```
 
 <a id="member-67c78ccb4b9a"></a>
@@ -107,3 +117,4 @@ Gets or sets the finite positive width and height in scene units.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: Either component is not positive and finite.
+- `T:System.InvalidOperationException`: A borrower owner, phase or geometry/authoring hook or shape-pair use rejects the edit before mutation.

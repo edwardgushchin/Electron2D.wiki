@@ -23,7 +23,7 @@ public sealed class Electron2D.PropertyDescriptor<TOwner, TValue>
 
 ### Remarks
 
-Delegate execution is synchronous on the caller's thread. The descriptor is immutable, but access to an owner follows that owner's threading rules. Packed-scene storage accepts unmanaged values, strings, resources, node references on node owners, and the explicit vector, color, float, string and polygon-index array profiles. Node references are stored as relative paths and resolved after scene construction. Stored arrays are cloned during capture and restoration, and their revert comparison uses element values.
+Delegate execution is synchronous on the caller's thread. The descriptor is immutable, but access to an owner follows that owner's threading rules. Reads, revert-value factories and comparison may run on the exact thread performing pre-delete or cleanup; writes and restoration reject once disposal starts. Owner callbacks retain their own thread, capture and physics-phase checks. Revert-value availability is reported separately by TryGetRevertValue; CanRevert compares the current and default values. Factory results are borrowed according to the configured delegate, with no implicit copy. Packed-scene storage accepts unmanaged values, strings, resources, node references on node owners, and the explicit vector, color, float, string and polygon-index array profiles. Node references are stored as relative paths and resolved after scene construction. Stored arrays are cloned during capture and restoration, and their revert comparison uses element values.
 
 **Inherits:** [PropertyDescriptor](PropertyDescriptor)
 
@@ -100,7 +100,7 @@ The current property value.
 #### Exceptions
 
 - `T:System.ArgumentNullException`: owner is null.
-- `T:System.ObjectDisposedException`: Disposal of owner has started.
+- `T:System.ObjectDisposedException`: The owner is disposing on another thread or has finished disposing.
 - `T:System.Exception`: The configured getter throws.
 
 <a id="member-1d0a8169ef2a"></a>
@@ -163,5 +163,5 @@ true when a revert-value factory exists; otherwise false.
 #### Exceptions
 
 - `T:System.ArgumentNullException`: owner is null.
-- `T:System.ObjectDisposedException`: Disposal of owner has started.
+- `T:System.ObjectDisposedException`: The owner is disposing on another thread or has finished disposing.
 - `T:System.Exception`: The configured revert-value factory throws.

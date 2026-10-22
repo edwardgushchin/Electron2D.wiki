@@ -23,7 +23,7 @@ public class Electron2D.MultiMeshInstance
 
 ### Remarks
 
-Mesh and texture resources remain caller-owned. Live mesh geometry is read during replay; change notifications request redraw for captured scene state. Attached mutation uses the scene owner thread.
+Mesh and texture resources remain caller-owned. Live mesh geometry is read during replay; change notifications request redraw for captured scene state. Attached mutation uses the scene owner thread. Interpolation reset also resets the borrowed instance resource before its first drawing command is captured.
 
 **Inherits:** [Entity](Entity)
 

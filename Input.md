@@ -37,22 +37,33 @@ Public static operations delegate to the retained service object; state, identit
 | [`public static System.Void ActionPress(System.String action, System.Single strength = 1f)`](#member-6c9e370a2795) | method | Presses a registered action without producing an input event. |
 | [`public static System.Void ActionRelease(System.String action)`](#member-019c2a017926) | method | Releases the synthetic source of a registered action without producing an input event. |
 | [`public static System.Void AddJoyMapping(System.String mapping, System.Boolean updateExisting = false)`](#member-a240cb305560) | method | Adds an SDL-style controller mapping for future connections. |
+| [`public static System.Void ClearJoyMotionSensorsCalibration(System.Int32 device)`](#member-7f0c562145db) | method | Clears accumulated bias samples without ending an active calibration or changing its completion flag. |
 | [`public static System.Void FlushBufferedEvents()`](#member-5f4c06d09334) | method | Delivers any native pointer motion currently held by the display adapter. |
+| [`public static Electron2D.Vector3 GetAccelerometer()`](#member-35ee90098383) | method | Gets the retained device acceleration in metres per second squared. |
 | [`public static System.Single GetActionRawStrength(System.String action, System.Boolean exactMatch = false)`](#member-c69543f4f4ef) | method | Gets an action's strength before deadzone remapping. |
 | [`public static System.Single GetActionStrength(System.String action, System.Boolean exactMatch = false)`](#member-ec23da104c59) | method | Gets an action's deadzone-adjusted strength. |
 | [`public static System.Single GetAxis(System.String negativeAction, System.String positiveAction)`](#member-ce2d09f07e22) | method | Combines a negative and positive action into one signed axis. |
 | [`public static System.Int32[] GetConnectedJoypads()`](#member-8d8da27cc462) | method | Gets a sorted snapshot of connected native controller IDs. |
 | [`public static Electron2D.CursorShape GetCurrentCursorShape()`](#member-ff7154066422) | method | Gets the shape most recently installed on the active display. |
+| [`public static Electron2D.Vector3 GetGravity()`](#member-a67924c97289) | method | Gets the retained device gravity in metres per second squared. |
+| [`public static Electron2D.Vector3 GetGyroscope()`](#member-df40364f60c8) | method | Gets retained rotation rates around the device axes in radians per second. |
+| [`public static Electron2D.Vector3 GetJoyAccelerometer(System.Int32 device)`](#member-5031b6a0d2cc) | method | Gets controller acceleration including gravity in metres per second squared, or zero when unavailable. |
 | [`public static System.Single GetJoyAxis(Electron2D.JoyAxis axis, System.Int32 device = 0)`](#member-0d054c7c8a1b) | method | Gets the latest controller-axis value. |
 | [`public static System.String GetJoyGUID(System.Int32 device)`](#member-b9a420b852e6) | method | Gets the SDL-compatible identifier of a native controller. |
+| [`public static Electron2D.Vector3 GetJoyGravity(System.Int32 device)`](#member-5653e449dae6) | method | Gets the controller's estimated gravity vector in metres per second squared, or zero when unavailable. |
+| [`public static Electron2D.Vector3 GetJoyGyroscope(System.Int32 device)`](#member-b666305a0544) | method | Gets calibrated pitch, yaw and roll rates in radians per second, or zero when unavailable. |
 | [`public static System.Nullable<Electron2D.JoypadInfo> GetJoyInfo(System.Int32 device)`](#member-ace59023965e) | method | Gets extra typed native information for a connected controller. |
+| [`public static System.Nullable<Electron2D.JoyMotionCalibration> GetJoyMotionSensorsCalibration(System.Int32 device)`](#member-c3476ee178b6) | method | Gets completed calibration data, or null when the controller is absent or has not completed calibration. |
+| [`public static System.Single GetJoyMotionSensorsRate(System.Int32 device)`](#member-d82cd70d0807) | method | Gets the controller's advertised motion sample frequency in hertz, or zero when absent. |
 | [`public static System.String GetJoyName(System.Int32 device)`](#member-b3bc5d314b39) | method | Gets the mapped name of a native controller. |
 | [`public static System.Single GetJoyVibrationDuration(System.Int32 device)`](#member-287614178c9e) | method | Gets the last requested rumble duration in seconds. |
 | [`public static System.Single GetJoyVibrationRemainingDuration(System.Int32 device)`](#member-d9c9a8f56cac) | method | Estimates the remaining native rumble duration in seconds. |
 | [`public static Electron2D.Vector2 GetJoyVibrationStrength(System.Int32 device)`](#member-6d9503f6ae06) | method | Gets the last requested weak and strong rumble strengths. |
+| [`public static Electron2D.Vector3 GetMagnetometer()`](#member-d607f662a459) | method | Gets the retained device-axis magnetic field strength in microteslas. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-035ee2ed72e1) | method |  |
 | [`public static Electron2D.Vector2 GetVector(System.String negativeX, System.String positiveX, System.String negativeY, System.String positiveY, System.Single deadzone = -1f)`](#member-9db3273c0e9d) | method | Combines four actions into a circularly deadzoned two-dimensional input vector. |
 | [`public static System.Boolean HasJoyLight(System.Int32 device)`](#member-a2afb77bd29b) | method | Returns whether the connected controller has a controllable LED. |
+| [`public static System.Boolean HasJoyMotionSensors(System.Int32 device)`](#member-275bea39cda7) | method | Reports whether the connected controller has an accelerometer or gyroscope. |
 | [`public static System.Boolean HasJoyVibration(System.Int32 device)`](#member-62cff3bc70bb) | method | Returns whether the connected controller supports vibration. |
 | [`public static System.Boolean IsActionJustPressed(System.String action, System.Boolean exactMatch = false)`](#member-f5b935f16013) | method | Gets whether an action transitioned from released to pressed since the current callback lane last completed. |
 | [`public static System.Boolean IsActionJustPressedByEvent(System.String action, Electron2D.InputEvent event, System.Boolean exactMatch = false)`](#member-6dec3af2af91) | method | Gets whether a specific event caused the action's current just-pressed transition. |
@@ -62,6 +73,9 @@ Public static operations delegate to the retained service object; state, identit
 | [`public static System.Boolean IsAnythingPressed()`](#member-93362137f74d) | method | Gets whether any key, mouse button, controller button, or action is currently pressed. |
 | [`public static System.Boolean IsJoyButtonPressed(Electron2D.JoyButton button, System.Int32 device = 0)`](#member-722ffcbc2b40) | method | Gets whether a controller button is currently held. |
 | [`public static System.Boolean IsJoyKnown(System.Int32 device)`](#member-34318f8cc05c) | method | Returns whether the controller has a standardized gamepad mapping. |
+| [`public static System.Boolean IsJoyMotionSensorsCalibrated(System.Int32 device)`](#member-893790fac532) | method | Reports whether controller calibration has completed or calibration data has been restored. |
+| [`public static System.Boolean IsJoyMotionSensorsCalibrating(System.Int32 device)`](#member-39334003b0d3) | method | Reports whether the controller is currently collecting stationary calibration samples. |
+| [`public static System.Boolean IsJoyMotionSensorsEnabled(System.Int32 device)`](#member-65923dda71a4) | method | Reports whether motion sampling is enabled for the controller. |
 | [`public static System.Boolean IsJoyVibrating(System.Int32 device)`](#member-195cf8ce980a) | method | Returns whether a requested controller rumble effect still has time remaining. |
 | [`public static System.Boolean IsKeyLabelPressed(Electron2D.Key keycode)`](#member-1e9f44bb759d) | method | Gets whether a localized key label is currently held. |
 | [`public static System.Boolean IsKeyPressed(Electron2D.Key keycode)`](#member-cf6cc504b686) | method | Gets whether a logical key is currently held. |
@@ -70,11 +84,19 @@ Public static operations delegate to the retained service object; state, identit
 | [`public static System.Void ParseInputEvent(Electron2D.InputEvent event)`](#member-93a961b25a7c) | method | Submits one typed input event, updates state, and synchronously routes it to the active main loop. |
 | [`public static System.Void ReleasePressedEvents()`](#member-ecf90d860fac) | method | Releases every tracked key, mouse button, controller button, axis, and action source. |
 | [`public static System.Void RemoveJoyMapping(System.String guid)`](#member-e85902e2692e) | method | Removes a controller mapping and restores raw input for connected matching devices. |
+| [`public static System.Void SetAccelerometer(Electron2D.Vector3 value)`](#member-3ab2aa1b3305) | method | Supplies device acceleration in metres per second squared for input simulation. |
 | [`public static System.Void SetCustomMouseCursor(Electron2D.Resource image, Electron2D.CursorShape shape = Arrow, Electron2D.Vector2 hotspot = default)`](#member-ef61c33016cc) | method | Installs or clears a copied image for one native cursor shape. |
 | [`public static System.Void SetDefaultCursorShape(Electron2D.CursorShape shape = Arrow)`](#member-624189370a6a) | method | Sets the viewport's default native cursor shape and refreshes its current selection. |
+| [`public static System.Void SetGravity(Electron2D.Vector3 value)`](#member-8ceb4a8c5407) | method | Supplies device gravity in metres per second squared for input simulation. |
+| [`public static System.Void SetGyroscope(Electron2D.Vector3 value)`](#member-aaa35da49209) | method | Supplies device-axis rotation rates in radians per second for input simulation. |
 | [`public static System.Void SetJoyLight(System.Int32 device, Electron2D.Color color)`](#member-238e747b41b6) | method | Sets a connected controller's LED when its hardware supports it. |
+| [`public static System.Void SetJoyMotionSensorsCalibration(System.Int32 device, Electron2D.JoyMotionCalibration calibrationInfo)`](#member-d03963dfac3a) | method | Restores a finite stationary bias when calibration is not running; the zero value restores zero bias. |
+| [`public static System.Void SetJoyMotionSensorsEnabled(System.Int32 device, System.Boolean enable)`](#member-f44e15376aa9) | method | Enables or disables the controller's available motion sensors on the display owner thread. |
+| [`public static System.Void SetMagnetometer(Electron2D.Vector3 value)`](#member-df8c1a0438fc) | method | Supplies device-axis magnetic field strength in microteslas for input simulation. |
 | [`public static System.Boolean ShouldIgnoreDevice(System.Int32 vendorID, System.Int32 productID)`](#member-4e204f3c569d) | method | Reports whether an environment-configured vendor/product pair is ignored by native controller discovery. |
+| [`public static System.Void StartJoyMotionSensorsCalibration(System.Int32 device)`](#member-7e2bba49a8ab) | method | Resets the bias samples and starts stationary gyroscope calibration on an enabled controller. |
 | [`public static System.Void StartJoyVibration(System.Int32 device, System.Single weakMagnitude, System.Single strongMagnitude, System.Single duration = 0f)`](#member-1b100f63c30d) | method | Starts a controller rumble effect with independent weak and strong motors. |
+| [`public static System.Void StopJoyMotionSensorsCalibration(System.Int32 device)`](#member-411d46812cd9) | method | Stops calibration and retains the accumulated stationary bias. |
 | [`public static System.Void StopJoyVibration(System.Int32 device)`](#member-12055c05e60f) | method | Stops the controller's current rumble effect. |
 | [`protected override System.Void ValidateDisposal()`](#member-3749003bfffd) | method |  |
 | [`public static System.Void WarpMouse(Electron2D.Vector2 position)`](#member-00e1226d09c0) | method | Requests pointer movement to a client-area position on backends that support warping. |
@@ -186,6 +208,32 @@ The process-wide overlay applies through the native host; a false update flag le
 - `T:System.ArgumentException`: The GUID, name or binding section is missing.
 - `T:System.InvalidOperationException`: A live display is accessed off its owner thread.
 
+<a id="member-7f0c562145db"></a>
+### `ClearJoyMotionSensorsCalibration(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ClearJoyMotionSensorsCalibration(System.Int32 device)
+```
+
+#### Summary
+
+Clears accumulated bias samples without ending an active calibration or changing its completion flag.
+
+#### Remarks
+
+Both the active and completed flags are retained. An absent or unsupported controller is unchanged. The live display owner must perform this operation.
+
+#### Parameters
+
+- `device`: The non-negative connected controller ID.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The controller ID is negative.
+- `T:System.InvalidOperationException`: The caller is not the live display owner.
+
 <a id="member-5f4c06d09334"></a>
 ### `FlushBufferedEvents()`
 
@@ -202,6 +250,27 @@ Delivers any native pointer motion currently held by the display adapter.
 #### Remarks
 
 This is a no-op when no native host is active or its event batch has no pending motion.
+
+<a id="member-35ee90098383"></a>
+### `GetAccelerometer()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Vector3 GetAccelerometer()
+```
+
+#### Summary
+
+Gets the retained device acceleration in metres per second squared.
+
+#### Remarks
+
+Thread-safe. Manual values are available without a display. Native mobile acquisition remains unavailable.
+
+#### Returns
+
+A copy of the last supplied value, initially zero.
 
 <a id="member-c69543f4f4ef"></a>
 ### `GetActionRawStrength(System.String, System.Boolean)`
@@ -325,6 +394,77 @@ The currently selected shape, including one selected directly through DisplaySer
 
 - `T:System.InvalidOperationException`: There is no active display.
 
+<a id="member-a67924c97289"></a>
+### `GetGravity()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Vector3 GetGravity()
+```
+
+#### Summary
+
+Gets the retained device gravity in metres per second squared.
+
+#### Remarks
+
+Thread-safe. Manual values are available without a display. Native mobile acquisition remains unavailable.
+
+#### Returns
+
+A copy of the last supplied value, initially zero.
+
+<a id="member-df40364f60c8"></a>
+### `GetGyroscope()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Vector3 GetGyroscope()
+```
+
+#### Summary
+
+Gets retained rotation rates around the device axes in radians per second.
+
+#### Remarks
+
+Thread-safe. Manual values are available without a display. Native mobile acquisition remains unavailable.
+
+#### Returns
+
+A copy of the last supplied value, initially zero.
+
+<a id="member-5031b6a0d2cc"></a>
+### `GetJoyAccelerometer(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Vector3 GetJoyAccelerometer(System.Int32 device)
+```
+
+#### Summary
+
+Gets controller acceleration including gravity in metres per second squared, or zero when unavailable.
+
+#### Remarks
+
+The value includes gravity. Held in front of the player, positive axes point left, down and away. Reads may run on any thread.
+
+#### Returns
+
+The latest acceleration snapshot, or zero when absent, disabled or suppressed.
+
+#### Parameters
+
+- `device`: The non-negative connected controller ID.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The controller ID is negative.
+
 <a id="member-0d054c7c8a1b"></a>
 ### `GetJoyAxis(Electron2D.JoyAxis, System.Int32)`
 
@@ -376,6 +516,64 @@ The hexadecimal GUID, or an empty string for an absent device.
 
 - `T:System.ArgumentOutOfRangeException`: The device ID is negative.
 
+<a id="member-5653e449dae6"></a>
+### `GetJoyGravity(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Vector3 GetJoyGravity(System.Int32 device)
+```
+
+#### Summary
+
+Gets the controller's estimated gravity vector in metres per second squared, or zero when unavailable.
+
+#### Remarks
+
+An observed direction has magnitude 9.80665 metres per second squared. A gyroscope-only controller has no inferred initial gravity direction. Reads may run on any thread.
+
+#### Returns
+
+The latest estimated gravity snapshot, or zero when absent, disabled, suppressed or no gravity direction has been observed.
+
+#### Parameters
+
+- `device`: The non-negative connected controller ID.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The controller ID is negative.
+
+<a id="member-b666305a0544"></a>
+### `GetJoyGyroscope(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Vector3 GetJoyGyroscope(System.Int32 device)
+```
+
+#### Summary
+
+Gets calibrated pitch, yaw and roll rates in radians per second, or zero when unavailable.
+
+#### Remarks
+
+The running stationary bias is already applied during calibration. Reads may run on any thread.
+
+#### Returns
+
+The latest calibrated angular-rate snapshot, or zero when absent, disabled or suppressed.
+
+#### Parameters
+
+- `device`: The non-negative connected controller ID.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The controller ID is negative.
+
 <a id="member-ace59023965e"></a>
 ### `GetJoyInfo(System.Int32)`
 
@@ -404,6 +602,64 @@ Information for the device, or null when absent.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The device ID is negative.
+
+<a id="member-c3476ee178b6"></a>
+### `GetJoyMotionSensorsCalibration(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Nullable<Electron2D.JoyMotionCalibration> GetJoyMotionSensorsCalibration(System.Int32 device)
+```
+
+#### Summary
+
+Gets completed calibration data, or null when the controller is absent or has not completed calibration.
+
+#### Remarks
+
+Restored or completed data remains available while sensors are disabled. Reads may run on any thread.
+
+#### Returns
+
+A copy of the completed stationary bias, or null when absent or not yet calibrated.
+
+#### Parameters
+
+- `device`: The non-negative connected controller ID.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The controller ID is negative.
+
+<a id="member-d82cd70d0807"></a>
+### `GetJoyMotionSensorsRate(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Single GetJoyMotionSensorsRate(System.Int32 device)
+```
+
+#### Summary
+
+Gets the controller's advertised motion sample frequency in hertz, or zero when absent.
+
+#### Remarks
+
+The rate remains available while sensors are disabled. Reads may run on any thread.
+
+#### Returns
+
+The advertised accelerometer frequency, or the gyroscope frequency when only that channel is available; zero if unknown or absent.
+
+#### Parameters
+
+- `device`: The non-negative connected controller ID.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The controller ID is negative.
 
 <a id="member-b3bc5d314b39"></a>
 ### `GetJoyName(System.Int32)`
@@ -505,6 +761,27 @@ The retained request, or zero when none was made.
 
 - `T:System.ArgumentOutOfRangeException`: The device ID is negative.
 
+<a id="member-d607f662a459"></a>
+### `GetMagnetometer()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Vector3 GetMagnetometer()
+```
+
+#### Summary
+
+Gets the retained device-axis magnetic field strength in microteslas.
+
+#### Remarks
+
+Thread-safe. Manual values are available without a display. Native mobile acquisition remains unavailable.
+
+#### Returns
+
+A copy of the last supplied value, initially zero.
+
 <a id="member-035ee2ed72e1"></a>
 ### `GetPropertyDescriptors()`
 
@@ -574,6 +851,35 @@ True when the native backend reports LED support.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The device ID is negative.
+
+<a id="member-275bea39cda7"></a>
+### `HasJoyMotionSensors(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Boolean HasJoyMotionSensors(System.Int32 device)
+```
+
+#### Summary
+
+Reports whether the connected controller has an accelerometer or gyroscope.
+
+#### Remarks
+
+Reading this value does not create a display or enable sensors. Reads may run on any thread.
+
+#### Returns
+
+True when either motion channel is available; false for an absent or unsupported controller.
+
+#### Parameters
+
+- `device`: The non-negative connected controller ID.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The controller ID is negative.
 
 <a id="member-62cff3bc70bb"></a>
 ### `HasJoyVibration(System.Int32)`
@@ -812,6 +1118,93 @@ True for a mapped native controller.
 
 - `T:System.ArgumentOutOfRangeException`: The device ID is negative.
 
+<a id="member-893790fac532"></a>
+### `IsJoyMotionSensorsCalibrated(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Boolean IsJoyMotionSensorsCalibrated(System.Int32 device)
+```
+
+#### Summary
+
+Reports whether controller calibration has completed or calibration data has been restored.
+
+#### Remarks
+
+Clearing samples retains this flag; starting calibration clears it. Reads may run on any thread.
+
+#### Returns
+
+True when calibration has completed or calibration data has been restored; false when absent.
+
+#### Parameters
+
+- `device`: The non-negative connected controller ID.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The controller ID is negative.
+
+<a id="member-39334003b0d3"></a>
+### `IsJoyMotionSensorsCalibrating(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Boolean IsJoyMotionSensorsCalibrating(System.Int32 device)
+```
+
+#### Summary
+
+Reports whether the controller is currently collecting stationary calibration samples.
+
+#### Remarks
+
+Disabling sensors or suppressing input pauses sample collection without clearing this flag. Reads may run on any thread.
+
+#### Returns
+
+True while stationary samples are being collected; false when absent.
+
+#### Parameters
+
+- `device`: The non-negative connected controller ID.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The controller ID is negative.
+
+<a id="member-65923dda71a4"></a>
+### `IsJoyMotionSensorsEnabled(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Boolean IsJoyMotionSensorsEnabled(System.Int32 device)
+```
+
+#### Summary
+
+Reports whether motion sampling is enabled for the controller.
+
+#### Remarks
+
+Focus suppression hides readings without disabling the native channels. Reads may run on any thread.
+
+#### Returns
+
+True when the available native channels are enabled, including during focus suppression; otherwise false.
+
+#### Parameters
+
+- `device`: The non-negative connected controller ID.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The controller ID is negative.
+
 <a id="member-195cf8ce980a"></a>
 ### `IsJoyVibrating(System.Int32)`
 
@@ -1001,6 +1394,27 @@ Removal also suppresses the built-in mapping for this GUID in the current proces
 - `T:System.ArgumentException`: The GUID is blank.
 - `T:System.InvalidOperationException`: A live display is accessed off its owner thread.
 
+<a id="member-3ab2aa1b3305"></a>
+### `SetAccelerometer(Electron2D.Vector3)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SetAccelerometer(Electron2D.Vector3 value)
+```
+
+#### Summary
+
+Supplies device acceleration in metres per second squared for input simulation.
+
+#### Remarks
+
+Thread-safe. Copies all components unchanged, including non-finite test values, without emitting input events or activating hardware.
+
+#### Parameters
+
+- `value`: The device-axis acceleration to retain.
+
 <a id="member-ef61c33016cc"></a>
 ### `SetCustomMouseCursor(Electron2D.Resource, Electron2D.CursorShape, Electron2D.Vector2)`
 
@@ -1039,7 +1453,7 @@ Sets the viewport's default native cursor shape and refreshes its current select
 
 #### Remarks
 
-A hovered Control can override this default. The active scene's cursor is refreshed without synthesizing a mouse-motion input event.
+A hovered Control can override this default. A changed default synthesizes internal mouse motion through the active root Window, using the last parsed pointer position. Node input callbacks do not receive it. Delivery coalesces at the safe point when frame/input execution is active; setting the same default is a no-op.
 
 #### Parameters
 
@@ -1049,6 +1463,48 @@ A hovered Control can override this default. The active scene's cursor is refres
 
 - `T:System.ArgumentOutOfRangeException`: The shape is invalid.
 - `T:System.InvalidOperationException`: There is no active display or the native change fails.
+
+<a id="member-8ceb4a8c5407"></a>
+### `SetGravity(Electron2D.Vector3)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SetGravity(Electron2D.Vector3 value)
+```
+
+#### Summary
+
+Supplies device gravity in metres per second squared for input simulation.
+
+#### Remarks
+
+Thread-safe. Copies all components unchanged, including non-finite test values, without normalization, input events or hardware activation.
+
+#### Parameters
+
+- `value`: The device-axis gravity vector to retain.
+
+<a id="member-aaa35da49209"></a>
+### `SetGyroscope(Electron2D.Vector3)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SetGyroscope(Electron2D.Vector3 value)
+```
+
+#### Summary
+
+Supplies device-axis rotation rates in radians per second for input simulation.
+
+#### Remarks
+
+Thread-safe. Copies all components unchanged, including non-finite test values, without calibration, input events or hardware activation.
+
+#### Parameters
+
+- `value`: The rotation rates to retain.
 
 <a id="member-238e747b41b6"></a>
 ### `SetJoyLight(System.Int32, Electron2D.Color)`
@@ -1074,6 +1530,82 @@ Sets a connected controller's LED when its hardware supports it.
 - `T:System.ArgumentException`: The color is not finite.
 - `T:System.InvalidOperationException`: A live display is accessed off its owner thread.
 
+<a id="member-d03963dfac3a"></a>
+### `SetJoyMotionSensorsCalibration(System.Int32, Electron2D.JoyMotionCalibration)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SetJoyMotionSensorsCalibration(System.Int32 device, Electron2D.JoyMotionCalibration calibrationInfo)
+```
+
+#### Summary
+
+Restores a finite stationary bias when calibration is not running; the zero value restores zero bias.
+
+#### Remarks
+
+Marks calibration complete. The restored bias affects readings on the next sample and may be set while sensors are disabled. An absent or unsupported controller is unchanged. The live display owner must perform this operation.
+
+#### Parameters
+
+- `device`: The non-negative connected controller ID.
+- `calibrationInfo`: The stationary gyroscope bias to restore, in radians per second.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The controller ID is negative, or the bias is non-finite or too large for motion filtering.
+- `T:System.InvalidOperationException`: The caller is not the live display owner. Calibration is active.
+
+<a id="member-f44e15376aa9"></a>
+### `SetJoyMotionSensorsEnabled(System.Int32, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SetJoyMotionSensorsEnabled(System.Int32 device, System.Boolean enable)
+```
+
+#### Summary
+
+Enables or disables the controller's available motion sensors on the display owner thread.
+
+#### Remarks
+
+Available channels start disabled. An absent or unsupported controller is unchanged. Repeating the current state retains the sample clock. The live display owner must perform this operation.
+
+#### Parameters
+
+- `device`: The non-negative connected controller ID.
+- `enable`: Whether to enable all available motion channels.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The controller ID is negative.
+- `T:System.InvalidOperationException`: The caller is not the live display owner. A native sensor update failed.
+- `T:System.AggregateException`: A native sensor update and rollback both failed.
+
+<a id="member-df8c1a0438fc"></a>
+### `SetMagnetometer(Electron2D.Vector3)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SetMagnetometer(Electron2D.Vector3 value)
+```
+
+#### Summary
+
+Supplies device-axis magnetic field strength in microteslas for input simulation.
+
+#### Remarks
+
+Thread-safe. Copies all components unchanged, including non-finite test values, without input events or hardware activation.
+
+#### Parameters
+
+- `value`: The magnetic field vector to retain.
+
 <a id="member-4e204f3c569d"></a>
 ### `ShouldIgnoreDevice(System.Int32, System.Int32)`
 
@@ -1095,6 +1627,32 @@ True for a pair in SDL_GAMECONTROLLER_IGNORE_DEVICES at input initialization.
 
 - `vendorID`: USB vendor identifier.
 - `productID`: USB product identifier.
+
+<a id="member-7e2bba49a8ab"></a>
+### `StartJoyMotionSensorsCalibration(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void StartJoyMotionSensorsCalibration(System.Int32 device)
+```
+
+#### Summary
+
+Resets the bias samples and starts stationary gyroscope calibration on an enabled controller.
+
+#### Remarks
+
+Clears the previous samples and completion flag. An absent or unsupported controller is unchanged. The live display owner must perform this operation.
+
+#### Parameters
+
+- `device`: The non-negative connected controller ID.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The controller ID is negative.
+- `T:System.InvalidOperationException`: The caller is not the live display owner. Sensors are disabled or calibration is already active.
 
 <a id="member-1b100f63c30d"></a>
 ### `StartJoyVibration(System.Int32, System.Single, System.Single, System.Single)`
@@ -1120,6 +1678,32 @@ Starts a controller rumble effect with independent weak and strong motors.
 
 - `T:System.ArgumentOutOfRangeException`: The device ID, motor strength or duration is invalid.
 - `T:System.InvalidOperationException`: A live display is accessed off its owner thread.
+
+<a id="member-411d46812cd9"></a>
+### `StopJoyMotionSensorsCalibration(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void StopJoyMotionSensorsCalibration(System.Int32 device)
+```
+
+#### Summary
+
+Stops calibration and retains the accumulated stationary bias.
+
+#### Remarks
+
+A zero-sample interval completes with zero bias. An absent or unsupported controller is unchanged. The live display owner must perform this operation.
+
+#### Parameters
+
+- `device`: The non-negative connected controller ID.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The controller ID is negative.
+- `T:System.InvalidOperationException`: The caller is not the live display owner. Sensors are disabled or calibration is not active.
 
 <a id="member-12055c05e60f"></a>
 ### `StopJoyVibration(System.Int32)`

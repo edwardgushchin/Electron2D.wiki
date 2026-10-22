@@ -73,6 +73,10 @@ public const Electron2D.FileAccessModeFlags Write = 2
 
 Creates or truncates a file and opens it for writing from its beginning.
 
+#### Remarks
+
+The default-disabled OS save-and-swap policy delays destination replacement until close for this exact mode.
+
 <a id="member-f6c98cd1f06c"></a>
 ### `WriteRead`
 

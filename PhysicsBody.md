@@ -21,6 +21,10 @@ A spatial collision object that participates in a scene tree's physics world.
 public abstract class Electron2D.PhysicsBody
 ```
 
+### Remarks
+
+Scene departure releases the physical binding after TreeExiting, before NodeRemoved and TreeExited, even when a user exit callback throws. The inherited OnExitTree hook does not own backend retirement. Incomplete authored pose publication retries before live queries, direct-body-view access and a nonzero step. Scene presentation reads retain authored state without forcing numerical preparation. Failed numerical worlds reject attached motion/role writes and numerical access before changing authoring, including after a failed local or portable restore. Teardown remains available. Changed one-way slot policies are captured during authoring; numerical shape preparation reuses those immutable values. Failed initial attachment retires its partial binding and preserves the original preparation error alongside any cleanup errors. That failed binding cannot replace authored motion or sleep with incomplete numerical state. Ordinary retirement retains accepted solver motion. Physics attachment and preparation require a finite hierarchy-global transform, unit scale and zero skew. Finite local transforms can overflow through composition; correct authored transforms before retrying a failed physics operation.
+
 **Inherits:** [CollisionObject](CollisionObject)
 
 [Detailed engine reference](https://github.com/edwardgushchin/Electron2D/blob/main/docs/classes/PhysicsBody.md)
@@ -34,11 +38,10 @@ public abstract class Electron2D.PhysicsBody
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-4b72e0c7a949) | method |  |
 | [`public Electron2D.PhysicsBody[] GetCollisionExceptions()`](#member-88f93dba8521) | method | Returns deduplicated explicit and active-joint body exceptions. |
 | [`public Electron2D.Vector2 GetGravity()`](#member-8b67b10ee3da) | method | Gets the gravity applied by the last fixed physics step in scene units per second squared. |
-| [`public Electron2D.KinematicCollision2D MoveAndCollide(Electron2D.Vector2 motion, System.Boolean testOnly = false, System.Single safeMargin = 0.08f, System.Boolean recoveryAsCollision = false)`](#member-9b24d5d36665) | method | Moves this body along a global displacement until its first eligible body collision. |
+| [`public Electron2D.KinematicCollision MoveAndCollide(Electron2D.Vector2 motion, System.Boolean testOnly = false, System.Single safeMargin = 0.08f, System.Boolean recoveryAsCollision = false)`](#member-9b24d5d36665) | method | Moves this body along a global displacement until its first eligible body collision. |
 | [`protected override System.Void OnEnterTree()`](#member-3969c15e6322) | method |  |
-| [`protected override System.Void OnExitTree()`](#member-278dba9376d6) | method |  |
 | [`public System.Void RemoveCollisionExceptionWith(Electron2D.PhysicsBody body)`](#member-18e7c252041b) | method | Removes another body from this body's collision-exception list. |
-| [`public System.Boolean TestMove(Electron2D.Transform from, Electron2D.Vector2 motion, Electron2D.KinematicCollision2D collision = null, System.Single safeMargin = 0.08f, System.Boolean recoveryAsCollision = false)`](#member-8656f9484208) | method | Tests motion from a supplied global pose without moving this body. |
+| [`public System.Boolean TestMove(Electron2D.Transform from, Electron2D.Vector2 motion, Electron2D.KinematicCollision collision = null, System.Single safeMargin = 0.08f, System.Boolean recoveryAsCollision = false)`](#member-e9a14932aab9) | method | Tests motion from a supplied global pose without moving this body. |
 | [`protected override System.Void ValidateDisposal()`](#member-bcde41348a6f) | method | Checks scene and dependent joint world ownership before beginning disposal. |
 
 ## Member Details
@@ -68,6 +71,10 @@ public System.Void AddCollisionExceptionWith(Electron2D.PhysicsBody body)
 #### Summary
 
 Adds another physics body to this body's collision-exception list.
+
+#### Remarks
+
+Requests wakeup even for an existing entry. Numerical implementation hooks reject this authoring before mutation.
 
 #### Parameters
 
@@ -120,6 +127,10 @@ public Electron2D.Vector2 GetGravity()
 
 Gets the gravity applied by the last fixed physics step in scene units per second squared.
 
+#### Remarks
+
+RigidBody and CharacterBody retain resolved fields while temporarily static or frozen; static participation does not apply gravity to motion.
+
 #### Returns
 
 Zero for detached bodies and StaticBody; RigidBody and CharacterBody report resolved Area/world gravity.
@@ -135,12 +146,16 @@ Zero for detached bodies and StaticBody; RigidBody and CharacterBody report reso
 Kind: `method`
 
 ```csharp
-public Electron2D.KinematicCollision2D MoveAndCollide(Electron2D.Vector2 motion, System.Boolean testOnly = false, System.Single safeMargin = 0.08f, System.Boolean recoveryAsCollision = false)
+public Electron2D.KinematicCollision MoveAndCollide(Electron2D.Vector2 motion, System.Boolean testOnly = false, System.Single safeMargin = 0.08f, System.Boolean recoveryAsCollision = false)
 ```
 
 #### Summary
 
 Moves this body along a global displacement until its first eligible body collision.
+
+#### Remarks
+
+Selected motion results are validated before applying travel; rejected output leaves the scene pose unchanged. One-way pairs rejected on the last recovery pass stay excluded through the sweep and final contact sample. New one-way impacts use the actual contact side, including tangent or receding corner approaches; receding initial overlaps may still leave the surface.
 
 #### Returns
 
@@ -151,7 +166,7 @@ A caller-owned collision snapshot, or null when motion is unobstructed.
 - `motion`: Finite global displacement in scene units.
 - `testOnly`: When true, report without changing the scene pose.
 - `safeMargin`: Nonnegative contact recovery margin in scene units.
-- `recoveryAsCollision`: Whether initial depenetration can produce a collision result.
+- `recoveryAsCollision`: Whether a contact remaining after recovery and tested motion can produce a collision result.
 
 <a id="member-3969c15e6322"></a>
 ### `OnEnterTree()`
@@ -160,15 +175,6 @@ Kind: `method`
 
 ```csharp
 protected override System.Void OnEnterTree()
-```
-
-<a id="member-278dba9376d6"></a>
-### `OnExitTree()`
-
-Kind: `method`
-
-```csharp
-protected override System.Void OnExitTree()
 ```
 
 <a id="member-18e7c252041b"></a>
@@ -184,6 +190,10 @@ public System.Void RemoveCollisionExceptionWith(Electron2D.PhysicsBody body)
 
 Removes another body from this body's collision-exception list.
 
+#### Remarks
+
+Requests wakeup even for an absent entry. Numerical implementation hooks reject this authoring before mutation.
+
 #### Parameters
 
 - `body`: A live scene physics body.
@@ -192,18 +202,22 @@ Removes another body from this body's collision-exception list.
 
 - `T:System.ArgumentNullException`: The body is null.
 
-<a id="member-8656f9484208"></a>
-### `TestMove(Electron2D.Transform, Electron2D.Vector2, Electron2D.KinematicCollision2D, System.Single, System.Boolean)`
+<a id="member-e9a14932aab9"></a>
+### `TestMove(Electron2D.Transform, Electron2D.Vector2, Electron2D.KinematicCollision, System.Single, System.Boolean)`
 
 Kind: `method`
 
 ```csharp
-public System.Boolean TestMove(Electron2D.Transform from, Electron2D.Vector2 motion, Electron2D.KinematicCollision2D collision = null, System.Single safeMargin = 0.08f, System.Boolean recoveryAsCollision = false)
+public System.Boolean TestMove(Electron2D.Transform from, Electron2D.Vector2 motion, Electron2D.KinematicCollision collision = null, System.Single safeMargin = 0.08f, System.Boolean recoveryAsCollision = false)
 ```
 
 #### Summary
 
 Tests motion from a supplied global pose without moving this body.
+
+#### Remarks
+
+Selected motion results are validated before replacing the caller's collision snapshot. One-way pairs rejected on the last recovery pass stay excluded through the sweep and final contact sample. New one-way impacts use the actual contact side, including tangent or receding corner approaches; receding initial overlaps may still leave the surface.
 
 #### Returns
 
@@ -215,7 +229,7 @@ Whether motion or requested recovery reaches a body contact.
 - `motion`: Finite global displacement in scene units.
 - `collision`: Optional caller-owned result updated on a completed test.
 - `safeMargin`: Nonnegative contact recovery margin in scene units.
-- `recoveryAsCollision`: Whether initial depenetration counts as a collision.
+- `recoveryAsCollision`: Whether a contact remaining after recovery and tested motion counts as a collision.
 
 <a id="member-bcde41348a6f"></a>
 ### `ValidateDisposal()`

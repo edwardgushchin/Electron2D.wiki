@@ -106,7 +106,7 @@ The two owned bars are internal scene children. Item metadata uses typed generic
 | [`public System.Int32 Current { get; set; }`](#member-f5ecb9549c81) | property | Gets or sets the current keyboard-navigation item. |
 | [`public System.Int32 FixedColumnWidth { get; set; }`](#member-2172811cf9f4) | property | Gets or sets a fixed item-column width, with zero selecting measured widths. |
 | [`public Electron2D.Vector2i FixedIconSize { get; set; }`](#member-4c56c52c0b21) | property | Gets or sets a fixed icon allocation when both components are positive. |
-| [`public Electron2D.ItemList.ScrollHintMode HintMode { get; set; }`](#member-5f015bcc1b61) | property | Gets or sets which reachable vertical edges show the themed scroll hint. |
+| [`public Electron2D.VerticalScrollHintMode HintMode { get; set; }`](#member-5f015bcc1b61) | property | Gets or sets which reachable vertical edges show the themed scroll hint. |
 | [`public Electron2D.ItemList.IconMode IconDisplayMode { get; set; }`](#member-1f4380339c26) | property | Gets or sets whether item icons appear above or beside text. |
 | [`public System.Single IconScale { get; set; }`](#member-087b715ee9df) | property | Gets or sets the finite scale applied to item icons. |
 | [`public System.Int32 ItemCount { get; set; }`](#member-b9f40f48c3d5) | property | Gets or resizes the number of entries, retaining existing entries in order. |
@@ -1399,7 +1399,7 @@ Zero in both axes initially, selecting each icon's intrinsic size.
 Kind: `property`
 
 ```csharp
-public Electron2D.ItemList.ScrollHintMode HintMode { get; set; }
+public Electron2D.VerticalScrollHintMode HintMode { get; set; }
 ```
 
 #### Summary

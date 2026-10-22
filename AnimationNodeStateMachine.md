@@ -57,7 +57,6 @@ Start and End are owned boundary resources. Other states and transitions remain 
 | [`protected override System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<System.String, Electron2D.AnimationNode>> OnGetChildNodes()`](#member-348dfd89a4f8) | method |  |
 | [`protected override TValue OnGetParameterDefaultValue<TValue>(AnimationParameter<TValue> parameter)`](#member-49021cf920dd) | method |  |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.AnimationParameter> OnGetParameterList()`](#member-d0cc202f92d8) | method |  |
-| [`protected override System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)`](#member-0d5c2525a3c2) | method |  |
 | [`public System.Void RemoveNode(System.String name)`](#member-c6f99bcf6eb6) | method | Removes an ordinary state and all incident edges, retaining borrowed resources. |
 | [`public System.Void RemoveTransition(System.String from, System.String to)`](#member-a2a3e1359fd6) | method | Removes an exact edge. |
 | [`public System.Void RemoveTransitionByIndex(System.Int32 idx)`](#member-259ec410ed13) | method | Removes an edge while retaining its borrowed policy. |
@@ -495,15 +494,6 @@ Kind: `method`
 
 ```csharp
 protected override System.Collections.Generic.IEnumerable<Electron2D.AnimationParameter> OnGetParameterList()
-```
-
-<a id="member-0d5c2525a3c2"></a>
-### `OnProcess(System.Double, System.Boolean, System.Boolean, System.Boolean)`
-
-Kind: `method`
-
-```csharp
-protected override System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)
 ```
 
 <a id="member-c6f99bcf6eb6"></a>

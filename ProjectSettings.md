@@ -59,6 +59,8 @@ Static operations address the permanent runtime registry. Use Electron2D.Project
 | [`public static System.Boolean IsRestartRequired<T>(ProjectSetting<T> setting)`](#member-30cb6ad73757) | method | Gets whether changing a setting requires the host application to restart. |
 | [`public static System.Void Load()`](#member-f5b9d8a035fc) | method | Loads the project file and then merges the conventional override file when it exists. |
 | [`public static System.Void LoadCustom(System.String path)`](#member-4ae5e8e88c0c) | method | Merges a custom configuration file into the current settings after full validation. |
+| [`public static System.Boolean LoadResourcePack(System.String pack, System.Boolean replaceFiles = true, System.Int64 offset = 0)`](#member-e1314f1757e9) | method | Mounts a PCK or ZIP file into the process resource namespace. |
+| [`public static System.Boolean LoadResourcePack(System.String pack, System.ReadOnlySpan<System.Byte> decryptionKey, System.Boolean replaceFiles = true, System.Int64 offset = 0)`](#member-44bb987aacb4) | method | Mounts a resource package using an explicit PCK decryption key. |
 | [`public static System.String LocalizePath(System.String path)`](#member-4ff5ffd9f83a) | method | Converts an ordinary path inside a configured root to a virtual project or user path. |
 | [`public static System.Void Register<T>(ProjectSetting<T> setting)`](#member-5e18c52e5911) | method | Registers a setting definition for typed access and tooling discovery. |
 | [`public static System.Boolean RemoveCustomFeature(System.String feature)`](#member-35f35f658abe) | method | Removes a custom feature from the process feature set. |
@@ -78,24 +80,48 @@ Static operations address the permanent runtime registry. Use Electron2D.Project
 | [`public static Electron2D.ProjectSetting<System.String> ApplicationVersion { get;  }`](#member-2ea69c369e04) | property | Defines the application version string. |
 | [`public static Electron2D.ProjectSetting<System.Single> AudioBusesChannelDisableThresholdDB { get;  }`](#member-c6e8215dff60) | property | Gets the threshold below which unused bus stereo pairs become inactive after their timeout. |
 | [`public static Electron2D.ProjectSetting<System.Single> AudioBusesChannelDisableTime { get;  }`](#member-980c343d3800) | property | Gets the silent unused-bus activity timeout in seconds. |
+| [`public static Electron2D.ProjectSetting<System.String> AudioBusesDefaultBusLayout { get;  }`](#member-b325eb2181db) | property | Defines the optional audio bus archive applied before the main loop initializes. |
 | [`public static Electron2D.ProjectSetting<System.Boolean> AudioDriverEnableInput { get;  }`](#member-30f6bc51cfc7) | property | Allows recording-device activation by AudioServer and microphone playbacks. |
 | [`public static Electron2D.ProjectSetting<System.Single> AudioGeneral2DPanningStrength { get;  }`](#member-e3ebb8d382bd) | property | Sets the global width of two-dimensional spatial audio panning. |
 | [`public static Electron2D.ProjectSetting<Electron2D.AudioDefaultPlaybackType> AudioGeneralDefaultPlaybackType { get;  }`](#member-8533155b1561) | property | Selects streaming or native sampling for scene players using Default playback type. |
+| [`public static Electron2D.ProjectSetting<System.Int32> AudioVideoDelayCompensationMSEC { get;  }`](#member-999b7949e7ab) | property | Defines the fixed video presentation delay sampled when built-in playback starts. |
+| [`public static Electron2D.ProjectSetting<System.Boolean> AutoAcceptQuit { get;  }`](#member-25ebaf44667c) | property | Defines the initial SceneTree policy for root window close requests. |
 | [`public static Electron2D.ProjectSetting<System.Double> ButtonShortcutFeedbackHighlightTime { get;  }`](#member-1ddf2cda9fc8) | property | Defines the shortcut feedback highlight duration sampled when a button first activates a shortcut. |
+| [`public static Electron2D.ProjectSetting<Electron2D.Color> DebugCollisionContactColor { get;  }`](#member-b7f164d510d7) | property | Defines the finite color of contact-point markers in scene collision diagnostics. |
+| [`public static Electron2D.ProjectSetting<System.Boolean> DebugCollisionDrawOutlines { get;  }`](#member-1caf6f29397f) | property | Defines whether filled collision diagnostics also record opaque one-pixel outlines. |
+| [`public static Electron2D.ProjectSetting<System.Int32> DebugCollisionMaxContacts { get;  }`](#member-f870224d7b0d) | property | Defines the maximum number of boundary-point markers captured per diagnostic physics space. |
+| [`public static Electron2D.ProjectSetting<Electron2D.Color> DebugCollisionShapeColor { get;  }`](#member-67f9982dbe03) | property | Defines the default collision diagnostic color, sampled by new shape nodes and scene trees. |
 | [`public static Electron2D.ProjectSetting<Electron2D.Color> DebugPathsColor { get;  }`](#member-1faa3909b592) | property | Defines the color of path curves and tangent markers when scene path diagnostics are enabled. |
 | [`public static Electron2D.ProjectSetting<Electron2D.Color> DefaultClearColor { get;  }`](#member-06605e1192f9) | property | Defines the finite initial root-framebuffer clear color. |
 | [`public static Electron2D.ProjectSetting<System.Int32> DefaultGUIDragThreshold { get;  }`](#member-2158d9063d47) | property | Defines the initial automatic GUI drag distance for new viewports. |
 | [`public static Electron2D.ProjectSetting<System.Int32> DefaultScrollDeadzone { get;  }`](#member-81f9a3458527) | property | Defines the initial touch-scroll deadzone in logical pixels for new scroll containers. |
+| [`public static Electron2D.ProjectSetting<System.Boolean> DeltaSmoothing { get;  }`](#member-c8c8ca3dcf56) | property | Defines whether each owned window session starts with measured frame-delta smoothing enabled. |
+| [`public static Electron2D.ProjectSetting<System.Boolean> ForceRightToLeftLayoutDirection { get;  }`](#member-12bfdab68d6b) | property | Forces inherited and locale-based control and window layout to right to left. |
+| [`public static Electron2D.ProjectSetting<System.String> GUIThemeCustom { get;  }`](#member-ea69f8397238) | property | Selects the optional project Theme archive loaded before engine activation. |
+| [`public static Electron2D.ProjectSetting<System.String> GUIThemeCustomFont { get;  }`](#member-582b5319d07d) | property | Selects an optional project font used by the built-in theme and universal font fallback. |
+| [`public static Electron2D.ProjectSetting<System.Boolean> HDR2D { get;  }`](#member-ebff8f17b0e9) | property | Selects linear half-float canvas output for an unassigned root window at startup. |
 | [`public static Electron2D.ProjectSetting<System.Boolean> IgnoreJoypadOnUnfocusedApplication { get;  }`](#member-91d1abb1738b) | property | Defines whether native controller input and effects are suppressed while the application is unfocused. |
 | [`public static Electron2D.ProjectSetting<System.Int32> IncrementalSearchMaxIntervalMsec { get;  }`](#member-c9985c323fd2) | property | Defines the maximum pause between ItemList incremental-search characters. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIAccept { get;  }`](#member-6ae58ec89ae7) | property | Defines Enter, keypad Enter, Space and gamepad A activation of a focused GUI control. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUICancel { get;  }`](#member-97beda2530f8) | property | Defines Escape and gamepad B cancellation of transient GUI interactions. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUICloseDialog { get;  }`](#member-ba8b022b1459) | property | Defines Escape for closing a dialog, and Command-W additionally on macOS. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIColorPickerDeletePreset { get;  }`](#member-a51b61d79b4b) | property | Defines Delete and gamepad X for removing a focused color swatch. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUICopy { get;  }`](#member-a7a4cea58b71) | property | Defines the default keyboard binding for ui_copy. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUICut { get;  }`](#member-d1bd356388ec) | property | Defines the default keyboard binding for ui_cut. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIDown { get;  }`](#member-30b0e18827f7) | property | Defines down-arrow, D-pad down, and left-stick-down GUI navigation. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIEnd { get;  }`](#member-a2f10f6dd29d) | property | Defines the default End binding for moving a GUI value or caret to its end. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIFileDialogDelete { get;  }`](#member-dac0b5b611c5) | property | Defines Delete for the file browser's recoverable trash command. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIFileDialogFind { get;  }`](#member-7b180a674868) | property | Defines Command/Control-F for the filename filter. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIFileDialogFocusPath { get;  }`](#member-66d55badf727) | property | Defines Command/Control-L for the current path field. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIFileDialogRefresh { get;  }`](#member-b27b99a4b286) | property | Defines F5 for file-browser refresh. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIFileDialogShowHidden { get;  }`](#member-82d1d4eef447) | property | Defines H for toggling hidden files. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIFileDialogUpOneLevel { get;  }`](#member-dab46a82ab9f) | property | Defines Backspace for file-browser parent navigation. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIFocusNext { get;  }`](#member-3ab18c7b39bf) | property | Defines the default Tab binding for moving GUI focus forward. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIFocusPrev { get;  }`](#member-386d3518adfb) | property | Defines the default Shift+Tab binding for moving GUI focus backward. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIGraphDelete { get;  }`](#member-4db8509a20a2) | property | Defines the remappable graph deletion action. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIGraphDuplicate { get;  }`](#member-82f0f611ba8e) | property | Defines the remappable graph duplication action. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIGraphFollowLeft { get;  }`](#member-75d83b9a9340) | property | Defines following the selected input port's connection. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIGraphFollowRight { get;  }`](#member-311569159626) | property | Defines following the selected output port's connection. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIHome { get;  }`](#member-640a4064ec49) | property | Defines the default Home binding for moving a GUI value or caret to its beginning. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUILeft { get;  }`](#member-239b848627f1) | property | Defines left-arrow, D-pad left, and left-stick-left GUI navigation. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIMenu { get;  }`](#member-10ae8a8ac37b) | property | Defines the keyboard Menu key for focused list context input. |
@@ -109,6 +135,8 @@ Static operations address the permanent runtime registry. Use Electron2D.Project
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextBackspace { get;  }`](#member-ac41079f88cc) | property | Defines the default keyboard binding for ui_text_backspace. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextBackspaceAllToLeft { get;  }`](#member-d0f7833c231f) | property | Defines the default keyboard binding for ui_text_backspace_all_to_left. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextBackspaceWord { get;  }`](#member-aeadc141229f) | property | Defines the default keyboard binding for ui_text_backspace_word. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretDocumentEnd { get;  }`](#member-1edb9eafc667) | property | Defines Command/Control-End for document end. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretDocumentStart { get;  }`](#member-2669ed279ac2) | property | Defines Command/Control-Home for document start. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretDown { get;  }`](#member-a7dcb5f41da0) | property | Defines the default keyboard binding for ui_text_caret_down. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretLeft { get;  }`](#member-9fb4dbd129c8) | property | Defines the default keyboard binding for ui_text_caret_left. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretLineEnd { get;  }`](#member-e72bb02e5b85) | property | Defines the default keyboard binding for ui_text_caret_line_end. |
@@ -119,23 +147,65 @@ Static operations address the permanent runtime registry. Use Electron2D.Project
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretUp { get;  }`](#member-9a8f991a183f) | property | Defines the default keyboard binding for ui_text_caret_up. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretWordLeft { get;  }`](#member-dcf0db9f5b0d) | property | Defines the default keyboard binding for ui_text_caret_word_left. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretWordRight { get;  }`](#member-bd8b458383fc) | property | Defines the default keyboard binding for ui_text_caret_word_right. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCompletionAccept { get;  }`](#member-cca4220f96f3) | property | Defines the default ui_text_completion_accept keyboard action. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCompletionQuery { get;  }`](#member-18f0f1a3dc15) | property | Defines the default ui_text_completion_query keyboard action. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCompletionReplace { get;  }`](#member-b88ab28cd53c) | property | Defines the default ui_text_completion_replace keyboard action. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextDedent { get;  }`](#member-9df37c73df1a) | property | Defines the default ui_text_dedent keyboard action. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextDelete { get;  }`](#member-4583812d09be) | property | Defines the default keyboard binding for ui_text_delete. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextDeleteAllToRight { get;  }`](#member-40059db9a0aa) | property | Defines the default keyboard binding for ui_text_delete_all_to_right. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextDeleteWord { get;  }`](#member-dd71f27789b7) | property | Defines the default keyboard binding for ui_text_delete_word. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextIndent { get;  }`](#member-a09aaa313e37) | property | Defines the default ui_text_indent keyboard action. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextNewline { get;  }`](#member-7eb28ef3243b) | property | Defines Enter and keypad Enter for multiline newline insertion. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextNewlineAbove { get;  }`](#member-58e9015e8378) | property | Defines the default ui_text_newline_above keyboard action. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextNewlineBlank { get;  }`](#member-77a95e3d8782) | property | Defines the default ui_text_newline_blank keyboard action. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextSelectAll { get;  }`](#member-473e6f7c7098) | property | Defines the default keyboard binding for ui_text_select_all. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextSubmit { get;  }`](#member-e145b8de1501) | property | Defines the default keyboard binding for ui_text_submit. |
+| [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextToggleInsertMode { get;  }`](#member-02ef12a11c8f) | property | Defines Insert for switching typing mode. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIUndo { get;  }`](#member-649092b6f02e) | property | Defines the default keyboard binding for ui_undo. |
 | [`public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIUp { get;  }`](#member-04dad96aa460) | property | Defines up-arrow, D-pad up, and left-stick-up GUI navigation. |
+| [`public static Electron2D.ProjectSetting<Electron2D.FontLCDSubpixelLayout> LCDSubpixelLayout { get;  }`](#member-7e234c914e7f) | property | Selects the LCD subpixel arrangement captured when the native text owner first starts. |
+| [`public static Electron2D.ProjectSetting<System.Int32> LineBreakingStrictness { get;  }`](#member-e6a2b458d4aa) | property | Defines the default native line-breaking strictness for text without explicit locale options. |
 | [`public static Electron2D.ProjectSetting<System.String> LocaleFallback { get;  }`](#member-59982dcef107) | property | Defines the catalog locale consulted after the selected locale has no translation. |
+| [`public static Electron2D.ProjectSetting<Electron2D.ResourceLocaleRemap[]> LocaleResourceRemaps { get;  }`](#member-9d376ab46c0d) | property | Defines ordered locale-specific resource file candidates. |
 | [`public static Electron2D.ProjectSetting<System.String> LocaleTest { get;  }`](#member-282cbdb39430) | property | Defines an optional locale used instead of the process UI culture when an application loop starts. |
+| [`public static Electron2D.ProjectSetting<System.Boolean> LowProcessorMode { get;  }`](#member-0d29a86e6fa1) | property | Defines whether a window session starts with rendering-change-driven drawing. |
+| [`public static Electron2D.ProjectSetting<System.Int32> LowProcessorModeSleepUsec { get;  }`](#member-71b48d953096) | property | Defines the initial low-processor wait between owned frames, in microseconds. |
+| [`public static Electron2D.ProjectSetting<Electron2D.Viewport.MSAA> MSAA2D { get;  }`](#member-14bb40c5076d) | property | Selects canvas multisample antialiasing for the root window at engine startup. |
 | [`public static Electron2D.ProjectSetting<System.Int32> MaxPhysicsStepsPerFrame { get;  }`](#member-9a35ebf2201e) | property | Defines the maximum fixed-step callbacks processed during one frame. |
+| [`public static Electron2D.ProjectSetting<System.Int32> MovieWriterAudioBitDepth { get;  }`](#member-bc5094000ece) | property | PCM sample depth sampled when a built-in AVI recording begins. |
+| [`public static Electron2D.ProjectSetting<System.Boolean> MovieWriterDisableVSync { get;  }`](#member-db024f89feb1) | property | Requests immediate presentation when a movie window is prepared. |
+| [`public static Electron2D.ProjectSetting<System.Int32> MovieWriterFPS { get;  }`](#member-1f0f375802a8) | property | Recording cadence used by Engine.RunMovie and Engine.RunMovieAsync. |
+| [`public static Electron2D.ProjectSetting<System.String> MovieWriterFile { get;  }`](#member-547cdf626cb7) | property | Output path used by Engine.RunMovie and Engine.RunMovieAsync. |
+| [`public static Electron2D.ProjectSetting<System.Int32> MovieWriterMixRate { get;  }`](#member-2920f01777d4) | property | Defines the built-in movie writer's synchronous audio rate. |
+| [`public static Electron2D.ProjectSetting<System.Single> MovieWriterOGVAudioQuality { get;  }`](#member-22bcdefa7801) | property | Vorbis quality sampled when a built-in OGV recording begins. |
+| [`public static Electron2D.ProjectSetting<System.Int32> MovieWriterOGVEncodingSpeed { get;  }`](#member-ff1534dbdea5) | property | Theora speed level sampled when a built-in OGV recording begins. |
+| [`public static Electron2D.ProjectSetting<System.Int32> MovieWriterOGVKeyframeInterval { get;  }`](#member-40f80f2a4d14) | property | Maximum spacing of OGV video keyframes, in recorded frames. |
+| [`public static Electron2D.ProjectSetting<Electron2D.AudioServer.SpeakerMode> MovieWriterSpeakerMode { get;  }`](#member-8814a5d6a31b) | property | Defines the built-in movie writer's channel arrangement. |
+| [`public static Electron2D.ProjectSetting<System.Single> MovieWriterVideoQuality { get;  }`](#member-ad00634d5ebf) | property | Lossy video quality sampled when a built-in AVI or OGV recording begins. |
+| [`public static Electron2D.ProjectSetting<Electron2D.Color> NavigationDebugAgentPathColor { get;  }`](#member-04d564cabb3b) | property | Provides the path and waypoint color for agents without a custom color. |
+| [`public static Electron2D.ProjectSetting<System.Single> NavigationDebugAgentPathPointSize { get;  }`](#member-7087e79ae5c9) | property | Provides the square waypoint size for agents using default debug settings. |
+| [`public static Electron2D.ProjectSetting<System.Boolean> NavigationDebugAgentPaths { get;  }`](#member-2bcc5ba1e519) | property | Enables explicitly requested navigation-agent path drawing. |
+| [`public static Electron2D.ProjectSetting<System.Int32> NodeNameNumberSeparator { get;  }`](#member-bb67acdfed44) | property | Defines the separator used when node names need a readable numeric suffix. |
 | [`public static System.String OverrideFilePath { get;  }`](#member-c1abe754fc6d) | property | Gets the absolute path of the optional runtime override file. |
+| [`public static Electron2D.ProjectSetting<System.Boolean> Physics2DAllowCPUFallback { get;  }`](#member-258cf60dcffd) | property | Allows newly created implicit worlds to use CPU after unavailable built-in GPU startup. |
+| [`public static Electron2D.ProjectSetting<System.Single> Physics2DContactMaxAllowedPenetration { get;  }`](#member-8de12af74aff) | property | Defines the world's allowed contact penetration before positional correction, in scene units. |
+| [`public static Electron2D.ProjectSetting<System.Single> Physics2DContactMaxSeparation { get;  }`](#member-4c4d20400f84) | property | Defines the maximum normal separation or tangential drift of a cached contact. |
+| [`public static Electron2D.ProjectSetting<System.Single> Physics2DContactRecycleRadius { get;  }`](#member-82af852534b5) | property | Defines the body-local distance within which a cached contact may reuse its impulse history. |
 | [`public static Electron2D.ProjectSetting<System.Single> Physics2DDefaultAngularDamp { get;  }`](#member-a3d851f5c7df) | property | Defines the two-dimensional world's default angular damping per second. |
+| [`public static Electron2D.ProjectSetting<System.Single> Physics2DDefaultConstraintBias { get;  }`](#member-7edf9d21faed) | property | Defines the positional correction fraction inherited by joints whose bias is zero. |
+| [`public static Electron2D.ProjectSetting<System.Single> Physics2DDefaultContactBias { get;  }`](#member-de4242aaf0a5) | property | Defines the world's default outer-tick contact correction fraction. |
 | [`public static Electron2D.ProjectSetting<System.Single> Physics2DDefaultGravity { get;  }`](#member-7395b16d69b2) | property | Defines the two-dimensional world's default gravity strength in scene units per second squared. |
 | [`public static Electron2D.ProjectSetting<Electron2D.Vector2> Physics2DDefaultGravityVector { get;  }`](#member-b5cf16989a26) | property | Defines the two-dimensional world's default gravity direction without implicit normalization. |
 | [`public static Electron2D.ProjectSetting<System.Single> Physics2DDefaultLinearDamp { get;  }`](#member-49276d93bff7) | property | Defines the two-dimensional world's default linear damping per second. |
+| [`public static Electron2D.ProjectSetting<System.String> Physics2DEngine { get;  }`](#member-3f4e0d4efaf1) | property | Selects the named physics implementation captured by newly created implicit viewport and scene worlds. |
+| [`public static Electron2D.ProjectSetting<System.Boolean> Physics2DRunOnSeparateThread { get;  }`](#member-c57f1064cbc3) | property | Selects a retained separate thread for each new world's numerical physics intervals. |
+| [`public static Electron2D.ProjectSetting<System.Single> Physics2DSleepThresholdAngular { get;  }`](#member-85bd40585c5f) | property | Defines the world's angular quiet threshold in radians per second. |
+| [`public static Electron2D.ProjectSetting<System.Single> Physics2DSleepThresholdLinear { get;  }`](#member-d59f67c19353) | property | Defines the world's linear quiet threshold in scene units per second. |
+| [`public static Electron2D.ProjectSetting<System.Int32> Physics2DSolverIterations { get;  }`](#member-e5e50fc0a367) | property | Defines the number of contact and joint solver sweeps per simulation substep. |
+| [`public static Electron2D.ProjectSetting<System.Single> Physics2DTimeBeforeSleep { get;  }`](#member-fde34ecb408f) | property | Defines the world's quiet duration before automatic sleep in seconds. |
 | [`public static Electron2D.ProjectSetting<System.Boolean> PhysicsInterpolation { get;  }`](#member-3ac14f21698e) | property | Determines whether new scene trees interpolate 2D canvas transforms between physics ticks. |
 | [`public static Electron2D.ProjectSetting<System.Double> PhysicsJitterFix { get;  }`](#member-09275117db03) | property | Defines the finite non-negative fixed-step boundary tolerance. |
+| [`public static Electron2D.ProjectSetting<System.Boolean> PhysicsObjectPicking { get;  }`](#member-1afad55b1eee) | property | Defines the initial picking policy for a newly activated root viewport without an explicit authored choice. |
 | [`public static Electron2D.ProjectSetting<System.Int32> PhysicsTicksPerSecond { get;  }`](#member-f1c190d8d81b) | property | Defines the fixed-step callback frequency used by Electron2D.Engine. |
 | [`public static System.String ProjectDataPath { get;  }`](#member-c93b35b4717c) | property | Gets the absolute path reserved for generated project-local engine data. |
 | [`public static System.String ProjectFilePath { get;  }`](#member-e2c7ca638b94) | property | Gets the absolute path of the current project settings file. |
@@ -149,19 +219,29 @@ Static operations address the permanent runtime registry. Use Electron2D.Project
 | [`public static Electron2D.ProjectSetting<System.Boolean> PseudolocalizationReplaceWithAccents { get;  }`](#member-ec0feb882d7a) | property | Replaces Latin letters with accented variants during pseudolocalization. |
 | [`public static Electron2D.ProjectSetting<System.Boolean> PseudolocalizationSkipPlaceholders { get;  }`](#member-74aeb93522f3) | property | Preserves formatting placeholders during pseudolocalization. |
 | [`public static Electron2D.ProjectSetting<System.String> PseudolocalizationSuffix { get;  }`](#member-3c64d769bdef) | property | Defines the suffix of pseudolocalized text. |
+| [`public static Electron2D.ProjectSetting<System.Boolean> QuitOnGoBack { get;  }`](#member-b35f319807a7) | property | Defines the initial SceneTree policy for Android system back requests. |
 | [`public static Electron2D.ProjectSetting<System.Boolean> RenderingFallback { get;  }`](#member-b1d83ae9bbe3) | property | Allows startup to use the compatibility renderer when GPU initialization fails. |
 | [`public static Electron2D.ProjectSetting<System.String> RenderingMethod { get;  }`](#member-54bab562741f) | property | Selects the canvas rendering method sampled when Engine.Run opens its window. |
 | [`public static Electron2D.ProjectSetting<System.Double> RenderingTimeRolloverSeconds { get;  }`](#member-10b952d2f31e) | property | Defines the render-clock wrap period in seconds. |
 | [`public static Electron2D.ProjectSetting<System.Boolean> RootNodeAutoTranslate { get;  }`](#member-6ad55090355c) | property | Determines whether a newly activated scene root automatically translates messages. |
+| [`public static Electron2D.ProjectSetting<System.Int32> RootNodeLayoutDirection { get;  }`](#member-fa45ff4cf0de) | property | Defines the direction used when a control or window has no same-domain layout ancestor. |
 | [`public static Electron2D.ProjectSetting<System.Boolean> SnapTransformsToPixel { get;  }`](#member-6912b37b4ffe) | property | Defines the initial canvas transform snapping choice for newly constructed windows. |
 | [`public static Electron2D.ProjectSetting<System.Boolean> SnapVerticesToPixel { get;  }`](#member-1db11cf94751) | property | Defines the initial canvas vertex snapping choice for newly constructed windows. |
+| [`public static Electron2D.ProjectSetting<System.Int32> SwapCancelOK { get;  }`](#member-513383ebac5f) | property | Defines cancellation/acceptance button order for newly added dialog cancellation buttons. |
 | [`public static Electron2D.ProjectSetting<System.Int32> TCPConnectTimeoutSeconds { get;  }`](#member-b84eee04c37b) | property | Defines the connection timeout for new TCP stream attempts. |
+| [`public static Electron2D.ProjectSetting<System.Int32> TextEditUndoStackMaxSize { get;  }`](#member-516df5eb304c) | property | Defines the maximum committed multiline undo steps sampled when an editor is constructed. |
 | [`public static Electron2D.ProjectSetting<System.Double> TooltipDelaySeconds { get;  }`](#member-3e03bde5d5ab) | property | Defines the pointer tooltip delay in unscaled seconds. |
 | [`public static Electron2D.ProjectSetting<Electron2D.Vector2> TooltipPositionOffset { get;  }`](#member-19cf0433918f) | property | Defines the tooltip offset from the pointer in viewport pixels. |
 | [`public static Electron2D.ProjectSetting<System.Int32> UDSConnectTimeoutSeconds { get;  }`](#member-b1d6b9ece998) | property | Defines the connection timeout for new UDS stream attempts. |
-| [`public static Electron2D.ProjectSetting<System.Boolean> UseNearestMipmapFilter { get;  }`](#member-60d196ae6c48) | property | Selects nearest rather than linear interpolation between canvas mip levels. |
+| [`public static Electron2D.ProjectSetting<System.Boolean> UseDebanding { get;  }`](#member-7e83b5c2dda1) | property | Selects HDR root screen dithering at engine startup. |
+| [`public static Electron2D.ProjectSetting<System.Boolean> UseNearestMIPMapFilter { get;  }`](#member-562290ca1d4a) | property | Selects nearest rather than linear interpolation between canvas mip levels. |
 | [`public static System.String UserDataRoot { get;  }`](#member-eb76bb76739e) | property | Gets the current absolute user-data directory. |
 | [`public static System.UInt64 Version { get;  }`](#member-0dd04769c8a9) | property | Gets a monotonically increasing in-process registry version. |
+| [`public static Electron2D.ProjectSetting<System.Int32> WebPCompressionMethod { get;  }`](#member-8d1f1ed237d1) | property | Selects WebP encoding effort from zero (fastest) through six (smallest output). |
+| [`public static Electron2D.ProjectSetting<System.Single> WebPLosslessCompressionFactor { get;  }`](#member-ef90982dcef6) | property | Selects lossless WebP compression effort from zero through one hundred. |
+| [`public static Electron2D.ProjectSetting<System.Single> WorkerPoolLowPriorityThreadRatio { get;  }`](#member-70a0df8908f2) | property | Defines the fraction of workers available for ordinary priority jobs at pool startup. |
+| [`public static Electron2D.ProjectSetting<System.Int32> WorkerPoolMaxPendingTasks { get;  }`](#member-02523adbce8c) | property | Defines the positive number of pending task/group records prepared on first submission. |
+| [`public static Electron2D.ProjectSetting<System.Int32> WorkerPoolMaxThreads { get;  }`](#member-5b8b9abd4809) | property | Defines the worker count sampled on the first pool submission. |
 
 ## Member Details
 
@@ -837,6 +917,71 @@ Values already unsaved before the merge remain unsaved because loading another d
 - `T:System.InvalidOperationException`: A re-entrant load or setting mutation is attempted.
 - `T:System.ObjectDisposedException`: The registry is disposing or disposed.
 
+<a id="member-e1314f1757e9"></a>
+### `LoadResourcePack(System.String, System.Boolean, System.Int64)`
+
+Kind: `method`
+
+```csharp
+public static System.Boolean LoadResourcePack(System.String pack, System.Boolean replaceFiles = true, System.Int64 offset = 0)
+```
+
+#### Summary
+
+Mounts a PCK or ZIP file into the process resource namespace.
+
+#### Remarks
+
+The default PCK decryption key is 32 zero bytes. Already cached resources and open streams keep their identities. Use ResourceLoader.CacheMode.Replace or Ignore to read a replacement. Mounted entries are read-only. Sparse bundles, binary delta patches and native executable section discovery require separate export support.
+
+#### Returns
+
+True after atomic publication, or false if the pack cannot be read or is invalid or unsupported.
+
+#### Parameters
+
+- `pack`: Physical ordinary, res:// or user:// pack path. Nested packs must first be copied out.
+- `replaceFiles`: Whether new entries replace existing packed entries. Removal records always remove an existing overlay.
+- `offset`: Nonnegative PCK header byte offset; zero also discovers appended PCK trailers and ZIP files.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The pack path is invalid.
+- `T:System.ArgumentOutOfRangeException`: Offset is negative.
+
+<a id="member-44bb987aacb4"></a>
+### `LoadResourcePack(System.String, System.ReadOnlySpan<System.Byte>, System.Boolean, System.Int64)`
+
+Kind: `method`
+
+```csharp
+public static System.Boolean LoadResourcePack(System.String pack, System.ReadOnlySpan<System.Byte> decryptionKey, System.Boolean replaceFiles = true, System.Int64 offset = 0)
+```
+
+#### Summary
+
+Mounts a resource package using an explicit PCK decryption key.
+
+#### Remarks
+
+An encrypted file checksum is checked when opened. MD5/CFB provide interoperability and corruption detection, not cryptographic authenticity. The caller must authenticate the pack independently when required.
+
+#### Returns
+
+True after atomic publication; false for an unreadable, corrupt or unsupported pack or directory key mismatch.
+
+#### Parameters
+
+- `pack`: Physical pack file path.
+- `decryptionKey`: Exactly 32 borrowed bytes, copied into mount ownership before return.
+- `replaceFiles`: Whether packed entries replace existing overlays.
+- `offset`: Nonnegative PCK header byte offset.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A path is invalid or the key is not 32 bytes.
+- `T:System.ArgumentOutOfRangeException`: Offset is negative.
+
 <a id="member-4ff5ffd9f83a"></a>
 ### `LocalizePath(System.String)`
 
@@ -1308,6 +1453,23 @@ Gets the silent unused-bus activity timeout in seconds.
 
 audio/buses/channel_disable_time; two seconds initially. Read at output preparation.
 
+<a id="member-b325eb2181db"></a>
+### `AudioBusesDefaultBusLayout`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.String> AudioBusesDefaultBusLayout { get;  }
+```
+
+#### Summary
+
+Defines the optional audio bus archive applied before the main loop initializes.
+
+#### Value
+
+audio/buses/default_bus_layout; res://default_bus_layout.e2dres initially. Empty or absent files preserve current configuration.
+
 <a id="member-30f6bc51cfc7"></a>
 ### `AudioDriverEnableInput`
 
@@ -1359,6 +1521,44 @@ Selects streaming or native sampling for scene players using Default playback ty
 
 audio/general/default_playback_type; Stream (zero) initially, Sample is one.
 
+<a id="member-999b7949e7ab"></a>
+### `AudioVideoDelayCompensationMSEC`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Int32> AudioVideoDelayCompensationMSEC { get;  }
+```
+
+#### Summary
+
+Defines the fixed video presentation delay sampled when built-in playback starts.
+
+#### Remarks
+
+Feature overrides apply. The compensated playback timestamp may be negative before the delay elapses; explicit seeks still address the uncompensated source timeline.
+
+#### Value
+
+audio/video/video_delay_compensation_ms; zero milliseconds initially. Positive values delay video relative to queued audio.
+
+<a id="member-25ebaf44667c"></a>
+### `AutoAcceptQuit`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Boolean> AutoAcceptQuit { get;  }
+```
+
+#### Summary
+
+Defines the initial SceneTree policy for root window close requests.
+
+#### Value
+
+application/config/auto_accept_quit; true initially. Sampled before scene activation.
+
 <a id="member-1ddf2cda9fc8"></a>
 ### `ButtonShortcutFeedbackHighlightTime`
 
@@ -1375,6 +1575,78 @@ Defines the shortcut feedback highlight duration sampled when a button first act
 #### Value
 
 A finite positive duration in seconds; 0.2 initially.
+
+<a id="member-b7f164d510d7"></a>
+### `DebugCollisionContactColor`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.Color> DebugCollisionContactColor { get;  }
+```
+
+#### Summary
+
+Defines the finite color of contact-point markers in scene collision diagnostics.
+
+#### Value
+
+RGBA (1, 0.2, 0.1, 0.8); sampled by new scene trees with feature overrides.
+
+<a id="member-1caf6f29397f"></a>
+### `DebugCollisionDrawOutlines`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Boolean> DebugCollisionDrawOutlines { get;  }
+```
+
+#### Summary
+
+Defines whether filled collision diagnostics also record opaque one-pixel outlines.
+
+#### Value
+
+True by default. Changes apply when shape geometry is next recorded; existing commands require redraw.
+
+<a id="member-f870224d7b0d"></a>
+### `DebugCollisionMaxContacts`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Int32> DebugCollisionMaxContacts { get;  }
+```
+
+#### Summary
+
+Defines the maximum number of boundary-point markers captured per diagnostic physics space.
+
+#### Remarks
+
+Each manifold point contributes up to two boundary points. Enabling diagnostics prepares retained storage for the limit; limits beyond addressable buffer sizes or available memory fail during preparation.
+
+#### Value
+
+10,000 initially; nonnegative. New scene trees sample this setting. Zero disables contact capture.
+
+<a id="member-67f9982dbe03"></a>
+### `DebugCollisionShapeColor`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.Color> DebugCollisionShapeColor { get;  }
+```
+
+#### Summary
+
+Defines the default collision diagnostic color, sampled by new shape nodes and scene trees.
+
+#### Value
+
+Finite RGBA (0, 0.6, 0.7, 0.42); active feature overrides apply at construction.
 
 <a id="member-1faa3909b592"></a>
 ### `DebugPathsColor`
@@ -1439,6 +1711,103 @@ Defines the initial touch-scroll deadzone in logical pixels for new scroll conta
 #### Value
 
 Zero initially; signed values retain the source setting's permissive contract.
+
+<a id="member-c8c8ca3dcf56"></a>
+### `DeltaSmoothing`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Boolean> DeltaSmoothing { get;  }
+```
+
+#### Summary
+
+Defines whether each owned window session starts with measured frame-delta smoothing enabled.
+
+#### Remarks
+
+Active feature overrides initialize OS.DeltaSmoothing before readiness. Later project edits apply to the next owned run.
+
+#### Value
+
+application/run/delta_smoothing; true initially.
+
+<a id="member-12bfdab68d6b"></a>
+### `ForceRightToLeftLayoutDirection`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Boolean> ForceRightToLeftLayoutDirection { get;  }
+```
+
+#### Summary
+
+Forces inherited and locale-based control and window layout to right to left.
+
+#### Remarks
+
+Sampled with feature overrides at SceneTree construction. Detached nodes use the current setting.
+
+#### Value
+
+False by default. Explicit LTR and RTL choices remain authoritative.
+
+<a id="member-ea69f8397238"></a>
+### `GUIThemeCustom`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.String> GUIThemeCustom { get;  }
+```
+
+#### Summary
+
+Selects the optional project Theme archive loaded before engine activation.
+
+#### Value
+
+gui/theme/custom; empty initially. Resource and operating-system paths are accepted.
+
+<a id="member-582b5319d07d"></a>
+### `GUIThemeCustomFont`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.String> GUIThemeCustomFont { get;  }
+```
+
+#### Summary
+
+Selects an optional project font used by the built-in theme and universal font fallback.
+
+#### Value
+
+gui/theme/custom_font; empty initially. Loading occurs at engine startup.
+
+<a id="member-ebff8f17b0e9"></a>
+### `HDR2D`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Boolean> HDR2D { get;  }
+```
+
+#### Summary
+
+Selects linear half-float canvas output for an unassigned root window at startup.
+
+#### Remarks
+
+Offscreen viewports retain their authored selections. Enabled HDR requires GPU rendering and supported half-float color targets.
+
+#### Value
+
+rendering/viewport/hdr_2d; false initially.
 
 <a id="member-91d1abb1738b"></a>
 ### `IgnoreJoypadOnUnfocusedApplication`
@@ -1508,6 +1877,40 @@ Defines Escape and gamepad B cancellation of transient GUI interactions.
 
 The permanent typed input/ui_cancel setting with the standard action deadzone.
 
+<a id="member-ba8b022b1459"></a>
+### `InputUICloseDialog`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUICloseDialog { get;  }
+```
+
+#### Summary
+
+Defines Escape for closing a dialog, and Command-W additionally on macOS.
+
+#### Value
+
+The permanent typed input/ui_close_dialog setting, independent of ui_cancel.
+
+<a id="member-a51b61d79b4b"></a>
+### `InputUIColorPickerDeletePreset`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIColorPickerDeletePreset { get;  }
+```
+
+#### Summary
+
+Defines Delete and gamepad X for removing a focused color swatch.
+
+#### Value
+
+The permanent typed input/ui_colorpicker_delete_preset definition.
+
 <a id="member-a7a4cea58b71"></a>
 ### `InputUICopy`
 
@@ -1576,6 +1979,108 @@ Defines the default End binding for moving a GUI value or caret to its end.
 
 The permanent typed `input/ui_end` setting.
 
+<a id="member-dac0b5b611c5"></a>
+### `InputUIFileDialogDelete`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIFileDialogDelete { get;  }
+```
+
+#### Summary
+
+Defines Delete for the file browser's recoverable trash command.
+
+#### Value
+
+The permanent input/ui_filedialog_delete definition.
+
+<a id="member-7b180a674868"></a>
+### `InputUIFileDialogFind`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIFileDialogFind { get;  }
+```
+
+#### Summary
+
+Defines Command/Control-F for the filename filter.
+
+#### Value
+
+The permanent input/ui_filedialog_find definition.
+
+<a id="member-66d55badf727"></a>
+### `InputUIFileDialogFocusPath`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIFileDialogFocusPath { get;  }
+```
+
+#### Summary
+
+Defines Command/Control-L for the current path field.
+
+#### Value
+
+The permanent input/ui_filedialog_focus_path definition.
+
+<a id="member-b27b99a4b286"></a>
+### `InputUIFileDialogRefresh`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIFileDialogRefresh { get;  }
+```
+
+#### Summary
+
+Defines F5 for file-browser refresh.
+
+#### Value
+
+The permanent input/ui_filedialog_refresh definition.
+
+<a id="member-82d1d4eef447"></a>
+### `InputUIFileDialogShowHidden`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIFileDialogShowHidden { get;  }
+```
+
+#### Summary
+
+Defines H for toggling hidden files.
+
+#### Value
+
+The permanent input/ui_filedialog_show_hidden definition.
+
+<a id="member-dab46a82ab9f"></a>
+### `InputUIFileDialogUpOneLevel`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIFileDialogUpOneLevel { get;  }
+```
+
+#### Summary
+
+Defines Backspace for file-browser parent navigation.
+
+#### Value
+
+The permanent input/ui_filedialog_up_one_level definition.
+
 <a id="member-3ab18c7b39bf"></a>
 ### `InputUIFocusNext`
 
@@ -1609,6 +2114,74 @@ Defines the default Shift+Tab binding for moving GUI focus backward.
 #### Value
 
 The permanent typed `input/ui_focus_prev` setting.
+
+<a id="member-4db8509a20a2"></a>
+### `InputUIGraphDelete`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIGraphDelete { get;  }
+```
+
+#### Summary
+
+Defines the remappable graph deletion action.
+
+#### Value
+
+Delete.
+
+<a id="member-82f0f611ba8e"></a>
+### `InputUIGraphDuplicate`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIGraphDuplicate { get;  }
+```
+
+#### Summary
+
+Defines the remappable graph duplication action.
+
+#### Value
+
+Command or Control plus D.
+
+<a id="member-75d83b9a9340"></a>
+### `InputUIGraphFollowLeft`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIGraphFollowLeft { get;  }
+```
+
+#### Summary
+
+Defines following the selected input port's connection.
+
+#### Value
+
+Alt plus Left on macOS; Command or Control plus Left elsewhere.
+
+<a id="member-311569159626"></a>
+### `InputUIGraphFollowRight`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUIGraphFollowRight { get;  }
+```
+
+#### Summary
+
+Defines following the selected output port's connection.
+
+#### Value
+
+Alt plus Right on macOS; Command or Control plus Right elsewhere.
 
 <a id="member-640a4064ec49"></a>
 ### `InputUIHome`
@@ -1831,6 +2404,40 @@ Defines the default keyboard binding for ui_text_backspace_word.
 
 The permanent typed input/ui_text_backspace_word setting; projects may override its bindings.
 
+<a id="member-1edb9eafc667"></a>
+### `InputUITextCaretDocumentEnd`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretDocumentEnd { get;  }
+```
+
+#### Summary
+
+Defines Command/Control-End for document end.
+
+#### Value
+
+The typed input/ui_text_caret_document_end definition.
+
+<a id="member-2669ed279ac2"></a>
+### `InputUITextCaretDocumentStart`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCaretDocumentStart { get;  }
+```
+
+#### Summary
+
+Defines Command/Control-Home for document start.
+
+#### Value
+
+The typed input/ui_text_caret_document_start definition.
+
 <a id="member-a7dcb5f41da0"></a>
 ### `InputUITextCaretDown`
 
@@ -2001,6 +2608,74 @@ Defines the default keyboard binding for ui_text_caret_word_right.
 
 The permanent typed input/ui_text_caret_word_right setting; projects may override its bindings.
 
+<a id="member-cca4220f96f3"></a>
+### `InputUITextCompletionAccept`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCompletionAccept { get;  }
+```
+
+#### Summary
+
+Defines the default ui_text_completion_accept keyboard action.
+
+#### Value
+
+Permanent typed input/ui_text_completion_accept definition.
+
+<a id="member-18f0f1a3dc15"></a>
+### `InputUITextCompletionQuery`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCompletionQuery { get;  }
+```
+
+#### Summary
+
+Defines the default ui_text_completion_query keyboard action.
+
+#### Value
+
+Permanent typed input/ui_text_completion_query definition.
+
+<a id="member-b88ab28cd53c"></a>
+### `InputUITextCompletionReplace`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextCompletionReplace { get;  }
+```
+
+#### Summary
+
+Defines the default ui_text_completion_replace keyboard action.
+
+#### Value
+
+Permanent typed input/ui_text_completion_replace definition.
+
+<a id="member-9df37c73df1a"></a>
+### `InputUITextDedent`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextDedent { get;  }
+```
+
+#### Summary
+
+Defines the default ui_text_dedent keyboard action.
+
+#### Value
+
+Permanent typed input/ui_text_dedent definition.
+
 <a id="member-4583812d09be"></a>
 ### `InputUITextDelete`
 
@@ -2052,6 +2727,74 @@ Defines the default keyboard binding for ui_text_delete_word.
 
 The permanent typed input/ui_text_delete_word setting; projects may override its bindings.
 
+<a id="member-a09aaa313e37"></a>
+### `InputUITextIndent`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextIndent { get;  }
+```
+
+#### Summary
+
+Defines the default ui_text_indent keyboard action.
+
+#### Value
+
+Permanent typed input/ui_text_indent definition.
+
+<a id="member-7eb28ef3243b"></a>
+### `InputUITextNewline`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextNewline { get;  }
+```
+
+#### Summary
+
+Defines Enter and keypad Enter for multiline newline insertion.
+
+#### Value
+
+The typed input/ui_text_newline definition.
+
+<a id="member-58e9015e8378"></a>
+### `InputUITextNewlineAbove`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextNewlineAbove { get;  }
+```
+
+#### Summary
+
+Defines the default ui_text_newline_above keyboard action.
+
+#### Value
+
+Permanent typed input/ui_text_newline_above definition.
+
+<a id="member-77a95e3d8782"></a>
+### `InputUITextNewlineBlank`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextNewlineBlank { get;  }
+```
+
+#### Summary
+
+Defines the default ui_text_newline_blank keyboard action.
+
+#### Value
+
+Permanent typed input/ui_text_newline_blank definition.
+
 <a id="member-473e6f7c7098"></a>
 ### `InputUITextSelectAll`
 
@@ -2085,6 +2828,23 @@ Defines the default keyboard binding for ui_text_submit.
 #### Value
 
 The permanent typed input/ui_text_submit setting; projects may override its bindings.
+
+<a id="member-02ef12a11c8f"></a>
+### `InputUITextToggleInsertMode`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.InputActionSettings> InputUITextToggleInsertMode { get;  }
+```
+
+#### Summary
+
+Defines Insert for switching typing mode.
+
+#### Value
+
+The typed input/ui_text_toggle_insert_mode definition.
 
 <a id="member-649092b6f02e"></a>
 ### `InputUIUndo`
@@ -2120,6 +2880,48 @@ Defines up-arrow, D-pad up, and left-stick-up GUI navigation.
 
 The permanent typed `input/ui_up` setting.
 
+<a id="member-7e234c914e7f"></a>
+### `LCDSubpixelLayout`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.FontLCDSubpixelLayout> LCDSubpixelLayout { get;  }
+```
+
+#### Summary
+
+Selects the LCD subpixel arrangement captured when the native text owner first starts.
+
+#### Remarks
+
+Set before first native font use. Later assignments persist the next process's preference and require restart. None makes LCD fonts rasterize grayscale; enabled component layouts require supported GPU drawing.
+
+#### Value
+
+gui/theme/lcd_subpixel_layout; HorizontalRGB initially. None through VerticalBGR are valid.
+
+<a id="member-e6a2b458d4aa"></a>
+### `LineBreakingStrictness`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Int32> LineBreakingStrictness { get;  }
+```
+
+#### Summary
+
+Defines the default native line-breaking strictness for text without explicit locale options.
+
+#### Remarks
+
+The effective feature override is captured at the first nonempty native line-boundary request. Later edits require process restart. A language tag containing explicit locale options retains those options instead of receiving this default. Auto delegates tailoring to the native locale rules.
+
+#### Value
+
+internationalization/locale/line_breaking_strictness; 0 Auto, 1 Loose, 2 Normal or 3 Strict. Default 0.
+
 <a id="member-59982dcef107"></a>
 ### `LocaleFallback`
 
@@ -2136,6 +2938,27 @@ Defines the catalog locale consulted after the selected locale has no translatio
 #### Value
 
 The permanent typed project setting, `en` by default. Empty disables the fallback.
+
+<a id="member-9d376ab46c0d"></a>
+### `LocaleResourceRemaps`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.ResourceLocaleRemap[]> LocaleResourceRemaps { get;  }
+```
+
+#### Summary
+
+Defines ordered locale-specific resource file candidates.
+
+#### Remarks
+
+Effective feature overrides apply to subsequent loads and translation refreshes. Highest positive locale score wins; the first exact match or last tied nonexact match is selected. Missing selected files fall back to the original. Configuration edits alone do not reload live resources; change Culture or reload pseudolocalization on the scene owner to refresh them. File reloads allocate and may block.
+
+#### Value
+
+internationalization/locale/translation_remaps; an empty copied array by default, with at most 4096 records.
 
 <a id="member-282cbdb39430"></a>
 ### `LocaleTest`
@@ -2154,6 +2977,61 @@ Defines an optional locale used instead of the process UI culture when an applic
 
 The permanent typed project setting, empty by default.
 
+<a id="member-0d29a86e6fa1"></a>
+### `LowProcessorMode`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Boolean> LowProcessorMode { get;  }
+```
+
+#### Summary
+
+Defines whether a window session starts with rendering-change-driven drawing.
+
+#### Value
+
+application/run/low_processor_mode; false initially.
+
+<a id="member-71b48d953096"></a>
+### `LowProcessorModeSleepUsec`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Int32> LowProcessorModeSleepUsec { get;  }
+```
+
+#### Summary
+
+Defines the initial low-processor wait between owned frames, in microseconds.
+
+#### Value
+
+application/run/low_processor_mode_sleep_usec; 6900 initially. Negative values are rejected.
+
+<a id="member-14bb40c5076d"></a>
+### `MSAA2D`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.Viewport.MSAA> MSAA2D { get;  }
+```
+
+#### Summary
+
+Selects canvas multisample antialiasing for the root window at engine startup.
+
+#### Remarks
+
+Scene and caller-owned offscreen viewports keep their own selections. Enabled MSAA requires a GPU backend with the requested sample count.
+
+#### Value
+
+rendering/anti_aliasing/quality/msaa_2d; Disabled initially.
+
 <a id="member-9a35ebf2201e"></a>
 ### `MaxPhysicsStepsPerFrame`
 
@@ -2166,6 +3044,256 @@ public static Electron2D.ProjectSetting<System.Int32> MaxPhysicsStepsPerFrame { 
 #### Summary
 
 Defines the maximum fixed-step callbacks processed during one frame.
+
+<a id="member-bc5094000ece"></a>
+### `MovieWriterAudioBitDepth`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Int32> MovieWriterAudioBitDepth { get;  }
+```
+
+#### Summary
+
+PCM sample depth sampled when a built-in AVI recording begins.
+
+#### Value
+
+editor/movie_writer/audio_bit_depth; 16 initially, accepts 16 or 32. PNG/WAV remains 32-bit.
+
+<a id="member-db024f89feb1"></a>
+### `MovieWriterDisableVSync`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Boolean> MovieWriterDisableVSync { get;  }
+```
+
+#### Summary
+
+Requests immediate presentation when a movie window is prepared.
+
+#### Remarks
+
+Applies to configured and explicit movie runs, before renderer creation. Unsupported native policies follow DisplayServer's fallback.
+
+#### Value
+
+editor/movie_writer/disable_vsync; false initially.
+
+<a id="member-1f0f375802a8"></a>
+### `MovieWriterFPS`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Int32> MovieWriterFPS { get;  }
+```
+
+#### Summary
+
+Recording cadence used by Engine.RunMovie and Engine.RunMovieAsync.
+
+#### Value
+
+editor/movie_writer/fps; 60 initially, accepts positive frames per second.
+
+<a id="member-547cdf626cb7"></a>
+### `MovieWriterFile`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.String> MovieWriterFile { get;  }
+```
+
+#### Summary
+
+Output path used by Engine.RunMovie and Engine.RunMovieAsync.
+
+#### Value
+
+editor/movie_writer/movie_file; empty initially. A profile run requires a nonblank path.
+
+<a id="member-2920f01777d4"></a>
+### `MovieWriterMixRate`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Int32> MovieWriterMixRate { get;  }
+```
+
+#### Summary
+
+Defines the built-in movie writer's synchronous audio rate.
+
+#### Value
+
+editor/movie_writer/mix_rate; 48000 Hz initially, bounded to 1000 through 200000.
+
+<a id="member-22bcdefa7801"></a>
+### `MovieWriterOGVAudioQuality`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Single> MovieWriterOGVAudioQuality { get;  }
+```
+
+#### Summary
+
+Vorbis quality sampled when a built-in OGV recording begins.
+
+#### Value
+
+editor/movie_writer/ogv/audio_quality; 0.5 initially, finite range -0.1 through 1.
+
+<a id="member-ff1534dbdea5"></a>
+### `MovieWriterOGVEncodingSpeed`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Int32> MovieWriterOGVEncodingSpeed { get;  }
+```
+
+#### Summary
+
+Theora speed level sampled when a built-in OGV recording begins.
+
+#### Value
+
+editor/movie_writer/ogv/encoding_speed; 4 initially, accepts 1 through 4. Higher levels encode faster.
+
+<a id="member-40f80f2a4d14"></a>
+### `MovieWriterOGVKeyframeInterval`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Int32> MovieWriterOGVKeyframeInterval { get;  }
+```
+
+#### Summary
+
+Maximum spacing of OGV video keyframes, in recorded frames.
+
+#### Value
+
+editor/movie_writer/ogv/keyframe_interval; 64 initially, accepts 1 through 1024.
+
+<a id="member-8814a5d6a31b"></a>
+### `MovieWriterSpeakerMode`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.AudioServer.SpeakerMode> MovieWriterSpeakerMode { get;  }
+```
+
+#### Summary
+
+Defines the built-in movie writer's channel arrangement.
+
+#### Value
+
+editor/movie_writer/speaker_mode; Stereo initially.
+
+<a id="member-ad00634d5ebf"></a>
+### `MovieWriterVideoQuality`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Single> MovieWriterVideoQuality { get;  }
+```
+
+#### Summary
+
+Lossy video quality sampled when a built-in AVI or OGV recording begins.
+
+#### Remarks
+
+AVI uses the JPEG encoder's minimum one-percent quality for values below 0.01. OGV maps the complete range to Theora quality. PNG is lossless.
+
+#### Value
+
+editor/movie_writer/video_quality; 0.75 initially, finite range 0 through 1.
+
+<a id="member-04d564cabb3b"></a>
+### `NavigationDebugAgentPathColor`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<Electron2D.Color> NavigationDebugAgentPathColor { get;  }
+```
+
+#### Summary
+
+Provides the path and waypoint color for agents without a custom color.
+
+#### Value
+
+Opaque red by default. Sampled with feature overrides on first navigation diagnostics use.
+
+<a id="member-7087e79ae5c9"></a>
+### `NavigationDebugAgentPathPointSize`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Single> NavigationDebugAgentPathPointSize { get;  }
+```
+
+#### Summary
+
+Provides the square waypoint size for agents using default debug settings.
+
+#### Value
+
+Four canvas units by default. Must be finite and nonnegative; sampled with feature overrides on first navigation diagnostics use.
+
+<a id="member-2bcc5ba1e519"></a>
+### `NavigationDebugAgentPaths`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Boolean> NavigationDebugAgentPaths { get;  }
+```
+
+#### Summary
+
+Enables explicitly requested navigation-agent path drawing.
+
+#### Value
+
+True by default. Sampled with feature overrides on first navigation diagnostics use; restart to resample.
+
+<a id="member-bb67acdfed44"></a>
+### `NodeNameNumberSeparator`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Int32> NodeNameNumberSeparator { get;  }
+```
+
+#### Summary
+
+Defines the separator used when node names need a readable numeric suffix.
+
+#### Remarks
+
+Feature overrides are sampled when a collision is resolved; existing names are unchanged.
+
+#### Value
+
+editor/naming/node_name_num_separator; 0 (none), 1 (space), 2 (underscore), or 3 (dash). Zero initially.
 
 <a id="member-c1abe754fc6d"></a>
 ### `OverrideFilePath`
@@ -2184,6 +3312,78 @@ Gets the absolute path of the optional runtime override file.
 
 Electron2D.ProjectSettings.OverrideFileName inside Electron2D.ProjectSettings.ProjectRoot.
 
+<a id="member-258cf60dcffd"></a>
+### `Physics2DAllowCPUFallback`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Boolean> Physics2DAllowCPUFallback { get;  }
+```
+
+#### Summary
+
+Allows newly created implicit worlds to use CPU after unavailable built-in GPU startup.
+
+#### Remarks
+
+Preserves requested/actual identity and the failure reason. Provider errors and started steps never replay on CPU.
+
+#### Value
+
+physics/2d/allow_cpu_fallback; false by default. Sampled with the project engine selector.
+
+<a id="member-8de12af74aff"></a>
+### `Physics2DContactMaxAllowedPenetration`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Single> Physics2DContactMaxAllowedPenetration { get;  }
+```
+
+#### Summary
+
+Defines the world's allowed contact penetration before positional correction, in scene units.
+
+#### Value
+
+physics/2d/solver/contact_max_allowed_penetration; defaults to .3. New worlds sample feature overrides.
+
+<a id="member-4c4d20400f84"></a>
+### `Physics2DContactMaxSeparation`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Single> Physics2DContactMaxSeparation { get;  }
+```
+
+#### Summary
+
+Defines the maximum normal separation or tangential drift of a cached contact.
+
+#### Value
+
+physics/2d/solver/contact_max_separation; defaults to 1.5 scene units. New worlds capture feature overrides.
+
+<a id="member-82af852534b5"></a>
+### `Physics2DContactRecycleRadius`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Single> Physics2DContactRecycleRadius { get;  }
+```
+
+#### Summary
+
+Defines the body-local distance within which a cached contact may reuse its impulse history.
+
+#### Value
+
+physics/2d/solver/contact_recycle_radius; defaults to one scene unit. Zero disables reuse. New worlds capture feature overrides.
+
 <a id="member-a3d851f5c7df"></a>
 ### `Physics2DDefaultAngularDamp`
 
@@ -2200,6 +3400,40 @@ Defines the two-dimensional world's default angular damping per second.
 #### Value
 
 The typed setting with default one; finite signed values are accepted by the registry.
+
+<a id="member-7edf9d21faed"></a>
+### `Physics2DDefaultConstraintBias`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Single> Physics2DDefaultConstraintBias { get;  }
+```
+
+#### Summary
+
+Defines the positional correction fraction inherited by joints whose bias is zero.
+
+#### Value
+
+physics/2d/solver/default_constraint_bias; defaults to 0.2 and accepts finite values from zero to one. Sampled when a physics space is created.
+
+<a id="member-de4242aaf0a5"></a>
+### `Physics2DDefaultContactBias`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Single> Physics2DDefaultContactBias { get;  }
+```
+
+#### Summary
+
+Defines the world's default outer-tick contact correction fraction.
+
+#### Value
+
+physics/2d/solver/default_contact_bias; defaults to .8. New worlds sample feature overrides.
 
 <a id="member-7395b16d69b2"></a>
 ### `Physics2DDefaultGravity`
@@ -2252,6 +3486,116 @@ Defines the two-dimensional world's default linear damping per second.
 
 The typed setting with default 0.1; finite signed values are accepted by the registry.
 
+<a id="member-3f4e0d4efaf1"></a>
+### `Physics2DEngine`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.String> Physics2DEngine { get;  }
+```
+
+#### Summary
+
+Selects the named physics implementation captured by newly created implicit viewport and scene worlds.
+
+#### Remarks
+
+Names resolve when the implicit world is created, allowing registration after project loading. Existing worlds and explicit or parameterless caller-created worlds/spaces retain their selection.
+
+#### Value
+
+physics/2d/physics_engine; DEFAULT selects the manager's current default. CPU, GPU or registered names are accepted.
+
+<a id="member-c57f1064cbc3"></a>
+### `Physics2DRunOnSeparateThread`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Boolean> Physics2DRunOnSeparateThread { get;  }
+```
+
+#### Summary
+
+Selects a retained separate thread for each new world's numerical physics intervals.
+
+#### Remarks
+
+Preparation, queries, publication and game callbacks retain their owner thread. Each solve joins before publication. Hosts without threads reject this mode.
+
+#### Value
+
+physics/2d/run_on_separate_thread; false by default. Worlds capture feature overrides before lazy startup.
+
+<a id="member-85bd40585c5f"></a>
+### `Physics2DSleepThresholdAngular`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Single> Physics2DSleepThresholdAngular { get;  }
+```
+
+#### Summary
+
+Defines the world's angular quiet threshold in radians per second.
+
+#### Value
+
+physics/2d/sleep_threshold_angular; defaults to 0.13962634. New worlds sample feature overrides; existing worlds retain their settings.
+
+<a id="member-d59f67c19353"></a>
+### `Physics2DSleepThresholdLinear`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Single> Physics2DSleepThresholdLinear { get;  }
+```
+
+#### Summary
+
+Defines the world's linear quiet threshold in scene units per second.
+
+#### Value
+
+physics/2d/sleep_threshold_linear; defaults to 2. New worlds sample feature overrides; existing worlds retain their settings.
+
+<a id="member-e5e50fc0a367"></a>
+### `Physics2DSolverIterations`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Int32> Physics2DSolverIterations { get;  }
+```
+
+#### Summary
+
+Defines the number of contact and joint solver sweeps per simulation substep.
+
+#### Value
+
+physics/2d/solver/solver_iterations; defaults to sixteen and accepts positive integers. Each new world captures feature overrides.
+
+<a id="member-fde34ecb408f"></a>
+### `Physics2DTimeBeforeSleep`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Single> Physics2DTimeBeforeSleep { get;  }
+```
+
+#### Summary
+
+Defines the world's quiet duration before automatic sleep in seconds.
+
+#### Value
+
+physics/2d/time_before_sleep; defaults to 0.5. New worlds sample feature overrides; existing worlds retain their settings.
+
 <a id="member-3ac14f21698e"></a>
 ### `PhysicsInterpolation`
 
@@ -2281,6 +3625,23 @@ public static Electron2D.ProjectSetting<System.Double> PhysicsJitterFix { get;  
 #### Summary
 
 Defines the finite non-negative fixed-step boundary tolerance.
+
+<a id="member-1afad55b1eee"></a>
+### `PhysicsObjectPicking`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Boolean> PhysicsObjectPicking { get;  }
+```
+
+#### Summary
+
+Defines the initial picking policy for a newly activated root viewport without an explicit authored choice.
+
+#### Value
+
+True by default; sampled once during scene activation, including feature overrides.
 
 <a id="member-f1c190d8d81b"></a>
 ### `PhysicsTicksPerSecond`
@@ -2499,6 +3860,27 @@ Defines the suffix of pseudolocalized text.
 
 The permanent typed project setting, `]` by default.
 
+<a id="member-b35f319807a7"></a>
+### `QuitOnGoBack`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Boolean> QuitOnGoBack { get;  }
+```
+
+#### Summary
+
+Defines the initial SceneTree policy for Android system back requests.
+
+#### Remarks
+
+Feature overrides apply at tree construction; later setting edits affect subsequent trees.
+
+#### Value
+
+application/config/quit_on_go_back; true initially, independently of AutoAcceptQuit.
+
 <a id="member-b1d83ae9bbe3"></a>
 ### `RenderingFallback`
 
@@ -2563,6 +3945,27 @@ Determines whether a newly activated scene root automatically translates message
 
 The permanent typed project setting, true by default; sampled at scene-tree construction.
 
+<a id="member-fa45ff4cf0de"></a>
+### `RootNodeLayoutDirection`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Int32> RootNodeLayoutDirection { get;  }
+```
+
+#### Summary
+
+Defines the direction used when a control or window has no same-domain layout ancestor.
+
+#### Remarks
+
+Sampled with feature overrides at SceneTree construction. Detached nodes use the current setting.
+
+#### Value
+
+0 selects application locale (default), 1 LTR, 2 RTL and 3 system UI locale.
+
 <a id="member-6912b37b4ffe"></a>
 ### `SnapTransformsToPixel`
 
@@ -2597,6 +4000,23 @@ Defines the initial canvas vertex snapping choice for newly constructed windows.
 
 False by default. Active feature overrides apply; existing windows keep their own property value.
 
+<a id="member-513383ebac5f"></a>
+### `SwapCancelOK`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Int32> SwapCancelOK { get;  }
+```
+
+#### Summary
+
+Defines cancellation/acceptance button order for newly added dialog cancellation buttons.
+
+#### Value
+
+Zero chooses the platform order; one places Cancel first and two places OK first.
+
 <a id="member-b84eee04c37b"></a>
 ### `TCPConnectTimeoutSeconds`
 
@@ -2613,6 +4033,23 @@ Defines the connection timeout for new TCP stream attempts.
 #### Value
 
 Thirty nonnegative seconds initially; sampled on ConnectToHost.
+
+<a id="member-516df5eb304c"></a>
+### `TextEditUndoStackMaxSize`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Int32> TextEditUndoStackMaxSize { get;  }
+```
+
+#### Summary
+
+Defines the maximum committed multiline undo steps sampled when an editor is constructed.
+
+#### Value
+
+The nonnegative gui/common/text_edit_undo_stack_max_size setting; 1024 initially, zero disables committed history.
 
 <a id="member-3e03bde5d5ab"></a>
 ### `TooltipDelaySeconds`
@@ -2665,13 +4102,34 @@ Defines the connection timeout for new UDS stream attempts.
 
 Thirty nonnegative seconds initially; sampled on ConnectToHost.
 
-<a id="member-60d196ae6c48"></a>
-### `UseNearestMipmapFilter`
+<a id="member-7e83b5c2dda1"></a>
+### `UseDebanding`
 
 Kind: `property`
 
 ```csharp
-public static Electron2D.ProjectSetting<System.Boolean> UseNearestMipmapFilter { get;  }
+public static Electron2D.ProjectSetting<System.Boolean> UseDebanding { get;  }
+```
+
+#### Summary
+
+Selects HDR root screen dithering at engine startup.
+
+#### Remarks
+
+An explicit root assignment wins. Only root HDR screen presentation uses this GPU effect; offscreen and byte canvas pixels and movie capture retain their original values. Compatibility rejects enabled debanding.
+
+#### Value
+
+rendering/anti_aliasing/quality/use_debanding; false initially.
+
+<a id="member-562290ca1d4a"></a>
+### `UseNearestMIPMapFilter`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Boolean> UseNearestMIPMapFilter { get;  }
 ```
 
 #### Summary
@@ -2715,3 +4173,84 @@ Gets a monotonically increasing in-process registry version.
 #### Value
 
 A value starting at one and incremented after registry, value, or active-feature changes.
+
+<a id="member-8d1f1ed237d1"></a>
+### `WebPCompressionMethod`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Int32> WebPCompressionMethod { get;  }
+```
+
+#### Summary
+
+Selects WebP encoding effort from zero (fastest) through six (smallest output).
+
+<a id="member-ef90982dcef6"></a>
+### `WebPLosslessCompressionFactor`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Single> WebPLosslessCompressionFactor { get;  }
+```
+
+#### Summary
+
+Selects lossless WebP compression effort from zero through one hundred.
+
+#### Remarks
+
+This changes encoding cost and size, while preserving exact RGBA8 pixels.
+
+<a id="member-70a0df8908f2"></a>
+### `WorkerPoolLowPriorityThreadRatio`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Single> WorkerPoolLowPriorityThreadRatio { get;  }
+```
+
+#### Summary
+
+Defines the fraction of workers available for ordinary priority jobs at pool startup.
+
+#### Value
+
+threading/worker_pool/low_priority_thread_ratio; finite zero through one, default .5; at least one slot is available and a multi-worker pool reserves one for high priority.
+
+<a id="member-02523adbce8c"></a>
+### `WorkerPoolMaxPendingTasks`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Int32> WorkerPoolMaxPendingTasks { get;  }
+```
+
+#### Summary
+
+Defines the positive number of pending task/group records prepared on first submission.
+
+#### Value
+
+threading/worker_pool/max_pending_tasks; defaults to 1024. Completed IDs occupy capacity until waited. Queue ticket capacity is this value times the worker count; checked overflow rejects startup.
+
+<a id="member-5b8b9abd4809"></a>
+### `WorkerPoolMaxThreads`
+
+Kind: `property`
+
+```csharp
+public static Electron2D.ProjectSetting<System.Int32> WorkerPoolMaxThreads { get;  }
+```
+
+#### Summary
+
+Defines the worker count sampled on the first pool submission.
+
+#### Value
+
+threading/worker_pool/max_threads; -1 uses max(1, processor count minus one), otherwise a positive count.

@@ -23,7 +23,7 @@ public abstract class Electron2D.StreamPeerSocket
 
 ### Remarks
 
-Partial operations do not wait. Full reads/writes can block until the peer supplies progress or closes. Poll detects connection completion, errors and FIN after queued bytes drain. Status queries are cached. Calls and disposal require the constructing thread.
+Partial operations do not wait. Full reads/writes can block until the peer supplies progress or closes. Poll detects connection completion, nonzero socket errors and FIN after queued bytes drain. Readiness without a socket error preserves queued data. Status queries are cached. Calls and disposal require the constructing thread.
 
 **Inherits:** [StreamPeer](StreamPeer)
 
@@ -38,7 +38,7 @@ Partial operations do not wait. Full reads/writes can block until the peer suppl
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-b67cd2657310) | method |  |
 | [`public override System.Int32 GetAvailableBytes()`](#member-36d0bdaf6cb2) | method |  |
 | [`public Electron2D.StreamSocketStatus GetStatus()`](#member-dad5ce634aea) | method | Returns the cached connection phase without polling. |
-| [`public System.Void Poll()`](#member-2b9391cbcffd) | method | Advances connection completion and detects errors or drained remote closure. |
+| [`public System.Void Poll()`](#member-2b9391cbcffd) | method | Advances connection completion and distinguishes socket errors from drained graceful closure without consuming queued bytes. |
 | [`protected override System.Int32 ReadCore(System.Span<System.Byte> destination, System.Boolean block)`](#member-5cc9baf4e3bf) | method |  |
 | [`protected override System.Int32 WriteCore(System.ReadOnlySpan<System.Byte> data, System.Boolean block)`](#member-a569f25c4daa) | method |  |
 
@@ -116,7 +116,7 @@ public System.Void Poll()
 
 #### Summary
 
-Advances connection completion and detects errors or drained remote closure.
+Advances connection completion and distinguishes socket errors from drained graceful closure without consuming queued bytes.
 
 #### Exceptions
 

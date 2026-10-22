@@ -4,13 +4,13 @@
 
 <!-- Page title: API Reference -->
 
-Complete generated public type index: 558 types.
+Complete generated public type index: 1062 types.
 
 | Type | Kind | Summary |
 | --- | --- | --- |
+| [AcceptDialog](AcceptDialog) | class | An embedded notification dialog with a message, an OK button and optional custom actions. |
 | [AESContext](AESContext) | class | Incrementally encrypts/decrypts complete AES-128/AES-256 ECB or CBC blocks without padding. |
 | [AESMode](AESMode) | enum | Selects a raw AES encryption/decryption and chaining contract. |
-| [AlignmentMode](AlignmentMode) | enum | Aligns content at the leading edge, center, or trailing edge. |
 | [AnchorMode](AnchorMode) | enum | Chooses the point of the visible area anchored to the tracked position. |
 | [AnimatableBody](AnimatableBody) | class | A manually moved kinematic body whose motion influences dynamic contacts. |
 | [AnimatedSprite](AnimatedSprite) | class | Plays named texture-frame animations using the scene's idle process clock. |
@@ -43,13 +43,16 @@ Complete generated public type index: 558 types.
 | [AnimationNodeBlendSpace1D](AnimationNodeBlendSpace1D) | class | A reusable 1D animation blend space with typed per-tree position and clock state. |
 | [AnimationNodeBlendSpace2D](AnimationNodeBlendSpace2D) | class | A reusable 2D animation blend space with typed per-tree position and clock state. |
 | [AnimationNodeBlendTree](AnimationNodeBlendTree) | class | A named directed graph of borrowed animation resources with one owned output resource. |
+| [AnimationNodeExtension](AnimationNodeExtension) | class | Provides the typed callback for application-defined animation graph resources. |
 | [AnimationNodeOneShot](AnimationNodeOneShot) | class | Plays a requested action over a base graph with fade, filters and automatic restart. |
 | [AnimationNodeOutput](AnimationNodeOutput) | class | The owned output pass-through of an AnimationNodeBlendTree. |
+| [AnimationNodePlaybackInfo](AnimationNodePlaybackInfo) | struct | Immutable typed input for one custom graph evaluation. |
 | [AnimationNodeStateMachine](AnimationNodeStateMachine) | class | A reusable graph of animation states with per-tree playback and borrowed edge policies. |
 | [AnimationNodeStateMachinePlayback](AnimationNodeStateMachinePlayback) | class | A per-tree state-machine controller with queued commands, route diagnostics and state events. |
 | [AnimationNodeStateMachineTransition](AnimationNodeStateMachineTransition) | class | A borrowed state-machine edge policy with typed conditions and optional unit fade curve. |
 | [AnimationNodeSub2](AnimationNodeSub2) | class | Combines 2 graph inputs with a per-tree typed sub_amount parameter. |
 | [AnimationNodeSync](AnimationNodeSync) | class | Shared zero-weight input-clock synchronization policy for multi-input graph resources. |
+| [AnimationNodeTimeInfo](AnimationNodeTimeInfo) | struct | Immutable timeline output from a custom graph node. |
 | [AnimationNodeTimeScale](AnimationNodeTimeScale) | class | Scales the relative time supplied to one graph input. |
 | [AnimationNodeTimeSeek](AnimationNodeTimeSeek) | class | Consumes a per-tree absolute seek request before evaluating one graph input. |
 | [AnimationNodeTransition](AnimationNodeTransition) | class | Switches named graph inputs with per-tree requests, crossfades and automatic advancement. |
@@ -67,6 +70,7 @@ Complete generated public type index: 558 types.
 | [Area.SpaceOverride](Area-SpaceOverride) | enum | Controls how one area contributes a gravity or damping field to overlapping bodies. |
 | [ArrayMesh](ArrayMesh) | class | Owns copied two-dimensional surfaces with indexed geometry and live region updates. |
 | [AspectRatioContainer](AspectRatioContainer) | class | Fits direct child controls inside a configurable width-to-height aspect ratio. |
+| [AspectRatioContainer.AlignmentMode](AspectRatioContainer-AlignmentMode) | enum | Aligns the aspect rectangle along either container axis. |
 | [AspectRatioContainer.StretchMode](AspectRatioContainer-StretchMode) | enum | Chooses how the aspect rectangle is sized against the container. |
 | [AStar](AStar) | class | Finds weighted paths through a caller-owned directed graph of two-dimensional points. |
 | [AStarGrid](AStarGrid) | class | Finds paths through a rectangular two-dimensional grid. |
@@ -74,6 +78,7 @@ Complete generated public type index: 558 types.
 | [AStarGrid.DiagonalMode](AStarGrid-DiagonalMode) | enum | Controls whether and when diagonal neighbors are traversable. |
 | [AStarGrid.Heuristic](AStarGrid-Heuristic) | enum | Selects the default distance function for path costs or estimates. |
 | [AtlasTexture](AtlasTexture) | class | A rectangular view of a borrowed texture, with optional drawing margins. |
+| [AudioBusLayout](AudioBusLayout) | class | Stores a reusable snapshot of audio buses, routing, controls and ordered effect resources. |
 | [AudioDefaultPlaybackType](AudioDefaultPlaybackType) | enum | Selects the project default transport without a recursive Default option. |
 | [AudioEffect](AudioEffect) | class | Describes an audio bus effect and creates independent stereo processing state. |
 | [AudioEffectAmplify](AudioEffectAmplify) | class | Applies a live decibel gain to each stereo bus frame. |
@@ -147,14 +152,20 @@ Complete generated public type index: 558 types.
 | [AudioStreamWAV.Format](AudioStreamWAV-Format) | enum | Identifies the internal sample representation. |
 | [AudioWAVImportOptions](AudioWAVImportOptions) | class | Provides typed WAV import edits, format selection and optional explicit loop points. |
 | [AwaitTweener](AwaitTweener) | class | Waits for a typed C# event, an optional timeout, or disposal of the event publisher. |
-| [AxisStretchMode](AxisStretchMode) | enum | Controls how a nine-patch center region fills one axis in controls and styles. |
+| [AxisStretchMode](AxisStretchMode) | enum | Controls how a nine-patch center region fills one axis in canvas commands, controls and styles. |
 | [BackBufferCopy](BackBufferCopy) | class | Copies already drawn canvas pixels to the native screen texture at this node's draw-order position. |
 | [BackBufferCopyMode](BackBufferCopyMode) | enum | Selects the canvas image region copied for subsequent screen-reading materials. |
+| [BarPosition](BarPosition) | enum | Places a GUI bar above or below content. |
 | [BaseButton](BaseButton) | class | Provides mouse, touch, action and shortcut activation for concrete button controls. |
 | [BaseButton.DrawMode](BaseButton-DrawMode) | enum | Identifies the visual state used by concrete button drawing. |
 | [BitMap](BitMap) | class | Stores a compact two-dimensional mask and extracts its opaque contours. |
 | [BlendMode](BlendMode) | enum | Defines how source color and alpha combine with the canvas target. |
+| [BlendShapeMode](BlendShapeMode) | enum | Selects absolute normalized targets or additive relative mesh deformation. |
+| [BlitBlendMode](BlitBlendMode) | enum | Selects the blend operation of a built-in writable-texture fragment. |
+| [BlitMaterial](BlitMaterial) | class | Copies and modulates up to four source textures into writable targets. |
+| [Bone](Bone) | class | A skeletal canvas bone with an authored rest pose and an ordinary animated local transform. |
 | [BoxContainer](BoxContainer) | class | Arranges visible direct child controls along one pixel-aligned axis. |
+| [BoxContainer.AlignmentMode](BoxContainer-AlignmentMode) | enum | Aligns the child group along the primary layout axis. |
 | [Button](Button) | class | Draws a themed action button with shaped text and an optional icon. |
 | [ButtonActionMode](ButtonActionMode) | enum | Chooses the input edge that activates a button. |
 | [ButtonGroup](ButtonGroup) | class | Coordinates mutually exclusive toggle buttons without owning its member nodes. |
@@ -164,32 +175,63 @@ Complete generated public type index: 558 types.
 | [CanvasItem](CanvasItem) | class | Provides shared canvas drawing, visibility, materials and transform queries. |
 | [CanvasItemMaterial](CanvasItemMaterial) | class | Applies a fixed blend mode to canvas geometry and textures. |
 | [CanvasLayer](CanvasLayer) | class | Places canvas descendants in an independent drawing layer. |
+| [CanvasLightMode](CanvasLightMode) | enum | Selects point-mask or directional canvas illumination. |
+| [CanvasModulate](CanvasModulate) | class | Applies a color tint to its entire scene canvas. |
+| [CanvasSDFOversize](CanvasSDFOversize) | enum | Selects the canvas distance-field area around a viewport. |
+| [CanvasSDFScale](CanvasSDFScale) | enum | Selects distance-field resolution relative to its canvas area. |
+| [CanvasTexture](CanvasTexture) | class | Combines borrowed diffuse, normal and specular textures for canvas lighting. |
+| [CanvasTextureChannel](CanvasTextureChannel) | enum | Selects a channel of a retained canvas texture. |
 | [CapsuleShape](CapsuleShape) | class | A vertical capsule collision shape with linked radius and full height. |
+| [CCDMode](CCDMode) | enum | Selects how a dynamic body checks its path for collisions between discrete physics poses. |
+| [CellNeighbor](CellNeighbor) | enum | Names clockwise cell edge and corner directions; available directions depend on grid shape. |
 | [CellularDistanceFunction](CellularDistanceFunction) | enum | Selects the cellular distance metric. |
 | [CellularReturnType](CellularReturnType) | enum | Selects the cellular return value. |
 | [CenterContainer](CenterContainer) | class | Centers each direct child at its minimum size or around the local origin. |
 | [CharacterBody](CharacterBody) | class | A manually moved body that slides along contacts and tracks floor, wall and platform state. |
 | [CharacterMotionMode](CharacterMotionMode) | enum | Selects grounded floor/ceiling classification or floating all-wall motion. |
 | [CharacterPlatformOnLeave](CharacterPlatformOnLeave) | enum | Selects what happens to a platform's velocity when a character leaves it. |
+| [CharFXTransform](CharFXTransform) | class | Describes and transforms one rich-text glyph during an effect callback. |
 | [CheckBox](CheckBox) | class | A left-aligned toggle button with a checkbox or grouped radio indicator. |
 | [CheckButton](CheckButton) | class | A left-aligned toggle button with a switch indicator after its content. |
 | [CircleShape](CircleShape) | class | A circular collision shape with a configurable radius. |
 | [ClipChildrenMode](ClipChildrenMode) | enum | Selects whether an item's drawn alpha masks its same-Z canvas descendants. |
 | [ClockDirection](ClockDirection) | enum | Identifies a rotational direction in the 2D coordinate plane. |
+| [CodeCompletionOption](CodeCompletionOption) | class | Represents one typed CodeEdit completion candidate. |
+| [CodeEdit](CodeEdit) | class | Edits source text with indentation, delimiters, folding, markers and typed completion. |
+| [CodeEdit.CodeCompletionKind](CodeEdit-CodeCompletionKind) | enum | Identifies a submitted completion candidate. |
+| [CodeEdit.CodeCompletionLocation](CodeEdit-CodeCompletionLocation) | enum | Defines completion-location sentinels; ancestor distance occupies values 1 through 256. |
+| [CodeHighlighter](CodeHighlighter) | class | Highlights numeric literals, symbols, functions, members, keywords and delimited color regions. |
 | [CollisionDisableMode](CollisionDisableMode) | enum | Controls physics participation while a collision object's effective process mode is disabled. |
-| [CollisionObject](CollisionObject) | class | A spatial scene object that owns collision filtering for physics shapes. |
+| [CollisionObject](CollisionObject) | class | A spatial scene object that owns collision filtering and motion-recovery priority for physics shapes. |
 | [CollisionPolygon](CollisionPolygon) | class | Places an editable solid or hollow polygon directly under a physics body or area. |
 | [CollisionShape](CollisionShape) | class | Places a borrowed collision shape beneath a physics body or area. |
 | [Color](Color) | struct | Represents a color using floating-point red, green, blue, and alpha components. |
+| [ColorPalette](ColorPalette) | class | A stored ordered collection of color swatches. |
+| [ColorPicker](ColorPicker) | class | A color editor with shaped color spaces, numeric channels, intensity, text and local swatches. |
+| [ColorPicker.ColorModeType](ColorPicker-ColorModeType) | enum | Selects the numeric channel encoding. |
+| [ColorPicker.PickerShapeType](ColorPicker-PickerShapeType) | enum | Selects the spatial color editing surface. |
+| [ColorPickerButton](ColorPickerButton) | class | A themed color swatch button opening an owned color editor popup. |
+| [ColorRect](ColorRect) | class | Draws a solid color across this control's local rectangle. |
 | [Colors](Colors) | class | Provides the standard named color catalog used by Electron2D.Color string conversion. |
+| [CompressedTexture](CompressedTexture) | class | Loads a copied image and logical drawing size from an imported texture asset. |
+| [CompressedTextureArray](CompressedTextureArray) | class | Provides file-backed independent image layers for array shader sampling. |
+| [CompressedTextureLayered](CompressedTextureLayered) | class | Loads copied homogeneous image layers from a compressed array asset. |
 | [ConcavePolygonShape](ConcavePolygonShape) | class | A hollow collection of independent two-sided collision segments. |
 | [ConfigFile](ConfigFile) | class | Stores strongly typed values in a sectioned text configuration and loads or saves them as one document. |
 | [ConfigKey<T>](ConfigKey-of-T) | class | Identifies one strongly typed value in a Electron2D.ConfigFile. |
+| [ConfirmationDialog](ConfirmationDialog) | class | An embedded acceptance dialog with a built-in cancellation button. |
 | [Container](Container) | class | Base control for deferred arrangement of direct non-top-level child controls. |
+| [ContentScaleAspect](ContentScaleAspect) | enum | Selects the logical resolution and margins when window and content aspect ratios differ. |
+| [ContentScaleMode](ContentScaleMode) | enum | Selects how window content is rasterized before presentation. |
+| [ContentScaleStretch](ContentScaleStretch) | enum | Selects fractional or whole-number window presentation scaling. |
 | [Control](Control) | class | A canvas item with a rectangular layout and a pivot-based transform. |
 | [Control.SizeFlags](Control-SizeFlags) | enum | Specifies how a container allocates and aligns one control axis. |
 | [ConvexPolygonShape](ConvexPolygonShape) | class | A solid convex polygon collision resource with an arbitrary vertex count. |
 | [Corner](Corner) | enum | Identifies rectangle corners in clockwise order, beginning at the top left. |
+| [CPUParticles](CPUParticles) | class | Simulates seeded CPU particles and draws them through the ordinary canvas. |
+| [CPUParticles.DrawOrderMode](CPUParticles-DrawOrderMode) | enum | Selects the order of particle quads. |
+| [CPUParticles.Parameter](CPUParticles-Parameter) | enum | Selects a scalar simulation channel. |
+| [CPUParticles.ParticleFlags](CPUParticles-ParticleFlags) | enum | Selects the applicable particle basis policy. |
 | [Crypto](Crypto) | class | Generates keys/certificates and performs RSA, digest-signature, HMAC and secure-random operations. |
 | [CryptoKey](CryptoKey) | class | Stores a copied RSA or elliptic-curve public or private key. |
 | [CursorShape](CursorShape) | enum | Identifies standard pointer shapes for controls, input defaults and the native display. |
@@ -199,18 +241,25 @@ Complete generated public type index: 558 types.
 | [CurveTexture](CurveTexture) | class | A one-row floating-point texture generated from a borrowed scalar curve. |
 | [CurveTexture.TextureModeEnum](CurveTexture-TextureModeEnum) | enum | Selects the stored channels for the scalar samples. |
 | [CurveXYZTexture](CurveXYZTexture) | class | A one-row RGB floating-point texture generated from three borrowed scalar curves. |
+| [CustomShape](CustomShape) | class | Owns immutable caller-defined geometry with a stable physics identity and live revision tracking. |
 | [DampedSpringJoint](DampedSpringJoint) | class | Connects two body-local anchors with a Hooke spring and axial damping. |
+| [DateInfo](DateInfo) | struct | Contains a complete proleptic Gregorian date and its weekday. |
+| [DateTimeInfo](DateTimeInfo) | struct | Contains typed date/time components and optional weekday and system daylight metadata. |
 | [DeepDuplicateMode](DeepDuplicateMode) | enum | Controls which nested resources are copied during deep resource duplication. |
 | [DirAccess](DirAccess) | class | Provides blocking access to directories and their contents. |
-| [DisplayServer](DisplayServer) | class | Owns the process's native display connection and main window. |
+| [DirectionalLight](DirectionalLight) | class | Illuminates selected canvas layers along its transformed direction. |
+| [DisplayServer](DisplayServer) | class | Owns the process's native display connection and native window contexts. |
 | [DisplayServer.Feature](DisplayServer-Feature) | enum | Identifies a display-server capability for Electron2D.DisplayServer.HasFeature(Electron2D.DisplayServer.Feature). |
-| [DisplayServer.FileDialogMode](DisplayServer-FileDialogMode) | enum | Selects the kind of native file chooser. |
 | [DisplayServer.HandleType](DisplayServer-HandleType) | enum | Identifies a borrowed native display, window or graphics-context handle. |
 | [DisplayServer.ProgressState](DisplayServer-ProgressState) | enum | Identifies a native taskbar progress indication. |
+| [DisplayServer.VSyncMode](DisplayServer-VSyncMode) | enum | Selects the window's presentation synchronization policy. |
 | [DomainWarpFractalType](DomainWarpFractalType) | enum | Selects the domain warp fractal algorithm. |
 | [DomainWarpType](DomainWarpType) | enum | Selects domain warp type behavior. |
+| [DPITexture](DPITexture) | class | A scalable SVG texture with retained viewport and item-scale raster variants. |
 | [DragPayload](DragPayload) | class | A typed value carried during one GUI drag operation. |
 | [DragPayload<T>](DragPayload-of-T) | class | Carries one nonnull value of a known compile-time type during a GUI drag. |
+| [DrawableTexture](DrawableTexture) | class | A sampled texture whose pixels are produced by ordered GPU blit passes. |
+| [DrawableTexture.DrawableFormat](DrawableTexture-DrawableFormat) | enum | The writable color storage format. |
 | [DTLSServer](DTLSServer) | class | Prepares a DTLS server identity and address-bound cookie secret for borrowed UDP peers. |
 | [ElectronObject](ElectronObject) | class | Provides the common identity, notification, property, localization, and lifetime contract for engine objects. |
 | [ENetCompressionMode](ENetCompressionMode) | enum | Identifies the CompressionMode domain of an ENet transport. |
@@ -228,27 +277,56 @@ Complete generated public type index: 558 types.
 | [Entity](Entity) | class | A spatial canvas node with position, rotation, scale and skew. |
 | [EventConnection](EventConnection) | class | Owns a typed event subscription that can be disconnected, delivered once, or scheduled for later delivery. |
 | [FastNoiseLite](FastNoiseLite) | class | Generates repeatable one- and two-dimensional procedural noise. |
-| [FileAccess](FileAccess) | class | Provides seekable binary and text access to ordinary and directory-backed virtual files. |
+| [FileAccess](FileAccess) | class | Provides binary and text access to ordinary files, mounted or directory-backed virtual files and process pipes. |
 | [FileAccessModeFlags](FileAccessModeFlags) | enum | Specifies the operations permitted by an opened Electron2D.FileAccess. |
 | [FileCompressionMode](FileCompressionMode) | enum | Identifies the codec used by a compressed Electron2D.FileAccess container. |
+| [FileDialog](FileDialog) | class | An embedded file browser supporting file/directory selection, destination validation and typed custom options. |
+| [FileDialog.Customization](FileDialog-Customization) | enum | Identifies individually configurable browser features. |
+| [FileDialog.DisplayModeType](FileDialog-DisplayModeType) | enum | Selects the visual arrangement of files. |
+| [FileDialogAccess](FileDialogAccess) | enum | Selects the filesystem scope browsed by a file dialog. |
+| [FileDialogMode](FileDialogMode) | enum | Selects the file/directory opening or saving contract. |
+| [FileDialogOptionValue](FileDialogOptionValue) | struct | A typed checkbox or choice result from one file-dialog option. |
 | [FillEnum](FillEnum) | enum | Selects how UV positions map to gradient offsets. |
+| [FixedSizeScaleMode](FixedSizeScaleMode) | enum | Controls bitmap-font scaling from its fixed source size. |
 | [FlowContainer](FlowContainer) | class | Arranges direct visible child controls in pixel-aligned wrapping rows or columns. |
+| [FlowContainer.AlignmentMode](FlowContainer-AlignmentMode) | enum | Aligns each row or column along the primary filling axis. |
 | [FlowContainer.LastWrapAlignmentMode](FlowContainer-LastWrapAlignmentMode) | enum | Specifies alignment of a final unfilled wrap relative to the preceding group. |
 | [FocusMode](FocusMode) | enum | Controls how a control can become the keyboard input target. |
-| [Font](Font) | class | Shapes, measures and draws scalable text with ordered fallback fonts. |
-| [FontFile](FontFile) | class | Owns scalable font bytes, shaping configuration and independent native glyph caches. |
+| [FoldableContainer](FoldableContainer) | class | Arranges ordinary child controls beneath or above a collapsible themed title bar. |
+| [FoldableGroup](FoldableGroup) | class | Coordinates mutually exclusive foldable containers without owning its member nodes. |
+| [Font](Font) | class | Shapes, measures and draws scalable or authored bitmap text with ordered fallback fonts. |
+| [FontAntialiasing](FontAntialiasing) | enum | Controls coverage generation for native font glyphs. |
+| [FontContourPoint](FontContourPoint) | struct | A copied outline point in logical pixels, with positive Y below the baseline. |
+| [FontFeatureInfo](FontFeatureInfo) | struct | Describes one supported OpenType feature without an untyped metadata container. |
+| [FontFile](FontFile) | class | Owns scalable or bitmap font data, authored indexed caches and independent shaping/raster instances. |
+| [FontGlyphContours](FontGlyphContours) | struct | A caller-owned snapshot of a glyph's outline. |
 | [FontHinting](FontHinting) | enum | Controls glyph raster hinting independently of shaping advances. |
+| [FontLCDSubpixelLayout](FontLCDSubpixelLayout) | enum | Describes display subpixel ordering used by native LCD glyph rasterization. |
+| [FontSizeCacheInfo](FontSizeCacheInfo) | struct | A caller-owned snapshot of one nominal font size and outline cache. |
 | [FontStyle](FontStyle) | enum | Describes a font face's intrinsic style. |
 | [FontSubpixelPositioning](FontSubpixelPositioning) | enum | Controls horizontal subpixel positioning and advance rounding. |
+| [FontVariation](FontVariation) | class | Creates independent font instances with OpenType coordinates, synthetic outlines, palettes and spacing. |
+| [FontVariationAxis](FontVariationAxis) | struct | Describes an OpenType variation axis's design-coordinate bounds and default. |
 | [FractalType](FractalType) | enum | Selects the fractal algorithm. |
 | [Geometry](Geometry) | class | Provides backend-independent two-dimensional geometry queries. |
 | [Geometry.PolyBooleanOperation](Geometry-PolyBooleanOperation) | enum | Identifies a boolean operation on polygon regions. |
 | [Geometry.PolyEndType](Geometry-PolyEndType) | enum | Selects the cap or closure of an offset polyline. |
 | [Geometry.PolyJoinType](Geometry-PolyJoinType) | enum | Selects the shape of an offset polygon corner or polyline join. |
+| [GlobalClassAttribute](GlobalClassAttribute) | class | Declares a compiled project class's global script name using its CLR class name. |
+| [GlobalShaderParameterSettings<T>](GlobalShaderParameterSettings-of-T) | class | Stores one typed project-authored global shader parameter. |
+| [GPUParticles](GPUParticles) | class | Authors a scene-owned GPU particle emitter with native simulation and canvas output. |
 | [Gradient](Gradient) | class | An ordered color transition with linear, constant or cubic interpolation. |
 | [Gradient.ColorSpace](Gradient-ColorSpace) | enum | Selects the space in which colors are interpolated; output remains nonlinear sRGB. |
 | [GradientRampTexture](GradientRampTexture) | class | A single row of samples from a borrowed color gradient. |
 | [GradientTexture](GradientTexture) | class | A color gradient texture with linear, radial, square or conic fill. |
+| [GraphConnection](GraphConnection) | struct | Describes a directed graph connection independently of scene or resource ownership. |
+| [GraphEdit](GraphEdit) | class | Edits positioned graph elements, directed port connections and logical grouping frames. |
+| [GraphEdit.GridPatternMode](GraphEdit-GridPatternMode) | enum | Selects the displayed graph grid. |
+| [GraphEdit.PanningSchemeMode](GraphEdit-PanningSchemeMode) | enum | Selects the wheel's unmodified navigation operation. |
+| [GraphElement](GraphElement) | class | Provides selectable graph-space placement and request-driven resizing for graph controls. |
+| [GraphFrame](GraphFrame) | class | Displays a titled graph grouping frame with logical attachments and automatic content bounds. |
+| [GraphNode](GraphNode) | class | Arranges titled graph rows and exposes independently typed input and output ports. |
+| [GraphSlotMetadata](GraphSlotMetadata) | class | Retains an exact typed, runtime-only borrowed graph slot payload. |
 | [GridContainer](GridContainer) | class | Arranges visible direct controls in a pixel-aligned grid with a fixed column count. |
 | [GrooveJoint](GrooveJoint) | class | Constrains one body anchor to a finite groove on another body while leaving rotation free. |
 | [GroupCallFlags](GroupCallFlags) | enum | Controls ordering and scheduling for typed scene-group operations. |
@@ -260,6 +338,7 @@ Complete generated public type index: 558 types.
 | [HMACContext](HMACContext) | class | Computes HMAC-SHA-1 or HMAC-SHA-256 over incremental message spans. |
 | [HorizontalAlignment](HorizontalAlignment) | enum | Aligns content along a horizontal or text-advance axis. |
 | [HScrollBar](HScrollBar) | class | A horizontal scroll bar whose value grows from left to right independently of layout direction. |
+| [HSeparator](HSeparator) | class | Draws a horizontal separator using the inherited separator style and spacing theme. |
 | [HSlider](HSlider) | class | A horizontal slider with horizontal Fill and vertical ShrinkBegin sizing defaults. |
 | [HSplitContainer](HSplitContainer) | class | Arranges resizable panels with fixed horizontal orientation. |
 | [HTTPClient](HTTPClient) | class | Executes polled HTTP/1.1 requests over owned TCP/TLS or a borrowed StreamPeer. |
@@ -277,9 +356,15 @@ Complete generated public type index: 558 types.
 | [Image.Format](Image-Format) | enum | Defines the byte layout used by an image. |
 | [Image.Interpolation](Image-Interpolation) | enum | Defines the reconstruction filter used while resizing an image. |
 | [Image.UsedChannels](Image-UsedChannels) | enum | Describes the smallest meaningful set of color channels in an image. |
+| [ImageFormatLoader](ImageFormatLoader) | class | Defines the common identity and options for image-file decoders. |
+| [ImageFormatLoader.LoaderFlags](ImageFormatLoader-LoaderFlags) | enum | Defines options passed to an image decoder. |
+| [ImageFormatLoaderExtension](ImageFormatLoaderExtension) | class | Extends file-based image loading with a caller-owned decoder. |
 | [ImageMetrics](ImageMetrics) | struct | Contains scalar error measurements produced by Electron2D.Image.ComputeImageMetrics(Electron2D.Image,System.Boolean). |
 | [ImageTexture](ImageTexture) | class | A two-dimensional texture owning a snapshot of an Image's pixel data. |
+| [ImageTextureLayered](ImageTextureLayered) | class | Owns immutable copied image layers for an array texture. |
 | [ImmediateMesh](ImmediateMesh) | class | Builds two-dimensional mesh surfaces by appending vertices with current attributes. |
+| [ImporterMesh](ImporterMesh) | class | Authors copied raw mesh surfaces and generates compiled drawable meshes and levels. |
+| [InlineAlignment](InlineAlignment) | enum | Aligns an inline object against its text line. |
 | [Input](Input) | class | Owns process-wide input state and translates typed events into named actions. |
 | [InputActionSettings](InputActionSettings) | class | Stores one versioned, typed project input-action definition. |
 | [InputBindingKind](InputBindingKind) | enum | Identifies the concrete event represented by a serialized action binding. |
@@ -301,47 +386,72 @@ Complete generated public type index: 558 types.
 | [InputEventShortcut](InputEventShortcut) | class | Requests activation of a particular shortcut resource without simulating its physical bindings. |
 | [InputEventWithModifiers](InputEventWithModifiers) | class | Provides modifier-key state for keyboard, mouse, and gesture events. |
 | [InputMap](InputMap) | class | Owns the process-wide mapping from named game actions to typed input-event bindings. |
+| [InstancePlaceholder](InstancePlaceholder) | class | Retains a scene path and typed pending values without constructing that scene. |
 | [InterpolationMode](InterpolationMode) | enum | Selects the algorithm between adjacent points. |
 | [IntervalTweener](IntervalTweener) | class | Consumes a fixed duration without invoking a callback or modifying a value. |
+| [IP](IP) | class | Provides process-wide hostname resolution, bounded queued lookups and network-interface snapshots. |
+| [IPInterfaceInfo](IPInterfaceInfo) | struct | Provides a caller-owned snapshot of one host network adapter. |
+| [IPType](IPType) | enum | Selects the address family requested from the host resolver. |
 | [ItemList](ItemList) | class | Displays an ordered, scrollable collection of selectable text and icon items. |
 | [ItemList.IconMode](ItemList-IconMode) | enum | Places an item's icon above or beside its text. |
-| [ItemList.ScrollHintMode](ItemList-ScrollHintMode) | enum | Selects eligible directional hints for the list's vertical scroll range. |
 | [ItemList.SelectMode](ItemList-SelectMode) | enum | Controls whether one, multiple or toggled items may be selected. |
 | [Joint](Joint) | class | Connects two scene physics bodies in their shared physics world. |
 | [JoyAxis](JoyAxis) | enum | Identifies standardized game-controller axes. |
 | [JoyButton](JoyButton) | enum | Identifies standardized and extended game-controller buttons. |
+| [JoyMotionCalibration](JoyMotionCalibration) | struct | Stores a controller gyroscope's stationary bias in radians per second. |
 | [JoypadInfo](JoypadInfo) | struct | Provides typed platform information about a connected game controller. |
+| [JoystickVisibility](JoystickVisibility) | enum | Selects whether virtual joystick decoration is always drawn. |
 | [JSON](JSON) | class | Parses and formats JSON data without introducing an engine-wide value container. |
+| [JSONRPC](JSONRPC) | class | Builds JSON-RPC 2.0 messages and synchronously dispatches explicitly registered typed methods. |
+| [JSONRPCErrorCode](JSONRPCErrorCode) | enum | Standard JSON-RPC 2.0 protocol errors. |
 | [Key](Key) | enum | Identifies logical, physical, and printable keyboard keys. |
 | [KeyLocation](KeyLocation) | enum | Identifies the physical side of a duplicated keyboard key. |
 | [KeyModifierMask](KeyModifierMask) | enum | Defines modifier bits that can be combined with a Electron2D.Key value. |
-| [KinematicCollision2D](KinematicCollision2D) | class | A caller-owned snapshot of one physics body's motion contact. |
+| [KinematicCollision](KinematicCollision) | class | A caller-owned snapshot of one physics body's motion contact. |
 | [Label](Label) | class | Displays shaped, themed text with wrapping, bidirectional contexts and layered glyph effects. |
 | [LabelSettings](LabelSettings) | class | Stores shared font, spacing, outline and shadow settings for text labels. |
-| [LayoutDirection](LayoutDirection) | enum | Chooses the horizontal direction used to resolve a control's layout rectangle. |
+| [LayoutDirection](LayoutDirection) | enum | Chooses the horizontal direction used to resolve a control or window's layout rectangle. |
 | [LayoutPreset](LayoutPreset) | enum | Identifies a standard arrangement of a control's four anchors. |
 | [LayoutPresetMode](LayoutPresetMode) | enum | Selects which existing size components an offset preset preserves. |
+| [Light](Light) | class | Defines shared canvas illumination and shadow selection. |
+| [LightBlendMode](LightBlendMode) | enum | Selects how illumination combines with the accumulated canvas color. |
+| [LightMode](LightMode) | enum | Selects ambient and light contribution for canvas drawing. |
+| [LightOccluder](LightOccluder) | class | Places a borrowed shadow and distance-field contour in a canvas. |
+| [LightShadowFilter](LightShadowFilter) | enum | Selects percentage-closer shadow sampling. |
 | [Line](Line) | class | Draws a thick, optionally colored and textured polyline in local canvas coordinates. |
 | [LineCapMode](LineCapMode) | enum | Selects the shape of an open line's endpoint. |
 | [LineEdit](LineEdit) | class | Edits one shaped line of Unicode text with selection, caret, clipboard and IME input. |
 | [LineEditIconExpandMode](LineEditIconExpandMode) | enum | Controls how a LineEdit trailing icon fits its available height. |
-| [LineEditMenuAction](LineEditMenuAction) | enum | Identifies executable LineEdit editing commands; popup submenu identifiers are not editing commands. |
 | [LineJointMode](LineJointMode) | enum | Selects the shape of a line joint. |
 | [LineTextureMode](LineTextureMode) | enum | Selects how a line texture is placed along its length. |
+| [LinkButton](LinkButton) | class | Displays a shaped text link and opens its configured URI when activated. |
+| [LinkButton.UnderlineMode](LinkButton-UnderlineMode) | enum | Selects when the text underline is visible. |
+| [Logger](Logger) | class | Receives messages and structured errors from the engine diagnostic stream. |
+| [LoggerErrorType](LoggerErrorType) | enum | Identifies the origin and severity of a structured engine diagnostic. |
 | [MainLoop](MainLoop) | class | Defines the host-driven lifecycle and frame callbacks for an Electron2D application. |
 | [MarginContainer](MarginContainer) | class | Fits direct child controls inside four themed margins. |
-| [Material](Material) | class | A resource selecting how canvas geometry is shaded. |
+| [Material](Material) | class | A resource selecting how canvas geometry, writable texture pixels or particle data are shaded. |
 | [Mathf](Mathf) | class | Provides scalar constants and common mathematical operations for engine code and games. |
+| [MenuBar](MenuBar) | class | Displays a themed horizontal menu strip for its direct ordinary PopupMenu children. |
+| [MenuButton](MenuButton) | class | A command button owning a themed popup menu and optional hover switching between related menu buttons. |
 | [Mesh](Mesh) | class | Describes indexed two-dimensional surfaces consumed by retained canvas drawing. |
 | [Mesh.ArrayFormat](Mesh-ArrayFormat) | enum | Reports the channels and policy flags present in a mesh surface. |
 | [Mesh.PrimitiveType](Mesh-PrimitiveType) | enum | Defines the ordering of a surface's indexed or sequential vertices. |
+| [MeshCustomData](MeshCustomData) | class | Supplies copied packed numerical values for one mesh custom channel. |
+| [MeshCustomFormat](MeshCustomFormat) | enum | Selects the packed layout of one numerical mesh custom channel. |
+| [MeshDataTool](MeshDataTool) | class | Edits copied two-dimensional triangle surfaces and their vertex, edge and face connectivity. |
 | [MeshInstance](MeshInstance) | class | Draws a borrowed two-dimensional mesh through the retained canvas renderer. |
-| [MeshSurfaceData](MeshSurfaceData) | class | Supplies typed vertex, color, texture-coordinate and index arrays for a two-dimensional mesh surface. |
+| [MeshSurfaceBuffers](MeshSurfaceBuffers) | class | Describes one packed planar mesh surface for RenderingServer import and export. |
+| [MeshSurfaceData](MeshSurfaceData) | class | Supplies typed vertex, numerical normal/tangent, color, texture-coordinate, packed custom and index arrays for a two-dimensional mesh surface. |
+| [MeshTexture](MeshTexture) | class | Draws a borrowed mesh wherever a texture supplies canvas geometry. |
 | [MethodTweener<TValue>](MethodTweener-of-TValue) | class | Interpolates a typed value and supplies it to a callback over time. |
+| [MissingNode](MissingNode) | class | Retains authored state when a saved node's compiled factory or scene is unavailable. |
+| [MissingResource](MissingResource) | class | Preserves bounded typed file fields when an original compiled resource factory is unavailable. |
 | [MouseButton](MouseButton) | enum | Identifies mouse buttons and wheel directions. |
 | [MouseButtonMask](MouseButtonMask) | enum | Defines simultaneously held mouse-button bits. |
 | [MouseFilter](MouseFilter) | enum | Controls whether a rectangular control receives and consumes pointer input. |
 | [MouseMode](MouseMode) | enum | Defines pointer visibility, capture and window confinement. |
+| [MovieWriter](MovieWriter) | class | Encodes non-real-time rendered frames and interleaved signed 32-bit PCM. |
 | [MultiMesh](MultiMesh) | class | Owns copied two-dimensional instance transforms, colors and shader data for a borrowed mesh. |
 | [MultiMesh.PhysicsInterpolationQuality](MultiMesh-PhysicsInterpolationQuality) | enum | Selects the interpolation of two-dimensional instance bases. |
 | [MultiMeshInstance](MultiMeshInstance) | class | Draws borrowed two-dimensional mesh instances through the retained canvas renderer. |
@@ -351,17 +461,48 @@ Complete generated public type index: 558 types.
 | [MultiplayerPeer](MultiplayerPeer) | class | Defines typed peer identity, packet metadata, routing and connection events for multiplayer transports. |
 | [MultiplayerSpawner](MultiplayerSpawner) | class | Replicates authored PackedScene children or explicit typed custom factories from its authority. |
 | [MultiplayerSynchronizer](MultiplayerSynchronizer) | class | Replicates explicitly typed properties from its authority and controls peer visibility. |
+| [Mutex](Mutex) | class | Provides a caller-owned recursive mutual-exclusion lock for shared managed data. |
+| [NavigationAgent](NavigationAgent) | class | Follows a committed navigation path for its direct Entity parent. |
+| [NavigationLink](NavigationLink) | class | Connects two authored navigation surfaces for directed or bidirectional off-surface travel. |
+| [NavigationMeshSourceGeometryData](NavigationMeshSourceGeometryData) | class | Owns copied planar source contours used to bake navigation geometry. |
+| [NavigationObstacle](NavigationObstacle) | class | Constrains navigation avoidance with a moving disc and an oriented static contour. |
+| [NavigationPathQueryParameters](NavigationPathQueryParameters) | class | Configures a typed query over one committed planar navigation map. |
+| [NavigationPathQueryParameters.PathfindingAlgorithm](NavigationPathQueryParameters-PathfindingAlgorithm) | enum | Supported path search algorithms. |
+| [NavigationPathQueryParameters.PathMetadataFlags](NavigationPathQueryParameters-PathMetadataFlags) | enum | Optional parallel point metadata arrays. |
+| [NavigationPathQueryParameters.PathPostProcessing](NavigationPathQueryParameters-PathPostProcessing) | enum | Path corridor output processing modes. |
+| [NavigationPathQueryResult](NavigationPathQueryResult) | class | Stores one atomically published typed path and its optional parallel point metadata. |
+| [NavigationPathQueryResult.PathSegmentType](NavigationPathQueryResult-PathSegmentType) | enum | Primitive owning a returned path point. |
+| [NavigationPolygon](NavigationPolygon) | class | Stores copied planar vertices and authored convex polygons used by navigation regions. |
+| [NavigationPolygon.ParsedGeometryType](NavigationPolygon-ParsedGeometryType) | enum | Selects scene geometry producers. |
+| [NavigationPolygon.SamplePartitionType](NavigationPolygon-SamplePartitionType) | enum | Selects output polygon partitioning. |
+| [NavigationPolygon.SourceGeometryMode](NavigationPolygon-SourceGeometryMode) | enum | Selects which scene nodes are parsed. |
+| [NavigationProjectedObstruction](NavigationProjectedObstruction) | class | Stores one immutable projected contour and its clearance policy. |
+| [NavigationRegion](NavigationRegion) | class | Places authored navigation polygons in the same map used by its selected scene World. |
+| [NavigationServer](NavigationServer) | class | Owns planar navigation maps, region/link/agent identities and committed authored-polygon pathfinding. |
+| [NavigationServer.ProcessInfo](NavigationServer-ProcessInfo) | enum | Selects one counter from the latest successfully synchronized active-map snapshot. |
+| [NavigationWaypoint](NavigationWaypoint) | struct | Immutable typed details delivered when an agent reaches a path waypoint. |
 | [NinePatchRect](NinePatchRect) | class | Draws a borrowed texture as fixed borders and independently stretched or tiled center axes. |
 | [Node](Node) | class | Provides tree membership, ownership, lifecycle, processing and input for scene objects. |
+| [Node.DuplicateFlags](Node-DuplicateFlags) | enum | Selects which authored state a node hierarchy duplicate retains. |
 | [Node.InternalMode](Node-InternalMode) | enum | Places an implementation child before or after the ordinary children. |
+| [Node.ProcessThreadGroupMode](Node-ProcessThreadGroupMode) | enum | Selects the processing owner inherited by this node and its descendants. |
+| [Node.ProcessThreadMessageFlags](Node-ProcessThreadMessageFlags) | enum | Permits message-only processing when a group has no callbacks in a frame lane. |
 | [NodeAutoTranslateMode](NodeAutoTranslateMode) | enum | Controls whether a node automatically translates messages. |
 | [Noise](Noise) | class | Defines scalar noise sampling and converts two-dimensional samples into grayscale images. |
 | [NoiseTexture](NoiseTexture) | class | A two-dimensional texture generated from a borrowed noise resource. |
 | [NoiseType](NoiseType) | enum | Selects the base noise algorithm. |
+| [OccluderCullMode](OccluderCullMode) | enum | Selects which directed polygon edges cast a canvas shadow. |
+| [OccluderPolygon](OccluderPolygon) | class | Stores a copied canvas shadow contour. |
 | [OfflineMultiplayerPeer](OfflineMultiplayerPeer) | class | Models a permanently connected local server without remote endpoints. |
 | [OggPacketSequence](OggPacketSequence) | class | Stores copied Vorbis packet pages and their terminal granule positions. |
 | [OggPacketSequencePlayback](OggPacketSequencePlayback) | class | Owns an independent captured packet-page cursor for Vorbis decoding. |
+| [OneWayContactData](OneWayContactData) | class | Immutable logical one-way collision policy supplied to a backend shape attachment. |
 | [OptimizedTranslation](OptimizedTranslation) | class | Stores translations by source-text hash with compressed translated values. |
+| [OptionButton](OptionButton) | class | Displays one selected item and opens an owned themed dropdown menu. |
+| [OS](OS) | class | Owns process-wide operating-system operations through a retained service object. |
+| [OS.StdHandleType](OS-StdHandleType) | enum | Identifies the native device behind a process standard handle. |
+| [OS.SystemDir](OS-SystemDir) | enum | Identifies a platform-provided user directory. |
+| [OversamplingWithScale](OversamplingWithScale) | enum | Selects whether scalable canvas rasters follow an item's logical global scale. |
 | [PackedScene](PackedScene) | class | Stores a reusable in-memory node hierarchy and creates independent runtime instances from it. |
 | [PackedSceneEditState](PackedSceneEditState) | enum | Controls editor metadata applied while a packed scene is instantiated. |
 | [PacketPeer](PacketPeer) | class | Transfers complete byte packets with caller-owned receive buffers. |
@@ -369,45 +510,123 @@ Complete generated public type index: 558 types.
 | [PacketPeerStream](PacketPeerStream) | class | Preserves packet boundaries over a borrowed ordered byte stream. |
 | [PacketPeerUDP](PacketPeerUDP) | class | Transfers complete UDP datagrams with bounded queued receive storage. |
 | [PacketReadStatus](PacketReadStatus) | enum | Reports the outcome of the most recent packet-read attempt. |
+| [PacketWriteMode](PacketWriteMode) | enum | Selects the common WebSocket and WebRTC message payload contract. |
 | [Panel](Panel) | class | Draws the current theme's panel decoration without imposing content margins on children. |
 | [PanelContainer](PanelContainer) | class | Draws a themed panel and fits all eligible child controls into its shared content rectangle. |
 | [Parallax](Parallax) | class | Scrolls and repeats a canvas subtree relative to the current camera. |
 | [ParallaxBackground](ParallaxBackground) | class | Places independently scrolling spatial layers behind the main canvas. |
 | [ParallaxLayer](ParallaxLayer) | class | Moves and optionally repeats a spatial subtree within a parallax background. |
+| [ParticleProcessMaterial](ParticleProcessMaterial) | class | Configures native GPU particle distributions, motion, appearance, collisions and subemission. |
+| [ParticleProcessMaterial.CollisionModeEnum](ParticleProcessMaterial-CollisionModeEnum) | enum | Selects signed-distance-field contact behavior. |
+| [ParticleProcessMaterial.Parameter](ParticleProcessMaterial-Parameter) | enum | Selects a particle simulation or appearance channel. |
+| [ParticleProcessMaterial.ParticleFlags](ParticleProcessMaterial-ParticleFlags) | enum | Selects a planar particle basis or damping policy. |
+| [ParticleProcessMaterial.SubEmitterModeEnum](ParticleProcessMaterial-SubEmitterModeEnum) | enum | Selects when a parent emits particles into its configured child. |
+| [ParticlesDrawOrder](ParticlesDrawOrder) | enum | Selects planar particle draw ordering. |
+| [ParticlesEmissionShape](ParticlesEmissionShape) | enum | Selects the emitter's two-dimensional distribution. |
+| [ParticlesEmitFlags](ParticlesEmitFlags) | enum | Selects supplied fields for manual particle emission and graph subemission. |
 | [Path](Path) | class | A spatial node containing a borrowed curve for direct PathFollow children. |
 | [PathFollow](PathFollow) | class | A spatial node sampling its direct parent Path by distance. |
+| [PCKPacker](PCKPacker) | class | Creates aligned PCK resource packages, encrypted entries and patch removal records. |
+| [Performance](Performance) | class | Reads completed engine diagnostics and invokes typed application monitors. |
+| [Performance.CustomMonitor<TValue>](Performance-CustomMonitor-of-TValue) | class | An immutable typed identity for one custom monitor registration. |
+| [Performance.Monitor](Performance-Monitor) | enum | Selects an implemented runtime diagnostic producer. |
+| [Performance.MonitorType](Performance-MonitorType) | enum | Describes the display unit of a custom runtime monitor. |
+| [PhysicalBone](PhysicalBone) | class | A rigid physics body that follows or simulates one scene bone under a skeleton. |
+| [PhysicsAreaFieldConfiguration](PhysicsAreaFieldConfiguration) | struct | Samples authored Area or default-world fields in engine units without solver storage. |
+| [PhysicsBackendCheckpoint](PhysicsBackendCheckpoint) | class | Owns selected solver history and its implementation-local observation caches. |
+| [PhysicsBackendCollider](PhysicsBackendCollider) | class | Defines one numerical collider attachment without scene, runtime or native handles. |
+| [PhysicsBackendJoint](PhysicsBackendJoint) | class | Defines one selected constraint using logical body identities and immutable solver policy. |
+| [PhysicsBackendOneWay](PhysicsBackendOneWay) | struct | Retains one portable one-way episode by local logical collider and piece identities. |
+| [PhysicsBackendOverlap](PhysicsBackendOverlap) | struct | Supplies an Area's logical remote/local overlap pair. |
+| [PhysicsBackendShapeContact](PhysicsBackendShapeContact) | struct | Supplies one shape-query contact without a solver handle. |
+| [PhysicsBackendStatistics](PhysicsBackendStatistics) | struct | Returns completed active-body, collision-pair and island counts. |
 | [PhysicsBody](PhysicsBody) | class | A spatial collision object that participates in a scene tree's physics world. |
+| [PhysicsBodyConfiguration](PhysicsBodyConfiguration) | struct | Describes initial body motion and integration policy in scene units without backend storage. |
+| [PhysicsBodyContact](PhysicsBodyContact) | struct | Retains immutable solved body-contact values with engine-sampled weak collider identity. |
+| [PhysicsBodyFields](PhysicsBodyFields) | struct | Resolved engine-unit gravity and damping sampled for current body observers and portable state. |
+| [PhysicsBodyForceConfiguration](PhysicsBodyForceConfiguration) | struct | Samples complete default-force intent in engine units without scene/runtime objects or solver storage. |
+| [PhysicsBodyIntegrationConfiguration](PhysicsBodyIntegrationConfiguration) | struct | Samples the complete authored integration policy and persistent force values without runtime or scene references. |
+| [PhysicsCheckpoint](PhysicsCheckpoint) | class | Retains a reusable local physics-world rewind point and its captured simulation tick. |
+| [PhysicsColliderShape](PhysicsColliderShape) | struct | Describes one authored logical slot without scene/server storage or solver handles. |
+| [PhysicsContactSettings](PhysicsContactSettings) | struct | Authored correction fraction, penetration slack and geometric contact-history limits. |
 | [PhysicsDirectBodyState](PhysicsDirectBodyState) | class | A live owner-thread view of one attached physics body and its last solved contacts. |
+| [PhysicsDirectBodyStateExtension](PhysicsDirectBodyStateExtension) | class | Implements the complete live body-state operation family for one borrowed current body attachment. |
 | [PhysicsDirectSpaceState](PhysicsDirectSpaceState) | class | Queries the live solver state of one two-dimensional physics space. |
+| [PhysicsDirectSpaceStateExtension](PhysicsDirectSpaceStateExtension) | class | Implements all direct-space query algorithms in managed consumer code for one borrowed live space. |
 | [PhysicsInterpolationMode](PhysicsInterpolationMode) | enum | Controls whether a node and its descendants interpolate canvas transforms between physics ticks. |
+| [PhysicsJointConfiguration](PhysicsJointConfiguration) | struct | Samples complete engine-unit joint frames and policies without runtime or native storage. |
+| [PhysicsMassProperties](PhysicsMassProperties) | struct | Returns resolved body mass, polar inertia and local center in engine units. |
 | [PhysicsMaterial](PhysicsMaterial) | class | Reusable friction and bounce settings for a two-dimensional physics body. |
-| [PhysicsPointQueryParameters2D](PhysicsPointQueryParameters2D) | class | Configures a direct point query in world coordinates. |
-| [PhysicsPointResult2D](PhysicsPointResult2D) | struct | A typed collider and shape-owner result for a point query. |
-| [PhysicsRayQueryParameters2D](PhysicsRayQueryParameters2D) | class | Configures a direct ray query in world coordinates. |
-| [PhysicsRayResult2D](PhysicsRayResult2D) | struct | A typed result for the nearest ray hit in a two-dimensional physics space. |
-| [PhysicsRestInfo2D](PhysicsRestInfo2D) | struct | A typed closest contact for a shape at rest in a physics space. |
+| [PhysicsPointQueryParameters](PhysicsPointQueryParameters) | class | Configures a direct point query in world coordinates. |
+| [PhysicsPointResult](PhysicsPointResult) | struct | A typed collider and shape-owner result for a point query. |
+| [PhysicsRayQueryParameters](PhysicsRayQueryParameters) | class | Configures a direct ray query in world coordinates. |
+| [PhysicsRayResult](PhysicsRayResult) | struct | A typed result for the nearest ray hit in a two-dimensional physics space. |
+| [PhysicsRestInfo](PhysicsRestInfo) | struct | A typed closest contact for a shape at rest in a physics space. |
 | [PhysicsServer](PhysicsServer) | class | Owns typed two-dimensional physics resource identities and spaces. |
 | [PhysicsServer.AreaBodyStatus](PhysicsServer-AreaBodyStatus) | enum | Identifies addition or removal of a logical Area overlap pair. |
+| [PhysicsServer.Backend](PhysicsServer-Backend) | enum | Selects the physics implementation independently of rendering. |
 | [PhysicsServer.BodyMode](PhysicsServer-BodyMode) | enum | Specifies a server-created body's solver motion policy. |
 | [PhysicsServer.JointType](PhysicsServer-JointType) | enum | Specifies the configured role of a physics joint resource. |
-| [PhysicsShapeQueryParameters2D](PhysicsShapeQueryParameters2D) | class | Configures a direct overlap or motion query for one two-dimensional shape. |
-| [PhysicsShapeResult2D](PhysicsShapeResult2D) | struct | A typed collider result from a direct shape-overlap query. |
-| [PhysicsTestMotionParameters2D](PhysicsTestMotionParameters2D) | class | Configures a body motion test in a registered two-dimensional physics space. |
-| [PhysicsTestMotionResult2D](PhysicsTestMotionResult2D) | class | Caller-owned snapshot of a server body motion test. |
+| [PhysicsServer.ProcessInfo](PhysicsServer-ProcessInfo) | enum | Selects a count from the latest completed steps of active physics spaces. |
+| [PhysicsServer.ShapeType](PhysicsServer-ShapeType) | enum | Identifies the geometry carried by a physics shape RID. |
+| [PhysicsServerBackend](PhysicsServerBackend) | class | Defines the complete selected implementation boundary using logical identities and engine-unit values. |
+| [PhysicsServerExtension](PhysicsServerExtension) | class | Base for caller-defined world physics implementations using the complete typed backend hook family. |
+| [PhysicsServerManager](PhysicsServerManager) | class | Retains named physics implementation factories and the priority-selected default. |
+| [PhysicsShapeQueryParameters](PhysicsShapeQueryParameters) | class | Configures a direct overlap or motion query for one two-dimensional shape. |
+| [PhysicsShapeResult](PhysicsShapeResult) | struct | A typed collider result from a direct shape-overlap query. |
+| [PhysicsSleepSettings](PhysicsSleepSettings) | struct | Shared authored world thresholds in scene units/s, radians/s and seconds. |
+| [PhysicsSnapshot](PhysicsSnapshot) | class | Owns a bounded, reusable encoding of an authoritative physics state with portable object identities. |
+| [PhysicsSnapshotMap](PhysicsSnapshotMap) | class | Binds portable network identities to one live world's collision objects and joints. |
+| [PhysicsTestMotionParameters](PhysicsTestMotionParameters) | class | Configures a body motion test in a registered two-dimensional physics space. |
+| [PhysicsTestMotionResult](PhysicsTestMotionResult) | class | Contains the completed values of a server body motion test. |
 | [PinJoint](PinJoint) | class | Fixes two body anchors together while allowing relative rotation, optional limits and a motor. |
+| [PipeWriteException](PipeWriteException) | class | Reports the consumed prefix of a process-pipe write that could not complete. |
+| [PlaceholderMesh](PlaceholderMesh) | class | Retains two-dimensional bounds for an absent mesh without inventing drawable surfaces. |
+| [PlaceholderTexture](PlaceholderTexture) | class | Retains ordinary texture dimensions without retaining image data. |
+| [PlaceholderTextureArray](PlaceholderTextureArray) | class | A metadata-only placeholder for an independent image array. |
+| [PlaceholderTextureLayered](PlaceholderTextureLayered) | class | Retains image-array dimensions and layer count without image data. |
+| [PointLight](PointLight) | class | Illuminates canvas items inside a transformed texture mask. |
 | [Polygon](Polygon) | class | Draws a filled polygon from local vertices, optional contours, colors and texture coordinates. |
 | [PolygonBuildMode](PolygonBuildMode) | enum | Selects solid interior or closed hollow edges for a collision polygon. |
+| [PolygonPathFinder](PolygonPathFinder) | class | Finds weighted visibility paths inside a stored even-odd polygon area. |
+| [Popup](Popup) | class | A transient child window that hides after cancellation, outside clicks or application focus loss. |
+| [PopupMenu](PopupMenu) | class | A themed, scrollable popup of text, icon, check, state and submenu items. |
+| [PopupPanel](PopupPanel) | class | A transparent popup fitting direct child controls inside a themed panel. |
+| [PortableCompressedTexture](PortableCompressedTexture) | class | A texture created at runtime from a portable compressed image payload. |
+| [PortableCompressedTexture.CompressionMode](PortableCompressedTexture-CompressionMode) | enum | The portable image storage encoding. |
+| [PrimitiveMesh](PrimitiveMesh) | class | Generates one retained triangle surface from a typed C# geometry callback. |
 | [ProcessMode](ProcessMode) | enum | Controls when a node receives process and physics-process callbacks. |
 | [ProcessPhase](ProcessPhase) | enum | Selects the physics or idle scene-tree update phase. |
+| [ProcessPipes](ProcessPipes) | class | Owns the typed stdin/stdout, stderr and process-ID result of OS.ExecuteWithPipe. |
+| [ProgressBar](ProgressBar) | class | Displays a shared numeric range with themed background, fill and percentage text. |
+| [ProgressFillMode](ProgressFillMode) | enum | Specifies a themed progress bar's fill direction. |
 | [ProjectSetting<T>](ProjectSetting-of-T) | class | Identifies one strongly typed project-wide setting and its default value. |
 | [ProjectSettings](ProjectSettings) | class | Stores globally accessible, strongly typed project settings and resolves project virtual paths. |
 | [ProjectSettingsRegistry](ProjectSettingsRegistry) | class | Owns an independent typed project settings registry and its persistence state. |
 | [PropertyDescriptor](PropertyDescriptor) | class | Describes a typed property exposed to Electron2D tooling. |
 | [PropertyDescriptor<TOwner, TValue>](PropertyDescriptor-of-TOwner-and-TValue) | class | Provides strongly typed access, validation, and revert behavior for a tooling property. |
+| [PropertyHint](PropertyHint) | enum | Advisory property metadata for typed tooling consumers. |
 | [PropertyTweener<TValue>](PropertyTweener-of-TValue) | class | Interpolates a typed property through explicit getter and setter delegates. |
 | [RandomNumberGenerator](RandomNumberGenerator) | class | Generates independent pseudo-random number streams with restorable state. |
 | [Range](Range) | class | Base control for a shared numeric range with snapping, ratio conversion and typed notifications. |
 | [RayCast](RayCast) | class | Samples the nearest 2D collider along a local ray and caches its last physics-frame result. |
+| [RDAttachmentFormat](RDAttachmentFormat) | class | Describes copied AttachmentFormat configuration for graphics resources. |
+| [RDFramebufferPass](RDFramebufferPass) | class | Describes an ordered color/depth pass, its resolve destinations, inputs and preserved attachments. |
+| [RDPipelineColorBlendState](RDPipelineColorBlendState) | class | Describes copied per-attachment blending and the initial blend constant. |
+| [RDPipelineColorBlendStateAttachment](RDPipelineColorBlendStateAttachment) | class | Describes copied PipelineColorBlendStateAttachment configuration for graphics resources. |
+| [RDPipelineDepthStencilState](RDPipelineDepthStencilState) | class | Describes copied depth testing, depth writes and eight-bit two-sided stencil operations. |
+| [RDPipelineMultisampleState](RDPipelineMultisampleState) | class | Describes copied native sample count and alpha-to-coverage configuration. |
+| [RDPipelineRasterizationState](RDPipelineRasterizationState) | class | Describes copied PipelineRasterizationState configuration for graphics resources. |
+| [RDPipelineSpecializationConstant](RDPipelineSpecializationConstant) | class | Identifies a caller-owned typed pipeline specialization override. |
+| [RDPipelineSpecializationConstant<T>](RDPipelineSpecializationConstant-of-T) | class | Supplies a strongly typed scalar value for a pipeline specialization identifier. |
+| [RDSamplerState](RDSamplerState) | class | Describes filtering, normalized-coordinate addressing and mip selection for device-owned samplers and copied shader bindings. |
+| [RDShaderFile](RDShaderFile) | class | Groups named compiled shader resources and an import-level diagnostic. |
+| [RDShaderSource](RDShaderSource) | class | Describes caller-owned vertex, fragment and compute sources for explicit shader authoring. |
+| [RDShaderSPIRV](RDShaderSPIRV) | class | Owns copied vertex, fragment and compute bytecode with stage-specific compiler diagnostics. |
+| [RDTextureFormat](RDTextureFormat) | class | Describes device-owned image dimensions, encoding, mip levels, layers and usage roles. |
+| [RDTextureView](RDTextureView) | class | Describes an initial sampled image view. |
+| [RDUniform](RDUniform) | class | Describes one shader binding and its borrowed resource identities. |
+| [RDVertexAttribute](RDVertexAttribute) | class | Describes copied VertexAttribute configuration for graphics resources. |
 | [Rect2](Rect2) | struct | Represents a floating-point two-dimensional axis-aligned rectangle. |
 | [Rect2i](Rect2i) | struct | Represents an integer two-dimensional axis-aligned rectangle. |
 | [RectangleShape](RectangleShape) | class | A rectangular collision shape centered at its origin. |
@@ -415,19 +634,63 @@ Complete generated public type index: 558 types.
 | [RegEx](RegEx) | class | Compiles a regular expression and searches or replaces text. |
 | [RegExMatch](RegExMatch) | class | Stores one immutable regular-expression match and its capturing groups. |
 | [RemoteTransform](RemoteTransform) | class | Copies selected local or global transform components to another spatial node. |
+| [RenderingDevice](RenderingDevice) | class | An owner-thread graphics and compute device with owned resource identities. |
+| [RenderingDevice.BlendFactor](RenderingDevice-BlendFactor) | enum | Identifies BlendFactor values for executable graphics operations. |
+| [RenderingDevice.BlendOperation](RenderingDevice-BlendOperation) | enum | Identifies BlendOperation values for executable graphics operations. |
+| [RenderingDevice.BufferCreationBits](RenderingDevice-BufferCreationBits) | enum | Identifies BufferCreationBits values for executable graphics operations. |
+| [RenderingDevice.CompareOperator](RenderingDevice-CompareOperator) | enum | Selects the comparison of an incoming depth or stencil reference against stored data. |
+| [RenderingDevice.DataFormat](RenderingDevice-DataFormat) | enum | Encoded pixel and compressed-block formats queried against the active device. |
+| [RenderingDevice.DrawFlags](RenderingDevice-DrawFlags) | enum | Identifies DrawFlags values for executable graphics operations. |
+| [RenderingDevice.IndexBufferFormat](RenderingDevice-IndexBufferFormat) | enum | Identifies IndexBufferFormat values for executable graphics operations. |
+| [RenderingDevice.PipelineDynamicStateFlags](RenderingDevice-PipelineDynamicStateFlags) | enum | Selects pipeline states that may change during a draw list. |
+| [RenderingDevice.PolygonCullMode](RenderingDevice-PolygonCullMode) | enum | Identifies PolygonCullMode values for executable graphics operations. |
+| [RenderingDevice.PolygonFrontFace](RenderingDevice-PolygonFrontFace) | enum | Identifies PolygonFrontFace values for executable graphics operations. |
+| [RenderingDevice.RenderPrimitive](RenderingDevice-RenderPrimitive) | enum | Identifies RenderPrimitive values for executable graphics operations. |
+| [RenderingDevice.SamplerFilter](RenderingDevice-SamplerFilter) | enum | Filtering within a mip level or between mip levels. |
+| [RenderingDevice.SamplerRepeatMode](RenderingDevice-SamplerRepeatMode) | enum | Addressing outside the normalized zero-to-one coordinate interval. |
+| [RenderingDevice.ShaderLanguage](RenderingDevice-ShaderLanguage) | enum | Identifies the two supported authoring languages. |
+| [RenderingDevice.ShaderStage](RenderingDevice-ShaderStage) | enum | Identifies executable shader stages. |
+| [RenderingDevice.StencilOperation](RenderingDevice-StencilOperation) | enum | Selects the eight-bit stencil update after comparison. |
+| [RenderingDevice.StorageBufferUsage](RenderingDevice-StorageBufferUsage) | enum | Additional roles for a storage buffer. |
+| [RenderingDevice.TextureSamples](RenderingDevice-TextureSamples) | enum | Identifies native raster sample counts. |
+| [RenderingDevice.TextureSwizzle](RenderingDevice-TextureSwizzle) | enum | Sampled component sources; the current profile accepts identity mappings. |
+| [RenderingDevice.TextureType](RenderingDevice-TextureType) | enum | Two-dimensional texture storage roles. |
+| [RenderingDevice.TextureUsageBits](RenderingDevice-TextureUsageBits) | enum | Texture allocation, sampling and transfer roles; unsupported role combinations fail creation. |
+| [RenderingDevice.UniformType](RenderingDevice-UniformType) | enum | Identifies a shader descriptor's resource category. |
+| [RenderingDevice.VertexFrequency](RenderingDevice-VertexFrequency) | enum | Identifies VertexFrequency values for executable graphics operations. |
 | [RenderingServer](RenderingServer) | class | Renders retained two-dimensional window and offscreen canvas commands. |
+| [RenderingServer.CanvasGroupMode](RenderingServer-CanvasGroupMode) | enum | Selects how an item composites its same-Z render descendants. |
+| [RenderingServer.GlobalShaderParameterType](RenderingServer-GlobalShaderParameterType) | enum | Identifies the logical value consumed by a global canvas shader parameter. |
+| [RenderingServer.ParticlesTransformAlign](RenderingServer-ParticlesTransformAlign) | enum | Selects planar particle orientation. |
+| [RenderingServer.ParticlesTransformAlignAxis](RenderingServer-ParticlesTransformAlignAxis) | enum | Selects the planar basis aligned with velocity. |
+| [RenderingServer.RenderingInfo](RenderingServer-RenderingInfo) | enum | Selects completed aggregate canvas submission statistics. |
+| [RenderingServer.SplashStretchMode](RenderingServer-SplashStretchMode) | enum | Specifies boot-image sizing in native main-window client pixels. |
+| [RenderingServer.TextureDrawableFormat](RenderingServer-TextureDrawableFormat) | enum | Color storage formats supported by writable texture targets. |
 | [Repeat](Repeat) | enum | Selects how fill offsets outside the unit interval repeat. |
 | [ReplicationMode](ReplicationMode) | enum | Selects whether a configured property sends periodic, change-only or no ongoing updates. |
 | [ReplicationProperty](ReplicationProperty) | class | Identifies one explicitly typed, encoded scene property without reflection. |
 | [ReplicationProperty<TNode, T>](ReplicationProperty-of-TNode-and-T) | class | Pairs a concrete Node property with direct typed accessors and an explicit wire codec. |
+| [ResolverStatus](ResolverStatus) | enum | Reports a retained hostname queue slot's resolution phase. |
 | [Resource](Resource) | class | Provides reusable data, change notification, path identity, and typed duplication for engine assets. |
 | [ResourceFileTypes](ResourceFileTypes) | class | Registers stable compiled factories and typed portable value codecs for resource/scene files. |
 | [ResourceFormatLoader](ResourceFormatLoader) | class | Defines a caller-owned typed resource-file loading extension. |
 | [ResourceFormatSaver](ResourceFormatSaver) | class | Defines a caller-owned typed resource-file saving extension. |
 | [ResourceLoader](ResourceLoader) | class | Loads supported resource files through the engine's typed resource path cache. |
 | [ResourceLoader.CacheMode](ResourceLoader-CacheMode) | enum | Controls how a load uses or refreshes the path cache. |
+| [ResourceLoader.ThreadLoadStatus](ResourceLoader-ThreadLoadStatus) | enum | Reports the lifetime of an explicitly requested background resource load. |
+| [ResourceLocaleRemap](ResourceLocaleRemap) | class | Defines one locale-specific source file for a logical resource path. |
+| [ResourcePreloader](ResourcePreloader) | class | Retains named resources for direct access by compiled scene code. |
 | [ResourceSaver](ResourceSaver) | class | Saves typed resources with ordered registered formats and portable archive defaults. |
 | [ResourceUID](ResourceUID) | class | Maintains typed portable resource identities and their registered file paths. |
+| [RichTextEffect](RichTextEffect) | class | Transforms borrowed glyph state during rich-text recording through a typed C# hook. |
+| [RichTextEffectEnvironment](RichTextEffectEnvironment) | class | Retains named, exact typed arguments for one rich-text effect block. |
+| [RichTextLabel](RichTextLabel) | class | Displays shaped styled paragraphs, inline objects, tables, links and glyph effects. |
+| [RichTextLabel.ImageUnit](RichTextLabel-ImageUnit) | enum | ImageUnit domain for rich text. |
+| [RichTextLabel.ImageUpdateMask](RichTextLabel-ImageUpdateMask) | enum | ImageUpdateMask domain for rich text. |
+| [RichTextLabel.ListType](RichTextLabel-ListType) | enum | ListType domain for rich text. |
+| [RichTextLabel.MenuItems](RichTextLabel-MenuItems) | enum | MenuItems domain for rich text. |
+| [RichTextLabel.MetaUnderline](RichTextLabel-MetaUnderline) | enum | MetaUnderline domain for rich text. |
+| [RichTextMetadata](RichTextMetadata) | class | Provides the exact typed borrowed payload of a rich-text metadata event. |
 | [RID](RID) | struct | An opaque identity for a resource owned by an engine server. |
 | [RigidBody](RigidBody) | class | A collision body moved by the fixed-step two-dimensional physics simulation. |
 | [RigidBody.DampMode](RigidBody-DampMode) | enum | Determines whether the body's damping adds to or replaces resolved world and area damping. |
@@ -439,32 +702,53 @@ Complete generated public type index: 558 types.
 | [RPCMethod<TNode, T>](RPCMethod-of-TNode-and-T) | class | Pairs a strongly typed Node receiver and argument model with an explicit wire codec. |
 | [RPCMode](RPCMode) | enum | Selects which remote peers may invoke a configured RPC. |
 | [RPCOptions](RPCOptions) | struct | Immutable RPC policy; an unconfigured method is disabled. |
-| [RPCRegistration](RPCRegistration) | struct | One immutable configured method and its policy, as returned by Node.GetNodeRPCConfig. |
+| [RPCRegistration](RPCRegistration) | struct | One immutable configured method and its policy, used by Script declarations and Node configuration snapshots. |
 | [SaverFlags](SaverFlags) | enum | Selects portable resource-file dependency, path and binary policies. |
+| [SceneConnectionBinding<TPublisher, TSubscriber, TBindings>](SceneConnectionBinding-of-TPublisher-and-TSubscriber-and-TBindings) | class | Defines a stable compiled subscription between two typed scene endpoints. |
 | [SceneMultiplayer](SceneMultiplayer) | class | Polls scene peers, typed RPCs, spawning/property replication, authentication and custom packets with server relay. |
 | [SceneReplicationConfig](SceneReplicationConfig) | class | Stores an ordered, copied list of immutable typed property descriptors and replication policies. |
 | [SceneState](SceneState) | class | Provides read-only typed metadata for the current contents of a Electron2D.PackedScene. |
 | [SceneTree](SceneTree) | class | Owns one active node hierarchy and coordinates its lifecycle, input, frames, groups, timers, tweens, and deferred work. |
 | [SceneTreeTimer](SceneTreeTimer) | class | Provides a lightweight one-shot timer processed by a Electron2D.SceneTree. |
 | [ScreenEnableMode](ScreenEnableMode) | enum | Selects the enabled processing policy of a screen visibility target. |
+| [Script](Script) | class | Describes a registered compiled C# Node or Resource and its source, typed schema and construction factory. |
+| [ScriptBacktrace](ScriptBacktrace) | class | An immutable snapshot of available compiled C# call-stack metadata. |
 | [ScrollBar](ScrollBar) | class | Base for themed horizontal and vertical controls that scroll an inherited numeric range. |
 | [ScrollContainer](ScrollContainer) | class | Clips and scrolls ordinary child controls with themed horizontal and vertical bars. |
 | [ScrollContainer.ScrollHintMode](ScrollContainer-ScrollHintMode) | enum | Selects which edges can display a directional scroll hint. |
 | [ScrollContainer.ScrollMode](ScrollContainer-ScrollMode) | enum | Controls whether an axis may scroll and when its bar consumes space. |
 | [SegmentShape](SegmentShape) | class | A two-sided line-segment collision shape between two local points. |
+| [Semaphore](Semaphore) | class | Provides a caller-owned counted signal for cooperating managed threads. |
 | [SeparationRayShape](SeparationRayShape) | class | A directed ray that separates its endpoint from intersecting collision surfaces. |
-| [Shader](Shader) | class | A canvas fragment program loaded from compiled SPIR-V bytecode. |
+| [Separator](Separator) | class | Provides the common theme and drawing contract for horizontal and vertical visual separators. |
+| [Shader](Shader) | class | A compiled canvas, writable-texture fragment or particle compute program. |
 | [Shader.Mode](Shader-Mode) | enum | Identifies the supported two-dimensional shader domain. |
-| [ShaderMaterial](ShaderMaterial) | class | Applies a programmable fragment shader to a node's canvas commands. |
+| [ShaderGlobalsOverride](ShaderGlobalsOverride) | class | Temporarily overrides global shader values while this node belongs to the rendered scene tree. |
+| [ShaderInclude](ShaderInclude) | class | Owns reusable HLSL or GLSL source consumed by the shader build importer. |
+| [ShaderIncludeDB](ShaderIncludeDB) | class | Provides the portable shader fragments shared by built-in rendering and project imports. |
+| [ShaderMaterial](ShaderMaterial) | class | Applies a compiled shader to canvas commands, writable-texture blit passes or particle data. |
 | [Shape](Shape) | class | Defines reusable two-dimensional collision geometry. |
 | [ShapeCast](ShapeCast) | class | Sweeps a borrowed 2D shape from this node toward a local target and caches its physics-frame contacts. |
+| [ShapeCollisionAlgorithm](ShapeCollisionAlgorithm) | delegate | Calculates independently swept shape contacts using immutable geometry and engine-unit values. |
+| [ShapeGeometry](ShapeGeometry) | class | Immutable exact local collision geometry supplied by a shape resource. |
 | [Shortcut](Shortcut) | class | Groups ordered input-event alternatives for one GUI shortcut. |
 | [Side](Side) | enum | Identifies one side of an axis-aligned rectangle. |
+| [Skeleton](Skeleton) | class | Owns the prepared bind/pose palette of a scene bone hierarchy and executes skeletal modifications. |
+| [SkeletonModification](SkeletonModification) | class | Typed extension point for executable skeletal pose modifications. |
+| [SkeletonModificationCCDIK](SkeletonModificationCCDIK) | class | Executes one authored-order cyclic coordinate descent pass over a bone chain and explicit tip. |
+| [SkeletonModificationFABRIK](SkeletonModificationFABRIK) | class | Solves a bone chain through bounded forward/backward reaching with magnets and optional tip orientation. |
+| [SkeletonModificationJiggle](SkeletonModificationJiggle) | class | Advances retained joint force/velocity toward a target and requests spring-like bone rotations. |
+| [SkeletonModificationLookAt](SkeletonModificationLookAt) | class | Aims a selected skeletal bone at a scene target using endpoint direction and optional angular limits. |
+| [SkeletonModificationPhysicalBones](SkeletonModificationPhysicalBones) | class | Transfers active physical body poses to scene bones and controls named physical simulators. |
+| [SkeletonModificationStack](SkeletonModificationStack) | class | Stores ordered borrowed skeletal modifications with one transient scene binding. |
+| [SkeletonModificationStackHolder](SkeletonModificationStackHolder) | class | Borrows and executes a child modification stack on the same skeleton and matching phase. |
+| [SkeletonModificationTwoBoneIK](SkeletonModificationTwoBoneIK) | class | Solves a two-bone limb using the law of cosines and optional target distance limits. |
 | [Slider](Slider) | class | Base for horizontal and vertical themed controls that edit a shared numeric range. |
 | [Slider.TickPosition](Slider-TickPosition) | enum | Specifies which side of the track receives tick marks. |
 | [SocketServer](SocketServer) | class | Owns a nonblocking native stream listener and transfers accepted peers to callers. |
 | [SpawnFactory](SpawnFactory) | class | Creates a detached node from a copied explicit spawn argument protocol. |
 | [SpawnFactory<T>](SpawnFactory-of-T) | class | Creates custom nodes using an explicit concrete typed argument model and wire codec. |
+| [SpinBox](SpinBox) | class | A numeric text field with stepped arrow buttons, press repeat and accelerated vertical dragging. |
 | [SplitContainer](SplitContainer) | class | Arranges visible ordinary controls in resizable horizontal or vertical panels. |
 | [SplitContainer.DraggerVisibility](SplitContainer-DraggerVisibility) | enum | Controls the grabber icon and split-bar separation. |
 | [Sprite](Sprite) | class | Displays a texture, a sheet frame or an atlas region as a scene node. |
@@ -488,20 +772,53 @@ Complete generated public type index: 558 types.
 | [SubtweenTweener](SubtweenTweener) | class | Runs another tween as one step in a parent tween. |
 | [SubViewport](SubViewport) | class | Renders an independent scene canvas into a live viewport texture without creating a window. |
 | [SubViewportContainer](SubViewportContainer) | class | Displays direct offscreen viewports and forwards their scene and GUI input. |
+| [SurfaceTool](SurfaceTool) | class | Builds and edits copied two-dimensional mesh surfaces for ordinary and indexed device drawing. |
+| [SurfaceTool.SkinWeightCount](SurfaceTool-SkinWeightCount) | enum | Selects the number of retained bone influences per vertex. |
+| [SyntaxHighlighter](SyntaxHighlighter) | class | Caches typed scalar-column color transitions for one borrowed multiline editor. |
+| [SystemFont](SystemFont) | class | Resolves installed font families and styles into ordinary owned native text sources. |
+| [TabBar](TabBar) | class | Displays a themed horizontal strip of selectable, scrollable and rearrangeable tabs. |
+| [TabBar.AlignmentMode](TabBar-AlignmentMode) | enum | Selects alignment within the available tab strip. |
+| [TabBar.CloseButtonDisplayPolicy](TabBar-CloseButtonDisplayPolicy) | enum | Selects which tabs display a close-request button. |
+| [TabContainer](TabContainer) | class | Hosts direct child control pages beneath a themed selectable tab strip. |
 | [TCPServer](TCPServer) | class | Accepts native TCP connections on an IP literal or wildcard. |
+| [TerrainMode](TerrainMode) | enum | Selects which parts of neighboring tiles must match when painting terrain. |
 | [TextAutowrapMode](TextAutowrapMode) | enum | Selects width-dependent label wrapping. |
 | [TextBIDIRange](TextBIDIRange) | struct | Identifies one independently resolved bidirectional context in logical Unicode-scalar coordinates. |
+| [TextCaretInfo](TextCaretInfo) | struct | Contains the leading and trailing caret shapes at a logical scalar position. |
 | [TextDirection](TextDirection) | enum | Selects a paragraph's base writing direction. |
+| [TextEdit](TextEdit) | class | A multiline Unicode editor with multiple carets, selections, history, gutters and syntax colors. |
+| [TextEdit.EditAction](TextEdit-EditAction) | enum | Identifies groups of edits merged into one undo action. |
+| [TextEdit.GutterType](TextEdit-GutterType) | enum | Selects how a gutter item is drawn. |
+| [TextEdit.LineWrappingMode](TextEdit-LineWrappingMode) | enum | Controls wrapping at the available content boundary. |
+| [TextEdit.SearchFlags](TextEdit-SearchFlags) | enum | Selects text-search matching and traversal policies. |
+| [TextEdit.SelectionMode](TextEdit-SelectionMode) | enum | Identifies the current selection interaction. |
+| [TextEditCaretType](TextEditCaretType) | enum | Selects the shape of a multiline editor's caret. |
+| [TextGlyph](TextGlyph) | struct | A copied shaped glyph record for custom text rendering and source inspection. |
+| [TextGraphemeFlags](TextGraphemeFlags) | enum | Describes shaped grapheme properties independently of native shaping flags. |
 | [TextJustificationFlags](TextJustificationFlags) | enum | Controls how a line expands to its requested width. |
+| [TextLine](TextLine) | class | Authors, shapes, measures and draws a retained single line with borrowed fonts and inline objects. |
 | [TextLineBreakFlags](TextLineBreakFlags) | enum | Controls mandatory and width-dependent text line breaks. |
+| [TextMenuAction](TextMenuAction) | enum | Identifies executable text editing commands; popup submenu identifiers are not editing commands. |
+| [TextObjectKey](TextObjectKey) | class | A caller-owned reference-identity key for one inline text object. |
 | [TextOrientation](TextOrientation) | enum | Selects the axis along which glyphs advance. |
 | [TextOverrunBehavior](TextOverrunBehavior) | enum | Controls trimming of text that exceeds its available width. |
+| [TextOverrunFlags](TextOverrunFlags) | enum | Controls explicit shaped-buffer trimming and ellipsis insertion. |
+| [TextParagraph](TextParagraph) | class | Authors, wraps, measures and draws retained multi-font text with inline objects and an independent dropcap. |
+| [TextServer](TextServer) | class | Owns font sources and caches, retained shaped-text buffers and shared text utilities. |
+| [TextServer.ContourPointTag](TextServer-ContourPointTag) | enum | Identifies an outline point's role in its Bézier contour. |
+| [TextServerManager](TextServerManager) | class | Provides process-wide discovery of the retained native text implementation. |
 | [TextSpacingType](TextSpacingType) | enum | Identifies additional spacing applied by a font. |
 | [Texture](Texture) | class | Describes a two-dimensional texture with a logical size and image or native target storage. |
+| [TextureArray](TextureArray) | class | A resource containing an independently sampled array of image layers. |
+| [TextureArrayRD](TextureArrayRD) | class | An independently sampled image-array resource borrowing rendering-device storage. |
 | [TextureButton](TextureButton) | class | Draws button states from borrowed textures and optionally tests input through a bitmap mask. |
 | [TextureFilter](TextureFilter) | enum | Selects how canvas textures are filtered. |
+| [TextureLayered](TextureLayered) | class | A sampled array of equally sized image layers, independent of ordinary canvas texture drawing. |
+| [TextureLayered.LayeredType](TextureLayered-LayeredType) | enum | Identifies the applicable layered sampling role. |
+| [TextureLayeredRD](TextureLayeredRD) | class | Base resource for sampled device image arrays with a borrowed native identity. |
 | [TextureProgressBar](TextureProgressBar) | class | Displays the shared range ratio through borrowed under, progress and over textures. |
 | [TextureProgressFillMode](TextureProgressFillMode) | enum | Specifies the spatial fill policy of a texture progress control. |
+| [TextureRD](TextureRD) | class | A canvas texture borrowing a sampled image from the active rendering device. |
 | [TextureRect](TextureRect) | class | Draws a borrowed texture with configurable stretching, tiling, aspect and reflection. |
 | [TextureRectExpandMode](TextureRectExpandMode) | enum | Controls how a texture rectangle contributes to its minimum size. |
 | [TextureRepeat](TextureRepeat) | enum | Selects addressing outside the texture's normalized rectangle. |
@@ -510,14 +827,39 @@ Complete generated public type index: 558 types.
 | [Theme](Theme) | class | Stores typed colors, constants, fonts, font sizes, icons and canvas styles by item and theme-type keys. |
 | [Theme.DataType](Theme-DataType) | enum | Identifies a category of theme data. |
 | [ThemeDB](ThemeDB) | class | Owns the built-in theme for implemented controls and the universal typed fallback values. |
+| [TileData](TileData) | class | Stores typed custom values, terrain assignments and weights, the visual transform, collision polygons and borrowed navigation polygons of one atlas alternative. |
+| [TileLayout](TileLayout) | enum | Selects the coordinate system for offset grids. |
+| [TileMapLayer](TileMapLayer) | class | Draws atlas tiles, places scene tiles and integrates their physics and navigation consumers in the selected world. |
+| [TileMapLayer.DebugVisibilityMode](TileMapLayer-DebugVisibilityMode) | enum | Selects diagnostic overlay visibility independently of ordinary tile drawing. |
+| [TileMapPattern](TileMapPattern) | class | Stores a reusable tile stamp in nonnegative cell coordinates, including explicit empty cells. |
+| [TileOffsetAxis](TileOffsetAxis) | enum | Selects the axis along which alternating cells are offset. |
+| [TileSet](TileSet) | class | Defines tile grid geometry, terrain definitions, reusable patterns, explicit tile proxies, typed custom-data layers, atlas sources and shared physics and navigation layer policies. |
+| [TileSetAtlasSource](TileSetAtlasSource) | class | Defines texture-atlas tiles with retained frame animation and their owned alternatives. |
+| [TileSetAtlasSource.TileAnimationMode](TileSetAtlasSource-TileAnimationMode) | enum | Selects synchronized or stable cell-specific starting phases for retained frame animation. |
+| [TileSetScenesCollectionSource](TileSetScenesCollectionSource) | class | Exposes borrowed canvas-rooted scenes as alternatives of the single tile at (0,0). |
+| [TileSetSource](TileSetSource) | class | Provides coordinate and alternative identities for tiles owned by a tile set. |
+| [TileShape](TileShape) | enum | Selects the grid cell outline. |
+| [Time](Time) | class | Converts Gregorian dates and observes system wall time and independent monotonic elapsed time. |
+| [Time.Month](Time-Month) | enum | Identifies a one-based calendar month. |
+| [Time.Weekday](Time-Weekday) | enum | Identifies a weekday with Sunday numbered zero. |
+| [TimeInfo](TimeInfo) | struct | Contains a complete clock time without a timezone or fractional second. |
 | [Timer](Timer) | class | Provides a reusable scene-node countdown timer. |
+| [TimeZoneData](TimeZoneData) | struct | Contains the current local timezone's display name and UTC offset. |
 | [TLSOptions](TLSOptions) | class | Describes an immutable TLS client or server role with borrowed key/certificate resources. |
 | [TLSStatus](TLSStatus) | enum | Describes a TLS or DTLS session independently of the underlying transport. |
+| [ToolAttribute](ToolAttribute) | class | Marks a compiled project class as an editor tool class for script metadata and authoring hosts. |
+| [TouchButtonVisibility](TouchButtonVisibility) | enum | Selects the touch-button device visibility policy. |
+| [TouchScreenButton](TouchScreenButton) | class | Displays a scene-space button driven by one touch contact and an optional named input action. |
 | [TransferMode](TransferMode) | enum | Selects the transport delivery and ordering contract. |
 | [Transform](Transform) | struct | Represents a two-dimensional affine transformation as three column vectors. |
 | [Translation](Translation) | class | Stores contextual translated messages for one locale. |
 | [TranslationDomain](TranslationDomain) | class | Owns the registration and lookup policy for a set of borrowed translation resources. |
 | [TranslationServer](TranslationServer) | class | Stores and resolves process-wide in-memory translations for the selected UI culture. |
+| [Tree](Tree) | class | Displays and edits a retained hierarchy of typed multi-column TreeItems. |
+| [Tree.SelectMode](Tree-SelectMode) | enum | Selects a single cell, complete row or multiple cells. |
+| [TreeDropModeFlags](TreeDropModeFlags) | enum | Selects item and between-row drop presentation. |
+| [TreeItem](TreeItem) | class | Owns a row of typed cells and child items within a Tree control. |
+| [TreeItem.TreeCellMode](TreeItem-TreeCellMode) | enum | Selects the executable presentation and editing policy of one cell. |
 | [Tween](Tween) | class | Sequences typed property interpolation, method interpolation, callbacks, waits, and nested tweens. |
 | [Tween.EaseType](Tween-EaseType) | enum | Selects where acceleration and deceleration occur within a transition. |
 | [Tween.TransitionType](Tween-TransitionType) | enum | Selects the interpolation curve family. |
@@ -525,6 +867,8 @@ Complete generated public type index: 558 types.
 | [Tweener](Tweener) | class | Defines one task executed as part of a Electron2D.Tween step. |
 | [UDPServer](UDPServer) | class | Routes UDP sender endpoints into independent caller-owned packet peers. |
 | [UDSServer](UDSServer) | class | Accepts native Unix-domain stream connections. |
+| [UndoRedo](UndoRedo) | class | Records typed reversible actions with cursor history, merging and conditional object ownership. |
+| [UndoRedo.MergeMode](UndoRedo-MergeMode) | enum | Selects how a matching recent action combines with its predecessor. |
 | [UnixPermissionFlags](UnixPermissionFlags) | enum | Represents Unix file permission and special-mode bits. |
 | [UPNP](UPNP) | class | Discovers local Internet Gateway Devices and delegates synchronous control commands. |
 | [UPNPDevice](UPNPDevice) | class | Stores a discovered device and executes synchronous Internet Gateway SOAP commands. |
@@ -540,29 +884,189 @@ Complete generated public type index: 558 types.
 | [Vector4Axis](Vector4Axis) | enum | Identifies one vector component. |
 | [Vector4i](Vector4i) | struct | Represents a four-component integer vector for masks and numeric tuples. |
 | [VerticalAlignment](VerticalAlignment) | enum | Aligns text vertically inside a control. |
+| [VerticalScrollHintMode](VerticalScrollHintMode) | enum | Selects eligible directional hints for the list's vertical scroll range. |
 | [VFlowContainer](VFlowContainer) | class | A wrapping flow with fixed vertical primary orientation. |
+| [VideoStream](VideoStream) | class | Describes a reusable video source and creates independent decoder state. |
+| [VideoStreamPlayback](VideoStreamPlayback) | class | Owns a video's independent decoder, time, pause state and frame texture. |
+| [VideoStreamPlayer](VideoStreamPlayer) | class | Displays a borrowed video stream and routes its queued soundtrack through audio buses. |
+| [VideoStreamTheora](VideoStreamTheora) | class | Creates independent Ogg Theora video and optional Vorbis audio playback. |
 | [Viewport](Viewport) | class | Provides a window or offscreen canvas rectangle and scene input boundary. |
 | [Viewport.AnisotropicFiltering](Viewport-AnisotropicFiltering) | enum | Sets the maximum anisotropy for canvas filters that request it. |
 | [Viewport.DefaultCanvasItemTextureFilter](Viewport-DefaultCanvasItemTextureFilter) | enum | Selects the viewport default canvas filtering. |
 | [Viewport.DefaultCanvasItemTextureRepeat](Viewport-DefaultCanvasItemTextureRepeat) | enum | Selects the viewport default canvas addressing. |
+| [Viewport.MSAA](Viewport-MSAA) | enum | Selects the number of coverage samples used for canvas geometry. |
 | [ViewportClearMode](ViewportClearMode) | enum | Selects how an offscreen canvas retains its previous pixels. |
+| [ViewportRenderInfo](ViewportRenderInfo) | enum | Selects a completed viewport canvas submission count. |
+| [ViewportRenderInfoType](ViewportRenderInfoType) | enum | Selects the supported viewport rendering domain. |
 | [ViewportTexture](ViewportTexture) | class | A scene-local live view of a viewport's completed native canvas image. |
 | [ViewportUpdateMode](ViewportUpdateMode) | enum | Selects when an offscreen canvas submits a new image. |
+| [VirtualJoystick](VirtualJoystick) | class | Provides a themed fixed, dynamic or following touch joystick that publishes four analog input actions. |
+| [VirtualJoystickMode](VirtualJoystickMode) | enum | Selects where a virtual joystick's base is placed during a contact. |
 | [VisibilityUpdateMode](VisibilityUpdateMode) | enum | Selects when a synchronizer reevaluates its peer visibility filters. |
 | [VisibleOnScreenEnabler](VisibleOnScreenEnabler) | class | Enables a borrowed node while this rectangle participates in render visibility. |
 | [VisibleOnScreenNotifier](VisibleOnScreenNotifier) | class | Reports whether a local rectangle participates in the current rendered viewport. |
+| [VisualShader](VisualShader) | class | Typed editable shader graphs and their last successfully imported program. |
+| [VisualShader.Type](VisualShader-Type) | enum | The source stage containing a graph. |
+| [VisualShaderConnection](VisualShaderConnection) | struct | A copied directed connection between two visual shader ports. |
+| [VisualShaderFloatOpType](VisualShaderFloatOpType) | enum | The floating component layout shared by fused arithmetic, derivative and particle range graph operations. |
+| [VisualShaderIntegerOperator](VisualShaderIntegerOperator) | enum | The integer operation shared by signed and unsigned numeric graph definitions. |
+| [VisualShaderNode](VisualShaderNode) | class | A typed operation in an offline-compiled visual shader graph. |
+| [VisualShaderNode.PortType](VisualShaderNode-PortType) | enum | The value role carried by a graph port. |
+| [VisualShaderNodeBooleanConstant](VisualShaderNodeBooleanConstant) | class | Produces a copied bool constant in an imported visual shader. |
+| [VisualShaderNodeBooleanParameter](VisualShaderNodeBooleanParameter) | class | Declares a named bool value for an imported canvas shader. |
+| [VisualShaderNodeClamp](VisualShaderNodeClamp) | class | Clamps each input component to its inclusive lower and upper bounds. |
+| [VisualShaderNodeClamp.OpTypeEnum](VisualShaderNodeClamp-OpTypeEnum) | enum | The numeric component type processed by this operation. |
+| [VisualShaderNodeColorConstant](VisualShaderNodeColorConstant) | class | Produces a copied Color constant in an imported visual shader. |
+| [VisualShaderNodeColorFunc](VisualShaderNodeColorFunc) | class | Transforms three numeric color components in an imported canvas shader graph. |
+| [VisualShaderNodeColorFunc.FunctionEnum](VisualShaderNodeColorFunc-FunctionEnum) | enum | The numeric color transform. |
+| [VisualShaderNodeColorOp](VisualShaderNodeColorOp) | class | Blends two numeric RGB triples in an imported canvas shader graph. |
+| [VisualShaderNodeColorOp.OperatorEnum](VisualShaderNodeColorOp-OperatorEnum) | enum | The component-wise color operation. |
+| [VisualShaderNodeColorParameter](VisualShaderNodeColorParameter) | class | Declares a named Color value for an imported canvas shader. |
+| [VisualShaderNodeCompare](VisualShaderNodeCompare) | class | Compares two numeric graph inputs and produces a Boolean scalar. |
+| [VisualShaderNodeCompare.ConditionEnum](VisualShaderNodeCompare-ConditionEnum) | enum | The reduction of a vector's component comparisons. |
+| [VisualShaderNodeCompare.FunctionEnum](VisualShaderNodeCompare-FunctionEnum) | enum | The comparison performed on each input component. |
+| [VisualShaderNodeConstant](VisualShaderNodeConstant) | class | A visual shader node producing immutable values for an imported program. |
+| [VisualShaderNodeCustom](VisualShaderNodeCustom) | class | Defines a compiled C# visual shader node for the offline canvas importer. |
+| [VisualShaderNodeDerivativeFunc](VisualShaderNodeDerivativeFunc) | class | Computes screen-space rates of change in an imported fragment graph. |
+| [VisualShaderNodeDerivativeFunc.FunctionEnum](VisualShaderNodeDerivativeFunc-FunctionEnum) | enum | The component-wise screen-space derivative operation. |
+| [VisualShaderNodeDerivativeFunc.PrecisionEnum](VisualShaderNodeDerivativeFunc-PrecisionEnum) | enum | The neighboring invocation policy requested from the fragment backend. |
+| [VisualShaderNodeDeterminant](VisualShaderNodeDeterminant) | class | Computes the native determinant of a four-by-four numeric matrix. |
+| [VisualShaderNodeDotProduct](VisualShaderNodeDotProduct) | class | Computes the dot product of two three-component numeric graph inputs. |
+| [VisualShaderNodeExpression](VisualShaderNodeExpression) | class | Executes a GLSL statement block with typed, named graph ports during offline canvas import. |
+| [VisualShaderNodeFloatConstant](VisualShaderNodeFloatConstant) | class | Produces a copied float constant in an imported visual shader. |
+| [VisualShaderNodeFloatFunc](VisualShaderNodeFloatFunc) | class | Applies one unary scalar function in an imported canvas shader graph. |
+| [VisualShaderNodeFloatFunc.FunctionEnum](VisualShaderNodeFloatFunc-FunctionEnum) | enum | The available unary scalar functions with stable numeric identities. |
+| [VisualShaderNodeFloatOp](VisualShaderNodeFloatOp) | class | Applies one binary floating-point operation to two graph inputs. |
+| [VisualShaderNodeFloatOp.OperatorEnum](VisualShaderNodeFloatOp-OperatorEnum) | enum | The binary scalar operation. |
+| [VisualShaderNodeFloatParameter](VisualShaderNodeFloatParameter) | class | Declares a named float value for an imported canvas shader. |
+| [VisualShaderNodeFloatParameter.HintEnum](VisualShaderNodeFloatParameter-HintEnum) | enum | The numeric property hint exposed to tooling. |
+| [VisualShaderNodeGlobalExpression](VisualShaderNodeGlobalExpression) | class | Contributes shared GLSL declarations to both imported canvas stages. |
+| [VisualShaderNodeGroupBase](VisualShaderNodeGroupBase) | class | Owns ordered, named, typed input and output ports for source graph expressions. |
+| [VisualShaderNodeIf](VisualShaderNodeIf) | class | Selects an equal, greater or lesser three-component value from two floating graph inputs. |
+| [VisualShaderNodeImageParameter](VisualShaderNodeImageParameter) | class | Declares a named ordinary image sampler in an imported visual graph. |
+| [VisualShaderNodeInput](VisualShaderNodeInput) | class | Reads a named typed input in an imported visual shader stage. |
+| [VisualShaderNodeIntConstant](VisualShaderNodeIntConstant) | class | Produces a copied int constant in an imported visual shader. |
+| [VisualShaderNodeIntFunc](VisualShaderNodeIntFunc) | class | Applies a native signed 32-bit integer function to one graph input. |
+| [VisualShaderNodeIntFunc.FunctionEnum](VisualShaderNodeIntFunc-FunctionEnum) | enum | The selected integer function. |
+| [VisualShaderNodeIntOp](VisualShaderNodeIntOp) | class | Applies a native signed 32-bit integer operation to two graph inputs. |
+| [VisualShaderNodeIntParameter](VisualShaderNodeIntParameter) | class | Declares a named int value for an imported canvas shader. |
+| [VisualShaderNodeIntParameter.HintEnum](VisualShaderNodeIntParameter-HintEnum) | enum | The numeric property hint exposed to tooling. |
+| [VisualShaderNodeIs](VisualShaderNodeIs) | class | Tests a floating graph result for infinity or NaN. |
+| [VisualShaderNodeIs.FunctionEnum](VisualShaderNodeIs-FunctionEnum) | enum | The floating classification performed by this definition. |
+| [VisualShaderNodeLayeredSample](VisualShaderNodeLayeredSample) | class | Base for independent image-layer sampling in an imported visual graph. |
+| [VisualShaderNodeLayeredSample.SourceEnum](VisualShaderNodeLayeredSample-SourceEnum) | enum | The independent image-layer producer. |
+| [VisualShaderNodeMatrixCompose](VisualShaderNodeMatrixCompose) | class | Composes three numeric columns and one final column into an affine four-by-four matrix. |
+| [VisualShaderNodeMatrixConstant](VisualShaderNodeMatrixConstant) | class | Produces a copied four-by-four numeric matrix constant in an imported visual shader. |
+| [VisualShaderNodeMatrixDecompose](VisualShaderNodeMatrixDecompose) | class | Returns xyz from each of the four numeric matrix columns. |
+| [VisualShaderNodeMatrixFunc](VisualShaderNodeMatrixFunc) | class | Applies native inverse or transpose to a numeric matrix input. |
+| [VisualShaderNodeMatrixFunc.FunctionEnum](VisualShaderNodeMatrixFunc-FunctionEnum) | enum | The selected native numeric operation. |
+| [VisualShaderNodeMatrixOp](VisualShaderNodeMatrixOp) | class | Applies native arithmetic to two four-by-four numeric matrix inputs. |
+| [VisualShaderNodeMatrixOp.OperatorEnum](VisualShaderNodeMatrixOp-OperatorEnum) | enum | The selected native numeric operation. |
+| [VisualShaderNodeMatrixParameter](VisualShaderNodeMatrixParameter) | class | Declares a named System.Numerics.Matrix4x4 value for an imported canvas shader. |
+| [VisualShaderNodeMatrixVecMult](VisualShaderNodeMatrixVecMult) | class | Multiplies numeric matrix and vector data in either order with an explicit homogeneous component. |
+| [VisualShaderNodeMatrixVecMult.OperatorEnum](VisualShaderNodeMatrixVecMult-OperatorEnum) | enum | The selected native numeric operation. |
+| [VisualShaderNodeMix](VisualShaderNodeMix) | class | Interpolates between two numeric inputs using a weight. |
+| [VisualShaderNodeMultiplyAdd](VisualShaderNodeMultiplyAdd) | class | Multiplies two numeric inputs and adds a third using fused shader arithmetic. |
+| [VisualShaderNodeOuterProduct](VisualShaderNodeOuterProduct) | class | Computes a four-by-four outer product of two (x,y,z,0) numeric vectors. |
+| [VisualShaderNodeOutput](VisualShaderNodeOutput) | class | The reserved canvas or writable-texture output operation owned by a visual shader stage. |
+| [VisualShaderNodeParameter](VisualShaderNodeParameter) | class | Declares a named typed value in an offline-compiled visual shader. |
+| [VisualShaderNodeParameter.QualifierEnum](VisualShaderNodeParameter-QualifierEnum) | enum | The storage owner of a graph parameter. |
+| [VisualShaderNodeParameterRef](VisualShaderNodeParameterRef) | class | Reads a named parameter declared in either canvas graph stage. |
+| [VisualShaderNodeParticleAccelerator](VisualShaderNodeParticleAccelerator) | class | Calculates seeded linear, radial or tangential particle acceleration components. |
+| [VisualShaderNodeParticleAccelerator.ModeEnum](VisualShaderNodeParticleAccelerator-ModeEnum) | enum | The acceleration direction policy. |
+| [VisualShaderNodeParticleBoxEmitter](VisualShaderNodeParticleBoxEmitter) | class | Samples a centered rectangle whose input is the full width and height. |
+| [VisualShaderNodeParticleConeVelocity](VisualShaderNodeParticleConeVelocity) | class | Generates a seeded three-component numeric direction with independent angular spread. |
+| [VisualShaderNodeParticleEmit](VisualShaderNodeParticleEmit) | class | Emits a subparticle through the retained bounded GPU queue when its condition is true. |
+| [VisualShaderNodeParticleEmitter](VisualShaderNodeParticleEmitter) | class | The shared planar position role of particle emission-shape graph operations. |
+| [VisualShaderNodeParticleMeshEmitter](VisualShaderNodeParticleMeshEmitter) | class | Samples aligned vertex channels from selected surfaces of a borrowed planar mesh. |
+| [VisualShaderNodeParticleMultiplyByAxisAngle](VisualShaderNodeParticleMultiplyByAxisAngle) | class | Multiplies three numeric components by an axis-angle rotation in a particle graph. |
+| [VisualShaderNodeParticleOutput](VisualShaderNodeParticleOutput) | class | The reserved planar particle output operation of a visual shader lifecycle stage. |
+| [VisualShaderNodeParticleRandomness](VisualShaderNodeParticleRandomness) | class | Generates a seeded scalar or component-wise numeric vector range in a particle graph. |
+| [VisualShaderNodeParticleRingEmitter](VisualShaderNodeParticleRingEmitter) | class | Samples a planar ring using an angular distribution and a linear radius range. |
+| [VisualShaderNodeParticleSphereEmitter](VisualShaderNodeParticleSphereEmitter) | class | Samples a circle using a seeded normalized-square direction and a linear radius range. |
+| [VisualShaderNodeRandomRange](VisualShaderNodeRandomRange) | class | Computes a repeatable scalar variation from a three-component numeric seed and two bounds. |
+| [VisualShaderNodeRemap](VisualShaderNodeRemap) | class | Maps a numeric value from one interval to another without clamping. |
+| [VisualShaderNodeResizableBase](VisualShaderNodeResizableBase) | class | A graph definition with portable canvas-layout size metadata. |
+| [VisualShaderNodeScreenUVToSDF](VisualShaderNodeScreenUVToSDF) | class | Converts normalized screen UV to framebuffer pixel coordinates in a fragment graph. |
+| [VisualShaderNodeSDFRaymarch](VisualShaderNodeSDFRaymarch) | class | Casts a segment through the canvas signed-distance field. |
+| [VisualShaderNodeSDFToScreenUV](VisualShaderNodeSDFToScreenUV) | class | Converts framebuffer pixel coordinates to normalized screen UV in a fragment graph. |
+| [VisualShaderNodeSmoothStep](VisualShaderNodeSmoothStep) | class | Interpolates a smooth threshold mask between two edges. |
+| [VisualShaderNodeStep](VisualShaderNodeStep) | class | Returns zero below a threshold and one at or above it. |
+| [VisualShaderNodeSwitch](VisualShaderNodeSwitch) | class | Selects between two numeric or Boolean graph inputs using a Boolean condition. |
+| [VisualShaderNodeTexture](VisualShaderNodeTexture) | class | Samples an ordinary image, canvas channel, screen copy or connected sampler in an imported graph. |
+| [VisualShaderNodeTexture.SourceEnum](VisualShaderNodeTexture-SourceEnum) | enum | The sampled image producer. |
+| [VisualShaderNodeTexture.TextureTypeEnum](VisualShaderNodeTexture-TextureTypeEnum) | enum | The interpretation of a property-backed image. |
+| [VisualShaderNodeTextureArray](VisualShaderNodeTextureArray) | class | Samples independently stored image layers using numeric UV and layer coordinates. |
+| [VisualShaderNodeTextureArrayParameter](VisualShaderNodeTextureArrayParameter) | class | Declares a named independent image array sampler in an imported visual graph. |
+| [VisualShaderNodeTextureParameter](VisualShaderNodeTextureParameter) | class | Base for named sampled-image graph parameters and their import-time image policies. |
+| [VisualShaderNodeTextureParameter.ColorDefaultEnum](VisualShaderNodeTextureParameter-ColorDefaultEnum) | enum | The render-only fallback for missing data/color images. |
+| [VisualShaderNodeTextureParameter.TextureFilterEnum](VisualShaderNodeTextureParameter-TextureFilterEnum) | enum | The shader sampler filtering policy. |
+| [VisualShaderNodeTextureParameter.TextureRepeatEnum](VisualShaderNodeTextureParameter-TextureRepeatEnum) | enum | The shader image wrapping policy. |
+| [VisualShaderNodeTextureParameter.TextureSourceEnum](VisualShaderNodeTextureParameter-TextureSourceEnum) | enum | The image storage owner. |
+| [VisualShaderNodeTextureParameter.TextureTypeEnum](VisualShaderNodeTextureParameter-TextureTypeEnum) | enum | The sampled image interpretation. |
+| [VisualShaderNodeTextureSDF](VisualShaderNodeTextureSDF) | class | Samples the signed nearest-contour field in an imported fragment graph. |
+| [VisualShaderNodeTextureSDFNormal](VisualShaderNodeTextureSDFNormal) | class | Samples the gradient direction of the canvas signed-distance field. |
+| [VisualShaderNodeUIntConstant](VisualShaderNodeUIntConstant) | class | Produces a copied uint constant in an imported visual shader. |
+| [VisualShaderNodeUIntFunc](VisualShaderNodeUIntFunc) | class | Applies a native unsigned 32-bit integer function to one graph input. |
+| [VisualShaderNodeUIntFunc.FunctionEnum](VisualShaderNodeUIntFunc-FunctionEnum) | enum | The selected integer function. |
+| [VisualShaderNodeUIntOp](VisualShaderNodeUIntOp) | class | Applies a native unsigned 32-bit integer operation to two graph inputs. |
+| [VisualShaderNodeUIntParameter](VisualShaderNodeUIntParameter) | class | Declares a named uint value for an imported canvas shader. |
+| [VisualShaderNodeUVFunc](VisualShaderNodeUVFunc) | class | Pans or scales numeric UV coordinates in an imported canvas graph. |
+| [VisualShaderNodeUVFunc.FunctionEnum](VisualShaderNodeUVFunc-FunctionEnum) | enum | The coordinate operation. |
+| [VisualShaderNodeUVPolarCoord](VisualShaderNodeUVPolarCoord) | class | Converts UV coordinates to wrapped radius and angle in an imported canvas graph. |
+| [VisualShaderNodeVec2Constant](VisualShaderNodeVec2Constant) | class | Produces a copied Vector2 constant in an imported visual shader. |
+| [VisualShaderNodeVec2Parameter](VisualShaderNodeVec2Parameter) | class | Declares a named Vector2 value for an imported canvas shader. |
+| [VisualShaderNodeVec3Constant](VisualShaderNodeVec3Constant) | class | Produces a copied Vector3 constant in an imported visual shader. |
+| [VisualShaderNodeVec3Parameter](VisualShaderNodeVec3Parameter) | class | Declares a named Vector3 value for an imported canvas shader. |
+| [VisualShaderNodeVec4Constant](VisualShaderNodeVec4Constant) | class | Produces a copied Vector4 constant in an imported visual shader. |
+| [VisualShaderNodeVec4Parameter](VisualShaderNodeVec4Parameter) | class | Declares a named Vector4 value for an imported canvas shader. |
+| [VisualShaderNodeVectorBase](VisualShaderNodeVectorBase) | class | A numeric vector graph operation with a selectable component count. |
+| [VisualShaderNodeVectorBase.OpTypeEnum](VisualShaderNodeVectorBase-OpTypeEnum) | enum | The number of numeric components processed by a vector operation. |
+| [VisualShaderNodeVectorCompose](VisualShaderNodeVectorCompose) | class | Assembles two, three or four scalar graph inputs into a numeric vector. |
+| [VisualShaderNodeVectorDecompose](VisualShaderNodeVectorDecompose) | class | Splits a numeric vector into scalar X, Y, Z and W outputs at the selected width. |
+| [VisualShaderNodeVectorDistance](VisualShaderNodeVectorDistance) | class | Computes distance between two numeric graph vectors at the selected width. |
+| [VisualShaderNodeVectorFunc](VisualShaderNodeVectorFunc) | class | Applies one unary vector function in an imported canvas shader graph. |
+| [VisualShaderNodeVectorFunc.FunctionEnum](VisualShaderNodeVectorFunc-FunctionEnum) | enum | The available unary vector functions with stable numeric identities. |
+| [VisualShaderNodeVectorLen](VisualShaderNodeVectorLen) | class | Computes the length of a numeric graph vector at the selected width. |
+| [VisualShaderNodeVectorOp](VisualShaderNodeVectorOp) | class | Applies one binary component-wise vector operation to two graph inputs. |
+| [VisualShaderNodeVectorOp.OperatorEnum](VisualShaderNodeVectorOp-OperatorEnum) | enum | The binary vector operation. |
+| [VisualShaderNodeVectorRefract](VisualShaderNodeVectorRefract) | class | Refracts an incident numeric vector using a normal and scalar index ratio. |
+| [VisualShaderNumericOpType](VisualShaderNumericOpType) | enum | The floating component layout shared by range, threshold and interpolation graph operations. |
+| [VisualShaderPortDefault](VisualShaderPortDefault) | class | An immutable typed input-default entry in a visual shader graph. |
+| [VisualShaderPortDefault<T>](VisualShaderPortDefault-of-T) | class | An immutable numeric input-default entry with a concrete value type. |
+| [VisualShaderValueType](VisualShaderValueType) | enum | The numeric or Boolean value selected or compared by a graph operation. |
 | [VScrollBar](VScrollBar) | class | A vertical scroll bar whose value grows from top to bottom. |
+| [VSeparator](VSeparator) | class | Draws a vertical separator using the inherited separator style and spacing theme. |
 | [VSlider](VSlider) | class | A vertical slider with horizontal ShrinkBegin and vertical Fill sizing defaults. |
 | [VSplitContainer](VSplitContainer) | class | Arranges resizable panels with fixed vertical orientation. |
 | [WeakRef<T>](WeakRef-of-T) | class | Holds a typed, non-owning reference to an engine object. |
+| [WebRTCConfiguration](WebRTCConfiguration) | class | Configures a copied set of ICE discovery/relay servers for a peer. |
+| [WebRTCDataChannel](WebRTCDataChannel) | class | Exchanges complete WebRTC messages through the common packet span contract. |
+| [WebRTCDataChannel.ChannelState](WebRTCDataChannel-ChannelState) | enum | Describes the channel's ready state. |
+| [WebRTCDataChannelExtension](WebRTCDataChannelExtension) | class | Defines a typed channel implementation using the common packet span hooks. |
+| [WebRTCDataChannelOptions](WebRTCDataChannelOptions) | class | Configures a copied data-channel creation request. |
+| [WebRTCICEServer](WebRTCICEServer) | class | Describes STUN/TURN URLs and optional relay credentials. |
+| [WebRTCMultiplayerPeer](WebRTCMultiplayerPeer) | class | Routes multiplayer packets through explicitly negotiated WebRTC connections. |
+| [WebRTCPeerConnection](WebRTCPeerConnection) | class | Negotiates owner-polled WebRTC data channels over a retained native peer or typed extension. |
+| [WebRTCPeerConnection.ConnectionState](WebRTCPeerConnection-ConnectionState) | enum | Describes transport establishment. |
+| [WebRTCPeerConnection.GatheringState](WebRTCPeerConnection-GatheringState) | enum | Describes local ICE discovery. |
+| [WebRTCPeerConnection.SignalingState](WebRTCPeerConnection-SignalingState) | enum | Describes SDP offer/answer commitment. |
+| [WebRTCPeerConnectionExtension](WebRTCPeerConnectionExtension) | class | Defines the typed virtual peer contract for an application-supplied transport. |
+| [WebRTCPeerInfo](WebRTCPeerInfo) | class | Contains a copied membership observation with borrowed connection and channel identities. |
 | [WebSocketMultiplayerPeer](WebSocketMultiplayerPeer) | class | Runs multiplayer server/client endpoints over reliable single-channel WebSocket messages. |
 | [WebSocketPeer](WebSocketPeer) | class | Exchanges complete WebSocket messages over polled WS/WSS or a borrowed ordered stream. |
 | [WebSocketState](WebSocketState) | enum | Describes a WebSocket connection independently of its transport. |
-| [WebSocketWriteMode](WebSocketWriteMode) | enum | Selects the WebSocket message payload contract. |
 | [Window](Window) | class | A configurable native root window that owns scene children. |
+| [Window.WindowInitialPosition](Window-WindowInitialPosition) | enum | Selects placement when a window first opens or an embedded window becomes visible. |
 | [WindowFlag](WindowFlag) | enum | Identifies a native window policy; values are indices, not a bit mask. |
 | [WindowMode](WindowMode) | enum | Identifies a native window's presentation mode. |
-| [World2D](World2D) | class | Exposes the physics space used by a scene tree's two-dimensional world. |
+| [WorkerThreadPool](WorkerThreadPool) | class | Schedules typed regular and indexed group callbacks on process-owned background workers. |
+| [World](World) | class | Combines stable canvas, shared physics space and navigation map identities of a two-dimensional world. |
+| [WorldBoundaryShape](WorldBoundaryShape) | class | An infinite solid half-plane defined by Normal.Dot(point) <= Distance. |
 | [X509Certificate](X509Certificate) | class | Stores a copied ordered X.509 certificate chain. |
 | [XMLParser](XMLParser) | class | Reads XML tokens from an owned UTF-8 byte buffer. |
 | [XMLParser.NodeType](XMLParser-NodeType) | enum | Identifies the current XML token. |
+| [ZIPAppend](ZIPAppend) | enum | Selects creation or extension of a ZIP archive. |
+| [ZIPCompressionLevel](ZIPCompressionLevel) | enum | Names commonly selected deflate levels; every integer from -1 through 9 is supported. |
+| [ZIPPacker](ZIPPacker) | class | Streams standard UTF-8 ZIP archives with deflate, permissions, timestamps and ZIP64 size support. |
+| [ZIPReader](ZIPReader) | class | Reads named ZIP entries from an owned file session. |

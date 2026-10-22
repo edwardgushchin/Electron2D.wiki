@@ -55,7 +55,6 @@ Each source connects to at most one input. Cycles and resource self-containment 
 | [`protected override System.String OnGetCaption()`](#member-1226dc146708) | method |  |
 | [`protected override Electron2D.AnimationNode OnGetChildByName(System.String name)`](#member-a40ab4a78b7c) | method |  |
 | [`protected override System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<System.String, Electron2D.AnimationNode>> OnGetChildNodes()`](#member-8905baacd134) | method |  |
-| [`protected override System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)`](#member-84d442adf7b6) | method |  |
 | [`public System.Void RemoveNode(System.String name)`](#member-8a942d434798) | method | Removes a borrowed node and every connection referencing it; output cannot be removed. |
 | [`public System.Void RenameNode(System.String name, System.String newName)`](#member-3d560b2ca13a) | method | Renames a borrowed node and updates its connection names. |
 | [`public System.Void SetNodePosition(System.String name, Electron2D.Vector2 position)`](#member-2c687e3a1a7e) | method | Changes authoring-position metadata without changing playback. |
@@ -394,15 +393,6 @@ Kind: `method`
 
 ```csharp
 protected override System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<System.String, Electron2D.AnimationNode>> OnGetChildNodes()
-```
-
-<a id="member-84d442adf7b6"></a>
-### `OnProcess(System.Double, System.Boolean, System.Boolean, System.Boolean)`
-
-Kind: `method`
-
-```csharp
-protected override System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)
 ```
 
 <a id="member-8a942d434798"></a>

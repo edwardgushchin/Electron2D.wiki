@@ -23,7 +23,7 @@ public class Electron2D.AnimationPlayer
 
 ### Remarks
 
-Play selects immediately and applies keys on the next Advance; Advance(0) applies immediately. Pause retains position and assignment and clears capture caches and queued names. Stop resets position and speed and optionally applies the start state. Loops retain overshoot; finite completion holds the endpoint and emits once. Named/default crossfades retain prior clips while Capture tracks blend from an independent snapshot of current target values.
+Play selects immediately and applies keys on the next Advance; Advance(0) applies immediately. Pause retains position and assignment and clears capture caches and queued names. Stop resets position and speed and optionally applies the start state. Loops retain overshoot; finite completion holds the endpoint and emits once. Named/default crossfades retain prior clips while Capture tracks blend from an independent snapshot of current target values. Packed scenes preserve authored options, autoplay and next/blend configuration, excluding live selection, clocks and queues.
 
 **Inherits:** [AnimationMixer](AnimationMixer)
 
@@ -39,13 +39,12 @@ Play selects immediately and applies keys on the next Advance; Advance(0) applie
 | [`public System.String AnimationGetNext(System.String animationFrom)`](#member-f14d65d06687) | method | Returns the configured next name, or empty. |
 | [`public System.Void AnimationSetNext(System.String animationFrom, System.String animationTo)`](#member-87be7daf7e97) | method | Sets the animation played after a finite animation; empty clears the transition. |
 | [`public System.Void ClearQueue()`](#member-af66744efd4c) | method | Clears queued animation names. |
+| [`protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()`](#member-5d012f1ae28d) | method |  |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-ce659c076b95) | method |  |
 | [`public System.Double GetBlendTime(System.String animationFrom, System.String animationTo)`](#member-267f128bfabc) | method | Returns an explicitly configured transition duration, or zero. |
 | [`public System.Double GetPlayingSpeed()`](#member-2a7db01bdcd0) | method | Returns zero while paused, otherwise the signed effective speed. |
-| [`public Electron2D.AnimationMixer.AnimationCallbackModeProcess GetProcessCallback()`](#member-e954ec4ca1b7) | method | Returns the automatic animation update phase. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-6231664a0888) | method |  |
 | [`public System.String[] GetQueue()`](#member-abd4ffdc7d87) | method | Returns an independent array of queued names in playback order. |
-| [`public System.String GetRoot()`](#member-28ee67a3149e) | method | Returns the animation root path. |
 | [`public System.Double GetSectionEndTime()`](#member-608db72a88d6) | method | Returns the effective section end. |
 | [`public System.Double GetSectionStartTime()`](#member-48b2faa4feda) | method | Returns the effective section start. |
 | [`public System.Boolean HasSection()`](#member-60615085d62f) | method | Returns whether either section boundary is explicit. |
@@ -64,8 +63,6 @@ Play selects immediately and applies keys on the next Advance; Advance(0) applie
 | [`public System.Void ResetSection()`](#member-b5ebefb2b1d9) | method | Restores complete-resource playback boundaries. |
 | [`public System.Void Seek(System.Double seconds, System.Boolean update = false, System.Boolean updateOnly = false)`](#member-46178d393a61) | method | Seeks within the current section; update applies values immediately without completion events. |
 | [`public System.Void SetBlendTime(System.String animationFrom, System.String animationTo, System.Double seconds)`](#member-7b77f96534e9) | method | Sets a nonnegative named transition duration; zero removes the entry. |
-| [`public System.Void SetProcessCallback(Electron2D.AnimationMixer.AnimationCallbackModeProcess mode)`](#member-02ec3c7fd9c4) | method | Sets the automatic animation update phase. |
-| [`public System.Void SetRoot(System.String path)`](#member-ea937cae2fcd) | method | Sets the animation root path. |
 | [`public System.Void SetSection(System.Double startTime = -1, System.Double endTime = -1)`](#member-3da7d1a79e22) | method | Sets the current playback section, clamping position into it. |
 | [`public System.Void SetSectionWithMarkers(System.String startMarker = "", System.String endMarker = "")`](#member-8ec04475990e) | method | Sets the current section using markers. |
 | [`public System.Void Stop(System.Boolean keepState = false)`](#member-00554edb133b) | method | Stops, resets position/speed and queued work, and stops still-controlled child players; keepState preserves target values. |
@@ -170,6 +167,15 @@ public System.Void ClearQueue()
 
 Clears queued animation names.
 
+<a id="member-5d012f1ae28d"></a>
+### `CreateSceneInstanceFactory()`
+
+Kind: `method`
+
+```csharp
+protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
+```
+
 <a id="member-ce659c076b95"></a>
 ### `Dispose(System.Boolean)`
 
@@ -214,19 +220,6 @@ public System.Double GetPlayingSpeed()
 
 Returns zero while paused, otherwise the signed effective speed.
 
-<a id="member-e954ec4ca1b7"></a>
-### `GetProcessCallback()`
-
-Kind: `method`
-
-```csharp
-public Electron2D.AnimationMixer.AnimationCallbackModeProcess GetProcessCallback()
-```
-
-#### Summary
-
-Returns the automatic animation update phase.
-
 <a id="member-6231664a0888"></a>
 ### `GetPropertyDescriptors()`
 
@@ -248,19 +241,6 @@ public System.String[] GetQueue()
 #### Summary
 
 Returns an independent array of queued names in playback order.
-
-<a id="member-28ee67a3149e"></a>
-### `GetRoot()`
-
-Kind: `method`
-
-```csharp
-public System.String GetRoot()
-```
-
-#### Summary
-
-Returns the animation root path.
 
 <a id="member-608db72a88d6"></a>
 ### `GetSectionEndTime()`
@@ -556,45 +536,15 @@ public System.Void SetBlendTime(System.String animationFrom, System.String anima
 
 Sets a nonnegative named transition duration; zero removes the entry.
 
+#### Remarks
+
+Adding or removing a named pair updates the tooling property list after committing the change.
+
 #### Parameters
 
 - `animationFrom`: The existing source animation.
 - `animationTo`: The existing destination animation.
 - `seconds`: The finite nonnegative duration.
-
-<a id="member-02ec3c7fd9c4"></a>
-### `SetProcessCallback(Electron2D.AnimationMixer.AnimationCallbackModeProcess)`
-
-Kind: `method`
-
-```csharp
-public System.Void SetProcessCallback(Electron2D.AnimationMixer.AnimationCallbackModeProcess mode)
-```
-
-#### Summary
-
-Sets the automatic animation update phase.
-
-#### Parameters
-
-- `mode`: The defined update or process mode.
-
-<a id="member-ea937cae2fcd"></a>
-### `SetRoot(System.String)`
-
-Kind: `method`
-
-```csharp
-public System.Void SetRoot(System.String path)
-```
-
-#### Summary
-
-Sets the animation root path.
-
-#### Parameters
-
-- `path`: The relative target path.
 
 <a id="member-3da7d1a79e22"></a>
 ### `SetSection(System.Double, System.Double)`

@@ -37,6 +37,7 @@ Public static operations delegate to the retained service object; state, identit
 | [`public static event System.Action<System.Int32, System.String, System.String> BusRenamed`](#member-f71980abc0ea) | event | Occurs after a bus rename commits. |
 | [`public static System.Void AddBus(System.Int32 atPosition = -1)`](#member-4e5fbb359f79) | method | Adds a uniquely named bus at an index or appends it. |
 | [`public static System.Void AddBusEffect(System.Int32 busIndex, Electron2D.AudioEffect effect, System.Int32 atPosition = -1)`](#member-0af01decb369) | method | Inserts an enabled borrowed effect resource into a bus's ordered chain. |
+| [`public static Electron2D.AudioBusLayout GenerateBusLayout()`](#member-62c509224ed4) | method | Creates a caller-owned snapshot of the current bus configuration. |
 | [`public static System.Int32 GetBusChannels(System.Int32 index)`](#member-c8721a7efdc5) | method | Gets the number of stereo channel pairs on a bus. |
 | [`public static Electron2D.AudioEffect GetBusEffect(System.Int32 busIndex, System.Int32 effectIndex)`](#member-ce477a7c6ea8) | method | Gets a borrowed configured effect resource. |
 | [`public static System.Int32 GetBusEffectCount(System.Int32 busIndex)`](#member-a68e90a075d5) | method | Gets the number of effects in a bus's configured chain. |
@@ -72,6 +73,7 @@ Public static operations delegate to the retained service object; state, identit
 | [`public static System.Void RemoveBusEffect(System.Int32 busIndex, System.Int32 effectIndex)`](#member-1a3ba4205525) | method | Removes an effect and recreates the edited chain's processing state. |
 | [`public static System.Void SetBusBypassEffects(System.Int32 busIndex, System.Boolean enable)`](#member-fa52c5d093f1) | method | Bypasses or restores a bus's public effects while retaining instance state/enabled flags. |
 | [`public static System.Void SetBusEffectEnabled(System.Int32 busIndex, System.Int32 effectIndex, System.Boolean enabled)`](#member-0ce2ff6a903c) | method | Enables or disables an effect without recreating its state. |
+| [`public static System.Void SetBusLayout(Electron2D.AudioBusLayout busLayout)`](#member-7ac1e2332f21) | method | Replaces all audio buses with a saved configuration. |
 | [`public static System.Void SetBusMute(System.Int32 index, System.Boolean enable)`](#member-a4b00c12f169) | method | Sets the bus mute flag and updates live native gains. |
 | [`public static System.Void SetBusName(System.Int32 index, System.String name)`](#member-3d810545a825) | method | Renames a bus, updating named sends and resolving duplicate names. |
 | [`public static System.Void SetBusSend(System.Int32 index, System.String send)`](#member-1d71f48045c7) | method | Sets a non-Master bus send target. |
@@ -168,6 +170,31 @@ Prepares output and fresh instances for the complete edited chain. Factory failu
 - `T:System.ArgumentNullException`: The resource is null.
 - `T:System.ObjectDisposedException`: The resource is disposed.
 - `T:System.InvalidOperationException`: Access is off-owner/reentrant or preparation fails.
+
+<a id="member-62c509224ed4"></a>
+### `GenerateBusLayout()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.AudioBusLayout GenerateBusLayout()
+```
+
+#### Summary
+
+Creates a caller-owned snapshot of the current bus configuration.
+
+#### Remarks
+
+Requires the audio owner. No native device opens. File-backed dependencies retain their graph lifetime in the snapshot; effect histories, native voices and playback state are absent.
+
+#### Returns
+
+Independent bus/effect containers sharing the current borrowed effect resources.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Called from another owner or an audio callback.
 
 <a id="member-c8721a7efdc5"></a>
 ### `GetBusChannels(System.Int32)`
@@ -594,7 +621,7 @@ Gets the currently reported native output buffering delay in seconds.
 
 #### Remarks
 
-Prepares output on first use. The live snapshot is refreshed by output callbacks, so repeated queries allocate no measured managed memory and do not join a driver callback. It describes driver buffering rather than additional operating-system, transport or physical converter delay.
+Prepares output on first use. The live snapshot is refreshed by output callbacks, so repeated queries allocate no measured managed memory and do not join a driver callback. It describes driver buffering rather than additional operating-system, transport or physical converter delay. Snapshot publication and reads remain atomic on 32-bit hosts.
 
 #### Returns
 
@@ -910,6 +937,35 @@ Enables or disables an effect without recreating its state.
 - `effectIndex`: Live effect index.
 - `enabled`: Requested flag; bypass still suppresses processing.
 
+<a id="member-7ac1e2332f21"></a>
+### `SetBusLayout(Electron2D.AudioBusLayout)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SetBusLayout(Electron2D.AudioBusLayout busLayout)
+```
+
+#### Summary
+
+Replaces all audio buses with a saved configuration.
+
+#### Remarks
+
+The first bus is named Master. Null effect slots are skipped; names must be unique after that normalization. Missing/forward sends fall back to Master. New effect instances reset processing histories. Live streamed/sample playback identity and cursor remain intact. Open-output factories prepare before commit; closed output retains lazy preparation. Data/factory failure preserves the old graph. Native graph failure closes output after configuration commits. One BusLayoutChanged notification follows commitment, including cleanup failures. File graph retention does not own external effect resources.
+
+#### Parameters
+
+- `busLayout`: Borrowed live layout; at least one and at most 255 buses.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The layout is null.
+- `T:System.ObjectDisposedException`: The layout or an effect is disposed.
+- `T:System.ArgumentException`: Bus data is empty, duplicate or has invalid gain.
+- `T:System.InvalidOperationException`: Owner/reentrancy validation fails.
+- `T:System.AggregateException`: Effect preparation, native application, cleanup or notification reports failures.
+
 <a id="member-a4b00c12f169"></a>
 ### `SetBusMute(System.Int32, System.Boolean)`
 
@@ -1002,11 +1058,11 @@ Sets finite bus gain in decibels.
 #### Parameters
 
 - `index`: Live bus index.
-- `volumeDB`: Finite gain.
+- `volumeDB`: Finite decibels producing a finite linear multiplier.
 
 #### Exceptions
 
-- `T:System.ArgumentOutOfRangeException`: The gain is not finite.
+- `T:System.ArgumentOutOfRangeException`: The gain or converted multiplier is not finite.
 
 <a id="member-5196e0822a7a"></a>
 ### `SetBusVolumeLinear(System.Int32, System.Single)`
@@ -1193,6 +1249,10 @@ public static System.Single PlaybackSpeedScale { get; set; }
 #### Summary
 
 Gets or sets the positive global playback-rate multiplier.
+
+#### Remarks
+
+Passive reads are atomic on every host; configuration writes require the audio owner.
 
 #### Value
 

@@ -23,7 +23,7 @@ public sealed class Electron2D.PinJoint
 
 ### Remarks
 
-The relative angle starts at zero when the joint attaches. A finite motor torque cap keeps angular limits stable and can be tuned for the connected bodies' inertia.
+The relative angle starts at zero when the joint attaches. A finite motor torque cap keeps angular limits stable and can be tuned for the connected bodies' inertia. Typed parameter writes retain their requested value after selected publication errors and retry pending channels before a world query, capture or active positive step; equal setters also retry.
 
 **Inherits:** [Joint](Joint)
 
@@ -42,6 +42,7 @@ The relative angle starts at zero when the joint attaches. A finite motor torque
 | [`public System.Boolean MotorEnabled { get; set; }`](#member-be3331a1d543) | property | Gets or sets whether the pin drives relative angular velocity. |
 | [`public System.Single MotorMaxTorque { get; set; }`](#member-bd4d61a68a06) | property | Gets or sets the maximum motor torque in newton-meters. |
 | [`public System.Single MotorTargetVelocity { get; set; }`](#member-09e4da904a4e) | property | Gets or sets the motor's relative angular speed in radians per second. |
+| [`public System.Single Softness { get; set; }`](#member-5148e6060d28) | property | Gets or sets linear anchor compliance in inverse-kilogram units. |
 
 ## Member Details
 
@@ -201,3 +202,28 @@ Zero by default.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The value is nonfinite.
+
+<a id="member-5148e6060d28"></a>
+### `Softness`
+
+Kind: `property`
+
+```csharp
+public System.Single Softness { get; set; }
+```
+
+#### Summary
+
+Gets or sets linear anchor compliance in inverse-kilogram units.
+
+#### Remarks
+
+This changes the linear effective mass and impulse feedback, not an angular spring. Live edits preserve sampled anchors, wake connected bodies and clear old joint impulses.
+
+#### Value
+
+A finite nonnegative value; zero keeps a rigid anchor. Larger values allow more relative anchor velocity.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The value is negative or nonfinite.

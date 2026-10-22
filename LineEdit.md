@@ -60,7 +60,7 @@ Columns count Unicode scalars. Fonts and icons are borrowed. Programmatic Text a
 | [`public System.Boolean HasUndo()`](#member-7f4d491502bb) | method | Returns whether undo has an earlier text state. |
 | [`public System.Void InsertTextAtCaret(System.String text)`](#member-2d7e31bb9c76) | method | Inserts text at the scalar caret without deleting selection or emitting TextChanged. |
 | [`public System.Boolean IsEditing()`](#member-15a5d2137f96) | method | Returns whether editing is active. |
-| [`public System.Void MenuOption(Electron2D.LineEditMenuAction option)`](#member-710a22042346) | method | Executes a typed editing command without requiring popup presentation. |
+| [`public System.Void MenuOption(Electron2D.TextMenuAction option)`](#member-1e19ff9e9c24) | method | Executes a typed editing command without requiring popup presentation. |
 | [`protected override System.Boolean OnCanDropData(Electron2D.Vector2 atPosition, Electron2D.DragPayload payload)`](#member-7e54edc229be) | method |  |
 | [`protected override System.Void OnDropData(Electron2D.Vector2 atPosition, Electron2D.DragPayload payload)`](#member-c527e93a07c2) | method |  |
 | [`protected override System.Void OnGUIInput(Electron2D.InputEvent inputEvent)`](#member-cc0d388c1ba8) | method |  |
@@ -522,13 +522,13 @@ Returns whether editing is active.
 
 True while this field is editing.
 
-<a id="member-710a22042346"></a>
-### `MenuOption(Electron2D.LineEditMenuAction)`
+<a id="member-1e19ff9e9c24"></a>
+### `MenuOption(Electron2D.TextMenuAction)`
 
 Kind: `method`
 
 ```csharp
-public System.Void MenuOption(Electron2D.LineEditMenuAction option)
+public System.Void MenuOption(Electron2D.TextMenuAction option)
 ```
 
 #### Summary

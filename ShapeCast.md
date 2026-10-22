@@ -23,7 +23,7 @@ public sealed class Electron2D.ShapeCast
 
 ### Remarks
 
-An enabled node samples in the internal fixed physics lane. Electron2D.ShapeCast.ForceShapecastUpdate samples immediately, including while disabled. The caller retains ownership of Electron2D.ShapeCast.Shape.
+An enabled node samples in the internal fixed physics lane. Electron2D.ShapeCast.ForceShapecastUpdate samples immediately, including while disabled. The caller retains ownership of Electron2D.ShapeCast.Shape. Options and exceptions permit owner/current-group writes; cached results permit owner/active-group reads with caller coordination. Sampling the numerical world requires the scene owner. Exception storage may grow on initial edits and reuses warmed capacity.
 
 **Inherits:** [Entity](Entity)
 
@@ -42,7 +42,7 @@ An enabled node samples in the internal fixed physics lane. Electron2D.ShapeCast
 | [`public System.Void ForceShapecastUpdate()`](#member-5f5ca2fe57dc) | method | Samples the current space immediately, including while disabled or before the first physics frame. |
 | [`public System.Single GetClosestCollisionSafeFraction()`](#member-08e9f3c45de8) | method | Returns the last safe fraction of the local target displacement. |
 | [`public System.Single GetClosestCollisionUnsafeFraction()`](#member-5a1b574c3e08) | method | Returns the last unsafe fraction of the local target displacement. |
-| [`public Electron2D.ElectronObject GetCollider(System.Int32 index)`](#member-4cbe1887fc77) | method | Returns the currently live scene collider at a cached result index. |
+| [`public Electron2D.ElectronObject GetCollider(System.Int32 index)`](#member-4cbe1887fc77) | method | Returns the live object association captured at a cached result index. |
 | [`public Electron2D.RID GetColliderRID(System.Int32 index)`](#member-abd7116e83d2) | method | Returns a cached collider RID. |
 | [`public System.Int32 GetColliderShape(System.Int32 index)`](#member-9526f6f34062) | method | Returns a cached collider shape-owner index. |
 | [`public System.Int32 GetCollisionCount()`](#member-c2e8a1b026a9) | method | Returns the number of cached contacts. |
@@ -60,7 +60,7 @@ An enabled node samples in the internal fixed physics lane. Electron2D.ShapeCast
 | [`public System.Boolean CollideWithAreas { get; set; }`](#member-032f7f7efda2) | property | Gets or sets whether Area sensors can be reported. |
 | [`public System.Boolean CollideWithBodies { get; set; }`](#member-9884d59af2e8) | property | Gets or sets whether physics bodies can be reported. |
 | [`public System.UInt32 CollisionMask { get; set; }`](#member-57df7713135b) | property | Gets or sets eligible collider-layer bits. |
-| [`public Electron2D.PhysicsRestInfo2D[] CollisionResult { get;  }`](#member-51022415bd24) | property | Returns a caller-owned copy of every cached typed contact. |
+| [`public Electron2D.PhysicsRestInfo[] CollisionResult { get;  }`](#member-51022415bd24) | property | Returns a caller-owned copy of every cached typed contact. |
 | [`public System.Boolean Enabled { get; set; }`](#member-b99e9db532b5) | property | Gets or sets automatic fixed-frame sampling. |
 | [`public System.Boolean ExcludeParent { get; set; }`](#member-2218c4f1714a) | property | Gets or sets whether a direct CollisionObject parent is excluded. |
 | [`public System.Single Margin { get; set; }`](#member-ede6d99afbe1) | property | Gets or sets the nonnegative query margin in scene units. |
@@ -214,11 +214,11 @@ public Electron2D.ElectronObject GetCollider(System.Int32 index)
 
 #### Summary
 
-Returns the currently live scene collider at a cached result index.
+Returns the live object association captured at a cached result index.
 
 #### Returns
 
-A scene object, or null for a server-only or disposed collider.
+The borrowed instance, or null when unassigned, disposed or collected.
 
 #### Parameters
 
@@ -540,7 +540,7 @@ Layer one by default.
 Kind: `property`
 
 ```csharp
-public Electron2D.PhysicsRestInfo2D[] CollisionResult { get;  }
+public Electron2D.PhysicsRestInfo[] CollisionResult { get;  }
 ```
 
 #### Summary

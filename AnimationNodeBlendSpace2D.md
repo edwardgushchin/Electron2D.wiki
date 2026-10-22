@@ -53,7 +53,6 @@ Points borrow root resources. At most 64 named points are supported. Authoring b
 | [`protected override Electron2D.AnimationNode OnGetChildByName(System.String name)`](#member-a368295f9a41) | method |  |
 | [`protected override System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<System.String, Electron2D.AnimationNode>> OnGetChildNodes()`](#member-17414109c22b) | method |  |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.AnimationParameter> OnGetParameterList()`](#member-f8264dd628f1) | method |  |
-| [`protected override System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)`](#member-eb0706e6d69e) | method |  |
 | [`public System.Void RemoveBlendPoint(System.Int32 point)`](#member-5bffc22444a1) | method | Removes a point without disposing its resource; referring triangles are removed and later indices shift. |
 | [`public System.Void RemoveTriangle(System.Int32 triangle)`](#member-7b917e3b592e) | method | Removes a triangle after any pending automatic rebuild. |
 | [`public System.Void ReorderBlendPoint(System.Int32 fromIndex, System.Int32 toIndex)`](#member-829fbce73370) | method | Swaps two point entries, preserving their names/clocks and remapping triangle indices. |
@@ -66,7 +65,6 @@ Points borrow root resources. At most 64 named points are supported. Authoring b
 | [`public Electron2D.Vector2 MaxSpace { get; set; }`](#member-2427d6b8f543) | property | Sets finite authoring maximum; crossing the minimum adjusts each affected component to min plus one. |
 | [`public Electron2D.Vector2 MinSpace { get; set; }`](#member-29ff431c178b) | property | Sets finite authoring minimum; crossing the maximum adjusts each affected component to max minus one. |
 | [`public Electron2D.Vector2 Snap { get; set; }`](#member-a8e83a734866) | property | Sets the finite authoring snap increment; it does not quantize runtime blending. |
-| [`public System.Boolean Sync { get; set; }`](#member-b34a1aa58a76) | property | Projects SyncMode: true sets Independent, false sets None; reads true for every non-None mode. |
 | [`public Electron2D.AnimationSyncMode SyncMode { get; set; }`](#member-143a83f34929) | property | Selects inactive/cyclic clock synchronization; cyclic modes require clip leaves. |
 | [`public System.String XLabel { get; set; }`](#member-d255d6185df2) | property | Sets the authoring x-axis label. |
 | [`public System.String YLabel { get; set; }`](#member-06b0119966dc) | property | Sets the authoring y-axis label. |
@@ -413,15 +411,6 @@ Kind: `method`
 protected override System.Collections.Generic.IEnumerable<Electron2D.AnimationParameter> OnGetParameterList()
 ```
 
-<a id="member-eb0706e6d69e"></a>
-### `OnProcess(System.Double, System.Boolean, System.Boolean, System.Boolean)`
-
-Kind: `method`
-
-```csharp
-protected override System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)
-```
-
 <a id="member-5bffc22444a1"></a>
 ### `RemoveBlendPoint(System.Int32)`
 
@@ -688,27 +677,6 @@ The configured Snap value; initial value is new Vector2(.1f, .1f).
 
 - `T:System.ObjectDisposedException`: The resource has been disposed.
 - `T:System.ArgumentOutOfRangeException`: The enum/numeric value is invalid or nonfinite.
-
-<a id="member-b34a1aa58a76"></a>
-### `Sync`
-
-Kind: `property`
-
-```csharp
-public System.Boolean Sync { get; set; }
-```
-
-#### Summary
-
-Projects SyncMode: true sets Independent, false sets None; reads true for every non-None mode.
-
-#### Value
-
-The configured Sync value; initial value is false.
-
-#### Exceptions
-
-- `T:System.ObjectDisposedException`: The resource has been disposed.
 
 <a id="member-143a83f34929"></a>
 ### `SyncMode`

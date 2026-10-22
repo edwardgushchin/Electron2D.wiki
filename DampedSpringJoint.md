@@ -23,7 +23,7 @@ public sealed class Electron2D.DampedSpringJoint
 
 ### Remarks
 
-The second anchor is sampled along local Y at Length when connected. The spring can stretch beyond Length; RestLength controls equilibrium. Scene units convert internally to meters. Forces act at both anchors and can rotate the bodies. The scene owner thread owns attached configuration and simulation.
+The second anchor is sampled along local Y at Length when connected. The spring can stretch beyond Length; RestLength controls equilibrium. Scene units convert internally to meters. Forces act at both anchors and can rotate the bodies. Supported quiet islands may sleep under steady load; changed coefficients or anchors wake linked bodies. The scene owner thread owns attached configuration and simulation. Typed parameter writes retain their requested value after selected publication errors and retry pending channels before a world query, capture or active positive step; equal setters also retry.
 
 **Inherits:** [Joint](Joint)
 
@@ -160,6 +160,10 @@ public System.Single Stiffness { get; set; }
 #### Summary
 
 Gets or sets the spring force per unit of extension in kilograms per second squared.
+
+#### Remarks
+
+The combined elastic and damping impulse observes Electron2D.Joint.MaxForce. Unrepresentable uncapped GPU execution leaves the world failed until disposal.
 
 #### Value
 

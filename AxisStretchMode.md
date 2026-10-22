@@ -13,7 +13,7 @@
 
 ## Overview
 
-Controls how a nine-patch center region fills one axis in controls and styles.
+Controls how a nine-patch center region fills one axis in canvas commands, controls and styles.
 
 ## Syntax
 

@@ -87,7 +87,7 @@ Gets or sets the active buffering policy.
 
 #### Remarks
 
-Every valid assignment commits before notifying the property list, including equal assignments.
+Every valid assignment republishes the authored copy policy before notifying the property list, including equal assignments.
 
 #### Value
 
@@ -115,7 +115,7 @@ Gets or sets the finite local rectangle used by Rect mode.
 
 #### Remarks
 
-Every assignment commits and raises ItemRectChanged. The zero-valued rectangle uses a complete viewport copy, matching the full-copy sentinel. Samples outside a nonempty copied region are unspecified.
+Every valid assignment republishes the authored copy policy and raises ItemRectChanged. The zero-valued rectangle uses a complete viewport copy, matching the full-copy sentinel. Samples outside a nonempty copied region are unspecified.
 
 #### Value
 

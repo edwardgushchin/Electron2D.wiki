@@ -23,7 +23,7 @@ public abstract class Electron2D.Texture
 
 ### Remarks
 
-Custom implementations provide GetWidth, GetHeight and GetImage, and emit Changed when their pixels change. The renderer caches a copied image until Changed. Consumers borrow textures; GPU resources belong to the renderer. ViewportTexture uses live native targets and explicit GetImage readback.
+Custom image implementations provide GetWidth, GetHeight and GetImage, and emit Changed when their pixels change. The renderer caches a copied image until Changed. Consumers borrow textures; GPU resources belong to the renderer. UInt16 image sources use raw unsigned GPU sampling with nearest filtering. ViewportTexture uses live native targets and explicit GetImage readback. MeshTexture instead supplies drawing-only mesh geometry through the virtual Draw family without raster image storage.
 
 **Inherits:** [Resource](Resource)
 
@@ -34,6 +34,7 @@ Custom implementations provide GetWidth, GetHeight and GetImage, and emit Change
 | Member | Kind | Summary |
 | --- | --- | --- |
 | [`protected Texture()`](#member-552de51f1c62) | constructor | Initializes the texture's pixel-cache invalidation. |
+| [`public Electron2D.PlaceholderTexture CreatePlaceholder()`](#member-940cad75a1bd) | method | Creates an independent placeholder retaining this texture's logical dimensions without its image. |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-3b7727dcedb9) | method |  |
 | [`public virtual System.Void Draw(Electron2D.CanvasItem canvasItem, Electron2D.Vector2 position, System.Nullable<Electron2D.Color> modulate = null, System.Boolean transpose = false)`](#member-a2fd1eb5424c) | method | Draws this texture at its logical size during the target item's canvas recording. |
 | [`public virtual System.Void DrawRect(Electron2D.CanvasItem canvasItem, Electron2D.Rect2 rect, System.Boolean tile, System.Nullable<Electron2D.Color> modulate = null, System.Boolean transpose = false)`](#member-e87a23bf0611) | method | Stretches or tiles this texture over a local rectangle during canvas recording. |
@@ -46,8 +47,8 @@ Custom implementations provide GetWidth, GetHeight and GetImage, and emit Change
 | [`public abstract System.Int32 GetWidth()`](#member-6e3e1673e992) | method | Gets the logical width used for drawing. |
 | [`public virtual System.Boolean IsPixelOpaque(System.Int32 x, System.Int32 y)`](#member-bc1f3fa000e6) | method | Tests alpha at a logical pixel coordinate, clamped to the texture edges. |
 | [`public System.Boolean HasAlpha { get;  }`](#member-6f0dc9f5554f) | property | Gets whether the original format contains an alpha channel. |
-| [`public System.Boolean HasMipmaps { get;  }`](#member-bd4e8c1b68c2) | property | Gets whether the texture contains a mipmap chain. |
-| [`public System.Int32 MipmapCount { get;  }`](#member-a58330d2c690) | property | Gets the number of mip levels after the base image. |
+| [`public System.Boolean HasMIPMaps { get;  }`](#member-7d88830331b9) | property | Gets whether the texture contains a mipmap chain. |
+| [`public System.Int32 MIPMapCount { get;  }`](#member-3dc5a69f2181) | property | Gets the number of mip levels after the base image. |
 | [`public Electron2D.Image.Format PixelFormat { get;  }`](#member-5aeb75d0bfc1) | property | Gets the original image's pixel format. |
 
 ## Member Details
@@ -64,6 +65,28 @@ protected Texture()
 #### Summary
 
 Initializes the texture's pixel-cache invalidation.
+
+<a id="member-940cad75a1bd"></a>
+### `CreatePlaceholder()`
+
+Kind: `method`
+
+```csharp
+public Electron2D.PlaceholderTexture CreatePlaceholder()
+```
+
+#### Summary
+
+Creates an independent placeholder retaining this texture's logical dimensions without its image.
+
+#### Returns
+
+A caller-owned placeholder with default resource metadata and no reference to this texture.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: This texture is disposed.
+- `T:System.ArgumentOutOfRangeException`: The logical size is not finite or cannot be represented by signed 32-bit pixel dimensions.
 
 <a id="member-3b7727dcedb9"></a>
 ### `Dispose(System.Boolean)`
@@ -86,6 +109,10 @@ public virtual System.Void Draw(Electron2D.CanvasItem canvasItem, Electron2D.Vec
 #### Summary
 
 Draws this texture at its logical size during the target item's canvas recording.
+
+#### Remarks
+
+The target and arguments are validated before virtual size queries. Recording revalidates both borrowed resources after a size callback, including callbacks that dispose the target or texture.
 
 #### Parameters
 
@@ -228,7 +255,7 @@ Returns the stable rendering identity of this texture resource.
 
 #### Remarks
 
-The identity retains this resource's virtual drawing behavior. It does not transfer ownership; RenderingServer.FreeRID and server texture mutation reject it. Uninitialized resources still have a valid identity. Concrete views may instead forward their current source identity.
+The identity retains this resource's virtual drawing behavior. It does not transfer ownership; RenderingServer.FreeRID and storage mutation reject it; session sampling/scheduling policies can borrow it. Uninitialized resources still have a valid identity. Concrete views may instead forward their current source identity.
 
 #### Returns
 
@@ -315,13 +342,13 @@ Gets whether the original format contains an alpha channel.
 
 False for formats without alpha or for an uninitialized texture.
 
-<a id="member-bd4e8c1b68c2"></a>
-### `HasMipmaps`
+<a id="member-7d88830331b9"></a>
+### `HasMIPMaps`
 
 Kind: `property`
 
 ```csharp
-public System.Boolean HasMipmaps { get;  }
+public System.Boolean HasMIPMaps { get;  }
 ```
 
 #### Summary
@@ -332,13 +359,13 @@ Gets whether the texture contains a mipmap chain.
 
 False for an uninitialized texture.
 
-<a id="member-a58330d2c690"></a>
-### `MipmapCount`
+<a id="member-3dc5a69f2181"></a>
+### `MIPMapCount`
 
 Kind: `property`
 
 ```csharp
-public System.Int32 MipmapCount { get;  }
+public System.Int32 MIPMapCount { get;  }
 ```
 
 #### Summary

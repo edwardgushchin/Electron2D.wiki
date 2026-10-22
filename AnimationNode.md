@@ -23,7 +23,7 @@ public class Electron2D.AnimationNode
 
 ### Remarks
 
-This resource is independent of scene Node. Process-local helpers operate only while a tree evaluates the resource; parameters and playback state belong to the tree and path, allowing resource sharing.
+This resource is independent of scene Node. Process-local helpers operate only while a tree evaluates the resource; parameters and playback state belong to the tree and path, allowing resource sharing. Built-in resource files retain authored definitions, inputs, filters and shared child identities.
 
 **Inherits:** [Resource](Resource)
 
@@ -64,7 +64,6 @@ This resource is independent of scene Node. Process-local helpers operate only w
 | [`protected virtual System.Collections.Generic.IEnumerable<Electron2D.AnimationParameter> OnGetParameterList()`](#member-68d4ec4baf4b) | method | Supplies immutable typed parameter definitions. |
 | [`protected virtual System.Boolean OnHasFilter()`](#member-8bd34de767b9) | method | Reports whether child blend helpers apply track filters. |
 | [`protected virtual System.Boolean OnIsParameterReadOnly(Electron2D.AnimationParameter parameter)`](#member-17c6230307fe) | method | Reports external write protection for a parameter. |
-| [`protected virtual System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)`](#member-6117375cc771) | method | Evaluates custom graph behavior; helpers can blend inputs, children and clips. |
 | [`public virtual System.Void RemoveInput(System.Int32 index)`](#member-c5a37f90835a) | method | Removes an existing input. |
 | [`public System.Void SetFilterPath(System.String path, System.Boolean enable)`](#member-c22c87574354) | method | Enables or removes a path from the filter. |
 | [`public virtual System.Boolean SetInputName(System.Int32 input, System.String name)`](#member-0b7a6b056e5e) | method | Renames an input, rejecting slash/dot captions. |
@@ -685,34 +684,6 @@ Whether external writes are blocked.
 #### Parameters
 
 - `parameter`: The immutable schema definition.
-
-#### Exceptions
-
-- `T:System.ObjectDisposedException`: This resource/controller or a required borrowed resource has been disposed.
-
-<a id="member-6117375cc771"></a>
-### `OnProcess(System.Double, System.Boolean, System.Boolean, System.Boolean)`
-
-Kind: `method`
-
-```csharp
-protected virtual System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)
-```
-
-#### Summary
-
-Evaluates custom graph behavior; helpers can blend inputs, children and clips.
-
-#### Returns
-
-The selected remaining duration, or zero when no input is evaluated.
-
-#### Parameters
-
-- `time`: Relative delta seconds, or absolute time when seeking.
-- `seek`: Whether time is absolute.
-- `isExternalSeeking`: Whether the seek originated outside startup.
-- `testOnly`: Whether persistent changes and mixer writes are suppressed.
 
 #### Exceptions
 

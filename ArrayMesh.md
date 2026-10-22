@@ -34,25 +34,37 @@ Surface arrays are private. Edits validate before commit and emit Changed afterw
 | Member | Kind | Summary |
 | --- | --- | --- |
 | [`public ArrayMesh()`](#member-a21582d4cf2e) | constructor | Creates an empty mesh. |
+| [`public System.Void AddBlendShape(System.String name)`](#member-789e3200a9a2) | method | Adds a named shape definition before any surfaces exist. |
 | [`public System.Void AddSurfaceFromArrays(Electron2D.Mesh.PrimitiveType primitive, Electron2D.MeshSurfaceData arrays, System.Collections.Generic.IReadOnlyList<Electron2D.MeshSurfaceData> blendShapes = null, System.Collections.Generic.IReadOnlyDictionary<System.Single, System.Int32[]> lods = null, Electron2D.Mesh.ArrayFormat flags = None)`](#member-d50106498983) | method | Adds one copied two-dimensional surface. |
+| [`public System.Void ClearBlendShapes()`](#member-46d92168b8c3) | method | Clears shape definitions before any surfaces exist. |
 | [`public System.Void ClearSurfaces()`](#member-607ed6f94df4) | method | Removes every surface without disposing borrowed materials. |
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-85f1066d212e) | method |  |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-57e95449a200) | method |  |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-c9fd73837f6b) | method |  |
+| [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-99ea6c26b0f1) | method |  |
+| [`protected override System.Int32 OnGetBlendShapeCount()`](#member-2bc6499ec8bf) | method |  |
+| [`protected override System.String OnGetBlendShapeName(System.Int32 index)`](#member-be7322c099c3) | method |  |
 | [`protected override System.Int32 OnGetSurfaceCount()`](#member-c1be73151de1) | method |  |
+| [`protected override System.Void OnSetBlendShapeName(System.Int32 index, System.String name)`](#member-c6fba87b378f) | method |  |
 | [`protected override System.Int32 OnSurfaceGetArrayIndexLen(System.Int32 surfaceIndex)`](#member-ca20fc2e5624) | method |  |
 | [`protected override System.Int32 OnSurfaceGetArrayLen(System.Int32 surfaceIndex)`](#member-dba1e8ad2ad0) | method |  |
 | [`protected override Electron2D.MeshSurfaceData OnSurfaceGetArrays(System.Int32 surfaceIndex)`](#member-008cc4fc42f3) | method |  |
+| [`protected override Electron2D.MeshSurfaceData[] OnSurfaceGetBlendShapeArrays(System.Int32 surfaceIndex)`](#member-0313cea5494b) | method |  |
 | [`protected override Electron2D.Mesh.ArrayFormat OnSurfaceGetFormat(System.Int32 surfaceIndex)`](#member-9fd474196ff0) | method |  |
+| [`protected override System.Collections.Generic.IReadOnlyDictionary<System.Single, System.Int32[]> OnSurfaceGetLODs(System.Int32 surfaceIndex)`](#member-6879ff693196) | method |  |
 | [`protected override Electron2D.Material OnSurfaceGetMaterial(System.Int32 surfaceIndex)`](#member-cb0cf7253100) | method |  |
 | [`protected override Electron2D.Mesh.PrimitiveType OnSurfaceGetPrimitiveType(System.Int32 surfaceIndex)`](#member-f5ba1ae1621c) | method |  |
 | [`protected override System.Void OnSurfaceSetMaterial(System.Int32 surfaceIndex, Electron2D.Material material)`](#member-6f296b746d28) | method |  |
+| [`public System.Void RegenNormalMaps()`](#member-3f242c262ff8) | method | Regenerates each surface's tangent channel from its existing normals and primary UVs. |
 | [`public System.Int32 SurfaceFindByName(System.String name)`](#member-1b72d1605a22) | method | Finds the first exact ordinal surface name. |
 | [`public System.String SurfaceGetName(System.Int32 surfaceIndex)`](#member-3ed711316f17) | method | Gets an authored surface name. |
 | [`public System.Void SurfaceRemove(System.Int32 surfaceIndex)`](#member-a545774c39f1) | method | Removes one surface and shifts subsequent indices down. |
 | [`public System.Void SurfaceSetName(System.Int32 surfaceIndex, System.String name)`](#member-31e26c58b492) | method | Assigns a literal name and emits Changed. |
-| [`public System.Void SurfaceUpdateAttributeRegion(System.Int32 surfaceIndex, System.Int32 offset, System.ReadOnlySpan<System.Byte> data)`](#member-481d8303048c) | method | Updates bytes in a surface's packed color and UV buffer. |
-| [`public System.Void SurfaceUpdateVertexRegion(System.Int32 surfaceIndex, System.Int32 offset, System.ReadOnlySpan<System.Byte> data)`](#member-9e9a4fcd83e8) | method | Updates bytes in packed two-float positions in the surface vertex buffer. |
+| [`public System.Void SurfaceUpdateAttributeRegion(System.Int32 surfaceIndex, System.Int32 offset, System.ReadOnlySpan<System.Byte> data)`](#member-481d8303048c) | method | Updates bytes in a surface's packed color, primary/secondary UV and custom buffer. |
+| [`public System.Void SurfaceUpdateSkinRegion(System.Int32 surfaceIndex, System.Int32 offset, System.ReadOnlySpan<System.Byte> data)`](#member-3515db8bf249) | method | Updates copied bytes in the packed skin buffer, including partial records. |
+| [`public System.Void SurfaceUpdateVertexRegion(System.Int32 surfaceIndex, System.Int32 offset, System.ReadOnlySpan<System.Byte> data)`](#member-9e9a4fcd83e8) | method | Updates bytes in packed positions and numerical normal/tangent records. |
+| [`public Electron2D.BlendShapeMode BlendShapeMode { get; set; }`](#member-b74219d0d089) | property | Gets or selects normalized absolute targets or additive relative offsets. |
+| [`public Electron2D.Rect2 CustomAABB { get; set; }`](#member-f06a525070dc) | property | Gets or sets a mesh-local visibility rectangle for shader-displaced geometry. |
 
 ## Member Details
 
@@ -69,6 +81,27 @@ public ArrayMesh()
 
 Creates an empty mesh.
 
+<a id="member-789e3200a9a2"></a>
+### `AddBlendShape(System.String)`
+
+Kind: `method`
+
+```csharp
+public System.Void AddBlendShape(System.String name)
+```
+
+#### Summary
+
+Adds a named shape definition before any surfaces exist.
+
+#### Remarks
+
+All subsequently added surfaces require one shape payload per definition.
+
+#### Parameters
+
+- `name`: Non-null name; collisions gain the first free ordinal suffix starting at two.
+
 <a id="member-d50106498983"></a>
 ### `AddSurfaceFromArrays(Electron2D.Mesh.PrimitiveType, Electron2D.MeshSurfaceData, System.Collections.Generic.IReadOnlyList<Electron2D.MeshSurfaceData>, System.Collections.Generic.IReadOnlyDictionary<System.Single, System.Int32[]>, Electron2D.Mesh.ArrayFormat)`
 
@@ -84,15 +117,15 @@ Adds one copied two-dimensional surface.
 
 #### Remarks
 
-Channel bits are inferred. The new surface index is the old GetSurfaceCount result.
+Channel bits are inferred; explicitly supplied channel bits must match the arrays except for zero-count index-only channel declarations. Absent positions require UseEmptyVertexArray, an explicit channel count or uint16 index-only invocations, and an authored vertex shader when drawn. Compressed direction frames require positions. The new surface index is the old GetSurfaceCount result.
 
 #### Parameters
 
 - `primitive`: Vertex topology, including points, lines and strips.
-- `arrays`: Borrowed typed vertex/color/UV/index arrays copied before mutation.
-- `blendShapes`: Null or empty until the typed deformation consumer is integrated.
-- `lods`: Null or empty until scale-selected index sets are integrated.
-- `flags`: UseDynamicUpdate or Use2DVertices. Unsupported bits reject before mutation.
+- `arrays`: Borrowed typed vertex/normal/tangent/color/primary and secondary UV/custom/index/skin arrays copied before mutation.
+- `blendShapes`: One copied position/normal/tangent-only target per named definition; null or empty for unshaped meshes.
+- `lods`: Copied positive finite local error thresholds mapped to shorter index sets; null or empty uses base geometry.
+- `flags`: UseDynamicUpdate, Use2DVertices, Use8BoneWeights, CompressAttributes, UseEmptyVertexArray and matching channel bits. Unsupported bits reject before mutation.
 
 #### Exceptions
 
@@ -101,6 +134,23 @@ Channel bits are inferred. The new surface index is the old GetSurfaceCount resu
 - `T:System.ArgumentOutOfRangeException`: An index or primitive is invalid.
 - `T:System.NotSupportedException`: Flags require an unimplemented storage/attribute layer.
 - `T:System.ObjectDisposedException`: The mesh is disposed.
+
+<a id="member-46d92168b8c3"></a>
+### `ClearBlendShapes()`
+
+Kind: `method`
+
+```csharp
+public System.Void ClearBlendShapes()
+```
+
+#### Summary
+
+Clears shape definitions before any surfaces exist.
+
+#### Remarks
+
+ClearSurfaces removes geometry while retaining these definitions.
 
 <a id="member-607ed6f94df4"></a>
 ### `ClearSurfaces()`
@@ -146,6 +196,33 @@ Kind: `method`
 protected override System.Void Dispose(System.Boolean disposing)
 ```
 
+<a id="member-99ea6c26b0f1"></a>
+### `GetPropertyDescriptors()`
+
+Kind: `method`
+
+```csharp
+protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()
+```
+
+<a id="member-2bc6499ec8bf"></a>
+### `OnGetBlendShapeCount()`
+
+Kind: `method`
+
+```csharp
+protected override System.Int32 OnGetBlendShapeCount()
+```
+
+<a id="member-be7322c099c3"></a>
+### `OnGetBlendShapeName(System.Int32)`
+
+Kind: `method`
+
+```csharp
+protected override System.String OnGetBlendShapeName(System.Int32 index)
+```
+
 <a id="member-c1be73151de1"></a>
 ### `OnGetSurfaceCount()`
 
@@ -153,6 +230,15 @@ Kind: `method`
 
 ```csharp
 protected override System.Int32 OnGetSurfaceCount()
+```
+
+<a id="member-c6fba87b378f"></a>
+### `OnSetBlendShapeName(System.Int32, System.String)`
+
+Kind: `method`
+
+```csharp
+protected override System.Void OnSetBlendShapeName(System.Int32 index, System.String name)
 ```
 
 <a id="member-ca20fc2e5624"></a>
@@ -182,6 +268,15 @@ Kind: `method`
 protected override Electron2D.MeshSurfaceData OnSurfaceGetArrays(System.Int32 surfaceIndex)
 ```
 
+<a id="member-0313cea5494b"></a>
+### `OnSurfaceGetBlendShapeArrays(System.Int32)`
+
+Kind: `method`
+
+```csharp
+protected override Electron2D.MeshSurfaceData[] OnSurfaceGetBlendShapeArrays(System.Int32 surfaceIndex)
+```
+
 <a id="member-9fd474196ff0"></a>
 ### `OnSurfaceGetFormat(System.Int32)`
 
@@ -189,6 +284,15 @@ Kind: `method`
 
 ```csharp
 protected override Electron2D.Mesh.ArrayFormat OnSurfaceGetFormat(System.Int32 surfaceIndex)
+```
+
+<a id="member-6879ff693196"></a>
+### `OnSurfaceGetLODs(System.Int32)`
+
+Kind: `method`
+
+```csharp
+protected override System.Collections.Generic.IReadOnlyDictionary<System.Single, System.Int32[]> OnSurfaceGetLODs(System.Int32 surfaceIndex)
 ```
 
 <a id="member-cb0cf7253100"></a>
@@ -217,6 +321,28 @@ Kind: `method`
 ```csharp
 protected override System.Void OnSurfaceSetMaterial(System.Int32 surfaceIndex, Electron2D.Material material)
 ```
+
+<a id="member-3f242c262ff8"></a>
+### `RegenNormalMaps()`
+
+Kind: `method`
+
+```csharp
+public System.Void RegenNormalMaps()
+```
+
+#### Summary
+
+Regenerates each surface's tangent channel from its existing normals and primary UVs.
+
+#### Remarks
+
+Uses the same MikkTSpace path as SurfaceTool. Empty meshes do nothing. Every surface is prepared before publication; errors preserve all prior surfaces. Positions, indices, names, materials, policy flags, blend definitions/target payloads and exact packed UVs remain unchanged. Ordinary normal words stay exact; compressed joint frames reencode normals within frame precision. Success publishes one Changed event. Structural regeneration may allocate.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: A surface lacks the required normal/UV data or complete face.
+- `T:System.ObjectDisposedException`: The mesh or a borrowed material is disposed.
 
 <a id="member-1b72d1605a22"></a>
 ### `SurfaceFindByName(System.String)`
@@ -319,22 +445,50 @@ public System.Void SurfaceUpdateAttributeRegion(System.Int32 surfaceIndex, Syste
 
 #### Summary
 
-Updates bytes in a surface's packed color and UV buffer.
+Updates bytes in a surface's packed color, primary/secondary UV and custom buffer.
 
 #### Remarks
 
-Color uses four bytes per vertex, UV uses eight; partial records retain untouched bytes. Validation of the complete affected UV records precedes any write.
+Color uses four bytes per vertex; each UV channel uses eight bytes, or four with CompressAttributes; custom formats use four, eight, twelve or sixteen. Partial records retain untouched bytes. Validation of every affected UV and custom component precedes any write.
 
 #### Parameters
 
 - `surfaceIndex`: Existing zero-based surface index.
 - `offset`: Byte offset within the packed attribute buffer.
-- `data`: Present RGBA8 UNORM bytes followed by present little-endian float UV pairs.
+- `data`: Present RGBA8 UNORM, primary/secondary float UV pairs or compressed UNORM16 pairs, then Custom0 through Custom3 records in their selected layouts.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: An affected UV becomes nonfinite.
+- `T:System.ArgumentException`: An affected UV or custom component becomes nonfinite.
 - `T:System.ArgumentOutOfRangeException`: The region exceeds the buffer.
+
+<a id="member-3515db8bf249"></a>
+### `SurfaceUpdateSkinRegion(System.Int32, System.Int32, System.ReadOnlySpan<System.Byte>)`
+
+Kind: `method`
+
+```csharp
+public System.Void SurfaceUpdateSkinRegion(System.Int32 surfaceIndex, System.Int32 offset, System.ReadOnlySpan<System.Byte> data)
+```
+
+#### Summary
+
+Updates copied bytes in the packed skin buffer, including partial records.
+
+#### Remarks
+
+Retained mesh draws observe edits without rerecording; configured palette bounds are validated at draw time.
+
+#### Parameters
+
+- `surfaceIndex`: Existing surface with bone/weight channels.
+- `offset`: Byte offset into 16-byte four-slot or 32-byte eight-slot records.
+- `data`: Little-endian uint16 indices followed by UNORM16 weights for each vertex.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No skin buffer exists.
+- `T:System.ArgumentOutOfRangeException`: The surface or byte region is invalid.
 
 <a id="member-9e9a4fcd83e8"></a>
 ### `SurfaceUpdateVertexRegion(System.Int32, System.Int32, System.ReadOnlySpan<System.Byte>)`
@@ -347,7 +501,7 @@ public System.Void SurfaceUpdateVertexRegion(System.Int32 surfaceIndex, System.I
 
 #### Summary
 
-Updates bytes in packed two-float positions in the surface vertex buffer.
+Updates bytes in packed positions and numerical normal/tangent records.
 
 #### Remarks
 
@@ -356,10 +510,54 @@ Retained draws observe the update without rerecording.
 #### Parameters
 
 - `surfaceIndex`: Existing zero-based index.
-- `offset`: Byte offset within the two-float position buffer.
-- `data`: Little-endian float X/Y storage, including partial byte records.
+- `offset`: Byte offset in the position block followed by interleaved normal/tangent words.
+- `data`: Little-endian float X/Y positions followed by per-vertex octahedral normal/tangent words, or six-byte joint axis/angle frames with CompressAttributes; partial records are accepted.
 
 #### Exceptions
 
 - `T:System.ArgumentException`: An affected position becomes nonfinite.
 - `T:System.ArgumentOutOfRangeException`: The region exceeds the vertex buffer.
+
+<a id="member-b74219d0d089"></a>
+### `BlendShapeMode`
+
+Kind: `property`
+
+```csharp
+public Electron2D.BlendShapeMode BlendShapeMode { get; set; }
+```
+
+#### Summary
+
+Gets or selects normalized absolute targets or additive relative offsets.
+
+#### Value
+
+Relative initially; changing the mode preserves stored payloads and updates drawing.
+
+<a id="member-f06a525070dc"></a>
+### `CustomAABB`
+
+Kind: `property`
+
+```csharp
+public Electron2D.Rect2 CustomAABB { get; set; }
+```
+
+#### Summary
+
+Gets or sets a mesh-local visibility rectangle for shader-displaced geometry.
+
+#### Remarks
+
+This affects retained mesh and instance culling, including deformed meshes. It does not change source vertices, surface bounds or GetAABB. Every successful assignment emits Changed after commitment. Authors must cover the complete shader output; bounds do not transform or clip geometry.
+
+#### Value
+
+The zero rectangle selects automatic bounds; any other finite nonnegative rectangle overrides visibility.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The rectangle is nonfinite, negative-sized or has an unrepresentable end.
+- `T:System.ObjectDisposedException`: The resource is disposed.
+- `T:System.Exception`: A Changed listener throws after the new bounds have committed.

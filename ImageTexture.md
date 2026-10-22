@@ -23,7 +23,7 @@ public sealed class Electron2D.ImageTexture
 
 ### Remarks
 
-Construction is independent of an active renderer. GPU data is uploaded when first used. Image inputs and outputs are copies; modifying the original Image never changes this texture. SetImage replaces allocation parameters; Update preserves them. Compressed and integer-sampled formats are not integrated yet.
+Construction is independent of an active renderer. GPU data is uploaded when first used. Image inputs and outputs are copies; modifying the original Image never changes this texture. SetImage replaces allocation parameters; Update preserves them. Block sources preserve compressed snapshots. BC1–BC7 use supported native GPU storage or decoded fallback; ETC/EAC/ASTC use decoded upload. Floating-point sampling requires a driver retaining that precision. UInt16 image formats retain raw unsigned values in RGBA16 storage, with missing RGB zero and missing alpha one. GPU drawing requires nearest integer filtering and matching unsigned named samplers; Compatibility rejects integer drawing.
 
 **Inherits:** [Texture](Texture)
 
@@ -105,6 +105,9 @@ An independent texture; the supplied image remains caller-owned.
 
 - `T:System.ArgumentException`: The image is empty or its dimensions are unsupported.
 - `T:System.NotSupportedException`: The image requires an unimplemented texture format.
+- `T:System.IO.InvalidDataException`: Compressed pixels cannot be decoded.
+- `T:System.IO.IOException`: The decoder cannot allocate working memory.
+- `T:System.InvalidOperationException`: The conservative codec work budget is exceeded.
 - `T:System.ObjectDisposedException`: The image is disposed.
 
 <a id="member-3503520b23ac"></a>
@@ -186,6 +189,9 @@ Validation and copying precede mutation; failure preserves the previous texture.
 
 - `T:System.ArgumentException`: The image is empty or too large.
 - `T:System.NotSupportedException`: The image format is not integrated.
+- `T:System.IO.InvalidDataException`: Compressed pixels cannot be decoded.
+- `T:System.IO.IOException`: The decoder cannot allocate working memory.
+- `T:System.InvalidOperationException`: The conservative codec work budget is exceeded.
 - `T:System.ObjectDisposedException`: The texture or image is disposed.
 
 <a id="member-afc891f9c5da"></a>
@@ -234,6 +240,8 @@ Logical size overrides do not change the required pixel dimensions. Input is cop
 #### Exceptions
 
 - `T:System.ArgumentException`: The image configuration differs from the original.
-- `T:System.InvalidOperationException`: The texture has not been initialized.
+- `T:System.InvalidOperationException`: The texture is uninitialized or the codec work budget is exceeded.
 - `T:System.NotSupportedException`: The image format is not integrated.
+- `T:System.IO.InvalidDataException`: Compressed pixels cannot be decoded.
+- `T:System.IO.IOException`: The decoder cannot allocate working memory.
 - `T:System.ObjectDisposedException`: The texture or image is disposed.

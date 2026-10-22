@@ -53,7 +53,7 @@ Calls and disposal require the constructing thread. ConnectToURL owns its HTTP/T
 | [`public System.Void Poll()`](#member-ce4b9f259664) | method | Advances transport/upgrade, complete-message queues, heartbeat and close handshake without waiting. |
 | [`public override System.Void PutPacket(System.ReadOnlySpan<System.Byte> data)`](#member-d790da25239f) | method |  |
 | [`protected override System.Void ReadPacketCore(System.Span<System.Byte> destination)`](#member-b9edb9d0ff72) | method |  |
-| [`public System.Void Send(System.ReadOnlySpan<System.Byte> message, Electron2D.WebSocketWriteMode writeMode = Binary)`](#member-e984a58ec953) | method | Copies and queues one complete message, then attempts immediate nonblocking transmission. |
+| [`public System.Void Send(System.ReadOnlySpan<System.Byte> message, Electron2D.PacketWriteMode writeMode = Binary)`](#member-d25b6cec090a) | method | Copies and queues one complete message, then attempts immediate nonblocking transmission. |
 | [`public System.Void SendText(System.String message)`](#member-a28424b76239) | method | Encodes and sends one UTF-8 text message through prepared storage. |
 | [`public System.Void SetNoDelay(System.Boolean enabled)`](#member-4aee2eda99f4) | method | Sets TCP_NODELAY on the live native transport. |
 | [`public System.Boolean WasStringPacket()`](#member-75e86661ed04) | method | Reports the text marker of the most recently consumed application message. |
@@ -373,13 +373,13 @@ Kind: `method`
 protected override System.Void ReadPacketCore(System.Span<System.Byte> destination)
 ```
 
-<a id="member-e984a58ec953"></a>
-### `Send(System.ReadOnlySpan<System.Byte>, Electron2D.WebSocketWriteMode)`
+<a id="member-d25b6cec090a"></a>
+### `Send(System.ReadOnlySpan<System.Byte>, Electron2D.PacketWriteMode)`
 
 Kind: `method`
 
 ```csharp
-public System.Void Send(System.ReadOnlySpan<System.Byte> message, Electron2D.WebSocketWriteMode writeMode = Binary)
+public System.Void Send(System.ReadOnlySpan<System.Byte> message, Electron2D.PacketWriteMode writeMode = Binary)
 ```
 
 #### Summary

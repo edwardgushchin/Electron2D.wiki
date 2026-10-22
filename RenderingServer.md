@@ -23,7 +23,7 @@ public sealed class Electron2D.RenderingServer
 
 ### Remarks
 
-Public static operations delegate to the retained service object; state, identity and ownership remain object-scoped. Engine.Run owns startup, frame submission and shutdown on the scene owner thread. Geometry uses source-alpha blending into an RGBA8 framebuffer. GPU initialization may fall back according to project settings. CanvasLayer groups are ordered before per-canvas item Z/Y order. Rectangles, strokes, curves, filled polygons, short primitives, image textures, retained animation intervals and Control descendant clipping are integrated. Shader materials require the GPU path. Independent single-layer viewport targets and texture dependencies execute on both backends. Lights, general canvas clipping and device recovery are not integrated. Owned two-dimensional texture RIDs support copied images, compatible updates, replacement, placeholders and explicit free; resource texture RIDs remain borrowed. Screen notifier bounds and processing enablers follow submitted canvas culling. Owned SDL handles remain internal; DisplayServer can expose borrowed native context identities.
+Public static operations delegate to the retained service object; state, identity and ownership remain object-scoped. Engine.Run owns startup, frame submission and shutdown on the scene owner thread. Geometry uses source-alpha blending into byte or linear RGBA half-float canvas targets. GPU initialization may fall back according to project settings. CanvasLayer groups are ordered before per-canvas item Z/Y order. Rectangles, strokes, curves, filled polygons, short primitives, image textures, retained animation intervals and Control descendant clipping are integrated. Shader materials require the GPU path. Independent single-layer viewport targets and texture dependencies execute on both backends. Programmable-material light composition, general canvas clipping and device recovery are not integrated. Owned two-dimensional texture RIDs support copied images, compatible updates, replacement, placeholders and explicit free; resource texture RIDs remain borrowed. Screen notifier bounds and processing enablers follow submitted canvas culling. Owned SDL handles remain internal; DisplayServer can expose borrowed native context identities.
 
 **Inherits:** [ElectronObject](ElectronObject)
 
@@ -33,35 +33,199 @@ Public static operations delegate to the retained service object; state, identit
 
 | Member | Kind | Summary |
 | --- | --- | --- |
+| [`public const System.Int32 ArrayCustomCount = 4`](#member-fb8f9316a0a0) | constant | Number of independently packed numerical mesh custom channels. |
+| [`public const System.Int32 ArrayWeightsSize = 4`](#member-514204539235) | constant | The default number of bone/weight slots per skinned vertex; Use8BoneWeights selects twice this count. |
 | [`public const System.Int32 CanvasLayerMax = 2147483647`](#member-020c4c97a205) | constant | Specifies the largest canvas-layer index, drawn after every smaller layer index. |
 | [`public const System.Int32 CanvasLayerMin = -2147483648`](#member-aa366a36245f) | constant | Specifies the smallest canvas-layer index, drawn before every greater layer index. |
 | [`public static event System.Action FramePostDraw`](#member-add56296c8a7) | event | Occurs after the canvas frame is submitted to the active backend. |
 | [`public static event System.Action FramePreDraw`](#member-d69e7207b84f) | event | Occurs before the scene's canvas commands are prepared for a frame. |
+| [`public static System.Void CallOnRenderThread(System.Action callback)`](#member-850872ea8fae) | method | Runs an action on the active renderer's native owner thread. |
+| [`public static Electron2D.RID CanvasCreate()`](#member-9b202115944e) | method | Creates an empty caller-owned canvas, attachable to multiple active viewports. |
+| [`public static System.Void CanvasItemAddAnimationSlice(Electron2D.RID item, System.Double animationLength, System.Double sliceBegin, System.Double sliceEnd, System.Double offset = 0)`](#member-90a9a71bf77a) | method | Records a finite repeating half-open interval controlling subsequent commands. |
+| [`public static System.Void CanvasItemAddCircle(Electron2D.RID item, Electron2D.Vector2 center, System.Single radius, Electron2D.Color color, System.Boolean antialiased = false)`](#member-8a7049a82474) | method | Records a filled circle through the retained 64-segment ellipse kernel. |
+| [`public static System.Void CanvasItemAddClipIgnore(Electron2D.RID item, System.Boolean ignore)`](#member-787ab4c5e0f1) | method | Records whether subsequent commands bypass rectangular inherited/own clipping; alpha masks still apply. |
+| [`public static System.Void CanvasItemAddEllipse(Electron2D.RID item, Electron2D.Vector2 center, System.Single major, System.Single minor, Electron2D.Color color, System.Boolean antialiased = false)`](#member-e19a34b0f74b) | method | Records a filled local ellipse with major/minor radii and optional antialiasing. |
+| [`public static System.Void CanvasItemAddLCDTextureRectRegion(Electron2D.RID item, Electron2D.Rect2 rect, Electron2D.RID texture, Electron2D.Rect2 sourceRect, Electron2D.Color modulate)`](#member-32da04abdbe1) | method | Appends a retained RGB subpixel-coverage texture region to a live canvas item. |
+| [`public static System.Void CanvasItemAddLine(Electron2D.RID item, Electron2D.Vector2 from, Electron2D.Vector2 to, Electron2D.Color color, System.Single width = -1f, System.Boolean antialiased = false)`](#member-5c55edce510d) | method | Records a copied local line with finite color/width and optional antialiasing. |
+| [`public static System.Void CanvasItemAddMSDFTextureRectRegion(Electron2D.RID item, Electron2D.Rect2 rect, Electron2D.RID texture, Electron2D.Rect2 sourceRect, System.Nullable<Electron2D.Color> modulate = null, System.Int32 outlineSize = 0, System.Single pixelRange = 1f, System.Single scale = 1f)`](#member-10c99393ba6f) | method | Appends a retained RGB signed-distance texture region with range and outline controls. |
+| [`public static System.Void CanvasItemAddMesh(Electron2D.RID item, Electron2D.RID mesh, System.Nullable<Electron2D.Transform> transform = null, System.Nullable<Electron2D.Color> modulate = null, Electron2D.RID texture = default)`](#member-0b9b7a7efc92) | method | Appends a retained borrowed mesh command with identity transform and white tint by default. |
+| [`public static System.Void CanvasItemAddMultiMesh(Electron2D.RID item, Electron2D.RID mesh, Electron2D.RID texture = default)`](#member-2e24168cfc05) | method | Appends a retained borrowed repeated-mesh command, consuming live instance storage. |
+| [`public static System.Void CanvasItemAddMultiline(Electron2D.RID item, System.ReadOnlySpan<Electron2D.Vector2> points, System.ReadOnlySpan<Electron2D.Color> colors, System.Single width = -1f, System.Boolean antialiased = false)`](#member-5d8119c8c611) | method | Records copied endpoint pairs; colors can be empty, uniform, per segment or per endpoint. |
+| [`public static System.Void CanvasItemAddNinePatch(Electron2D.RID item, Electron2D.Rect2 rect, Electron2D.Rect2 source, Electron2D.RID texture, Electron2D.Vector2 topLeft, Electron2D.Vector2 bottomRight, Electron2D.AxisStretchMode xAxisMode = Stretch, Electron2D.AxisStretchMode yAxisMode = Stretch, System.Boolean drawCenter = true, System.Nullable<Electron2D.Color> modulate = null)`](#member-99e258707ada) | method | Records a nine-patch using the existing stretch/tile geometry and borrowed texture lifetime. |
+| [`public static System.Void CanvasItemAddParticles(Electron2D.RID item, Electron2D.RID particles, Electron2D.RID texture = default)`](#member-a3fad4b4280e) | method | Appends a retained particle draw command to a canvas item. |
+| [`public static System.Void CanvasItemAddPolygon(Electron2D.RID item, System.ReadOnlySpan<Electron2D.Vector2> points, System.ReadOnlySpan<Electron2D.Color> colors, System.ReadOnlySpan<Electron2D.Vector2> uvs = default, Electron2D.RID texture = default)`](#member-9ed2663b5503) | method | Copies and triangulates a simple contour with white/uniform/per-vertex color and optional borrowed texture. |
+| [`public static System.Void CanvasItemAddPolyline(Electron2D.RID item, System.ReadOnlySpan<Electron2D.Vector2> points, System.ReadOnlySpan<Electron2D.Color> colors, System.Single width = -1f, System.Boolean antialiased = false)`](#member-4d51ceffdd3f) | method | Records a connected copied polyline; colors are empty, uniform or per vertex. |
+| [`public static System.Void CanvasItemAddPrimitive(Electron2D.RID item, System.ReadOnlySpan<Electron2D.Vector2> points, System.ReadOnlySpan<Electron2D.Color> colors, System.ReadOnlySpan<Electron2D.Vector2> uvs, Electron2D.RID texture)`](#member-002968ff53dd) | method | Copies one through four points; missing color/UV values follow the existing primitive contract. |
+| [`public static System.Void CanvasItemAddRect(Electron2D.RID item, Electron2D.Rect2 rect, Electron2D.Color color, System.Boolean antialiased = false)`](#member-ea4b1e733181) | method | Records a filled rectangle with optional antialias feather geometry. |
+| [`public static System.Void CanvasItemAddSetTransform(Electron2D.RID item, Electron2D.Transform transform)`](#member-2e34153d26bb) | method | Records a finite drawing transform for subsequent visible commands. |
+| [`public static System.Void CanvasItemAddTextureRect(Electron2D.RID item, Electron2D.Rect2 rect, Electron2D.RID texture, System.Boolean tile = false, System.Nullable<Electron2D.Color> modulate = null, System.Boolean transpose = false)`](#member-cc049b3ffec2) | method | Records a borrowed texture rectangle with tiling, modulation, flips and transpose. |
+| [`public static System.Void CanvasItemAddTextureRectRegion(Electron2D.RID item, Electron2D.Rect2 rect, Electron2D.RID texture, Electron2D.Rect2 source, System.Nullable<Electron2D.Color> modulate = null, System.Boolean transpose = false, System.Boolean clipUV = true)`](#member-dc2560f1c508) | method | Records a borrowed texture source region with optional transpose and UV clipping. |
+| [`public static System.Void CanvasItemAddTriangleArray(Electron2D.RID item, System.ReadOnlySpan<System.Int32> indices, System.ReadOnlySpan<Electron2D.Vector2> points, System.ReadOnlySpan<Electron2D.Color> colors, System.ReadOnlySpan<Electron2D.Vector2> uvs = default, System.ReadOnlySpan<System.Int32> bones = default, System.ReadOnlySpan<System.Single> weights = default, Electron2D.RID texture = default, System.Int32 count = -1)`](#member-58c0ce45b1bf) | method | Copies indexed triangles and optional four-slot skin channels; count selects an index prefix in triangles. |
+| [`public static System.Void CanvasItemAttachSkeleton(Electron2D.RID item, Electron2D.RID skeleton)`](#member-c8e7103b421a) | method | Attaches a borrowed palette to a live scene canvas item for retained mesh skin replay. |
+| [`public static System.Void CanvasItemClear(Electron2D.RID item)`](#member-ea8fba257bed) | method | Clears retained native commands without freeing resources or the item. |
+| [`public static Electron2D.RID CanvasItemCreate()`](#member-9810f746043e) | method | Creates a caller-owned retained canvas item with no parent or commands. |
+| [`public static Nullable<T> CanvasItemGetInstanceShaderParameter<T>(Electron2D.RID instance, System.String parameter)`](#member-b479cca1f485) | method | Reads a live item's copied override or current declared default. |
+| [`public static Nullable<T> CanvasItemGetInstanceShaderParameterDefaultValue<T>(Electron2D.RID instance, System.String parameter)`](#member-11239bd1de89) | method | Reads the current instance-uniform declaration's default, ignoring overrides. |
+| [`public static System.Collections.Generic.IReadOnlyList<Electron2D.PropertyDescriptor> CanvasItemGetInstanceShaderParameterList(Electron2D.RID instance)`](#member-2b267e7c4bbd) | method | Lists typed instance-uniform descriptors of the item's effective shader. |
+| [`public static System.Void CanvasItemResetPhysicsInterpolation(Electron2D.RID item)`](#member-7ab2aa8052b4) | method | Replaces an item's previous presentation endpoint with its current retained transform. |
+| [`public static System.Void CanvasItemSetCanvasGroupMode(Electron2D.RID item, Electron2D.RenderingServer.CanvasGroupMode mode, System.Single clearMargin = 5f, System.Boolean fitEmpty = false, System.Single fitMargin = 0f, System.Boolean blurMIPMaps = false)`](#member-67afe1321d8e) | method | Configures same-Z render-descendant masking or transparent group composition. |
+| [`public static System.Void CanvasItemSetClip(Electron2D.RID item, System.Boolean clip)`](#member-360b38e2b0fc) | method | Clips this item and its render descendants to its local drawing or custom rectangle. |
+| [`public static System.Void CanvasItemSetCopyToBackBuffer(Electron2D.RID item, System.Boolean enabled, Electron2D.Rect2 rect)`](#member-a4960c2cc081) | method | Selects a retained screen snapshot at this canvas item's draw-order position. |
+| [`public static System.Void CanvasItemSetCustomRect(Electron2D.RID item, System.Boolean useCustomRect, Electron2D.Rect2 rect = default)`](#member-644f3bcd0fb7) | method | Selects finite custom local bounds or restores automatic command bounds. |
+| [`public static System.Void CanvasItemSetDefaultTextureFilter(Electron2D.RID item, Electron2D.TextureFilter filter)`](#member-698657dd3ca6) | method | Sets native filtering with the shared typed canvas sampler contract. |
+| [`public static System.Void CanvasItemSetDefaultTextureRepeat(Electron2D.RID item, Electron2D.TextureRepeat repeat)`](#member-51faed3d3a3d) | method | Sets native addressing with the shared typed canvas sampler contract. |
+| [`public static System.Void CanvasItemSetDistanceFieldMode(Electron2D.RID item, System.Boolean enabled)`](#member-b31a54028057) | method | Enables multichannel signed-distance-field decoding for this item's textured drawing. |
+| [`public static System.Void CanvasItemSetDrawBehindParent(Electron2D.RID item, System.Boolean enabled)`](#member-5be37ec599b9) | method | Selects drawing before the render parent at equal Z. |
+| [`public static System.Void CanvasItemSetDrawIndex(Electron2D.RID item, System.Int32 index)`](#member-4b12b90cea53) | method | Sets signed stable order among equal-Y/equal-Z render siblings without changing Node order. |
+| [`public static System.Void CanvasItemSetInstanceShaderParameter<T>(Electron2D.RID instance, System.String parameter, Nullable<T> value)`](#member-c0f220ca0b79) | method | Sets a copied scalar/vector instance uniform on a live scene or retained canvas item. |
+| [`public static System.Void CanvasItemSetInterpolated(Electron2D.RID item, System.Boolean interpolated)`](#member-f10faefd65b7) | method | Selects physics-tick presentation interpolation for a retained canvas item. |
+| [`public static System.Void CanvasItemSetLightMask(Electron2D.RID item, System.UInt32 lightMask)`](#member-4e4c592ca551) | method | Sets point-light receiving membership for a retained or scene canvas item. |
+| [`public static System.Void CanvasItemSetMaterial(Electron2D.RID item, Electron2D.RID material)`](#member-cca559f5cca1) | method | Selects a live material RID for native replay without changing authored CanvasItem.Material; empty selects ordinary drawing. |
+| [`public static System.Void CanvasItemSetModulate(Electron2D.RID item, Electron2D.Color color)`](#member-2219fb58c647) | method | Sets finite native modulation inherited by render descendants. |
+| [`public static System.Void CanvasItemSetParent(Electron2D.RID item, Electron2D.RID parent)`](#member-d7a0ac8cbe65) | method | Sets the native render parent to a live canvas/item RID or detaches with an empty identity; scene Node.Parent is unchanged. |
+| [`public static System.Void CanvasItemSetSelfModulate(Electron2D.RID item, Electron2D.Color color)`](#member-0107ed4c7405) | method | Sets finite native modulation for this item only. |
+| [`public static System.Void CanvasItemSetSortChildrenByY(Electron2D.RID item, System.Boolean enabled)`](#member-fa5ef96eecf0) | method | Selects stable ascending Y order for render children. |
+| [`public static System.Void CanvasItemSetTransform(Electron2D.RID item, Electron2D.Transform transform)`](#member-9c8ce98df07e) | method | Sets a finite native local render transform without changing the scene authoring transform. |
+| [`public static System.Void CanvasItemSetUseParentMaterial(Electron2D.RID item, System.Boolean enabled)`](#member-ea0ff062a4ef) | method | Selects material inheritance from the native render parent without changing the authored flag. |
+| [`public static System.Void CanvasItemSetVisibilityLayer(Electron2D.RID item, System.UInt32 layer)`](#member-28b1ae9d74f1) | method | Sets the native 32-bit visibility mask used by each destination viewport without changing authored getters. |
+| [`public static System.Void CanvasItemSetVisibilityNotifier(Electron2D.RID item, System.Boolean enable, Electron2D.Rect2 area, System.Action entered, System.Action exited)`](#member-531ce44f9382) | method | Enables or removes render visibility callbacks on a retained canvas item. |
+| [`public static System.Void CanvasItemSetVisible(Electron2D.RID item, System.Boolean visible)`](#member-7e598d6ad18d) | method | Sets native visibility, inherited through render parents. |
+| [`public static System.Void CanvasItemSetZAsRelativeToParent(Electron2D.RID item, System.Boolean enabled)`](#member-002114bc797b) | method | Selects clamped render-parent Z accumulation instead of absolute Z. |
+| [`public static System.Void CanvasItemSetZIndex(Electron2D.RID item, System.Int32 zIndex)`](#member-99677a711533) | method | Sets native Z within the canvas item supported range. |
+| [`public static System.Void CanvasItemTransformPhysicsInterpolation(Electron2D.RID item, Electron2D.Transform transform)`](#member-6b7c6eb8c38c) | method | Left-multiplies both presentation endpoints and the current retained transform by a finite coordinate change. |
+| [`public static System.Void CanvasLightAttachToCanvas(Electron2D.RID light, Electron2D.RID canvas)`](#member-d5497b1a1925) | method | Attaches a retained light to a borrowed canvas or detaches it with an empty identity. |
+| [`public static Electron2D.RID CanvasLightCreate()`](#member-2a4f7ecb60df) | method | Creates a retained point light owned until FreeRID or renderer shutdown. |
+| [`public static System.Void CanvasLightOccluderAttachToCanvas(Electron2D.RID occluder, Electron2D.RID canvas)`](#member-d6092d54fdc0) | method | Attaches an occluder to a borrowed canvas or detaches it. |
+| [`public static Electron2D.RID CanvasLightOccluderCreate()`](#member-36541f932121) | method | Creates a retained contour placement owned until FreeRID or shutdown. |
+| [`public static System.Void CanvasLightOccluderResetPhysicsInterpolation(Electron2D.RID occluder)`](#member-26679a4e5cb1) | method | Resets previous and current presentation snapshots to the canonical transform. |
+| [`public static System.Void CanvasLightOccluderSetAsSDFCollision(Electron2D.RID occluder, System.Boolean enable)`](#member-fd0fe9bff0d3) | method | Sets the retained occluder's SDFCollision for the next frame. |
+| [`public static System.Void CanvasLightOccluderSetEnabled(Electron2D.RID occluder, System.Boolean enabled)`](#member-55f091e56ce4) | method | Sets the retained occluder's Visible for the next frame. |
+| [`public static System.Void CanvasLightOccluderSetInterpolated(Electron2D.RID occluder, System.Boolean interpolated)`](#member-8d85bf2ee7ed) | method | Selects presentation interpolation between scene physics snapshots. |
+| [`public static System.Void CanvasLightOccluderSetLightMask(Electron2D.RID occluder, System.UInt32 mask)`](#member-f13c18021369) | method | Sets the retained occluder's OccluderLightMask for the next frame. |
+| [`public static System.Void CanvasLightOccluderSetPolygon(Electron2D.RID occluder, Electron2D.RID polygon)`](#member-14a315aa159f) | method | Assigns a borrowed contour or clears the placement. |
+| [`public static System.Void CanvasLightOccluderSetTransform(Electron2D.RID occluder, Electron2D.Transform transform)`](#member-ea5748cbc5ad) | method | Sets the retained occluder's Transform for the next frame. |
+| [`public static System.Void CanvasLightOccluderTransformPhysicsInterpolation(Electron2D.RID occluder, Electron2D.Transform transform)`](#member-3ac67d22c6ef) | method | Rebases both presentation snapshots and the canonical retained transform atomically. |
+| [`public static System.Void CanvasLightResetPhysicsInterpolation(Electron2D.RID light)`](#member-70c59abdd7f3) | method | Resets previous and current presentation snapshots to the canonical transform. |
+| [`public static System.Void CanvasLightSetBlendMode(Electron2D.RID light, Electron2D.LightBlendMode mode)`](#member-07407e1210b7) | method | Sets the retained light's BlendMode for the next frame. |
+| [`public static System.Void CanvasLightSetColor(Electron2D.RID light, Electron2D.Color color)`](#member-3e93e7576c25) | method | Sets the retained light's Color for the next frame. |
+| [`public static System.Void CanvasLightSetEnabled(Electron2D.RID light, System.Boolean enabled)`](#member-83c8aa57067f) | method | Sets the retained light's Enabled for the next frame. |
+| [`public static System.Void CanvasLightSetEnergy(Electron2D.RID light, System.Single energy)`](#member-3c93a695a8b2) | method | Sets the retained light's Energy for the next frame. |
+| [`public static System.Void CanvasLightSetHeight(Electron2D.RID light, System.Single height)`](#member-ad7ff1b450cf) | method | Sets the retained light's Height for the next frame. |
+| [`public static System.Void CanvasLightSetInterpolated(Electron2D.RID light, System.Boolean interpolated)`](#member-10f19304a49c) | method | Selects presentation interpolation between scene physics snapshots. |
+| [`public static System.Void CanvasLightSetItemCullMask(Electron2D.RID light, System.UInt32 mask)`](#member-f71e3694a8f2) | method | Sets the retained light's RangeItemCullMask for the next frame. |
+| [`public static System.Void CanvasLightSetItemShadowCullMask(Electron2D.RID light, System.UInt32 mask)`](#member-b0cb35f5081c) | method | Sets the retained light's ShadowItemCullMask for the next frame. |
+| [`public static System.Void CanvasLightSetLayerRange(Electron2D.RID light, System.Int32 minLayer, System.Int32 maxLayer)`](#member-1402ac258f04) | method | Sets inclusive receiving canvas-layer bounds; reversed ranges receive no illumination. |
+| [`public static System.Void CanvasLightSetMode(Electron2D.RID light, Electron2D.CanvasLightMode mode)`](#member-a719d460f716) | method | Selects point-mask or directional illumination without changing the identity. |
+| [`public static System.Void CanvasLightSetShadowColor(Electron2D.RID light, Electron2D.Color color)`](#member-3aa359307e67) | method | Sets the retained light's ShadowColor for the next frame. |
+| [`public static System.Void CanvasLightSetShadowEnabled(Electron2D.RID light, System.Boolean enabled)`](#member-2a4dc1fbb331) | method | Sets the retained light's ShadowEnabled for the next frame. |
+| [`public static System.Void CanvasLightSetShadowFilter(Electron2D.RID light, Electron2D.LightShadowFilter filter)`](#member-522175289952) | method | Sets the retained light's ShadowFilter for the next frame. |
+| [`public static System.Void CanvasLightSetShadowSmooth(Electron2D.RID light, System.Single smooth)`](#member-8adfc22cc1fb) | method | Sets the retained light's ShadowFilterSmooth for the next frame. |
+| [`public static System.Void CanvasLightSetTexture(Electron2D.RID light, Electron2D.RID texture)`](#member-c01810a82279) | method | Assigns the borrowed light mask or clears it. |
+| [`public static System.Void CanvasLightSetTextureOffset(Electron2D.RID light, Electron2D.Vector2 offset)`](#member-af3670134b6b) | method | Sets the retained light's Offset for the next frame. |
+| [`public static System.Void CanvasLightSetTextureScale(Electron2D.RID light, System.Single scale)`](#member-d8ac1718f1ac) | method | Sets the retained light's TextureScale for the next frame. |
+| [`public static System.Void CanvasLightSetTransform(Electron2D.RID light, Electron2D.Transform transform)`](#member-7df963e6aa7d) | method | Sets the retained light's Transform for the next frame. |
+| [`public static System.Void CanvasLightSetZRange(Electron2D.RID light, System.Int32 minZ, System.Int32 maxZ)`](#member-10a014d44218) | method | Sets inclusive receiving item Z bounds. |
+| [`public static System.Void CanvasLightTransformPhysicsInterpolation(Electron2D.RID light, Electron2D.Transform transform)`](#member-2abe6896fcdd) | method | Rebases both presentation snapshots and the canonical retained transform atomically. |
+| [`public static Electron2D.RID CanvasOccluderPolygonCreate()`](#member-b93a7cf28d30) | method | Creates an empty retained contour owned until FreeRID or shutdown. |
+| [`public static System.Void CanvasOccluderPolygonSetCullMode(Electron2D.RID occluderPolygon, Electron2D.OccluderCullMode mode)`](#member-cdedf3a8cb02) | method | Sets which directed edges of a retained polygon cast shadows. |
+| [`public static System.Void CanvasOccluderPolygonSetShape(Electron2D.RID occluderPolygon, Electron2D.Vector2[] shape, System.Boolean closed)`](#member-f3ff6f7aee5b) | method | Copies a finite contour and its closing-edge policy. |
+| [`public static System.Void CanvasSetItemMirroring(Electron2D.RID canvas, Electron2D.RID item, Electron2D.Vector2 mirroring)`](#member-1a6f29d635f9) | method | Repeats a direct canvas child and its render descendants once along each nonzero finite axis. |
+| [`public static System.Void CanvasSetItemRepeat(Electron2D.RID item, Electron2D.Vector2 repeatSize, System.Int32 repeatTimes)`](#member-df680844fd0f) | method | Repeats an item and its render descendants around its origin along each nonzero local axis. |
+| [`public static System.Void CanvasSetModulate(Electron2D.RID canvas, Electron2D.Color color)`](#member-89a44ccdf834) | method | Sets finite canvas-wide native modulation. |
+| [`public static Electron2D.RID CanvasTextureCreate()`](#member-d87c90d95d99) | method | Creates a retained multichannel canvas texture owned until FreeRID or shutdown. |
+| [`public static System.Void CanvasTextureSetChannel(Electron2D.RID canvasTexture, Electron2D.CanvasTextureChannel channel, Electron2D.RID texture)`](#member-72b062704f94) | method | Assigns a borrowed texture channel or clears it with an empty identity. |
+| [`public static System.Void CanvasTextureSetShadingParameters(Electron2D.RID canvasTexture, Electron2D.Color baseColor, System.Single shininess)`](#member-f59c99d38006) | method | Sets reflection color and exponent controls of a retained canvas texture. |
+| [`public static System.Void CanvasTextureSetTextureFilter(Electron2D.RID canvasTexture, Electron2D.TextureFilter filter)`](#member-da7d43cd32dd) | method | Sets retained canvas texture TextureFilter independently of the drawing item. |
+| [`public static System.Void CanvasTextureSetTextureRepeat(Electron2D.RID canvasTexture, Electron2D.TextureRepeat repeat)`](#member-86d39cee8b86) | method | Sets retained canvas texture TextureRepeat independently of the drawing item. |
+| [`public static Electron2D.RenderingDevice CreateLocalRenderingDevice()`](#member-130b38de0115) | method | Creates an independent owner-thread compute device. |
+| [`public static Electron2D.Rect2 DebugCanvasItemGetRect(Electron2D.RID item)`](#member-d5eab726b182) | method | Returns current custom or automatic local command bounds. |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-ff272a0febf8) | method |  |
-| [`public static System.Void FreeRID(Electron2D.RID rid)`](#member-690d526dcfb1) | method | Releases a caller-owned rendering texture or mesh identity. |
+| [`public static System.Void ForceDraw(System.Boolean swapBuffers = true, System.Double frameStep = 0)`](#member-1970e5517355) | method | Draws the active native scene immediately, including eligible offscreen viewports. |
+| [`public static System.Void ForceSync()`](#member-9ca98ff3b0b6) | method | Submits pending renderer compute work and waits for prior GPU operations to complete. |
+| [`public static System.Void FreeRID(Electron2D.RID rid)`](#member-690d526dcfb1) | method | Releases a caller-owned rendering texture, mesh, instance, palette, shader, material, canvas, canvas-item or offscreen viewport identity. |
 | [`public static System.String GetCurrentRenderingDriverName()`](#member-ce02e7d8041b) | method | Returns the native driver selected by the active rendering backend. |
 | [`public static System.String GetCurrentRenderingMethod()`](#member-2295fb0be349) | method | Returns the active rendering method after startup and fallback selection. |
 | [`public static Electron2D.Color GetDefaultClearColor()`](#member-02200c952c15) | method | Gets the color used to clear the root framebuffer. |
-| [`public static System.Void MeshAddSurfaceFromArrays(Electron2D.RID mesh, Electron2D.Mesh.PrimitiveType primitive, Electron2D.MeshSurfaceData arrays, Electron2D.Mesh.ArrayFormat flags = None)`](#member-4bac72300e63) | method | Adds copied typed surface channels to an owned mesh. |
+| [`public static Electron2D.RenderingDevice GetRenderingDevice()`](#member-9b6f60433cc0) | method | Gets the retained GPU rendering device of this active rendering session. |
+| [`public static System.Int64 GetRenderingInfo(Electron2D.RenderingServer.RenderingInfo info)`](#member-4a884c78fdb7) | method | Reads a completed aggregate canvas count without creating or synchronizing a renderer. |
+| [`public static System.Collections.Generic.IReadOnlyList<Electron2D.PropertyDescriptor> GetShaderParameterList(Electron2D.RID shader)`](#member-e92961d2116f) | method | Returns the immutable typed reflected user-parameter catalog of a live canvas program. |
+| [`public static System.Void GlobalShaderParameterAdd(System.String name, Electron2D.RenderingServer.GlobalShaderParameterType type, System.ReadOnlySpan<System.Single> value)`](#member-1a583bb83ea0) | method | Registers a copied numeric global matrix. |
+| [`public static System.Void GlobalShaderParameterAdd(System.String name, Electron2D.Texture value)`](#member-61275425b91e) | method | Registers a borrowed global ordinary texture. |
+| [`public static System.Void GlobalShaderParameterAdd(System.String name, Electron2D.TextureLayered value)`](#member-5720a5432419) | method | Registers a borrowed global image array. |
+| [`public static System.Void GlobalShaderParameterAdd<T>(System.String name, Electron2D.RenderingServer.GlobalShaderParameterType type, T value)`](#member-4b2929166f3f) | method | Registers a typed global scalar, vector, rectangle, color or planar basis. |
+| [`public static T GlobalShaderParameterGet<T>(System.String name)`](#member-ee7f497001df) | method | Returns a copied typed base value, independently of its override. |
+| [`public static Electron2D.TextureLayered GlobalShaderParameterGetLayeredTexture(System.String name)`](#member-44d96d26dcbb) | method | Returns the borrowed base image array, independently of its override. |
+| [`public static System.String[] GlobalShaderParameterGetList()`](#member-521a9ac25f80) | method | Lists the registered global names in ordinal order. |
+| [`public static System.Single[] GlobalShaderParameterGetMatrix(System.String name)`](#member-1370cd16b010) | method | Returns copied column-major base matrix elements. |
+| [`public static System.Void GlobalShaderParameterGetMatrix(System.String name, System.Span<System.Single> destination)`](#member-8b131fb9d171) | method | Copies base matrix elements into caller storage. |
+| [`public static Electron2D.Texture GlobalShaderParameterGetTexture(System.String name)`](#member-b14b2cad917f) | method | Returns the borrowed ordinary base texture, independently of its override. |
+| [`public static Electron2D.RenderingServer.GlobalShaderParameterType GlobalShaderParameterGetType(System.String name)`](#member-d7583404d5ab) | method | Returns the declared logical role of a global parameter. |
+| [`public static System.Void GlobalShaderParameterRemove(System.String name)`](#member-1981da44a68c) | method | Removes a global declaration and its override. |
+| [`public static System.Void GlobalShaderParameterSet(System.String name, Electron2D.Texture value)`](#member-f53a3b36a044) | method | Updates a borrowed ordinary base texture while retaining any override. |
+| [`public static System.Void GlobalShaderParameterSet(System.String name, Electron2D.TextureLayered value)`](#member-7268c0cd5154) | method | Updates a borrowed base image array while retaining any override. |
+| [`public static System.Void GlobalShaderParameterSet(System.String name, System.ReadOnlySpan<System.Single> value)`](#member-6a44ce678fe4) | method | Replaces copied base matrix elements while retaining any override. |
+| [`public static System.Void GlobalShaderParameterSet<T>(System.String name, T value)`](#member-00108e9a8592) | method | Updates a typed global base value while retaining any override. |
+| [`public static System.Void GlobalShaderParameterSetMatrixOverride(System.String name, System.ReadOnlySpan<System.Single> value)`](#member-bacfb699ead7) | method | Sets or clears a copied numeric matrix override. |
+| [`public static System.Void GlobalShaderParameterSetOverride(System.String name, Electron2D.Texture value)`](#member-e5785d03fc5d) | method | Sets or clears a borrowed ordinary texture override. |
+| [`public static System.Void GlobalShaderParameterSetOverride(System.String name, Electron2D.TextureLayered value)`](#member-b7dc87c35989) | method | Sets or clears a borrowed image-array override. |
+| [`public static System.Void GlobalShaderParameterSetOverride<T>(System.String name, Nullable<T> value)`](#member-af1d5a5c7c32) | method | Sets or clears a temporary typed global override. |
+| [`public static System.Boolean HasChanged()`](#member-e751b3034e9a) | method | Reports pending rendering changes or an active time-dependent canvas consumer. |
+| [`public static System.Boolean HasOSFeature(System.String feature)`](#member-733ba08be9f8) | method | Reports a native compressed-image feature of the active rendering backend. |
+| [`public static System.Boolean IsOnRenderThread()`](#member-973c13efc4db) | method | Reports whether this caller is the active renderer's native owner thread. |
+| [`public static Electron2D.RID MaterialCreate()`](#member-f77f396eeb0b) | method | Creates a caller-owned programmable material, initially using ordinary canvas colors. |
+| [`public static System.Single[] MaterialGetMatrixParam(Electron2D.RID material, System.String name)`](#member-c5f96d2648b1) | method | Returns an independent column-major copy of a numeric mat3/mat4 parameter or fixed array. |
+| [`public static System.Void MaterialGetMatrixParam(Electron2D.RID material, System.String name, System.Span<System.Single> destination)`](#member-46900534ecda) | method | Copies a numeric mat3/mat4 parameter or fixed array without managed allocation after preparation. |
+| [`public static Electron2D.RID MaterialGetParam(Electron2D.RID material, System.String name)`](#member-ca9d00af4a97) | method | Returns the explicit sampled-texture override identity; empty means program default selection. |
+| [`public static System.Void MaterialGetParam(Electron2D.RID material, System.String name, System.Span<Electron2D.RID> destination)`](#member-fe67ffe16b79) | method | Copies sampled-image overrides into exact-length caller storage without prepared allocation. |
+| [`public static T MaterialGetParam<T>(Electron2D.RID material, System.String name)`](#member-007280701663) | method | Reads a reflected typed scalar/vector/matrix from a live programmable material. |
+| [`public static System.Void MaterialGetParam<T>(Electron2D.RID material, System.String name, Span<T> destination)`](#member-56a5faf56d87) | method | Copies a reflected fixed-size uniform array into exact-length caller storage without prepared allocation. |
+| [`public static T[] MaterialGetParamArray<T>(Electron2D.RID material, System.String name)`](#member-ff128d0117c2) | method | Returns an independent copy of a reflected fixed-size uniform array. |
+| [`public static Electron2D.RID[] MaterialGetParamTextureArray(Electron2D.RID material, System.String name)`](#member-e432d56d8cd1) | method | Returns a copied array of borrowed explicit sampled-image override identities. |
+| [`public static System.Void MaterialSetMatrixParam(Electron2D.RID material, System.String name, System.ReadOnlySpan<System.Single> values)`](#member-76bb4067327a) | method | Replaces a numeric mat3/mat4 parameter or entire fixed array in an owned material. |
+| [`public static System.Void MaterialSetParam(Electron2D.RID material, System.String name, Electron2D.RID texture)`](#member-293e751a5f2e) | method | Sets a borrowed sampled texture override; an empty texture clears any named material parameter override. |
+| [`public static System.Void MaterialSetParam(Electron2D.RID material, System.String name, System.ReadOnlySpan<Electron2D.RID> textures)`](#member-a334af195f5f) | method | Atomically replaces all borrowed sampled-image array overrides; empty elements select shader defaults. |
+| [`public static System.Void MaterialSetParam<T>(Electron2D.RID material, System.String name, ReadOnlySpan<T> values)`](#member-3c751c2e83cd) | method | Copies a complete fixed-size uniform array into an owned material after validation. |
+| [`public static System.Void MaterialSetParam<T>(Electron2D.RID material, System.String name, T value)`](#member-aa0ea19c74b1) | method | Updates one reflected scalar/vector/matrix parameter in an owned material. |
+| [`public static System.Void MaterialSetShader(Electron2D.RID material, Electron2D.RID shader)`](#member-7a64297dac15) | method | Selects a borrowed live program for an owned material; empty restores ordinary canvas drawing. |
+| [`public static System.Void MeshAddSurface(Electron2D.RID mesh, Electron2D.MeshSurfaceBuffers surface)`](#member-a74ab6af8cba) | method | Appends one copied packed surface to a caller-owned mesh. |
+| [`public static System.Void MeshAddSurfaceFromArrays(Electron2D.RID mesh, Electron2D.Mesh.PrimitiveType primitive, Electron2D.MeshSurfaceData arrays, Electron2D.Mesh.ArrayFormat flags = None, System.Collections.Generic.IReadOnlyList<Electron2D.MeshSurfaceData> blendShapes = null, System.Collections.Generic.IReadOnlyDictionary<System.Single, System.Int32[]> lods = null)`](#member-d091782417d5) | method | Adds copied typed surface channels to an owned mesh. |
 | [`public static System.Void MeshClear(Electron2D.RID mesh)`](#member-9a2457d8d24f) | method | Removes every surface from an owned mesh. |
 | [`public static Electron2D.RID MeshCreate()`](#member-df1c7ee431e6) | method | Creates an owned empty two-dimensional mesh. |
+| [`public static Electron2D.RID MeshCreate(System.Int32 blendShapeCount)`](#member-24fcf30ad5aa) | method | Creates caller-owned empty mesh storage with a fixed shape count before its first surface. |
+| [`public static Electron2D.RID MeshCreateFromSurfaces(System.Collections.Generic.IReadOnlyList<Electron2D.MeshSurfaceBuffers> surfaces, System.Int32 blendShapeCount = 0)`](#member-a3fcaa3113d5) | method | Creates one caller-owned mesh from copied packed surfaces. |
+| [`public static System.Int32 MeshGetBlendShapeCount(Electron2D.RID mesh)`](#member-83282f65aed6) | method | Gets the number of named shapes on an owned or borrowed live mesh. |
+| [`public static Electron2D.BlendShapeMode MeshGetBlendShapeMode(Electron2D.RID mesh)`](#member-b1dd3c879d1d) | method | Gets a mesh's selected target mixing mode. |
+| [`public static Electron2D.Rect2 MeshGetCustomAABB(Electron2D.RID mesh)`](#member-fbd881e74fa9) | method | Gets the authored mesh-local visibility override of a logical mesh. |
+| [`public static Electron2D.MeshSurfaceBuffers MeshGetSurface(Electron2D.RID mesh, System.Int32 surface)`](#member-ecf8a79a9f52) | method | Returns independent packed buffers and metadata from a live mesh surface. |
 | [`public static System.Int32 MeshGetSurfaceCount(Electron2D.RID mesh)`](#member-863b828f8723) | method | Gets a live mesh's surface count. |
+| [`public static System.Void MeshSetBlendShapeMode(Electron2D.RID mesh, Electron2D.BlendShapeMode mode)`](#member-4f7c35939123) | method | Selects target mixing mode on a caller-owned mesh. |
+| [`public static System.Void MeshSetCustomAABB(Electron2D.RID mesh, Electron2D.Rect2 aabb)`](#member-7a8d59892d46) | method | Sets a caller-owned mesh's local visibility rectangle. |
 | [`public static System.Int32 MeshSurfaceGetArrayIndexLen(Electron2D.RID mesh, System.Int32 surface)`](#member-b7eef05cc48c) | method | Gets the explicit surface index count. |
 | [`public static System.Int32 MeshSurfaceGetArrayLen(Electron2D.RID mesh, System.Int32 surface)`](#member-19102059b9e0) | method | Gets the surface vertex count. |
 | [`public static Electron2D.MeshSurfaceData MeshSurfaceGetArrays(Electron2D.RID mesh, System.Int32 surface)`](#member-26fc48601783) | method | Gets copied typed channels from one mesh surface. |
+| [`public static Electron2D.MeshSurfaceData[] MeshSurfaceGetBlendShapeArrays(Electron2D.RID mesh, System.Int32 surface)`](#member-d31f8b063b1f) | method | Gets copied shape payloads for one live mesh surface. |
 | [`public static Electron2D.Mesh.ArrayFormat MeshSurfaceGetFormat(Electron2D.RID mesh, System.Int32 surface)`](#member-15ab2882a34d) | method | Gets a live surface's channel and policy mask. |
-| [`public static System.Int32 MeshSurfaceGetFormatAttributeStride(Electron2D.Mesh.ArrayFormat format, System.Int32 vertexCount)`](#member-08c6a3deb7e2) | method | Gets the packed color/UV stride for a supported format. |
+| [`public static System.Int32 MeshSurfaceGetFormatAttributeStride(Electron2D.Mesh.ArrayFormat format, System.Int32 vertexCount)`](#member-08c6a3deb7e2) | method | Gets the packed color/texture-coordinate/custom stride for a supported format. |
+| [`public static System.Int32 MeshSurfaceGetFormatIndexStride(Electron2D.Mesh.ArrayFormat format, System.Int32 vertexCount)`](#member-14e54564b690) | method | Returns the packed index width for a supported surface format. |
+| [`public static System.Int32 MeshSurfaceGetFormatNormalTangentStride(Electron2D.Mesh.ArrayFormat format, System.Int32 vertexCount)`](#member-12418152b776) | method | Returns the packed mesh-local normal/tangent stride. |
+| [`public static System.Int32 MeshSurfaceGetFormatOffset(Electron2D.Mesh.ArrayFormat format, System.Int32 vertexCount, Electron2D.Mesh.ArrayFormat channel)`](#member-fa5ac5bce3fe) | method | Returns a channel's byte offset from the start of its packed buffer. |
+| [`public static System.Int32 MeshSurfaceGetFormatSkinStride(Electron2D.Mesh.ArrayFormat format, System.Int32 vertexCount)`](#member-87cb1613e498) | method | Returns the packed skin stride for a supported two-dimensional surface format. |
 | [`public static System.Int32 MeshSurfaceGetFormatVertexStride(Electron2D.Mesh.ArrayFormat format, System.Int32 vertexCount)`](#member-8d2010e59ee9) | method | Gets the primary two-dimensional vertex stride for a supported surface format. |
+| [`public static System.Collections.Generic.IReadOnlyDictionary<System.Single, System.Int32[]> MeshSurfaceGetLODs(Electron2D.RID mesh, System.Int32 surface)`](#member-404ebf31446c) | method | Returns copied alternative indices for an owned or borrowed mesh surface. |
 | [`public static Electron2D.Material MeshSurfaceGetMaterial(Electron2D.RID mesh, System.Int32 surface)`](#member-50db37be0737) | method | Gets a borrowed material from a live surface. |
 | [`public static Electron2D.Mesh.PrimitiveType MeshSurfaceGetPrimitiveType(Electron2D.RID mesh, System.Int32 surface)`](#member-b9b519546f9f) | method | Gets one surface's primitive topology. |
 | [`public static System.Void MeshSurfaceRemove(Electron2D.RID mesh, System.Int32 surface)`](#member-f911998e2f87) | method | Removes one surface from an owned mesh. |
 | [`public static System.Void MeshSurfaceSetMaterial(Electron2D.RID mesh, System.Int32 surface, Electron2D.Material material)`](#member-cea4caf08f72) | method | Assigns a borrowed surface material on an owned mesh. |
 | [`public static System.Void MeshSurfaceUpdateAttributeRegion(Electron2D.RID mesh, System.Int32 surface, System.Int32 offset, System.ReadOnlySpan<System.Byte> data)`](#member-0da281ab3dd1) | method | Updates packed attribute bytes, including partial records, in an owned mesh. |
+| [`public static System.Void MeshSurfaceUpdateIndexRegion(Electron2D.RID mesh, System.Int32 surface, System.Int32 offset, System.ReadOnlySpan<System.Byte> data)`](#member-ef8ad8ae0b39) | method | Updates bytes in a caller-owned mesh surface's existing index buffer. |
+| [`public static System.Void MeshSurfaceUpdateSkinRegion(Electron2D.RID mesh, System.Int32 surface, System.Int32 offset, System.ReadOnlySpan<System.Byte> data)`](#member-c91702bcd0a5) | method | Updates copied bytes in a caller-owned mesh's packed skin channel. |
 | [`public static System.Void MeshSurfaceUpdateVertexRegion(Electron2D.RID mesh, System.Int32 surface, System.Int32 offset, System.ReadOnlySpan<System.Byte> data)`](#member-4e7c8783393a) | method | Updates packed position bytes, including partial records, in an owned mesh. |
 | [`public static System.Void MultiMeshAllocateData(Electron2D.RID multiMesh, System.Int32 instances, System.Boolean useColors = false, System.Boolean useCustomData = false, System.Boolean useIndirect = false)`](#member-488a40ea3b4c) | method | Allocates copied packed instance records for an owned resource. |
 | [`public static Electron2D.RID MultiMeshCreate()`](#member-a3d75d5b55ec) | method | Creates owned empty two-dimensional instance storage. |
 | [`public static Electron2D.Rect2 MultiMeshGetAABB(Electron2D.RID multiMesh)`](#member-0182b5f42f6c) | method | Gets the two-dimensional local visibility rectangle of a live instance resource. |
 | [`public static System.Single[] MultiMeshGetBuffer(Electron2D.RID multiMesh)`](#member-764c29b14aac) | method | Returns copied packed instance records. |
+| [`public static Electron2D.RID MultiMeshGetBufferRDRID(Electron2D.RID multiMesh)`](#member-db795366b884) | method | Gets the retained renderer-device instance buffer. |
+| [`public static Electron2D.RID MultiMeshGetCommandBufferRDRID(Electron2D.RID multiMesh)`](#member-2afe596b26e0) | method | Gets the indirect draw-command buffer of one instance resource. |
 | [`public static Electron2D.Rect2 MultiMeshGetCustomAABB(Electron2D.RID multiMesh)`](#member-2a82a59532cf) | method | Gets the authored manual local visibility rectangle. |
 | [`public static System.Int32 MultiMeshGetInstanceCount(Electron2D.RID multiMesh)`](#member-15d670887101) | method | Returns the allocated instance count. |
 | [`public static Electron2D.RID MultiMeshGetMesh(Electron2D.RID multiMesh)`](#member-704bbb24d3c7) | method | Gets the borrowed mesh identity used by an instance resource. |
@@ -81,24 +245,141 @@ Public static operations delegate to the retained service object; state, identit
 | [`public static System.Void MultiMeshSetPhysicsInterpolated(Electron2D.RID multiMesh, System.Boolean interpolated)`](#member-c697869bba9d) | method | Enables or disables presentation interpolation of owned packed records. |
 | [`public static System.Void MultiMeshSetPhysicsInterpolationQuality(Electron2D.RID multiMesh, Electron2D.MultiMesh.PhysicsInterpolationQuality quality)`](#member-0dcf1b00d68c) | method | Changes the basis interpolation quality of owned storage. |
 | [`public static System.Void MultiMeshSetVisibleInstances(Electron2D.RID multiMesh, System.Int32 visible)`](#member-29017b0529ec) | method | Changes the visible prefix of an owned resource without reallocating. |
+| [`public static Electron2D.RID ParticlesCreate()`](#member-849964e208c5) | method | Creates owned planar GPU particle storage metadata. |
+| [`public static System.Void ParticlesEmit(Electron2D.RID particles, Electron2D.Transform transform, Electron2D.Vector2 velocity, Electron2D.Color color, Electron2D.Color custom, System.Int32 emitFlags)`](#member-e64f8cef588b) | method | Queues one copied manual particle and switches off automatic emission. |
+| [`public static Electron2D.Rect2 ParticlesGetCurrentAABB(Electron2D.RID particles)`](#member-cdc7fb709e58) | method | Reads current native particle bounds in emitter-local coordinates. |
+| [`public static System.Boolean ParticlesGetEmitting(Electron2D.RID particles)`](#member-5f97d1354e1a) | method | Queries whether automatic emission is enabled. |
+| [`public static System.Boolean ParticlesIsInactive(Electron2D.RID particles)`](#member-56a2677eaea4) | method | Queries whether a stopped emitter has drained its renderer activity interval. |
+| [`public static System.Void ParticlesRequestProcess(Electron2D.RID particles)`](#member-9618137827b0) | method | Requests one simulation update, including for an emitter without a visible canvas command. |
+| [`public static System.Void ParticlesRequestProcessTime(Electron2D.RID particles, System.Single processTime, System.Single processTimeResidual = 0f)`](#member-66251d3b1fc1) | method | Queues explicit process and residual intervals for the next update. |
+| [`public static System.Void ParticlesRestart(Electron2D.RID particles)`](#member-b23c1fa882fd) | method | Restarts simulation state and its emission phase on the next update. |
+| [`public static System.Void ParticlesSetAmount(Electron2D.RID particles, System.Int32 amount)`](#member-78cdfae54409) | method | Sets particle capacity and clears prior state when its size changes. |
+| [`public static System.Void ParticlesSetAmountRatio(Electron2D.RID particles, System.Single value)`](#member-8d473ba037c5) | method | Sets the active capacity ratio. |
+| [`public static System.Void ParticlesSetCollisionBaseSize(Electron2D.RID particles, System.Single value)`](#member-4ea1c30f45cd) | method | Sets the process collision size. |
+| [`public static System.Void ParticlesSetCustomAABB(Electron2D.RID particles, Electron2D.Rect2 bounds)`](#member-2f972f5d6dd7) | method | Sets authored visibility bounds without reading GPU state. |
+| [`public static System.Void ParticlesSetDrawOrder(Electron2D.RID particles, Electron2D.ParticlesDrawOrder value)`](#member-e3419052d61c) | method | Selects particle drawing order. |
+| [`public static System.Void ParticlesSetDrawPassMesh(Electron2D.RID particles, System.Int32 pass, Electron2D.RID mesh)`](#member-84f1f15f7caa) | method | Assigns one borrowed planar draw-pass mesh. |
+| [`public static System.Void ParticlesSetDrawPasses(Electron2D.RID particles, System.Int32 count)`](#member-66c3f577ec7f) | method | Sets the number of borrowed mesh draw passes. |
+| [`public static System.Void ParticlesSetEmissionTransform(Electron2D.RID particles, Electron2D.Transform transform)`](#member-922403e115a1) | method | Sets the finite planar emission transform. |
+| [`public static System.Void ParticlesSetEmitterVelocity(Electron2D.RID particles, Electron2D.Vector2 velocity)`](#member-a512a41a7574) | method | Sets the finite planar emitter velocity supplied to process programs. |
+| [`public static System.Void ParticlesSetEmitting(Electron2D.RID particles, System.Boolean enabled)`](#member-54f7ad9335d9) | method | Sets automatic emission. |
+| [`public static System.Void ParticlesSetExplosivenessRatio(Electron2D.RID particles, System.Single value)`](#member-96ea258463af) | method | Sets the emission concentration. |
+| [`public static System.Void ParticlesSetFixedFPS(Electron2D.RID particles, System.Int32 FPS)`](#member-239c881b5cd3) | method | Selects fixed simulation frequency or variable stepping. |
+| [`public static System.Void ParticlesSetFractionalDelta(Electron2D.RID particles, System.Boolean enabled)`](#member-010aacf07fbd) | method | Sets fractional newborn processing. |
+| [`public static System.Void ParticlesSetInterpToEnd(Electron2D.RID particles, System.Single value)`](#member-cb8c0a04e978) | method | Sets the process interpolation-to-end input. |
+| [`public static System.Void ParticlesSetInterpolate(Electron2D.RID particles, System.Boolean enabled)`](#member-7401ec902df0) | method | Sets fixed-step presentation interpolation. |
+| [`public static System.Void ParticlesSetLifetime(Electron2D.RID particles, System.Single value)`](#member-8a543e429dcb) | method | Sets the nominal particle lifetime. |
+| [`public static System.Void ParticlesSetOneShot(Electron2D.RID particles, System.Boolean enabled)`](#member-cda29ad11989) | method | Sets one-cycle automatic emission. |
+| [`public static System.Void ParticlesSetPreProcessTime(Electron2D.RID particles, System.Single value)`](#member-a998301a9768) | method | Sets the restart preprocessing duration. |
+| [`public static System.Void ParticlesSetProcessMaterial(Electron2D.RID particles, Electron2D.RID material)`](#member-db8b7bf08394) | method | Sets the borrowed particle process material. |
+| [`public static System.Void ParticlesSetRandomnessRatio(Electron2D.RID particles, System.Single value)`](#member-9c43f94fc5e2) | method | Sets the cycle/index emission-time randomness. |
+| [`public static System.Void ParticlesSetSpeedScale(Electron2D.RID particles, System.Single value)`](#member-bd035bcc9faa) | method | Sets the automatic simulation time scale. |
+| [`public static System.Void ParticlesSetSubemitter(Electron2D.RID particles, Electron2D.RID subemitter)`](#member-2f4f8441c221) | method | Selects the borrowed target for GPU-generated subemissions. |
+| [`public static System.Void ParticlesSetTrailBindPoses(Electron2D.RID particles, System.ReadOnlySpan<Electron2D.Transform> bindPoses)`](#member-8c16bcd63e3b) | method | Sets copied planar trail bind poses. |
+| [`public static System.Void ParticlesSetTrails(Electron2D.RID particles, System.Boolean enabled, System.Single lengthSeconds)`](#member-703b2c969a50) | method | Configures retained trail history for skinned draw meshes. |
+| [`public static System.Void ParticlesSetTransformAlign(Electron2D.RID particles, Electron2D.RenderingServer.ParticlesTransformAlign value)`](#member-753aa172ae87) | method | Selects velocity alignment. |
+| [`public static System.Void ParticlesSetTransformAlignAxis(Electron2D.RID particles, Electron2D.RenderingServer.ParticlesTransformAlignAxis value)`](#member-f5d32eda5e49) | method | Selects aligned planar basis. |
+| [`public static System.Void ParticlesSetUseLocalCoordinates(Electron2D.RID particles, System.Boolean enabled)`](#member-8594c1544fad) | method | Sets emitter-local simulation coordinates. |
+| [`public static System.Void RequestFrameDrawnCallback(System.Action callback)`](#member-d9994e121114) | method | Schedules an owner-thread callback after the next completed canvas frame. |
+| [`public static System.Void SetBootImageWithStretch(Electron2D.Image image, Electron2D.Color color, Electron2D.RenderingServer.SplashStretchMode stretchMode, System.Boolean useFilter = true)`](#member-00256b943a3a) | method | Immediately presents a loading image in the main native window. |
 | [`public static System.Void SetDefaultClearColor(Electron2D.Color color)`](#member-ffc1000465be) | method | Changes the root framebuffer clear color for subsequent frames. |
+| [`public static Electron2D.RID ShaderCreate()`](#member-aea4a65c44f6) | method | Creates a caller-owned canvas program initialized with the built-in fragment shader. |
+| [`public static Electron2D.RID ShaderGetDefaultTextureParameter(Electron2D.RID shader, System.String name, System.Int32 index = 0)`](#member-1e34f53b7c9c) | method | Returns a live program default texture identity, or empty when unset. |
+| [`public static System.Single[] ShaderGetMatrixParameterDefault(Electron2D.RID shader, System.String name)`](#member-4cf69ac38c73) | method | Returns copied column-major defaults for a numeric mat3/mat4 declaration or its fixed array. |
+| [`public static System.Void ShaderGetMatrixParameterDefault(Electron2D.RID shader, System.String name, System.Span<System.Single> destination)`](#member-c279c82a3d36) | method | Copies column-major mat3/mat4 defaults into caller storage. |
+| [`public static T ShaderGetParameterDefault<T>(Electron2D.RID shader, System.String name)`](#member-da8cecf1f491) | method | Reads the compiled default of a scalar, vector or float2x2 shader uniform. |
+| [`public static System.Void ShaderGetParameterDefault<T>(Electron2D.RID shader, System.String name, Span<T> destination)`](#member-00795a795ad5) | method | Copies a fixed scalar/vector/float2x2 default array into caller storage. |
+| [`public static T[] ShaderGetParameterDefaultArray<T>(Electron2D.RID shader, System.String name)`](#member-98aff7d3a021) | method | Returns an independent copy of a fixed scalar/vector/float2x2 default array. |
+| [`public static System.Byte[] ShaderGetSPIRV(Electron2D.RID shader)`](#member-1ba8df3a7c72) | method | Returns an independent copy of an owned or borrowed compiled canvas program. |
+| [`public static System.Byte[] ShaderGetSPIRV(Electron2D.RID shader, Electron2D.RenderingDevice.ShaderStage stage)`](#member-b5fddeaf8f43) | method | Copies a selected authored stage from a live owned or borrowed shader. |
+| [`public static Electron2D.RDSamplerState ShaderGetTextureSamplerState(Electron2D.RID shader, System.String name, System.Int32 index = 0)`](#member-0a01e28c6367) | method | Copies the explicit sampler state of a live owned or borrowed shader. |
+| [`public static System.Void ShaderSetDefaultTextureParameter(Electron2D.RID shader, System.String name, Electron2D.RID texture, System.Int32 index = 0)`](#member-52306641eab7) | method | Sets an owned program default sampled texture, borrowing its live identity. |
+| [`public static System.Void ShaderSetPathHint(Electron2D.RID shader, System.String path)`](#member-b831080b828e) | method | Sets diagnostic metadata used in later bytecode validation errors; does not load a file. |
+| [`public static System.Void ShaderSetSPIRV(Electron2D.RID shader, System.ReadOnlySpan<System.Byte> bytecode)`](#member-1dff871f8eca) | method | Replaces owned shader bytecode transactionally through the existing SPIR-V interface validator. |
+| [`public static System.Void ShaderSetSPIRV(Electron2D.RID shader, System.ReadOnlySpan<System.Byte> vertexBytecode, System.ReadOnlySpan<System.Byte> fragmentBytecode)`](#member-1cd03b4fe722) | method | Atomically replaces both copied canvas stages of a caller-owned shader. |
+| [`public static System.Void ShaderSetTextureSamplerState(Electron2D.RID shader, System.String name, Electron2D.RDSamplerState state, System.Int32 index = 0)`](#member-aa86ca541473) | method | Copies explicit sampled-image filtering/addressing into an owned shader. |
+| [`public static System.Void SkeletonAllocateData(Electron2D.RID skeleton, System.Int32 bones)`](#member-85e519cf13e9) | method | Replaces owned palette storage with zero transforms; equal capacity preserves values. |
+| [`public static Electron2D.Transform SkeletonBoneGetTransform2D(Electron2D.RID skeleton, System.Int32 bone)`](#member-dc3ef89e20d3) | method | Returns one stored deformation transform from owned or scene storage. |
+| [`public static System.Void SkeletonBoneSetTransform2D(Electron2D.RID skeleton, System.Int32 bone, Electron2D.Transform transform)`](#member-a7c9c1473b9b) | method | Sets a finite skin deformation transform in owned storage. |
+| [`public static Electron2D.RID SkeletonCreate()`](#member-4a2376527e51) | method | Creates an empty caller-owned two-dimensional skin palette. |
+| [`public static System.Int32 SkeletonGetBoneCount(Electron2D.RID skeleton)`](#member-7abc48bc9d43) | method | Returns the number of transforms in a live owned or scene palette. |
+| [`public static System.Void SkeletonSetBaseTransform2D(Electron2D.RID skeleton, Electron2D.Transform baseTransform)`](#member-1fc09941df95) | method | Sets the finite palette base transform in canvas coordinates. |
 | [`public static Electron2D.RID Texture2DCreate(Electron2D.Image image)`](#member-b9ac171dfb2d) | method | Creates a caller-owned two-dimensional rendering texture from copied image pixels. |
 | [`public static Electron2D.Image Texture2DGet(Electron2D.RID texture)`](#member-b610281cc3b5) | method | Returns an independent image copy of a live rendering texture. |
+| [`public static Electron2D.Image Texture2DLayerGet(Electron2D.RID texture, System.Int32 layer)`](#member-e2ffba22a7ad) | method | Copies an array layer from a live resource-owned or server-owned texture RID. |
+| [`public static Electron2D.RID Texture2DLayeredCreate(System.ReadOnlySpan<Electron2D.Image> layers, Electron2D.TextureLayered.LayeredType layeredType)`](#member-efef72e59765) | method | Creates a server-owned array from copied homogeneous image layers. |
+| [`public static Electron2D.RID Texture2DLayeredPlaceholderCreate(Electron2D.TextureLayered.LayeredType layeredType)`](#member-baf9bd084533) | method | Creates a server-owned diagnostic image-array placeholder. |
 | [`public static Electron2D.RID Texture2DPlaceholderCreate()`](#member-70478344de74) | method | Creates an owned four-by-four RGBA8 magenta/black checkerboard texture. |
 | [`public static System.Void Texture2DUpdate(Electron2D.RID texture, Electron2D.Image image, System.Int32 layer = 0)`](#member-78ae0882846c) | method | Updates an owned two-dimensional texture while preserving its allocation parameters. |
+| [`public static System.Void TextureDrawableBlitRect(System.ReadOnlySpan<Electron2D.RID> textures, Electron2D.Rect2i rect, Electron2D.RID material, Electron2D.Color modulate, System.ReadOnlySpan<Electron2D.RID> sourceTextures, System.Int32 toMipmap = 0)`](#member-a3d97623310f) | method | Draws a compiled blit pass into one through four writable texture identities. |
+| [`public static Electron2D.RID TextureDrawableCreate(System.Int32 width, System.Int32 height, Electron2D.RenderingServer.TextureDrawableFormat format, System.Nullable<Electron2D.Color> color = null, System.Boolean withMIPMaps = false)`](#member-7d856396684d) | method | Creates an owned writable texture with cleared GPU storage. |
+| [`public static System.Void TextureDrawableGenerateMIPMaps(Electron2D.RID texture)`](#member-8c187359827f) | method | Recalculates the mip chain of a writable texture. |
+| [`public static Electron2D.RID TextureDrawableGetDefaultMaterial()`](#member-9c8ad5534d78) | method | Returns the retained built-in mixing material for writable texture passes. |
 | [`public static Electron2D.Image.Format TextureGetFormat(Electron2D.RID texture)`](#member-985bda9242a1) | method | Returns a texture's source pixel format. |
 | [`public static System.String TextureGetPath(Electron2D.RID texture)`](#member-d74efd2a22b1) | method | Returns texture path metadata. |
+| [`public static Electron2D.RID TextureGetRDTexture(Electron2D.RID texture, System.Boolean SRGB = false)`](#member-158c216f7b9d) | method | Gets the borrowed device image identity represented by a canvas texture. |
 | [`public static Electron2D.RID TextureProxyCreate(Electron2D.RID baseTexture)`](#member-b249f0be68c7) | method | Creates an owned alias of an existing rendering texture. |
 | [`public static System.Void TextureProxyUpdate(Electron2D.RID texture, Electron2D.RID proxyTo)`](#member-b3b0241c7ac5) | method | Retargets an owned proxy to a live non-proxy texture without changing its identity. |
+| [`public static Electron2D.RID TextureRDCreate(Electron2D.RID deviceTexture, Electron2D.TextureLayered.LayeredType layerType = Array)`](#member-648e62852c1a) | method | Creates a server-owned canvas texture borrowing an existing device image. |
 | [`public static System.Void TextureReplace(Electron2D.RID texture, Electron2D.RID byTexture)`](#member-c5fcb98ac775) | method | Transfers an owned texture's pixels and metadata into another stable owned identity. |
+| [`public static System.Void TextureSetForceRedrawIfVisible(Electron2D.RID texture, System.Boolean enable)`](#member-343e787589de) | method | Requests continuous low-processor canvas frames while an image texture is visibly submitted. |
 | [`public static System.Void TextureSetPath(Electron2D.RID texture, System.String path)`](#member-515ba36a81ed) | method | Sets diagnostic path metadata for an owned rendering texture. |
 | [`public static System.Void TextureSetSizeOverride(Electron2D.RID texture, System.Int32 width, System.Int32 height)`](#member-a04b31b1ae3e) | method | Changes an owned texture's logical drawing size without resampling pixels. |
 | [`protected override System.Void ValidateDisposal()`](#member-f0cccabbcbc8) | method |  |
+| [`public static System.Void ViewportAttachCanvas(Electron2D.RID viewport, Electron2D.RID canvas)`](#member-6f57f8855b46) | method | Attaches a live canvas to an active scene viewport; the same canvas can be attached to multiple viewports. |
+| [`public static System.Void ViewportAttachToScreen(Electron2D.RID viewport, Electron2D.Rect2 rect = default, System.Int32 screen = 0)`](#member-ea9b3388ba00) | method | Attaches a viewport's completed image to a rectangle in a selected native window, or detaches it. |
+| [`public static Electron2D.RID ViewportCreate()`](#member-331dcb6da036) | method | Creates an inactive, zero-size offscreen viewport owned by the active renderer. |
+| [`public static System.Int64 ViewportGetRenderInfo(Electron2D.RID viewport, Electron2D.ViewportRenderInfoType type, Electron2D.ViewportRenderInfo info)`](#member-4869768b6529) | method | Reads the last completed canvas count of a live viewport RID. |
 | [`public static Electron2D.RID ViewportGetTexture(Electron2D.RID viewport)`](#member-f6270f86144d) | method | Returns the borrowed live texture identity associated with a scene viewport. |
+| [`public static Electron2D.ViewportUpdateMode ViewportGetUpdateMode(Electron2D.RID viewport)`](#member-55a6d45c342f) | method | Gets the current update policy, including the successful Once transition. |
+| [`public static System.Void ViewportRemoveCanvas(Electron2D.RID viewport, Electron2D.RID canvas)`](#member-4d79338f582b) | method | Removes one view attachment while retaining canvas/item ownership and other attachments. |
+| [`public static System.Void ViewportSetActive(Electron2D.RID viewport, System.Boolean active)`](#member-2150b6022b59) | method | Activates or suspends viewport rendering while retaining its completed image. |
+| [`public static System.Void ViewportSetCanvasCullMask(Electron2D.RID viewport, System.UInt32 canvasCullMask)`](#member-3fd33a51f821) | method | Sets the render visibility mask for every canvas attached to a viewport. |
+| [`public static System.Void ViewportSetCanvasStacking(Electron2D.RID viewport, Electron2D.RID canvas, System.Int32 layer, System.Int32 sublayer)`](#member-4f46b22c89c5) | method | Sets signed layer/sublayer order for one canvas view before item Z/Y sorting. |
+| [`public static System.Void ViewportSetCanvasTransform(Electron2D.RID viewport, Electron2D.RID canvas, Electron2D.Transform transform)`](#member-d3c9d5943450) | method | Sets one attached canvas view matrix without rewriting scene viewport or layer authoring. |
+| [`public static System.Void ViewportSetClearMode(Electron2D.RID viewport, Electron2D.ViewportClearMode clearMode)`](#member-cbcb9e0df109) | method | Sets pixel retention; Once becomes Never after a successful update. |
+| [`public static System.Void ViewportSetDefaultCanvasItemTextureFilter(Electron2D.RID viewport, Electron2D.TextureFilter filter)`](#member-490194e48330) | method | Sets the concrete texture filter used by attached canvas items that inherit their viewport default. |
+| [`public static System.Void ViewportSetDefaultCanvasItemTextureRepeat(Electron2D.RID viewport, Electron2D.TextureRepeat repeat)`](#member-cdc8108cb927) | method | Sets the concrete texture addressing used by attached canvas items that inherit their viewport default. |
+| [`public static System.Void ViewportSetDisable2D(Electron2D.RID viewport, System.Boolean disable)`](#member-ca70dffe4d54) | method | Suppresses canvas geometry while continuing viewport clear and update policies. |
+| [`public static System.Void ViewportSetGlobalCanvasTransform(Electron2D.RID viewport, Electron2D.Transform transform)`](#member-892cf33cb429) | method | Sets the outer render transform applied to every canvas attached to a viewport. |
+| [`public static System.Void ViewportSetMSAA2D(Electron2D.RID viewport, Electron2D.Viewport.MSAA mode)`](#member-0280fc1ef4e8) | method | Sets canvas multisample antialiasing for a live scene or caller-owned viewport. |
+| [`public static System.Void ViewportSetParentViewport(Electron2D.RID viewport, Electron2D.RID parentViewport)`](#member-29586b00f575) | method | Selects the rendering parent used by WhenParentVisible without changing scene hierarchy. |
+| [`public static System.Void ViewportSetSDFOversizeAndScale(Electron2D.RID viewport, Electron2D.CanvasSDFOversize oversize, Electron2D.CanvasSDFScale scale)`](#member-fd92445a79a1) | method | Sets the sampled area and resolution of a live viewport's canvas distance field. |
+| [`public static System.Void ViewportSetSize(Electron2D.RID viewport, System.Int32 width, System.Int32 height, System.Int32 viewCount = 1)`](#member-8596ae161a18) | method | Sets exact nonnegative target dimensions and image layer count without resizing a native window. |
+| [`public static System.Void ViewportSetTransparentBackground(Electron2D.RID viewport, System.Boolean enabled)`](#member-fa40273da1ea) | method | Sets transparent-black clearing instead of opaque renderer clear color. |
+| [`public static System.Void ViewportSetUpdateMode(Electron2D.RID viewport, Electron2D.ViewportUpdateMode updateMode)`](#member-86bc6046d455) | method | Sets when the viewport submits; Once becomes Disabled only after success. |
+| [`public static System.Void ViewportSetUseDebanding(Electron2D.RID viewport, System.Boolean enabled)`](#member-bc9839b96b66) | method | Selects HDR screen dithering for a live scene or caller-owned viewport. |
+| [`public static System.Void ViewportSetUseHDR2D(Electron2D.RID viewport, System.Boolean enabled)`](#member-09fe9179727f) | method | Selects linear HDR canvas output for a live scene or caller-owned viewport. |
 | [`public static System.Boolean IsAvailable { get;  }`](#member-c1893eb53678) | property | Gets whether a native service is currently available. |
 | [`public static System.Boolean RenderLoopEnabled { get; set; }`](#member-8fbd1254ec56) | property | Gets or sets whether Engine.Run submits canvas frames. |
 
 ## Member Details
+
+<a id="member-fb8f9316a0a0"></a>
+### `ArrayCustomCount`
+
+Kind: `constant`
+
+```csharp
+public const System.Int32 ArrayCustomCount = 4
+```
+
+#### Summary
+
+Number of independently packed numerical mesh custom channels.
+
+<a id="member-514204539235"></a>
+### `ArrayWeightsSize`
+
+Kind: `constant`
+
+```csharp
+public const System.Int32 ArrayWeightsSize = 4
+```
+
+#### Summary
+
+The default number of bone/weight slots per skinned vertex; Use8BoneWeights selects twice this count.
 
 <a id="member-020c4c97a205"></a>
 ### `CanvasLayerMax`
@@ -168,6 +449,2404 @@ Runs after animated textures advance and emit frame-change notifications, synchr
 
 - `T:System.InvalidOperationException`: The native service is not active.
 
+<a id="member-850872ea8fae"></a>
+### `CallOnRenderThread(System.Action)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CallOnRenderThread(System.Action callback)
+```
+
+#### Summary
+
+Runs an action on the active renderer's native owner thread.
+
+#### Remarks
+
+Other threads enqueue and return. The owner drains a FIFO snapshot before the next automatic or forced render attempt, even with drawing disabled, or during ForceSync. Owner calls drain prior requests and then invoke inline; nested owner calls invoke inline without recursively draining. Actions accepted during a drain wait for a later drain. All selected actions are attempted; errors propagate on the owner after the selected actions and any frame/synchronization work. Teardown cancels pending actions and releases captures; requests never transfer to a later session. Existing list, rendering and resource guards still apply.
+
+#### Parameters
+
+- `callback`: A borrowed action whose captured objects must remain valid until invocation.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The action is null.
+- `T:System.InvalidOperationException`: The rendering session is absent or retiring.
+- `T:System.AggregateException`: Several selected actions or subsequent native operations failed.
+
+<a id="member-9b202115944e"></a>
+### `CanvasCreate()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID CanvasCreate()
+```
+
+#### Summary
+
+Creates an empty caller-owned canvas, attachable to multiple active viewports.
+
+#### Returns
+
+A stable identity owned until FreeRID or renderer shutdown.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-90a9a71bf77a"></a>
+### `CanvasItemAddAnimationSlice(Electron2D.RID, System.Double, System.Double, System.Double, System.Double)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAddAnimationSlice(Electron2D.RID item, System.Double animationLength, System.Double sliceBegin, System.Double sliceEnd, System.Double offset = 0)
+```
+
+#### Summary
+
+Records a finite repeating half-open interval controlling subsequent commands.
+
+#### Remarks
+
+Uses copied retained commands in the active owner session. Source-node getters, input and processing remain authored; source redraw replaces native command edits.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned item RID.
+- `animationLength`: Finite repeating phase length in seconds.
+- `sliceBegin`: Finite inclusive phase boundary.
+- `sliceEnd`: Finite exclusive phase boundary.
+- `offset`: Finite phase origin in seconds.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A live identity, finite value or geometry/channel count is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-8a7049a82474"></a>
+### `CanvasItemAddCircle(Electron2D.RID, Electron2D.Vector2, System.Single, Electron2D.Color, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAddCircle(Electron2D.RID item, Electron2D.Vector2 center, System.Single radius, Electron2D.Color color, System.Boolean antialiased = false)
+```
+
+#### Summary
+
+Records a filled circle through the retained 64-segment ellipse kernel.
+
+#### Remarks
+
+Uses copied retained commands in the active owner session. Source-node getters, input and processing remain authored; source redraw replaces native command edits.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned item RID.
+- `center`: Finite local center.
+- `radius`: Finite circle radius.
+- `color`: Finite command color.
+- `antialiased`: Whether the retained geometry adds antialiasing feathers.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A live identity, finite value or geometry/channel count is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-787ab4c5e0f1"></a>
+### `CanvasItemAddClipIgnore(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAddClipIgnore(Electron2D.RID item, System.Boolean ignore)
+```
+
+#### Summary
+
+Records whether subsequent commands bypass rectangular inherited/own clipping; alpha masks still apply.
+
+#### Remarks
+
+Uses copied retained commands in the active owner session. Source-node getters, input and processing remain authored; source redraw replaces native command edits.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned item RID.
+- `ignore`: True to bypass rectangular clipping, false to restore it.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A live identity, finite value or geometry/channel count is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-e19a34b0f74b"></a>
+### `CanvasItemAddEllipse(Electron2D.RID, Electron2D.Vector2, System.Single, System.Single, Electron2D.Color, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAddEllipse(Electron2D.RID item, Electron2D.Vector2 center, System.Single major, System.Single minor, Electron2D.Color color, System.Boolean antialiased = false)
+```
+
+#### Summary
+
+Records a filled local ellipse with major/minor radii and optional antialiasing.
+
+#### Remarks
+
+Uses copied retained commands in the active owner session. Source-node getters, input and processing remain authored; source redraw replaces native command edits.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned item RID.
+- `center`: Finite local center.
+- `major`: Finite horizontal ellipse radius.
+- `minor`: Finite vertical ellipse radius.
+- `color`: Finite command color.
+- `antialiased`: Whether the retained geometry adds antialiasing feathers.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A live identity, finite value or geometry/channel count is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-32da04abdbe1"></a>
+### `CanvasItemAddLCDTextureRectRegion(Electron2D.RID, Electron2D.Rect2, Electron2D.RID, Electron2D.Rect2, Electron2D.Color)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAddLCDTextureRectRegion(Electron2D.RID item, Electron2D.Rect2 rect, Electron2D.RID texture, Electron2D.Rect2 sourceRect, Electron2D.Color modulate)
+```
+
+#### Summary
+
+Appends a retained RGB subpixel-coverage texture region to a live canvas item.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned item.
+- `rect`: Finite signed destination bounds.
+- `texture`: Live borrowed coverage texture.
+- `sourceRect`: Finite signed texture-pixel bounds.
+- `modulate`: Finite command tint.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, geometry or tint is invalid.
+- `T:System.InvalidOperationException`: Renderer owner, submission or lifetime rules reject the call.
+
+<a id="member-5c55edce510d"></a>
+### `CanvasItemAddLine(Electron2D.RID, Electron2D.Vector2, Electron2D.Vector2, Electron2D.Color, System.Single, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAddLine(Electron2D.RID item, Electron2D.Vector2 from, Electron2D.Vector2 to, Electron2D.Color color, System.Single width = -1f, System.Boolean antialiased = false)
+```
+
+#### Summary
+
+Records a copied local line with finite color/width and optional antialiasing.
+
+#### Remarks
+
+Uses copied retained commands in the active owner session. Source-node getters, input and processing remain authored; source redraw replaces native command edits.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned item RID.
+- `from`: Finite local starting point.
+- `to`: Finite local ending point.
+- `color`: Finite command color.
+- `width`: Finite local width; negative produces framebuffer-width lines.
+- `antialiased`: Whether the retained geometry adds antialiasing feathers.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A live identity, finite value or geometry/channel count is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-10c99393ba6f"></a>
+### `CanvasItemAddMSDFTextureRectRegion(Electron2D.RID, Electron2D.Rect2, Electron2D.RID, Electron2D.Rect2, System.Nullable<Electron2D.Color>, System.Int32, System.Single, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAddMSDFTextureRectRegion(Electron2D.RID item, Electron2D.Rect2 rect, Electron2D.RID texture, Electron2D.Rect2 sourceRect, System.Nullable<Electron2D.Color> modulate = null, System.Int32 outlineSize = 0, System.Single pixelRange = 1f, System.Single scale = 1f)
+```
+
+#### Summary
+
+Appends a retained RGB signed-distance texture region with range and outline controls.
+
+#### Parameters
+
+- `item`: Live canvas item.
+- `rect`: Finite signed destination bounds.
+- `texture`: Live encoded distance texture.
+- `sourceRect`: Finite signed texture-pixel bounds.
+- `modulate`: Finite tint, or null for white.
+- `outlineSize`: Source outline size; nonpositive selects ordinary coverage.
+- `pixelRange`: Positive finite encoded range.
+- `scale`: Positive finite source scale.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: Identity, geometry, tint or resulting parameters are invalid.
+- `T:System.ArgumentOutOfRangeException`: Range or scale is invalid.
+- `T:System.InvalidOperationException`: Renderer owner, submission or lifetime rules reject the call.
+
+<a id="member-0b9b7a7efc92"></a>
+### `CanvasItemAddMesh(Electron2D.RID, Electron2D.RID, System.Nullable<Electron2D.Transform>, System.Nullable<Electron2D.Color>, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAddMesh(Electron2D.RID item, Electron2D.RID mesh, System.Nullable<Electron2D.Transform> transform = null, System.Nullable<Electron2D.Color> modulate = null, Electron2D.RID texture = default)
+```
+
+#### Summary
+
+Appends a retained borrowed mesh command with identity transform and white tint by default.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned canvas item identity.
+- `mesh`: Live borrowed or caller-owned geometry identity.
+- `transform`: Finite local transform; null for mesh commands means identity.
+- `modulate`: Typed finite or bounded value described by this operation.
+- `texture`: Optional live texture identity.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-2e24168cfc05"></a>
+### `CanvasItemAddMultiMesh(Electron2D.RID, Electron2D.RID, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAddMultiMesh(Electron2D.RID item, Electron2D.RID mesh, Electron2D.RID texture = default)
+```
+
+#### Summary
+
+Appends a retained borrowed repeated-mesh command, consuming live instance storage.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned canvas item identity.
+- `mesh`: Live borrowed or caller-owned geometry identity.
+- `texture`: Optional live texture identity.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-5d8119c8c611"></a>
+### `CanvasItemAddMultiline(Electron2D.RID, System.ReadOnlySpan<Electron2D.Vector2>, System.ReadOnlySpan<Electron2D.Color>, System.Single, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAddMultiline(Electron2D.RID item, System.ReadOnlySpan<Electron2D.Vector2> points, System.ReadOnlySpan<Electron2D.Color> colors, System.Single width = -1f, System.Boolean antialiased = false)
+```
+
+#### Summary
+
+Records copied endpoint pairs; colors can be empty, uniform, per segment or per endpoint.
+
+#### Remarks
+
+Uses copied retained commands in the active owner session. Source-node getters, input and processing remain authored; source redraw replaces native command edits.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned item RID.
+- `points`: Copied finite local vertices, within the supported geometry bound.
+- `colors`: Copied finite vertex, endpoint or uniform colors as described by the operation.
+- `width`: Finite local width; negative produces framebuffer-width lines.
+- `antialiased`: Whether the retained geometry adds antialiasing feathers.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A live identity, finite value or geometry/channel count is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-99e258707ada"></a>
+### `CanvasItemAddNinePatch(Electron2D.RID, Electron2D.Rect2, Electron2D.Rect2, Electron2D.RID, Electron2D.Vector2, Electron2D.Vector2, Electron2D.AxisStretchMode, Electron2D.AxisStretchMode, System.Boolean, System.Nullable<Electron2D.Color>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAddNinePatch(Electron2D.RID item, Electron2D.Rect2 rect, Electron2D.Rect2 source, Electron2D.RID texture, Electron2D.Vector2 topLeft, Electron2D.Vector2 bottomRight, Electron2D.AxisStretchMode xAxisMode = Stretch, Electron2D.AxisStretchMode yAxisMode = Stretch, System.Boolean drawCenter = true, System.Nullable<Electron2D.Color> modulate = null)
+```
+
+#### Summary
+
+Records a nine-patch using the existing stretch/tile geometry and borrowed texture lifetime.
+
+#### Parameters
+
+- `item`: Live owned or scene canvas item.
+- `rect`: Finite destination rectangle; negative dimensions reflect the drawing.
+- `source`: Finite texture source rectangle; zero size selects the full texture.
+- `texture`: Borrowed texture identity, or empty for opaque white.
+- `topLeft`: Finite left/top source-pixel margins.
+- `bottomRight`: Finite right/bottom source-pixel margins.
+- `xAxisMode`: Typed horizontal stretch, tile or tile-fit mode.
+- `yAxisMode`: Typed vertical stretch, tile or tile-fit mode.
+- `drawCenter`: Whether the center region draws.
+- `modulate`: Finite command tint; null means opaque white.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, rectangle, margin or color is invalid.
+- `T:System.ArgumentOutOfRangeException`: An axis mode is invalid.
+- `T:System.InvalidOperationException`: Owner, submission or bounded tiling rules reject the operation.
+
+<a id="member-a3fad4b4280e"></a>
+### `CanvasItemAddParticles(Electron2D.RID, Electron2D.RID, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAddParticles(Electron2D.RID item, Electron2D.RID particles, Electron2D.RID texture = default)
+```
+
+#### Summary
+
+Appends a retained particle draw command to a canvas item.
+
+#### Remarks
+
+Mesh passes supply geometry; the canvas item's material shades it independently of the particle process material.
+
+#### Parameters
+
+- `item`: A live canvas item identity.
+- `particles`: A particle identity owned by this renderer.
+- `texture`: A borrowed ordinary texture, or empty.
+
+<a id="member-9ed2663b5503"></a>
+### `CanvasItemAddPolygon(Electron2D.RID, System.ReadOnlySpan<Electron2D.Vector2>, System.ReadOnlySpan<Electron2D.Color>, System.ReadOnlySpan<Electron2D.Vector2>, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAddPolygon(Electron2D.RID item, System.ReadOnlySpan<Electron2D.Vector2> points, System.ReadOnlySpan<Electron2D.Color> colors, System.ReadOnlySpan<Electron2D.Vector2> uvs = default, Electron2D.RID texture = default)
+```
+
+#### Summary
+
+Copies and triangulates a simple contour with white/uniform/per-vertex color and optional borrowed texture.
+
+#### Remarks
+
+Uses copied retained commands in the active owner session. Source-node getters, input and processing remain authored; source redraw replaces native command edits.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned item RID.
+- `points`: Copied finite local vertices, within the supported geometry bound.
+- `colors`: Copied finite vertex, endpoint or uniform colors as described by the operation.
+- `uvs`: Copied finite normalized texture coordinates, or empty for zero.
+- `texture`: Borrowed live texture RID; empty means white for rectangles or untextured geometry.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A live identity, finite value or geometry/channel count is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-4d51ceffdd3f"></a>
+### `CanvasItemAddPolyline(Electron2D.RID, System.ReadOnlySpan<Electron2D.Vector2>, System.ReadOnlySpan<Electron2D.Color>, System.Single, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAddPolyline(Electron2D.RID item, System.ReadOnlySpan<Electron2D.Vector2> points, System.ReadOnlySpan<Electron2D.Color> colors, System.Single width = -1f, System.Boolean antialiased = false)
+```
+
+#### Summary
+
+Records a connected copied polyline; colors are empty, uniform or per vertex.
+
+#### Remarks
+
+Uses copied retained commands in the active owner session. Source-node getters, input and processing remain authored; source redraw replaces native command edits.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned item RID.
+- `points`: Copied finite local vertices, within the supported geometry bound.
+- `colors`: Copied finite vertex, endpoint or uniform colors as described by the operation.
+- `width`: Finite local width; negative produces framebuffer-width lines.
+- `antialiased`: Whether the retained geometry adds antialiasing feathers.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A live identity, finite value or geometry/channel count is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-002968ff53dd"></a>
+### `CanvasItemAddPrimitive(Electron2D.RID, System.ReadOnlySpan<Electron2D.Vector2>, System.ReadOnlySpan<Electron2D.Color>, System.ReadOnlySpan<Electron2D.Vector2>, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAddPrimitive(Electron2D.RID item, System.ReadOnlySpan<Electron2D.Vector2> points, System.ReadOnlySpan<Electron2D.Color> colors, System.ReadOnlySpan<Electron2D.Vector2> uvs, Electron2D.RID texture)
+```
+
+#### Summary
+
+Copies one through four points; missing color/UV values follow the existing primitive contract.
+
+#### Remarks
+
+Uses copied retained commands in the active owner session. Source-node getters, input and processing remain authored; source redraw replaces native command edits.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned item RID.
+- `points`: Copied finite local vertices, within the supported geometry bound.
+- `colors`: Copied finite vertex, endpoint or uniform colors as described by the operation.
+- `uvs`: Copied finite normalized texture coordinates, or empty for zero.
+- `texture`: Borrowed live texture RID; empty means white for rectangles or untextured geometry.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A live identity, finite value or geometry/channel count is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-ea4b1e733181"></a>
+### `CanvasItemAddRect(Electron2D.RID, Electron2D.Rect2, Electron2D.Color, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAddRect(Electron2D.RID item, Electron2D.Rect2 rect, Electron2D.Color color, System.Boolean antialiased = false)
+```
+
+#### Summary
+
+Records a filled rectangle with optional antialias feather geometry.
+
+#### Remarks
+
+Uses copied retained commands in the active owner session. Source-node getters, input and processing remain authored; source redraw replaces native command edits.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned item RID.
+- `rect`: Finite local destination rectangle.
+- `color`: Finite command color.
+- `antialiased`: Whether the retained geometry adds antialiasing feathers.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A live identity, finite value or geometry/channel count is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-2e34153d26bb"></a>
+### `CanvasItemAddSetTransform(Electron2D.RID, Electron2D.Transform)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAddSetTransform(Electron2D.RID item, Electron2D.Transform transform)
+```
+
+#### Summary
+
+Records a finite drawing transform for subsequent visible commands.
+
+#### Remarks
+
+Uses copied retained commands in the active owner session. Source-node getters, input and processing remain authored; source redraw replaces native command edits.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned item RID.
+- `transform`: Finite command-local drawing transform.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A live identity, finite value or geometry/channel count is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-cc049b3ffec2"></a>
+### `CanvasItemAddTextureRect(Electron2D.RID, Electron2D.Rect2, Electron2D.RID, System.Boolean, System.Nullable<Electron2D.Color>, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAddTextureRect(Electron2D.RID item, Electron2D.Rect2 rect, Electron2D.RID texture, System.Boolean tile = false, System.Nullable<Electron2D.Color> modulate = null, System.Boolean transpose = false)
+```
+
+#### Summary
+
+Records a borrowed texture rectangle with tiling, modulation, flips and transpose.
+
+#### Remarks
+
+Uses copied retained commands and the texture resource's virtual drawing behavior in the active owner session. Source-node getters, input and processing remain authored; source redraw replaces native command edits.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned item RID.
+- `rect`: Finite local destination rectangle.
+- `texture`: Borrowed live texture RID; empty means white for rectangles or untextured geometry.
+- `tile`: Whether the texture repeats across the destination.
+- `modulate`: Finite command tint; null means white.
+- `transpose`: Whether source axes transpose.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A live identity, finite value or geometry/channel count is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-dc2560f1c508"></a>
+### `CanvasItemAddTextureRectRegion(Electron2D.RID, Electron2D.Rect2, Electron2D.RID, Electron2D.Rect2, System.Nullable<Electron2D.Color>, System.Boolean, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAddTextureRectRegion(Electron2D.RID item, Electron2D.Rect2 rect, Electron2D.RID texture, Electron2D.Rect2 source, System.Nullable<Electron2D.Color> modulate = null, System.Boolean transpose = false, System.Boolean clipUV = true)
+```
+
+#### Summary
+
+Records a borrowed texture source region with optional transpose and UV clipping.
+
+#### Remarks
+
+Uses copied retained commands and the texture resource's virtual drawing behavior in the active owner session. Source-node getters, input and processing remain authored; source redraw replaces native command edits.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned item RID.
+- `rect`: Finite local destination rectangle.
+- `texture`: Borrowed live texture RID; empty means white for rectangles or untextured geometry.
+- `source`: Finite texture source rectangle.
+- `modulate`: Finite command tint; null means white.
+- `transpose`: Whether source axes transpose.
+- `clipUV`: Whether UVs stay inside source-region texel centers.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A live identity, finite value or geometry/channel count is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-58c0ce45b1bf"></a>
+### `CanvasItemAddTriangleArray(Electron2D.RID, System.ReadOnlySpan<System.Int32>, System.ReadOnlySpan<Electron2D.Vector2>, System.ReadOnlySpan<Electron2D.Color>, System.ReadOnlySpan<Electron2D.Vector2>, System.ReadOnlySpan<System.Int32>, System.ReadOnlySpan<System.Single>, Electron2D.RID, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAddTriangleArray(Electron2D.RID item, System.ReadOnlySpan<System.Int32> indices, System.ReadOnlySpan<Electron2D.Vector2> points, System.ReadOnlySpan<Electron2D.Color> colors, System.ReadOnlySpan<Electron2D.Vector2> uvs = default, System.ReadOnlySpan<System.Int32> bones = default, System.ReadOnlySpan<System.Single> weights = default, Electron2D.RID texture = default, System.Int32 count = -1)
+```
+
+#### Summary
+
+Copies indexed triangles and optional four-slot skin channels; count selects an index prefix in triangles.
+
+#### Remarks
+
+Uses copied retained commands in the active owner session. Source-node getters, input and processing remain authored; source redraw replaces native command edits.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned item RID.
+- `indices`: Copied vertex indices; only the selected complete-triangle prefix is consumed.
+- `points`: Copied finite local vertices, within the supported geometry bound.
+- `colors`: Copied finite vertex, endpoint or uniform colors as described by the operation.
+- `uvs`: Copied finite normalized texture coordinates, or empty for zero.
+- `bones`: Empty or four unsigned-16-compatible indices per vertex; an absent channel defaults to zero.
+- `weights`: Empty or four finite weights per vertex, clamped/truncated to UNORM16; absent weights default to zero.
+- `texture`: Borrowed live texture RID; empty means white for rectangles or untextured geometry.
+- `count`: Negative selects all indices; nonnegative selects count times three indices. Without indices, count must be nonpositive and complete vertex triples draw.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A live identity, finite value or geometry/channel count is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-c8e7103b421a"></a>
+### `CanvasItemAttachSkeleton(Electron2D.RID, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemAttachSkeleton(Electron2D.RID item, Electron2D.RID skeleton)
+```
+
+#### Summary
+
+Attaches a borrowed palette to a live scene canvas item for retained mesh skin replay.
+
+#### Remarks
+
+The attachment is transient, does not own the palette and is not inherited by canvas children. Freed palettes leave the original unskinned geometry. Scene palettes must share viewport/canvas layer with their consumer.
+
+#### Parameters
+
+- `item`: Scene-owned CanvasItem.GetCanvasItem identity.
+- `skeleton`: Live owned/scene palette, or an empty RID to detach.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The item or nonempty palette identity is absent.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/submission rules reject mutation.
+
+<a id="member-ea8fba257bed"></a>
+### `CanvasItemClear(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemClear(Electron2D.RID item)
+```
+
+#### Summary
+
+Clears retained native commands without freeing resources or the item.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned canvas item identity.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-9810f746043e"></a>
+### `CanvasItemCreate()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID CanvasItemCreate()
+```
+
+#### Summary
+
+Creates a caller-owned retained canvas item with no parent or commands.
+
+#### Returns
+
+A stable identity owned until FreeRID or renderer shutdown.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-b479cca1f485"></a>
+### `CanvasItemGetInstanceShaderParameter(Electron2D.RID, System.String)`
+
+Kind: `method`
+
+```csharp
+public static Nullable<T> CanvasItemGetInstanceShaderParameter<T>(Electron2D.RID instance, System.String parameter)
+```
+
+#### Summary
+
+Reads a live item's copied override or current declared default.
+
+#### Returns
+
+The effective value, or null when absent.
+
+#### Parameters
+
+- `instance`: Live item identity.
+- `parameter`: Case-sensitive parameter name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity, name or type is invalid.
+- `T:System.InvalidOperationException`: No renderer or wrong owner.
+
+<a id="member-11239bd1de89"></a>
+### `CanvasItemGetInstanceShaderParameterDefaultValue(Electron2D.RID, System.String)`
+
+Kind: `method`
+
+```csharp
+public static Nullable<T> CanvasItemGetInstanceShaderParameterDefaultValue<T>(Electron2D.RID instance, System.String parameter)
+```
+
+#### Summary
+
+Reads the current instance-uniform declaration's default, ignoring overrides.
+
+#### Returns
+
+The declared default, or null when the current shader has no such Instance member.
+
+#### Parameters
+
+- `instance`: Live item identity.
+- `parameter`: Case-sensitive parameter name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity, name or type is invalid.
+- `T:System.InvalidOperationException`: No renderer or wrong owner.
+
+<a id="member-2b267e7c4bbd"></a>
+### `CanvasItemGetInstanceShaderParameterList(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Collections.Generic.IReadOnlyList<Electron2D.PropertyDescriptor> CanvasItemGetInstanceShaderParameterList(Electron2D.RID instance)
+```
+
+#### Summary
+
+Lists typed instance-uniform descriptors of the item's effective shader.
+
+#### Returns
+
+Immutable parameter descriptors, empty without a shader Instance block.
+
+#### Parameters
+
+- `instance`: Live scene or retained item identity.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity is invalid.
+- `T:System.InvalidOperationException`: No renderer or wrong owner.
+
+<a id="member-7ab2aa8052b4"></a>
+### `CanvasItemResetPhysicsInterpolation(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemResetPhysicsInterpolation(Electron2D.RID item)
+```
+
+#### Summary
+
+Replaces an item's previous presentation endpoint with its current retained transform.
+
+#### Remarks
+
+The reset applies only to this item; independently interpolated descendants retain their own histories.
+
+#### Parameters
+
+- `item`: A live scene or caller-owned item.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity is invalid.
+- `T:System.InvalidOperationException`: The renderer is unavailable or owner/capture/lifetime rules reject mutation.
+
+<a id="member-67afe1321d8e"></a>
+### `CanvasItemSetCanvasGroupMode(Electron2D.RID, Electron2D.RenderingServer.CanvasGroupMode, System.Single, System.Boolean, System.Single, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetCanvasGroupMode(Electron2D.RID item, Electron2D.RenderingServer.CanvasGroupMode mode, System.Single clearMargin = 5f, System.Boolean fitEmpty = false, System.Single fitMargin = 0f, System.Boolean blurMIPMaps = false)
+```
+
+#### Summary
+
+Configures same-Z render-descendant masking or transparent group composition.
+
+#### Remarks
+
+Renderer-session overrides preserve authored getters and follow logical reparenting. Matching scene setters republish their policy. Nested same-Z groups require independent backbuffers and reject before native submission.
+
+#### Parameters
+
+- `item`: A live scene or caller-owned canvas item.
+- `mode`: The enabled group policy, or Disabled for ordinary drawing.
+- `clearMargin`: Finite nonnegative screen-pixel expansion of backbuffer preparation bounds.
+- `fitEmpty`: Whether an item without commands gets a rectangle fitted around its descendants.
+- `fitMargin`: Finite nonnegative screen-pixel expansion of that fitted rectangle.
+- `blurMIPMaps`: Whether to generate backbuffer mipmaps before the final composite; requires GPU rendering.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The item identity is invalid.
+- `T:System.ArgumentOutOfRangeException`: The mode is undefined or a margin is negative/nonfinite.
+- `T:System.InvalidOperationException`: The renderer is unavailable or its owner/capture/lifetime rules reject mutation.
+
+<a id="member-360b38e2b0fc"></a>
+### `CanvasItemSetClip(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetClip(Electron2D.RID item, System.Boolean clip)
+```
+
+#### Summary
+
+Clips this item and its render descendants to its local drawing or custom rectangle.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned canvas item identity.
+- `clip`: Whether local bounds clip this item and its render descendants.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-a4960c2cc081"></a>
+### `CanvasItemSetCopyToBackBuffer(Electron2D.RID, System.Boolean, Electron2D.Rect2)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetCopyToBackBuffer(Electron2D.RID item, System.Boolean enabled, Electron2D.Rect2 rect)
+```
+
+#### Summary
+
+Selects a retained screen snapshot at this canvas item's draw-order position.
+
+#### Remarks
+
+Ordinary items default to disabled. The copy precedes this item's commands, requires no drawing commands, and follows its presented transform, clipping, visibility, mask and Z/order on each viewport. Computed nonfinite bounds reject rendering before native drawing. Copies within an active group capture are ignored. Pixels outside a nonempty copied region are unspecified. Scene getters and PackedScene values remain authored; assigning either BackBufferCopy property republishes its source policy, including equal values. Clearing draw commands does not remove this policy. Overrides end with the rendering session.
+
+#### Parameters
+
+- `item`: A live scene or caller-owned canvas item identity.
+- `enabled`: Whether this item copies already drawn pixels.
+- `rect`: Finite local bounds, including signed dimensions. The zero-valued rectangle copies the complete viewport.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The item identity or rectangle is invalid.
+- `T:System.InvalidOperationException`: The renderer is unavailable or owner, native submission or lifetime rules reject mutation.
+
+<a id="member-644f3bcd0fb7"></a>
+### `CanvasItemSetCustomRect(Electron2D.RID, System.Boolean, Electron2D.Rect2)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetCustomRect(Electron2D.RID item, System.Boolean useCustomRect, Electron2D.Rect2 rect = default)
+```
+
+#### Summary
+
+Selects finite custom local bounds or restores automatic command bounds.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned canvas item identity.
+- `useCustomRect`: True to replace automatic drawing bounds; false to restore them.
+- `rect`: Finite local rectangle used for custom bounds.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-698657dd3ca6"></a>
+### `CanvasItemSetDefaultTextureFilter(Electron2D.RID, Electron2D.TextureFilter)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetDefaultTextureFilter(Electron2D.RID item, Electron2D.TextureFilter filter)
+```
+
+#### Summary
+
+Sets native filtering with the shared typed canvas sampler contract.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned canvas item identity.
+- `filter`: Shared typed filter; ParentNode inherits and Max is rejected.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-51faed3d3a3d"></a>
+### `CanvasItemSetDefaultTextureRepeat(Electron2D.RID, Electron2D.TextureRepeat)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetDefaultTextureRepeat(Electron2D.RID item, Electron2D.TextureRepeat repeat)
+```
+
+#### Summary
+
+Sets native addressing with the shared typed canvas sampler contract.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned canvas item identity.
+- `repeat`: Shared typed repeat mode; ParentNode inherits and Max is rejected.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-b31a54028057"></a>
+### `CanvasItemSetDistanceFieldMode(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetDistanceFieldMode(Electron2D.RID item, System.Boolean enabled)
+```
+
+#### Summary
+
+Enables multichannel signed-distance-field decoding for this item's textured drawing.
+
+#### Remarks
+
+The renderer-session flag applies to this item, without inheritance or geometry rerecording. Ordinary image commands use pixel range four and no outline. Explicit LCD/MSDF drawing keeps its own decoding parameters. Untextured drawing is unchanged. State clears at renderer teardown. Shader materials consume decoded incoming color while explicit texture reads retain encoded values. Compatibility cannot execute distance-field decoding and rejects submitted encoded drawing.
+
+#### Parameters
+
+- `item`: A live scene or caller-owned canvas item identity.
+- `enabled`: True to decode ordinary image commands as MSDF; false restores ordinary sampling.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity is absent, disposed or not a canvas item.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject mutation.
+
+<a id="member-5be37ec599b9"></a>
+### `CanvasItemSetDrawBehindParent(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetDrawBehindParent(Electron2D.RID item, System.Boolean enabled)
+```
+
+#### Summary
+
+Selects drawing before the render parent at equal Z.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned canvas item identity.
+- `enabled`: Whether the named renderer behavior is enabled.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-4b12b90cea53"></a>
+### `CanvasItemSetDrawIndex(Electron2D.RID, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetDrawIndex(Electron2D.RID item, System.Int32 index)
+```
+
+#### Summary
+
+Sets signed stable order among equal-Y/equal-Z render siblings without changing Node order.
+
+#### Remarks
+
+Uses copied retained commands in the active owner session. Source-node getters, input and processing remain authored; source redraw replaces native command edits.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned item RID.
+- `index`: Signed renderer order, with stable ties.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A live identity, finite value or geometry/channel count is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-c0f220ca0b79"></a>
+### `CanvasItemSetInstanceShaderParameter(Electron2D.RID, System.String, Nullable<T>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetInstanceShaderParameter<T>(Electron2D.RID instance, System.String parameter, Nullable<T> value)
+```
+
+#### Summary
+
+Sets a copied scalar/vector instance uniform on a live scene or retained canvas item.
+
+#### Parameters
+
+- `instance`: Live item identity.
+- `parameter`: Case-sensitive parameter name.
+- `value`: Copied override, or null to restore the shader default.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity, name, type or value is invalid.
+- `T:System.InvalidOperationException`: No renderer, wrong owner or capture mutation.
+
+<a id="member-f10faefd65b7"></a>
+### `CanvasItemSetInterpolated(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetInterpolated(Electron2D.RID item, System.Boolean interpolated)
+```
+
+#### Summary
+
+Selects physics-tick presentation interpolation for a retained canvas item.
+
+#### Remarks
+
+Caller-owned items default to enabled; scene items follow their authored node policy until overridden. History is renderer-session state and does not change authored getters or PackedScene data. A changed authored interpolation policy republishes affected scene items. Transform writes update the current endpoint; reset after a discontinuous move to remove its presentation trail.
+
+#### Parameters
+
+- `item`: A live scene or caller-owned item.
+- `interpolated`: Whether to interpolate while its scene enables physics interpolation.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity is invalid.
+- `T:System.InvalidOperationException`: The renderer is unavailable or owner/capture/lifetime rules reject mutation.
+
+<a id="member-4e4c592ca551"></a>
+### `CanvasItemSetLightMask(Electron2D.RID, System.UInt32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetLightMask(Electron2D.RID item, System.UInt32 lightMask)
+```
+
+#### Summary
+
+Sets point-light receiving membership for a retained or scene canvas item.
+
+#### Parameters
+
+- `item`: Live canvas item identity.
+- `lightMask`: Receiving membership; directional lights ignore this mask.
+
+<a id="member-cca559f5cca1"></a>
+### `CanvasItemSetMaterial(Electron2D.RID, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetMaterial(Electron2D.RID item, Electron2D.RID material)
+```
+
+#### Summary
+
+Selects a live material RID for native replay without changing authored CanvasItem.Material; empty selects ordinary drawing.
+
+#### Parameters
+
+- `item`: Live owned or source canvas item identity.
+- `material`: A live owned or borrowed programmable or built-in material identity, or empty.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, parameter, destination or payload is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-2219fb58c647"></a>
+### `CanvasItemSetModulate(Electron2D.RID, Electron2D.Color)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetModulate(Electron2D.RID item, Electron2D.Color color)
+```
+
+#### Summary
+
+Sets finite native modulation inherited by render descendants.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned canvas item identity.
+- `color`: Finite canvas modulation color.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-d7a0ac8cbe65"></a>
+### `CanvasItemSetParent(Electron2D.RID, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetParent(Electron2D.RID item, Electron2D.RID parent)
+```
+
+#### Summary
+
+Sets the native render parent to a live canvas/item RID or detaches with an empty identity; scene Node.Parent is unchanged.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned canvas item identity.
+- `parent`: Live canvas or item RID, or empty to detach without freeing children.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-0107ed4c7405"></a>
+### `CanvasItemSetSelfModulate(Electron2D.RID, Electron2D.Color)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetSelfModulate(Electron2D.RID item, Electron2D.Color color)
+```
+
+#### Summary
+
+Sets finite native modulation for this item only.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned canvas item identity.
+- `color`: Finite modulation color; null for mesh commands means opaque white.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-fa5ef96eecf0"></a>
+### `CanvasItemSetSortChildrenByY(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetSortChildrenByY(Electron2D.RID item, System.Boolean enabled)
+```
+
+#### Summary
+
+Selects stable ascending Y order for render children.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned canvas item identity.
+- `enabled`: Whether the named renderer behavior is enabled.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-9c8ce98df07e"></a>
+### `CanvasItemSetTransform(Electron2D.RID, Electron2D.Transform)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetTransform(Electron2D.RID item, Electron2D.Transform transform)
+```
+
+#### Summary
+
+Sets a finite native local render transform without changing the scene authoring transform.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned canvas item identity.
+- `transform`: Finite local transform; null for mesh commands means identity.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-ea0ff062a4ef"></a>
+### `CanvasItemSetUseParentMaterial(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetUseParentMaterial(Electron2D.RID item, System.Boolean enabled)
+```
+
+#### Summary
+
+Selects material inheritance from the native render parent without changing the authored flag.
+
+#### Parameters
+
+- `item`: Live owned or source canvas item RID.
+- `enabled`: True to inherit the native parent's borrowed material; false selects the item's own material.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity is absent or disposed.
+- `T:System.InvalidOperationException`: Ownership, unavailable service or submission rules reject the operation.
+
+<a id="member-28b1ae9d74f1"></a>
+### `CanvasItemSetVisibilityLayer(Electron2D.RID, System.UInt32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetVisibilityLayer(Electron2D.RID item, System.UInt32 layer)
+```
+
+#### Summary
+
+Sets the native 32-bit visibility mask used by each destination viewport without changing authored getters.
+
+#### Remarks
+
+Uses copied retained commands in the active owner session. Source-node getters, input and processing remain authored; source redraw replaces native command edits.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned item RID.
+- `layer`: Native 32-bit mask; zero culls geometry.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A live identity, finite value or geometry/channel count is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-531ce44f9382"></a>
+### `CanvasItemSetVisibilityNotifier(Electron2D.RID, System.Boolean, Electron2D.Rect2, System.Action, System.Action)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetVisibilityNotifier(Electron2D.RID item, System.Boolean enable, Electron2D.Rect2 area, System.Action entered, System.Action exited)
+```
+
+#### Summary
+
+Enables or removes render visibility callbacks on a retained canvas item.
+
+#### Remarks
+
+Uses conservative bounds, parent visibility/modulation, cull layers and clipping, without occlusion testing. State starts false and commits once across all viewports after successful backend submission. Callbacks run on the renderer owner before FramePostDraw; later transitions are attempted after failures. Updating bounds/callbacks preserves current state and cancels stale queued delivery. Disable/free/disposal clear callbacks without an exit notification. This is runtime state and is not stored in packed scenes.
+
+#### Parameters
+
+- `item`: A live owned or borrowed canvas item in the active renderer.
+- `enable`: True to enable sampling; false to remove the notification silently.
+- `area`: Finite local bounds extending command/custom bounds; ignored when disabled.
+- `entered`: Optional callback after any submitted viewport first includes the item.
+- `exited`: Optional callback after a submitted frame includes the item in no viewport.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: Enabled bounds or their endpoint are nonfinite.
+- `T:System.InvalidOperationException`: The renderer is absent, the RID/owner is invalid, or mutation occurs during native submission, shutdown or generated tile ownership.
+
+<a id="member-7e598d6ad18d"></a>
+### `CanvasItemSetVisible(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetVisible(Electron2D.RID item, System.Boolean visible)
+```
+
+#### Summary
+
+Sets native visibility, inherited through render parents.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned canvas item identity.
+- `visible`: Native visibility, inherited by render descendants.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-002114bc797b"></a>
+### `CanvasItemSetZAsRelativeToParent(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetZAsRelativeToParent(Electron2D.RID item, System.Boolean enabled)
+```
+
+#### Summary
+
+Selects clamped render-parent Z accumulation instead of absolute Z.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned canvas item identity.
+- `enabled`: Whether the named renderer behavior is enabled.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-99677a711533"></a>
+### `CanvasItemSetZIndex(Electron2D.RID, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemSetZIndex(Electron2D.RID item, System.Int32 zIndex)
+```
+
+#### Summary
+
+Sets native Z within the canvas item supported range.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned canvas item identity.
+- `zIndex`: Native Z from -4096 through 4096, inclusive.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-6b7c6eb8c38c"></a>
+### `CanvasItemTransformPhysicsInterpolation(Electron2D.RID, Electron2D.Transform)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasItemTransformPhysicsInterpolation(Electron2D.RID item, Electron2D.Transform transform)
+```
+
+#### Summary
+
+Left-multiplies both presentation endpoints and the current retained transform by a finite coordinate change.
+
+#### Remarks
+
+Supports shifting origins without creating a new interpolation trail. Authored scene transforms remain unchanged. Nonfinite inputs or products reject before committing any endpoint or retained transform.
+
+#### Parameters
+
+- `item`: A live scene or caller-owned item.
+- `transform`: The finite coordinate change, including singular transforms.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity, transform or a resulting matrix is invalid.
+- `T:System.InvalidOperationException`: The renderer is unavailable or owner/capture/lifetime rules reject mutation.
+
+<a id="member-d5497b1a1925"></a>
+### `CanvasLightAttachToCanvas(Electron2D.RID, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightAttachToCanvas(Electron2D.RID light, Electron2D.RID canvas)
+```
+
+#### Summary
+
+Attaches a retained light to a borrowed canvas or detaches it with an empty identity.
+
+#### Parameters
+
+- `light`: Live server-owned light.
+- `canvas`: Live borrowed canvas, or empty to detach.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-2a4f7ecb60df"></a>
+### `CanvasLightCreate()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID CanvasLightCreate()
+```
+
+#### Summary
+
+Creates a retained point light owned until FreeRID or renderer shutdown.
+
+#### Returns
+
+A stable caller-owned identity.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-d6092d54fdc0"></a>
+### `CanvasLightOccluderAttachToCanvas(Electron2D.RID, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightOccluderAttachToCanvas(Electron2D.RID occluder, Electron2D.RID canvas)
+```
+
+#### Summary
+
+Attaches an occluder to a borrowed canvas or detaches it.
+
+#### Parameters
+
+- `occluder`: Live server-owned occluder.
+- `canvas`: Live borrowed canvas, or empty to detach.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-36541f932121"></a>
+### `CanvasLightOccluderCreate()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID CanvasLightOccluderCreate()
+```
+
+#### Summary
+
+Creates a retained contour placement owned until FreeRID or shutdown.
+
+#### Returns
+
+A stable caller-owned identity.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-26679a4e5cb1"></a>
+### `CanvasLightOccluderResetPhysicsInterpolation(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightOccluderResetPhysicsInterpolation(Electron2D.RID occluder)
+```
+
+#### Summary
+
+Resets previous and current presentation snapshots to the canonical transform.
+
+#### Parameters
+
+- `occluder`: Owned identity.
+
+<a id="member-fd0fe9bff0d3"></a>
+### `CanvasLightOccluderSetAsSDFCollision(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightOccluderSetAsSDFCollision(Electron2D.RID occluder, System.Boolean enable)
+```
+
+#### Summary
+
+Sets the retained occluder's SDFCollision for the next frame.
+
+#### Parameters
+
+- `occluder`: Live server-owned occluder.
+- `enable`: Typed contour placement setting.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-55f091e56ce4"></a>
+### `CanvasLightOccluderSetEnabled(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightOccluderSetEnabled(Electron2D.RID occluder, System.Boolean enabled)
+```
+
+#### Summary
+
+Sets the retained occluder's Visible for the next frame.
+
+#### Parameters
+
+- `occluder`: Live server-owned occluder.
+- `enabled`: Typed contour placement setting.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-8d85bf2ee7ed"></a>
+### `CanvasLightOccluderSetInterpolated(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightOccluderSetInterpolated(Electron2D.RID occluder, System.Boolean interpolated)
+```
+
+#### Summary
+
+Selects presentation interpolation between scene physics snapshots.
+
+#### Parameters
+
+- `occluder`: Owned identity.
+- `interpolated`: Whether to interpolate while the owning tree enables physics interpolation.
+
+<a id="member-f13c18021369"></a>
+### `CanvasLightOccluderSetLightMask(Electron2D.RID, System.UInt32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightOccluderSetLightMask(Electron2D.RID occluder, System.UInt32 mask)
+```
+
+#### Summary
+
+Sets the retained occluder's OccluderLightMask for the next frame.
+
+#### Parameters
+
+- `occluder`: Live server-owned occluder.
+- `mask`: Typed contour placement setting.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-14a315aa159f"></a>
+### `CanvasLightOccluderSetPolygon(Electron2D.RID, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightOccluderSetPolygon(Electron2D.RID occluder, Electron2D.RID polygon)
+```
+
+#### Summary
+
+Assigns a borrowed contour or clears the placement.
+
+#### Parameters
+
+- `occluder`: Owned placement.
+- `polygon`: Live borrowed contour identity, or empty.
+
+<a id="member-ea5748cbc5ad"></a>
+### `CanvasLightOccluderSetTransform(Electron2D.RID, Electron2D.Transform)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightOccluderSetTransform(Electron2D.RID occluder, Electron2D.Transform transform)
+```
+
+#### Summary
+
+Sets the retained occluder's Transform for the next frame.
+
+#### Parameters
+
+- `occluder`: Live server-owned occluder.
+- `transform`: Typed contour placement setting.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-3ac67d22c6ef"></a>
+### `CanvasLightOccluderTransformPhysicsInterpolation(Electron2D.RID, Electron2D.Transform)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightOccluderTransformPhysicsInterpolation(Electron2D.RID occluder, Electron2D.Transform transform)
+```
+
+#### Summary
+
+Rebases both presentation snapshots and the canonical retained transform atomically.
+
+#### Parameters
+
+- `occluder`: Owned identity.
+- `transform`: Finite transform applied to both snapshots and the canonical transform.
+
+<a id="member-70c59abdd7f3"></a>
+### `CanvasLightResetPhysicsInterpolation(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightResetPhysicsInterpolation(Electron2D.RID light)
+```
+
+#### Summary
+
+Resets previous and current presentation snapshots to the canonical transform.
+
+#### Parameters
+
+- `light`: Owned identity.
+
+<a id="member-07407e1210b7"></a>
+### `CanvasLightSetBlendMode(Electron2D.RID, Electron2D.LightBlendMode)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightSetBlendMode(Electron2D.RID light, Electron2D.LightBlendMode mode)
+```
+
+#### Summary
+
+Sets the retained light's BlendMode for the next frame.
+
+#### Parameters
+
+- `light`: Live server-owned light.
+- `mode`: Typed light setting; undefined enum or nonfinite values are rejected.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-3e93e7576c25"></a>
+### `CanvasLightSetColor(Electron2D.RID, Electron2D.Color)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightSetColor(Electron2D.RID light, Electron2D.Color color)
+```
+
+#### Summary
+
+Sets the retained light's Color for the next frame.
+
+#### Parameters
+
+- `light`: Live server-owned light.
+- `color`: Typed light setting; undefined enum or nonfinite values are rejected.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-83c8aa57067f"></a>
+### `CanvasLightSetEnabled(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightSetEnabled(Electron2D.RID light, System.Boolean enabled)
+```
+
+#### Summary
+
+Sets the retained light's Enabled for the next frame.
+
+#### Parameters
+
+- `light`: Live server-owned light.
+- `enabled`: Typed light setting; undefined enum or nonfinite values are rejected.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-3c93a695a8b2"></a>
+### `CanvasLightSetEnergy(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightSetEnergy(Electron2D.RID light, System.Single energy)
+```
+
+#### Summary
+
+Sets the retained light's Energy for the next frame.
+
+#### Parameters
+
+- `light`: Live server-owned light.
+- `energy`: Typed light setting; undefined enum or nonfinite values are rejected.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-ad7ff1b450cf"></a>
+### `CanvasLightSetHeight(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightSetHeight(Electron2D.RID light, System.Single height)
+```
+
+#### Summary
+
+Sets the retained light's Height for the next frame.
+
+#### Parameters
+
+- `light`: Live server-owned light.
+- `height`: Typed light setting; undefined enum or nonfinite values are rejected.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-10f19304a49c"></a>
+### `CanvasLightSetInterpolated(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightSetInterpolated(Electron2D.RID light, System.Boolean interpolated)
+```
+
+#### Summary
+
+Selects presentation interpolation between scene physics snapshots.
+
+#### Parameters
+
+- `light`: Owned identity.
+- `interpolated`: Whether to interpolate while the owning tree enables physics interpolation.
+
+<a id="member-f71e3694a8f2"></a>
+### `CanvasLightSetItemCullMask(Electron2D.RID, System.UInt32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightSetItemCullMask(Electron2D.RID light, System.UInt32 mask)
+```
+
+#### Summary
+
+Sets the retained light's RangeItemCullMask for the next frame.
+
+#### Parameters
+
+- `light`: Live server-owned light.
+- `mask`: Typed light setting; undefined enum or nonfinite values are rejected.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-b0cb35f5081c"></a>
+### `CanvasLightSetItemShadowCullMask(Electron2D.RID, System.UInt32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightSetItemShadowCullMask(Electron2D.RID light, System.UInt32 mask)
+```
+
+#### Summary
+
+Sets the retained light's ShadowItemCullMask for the next frame.
+
+#### Parameters
+
+- `light`: Live server-owned light.
+- `mask`: Typed light setting; undefined enum or nonfinite values are rejected.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-1402ac258f04"></a>
+### `CanvasLightSetLayerRange(Electron2D.RID, System.Int32, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightSetLayerRange(Electron2D.RID light, System.Int32 minLayer, System.Int32 maxLayer)
+```
+
+#### Summary
+
+Sets inclusive receiving canvas-layer bounds; reversed ranges receive no illumination.
+
+#### Parameters
+
+- `light`: Owned light.
+- `minLayer`: Minimum layer.
+- `maxLayer`: Maximum layer.
+
+<a id="member-a719d460f716"></a>
+### `CanvasLightSetMode(Electron2D.RID, Electron2D.CanvasLightMode)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightSetMode(Electron2D.RID light, Electron2D.CanvasLightMode mode)
+```
+
+#### Summary
+
+Selects point-mask or directional illumination without changing the identity.
+
+#### Parameters
+
+- `light`: Live server-owned light.
+- `mode`: Defined light mode.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-3aa359307e67"></a>
+### `CanvasLightSetShadowColor(Electron2D.RID, Electron2D.Color)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightSetShadowColor(Electron2D.RID light, Electron2D.Color color)
+```
+
+#### Summary
+
+Sets the retained light's ShadowColor for the next frame.
+
+#### Parameters
+
+- `light`: Live server-owned light.
+- `color`: Typed light setting; undefined enum or nonfinite values are rejected.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-2a4dc1fbb331"></a>
+### `CanvasLightSetShadowEnabled(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightSetShadowEnabled(Electron2D.RID light, System.Boolean enabled)
+```
+
+#### Summary
+
+Sets the retained light's ShadowEnabled for the next frame.
+
+#### Parameters
+
+- `light`: Live server-owned light.
+- `enabled`: Typed light setting; undefined enum or nonfinite values are rejected.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-522175289952"></a>
+### `CanvasLightSetShadowFilter(Electron2D.RID, Electron2D.LightShadowFilter)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightSetShadowFilter(Electron2D.RID light, Electron2D.LightShadowFilter filter)
+```
+
+#### Summary
+
+Sets the retained light's ShadowFilter for the next frame.
+
+#### Parameters
+
+- `light`: Live server-owned light.
+- `filter`: Typed light setting; undefined enum or nonfinite values are rejected.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-8adfc22cc1fb"></a>
+### `CanvasLightSetShadowSmooth(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightSetShadowSmooth(Electron2D.RID light, System.Single smooth)
+```
+
+#### Summary
+
+Sets the retained light's ShadowFilterSmooth for the next frame.
+
+#### Parameters
+
+- `light`: Live server-owned light.
+- `smooth`: Typed light setting; undefined enum or nonfinite values are rejected.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-c01810a82279"></a>
+### `CanvasLightSetTexture(Electron2D.RID, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightSetTexture(Electron2D.RID light, Electron2D.RID texture)
+```
+
+#### Summary
+
+Assigns the borrowed light mask or clears it.
+
+#### Parameters
+
+- `light`: Owned light.
+- `texture`: Ordinary borrowed texture, or empty.
+
+<a id="member-af3670134b6b"></a>
+### `CanvasLightSetTextureOffset(Electron2D.RID, Electron2D.Vector2)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightSetTextureOffset(Electron2D.RID light, Electron2D.Vector2 offset)
+```
+
+#### Summary
+
+Sets the retained light's Offset for the next frame.
+
+#### Parameters
+
+- `light`: Live server-owned light.
+- `offset`: Typed light setting; undefined enum or nonfinite values are rejected.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-d8ac1718f1ac"></a>
+### `CanvasLightSetTextureScale(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightSetTextureScale(Electron2D.RID light, System.Single scale)
+```
+
+#### Summary
+
+Sets the retained light's TextureScale for the next frame.
+
+#### Parameters
+
+- `light`: Live server-owned light.
+- `scale`: Typed light setting; undefined enum or nonfinite values are rejected.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-7df963e6aa7d"></a>
+### `CanvasLightSetTransform(Electron2D.RID, Electron2D.Transform)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightSetTransform(Electron2D.RID light, Electron2D.Transform transform)
+```
+
+#### Summary
+
+Sets the retained light's Transform for the next frame.
+
+#### Parameters
+
+- `light`: Live server-owned light.
+- `transform`: Typed light setting; undefined enum or nonfinite values are rejected.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-10a014d44218"></a>
+### `CanvasLightSetZRange(Electron2D.RID, System.Int32, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightSetZRange(Electron2D.RID light, System.Int32 minZ, System.Int32 maxZ)
+```
+
+#### Summary
+
+Sets inclusive receiving item Z bounds.
+
+#### Parameters
+
+- `light`: Owned light.
+- `minZ`: Minimum Z.
+- `maxZ`: Maximum Z.
+
+<a id="member-2abe6896fcdd"></a>
+### `CanvasLightTransformPhysicsInterpolation(Electron2D.RID, Electron2D.Transform)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasLightTransformPhysicsInterpolation(Electron2D.RID light, Electron2D.Transform transform)
+```
+
+#### Summary
+
+Rebases both presentation snapshots and the canonical retained transform atomically.
+
+#### Parameters
+
+- `light`: Owned identity.
+- `transform`: Finite transform applied to both snapshots and the canonical transform.
+
+<a id="member-b93a7cf28d30"></a>
+### `CanvasOccluderPolygonCreate()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID CanvasOccluderPolygonCreate()
+```
+
+#### Summary
+
+Creates an empty retained contour owned until FreeRID or shutdown.
+
+#### Returns
+
+A stable caller-owned identity.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-cdedf3a8cb02"></a>
+### `CanvasOccluderPolygonSetCullMode(Electron2D.RID, Electron2D.OccluderCullMode)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasOccluderPolygonSetCullMode(Electron2D.RID occluderPolygon, Electron2D.OccluderCullMode mode)
+```
+
+#### Summary
+
+Sets which directed edges of a retained polygon cast shadows.
+
+#### Parameters
+
+- `occluderPolygon`: Owned polygon.
+- `mode`: Defined shared culling mode.
+
+<a id="member-f3ff6f7aee5b"></a>
+### `CanvasOccluderPolygonSetShape(Electron2D.RID, Electron2D.Vector2[], System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasOccluderPolygonSetShape(Electron2D.RID occluderPolygon, Electron2D.Vector2[] shape, System.Boolean closed)
+```
+
+#### Summary
+
+Copies a finite contour and its closing-edge policy.
+
+#### Parameters
+
+- `occluderPolygon`: Owned polygon.
+- `shape`: Copied finite local points.
+- `closed`: Whether to connect last and first points.
+
+<a id="member-1a6f29d635f9"></a>
+### `CanvasSetItemMirroring(Electron2D.RID, Electron2D.RID, Electron2D.Vector2)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasSetItemMirroring(Electron2D.RID canvas, Electron2D.RID item, Electron2D.Vector2 mirroring)
+```
+
+#### Summary
+
+Repeats a direct canvas child and its render descendants once along each nonzero finite axis.
+
+#### Parameters
+
+- `canvas`: Live borrowed or caller-owned canvas identity.
+- `item`: Live scene or caller-owned canvas item identity.
+- `mirroring`: Finite local period; each nonzero axis adds one repeated root subtree in the item rendered basis.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-df680844fd0f"></a>
+### `CanvasSetItemRepeat(Electron2D.RID, Electron2D.Vector2, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasSetItemRepeat(Electron2D.RID item, Electron2D.Vector2 repeatSize, System.Int32 repeatTimes)
+```
+
+#### Summary
+
+Repeats an item and its render descendants around its origin along each nonzero local axis.
+
+#### Remarks
+
+An enabled axis draws repeatTimes plus one copies starting at minus floor(repeatTimes / 2). Descendants use the nearest enabled repeat source; nested sources replace inherited repetition. State belongs to the renderer session, follows reparenting and is not scene authoring storage.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned canvas item identity.
+- `repeatSize`: Finite local displacement; negative components reverse the corresponding axis.
+- `repeatTimes`: Nonnegative additional copies per enabled axis. Zero disables this item's repeat source.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity is invalid or repeatSize is nonfinite.
+- `T:System.ArgumentOutOfRangeException`: repeatTimes is negative.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-89a44ccdf834"></a>
+### `CanvasSetModulate(Electron2D.RID, Electron2D.Color)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasSetModulate(Electron2D.RID canvas, Electron2D.Color color)
+```
+
+#### Summary
+
+Sets finite canvas-wide native modulation.
+
+#### Parameters
+
+- `canvas`: Live borrowed or caller-owned canvas identity.
+- `color`: Finite modulation color; null for mesh commands means opaque white.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-d87c90d95d99"></a>
+### `CanvasTextureCreate()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID CanvasTextureCreate()
+```
+
+#### Summary
+
+Creates a retained multichannel canvas texture owned until FreeRID or shutdown.
+
+#### Returns
+
+A stable caller-owned identity.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-72b062704f94"></a>
+### `CanvasTextureSetChannel(Electron2D.RID, Electron2D.CanvasTextureChannel, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasTextureSetChannel(Electron2D.RID canvasTexture, Electron2D.CanvasTextureChannel channel, Electron2D.RID texture)
+```
+
+#### Summary
+
+Assigns a borrowed texture channel or clears it with an empty identity.
+
+#### Parameters
+
+- `canvasTexture`: Live server-owned canvas texture.
+- `channel`: Defined channel.
+- `texture`: Live ordinary texture identity, or empty.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-f59c99d38006"></a>
+### `CanvasTextureSetShadingParameters(Electron2D.RID, Electron2D.Color, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasTextureSetShadingParameters(Electron2D.RID canvasTexture, Electron2D.Color baseColor, System.Single shininess)
+```
+
+#### Summary
+
+Sets reflection color and exponent controls of a retained canvas texture.
+
+#### Parameters
+
+- `canvasTexture`: Owned canvas texture.
+- `baseColor`: Finite specular multiplier.
+- `shininess`: Finite exponent control.
+
+<a id="member-da7d43cd32dd"></a>
+### `CanvasTextureSetTextureFilter(Electron2D.RID, Electron2D.TextureFilter)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasTextureSetTextureFilter(Electron2D.RID canvasTexture, Electron2D.TextureFilter filter)
+```
+
+#### Summary
+
+Sets retained canvas texture TextureFilter independently of the drawing item.
+
+#### Parameters
+
+- `canvasTexture`: Live server-owned canvas texture.
+- `filter`: Shared typed setting; Max is rejected.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-86d39cee8b86"></a>
+### `CanvasTextureSetTextureRepeat(Electron2D.RID, Electron2D.TextureRepeat)`
+
+Kind: `method`
+
+```csharp
+public static System.Void CanvasTextureSetTextureRepeat(Electron2D.RID canvasTexture, Electron2D.TextureRepeat repeat)
+```
+
+#### Summary
+
+Sets retained canvas texture TextureRepeat independently of the drawing item.
+
+#### Parameters
+
+- `canvasTexture`: Live server-owned canvas texture.
+- `repeat`: Shared typed setting; Max is rejected.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The active renderer, owner thread or resource ownership rules reject the operation.
+
+<a id="member-130b38de0115"></a>
+### `CreateLocalRenderingDevice()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RenderingDevice CreateLocalRenderingDevice()
+```
+
+#### Summary
+
+Creates an independent owner-thread compute device.
+
+#### Remarks
+
+Does not require a running canvas renderer. Device and platform initialization failures propagate; the caller may separately select a CPU algorithm. Dispose the device after all submitted work is complete.
+
+#### Returns
+
+A caller-owned local device whose resources are private to it.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The platform cannot create a compute-capable device.
+
+<a id="member-d5eab726b182"></a>
+### `DebugCanvasItemGetRect(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Rect2 DebugCanvasItemGetRect(Electron2D.RID item)
+```
+
+#### Summary
+
+Returns current custom or automatic local command bounds.
+
+#### Returns
+
+The finite local rectangle; empty without drawing commands.
+
+#### Parameters
+
+- `item`: Live scene or caller-owned canvas item identity.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
 <a id="member-ff272a0febf8"></a>
 ### `Dispose(System.Boolean)`
 
@@ -176,6 +2855,54 @@ Kind: `method`
 ```csharp
 protected override System.Void Dispose(System.Boolean disposing)
 ```
+
+<a id="member-1970e5517355"></a>
+### `ForceDraw(System.Boolean, System.Double)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ForceDraw(System.Boolean swapBuffers = true, System.Double frameStep = 0)
+```
+
+#### Summary
+
+Draws the active native scene immediately, including eligible offscreen viewports.
+
+#### Remarks
+
+Runs on the native owner thread and bypasses RenderLoopEnabled. It does not advance process or physics callbacks. Uses the same retained canvas, materials, compute/readback and visibility pipeline as an automatic frame.
+
+#### Parameters
+
+- `swapBuffers`: Presents the root window when true; false still renders its texture.
+- `frameStep`: Finite nonnegative increment of the rendering clock, independent of scene processing.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The rendering step is negative, nonfinite or overflows the clock.
+- `T:System.InvalidOperationException`: No active native scene exists, the caller is off-owner or a frame is already executing.
+
+<a id="member-9ca98ff3b0b6"></a>
+### `ForceSync()`
+
+Kind: `method`
+
+```csharp
+public static System.Void ForceSync()
+```
+
+#### Summary
+
+Submits pending renderer compute work and waits for prior GPU operations to complete.
+
+#### Remarks
+
+First drains queued render-thread actions. The synchronization itself does not draw, present or consume completed-frame requests; user actions retain their ordinary operations. This cold blocking operation has a synchronization cost. Use the native owner outside capture/submission, or after a frame has completed. Selected action errors propagate after native synchronization/readback completion; several errors aggregate.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No renderer exists, the caller is off-owner or a frame is still being captured/submitted.
 
 <a id="member-690d526dcfb1"></a>
 ### `FreeRID(Electron2D.RID)`
@@ -188,15 +2915,15 @@ public static System.Void FreeRID(Electron2D.RID rid)
 
 #### Summary
 
-Releases a caller-owned rendering texture or mesh identity.
+Releases a caller-owned rendering texture, mesh, instance, palette, shader, material, canvas, canvas-item or offscreen viewport identity.
 
 #### Remarks
 
-Resource-owned identities must be released by their resource. Retained commands stop drawing freed server textures; drawing a disposed mesh reports the borrowed-resource lifetime error.
+Resource-owned identities must be released by their resource. Retained commands stop drawing freed server textures; drawing a disposed mesh reports the borrowed-resource lifetime error. Freed palettes restore unskinned geometry. Freed materials select ordinary canvas colors; freeing a shader clears its owned material bindings. Freeing a canvas/item disconnects its render children without freeing their identities; they can be reparented. Borrowed scene canvas/skeleton identities remain scene-owned. Owned viewport release retires its native targets and texture view and detaches rendering children; scene viewports remain scene-owned. Active palette replay forbids free.
 
 #### Parameters
 
-- `rid`: A live texture or mesh RID owned by this renderer.
+- `rid`: A live supported RID owned by this renderer.
 
 #### Exceptions
 
@@ -274,13 +3001,1055 @@ The current clear color, initialized from ProjectSettings.DefaultClearColor.
 - `T:System.ObjectDisposedException`: The service is disposed.
 - `T:System.InvalidOperationException`: The native service is not active.
 
-<a id="member-4bac72300e63"></a>
-### `MeshAddSurfaceFromArrays(Electron2D.RID, Electron2D.Mesh.PrimitiveType, Electron2D.MeshSurfaceData, Electron2D.Mesh.ArrayFormat)`
+<a id="member-9b6f60433cc0"></a>
+### `GetRenderingDevice()`
 
 Kind: `method`
 
 ```csharp
-public static System.Void MeshAddSurfaceFromArrays(Electron2D.RID mesh, Electron2D.Mesh.PrimitiveType primitive, Electron2D.MeshSurfaceData arrays, Electron2D.Mesh.ArrayFormat flags = None)
+public static Electron2D.RenderingDevice GetRenderingDevice()
+```
+
+#### Summary
+
+Gets the retained GPU rendering device of this active rendering session.
+
+#### Remarks
+
+Record compute work on the scene owner thread. The renderer submits it before canvas drawing; explicit Submit/Sync and public disposal belong to local devices. The retained device expires at shutdown.
+
+#### Returns
+
+The renderer-owned device, or null for an unavailable or compatibility renderer.
+
+<a id="member-4a884c78fdb7"></a>
+### `GetRenderingInfo(Electron2D.RenderingServer.RenderingInfo)`
+
+Kind: `method`
+
+```csharp
+public static System.Int64 GetRenderingInfo(Electron2D.RenderingServer.RenderingInfo info)
+```
+
+#### Summary
+
+Reads a completed aggregate canvas count without creating or synchronizing a renderer.
+
+#### Remarks
+
+Safe on any thread and allocation-free. Only successfully submitted viewport frames contribute; skipped/failed frames retain the prior aggregate. Publication precedes completion callbacks. Counts follow Viewport.GetRenderInfo, including indirect capacity budgets and exclusion of internal/replayed native passes. Several independent reads are not an atomic snapshot. Device memory and pipeline accounting have separate producers.
+
+#### Returns
+
+Zero without an active session; otherwise its last completed frame count.
+
+#### Parameters
+
+- `info`: An implemented aggregate selector.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The selector is not implemented.
+
+<a id="member-e92961d2116f"></a>
+### `GetShaderParameterList(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Collections.Generic.IReadOnlyList<Electron2D.PropertyDescriptor> GetShaderParameterList(Electron2D.RID shader)
+```
+
+#### Summary
+
+Returns the immutable typed reflected user-parameter catalog of a live canvas program.
+
+#### Returns
+
+The immutable typed user-parameter descriptors for the current program.
+
+#### Parameters
+
+- `shader`: Live owned/borrowed shader identity as allowed by the operation; mutations require caller ownership.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, parameter, destination or payload is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-1a583bb83ea0"></a>
+### `GlobalShaderParameterAdd(System.String, Electron2D.RenderingServer.GlobalShaderParameterType, System.ReadOnlySpan<System.Single>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void GlobalShaderParameterAdd(System.String name, Electron2D.RenderingServer.GlobalShaderParameterType type, System.ReadOnlySpan<System.Single> value)
+```
+
+#### Summary
+
+Registers a copied numeric global matrix.
+
+#### Parameters
+
+- `name`: Exact case-sensitive nonblank global name.
+- `type`: The declared logical role.
+- `value`: Nine Mat3 or sixteen Mat4 finite elements in column-major order.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A name, type, shape or value is invalid.
+- `T:System.InvalidOperationException`: No renderer is active, the caller is not its owner, or a mutation reenters native submission.
+
+<a id="member-61275425b91e"></a>
+### `GlobalShaderParameterAdd(System.String, Electron2D.Texture)`
+
+Kind: `method`
+
+```csharp
+public static System.Void GlobalShaderParameterAdd(System.String name, Electron2D.Texture value)
+```
+
+#### Summary
+
+Registers a borrowed global ordinary texture.
+
+#### Parameters
+
+- `name`: Exact case-sensitive nonblank global name.
+- `value`: Borrowed image, or null until supplied. Removing the entry never disposes it.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A name, type, shape or value is invalid.
+- `T:System.InvalidOperationException`: No renderer is active, the caller is not its owner, or a mutation reenters native submission.
+
+<a id="member-5720a5432419"></a>
+### `GlobalShaderParameterAdd(System.String, Electron2D.TextureLayered)`
+
+Kind: `method`
+
+```csharp
+public static System.Void GlobalShaderParameterAdd(System.String name, Electron2D.TextureLayered value)
+```
+
+#### Summary
+
+Registers a borrowed global image array.
+
+#### Parameters
+
+- `name`: Exact case-sensitive nonblank global name.
+- `value`: Borrowed array, or null until supplied. Removing the entry never disposes it.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A name, type, shape or value is invalid.
+- `T:System.InvalidOperationException`: No renderer is active, the caller is not its owner, or a mutation reenters native submission.
+
+<a id="member-4b2929166f3f"></a>
+### `GlobalShaderParameterAdd(System.String, Electron2D.RenderingServer.GlobalShaderParameterType, T)`
+
+Kind: `method`
+
+```csharp
+public static System.Void GlobalShaderParameterAdd<T>(System.String name, Electron2D.RenderingServer.GlobalShaderParameterType type, T value)
+```
+
+#### Summary
+
+Registers a typed global scalar, vector, rectangle, color or planar basis.
+
+#### Remarks
+
+Duplicate names reject. Globals belong to the renderer session. Color is literal RGBA; Mat2 uses the Transform basis, while Transform2D also retains Origin.
+
+#### Parameters
+
+- `name`: Exact case-sensitive nonblank global name.
+- `type`: The declared logical role.
+- `value`: Copied base value.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A name, type, shape or value is invalid.
+- `T:System.InvalidOperationException`: No renderer is active, the caller is not its owner, or a mutation reenters native submission.
+
+<a id="member-ee7f497001df"></a>
+### `GlobalShaderParameterGet(System.String)`
+
+Kind: `method`
+
+```csharp
+public static T GlobalShaderParameterGet<T>(System.String name)
+```
+
+#### Summary
+
+Returns a copied typed base value, independently of its override.
+
+#### Returns
+
+The registered base value.
+
+#### Parameters
+
+- `name`: Exact case-sensitive nonblank global name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A name, type, shape or value is invalid.
+- `T:System.InvalidOperationException`: No renderer is active, the caller is not its owner, or a mutation reenters native submission.
+
+<a id="member-44d96d26dcbb"></a>
+### `GlobalShaderParameterGetLayeredTexture(System.String)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.TextureLayered GlobalShaderParameterGetLayeredTexture(System.String name)
+```
+
+#### Summary
+
+Returns the borrowed base image array, independently of its override.
+
+#### Returns
+
+The borrowed array, possibly null.
+
+#### Parameters
+
+- `name`: Exact case-sensitive nonblank global name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A name, type, shape or value is invalid.
+- `T:System.InvalidOperationException`: No renderer is active, the caller is not its owner, or a mutation reenters native submission.
+
+<a id="member-521a9ac25f80"></a>
+### `GlobalShaderParameterGetList()`
+
+Kind: `method`
+
+```csharp
+public static System.String[] GlobalShaderParameterGetList()
+```
+
+#### Summary
+
+Lists the registered global names in ordinal order.
+
+#### Returns
+
+An independent sorted array.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A name, type, shape or value is invalid.
+- `T:System.InvalidOperationException`: No renderer is active, the caller is not its owner, or a mutation reenters native submission.
+
+<a id="member-1370cd16b010"></a>
+### `GlobalShaderParameterGetMatrix(System.String)`
+
+Kind: `method`
+
+```csharp
+public static System.Single[] GlobalShaderParameterGetMatrix(System.String name)
+```
+
+#### Summary
+
+Returns copied column-major base matrix elements.
+
+#### Returns
+
+A new nine- or sixteen-element array.
+
+#### Parameters
+
+- `name`: Exact case-sensitive nonblank global name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A name, type, shape or value is invalid.
+- `T:System.InvalidOperationException`: No renderer is active, the caller is not its owner, or a mutation reenters native submission.
+
+<a id="member-8b131fb9d171"></a>
+### `GlobalShaderParameterGetMatrix(System.String, System.Span<System.Single>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void GlobalShaderParameterGetMatrix(System.String name, System.Span<System.Single> destination)
+```
+
+#### Summary
+
+Copies base matrix elements into caller storage.
+
+#### Parameters
+
+- `name`: Exact case-sensitive nonblank global name.
+- `destination`: Exact nine- or sixteen-element destination. A rejected size preserves it.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A name, type, shape or value is invalid.
+- `T:System.InvalidOperationException`: No renderer is active, the caller is not its owner, or a mutation reenters native submission.
+
+<a id="member-b14b2cad917f"></a>
+### `GlobalShaderParameterGetTexture(System.String)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Texture GlobalShaderParameterGetTexture(System.String name)
+```
+
+#### Summary
+
+Returns the borrowed ordinary base texture, independently of its override.
+
+#### Returns
+
+The borrowed image, possibly null.
+
+#### Parameters
+
+- `name`: Exact case-sensitive nonblank global name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A name, type, shape or value is invalid.
+- `T:System.InvalidOperationException`: No renderer is active, the caller is not its owner, or a mutation reenters native submission.
+
+<a id="member-d7583404d5ab"></a>
+### `GlobalShaderParameterGetType(System.String)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RenderingServer.GlobalShaderParameterType GlobalShaderParameterGetType(System.String name)
+```
+
+#### Summary
+
+Returns the declared logical role of a global parameter.
+
+#### Returns
+
+Its role, or Max when absent.
+
+#### Parameters
+
+- `name`: Exact case-sensitive nonblank global name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A name, type, shape or value is invalid.
+- `T:System.InvalidOperationException`: No renderer is active, the caller is not its owner, or a mutation reenters native submission.
+
+<a id="member-1981da44a68c"></a>
+### `GlobalShaderParameterRemove(System.String)`
+
+Kind: `method`
+
+```csharp
+public static System.Void GlobalShaderParameterRemove(System.String name)
+```
+
+#### Summary
+
+Removes a global declaration and its override.
+
+#### Remarks
+
+Absent names are harmless. A shader still using a removed name rejects on its next submission.
+
+#### Parameters
+
+- `name`: Exact case-sensitive nonblank global name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A name, type, shape or value is invalid.
+- `T:System.InvalidOperationException`: No renderer is active, the caller is not its owner, or a mutation reenters native submission.
+
+<a id="member-f53a3b36a044"></a>
+### `GlobalShaderParameterSet(System.String, Electron2D.Texture)`
+
+Kind: `method`
+
+```csharp
+public static System.Void GlobalShaderParameterSet(System.String name, Electron2D.Texture value)
+```
+
+#### Summary
+
+Updates a borrowed ordinary base texture while retaining any override.
+
+#### Parameters
+
+- `name`: Exact case-sensitive nonblank global name.
+- `value`: Borrowed image, possibly null.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A name, type, shape or value is invalid.
+- `T:System.InvalidOperationException`: No renderer is active, the caller is not its owner, or a mutation reenters native submission.
+
+<a id="member-7268c0cd5154"></a>
+### `GlobalShaderParameterSet(System.String, Electron2D.TextureLayered)`
+
+Kind: `method`
+
+```csharp
+public static System.Void GlobalShaderParameterSet(System.String name, Electron2D.TextureLayered value)
+```
+
+#### Summary
+
+Updates a borrowed base image array while retaining any override.
+
+#### Parameters
+
+- `name`: Exact case-sensitive nonblank global name.
+- `value`: Borrowed image array, possibly null.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A name, type, shape or value is invalid.
+- `T:System.InvalidOperationException`: No renderer is active, the caller is not its owner, or a mutation reenters native submission.
+
+<a id="member-6a44ce678fe4"></a>
+### `GlobalShaderParameterSet(System.String, System.ReadOnlySpan<System.Single>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void GlobalShaderParameterSet(System.String name, System.ReadOnlySpan<System.Single> value)
+```
+
+#### Summary
+
+Replaces copied base matrix elements while retaining any override.
+
+#### Parameters
+
+- `name`: Exact case-sensitive nonblank global name.
+- `value`: Exact finite column-major element sequence.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A name, type, shape or value is invalid.
+- `T:System.InvalidOperationException`: No renderer is active, the caller is not its owner, or a mutation reenters native submission.
+
+<a id="member-00108e9a8592"></a>
+### `GlobalShaderParameterSet(System.String, T)`
+
+Kind: `method`
+
+```csharp
+public static System.Void GlobalShaderParameterSet<T>(System.String name, T value)
+```
+
+#### Summary
+
+Updates a typed global base value while retaining any override.
+
+#### Parameters
+
+- `name`: Exact case-sensitive nonblank global name.
+- `value`: Copied base value.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A name, type, shape or value is invalid.
+- `T:System.InvalidOperationException`: No renderer is active, the caller is not its owner, or a mutation reenters native submission.
+
+<a id="member-bacfb699ead7"></a>
+### `GlobalShaderParameterSetMatrixOverride(System.String, System.ReadOnlySpan<System.Single>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void GlobalShaderParameterSetMatrixOverride(System.String name, System.ReadOnlySpan<System.Single> value)
+```
+
+#### Summary
+
+Sets or clears a copied numeric matrix override.
+
+#### Parameters
+
+- `name`: Exact case-sensitive nonblank global name.
+- `value`: Exact finite column-major elements; an empty span clears the override.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A name, type, shape or value is invalid.
+- `T:System.InvalidOperationException`: No renderer is active, the caller is not its owner, or a mutation reenters native submission.
+
+<a id="member-e5785d03fc5d"></a>
+### `GlobalShaderParameterSetOverride(System.String, Electron2D.Texture)`
+
+Kind: `method`
+
+```csharp
+public static System.Void GlobalShaderParameterSetOverride(System.String name, Electron2D.Texture value)
+```
+
+#### Summary
+
+Sets or clears a borrowed ordinary texture override.
+
+#### Parameters
+
+- `name`: Exact case-sensitive nonblank global name.
+- `value`: Borrowed effective image, or null to restore the base image.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A name, type, shape or value is invalid.
+- `T:System.InvalidOperationException`: No renderer is active, the caller is not its owner, or a mutation reenters native submission.
+
+<a id="member-b7dc87c35989"></a>
+### `GlobalShaderParameterSetOverride(System.String, Electron2D.TextureLayered)`
+
+Kind: `method`
+
+```csharp
+public static System.Void GlobalShaderParameterSetOverride(System.String name, Electron2D.TextureLayered value)
+```
+
+#### Summary
+
+Sets or clears a borrowed image-array override.
+
+#### Parameters
+
+- `name`: Exact case-sensitive nonblank global name.
+- `value`: Borrowed effective array, or null to restore the base array.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A name, type, shape or value is invalid.
+- `T:System.InvalidOperationException`: No renderer is active, the caller is not its owner, or a mutation reenters native submission.
+
+<a id="member-af1d5a5c7c32"></a>
+### `GlobalShaderParameterSetOverride(System.String, Nullable<T>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void GlobalShaderParameterSetOverride<T>(System.String name, Nullable<T> value)
+```
+
+#### Summary
+
+Sets or clears a temporary typed global override.
+
+#### Parameters
+
+- `name`: Exact case-sensitive nonblank global name.
+- `value`: Copied effective value, or null to restore the current base value.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A name, type, shape or value is invalid.
+- `T:System.InvalidOperationException`: No renderer is active, the caller is not its owner, or a mutation reenters native submission.
+
+<a id="member-e751b3034e9a"></a>
+### `HasChanged()`
+
+Kind: `method`
+
+```csharp
+public static System.Boolean HasChanged()
+```
+
+#### Summary
+
+Reports pending rendering changes or an active time-dependent canvas consumer.
+
+#### Remarks
+
+Owner-thread observation does not clear pending changes. Node mutations, resource changes and retained server writes conservatively invalidate output, including writes whose resulting pixels may be equal. Failed frames and changes made by completion callbacks remain pending. ForceDraw can bypass automatic skipping.
+
+#### Returns
+
+True until a successful presented frame consumes the changes, or while time-dependent drawing is active.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The renderer is unavailable or the caller is not its owner.
+
+<a id="member-733ba08be9f8"></a>
+### `HasOSFeature(System.String)`
+
+Kind: `method`
+
+```csharp
+public static System.Boolean HasOSFeature(System.String feature)
+```
+
+#### Summary
+
+Reports a native compressed-image feature of the active rendering backend.
+
+#### Remarks
+
+CPU decoding does not imply native upload support. Queries use an immutable session snapshot, may run on any thread and do not create a rendering device. Unknown features return false.
+
+#### Returns
+
+Whether all formats in the named native ordinary-image upload family are available.
+
+#### Parameters
+
+- `feature`: Feature tag such as s3tc, rgtc or bptc; case-insensitive.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The feature is null.
+- `T:System.InvalidOperationException`: The rendering service is not active.
+
+<a id="member-973c13efc4db"></a>
+### `IsOnRenderThread()`
+
+Kind: `method`
+
+```csharp
+public static System.Boolean IsOnRenderThread()
+```
+
+#### Summary
+
+Reports whether this caller is the active renderer's native owner thread.
+
+#### Remarks
+
+The current canvas backends render on the scene owner thread. This observation is safe from any thread and does not reserve the session or relax resource access rules.
+
+#### Returns
+
+True on the scene/render owner thread; false on another thread.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The rendering session is absent or retiring.
+
+<a id="member-f77f396eeb0b"></a>
+### `MaterialCreate()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID MaterialCreate()
+```
+
+#### Summary
+
+Creates a caller-owned programmable material, initially using ordinary canvas colors.
+
+#### Returns
+
+A unique material identity owned until FreeRID or renderer teardown.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, parameter, destination or payload is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-c5f96d2648b1"></a>
+### `MaterialGetMatrixParam(Electron2D.RID, System.String)`
+
+Kind: `method`
+
+```csharp
+public static System.Single[] MaterialGetMatrixParam(Electron2D.RID material, System.String name)
+```
+
+#### Summary
+
+Returns an independent column-major copy of a numeric mat3/mat4 parameter or fixed array.
+
+#### Returns
+
+Nine/sixteen values per matrix, concatenated for arrays; each matrix initially contains identity.
+
+#### Parameters
+
+- `material`: A live programmable material identity; borrowed identities permit reads.
+- `name`: Exact case-sensitive material member name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or matrix role is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/lifetime rules reject the operation.
+
+<a id="member-46900534ecda"></a>
+### `MaterialGetMatrixParam(Electron2D.RID, System.String, System.Span<System.Single>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MaterialGetMatrixParam(Electron2D.RID material, System.String name, System.Span<System.Single> destination)
+```
+
+#### Summary
+
+Copies a numeric mat3/mat4 parameter or fixed array without managed allocation after preparation.
+
+#### Parameters
+
+- `material`: A live programmable material identity; borrowed identities permit reads.
+- `name`: Exact case-sensitive material member name.
+- `destination`: Exact-size column-major destination, nine/sixteen values per matrix, concatenated for arrays.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, matrix role or destination length is invalid; the destination remains unchanged.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/lifetime rules reject the operation.
+
+<a id="member-ca9d00af4a97"></a>
+### `MaterialGetParam(Electron2D.RID, System.String)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID MaterialGetParam(Electron2D.RID material, System.String name)
+```
+
+#### Summary
+
+Returns the explicit sampled-texture override identity; empty means program default selection.
+
+#### Returns
+
+The borrowed explicit texture identity; empty selects the shader default.
+
+#### Parameters
+
+- `material`: Live material identity; mutations require ownership and a programmable material.
+- `name`: Exact case-sensitive reflected user parameter name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, parameter, destination or payload is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-fe67ffe16b79"></a>
+### `MaterialGetParam(Electron2D.RID, System.String, System.Span<Electron2D.RID>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MaterialGetParam(Electron2D.RID material, System.String name, System.Span<Electron2D.RID> destination)
+```
+
+#### Summary
+
+Copies sampled-image overrides into exact-length caller storage without prepared allocation.
+
+#### Parameters
+
+- `material`: Live programmable material identity.
+- `name`: Exact reflected descriptor array name.
+- `destination`: Exact-length identity storage; empty entries select shader defaults.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, name, descriptor shape or destination length differs.
+- `T:System.InvalidOperationException`: The service or owner state rejects the operation.
+
+<a id="member-007280701663"></a>
+### `MaterialGetParam(Electron2D.RID, System.String)`
+
+Kind: `method`
+
+```csharp
+public static T MaterialGetParam<T>(Electron2D.RID material, System.String name)
+```
+
+#### Summary
+
+Reads a reflected typed scalar/vector/matrix from a live programmable material.
+
+#### Returns
+
+The stored typed parameter value after any required program-layout migration.
+
+#### Parameters
+
+- `material`: Live material identity; mutations require ownership and a programmable material.
+- `name`: Exact case-sensitive reflected user parameter name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, parameter, destination or payload is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-56a5faf56d87"></a>
+### `MaterialGetParam(Electron2D.RID, System.String, Span<T>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MaterialGetParam<T>(Electron2D.RID material, System.String name, Span<T> destination)
+```
+
+#### Summary
+
+Copies a reflected fixed-size uniform array into exact-length caller storage without prepared allocation.
+
+#### Parameters
+
+- `material`: Live material identity; mutations require ownership and a programmable material.
+- `name`: Exact case-sensitive reflected user parameter name.
+- `destination`: Caller-owned storage with exactly the reflected array length.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, parameter, destination or payload is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-ff128d0117c2"></a>
+### `MaterialGetParamArray(Electron2D.RID, System.String)`
+
+Kind: `method`
+
+```csharp
+public static T[] MaterialGetParamArray<T>(Electron2D.RID material, System.String name)
+```
+
+#### Summary
+
+Returns an independent copy of a reflected fixed-size uniform array.
+
+#### Returns
+
+An independent typed array with the reflected element count.
+
+#### Parameters
+
+- `material`: Live material identity; mutations require ownership and a programmable material.
+- `name`: Exact case-sensitive reflected user parameter name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, parameter, destination or payload is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-e432d56d8cd1"></a>
+### `MaterialGetParamTextureArray(Electron2D.RID, System.String)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID[] MaterialGetParamTextureArray(Electron2D.RID material, System.String name)
+```
+
+#### Summary
+
+Returns a copied array of borrowed explicit sampled-image override identities.
+
+#### Returns
+
+One identity per element; empty identities select the respective shader defaults.
+
+#### Parameters
+
+- `material`: Live programmable material identity.
+- `name`: Exact reflected descriptor array name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity, name or descriptor shape differs.
+- `T:System.InvalidOperationException`: The service or owner state rejects the operation.
+
+<a id="member-76bb4067327a"></a>
+### `MaterialSetMatrixParam(Electron2D.RID, System.String, System.ReadOnlySpan<System.Single>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MaterialSetMatrixParam(Electron2D.RID material, System.String name, System.ReadOnlySpan<System.Single> values)
+```
+
+#### Summary
+
+Replaces a numeric mat3/mat4 parameter or entire fixed array in an owned material.
+
+#### Parameters
+
+- `material`: A live owned programmable material identity.
+- `name`: Exact case-sensitive material member name.
+- `values`: Copied finite column-major values, nine/sixteen per matrix, concatenated for arrays.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, matrix role, component count or value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-293e751a5f2e"></a>
+### `MaterialSetParam(Electron2D.RID, System.String, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MaterialSetParam(Electron2D.RID material, System.String name, Electron2D.RID texture)
+```
+
+#### Summary
+
+Sets a borrowed sampled texture override; an empty texture clears any named material parameter override.
+
+#### Parameters
+
+- `material`: Live material identity; mutations require ownership and a programmable material.
+- `name`: Exact case-sensitive reflected user parameter name.
+- `texture`: Borrowed live texture RID, or empty to reset a numeric, matrix, array or image parameter to its shader default.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, parameter, destination or payload is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-a334af195f5f"></a>
+### `MaterialSetParam(Electron2D.RID, System.String, System.ReadOnlySpan<Electron2D.RID>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MaterialSetParam(Electron2D.RID material, System.String name, System.ReadOnlySpan<Electron2D.RID> textures)
+```
+
+#### Summary
+
+Atomically replaces all borrowed sampled-image array overrides; empty elements select shader defaults.
+
+#### Parameters
+
+- `material`: Live owned programmable material identity.
+- `name`: Exact reflected descriptor array name.
+- `textures`: Copied ordinary or layered image identities with exactly the reflected element count.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, image role, scalar type, descriptor shape or count differs.
+- `T:System.InvalidOperationException`: The service, owner, submission state or reentrant validation rejects the operation.
+
+<a id="member-3c751c2e83cd"></a>
+### `MaterialSetParam(Electron2D.RID, System.String, ReadOnlySpan<T>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MaterialSetParam<T>(Electron2D.RID material, System.String name, ReadOnlySpan<T> values)
+```
+
+#### Summary
+
+Copies a complete fixed-size uniform array into an owned material after validation.
+
+#### Parameters
+
+- `material`: Live material identity; mutations require ownership and a programmable material.
+- `name`: Exact case-sensitive reflected user parameter name.
+- `values`: Copied finite array values with exactly the reflected length.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, parameter, destination or payload is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-aa0ea19c74b1"></a>
+### `MaterialSetParam(Electron2D.RID, System.String, T)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MaterialSetParam<T>(Electron2D.RID material, System.String name, T value)
+```
+
+#### Summary
+
+Updates one reflected scalar/vector/matrix parameter in an owned material.
+
+#### Parameters
+
+- `material`: Live material identity; mutations require ownership and a programmable material.
+- `name`: Exact case-sensitive reflected user parameter name.
+- `value`: Typed finite value matching the reflected uniform.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, parameter, destination or payload is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-7a64297dac15"></a>
+### `MaterialSetShader(Electron2D.RID, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MaterialSetShader(Electron2D.RID material, Electron2D.RID shader)
+```
+
+#### Summary
+
+Selects a borrowed live program for an owned material; empty restores ordinary canvas drawing.
+
+#### Parameters
+
+- `material`: Live material identity; mutations require ownership and a programmable material.
+- `shader`: Live owned/borrowed shader identity as allowed by the operation; mutations require caller ownership.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, parameter, destination or payload is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-a74ab6af8cba"></a>
+### `MeshAddSurface(Electron2D.RID, Electron2D.MeshSurfaceBuffers)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MeshAddSurface(Electron2D.RID mesh, Electron2D.MeshSurfaceBuffers surface)
+```
+
+#### Summary
+
+Appends one copied packed surface to a caller-owned mesh.
+
+#### Remarks
+
+Validation completes before append. Retained drawing observes a successful edit without rerecording.
+
+#### Parameters
+
+- `mesh`: Live mesh identity owned by the current renderer.
+- `surface`: Complete channel, shape, LOD, material and visibility data.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The surface or a required buffer is null.
+- `T:System.ArgumentException`: The identity or packed data is invalid.
+- `T:System.ArgumentOutOfRangeException`: A count or primitive is invalid.
+- `T:System.NotSupportedException`: The format requires unsupported storage.
+- `T:System.ObjectDisposedException`: A supplied material is disposed.
+- `T:System.InvalidOperationException`: The renderer is inactive, off-owner, in submission/shutdown or the identity is borrowed.
+
+<a id="member-d091782417d5"></a>
+### `MeshAddSurfaceFromArrays(Electron2D.RID, Electron2D.Mesh.PrimitiveType, Electron2D.MeshSurfaceData, Electron2D.Mesh.ArrayFormat, System.Collections.Generic.IReadOnlyList<Electron2D.MeshSurfaceData>, System.Collections.Generic.IReadOnlyDictionary<System.Single, System.Int32[]>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MeshAddSurfaceFromArrays(Electron2D.RID mesh, Electron2D.Mesh.PrimitiveType primitive, Electron2D.MeshSurfaceData arrays, Electron2D.Mesh.ArrayFormat flags = None, System.Collections.Generic.IReadOnlyList<Electron2D.MeshSurfaceData> blendShapes = null, System.Collections.Generic.IReadOnlyDictionary<System.Single, System.Int32[]> lods = null)
 ```
 
 #### Summary
@@ -293,6 +4062,8 @@ Adds copied typed surface channels to an owned mesh.
 - `primitive`: Primitive topology.
 - `arrays`: Borrowed arrays copied before mutation.
 - `flags`: Supported two-dimensional update policies.
+- `blendShapes`: Copied shape payloads matching the owned mesh definition count.
+- `lods`: Copied positive finite local error thresholds mapped to shorter complete index sets; null or empty retains base geometry.
 
 #### Exceptions
 
@@ -343,6 +4114,167 @@ A logical mesh identity owned until FreeRID or renderer shutdown.
 - `T:System.InvalidOperationException`: The renderer is off-owner or submitting.
 - `T:System.InvalidOperationException`: The native service is not active.
 
+<a id="member-24fcf30ad5aa"></a>
+### `MeshCreate(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID MeshCreate(System.Int32 blendShapeCount)
+```
+
+#### Summary
+
+Creates caller-owned empty mesh storage with a fixed shape count before its first surface.
+
+#### Remarks
+
+The no-argument MeshCreate overload retains its zero-shape default. Every added surface must supply this many typed shape payloads.
+
+#### Returns
+
+A new renderer-owned logical identity released by FreeRID.
+
+#### Parameters
+
+- `blendShapeCount`: Zero through 4096; owned definitions use ordinal index names.
+
+<a id="member-a3fcaa3113d5"></a>
+### `MeshCreateFromSurfaces(System.Collections.Generic.IReadOnlyList<Electron2D.MeshSurfaceBuffers>, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID MeshCreateFromSurfaces(System.Collections.Generic.IReadOnlyList<Electron2D.MeshSurfaceBuffers> surfaces, System.Int32 blendShapeCount = 0)
+```
+
+#### Summary
+
+Creates one caller-owned mesh from copied packed surfaces.
+
+#### Remarks
+
+All surfaces validate before identity publication. Source arrays remain caller-owned; materials are borrowed. Structural import may allocate. Shape definitions use ordinal index names and Relative mode.
+
+#### Returns
+
+A logical mesh identity owned by the current renderer and released by FreeRID.
+
+#### Parameters
+
+- `surfaces`: Ordered planar surface descriptions; an empty list creates an empty mesh.
+- `blendShapeCount`: Zero through 4096; every surface supplies this many packed shape blocks.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The list, a surface or a required buffer is null.
+- `T:System.ArgumentException`: Counts, geometry, bounds or channel data are invalid.
+- `T:System.ArgumentOutOfRangeException`: A shape count, vertex/index count or primitive is invalid.
+- `T:System.NotSupportedException`: A format requires non-planar or unsupported storage.
+- `T:System.ObjectDisposedException`: A supplied material is disposed.
+- `T:System.InvalidOperationException`: The renderer is inactive, off-owner, in submission/shutdown or the list changes during import.
+
+<a id="member-83282f65aed6"></a>
+### `MeshGetBlendShapeCount(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Int32 MeshGetBlendShapeCount(Electron2D.RID mesh)
+```
+
+#### Summary
+
+Gets the number of named shapes on an owned or borrowed live mesh.
+
+#### Returns
+
+The resource's nonnegative shape count.
+
+#### Parameters
+
+- `mesh`: Live logical mesh identity.
+
+<a id="member-b1dd3c879d1d"></a>
+### `MeshGetBlendShapeMode(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.BlendShapeMode MeshGetBlendShapeMode(Electron2D.RID mesh)
+```
+
+#### Summary
+
+Gets a mesh's selected target mixing mode.
+
+#### Returns
+
+The array resource's mode, or Relative for other mesh implementations.
+
+#### Parameters
+
+- `mesh`: Owned or borrowed live mesh identity.
+
+<a id="member-fbd881e74fa9"></a>
+### `MeshGetCustomAABB(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Rect2 MeshGetCustomAABB(Electron2D.RID mesh)
+```
+
+#### Summary
+
+Gets the authored mesh-local visibility override of a logical mesh.
+
+#### Returns
+
+The manual rectangle, or the zero rectangle for automatic bounds.
+
+#### Parameters
+
+- `mesh`: Owned or borrowed live mesh identity.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity is absent or disposed.
+- `T:System.InvalidOperationException`: The renderer is inactive or the caller is not its owner thread.
+
+<a id="member-ecf8a79a9f52"></a>
+### `MeshGetSurface(Electron2D.RID, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.MeshSurfaceBuffers MeshGetSurface(Electron2D.RID mesh, System.Int32 surface)
+```
+
+#### Summary
+
+Returns independent packed buffers and metadata from a live mesh surface.
+
+#### Remarks
+
+Ordinary resource surfaces export their current geometry and computed bounds. Custom callbacks are captured with stable-revision and reentry guards. This allocating query is an authoring operation.
+
+#### Returns
+
+Caller-owned vertex/attribute/skin/index/shape/LOD/bounds arrays; the material remains borrowed.
+
+#### Parameters
+
+- `mesh`: Borrowed resource or caller-owned mesh identity.
+- `surface`: Existing zero-based surface index.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity or custom surface data is invalid.
+- `T:System.ArgumentOutOfRangeException`: The surface index is invalid.
+- `T:System.ObjectDisposedException`: The mesh is disposed during custom preparation.
+- `T:System.InvalidOperationException`: The renderer is inactive/off-owner, or custom preparation reenters or changes revision.
+
 <a id="member-863b828f8723"></a>
 ### `MeshGetSurfaceCount(Electron2D.RID)`
 
@@ -367,6 +4299,51 @@ The current surface count.
 #### Exceptions
 
 - `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-4f7c35939123"></a>
+### `MeshSetBlendShapeMode(Electron2D.RID, Electron2D.BlendShapeMode)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MeshSetBlendShapeMode(Electron2D.RID mesh, Electron2D.BlendShapeMode mode)
+```
+
+#### Summary
+
+Selects target mixing mode on a caller-owned mesh.
+
+#### Parameters
+
+- `mesh`: Caller-owned mesh identity; resource-owned identities cannot be mutated.
+- `mode`: Normalized or Relative.
+
+<a id="member-7a8d59892d46"></a>
+### `MeshSetCustomAABB(Electron2D.RID, Electron2D.Rect2)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MeshSetCustomAABB(Electron2D.RID mesh, Electron2D.Rect2 aabb)
+```
+
+#### Summary
+
+Sets a caller-owned mesh's local visibility rectangle.
+
+#### Remarks
+
+Existing retained draws and instances observe the override without rerecording. It does not change geometry, per-surface bounds or packed surface descriptions.
+
+#### Parameters
+
+- `mesh`: Live mesh identity owned by the active renderer.
+- `aabb`: Finite nonnegative bounds; the zero rectangle restores automatic visibility.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity or rectangle is invalid.
+- `T:System.InvalidOperationException`: The identity is borrowed, the caller is not the owner, or mutation is unavailable during submission or shutdown.
 
 <a id="member-b7eef05cc48c"></a>
 ### `MeshSurfaceGetArrayIndexLen(Electron2D.RID, System.Int32)`
@@ -446,6 +4423,28 @@ Independent caller-owned channels.
 
 - `T:System.InvalidOperationException`: The native service is not active.
 
+<a id="member-d31f8b063b1f"></a>
+### `MeshSurfaceGetBlendShapeArrays(Electron2D.RID, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.MeshSurfaceData[] MeshSurfaceGetBlendShapeArrays(Electron2D.RID mesh, System.Int32 surface)
+```
+
+#### Summary
+
+Gets copied shape payloads for one live mesh surface.
+
+#### Returns
+
+Copied position/normal/tangent data in shape-index order.
+
+#### Parameters
+
+- `mesh`: Owned or borrowed live mesh identity.
+- `surface`: Existing zero-based surface index.
+
 <a id="member-15ab2882a34d"></a>
 ### `MeshSurfaceGetFormat(Electron2D.RID, System.Int32)`
 
@@ -483,11 +4482,11 @@ public static System.Int32 MeshSurfaceGetFormatAttributeStride(Electron2D.Mesh.A
 
 #### Summary
 
-Gets the packed color/UV stride for a supported format.
+Gets the packed color/texture-coordinate/custom stride for a supported format.
 
 #### Returns
 
-Four bytes for color plus eight bytes for primary UV when present.
+Four bytes for color, eight per present UV (four with CompressAttributes), plus each custom format record width.
 
 #### Parameters
 
@@ -498,6 +4497,114 @@ Four bytes for color plus eight bytes for primary UV when present.
 
 - `T:System.NotSupportedException`: The format requires unsupported channels or non-2D vertices.
 - `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-14e54564b690"></a>
+### `MeshSurfaceGetFormatIndexStride(Electron2D.Mesh.ArrayFormat, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Int32 MeshSurfaceGetFormatIndexStride(Electron2D.Mesh.ArrayFormat format, System.Int32 vertexCount)
+```
+
+#### Summary
+
+Returns the packed index width for a supported surface format.
+
+#### Returns
+
+Zero without Index; two bytes for 1 through 65536 vertices, otherwise four bytes.
+
+#### Parameters
+
+- `format`: Typed mesh channel and storage flags.
+- `vertexCount`: Nonnegative vertex count.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The count is negative.
+- `T:System.ArgumentException`: Compressed tangent flags omit the required normal channel.
+- `T:System.NotSupportedException`: The format requires unsupported storage or non-2D vertices.
+- `T:System.InvalidOperationException`: The renderer is inactive or the caller is off-owner.
+
+<a id="member-12418152b776"></a>
+### `MeshSurfaceGetFormatNormalTangentStride(Electron2D.Mesh.ArrayFormat, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Int32 MeshSurfaceGetFormatNormalTangentStride(Electron2D.Mesh.ArrayFormat format, System.Int32 vertexCount)
+```
+
+#### Summary
+
+Returns the packed mesh-local normal/tangent stride.
+
+#### Returns
+
+Six bytes for a CompressAttributes normal/tangent frame; otherwise four bytes per present direction channel. Zero without directions.
+
+#### Parameters
+
+- `format`: Supported typed mesh channel flags.
+- `vertexCount`: Nonnegative vertex count; does not affect the stride.
+
+<a id="member-fa5ac5bce3fe"></a>
+### `MeshSurfaceGetFormatOffset(Electron2D.Mesh.ArrayFormat, System.Int32, Electron2D.Mesh.ArrayFormat)`
+
+Kind: `method`
+
+```csharp
+public static System.Int32 MeshSurfaceGetFormatOffset(Electron2D.Mesh.ArrayFormat format, System.Int32 vertexCount, Electron2D.Mesh.ArrayFormat channel)
+```
+
+#### Summary
+
+Returns a channel's byte offset from the start of its packed buffer.
+
+#### Remarks
+
+CompressAttributes uses the engine's six-byte joint frame: Normal starts at the frame and Tangent at its final two bytes.
+
+#### Returns
+
+Zero for absent channels, Vertex and Index. Directions follow all positions; other offsets are within one attribute or skin record.
+
+#### Parameters
+
+- `format`: Typed mesh channel and storage flags.
+- `vertexCount`: Nonnegative vertex count, used to skip the position block for direction channels.
+- `channel`: Exactly one Vertex, Normal, Tangent, Color, TexUV, TexUV2, Custom0 through Custom3, Bones, Weights or Index presence bit.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The count or channel is invalid.
+- `T:System.OverflowException`: The direction offset exceeds Int32 storage.
+- `T:System.ArgumentException`: Compressed tangent flags omit the required normal channel.
+- `T:System.NotSupportedException`: The format requires unsupported storage or non-2D vertices.
+- `T:System.InvalidOperationException`: The renderer is inactive or the caller is off-owner.
+
+<a id="member-87cb1613e498"></a>
+### `MeshSurfaceGetFormatSkinStride(Electron2D.Mesh.ArrayFormat, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Int32 MeshSurfaceGetFormatSkinStride(Electron2D.Mesh.ArrayFormat format, System.Int32 vertexCount)
+```
+
+#### Summary
+
+Returns the packed skin stride for a supported two-dimensional surface format.
+
+#### Returns
+
+Zero without skin; two bytes per present index/weight slot, with four or eight slots.
+
+#### Parameters
+
+- `format`: Typed channel flags.
+- `vertexCount`: Nonnegative count; does not affect the fixed skin stride.
 
 <a id="member-8d2010e59ee9"></a>
 ### `MeshSurfaceGetFormatVertexStride(Electron2D.Mesh.ArrayFormat, System.Int32)`
@@ -525,6 +4632,32 @@ Eight bytes for positions, zero when no vertex channel exists.
 
 - `T:System.NotSupportedException`: The format requires unsupported channels or non-2D vertices.
 - `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-404ebf31446c"></a>
+### `MeshSurfaceGetLODs(Electron2D.RID, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Collections.Generic.IReadOnlyDictionary<System.Single, System.Int32[]> MeshSurfaceGetLODs(Electron2D.RID mesh, System.Int32 surface)
+```
+
+#### Summary
+
+Returns copied alternative indices for an owned or borrowed mesh surface.
+
+#### Remarks
+
+Canvas replay selects levels from the full framebuffer transform; base queries retain full geometry.
+
+#### Returns
+
+Positive local error thresholds mapped to independent index arrays.
+
+#### Parameters
+
+- `mesh`: Live logical mesh identity.
+- `surface`: Existing zero-based surface index.
 
 <a id="member-50db37be0737"></a>
 ### `MeshSurfaceGetMaterial(Electron2D.RID, System.Int32)`
@@ -640,12 +4773,62 @@ Updates packed attribute bytes, including partial records, in an owned mesh.
 
 - `mesh`: Owned mesh identity.
 - `surface`: Existing zero-based index.
-- `offset`: Byte offset into color/UV records.
-- `data`: Present RGBA8 UNORM bytes followed by present little-endian UV floats.
+- `offset`: Byte offset into color/primary-UV/secondary-UV records.
+- `data`: Present RGBA8 UNORM bytes, primary/secondary float UV pairs or compressed UNORM16 pairs, then present custom records.
 
 #### Exceptions
 
 - `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-ef8ad8ae0b39"></a>
+### `MeshSurfaceUpdateIndexRegion(Electron2D.RID, System.Int32, System.Int32, System.ReadOnlySpan<System.Byte>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MeshSurfaceUpdateIndexRegion(Electron2D.RID mesh, System.Int32 surface, System.Int32 offset, System.ReadOnlySpan<System.Byte> data)
+```
+
+#### Summary
+
+Updates bytes in a caller-owned mesh surface's existing index buffer.
+
+#### Remarks
+
+Every affected index is validated before any change. Surface topology/count, bounds, LODs and RID identity remain intact. Retained draws observe the new indices without rerecording; Changed observers run after commitment. Empty data at a valid offset publishes Changed consistently with the other mesh region operations.
+
+#### Parameters
+
+- `mesh`: Caller-owned mesh identity.
+- `surface`: Existing indexed surface.
+- `offset`: Byte offset in the packed index buffer; partial records are accepted.
+- `data`: Copied little-endian unsigned index bytes, with width given by MeshSurfaceGetFormatIndexStride.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The surface, byte region or resulting vertex index is invalid.
+- `T:System.InvalidOperationException`: There is no index buffer, the mesh is borrowed, submission is active, the renderer is inactive or the caller is off-owner.
+- `T:System.ArgumentException`: The mesh identity is invalid.
+
+<a id="member-c91702bcd0a5"></a>
+### `MeshSurfaceUpdateSkinRegion(Electron2D.RID, System.Int32, System.Int32, System.ReadOnlySpan<System.Byte>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void MeshSurfaceUpdateSkinRegion(Electron2D.RID mesh, System.Int32 surface, System.Int32 offset, System.ReadOnlySpan<System.Byte> data)
+```
+
+#### Summary
+
+Updates copied bytes in a caller-owned mesh's packed skin channel.
+
+#### Parameters
+
+- `mesh`: Caller-owned mesh identity.
+- `surface`: Existing skinned surface.
+- `offset`: Byte offset into the skin buffer.
+- `data`: Little-endian uint16 indices followed by UNORM16 weights per vertex.
 
 <a id="member-4e7c8783393a"></a>
 ### `MeshSurfaceUpdateVertexRegion(Electron2D.RID, System.Int32, System.Int32, System.ReadOnlySpan<System.Byte>)`
@@ -686,7 +4869,7 @@ Allocates copied packed instance records for an owned resource.
 
 #### Remarks
 
-Transforms are always two-dimensional. Equal capacity and flags preserve storage.
+Transforms are always two-dimensional. Equal capacity, schema and indirect mode preserve storage. Capacity/schema changes reset records and expire exports. Mode changes retain authored snapshots and recreate native storage. CPU getters remain authored snapshots after GPU writes.
 
 #### Parameters
 
@@ -694,11 +4877,11 @@ Transforms are always two-dimensional. Equal capacity and flags preserve storage
 - `instances`: Nonnegative capacity.
 - `useColors`: Include four-float color multipliers.
 - `useCustomData`: Include four-float shader data.
-- `useIndirect`: False for retained canvas storage; true requires a future writable GPU command-buffer backend.
+- `useIndirect`: Create writable indirect commands per surface, initially with zero instances; requires the GPU renderer.
 
 #### Exceptions
 
-- `T:System.NotSupportedException`: Indirect GPU instance commands are requested.
+- `T:System.NotSupportedException`: Indirect allocation is requested on Compatibility.
 - `T:System.InvalidOperationException`: The native service is not active.
 
 <a id="member-a3d75d5b55ec"></a>
@@ -771,6 +4954,68 @@ Caller-owned eight-float transforms and optional channels.
 #### Exceptions
 
 - `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-db795366b884"></a>
+### `MultiMeshGetBufferRDRID(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID MultiMeshGetBufferRDRID(Electron2D.RID multiMesh)
+```
+
+#### Summary
+
+Gets the retained renderer-device instance buffer.
+
+#### Remarks
+
+The resource owns its lifetime; FreeRID rejects the live exported buffer. Each record contains eight transform floats, then four color and four custom floats when enabled, matching MultiMesh.Buffer. CPU edits upload only their changed channels. GPU writes leave authored CPU queries unchanged, so provide CustomAABB covering generated output. Capacity/schema/mode replacement, disposal and session shutdown invalidate the RID. Use the global rendering device on its owner thread outside command lists and native submission.
+
+#### Returns
+
+The writable storage RID, or empty for zero capacity or Compatibility.
+
+#### Parameters
+
+- `multiMesh`: A live borrowed or renderer-owned instance resource.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The logical identity is not live.
+- `T:System.ArgumentOutOfRangeException`: Storage exceeds the device-buffer byte budget.
+- `T:System.InvalidOperationException`: The owner thread, command-list, callback or native device state is invalid.
+
+<a id="member-2afe596b26e0"></a>
+### `MultiMeshGetCommandBufferRDRID(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID MultiMeshGetCommandBufferRDRID(Electron2D.RID multiMesh)
+```
+
+#### Summary
+
+Gets the indirect draw-command buffer of one instance resource.
+
+#### Remarks
+
+Each surface occupies five uints. Indexed fields are index count, instance count, first index, signed base vertex bits and first instance; nonindexed fields are vertex count, instance count, first vertex, first instance and an unused word. Initial instance counts are zero. Visible-prefix edits update each instance count, normalizing -1 to capacity; GPU writes may select another valid instance subrange. Mesh replacement, child-mesh disposal or changed surface invocation layout replaces the command RID; capacity/schema/mode and session changes also expire it. Counts, indices and signed vertex offsets must address valid surface geometry. The resource owns live buffer lifetime.
+
+#### Returns
+
+The writable five-uint-per-surface command RID, or empty without indirect allocation, surfaces or GPU storage.
+
+#### Parameters
+
+- `multiMesh`: A live borrowed or renderer-owned instance resource.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The logical identity is not live.
+- `T:System.ArgumentOutOfRangeException`: Storage exceeds the device-buffer byte budget.
+- `T:System.InvalidOperationException`: The owner thread, command-list, callback or native device state is invalid.
 
 <a id="member-2a82a59532cf"></a>
 ### `MultiMeshGetCustomAABB(Electron2D.RID)`
@@ -1221,6 +5466,1024 @@ Changes the visible prefix of an owned resource without reallocating.
 
 - `T:System.InvalidOperationException`: The native service is not active.
 
+<a id="member-849964e208c5"></a>
+### `ParticlesCreate()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID ParticlesCreate()
+```
+
+#### Summary
+
+Creates owned planar GPU particle storage metadata.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Free with RenderingServer.FreeRID. Particle data and native buffers are allocated on demand; Compatibility rejects this family.
+
+#### Returns
+
+A fresh identity; capacity starts at zero.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.NotSupportedException`: The active renderer does not support GPU particles.
+
+<a id="member-e64f8cef588b"></a>
+### `ParticlesEmit(Electron2D.RID, Electron2D.Transform, Electron2D.Vector2, Electron2D.Color, Electron2D.Color, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesEmit(Electron2D.RID particles, Electron2D.Transform transform, Electron2D.Vector2 velocity, Electron2D.Color color, Electron2D.Color custom, System.Int32 emitFlags)
+```
+
+#### Summary
+
+Queues one copied manual particle and switches off automatic emission.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. If automatic emission was enabled, its previous state is cleared on processing. The pending queue is bounded by capacity; excess records are dropped. No caller-owned data is retained.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `transform`: Supplied planar particle pose.
+- `velocity`: Supplied planar velocity.
+- `color`: Supplied particle color.
+- `custom`: Supplied four numeric custom channels.
+- `emitFlags`: Bits 1 position, 2 basis, 4 velocity, 8 color and 16 custom select supplied fields. Remaining bits are ignored.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-cdc7fb709e58"></a>
+### `ParticlesGetCurrentAABB(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Rect2 ParticlesGetCurrentAABB(Electron2D.RID particles)
+```
+
+#### Summary
+
+Reads current native particle bounds in emitter-local coordinates.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. This is an explicit GPU synchronization/readback query, outside native submission. World coordinates are transformed by the current emission inverse. Mesh callbacks must leave particle state stable.
+
+#### Returns
+
+Active state bounds expanded by the longest draw-mesh axis; empty before allocation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+- `T:System.ArithmeticException`: Native active coordinates are nonfinite.
+
+<a id="member-5f97d1354e1a"></a>
+### `ParticlesGetEmitting(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Boolean ParticlesGetEmitting(Electron2D.RID particles)
+```
+
+#### Summary
+
+Queries whether automatic emission is enabled.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Returns
+
+The committed emission flag.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-56a2677eaea4"></a>
+### `ParticlesIsInactive(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Boolean ParticlesIsInactive(Electron2D.RID particles)
+```
+
+#### Summary
+
+Queries whether a stopped emitter has drained its renderer activity interval.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Returns
+
+True only after emission is disabled and the activity interval has elapsed.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-9618137827b0"></a>
+### `ParticlesRequestProcess(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesRequestProcess(Electron2D.RID particles)
+```
+
+#### Summary
+
+Requests one simulation update, including for an emitter without a visible canvas command.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-66251d3b1fc1"></a>
+### `ParticlesRequestProcessTime(Electron2D.RID, System.Single, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesRequestProcessTime(Electron2D.RID particles, System.Single processTime, System.Single processTimeResidual = 0f)
+```
+
+#### Summary
+
+Queues explicit process and residual intervals for the next update.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Explicit intervals use fixed subdivisions, independently of SpeedScale. A later request replaces both pending intervals. Processing occurs when the renderer next updates this identity.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `processTime`: Nonnegative emitting process seconds.
+- `processTimeResidual`: Nonnegative residual seconds, with emission disabled.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-b23c1fa882fd"></a>
+### `ParticlesRestart(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesRestart(Electron2D.RID particles)
+```
+
+#### Summary
+
+Restarts simulation state and its emission phase on the next update.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-78cdfae54409"></a>
+### `ParticlesSetAmount(Electron2D.RID, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetAmount(Electron2D.RID particles, System.Int32 amount)
+```
+
+#### Summary
+
+Sets particle capacity and clears prior state when its size changes.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `amount`: Nonnegative record capacity within native byte limits.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-8d473ba037c5"></a>
+### `ParticlesSetAmountRatio(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetAmountRatio(Electron2D.RID particles, System.Single value)
+```
+
+#### Summary
+
+Sets the active capacity ratio.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `value`: A finite ratio, clamped to zero through one.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-4ea1c30f45cd"></a>
+### `ParticlesSetCollisionBaseSize(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetCollisionBaseSize(Electron2D.RID particles, System.Single value)
+```
+
+#### Summary
+
+Sets the process collision size.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `value`: Nonnegative finite collision-size input, initially 0.01.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-2f972f5d6dd7"></a>
+### `ParticlesSetCustomAABB(Electron2D.RID, Electron2D.Rect2)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetCustomAABB(Electron2D.RID particles, Electron2D.Rect2 bounds)
+```
+
+#### Summary
+
+Sets authored visibility bounds without reading GPU state.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `bounds`: Emitter-local visibility bounds; initially (-4,-4,8,8).
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-e3419052d61c"></a>
+### `ParticlesSetDrawOrder(Electron2D.RID, Electron2D.ParticlesDrawOrder)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetDrawOrder(Electron2D.RID particles, Electron2D.ParticlesDrawOrder value)
+```
+
+#### Summary
+
+Selects particle drawing order.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `value`: A defined planar option.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-84f1f15f7caa"></a>
+### `ParticlesSetDrawPassMesh(Electron2D.RID, System.Int32, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetDrawPassMesh(Electron2D.RID particles, System.Int32 pass, Electron2D.RID mesh)
+```
+
+#### Summary
+
+Assigns one borrowed planar draw-pass mesh.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `pass`: Existing zero-based draw-pass index.
+- `mesh`: Live mesh identity, or empty to disable the pass.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-66c3f577ec7f"></a>
+### `ParticlesSetDrawPasses(Electron2D.RID, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetDrawPasses(Electron2D.RID particles, System.Int32 count)
+```
+
+#### Summary
+
+Sets the number of borrowed mesh draw passes.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `count`: Nonnegative pass count. New entries are empty.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-922403e115a1"></a>
+### `ParticlesSetEmissionTransform(Electron2D.RID, Electron2D.Transform)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetEmissionTransform(Electron2D.RID particles, Electron2D.Transform transform)
+```
+
+#### Summary
+
+Sets the finite planar emission transform.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `transform`: Emitter transform; identity initially. World canvas/bounds and child-local routing require an invertible pose.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-a512a41a7574"></a>
+### `ParticlesSetEmitterVelocity(Electron2D.RID, Electron2D.Vector2)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetEmitterVelocity(Electron2D.RID particles, Electron2D.Vector2 velocity)
+```
+
+#### Summary
+
+Sets the finite planar emitter velocity supplied to process programs.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `velocity`: Emitter velocity in pixels per second.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-54f7ad9335d9"></a>
+### `ParticlesSetEmitting(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetEmitting(Electron2D.RID particles, System.Boolean enabled)
+```
+
+#### Summary
+
+Sets automatic emission.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `enabled`: Whether the option is enabled.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-96ea258463af"></a>
+### `ParticlesSetExplosivenessRatio(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetExplosivenessRatio(Electron2D.RID particles, System.Single value)
+```
+
+#### Summary
+
+Sets the emission concentration.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `value`: A finite ratio, clamped to zero through one.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-239c881b5cd3"></a>
+### `ParticlesSetFixedFPS(Electron2D.RID, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetFixedFPS(Electron2D.RID particles, System.Int32 FPS)
+```
+
+#### Summary
+
+Selects fixed simulation frequency or variable stepping.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `FPS`: Positive frequency; zero or negative selects variable stepping. Changing this option clears numerical state.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-010aacf07fbd"></a>
+### `ParticlesSetFractionalDelta(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetFractionalDelta(Electron2D.RID particles, System.Boolean enabled)
+```
+
+#### Summary
+
+Sets fractional newborn processing.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `enabled`: Whether the option is enabled.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-cb8c0a04e978"></a>
+### `ParticlesSetInterpToEnd(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetInterpToEnd(Electron2D.RID particles, System.Single value)
+```
+
+#### Summary
+
+Sets the process interpolation-to-end input.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `value`: A finite ratio, clamped to zero through one.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-7401ec902df0"></a>
+### `ParticlesSetInterpolate(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetInterpolate(Electron2D.RID particles, System.Boolean enabled)
+```
+
+#### Summary
+
+Sets fixed-step presentation interpolation.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `enabled`: Whether the option is enabled.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-8a543e429dcb"></a>
+### `ParticlesSetLifetime(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetLifetime(Electron2D.RID particles, System.Single value)
+```
+
+#### Summary
+
+Sets the nominal particle lifetime.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `value`: Positive finite value; durations use seconds.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-cda29ad11989"></a>
+### `ParticlesSetOneShot(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetOneShot(Electron2D.RID particles, System.Boolean enabled)
+```
+
+#### Summary
+
+Sets one-cycle automatic emission.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `enabled`: Whether the option is enabled.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-a998301a9768"></a>
+### `ParticlesSetPreProcessTime(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetPreProcessTime(Electron2D.RID particles, System.Single value)
+```
+
+#### Summary
+
+Sets the restart preprocessing duration.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `value`: Nonnegative finite value; durations use seconds.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-db8b7bf08394"></a>
+### `ParticlesSetProcessMaterial(Electron2D.RID, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetProcessMaterial(Electron2D.RID particles, Electron2D.RID material)
+```
+
+#### Summary
+
+Sets the borrowed particle process material.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `material`: A ParticleProcessMaterial or particle ShaderMaterial identity, or empty for the default process.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+- `T:System.NotSupportedException`: The material kind or configured shader domain cannot process particles.
+
+<a id="member-9c43f94fc5e2"></a>
+### `ParticlesSetRandomnessRatio(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetRandomnessRatio(Electron2D.RID particles, System.Single value)
+```
+
+#### Summary
+
+Sets the cycle/index emission-time randomness.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `value`: A finite ratio, clamped to zero through one.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-bd035bcc9faa"></a>
+### `ParticlesSetSpeedScale(Electron2D.RID, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetSpeedScale(Electron2D.RID particles, System.Single value)
+```
+
+#### Summary
+
+Sets the automatic simulation time scale.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `value`: Nonnegative finite value; durations use seconds.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-2f4f8441c221"></a>
+### `ParticlesSetSubemitter(Electron2D.RID, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetSubemitter(Electron2D.RID particles, Electron2D.RID subemitter)
+```
+
+#### Summary
+
+Selects the borrowed target for GPU-generated subemissions.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `subemitter`: An identity from this rendering session, or empty. Cycles reject.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-8c16bcd63e3b"></a>
+### `ParticlesSetTrailBindPoses(Electron2D.RID, System.ReadOnlySpan<Electron2D.Transform>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetTrailBindPoses(Electron2D.RID particles, System.ReadOnlySpan<Electron2D.Transform> bindPoses)
+```
+
+#### Summary
+
+Sets copied planar trail bind poses.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `bindPoses`: Copied per-bone poses. Zero or one disables segmented trail history.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-703b2c969a50"></a>
+### `ParticlesSetTrails(Electron2D.RID, System.Boolean, System.Single)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetTrails(Electron2D.RID particles, System.Boolean enabled, System.Single lengthSeconds)
+```
+
+#### Summary
+
+Configures retained trail history for skinned draw meshes.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `enabled`: Whether per-particle history is enabled.
+- `lengthSeconds`: Finite history length of at least 0.01 seconds; capped at ten seconds.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-753aa172ae87"></a>
+### `ParticlesSetTransformAlign(Electron2D.RID, Electron2D.RenderingServer.ParticlesTransformAlign)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetTransformAlign(Electron2D.RID particles, Electron2D.RenderingServer.ParticlesTransformAlign value)
+```
+
+#### Summary
+
+Selects velocity alignment.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `value`: A defined planar option.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-f5d32eda5e49"></a>
+### `ParticlesSetTransformAlignAxis(Electron2D.RID, Electron2D.RenderingServer.ParticlesTransformAlignAxis)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetTransformAlignAxis(Electron2D.RID particles, Electron2D.RenderingServer.ParticlesTransformAlignAxis value)
+```
+
+#### Summary
+
+Selects aligned planar basis.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `value`: A defined planar option.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-8594c1544fad"></a>
+### `ParticlesSetUseLocalCoordinates(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ParticlesSetUseLocalCoordinates(Electron2D.RID particles, System.Boolean enabled)
+```
+
+#### Summary
+
+Sets emitter-local simulation coordinates.
+
+#### Remarks
+
+Owner-thread operations require an active GPU rendering session. Stale, foreign or wrong-kind identities reject; configuration cannot change during native submission or particle preparation.
+
+#### Parameters
+
+- `particles`: A live caller-owned particle identity.
+- `enabled`: Whether the option is enabled.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No active session, wrong thread, or invalid owner/preparation state.
+- `T:System.ArgumentException`: A particle identity or supplied value is invalid.
+
+<a id="member-d9994e121114"></a>
+### `RequestFrameDrawnCallback(System.Action)`
+
+Kind: `method`
+
+```csharp
+public static System.Void RequestFrameDrawnCallback(System.Action callback)
+```
+
+#### Summary
+
+Schedules an owner-thread callback after the next completed canvas frame.
+
+#### Remarks
+
+Each request executes once, in request order, after readbacks and FramePostDraw. Requests made during capture join that frame; requests made after submission wait for a later frame. All selected actions execute even if another observer/action fails; errors propagate after native commitment and cleanup. Reentrant drawing is rejected. Session teardown releases pending captures without invoking them.
+
+#### Parameters
+
+- `callback`: An application-owned action; captured objects must remain valid until invocation.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The callback is null.
+- `T:System.InvalidOperationException`: No renderer exists or the caller is off-owner.
+
+<a id="member-00256b943a3a"></a>
+### `SetBootImageWithStretch(Electron2D.Image, Electron2D.Color, Electron2D.RenderingServer.SplashStretchMode, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SetBootImageWithStretch(Electron2D.Image image, Electron2D.Color color, Electron2D.RenderingServer.SplashStretchMode stretchMode, System.Boolean useFilter = true)
+```
+
+#### Summary
+
+Immediately presents a loading image in the main native window.
+
+#### Remarks
+
+This cold upload/presentation runs outside scene rendering on the native owner, including during readiness and with RenderLoopEnabled disabled. It does not advance simulation, rendering time, frame counters or callbacks, acknowledge pending scene changes, or replace viewport textures. The next scene submission replaces the splash. Temporary image storage is released before return. Existing backend image/filter capability limits apply.
+
+#### Parameters
+
+- `image`: Borrowed image copied for this call; null or empty images leave output unchanged.
+- `color`: Finite background color; opaque windows use opaque background alpha.
+- `stretchMode`: Sizing and centered cropping in native client pixels.
+- `useFilter`: True for linear sampling, false for nearest sampling.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The background is nonfinite or the image cannot be sampled.
+- `T:System.ArgumentOutOfRangeException`: The stretch mode is invalid.
+- `T:System.ObjectDisposedException`: The supplied image is disposed.
+- `T:System.NotSupportedException`: The backend cannot sample the image/filter or client dimensions.
+- `T:System.InvalidOperationException`: The renderer is absent, off-owner, rendering or unable to present.
+
 <a id="member-ffc1000465be"></a>
 ### `SetDefaultClearColor(Electron2D.Color)`
 
@@ -1245,6 +6508,565 @@ Changes the root framebuffer clear color for subsequent frames.
 - `T:System.ObjectDisposedException`: The service is disposed.
 - `T:System.InvalidOperationException`: The native service is not active.
 
+<a id="member-aea4a65c44f6"></a>
+### `ShaderCreate()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID ShaderCreate()
+```
+
+#### Summary
+
+Creates a caller-owned canvas program initialized with the built-in fragment shader.
+
+#### Returns
+
+A unique shader identity owned until FreeRID or renderer teardown.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, parameter, destination or payload is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-1e34f53b7c9c"></a>
+### `ShaderGetDefaultTextureParameter(Electron2D.RID, System.String, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID ShaderGetDefaultTextureParameter(Electron2D.RID shader, System.String name, System.Int32 index = 0)
+```
+
+#### Summary
+
+Returns a live program default texture identity, or empty when unset.
+
+#### Returns
+
+The borrowed default texture identity, or empty when unset.
+
+#### Parameters
+
+- `shader`: Live owned/borrowed shader identity as allowed by the operation; mutations require caller ownership.
+- `name`: Exact case-sensitive reflected user parameter name.
+- `index`: Zero for a scalar binding, otherwise the zero-based fixed descriptor array element.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, parameter, destination or payload is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-4cf69ac38c73"></a>
+### `ShaderGetMatrixParameterDefault(Electron2D.RID, System.String)`
+
+Kind: `method`
+
+```csharp
+public static System.Single[] ShaderGetMatrixParameterDefault(Electron2D.RID shader, System.String name)
+```
+
+#### Summary
+
+Returns copied column-major defaults for a numeric mat3/mat4 declaration or its fixed array.
+
+#### Returns
+
+Nine/sixteen components per matrix, concatenated for arrays.
+
+#### Parameters
+
+- `shader`: A live owned or borrowed shader identity.
+- `name`: The exact case-sensitive matrix parameter name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity, name or matrix role is invalid.
+- `T:System.InvalidOperationException`: The rendering service is unavailable or the caller is not its owner.
+- `T:System.ObjectDisposedException`: The shader is disposed during the query.
+
+<a id="member-c279c82a3d36"></a>
+### `ShaderGetMatrixParameterDefault(Electron2D.RID, System.String, System.Span<System.Single>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ShaderGetMatrixParameterDefault(Electron2D.RID shader, System.String name, System.Span<System.Single> destination)
+```
+
+#### Summary
+
+Copies column-major mat3/mat4 defaults into caller storage.
+
+#### Remarks
+
+Validation precedes writes; prepared copies allocate no managed memory.
+
+#### Parameters
+
+- `shader`: A live owned or borrowed shader identity.
+- `name`: The exact case-sensitive matrix parameter name.
+- `destination`: Exactly nine/sixteen components per matrix, including every array element.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity, name, matrix role or destination length is invalid.
+- `T:System.InvalidOperationException`: The rendering service is unavailable or the caller is not its owner.
+- `T:System.ObjectDisposedException`: The shader is disposed during the query.
+
+<a id="member-da8cecf1f491"></a>
+### `ShaderGetParameterDefault(Electron2D.RID, System.String)`
+
+Kind: `method`
+
+```csharp
+public static T ShaderGetParameterDefault<T>(Electron2D.RID shader, System.String name)
+```
+
+#### Summary
+
+Reads the compiled default of a scalar, vector or float2x2 shader uniform.
+
+#### Remarks
+
+Material overrides do not affect this query. Color/rectangle aliases and boolean masks follow the typed material contract. Float2x2 uses Transform with zero Origin. Renderer-owned inputs are excluded.
+
+#### Returns
+
+The authored default, or the implicit zero/identity value when no explicit default is present.
+
+#### Parameters
+
+- `shader`: A live owned or borrowed shader identity.
+- `name`: The exact case-sensitive numeric uniform name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity, name, type or scalar/array shape is invalid.
+- `T:System.InvalidOperationException`: The rendering service is unavailable or the caller is not its owner.
+- `T:System.ObjectDisposedException`: The shader is disposed during the query.
+
+<a id="member-00795a795ad5"></a>
+### `ShaderGetParameterDefault(Electron2D.RID, System.String, Span<T>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ShaderGetParameterDefault<T>(Electron2D.RID shader, System.String name, Span<T> destination)
+```
+
+#### Summary
+
+Copies a fixed scalar/vector/float2x2 default array into caller storage.
+
+#### Remarks
+
+Prepared copies allocate no managed memory.
+
+#### Parameters
+
+- `shader`: A live owned or borrowed shader identity.
+- `name`: The exact case-sensitive numeric array name.
+- `destination`: Storage with exactly the reflected element count; validation precedes writes.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity, name, type, array shape or destination length is invalid.
+- `T:System.InvalidOperationException`: The rendering service is unavailable or the caller is not its owner.
+- `T:System.ObjectDisposedException`: The shader is disposed during the query.
+
+<a id="member-98aff7d3a021"></a>
+### `ShaderGetParameterDefaultArray(Electron2D.RID, System.String)`
+
+Kind: `method`
+
+```csharp
+public static T[] ShaderGetParameterDefaultArray<T>(Electron2D.RID shader, System.String name)
+```
+
+#### Summary
+
+Returns an independent copy of a fixed scalar/vector/float2x2 default array.
+
+#### Returns
+
+One default value per reflected array element.
+
+#### Parameters
+
+- `shader`: A live owned or borrowed shader identity.
+- `name`: The exact case-sensitive numeric array name.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity, name, type or array shape is invalid.
+- `T:System.InvalidOperationException`: The rendering service is unavailable or the caller is not its owner.
+- `T:System.ObjectDisposedException`: The shader is disposed during the query.
+
+<a id="member-1ba8df3a7c72"></a>
+### `ShaderGetSPIRV(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Byte[] ShaderGetSPIRV(Electron2D.RID shader)
+```
+
+#### Summary
+
+Returns an independent copy of an owned or borrowed compiled canvas program.
+
+#### Returns
+
+An independent copied SPIR-V byte array.
+
+#### Parameters
+
+- `shader`: Live owned/borrowed shader identity as allowed by the operation; mutations require caller ownership.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, parameter, destination or payload is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-b5fddeaf8f43"></a>
+### `ShaderGetSPIRV(Electron2D.RID, Electron2D.RenderingDevice.ShaderStage)`
+
+Kind: `method`
+
+```csharp
+public static System.Byte[] ShaderGetSPIRV(Electron2D.RID shader, Electron2D.RenderingDevice.ShaderStage stage)
+```
+
+#### Summary
+
+Copies a selected authored stage from a live owned or borrowed shader.
+
+#### Returns
+
+The copied module; empty vertex bytes select the renderer's built-in vertex program.
+
+#### Parameters
+
+- `shader`: The live shader RID.
+- `stage`: Vertex or Fragment.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity or stage value is invalid.
+- `T:System.NotSupportedException`: The selected stage is outside the canvas domain.
+- `T:System.InvalidOperationException`: The renderer is unavailable or access is off-owner.
+
+<a id="member-0a01e28c6367"></a>
+### `ShaderGetTextureSamplerState(Electron2D.RID, System.String, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RDSamplerState ShaderGetTextureSamplerState(Electron2D.RID shader, System.String name, System.Int32 index = 0)
+```
+
+#### Summary
+
+Copies the explicit sampler state of a live owned or borrowed shader.
+
+#### Returns
+
+A caller-owned disposable state, or null for the ordinary binding policy.
+
+#### Parameters
+
+- `shader`: A live owned or borrowed shader identity.
+- `name`: The exact reflected binding name.
+- `index`: The descriptor-array element, zero for a single image.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity, binding or index is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or the caller is not its owner.
+
+<a id="member-52306641eab7"></a>
+### `ShaderSetDefaultTextureParameter(Electron2D.RID, System.String, Electron2D.RID, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ShaderSetDefaultTextureParameter(Electron2D.RID shader, System.String name, Electron2D.RID texture, System.Int32 index = 0)
+```
+
+#### Summary
+
+Sets an owned program default sampled texture, borrowing its live identity.
+
+#### Parameters
+
+- `shader`: Live owned/borrowed shader identity as allowed by the operation; mutations require caller ownership.
+- `name`: Exact case-sensitive reflected user parameter name.
+- `texture`: Borrowed live texture RID or empty to clear/select default.
+- `index`: Zero for a scalar binding, otherwise the zero-based fixed descriptor array element.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, parameter, destination or payload is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-b831080b828e"></a>
+### `ShaderSetPathHint(Electron2D.RID, System.String)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ShaderSetPathHint(Electron2D.RID shader, System.String path)
+```
+
+#### Summary
+
+Sets diagnostic metadata used in later bytecode validation errors; does not load a file.
+
+#### Parameters
+
+- `shader`: Live owned/borrowed shader identity as allowed by the operation; mutations require caller ownership.
+- `path`: Non-null diagnostic hint; empty clears it.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, parameter, destination or payload is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-1dff871f8eca"></a>
+### `ShaderSetSPIRV(Electron2D.RID, System.ReadOnlySpan<System.Byte>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ShaderSetSPIRV(Electron2D.RID shader, System.ReadOnlySpan<System.Byte> bytecode)
+```
+
+#### Summary
+
+Replaces owned shader bytecode transactionally through the existing SPIR-V interface validator.
+
+#### Parameters
+
+- `shader`: Live owned/borrowed shader identity as allowed by the operation; mutations require caller ownership.
+- `bytecode`: Copied compiled fragment SPIR-V in the accepted canvas interface, at most 16 MiB.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity, parameter, destination or payload is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/submission/lifetime rules reject the operation.
+
+<a id="member-1cd03b4fe722"></a>
+### `ShaderSetSPIRV(Electron2D.RID, System.ReadOnlySpan<System.Byte>, System.ReadOnlySpan<System.Byte>)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ShaderSetSPIRV(Electron2D.RID shader, System.ReadOnlySpan<System.Byte> vertexBytecode, System.ReadOnlySpan<System.Byte> fragmentBytecode)
+```
+
+#### Summary
+
+Atomically replaces both copied canvas stages of a caller-owned shader.
+
+#### Remarks
+
+Both stages validate before publication; path hints annotate failures. Shared material parameters retain one typed namespace. Vertex gl_VertexIndex/SV_VertexID preserves the original mesh surface index, including LODs, expanded primitives and instances. Other canvas geometry retains native stream indices; authored deformation retains CPU bounds.
+
+#### Parameters
+
+- `shader`: The shader RID owned by the current renderer session.
+- `vertexBytecode`: The authored vertex module.
+- `fragmentBytecode`: The matching fragment module.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity, code or shared interface is invalid.
+- `T:System.NotSupportedException`: A stage uses an unsupported canvas profile.
+- `T:System.InvalidOperationException`: The shader is borrowed, the renderer is unavailable or owner/submission rules are violated.
+
+<a id="member-aa86ca541473"></a>
+### `ShaderSetTextureSamplerState(Electron2D.RID, System.String, Electron2D.RDSamplerState, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ShaderSetTextureSamplerState(Electron2D.RID shader, System.String name, Electron2D.RDSamplerState state, System.Int32 index = 0)
+```
+
+#### Summary
+
+Copies explicit sampled-image filtering/addressing into an owned shader.
+
+#### Remarks
+
+Uses Shader.SetTextureSamplerState validation, persistence and compatible-reload semantics. Borrowed shader identities remain readable but cannot be changed through this service operation.
+
+#### Parameters
+
+- `shader`: A live shader identity owned by this service.
+- `name`: The exact reflected sampled binding name.
+- `state`: Caller-owned configuration to copy, or null to restore the ordinary policy.
+- `index`: The descriptor-array element, zero for a single image.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity, binding, index or configuration is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or ownership/submission rules reject mutation.
+- `T:System.NotSupportedException`: The configuration requires another sampler/image capability.
+- `T:System.ObjectDisposedException`: A supplied configuration is disposed.
+
+<a id="member-85e519cf13e9"></a>
+### `SkeletonAllocateData(Electron2D.RID, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SkeletonAllocateData(Electron2D.RID skeleton, System.Int32 bones)
+```
+
+#### Summary
+
+Replaces owned palette storage with zero transforms; equal capacity preserves values.
+
+#### Remarks
+
+All palettes are two-dimensional; no dimensional selector is exposed. Allocation commits after successful preparation.
+
+#### Parameters
+
+- `skeleton`: Caller-owned palette identity.
+- `bones`: Nonnegative transform count.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The bone count is negative.
+- `T:System.InvalidOperationException`: Ownership or renderer/scene owner/submission rules reject mutation.
+
+<a id="member-dc3ef89e20d3"></a>
+### `SkeletonBoneGetTransform2D(Electron2D.RID, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Transform SkeletonBoneGetTransform2D(Electron2D.RID skeleton, System.Int32 bone)
+```
+
+#### Summary
+
+Returns one stored deformation transform from owned or scene storage.
+
+#### Returns
+
+Stored transform; scene palettes supply actual pose multiplied by inverse rest.
+
+#### Parameters
+
+- `skeleton`: Live palette.
+- `bone`: Existing zero-based index.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity is absent or disposed.
+- `T:System.ArgumentOutOfRangeException`: The index is absent.
+- `T:System.InvalidOperationException`: The renderer is unavailable or read off-owner.
+
+<a id="member-a7c9c1473b9b"></a>
+### `SkeletonBoneSetTransform2D(Electron2D.RID, System.Int32, Electron2D.Transform)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SkeletonBoneSetTransform2D(Electron2D.RID skeleton, System.Int32 bone, Electron2D.Transform transform)
+```
+
+#### Summary
+
+Sets a finite skin deformation transform in owned storage.
+
+#### Parameters
+
+- `skeleton`: Caller-owned palette.
+- `bone`: Existing zero-based index.
+- `transform`: Finite transform, including singular or reflected bases.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The palette is absent or the transform is nonfinite.
+- `T:System.ArgumentOutOfRangeException`: The bone index is absent.
+- `T:System.InvalidOperationException`: Ownership or renderer owner/submission rules reject mutation.
+
+<a id="member-4a2376527e51"></a>
+### `SkeletonCreate()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID SkeletonCreate()
+```
+
+#### Summary
+
+Creates an empty caller-owned two-dimensional skin palette.
+
+#### Returns
+
+A stable RID released by FreeRID or renderer shutdown.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The native service is unavailable or called off-owner/during submission.
+
+<a id="member-7abc48bc9d43"></a>
+### `SkeletonGetBoneCount(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Int32 SkeletonGetBoneCount(Electron2D.RID skeleton)
+```
+
+#### Summary
+
+Returns the number of transforms in a live owned or scene palette.
+
+#### Returns
+
+Nonnegative count; scene palettes follow actual rig membership.
+
+#### Parameters
+
+- `skeleton`: Live palette identity.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity is absent or disposed.
+- `T:System.InvalidOperationException`: The renderer is unavailable or read off-owner.
+
+<a id="member-1fc09941df95"></a>
+### `SkeletonSetBaseTransform2D(Electron2D.RID, Electron2D.Transform)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SkeletonSetBaseTransform2D(Electron2D.RID skeleton, Electron2D.Transform baseTransform)
+```
+
+#### Summary
+
+Sets the finite palette base transform in canvas coordinates.
+
+#### Parameters
+
+- `skeleton`: Caller-owned palette.
+- `baseTransform`: Canvas basis; singular bases retain data but omit deformation.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity is absent or the base is nonfinite.
+- `T:System.InvalidOperationException`: Ownership or renderer owner/submission rules reject mutation.
+
 <a id="member-b9ac171dfb2d"></a>
 ### `Texture2DCreate(Electron2D.Image)`
 
@@ -1257,6 +7079,10 @@ public static Electron2D.RID Texture2DCreate(Electron2D.Image image)
 #### Summary
 
 Creates a caller-owned two-dimensional rendering texture from copied image pixels.
+
+#### Remarks
+
+Creation preserves source bytes, including UInt16 lanes and all mips, independently of backend sampling support. Integer drawing requires the GPU backend and nearest filtering; named samplers require unsigned scalar declarations.
 
 #### Returns
 
@@ -1306,6 +7132,89 @@ A caller-owned image, including checkerboard pixels for an uninitialized resourc
 - `T:System.InvalidOperationException`: The renderer is off-owner.
 - `T:System.ObjectDisposedException`: The renderer is disposed.
 - `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-e2ffba22a7ad"></a>
+### `Texture2DLayerGet(Electron2D.RID, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Image Texture2DLayerGet(Electron2D.RID texture, System.Int32 layer)
+```
+
+#### Summary
+
+Copies an array layer from a live resource-owned or server-owned texture RID.
+
+#### Returns
+
+A caller-owned image; null for a metadata-only resource.
+
+#### Parameters
+
+- `texture`: A layered texture or layered proxy identity.
+- `layer`: The zero-based image layer.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale or belongs to another resource role.
+- `T:System.ArgumentOutOfRangeException`: The readable image layer is outside the stored range.
+- `T:System.InvalidOperationException`: The service is absent/off-owner, or a proxy source is absent.
+
+<a id="member-efef72e59765"></a>
+### `Texture2DLayeredCreate(System.ReadOnlySpan<Electron2D.Image>, Electron2D.TextureLayered.LayeredType)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID Texture2DLayeredCreate(System.ReadOnlySpan<Electron2D.Image> layers, Electron2D.TextureLayered.LayeredType layeredType)
+```
+
+#### Summary
+
+Creates a server-owned array from copied homogeneous image layers.
+
+#### Returns
+
+A stable RID owned until FreeRID or renderer shutdown.
+
+#### Parameters
+
+- `layers`: Nonempty images sharing size, format and mipmap state.
+- `layeredType`: The independent image-array sampling role.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: Image configuration is invalid.
+- `T:System.ArgumentOutOfRangeException`: The sampling role is invalid.
+- `T:System.NotSupportedException`: A source format is unsupported.
+- `T:System.InvalidOperationException`: The native service is absent, off-owner, submitting or closing.
+
+<a id="member-baf9bd084533"></a>
+### `Texture2DLayeredPlaceholderCreate(Electron2D.TextureLayered.LayeredType)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID Texture2DLayeredPlaceholderCreate(Electron2D.TextureLayered.LayeredType layeredType)
+```
+
+#### Summary
+
+Creates a server-owned diagnostic image-array placeholder.
+
+#### Returns
+
+A stable RID for one diagnostic layer until FreeRID or shutdown.
+
+#### Parameters
+
+- `layeredType`: The independent image-array sampling role.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The sampling role is invalid.
+- `T:System.InvalidOperationException`: The native service is absent, off-owner, submitting or closing.
 
 <a id="member-70478344de74"></a>
 ### `Texture2DPlaceholderCreate()`
@@ -1363,6 +7272,113 @@ Input is copied before commit; subsequent retained draws see the new pixels.
 - `T:System.InvalidOperationException`: The RID is resource-owned, or the renderer is off-owner/submitting.
 - `T:System.InvalidOperationException`: The native service is not active.
 
+<a id="member-a3d97623310f"></a>
+### `TextureDrawableBlitRect(System.ReadOnlySpan<Electron2D.RID>, Electron2D.Rect2i, Electron2D.RID, Electron2D.Color, System.ReadOnlySpan<Electron2D.RID>, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void TextureDrawableBlitRect(System.ReadOnlySpan<Electron2D.RID> textures, Electron2D.Rect2i rect, Electron2D.RID material, Electron2D.Color modulate, System.ReadOnlySpan<Electron2D.RID> sourceTextures, System.Int32 toMipmap = 0)
+```
+
+#### Summary
+
+Draws a compiled blit pass into one through four writable texture identities.
+
+#### Remarks
+
+Resource-owned targets are accepted; mutation owns only pixels, never the resource lifetime. Aliases through logical proxies and native image wrappers reject before the pass.
+
+#### Parameters
+
+- `textures`: Distinct writable targets of equal actual size, format and mip allocation.
+- `rect`: Destination pixels at the selected mip; clipping preserves source UVs and negative sizes flip.
+- `material`: Borrowed blit material RID, or empty for built-in mixing.
+- `modulate`: Finite fragment modulation.
+- `sourceTextures`: Up to four source RIDs; missing/empty sources select opaque white.
+- `toMipmap`: Allocated destination mip level.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A RID, target configuration, source alias or color is invalid.
+- `T:System.ArgumentOutOfRangeException`: A count or mip is invalid.
+- `T:System.InvalidOperationException`: The GPU renderer, setup or valid owner access is absent.
+- `T:System.NotSupportedException`: The material belongs to another shader domain.
+
+<a id="member-7d856396684d"></a>
+### `TextureDrawableCreate(System.Int32, System.Int32, Electron2D.RenderingServer.TextureDrawableFormat, System.Nullable<Electron2D.Color>, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID TextureDrawableCreate(System.Int32 width, System.Int32 height, Electron2D.RenderingServer.TextureDrawableFormat format, System.Nullable<Electron2D.Color> color = null, System.Boolean withMIPMaps = false)
+```
+
+#### Summary
+
+Creates an owned writable texture with cleared GPU storage.
+
+#### Returns
+
+A session-owned texture RID released by FreeRID or renderer shutdown.
+
+#### Parameters
+
+- `width`: Width from one through 16384.
+- `height`: Height from one through 16384.
+- `format`: Writable color format.
+- `color`: Finite clear color; null selects white.
+- `withMIPMaps`: Allocates a complete mip chain.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The configuration is invalid.
+- `T:System.InvalidOperationException`: An active GPU renderer or owner-thread access is absent.
+- `T:System.NotSupportedException`: The GPU cannot allocate the requested format.
+
+<a id="member-8c187359827f"></a>
+### `TextureDrawableGenerateMIPMaps(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void TextureDrawableGenerateMIPMaps(Electron2D.RID texture)
+```
+
+#### Summary
+
+Recalculates the mip chain of a writable texture.
+
+#### Parameters
+
+- `texture`: An initialized owned or borrowed writable texture identity.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is not a writable texture.
+- `T:System.InvalidOperationException`: The GPU renderer or valid owner access is absent.
+
+<a id="member-9c8ad5534d78"></a>
+### `TextureDrawableGetDefaultMaterial()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID TextureDrawableGetDefaultMaterial()
+```
+
+#### Summary
+
+Returns the retained built-in mixing material for writable texture passes.
+
+#### Returns
+
+A session-owned material RID, recreated if explicitly freed.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: The renderer or owner-thread access is absent.
+
 <a id="member-985bda9242a1"></a>
 ### `TextureGetFormat(Electron2D.RID)`
 
@@ -1418,6 +7434,38 @@ Owned diagnostic path, or the resource's existing ResourcePath.
 - `T:System.InvalidOperationException`: The renderer is off-owner.
 - `T:System.ObjectDisposedException`: The renderer is disposed.
 - `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-158c216f7b9d"></a>
+### `TextureGetRDTexture(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID TextureGetRDTexture(Electron2D.RID texture, System.Boolean SRGB = false)
+```
+
+#### Summary
+
+Gets the borrowed device image identity represented by a canvas texture.
+
+#### Remarks
+
+Ordinary uploads, independent arrays and completed viewport images borrow renderer-owned native storage without copying. Compatible authored updates keep identity; allocation replacement, source disposal or viewport rebinding expires it. A viewport RID follows its completed ping-pong image at command recording. FreeRID on the rendering device releases only the wrapper. Device writes affect native storage; authored CPU snapshots remain unchanged and a later authored update replaces those writes. Prepare changed uploads before beginning a draw list. Access belongs to the scene owner thread.
+
+#### Returns
+
+A retained global-device RID, or an empty identity for unavailable storage, an unrendered viewport, or the compatibility renderer.
+
+#### Parameters
+
+- `texture`: A live ordinary or layered canvas texture RID.
+- `SRGB`: Requests an sRGB view; a distinct view requires the native format-view adapter.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The canvas texture RID is not live.
+- `T:System.NotSupportedException`: A distinct sRGB view requires native format-view ownership.
+- `T:System.InvalidOperationException`: Device list or renderer submission state rejects export.
 
 <a id="member-b249f0be68c7"></a>
 ### `TextureProxyCreate(Electron2D.RID)`
@@ -1480,6 +7528,34 @@ Validation precedes publication. Current pixels, logical size, format and diagno
 - `T:System.ObjectDisposedException`: The renderer is disposed.
 - `T:System.InvalidOperationException`: The native service is not active.
 
+<a id="member-648e62852c1a"></a>
+### `TextureRDCreate(Electron2D.RID, Electron2D.TextureLayered.LayeredType)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID TextureRDCreate(Electron2D.RID deviceTexture, Electron2D.TextureLayered.LayeredType layerType = Array)
+```
+
+#### Summary
+
+Creates a server-owned canvas texture borrowing an existing device image.
+
+#### Returns
+
+A canvas RID freed through RenderingServer.FreeRID; it never owns the device image.
+
+#### Parameters
+
+- `deviceTexture`: A live sampled image of the current rendering device.
+- `layerType`: The independent array role, used when the allocation is layered; ordinary images are inferred.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The image belongs to another device, is freed, or has incompatible sampling roles.
+- `T:System.InvalidOperationException`: No active GPU renderer exists or the owner/list state rejects mutation.
+- `T:System.NotSupportedException`: The image requires an integer canvas descriptor interface.
+
 <a id="member-c5fcb98ac775"></a>
 ### `TextureReplace(Electron2D.RID, Electron2D.RID)`
 
@@ -1508,6 +7584,33 @@ Both RIDs must belong to this renderer. Replacing a texture with itself does not
 - `T:System.InvalidOperationException`: A RID is resource-owned or the renderer is off-owner/submitting.
 - `T:System.ObjectDisposedException`: The renderer is disposed.
 - `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-343e787589de"></a>
+### `TextureSetForceRedrawIfVisible(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void TextureSetForceRedrawIfVisible(Electron2D.RID texture, System.Boolean enable)
+```
+
+#### Summary
+
+Requests continuous low-processor canvas frames while an image texture is visibly submitted.
+
+#### Remarks
+
+The policy belongs to this rendering session, preserves resource ownership and does not change pixels. Submitted aliases, canvas channels and shader image bindings observe their image-source policies. Hidden, clipped, culled and unused bindings do not independently request frames. Disable or stop submitting the image to return to idle after a settling frame. Drawing-only MeshTexture identities use their sampled BaseTexture image instead. RenderLoopEnabled and viewport update policies still apply. Visibility is conservative for generated/authored vertices without explicit bounds, shader branches and pixel occlusion.
+
+#### Parameters
+
+- `texture`: A live borrowed or server-owned ordinary/layered image or proxy RID.
+- `enable`: Whether visible sampling keeps subsequent frames pending.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The RID is stale, has another role or identifies drawing-only mesh data.
+- `T:System.InvalidOperationException`: The renderer is absent, off-owner or submitting native work.
 
 <a id="member-515ba36a81ed"></a>
 ### `TextureSetPath(Electron2D.RID, System.String)`
@@ -1571,6 +7674,115 @@ Kind: `method`
 protected override System.Void ValidateDisposal()
 ```
 
+<a id="member-6f57f8855b46"></a>
+### `ViewportAttachCanvas(Electron2D.RID, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ViewportAttachCanvas(Electron2D.RID viewport, Electron2D.RID canvas)
+```
+
+#### Summary
+
+Attaches a live canvas to an active scene viewport; the same canvas can be attached to multiple viewports.
+
+#### Parameters
+
+- `viewport`: Live scene viewport identity.
+- `canvas`: Live borrowed or caller-owned canvas identity.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-ea9b3388ba00"></a>
+### `ViewportAttachToScreen(Electron2D.RID, Electron2D.Rect2, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ViewportAttachToScreen(Electron2D.RID viewport, Electron2D.Rect2 rect = default, System.Int32 screen = 0)
+```
+
+#### Summary
+
+Attaches a viewport's completed image to a rectangle in a selected native window, or detaches it.
+
+#### Remarks
+
+Attachment schedules active non-disabled viewports with a nonzero rectangle. Only images drawn in the current frame are copied, with rendering children before parents and sibling activation order retained. Copies replace destination pixels, clip to the client and preserve viewport texture identity and dimensions. Presentation happens once after target drawing and is skipped by ForceDraw(false). Window content layout supplies the initial attachment until explicitly replaced. Attachment is renderer-session state and does not change scene authoring, input coordinates or movie capture of the root viewport.
+
+#### Parameters
+
+- `viewport`: A live scene or caller-owned viewport identity.
+- `rect`: Destination in native client pixels. A zero rectangle removes screen visibility; if another update policy still draws the viewport, it copies at its full size from the client origin.
+- `screen`: Active native window identity: zero selects main, positive IDs select children, and minus one detaches.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity or destination rectangle is invalid.
+- `T:System.ArgumentOutOfRangeException`: The window identity is below minus one or is absent or retired.
+- `T:System.InvalidOperationException`: The renderer is unavailable or owner, capture or submission rules are violated.
+
+<a id="member-331dcb6da036"></a>
+### `ViewportCreate()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.RID ViewportCreate()
+```
+
+#### Summary
+
+Creates an inactive, zero-size offscreen viewport owned by the active renderer.
+
+#### Remarks
+
+Initially clears Always and updates WhenVisible. Attach canvases, set a size and activate before rendering. No scene node is attached.
+
+#### Returns
+
+A stable identity released by FreeRID or renderer shutdown.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: No renderer is active, or mutation is off-owner, during submission or shutdown.
+
+<a id="member-4869768b6529"></a>
+### `ViewportGetRenderInfo(Electron2D.RID, Electron2D.ViewportRenderInfoType, Electron2D.ViewportRenderInfo)`
+
+Kind: `method`
+
+```csharp
+public static System.Int64 ViewportGetRenderInfo(Electron2D.RID viewport, Electron2D.ViewportRenderInfoType type, Electron2D.ViewportRenderInfo info)
+```
+
+#### Summary
+
+Reads the last completed canvas count of a live viewport RID.
+
+#### Remarks
+
+Uses the same counters and completion boundary as Viewport.GetRenderInfo; requires the native owner thread.
+
+#### Returns
+
+The viewport's retained completed value.
+
+#### Parameters
+
+- `viewport`: A live viewport identity in this renderer.
+- `type`: Canvas rendering domain.
+- `info`: A supported canvas counter.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity or a selector is invalid.
+- `T:System.InvalidOperationException`: No renderer exists or this is not its owner thread.
+
 <a id="member-f6270f86144d"></a>
 ### `ViewportGetTexture(Electron2D.RID)`
 
@@ -1598,6 +7810,488 @@ The stable resource texture RID.
 - `T:System.InvalidOperationException`: The call is off the renderer owner thread.
 - `T:System.ObjectDisposedException`: The renderer is disposed.
 - `T:System.InvalidOperationException`: The native service is not active.
+
+<a id="member-55a6d45c342f"></a>
+### `ViewportGetUpdateMode(Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.ViewportUpdateMode ViewportGetUpdateMode(Electron2D.RID viewport)
+```
+
+#### Summary
+
+Gets the current update policy, including the successful Once transition.
+
+#### Returns
+
+The current update mode.
+
+#### Parameters
+
+- `viewport`: Live owned or attached scene viewport.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity is stale or not a viewport.
+- `T:System.InvalidOperationException`: The renderer is unavailable, off-owner, or the viewport belongs to another session.
+
+<a id="member-4d79338f582b"></a>
+### `ViewportRemoveCanvas(Electron2D.RID, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ViewportRemoveCanvas(Electron2D.RID viewport, Electron2D.RID canvas)
+```
+
+#### Summary
+
+Removes one view attachment while retaining canvas/item ownership and other attachments.
+
+#### Parameters
+
+- `viewport`: Live scene viewport identity.
+- `canvas`: Live borrowed or caller-owned canvas identity.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-2150b6022b59"></a>
+### `ViewportSetActive(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ViewportSetActive(Electron2D.RID viewport, System.Boolean active)
+```
+
+#### Summary
+
+Activates or suspends viewport rendering while retaining its completed image.
+
+#### Remarks
+
+Reactivating moves the viewport to the end of its sibling presentation order. Repeating the current value preserves that order.
+
+#### Parameters
+
+- `viewport`: Live owned or attached scene viewport.
+- `active`: Whether updates may submit.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity is invalid.
+- `T:System.InvalidOperationException`: The renderer is unavailable or mutation violates ownership/submission.
+
+<a id="member-3fd33a51f821"></a>
+### `ViewportSetCanvasCullMask(Electron2D.RID, System.UInt32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ViewportSetCanvasCullMask(Electron2D.RID viewport, System.UInt32 canvasCullMask)
+```
+
+#### Summary
+
+Sets the render visibility mask for every canvas attached to a viewport.
+
+#### Remarks
+
+Renderer-session state preserves scene getters. Assigning the matching scene property republishes it.
+
+#### Parameters
+
+- `viewport`: A live scene or caller-owned viewport.
+- `canvasCullMask`: The 32 visibility bits; zero hides all canvas items.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity is invalid.
+- `T:System.InvalidOperationException`: The renderer is unavailable or mutation violates owner/capture/submission rules.
+
+<a id="member-4f46b22c89c5"></a>
+### `ViewportSetCanvasStacking(Electron2D.RID, Electron2D.RID, System.Int32, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ViewportSetCanvasStacking(Electron2D.RID viewport, Electron2D.RID canvas, System.Int32 layer, System.Int32 sublayer)
+```
+
+#### Summary
+
+Sets signed layer/sublayer order for one canvas view before item Z/Y sorting.
+
+#### Parameters
+
+- `viewport`: Live scene viewport identity.
+- `canvas`: Live borrowed or caller-owned canvas identity.
+- `layer`: Signed canvas stacking layer for this destination.
+- `sublayer`: Signed order within the destination canvas layer.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-d3c9d5943450"></a>
+### `ViewportSetCanvasTransform(Electron2D.RID, Electron2D.RID, Electron2D.Transform)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ViewportSetCanvasTransform(Electron2D.RID viewport, Electron2D.RID canvas, Electron2D.Transform transform)
+```
+
+#### Summary
+
+Sets one attached canvas view matrix without rewriting scene viewport or layer authoring.
+
+#### Parameters
+
+- `viewport`: Live scene viewport identity.
+- `canvas`: Live borrowed or caller-owned canvas identity.
+- `transform`: Finite local transform; null for mesh commands means identity.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity or typed value is invalid.
+- `T:System.InvalidOperationException`: The service is unavailable or owner/capture/lifetime rules reject the operation.
+
+<a id="member-cbcb9e0df109"></a>
+### `ViewportSetClearMode(Electron2D.RID, Electron2D.ViewportClearMode)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ViewportSetClearMode(Electron2D.RID viewport, Electron2D.ViewportClearMode clearMode)
+```
+
+#### Summary
+
+Sets pixel retention; Once becomes Never after a successful update.
+
+#### Parameters
+
+- `viewport`: Live viewport.
+- `clearMode`: Defined clear policy.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity or enumeration is invalid.
+- `T:System.InvalidOperationException`: The renderer is unavailable or mutation violates ownership/submission.
+
+<a id="member-490194e48330"></a>
+### `ViewportSetDefaultCanvasItemTextureFilter(Electron2D.RID, Electron2D.TextureFilter)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ViewportSetDefaultCanvasItemTextureFilter(Electron2D.RID viewport, Electron2D.TextureFilter filter)
+```
+
+#### Summary
+
+Sets the concrete texture filter used by attached canvas items that inherit their viewport default.
+
+#### Remarks
+
+Applies on the next submission without redraw. Explicit item/ancestor filters take precedence. Preserves scene getters; assigning CanvasItemDefaultTextureFilter republishes scene state. Unsupported native filtering fails at submission.
+
+#### Parameters
+
+- `viewport`: A live scene or caller-owned viewport.
+- `filter`: A concrete filter; ParentNode and Max are invalid.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity is invalid.
+- `T:System.ArgumentOutOfRangeException`: The filter is undefined, ParentNode or Max.
+- `T:System.InvalidOperationException`: The renderer is unavailable or mutation violates owner/capture/submission rules.
+
+<a id="member-cdc8108cb927"></a>
+### `ViewportSetDefaultCanvasItemTextureRepeat(Electron2D.RID, Electron2D.TextureRepeat)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ViewportSetDefaultCanvasItemTextureRepeat(Electron2D.RID viewport, Electron2D.TextureRepeat repeat)
+```
+
+#### Summary
+
+Sets the concrete texture addressing used by attached canvas items that inherit their viewport default.
+
+#### Remarks
+
+Explicit item/ancestor addressing and tiled commands take precedence. Preserves scene getters; assigning CanvasItemDefaultTextureRepeat republishes scene state. Unsupported native addressing fails at submission.
+
+#### Parameters
+
+- `viewport`: A live scene or caller-owned viewport.
+- `repeat`: A concrete repeat mode; ParentNode and Max are invalid.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity is invalid.
+- `T:System.ArgumentOutOfRangeException`: The mode is undefined, ParentNode or Max.
+- `T:System.InvalidOperationException`: The renderer is unavailable or mutation violates owner/capture/submission rules.
+
+<a id="member-ca70dffe4d54"></a>
+### `ViewportSetDisable2D(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ViewportSetDisable2D(Electron2D.RID viewport, System.Boolean disable)
+```
+
+#### Summary
+
+Suppresses canvas geometry while continuing viewport clear and update policies.
+
+#### Parameters
+
+- `viewport`: Live viewport.
+- `disable`: Whether canvas geometry is suppressed.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity is invalid.
+- `T:System.InvalidOperationException`: The renderer is unavailable or mutation violates ownership/submission.
+
+<a id="member-892cf33cb429"></a>
+### `ViewportSetGlobalCanvasTransform(Electron2D.RID, Electron2D.Transform)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ViewportSetGlobalCanvasTransform(Electron2D.RID viewport, Electron2D.Transform transform)
+```
+
+#### Summary
+
+Sets the outer render transform applied to every canvas attached to a viewport.
+
+#### Remarks
+
+Applied after individual canvas matrices and before window stretch and pixel density. Preserves scene getters and input coordinates. Assigning GlobalCanvasTransform republishes the scene value.
+
+#### Parameters
+
+- `viewport`: A live scene or caller-owned viewport.
+- `transform`: A finite transform, including singular matrices.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity is invalid or the matrix is nonfinite.
+- `T:System.InvalidOperationException`: The renderer is unavailable or mutation violates owner/capture/submission rules.
+
+<a id="member-0280fc1ef4e8"></a>
+### `ViewportSetMSAA2D(Electron2D.RID, Electron2D.Viewport.MSAA)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ViewportSetMSAA2D(Electron2D.RID viewport, Electron2D.Viewport.MSAA mode)
+```
+
+#### Summary
+
+Sets canvas multisample antialiasing for a live scene or caller-owned viewport.
+
+#### Remarks
+
+Renderer-session state preserves scene getters; valid scene MSAA2D assignments republish. The next submission prepares matching GPU targets and pipelines. Unsupported sample counts or compatibility rendering reject enabled MSAA before replacing native targets. Texture RID identity remains stable.
+
+#### Parameters
+
+- `viewport`: The live viewport identity.
+- `mode`: A concrete coverage sample count or Disabled.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The viewport identity is invalid.
+- `T:System.ArgumentOutOfRangeException`: The mode is undefined or Max.
+- `T:System.InvalidOperationException`: The renderer is unavailable or mutation violates owner/capture/submission rules.
+
+<a id="member-29586b00f575"></a>
+### `ViewportSetParentViewport(Electron2D.RID, Electron2D.RID)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ViewportSetParentViewport(Electron2D.RID viewport, Electron2D.RID parentViewport)
+```
+
+#### Summary
+
+Selects the rendering parent used by WhenParentVisible without changing scene hierarchy.
+
+#### Parameters
+
+- `viewport`: Live viewport.
+- `parentViewport`: Live parent, or an invalid RID to detach.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: An identity is invalid or parenting forms a cycle.
+- `T:System.InvalidOperationException`: Mutation violates ownership/submission or the parent depth limit.
+
+<a id="member-fd92445a79a1"></a>
+### `ViewportSetSDFOversizeAndScale(Electron2D.RID, Electron2D.CanvasSDFOversize, Electron2D.CanvasSDFScale)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ViewportSetSDFOversizeAndScale(Electron2D.RID viewport, Electron2D.CanvasSDFOversize oversize, Electron2D.CanvasSDFScale scale)
+```
+
+#### Summary
+
+Sets the sampled area and resolution of a live viewport's canvas distance field.
+
+#### Parameters
+
+- `viewport`: Live viewport in this rendering tree.
+- `oversize`: Defined sampled-area preset.
+- `scale`: Defined resolution preset.
+
+<a id="member-8596ae161a18"></a>
+### `ViewportSetSize(Electron2D.RID, System.Int32, System.Int32, System.Int32)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ViewportSetSize(Electron2D.RID viewport, System.Int32 width, System.Int32 height, System.Int32 viewCount = 1)
+```
+
+#### Summary
+
+Sets exact nonnegative target dimensions and image layer count without resizing a native window.
+
+#### Remarks
+
+Axes smaller than two suspend submission. Resizing retires completed target pixels while retaining logical RID identity. Scene SubViewport.Size subsequently retains its ordinary minimum-two policy.
+
+#### Parameters
+
+- `viewport`: Live viewport.
+- `width`: Native width in pixels.
+- `height`: Native height in pixels.
+- `viewCount`: One image layer, or zero to suspend output.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: A dimension or layer count is negative.
+- `T:System.NotSupportedException`: More than one layer or an axis above 16384 is requested.
+- `T:System.InvalidOperationException`: The renderer is unavailable or mutation violates ownership/submission.
+
+<a id="member-fa40273da1ea"></a>
+### `ViewportSetTransparentBackground(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ViewportSetTransparentBackground(Electron2D.RID viewport, System.Boolean enabled)
+```
+
+#### Summary
+
+Sets transparent-black clearing instead of opaque renderer clear color.
+
+#### Parameters
+
+- `viewport`: Live viewport.
+- `enabled`: Whether clear pixels are transparent.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity is invalid.
+- `T:System.InvalidOperationException`: The renderer is unavailable or mutation violates ownership/submission.
+
+<a id="member-86bc6046d455"></a>
+### `ViewportSetUpdateMode(Electron2D.RID, Electron2D.ViewportUpdateMode)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ViewportSetUpdateMode(Electron2D.RID viewport, Electron2D.ViewportUpdateMode updateMode)
+```
+
+#### Summary
+
+Sets when the viewport submits; Once becomes Disabled only after success.
+
+#### Parameters
+
+- `viewport`: Live viewport.
+- `updateMode`: Defined update policy.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The identity or enumeration is invalid.
+- `T:System.InvalidOperationException`: The renderer is unavailable or mutation violates ownership/submission.
+
+<a id="member-bc9839b96b66"></a>
+### `ViewportSetUseDebanding(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ViewportSetUseDebanding(Electron2D.RID viewport, System.Boolean enabled)
+```
+
+#### Summary
+
+Selects HDR screen dithering for a live scene or caller-owned viewport.
+
+#### Remarks
+
+This renderer-session override preserves the authored getter. A valid UseDebanding assignment republishes authoring, including equal values. In the 2D domain only the root HDR viewport affects screen output; linear/offscreen pixels and movie capture remain unchanged. Compatibility rejects enabled debanding at the next target preparation.
+
+#### Parameters
+
+- `viewport`: A live viewport identity belonging to this renderer.
+- `enabled`: Whether to dither HDR root output before byte quantization.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The viewport identity is invalid.
+- `T:System.InvalidOperationException`: The renderer is unavailable or owner, capture or submission rules are violated.
+
+<a id="member-09fe9179727f"></a>
+### `ViewportSetUseHDR2D(Electron2D.RID, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void ViewportSetUseHDR2D(Electron2D.RID viewport, System.Boolean enabled)
+```
+
+#### Summary
+
+Selects linear HDR canvas output for a live scene or caller-owned viewport.
+
+#### Remarks
+
+This renderer-session override preserves the authored getter. A valid UseHDR2D assignment republishes authored state. The next submission replaces dependent native targets and pipelines; unsupported backend capabilities reject explicitly before target publication.
+
+#### Parameters
+
+- `viewport`: A live viewport identity belonging to this renderer.
+- `enabled`: True for RGBA half-float targets; false for normalized byte targets.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The viewport identity is invalid.
+- `T:System.InvalidOperationException`: The renderer is unavailable or mutation violates owner, capture or submission rules.
+- `T:System.AggregateException`: A texture observer fails after publication; every view is still notified.
 
 <a id="member-c1893eb53678"></a>
 ### `IsAvailable`

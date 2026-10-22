@@ -23,7 +23,7 @@ public sealed class Electron2D.MultiMesh
 
 ### Remarks
 
-Configuration flags change only while InstanceCount is zero. Packed records contain eight transform floats, followed by optional four-float color and custom-data channels. Resource operations serialize; changes commit before Changed callbacks. Presentation snapshots are transient and do not enter copies.
+Configuration flags change only while InstanceCount is zero. Packed records contain eight transform floats, followed by optional four-float color and custom-data channels. Resource operations serialize; changes commit before Changed callbacks. Presentation snapshots and renderer-device identities are transient and do not enter copies. Exported writable device buffers retain the same record layout. GPU writes affect drawing while CPU getters and automatic bounds retain authored data; provide manual bounds for generated output.
 
 **Inherits:** [Resource](Resource)
 
@@ -114,6 +114,10 @@ public Electron2D.Rect2 GetAABB()
 #### Summary
 
 Gets the local visibility rectangle of the visible instance prefix.
+
+#### Remarks
+
+A child mesh CustomAABB overrides its source bounds before each instance transform; this resource's CustomAABB takes precedence.
 
 #### Returns
 

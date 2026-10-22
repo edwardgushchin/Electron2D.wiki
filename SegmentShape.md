@@ -23,7 +23,7 @@ public sealed class Electron2D.SegmentShape
 
 ### Remarks
 
-A segment shorter than the backend's linear tolerance uses a point fixture while retaining its exact endpoints and bounds.
+A segment shorter than the backend's linear tolerance uses a point fixture while retaining its exact endpoints and bounds. A circle centered on a noncollapsed segment receives a perpendicular unit contact normal.
 
 **Inherits:** [Shape](Shape)
 
@@ -36,6 +36,7 @@ A segment shorter than the backend's linear tolerance uses a point fixture while
 | [`public SegmentShape()`](#member-f7f21e0067ae) | constructor | Creates a segment from the origin to (0, 10) in scene units. |
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-d3cad27c2416) | method |  |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-988d321ada8f) | method |  |
+| [`protected override Electron2D.ShapeGeometry GetGeometryCore()`](#member-78aa86818b6c) | method |  |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-f7bec1f8f48c) | method |  |
 | [`public override Electron2D.Rect2 GetRect()`](#member-4693aa8d2914) | method |  |
 | [`public Electron2D.Vector2 A { get; set; }`](#member-e8aff6f0fdc6) | property | Gets or sets the first finite local endpoint. |
@@ -72,6 +73,15 @@ Kind: `method`
 
 ```csharp
 protected override Electron2D.Resource CreateDuplicateInstance()
+```
+
+<a id="member-78aa86818b6c"></a>
+### `GetGeometryCore()`
+
+Kind: `method`
+
+```csharp
+protected override Electron2D.ShapeGeometry GetGeometryCore()
 ```
 
 <a id="member-f7bec1f8f48c"></a>
@@ -112,6 +122,7 @@ Zero by default.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The endpoint is nonfinite or produces unrepresentable bounds.
+- `T:System.InvalidOperationException`: A borrower owner, phase or geometry/authoring hook or shape-pair use rejects the edit before mutation.
 
 <a id="member-d4778de386fa"></a>
 ### `B`
@@ -133,3 +144,4 @@ Gets or sets the second finite local endpoint.
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The endpoint is nonfinite or produces unrepresentable bounds.
+- `T:System.InvalidOperationException`: A borrower owner, phase or geometry/authoring hook or shape-pair use rejects the edit before mutation.

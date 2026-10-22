@@ -23,7 +23,7 @@ public class Electron2D.AnimationMixer
 
 ### Remarks
 
-Playback controllers derive from this node. Idle and physics use Node's internal scheduling; manual Advance also works while detached. Tree mutation, resource edits and explicit ClearCaches rebuild typed target bindings on their next use. Libraries and animations remain caller-owned.
+Playback controllers derive from this node. Idle and physics use Node's internal scheduling; manual Advance also works while detached. Tree mutation, resource edits and explicit ClearCaches rebuild typed target bindings on their next use. Libraries and animations remain caller-owned. Exact built-in mixers store authored libraries/policies in packed scenes; target caches and transports are transient.
 
 **Inherits:** [Node](Node)
 
@@ -43,6 +43,7 @@ Playback controllers derive from this node. Idle and physics use Node's internal
 | [`public System.Void Advance(System.Double delta)`](#member-755045247191) | method | Advances the controller by finite signed seconds when active. |
 | [`public System.Void Capture(System.String name, System.Double duration, Electron2D.Tween.TransitionType transitionType = Linear, Electron2D.Tween.EaseType easeType = In)`](#member-e43de072ce6a) | method | Captures current property values from enabled Capture tracks, replacing the prior capture. |
 | [`public System.Void ClearCaches()`](#member-d201fe41dd82) | method | Clears cached typed bindings and stops still-controlled child players while preserving their values. |
+| [`protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()`](#member-35c3ce506dd9) | method |  |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-620db35b5c1d) | method |  |
 | [`public System.String FindAnimation(Electron2D.Animation animation)`](#member-3e5ea79750ff) | method | Finds the first qualified name of a borrowed animation, or empty. |
 | [`public System.String FindAnimationLibrary(Electron2D.Animation animation)`](#member-6e3929dff7f0) | method | Finds an animation's first library namespace, or empty for the default or absent library. |
@@ -64,6 +65,7 @@ Playback controllers derive from this node. Idle and physics use Node's internal
 | [`public Electron2D.AnimationMixer.AnimationCallbackModeMethod CallbackModeMethod { get; set; }`](#member-77f6af7f837f) | property | Gets or sets method-key dispatch policy; defaults to Deferred. |
 | [`public Electron2D.AnimationMixer.AnimationCallbackModeProcess CallbackModeProcess { get; set; }`](#member-66e3637a4877) | property | Gets or sets the internal update phase, initially idle. |
 | [`public System.Boolean Deterministic { get; set; }`](#member-085c605df311) | property | Gets or sets unnormalized accumulation relative to zero or the RESET clip; defaults to false. |
+| [`public System.Boolean ResetOnSave { get; set; }`](#member-006bb2e544b7) | property | Gets or sets whether save preparation applies the RESET property pose; defaults to true. |
 | [`public System.String RootNode { get; set; }`](#member-d8d622ed2a8a) | property | Gets or sets the relative root used for all track paths; defaults to the parent. |
 
 ## Member Details
@@ -213,6 +215,15 @@ public System.Void ClearCaches()
 #### Summary
 
 Clears cached typed bindings and stops still-controlled child players while preserving their values.
+
+<a id="member-35c3ce506dd9"></a>
+### `CreateSceneInstanceFactory()`
+
+Kind: `method`
+
+```csharp
+protected override System.Func<Electron2D.Node> CreateSceneInstanceFactory()
+```
 
 <a id="member-620db35b5c1d"></a>
 ### `Dispose(System.Boolean)`
@@ -561,6 +572,32 @@ public System.Boolean Deterministic { get; set; }
 #### Summary
 
 Gets or sets unnormalized accumulation relative to zero or the RESET clip; defaults to false.
+
+<a id="member-006bb2e544b7"></a>
+### `ResetOnSave`
+
+Kind: `property`
+
+```csharp
+public System.Boolean ResetOnSave { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether save preparation applies the RESET property pose; defaults to true.
+
+#### Remarks
+
+Ordinary Pack and runtime playback do not apply this policy. Save preparation evaluates a detached temporary scene; live preview values and controller clocks are preserved. Event tracks are not executed.
+
+#### Value
+
+The authoring save policy used by PackedScene.PackForSave.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The controller is disposed.
+- `T:System.InvalidOperationException`: Mutation violates owner-thread or capture guards.
 
 <a id="member-d8d622ed2a8a"></a>
 ### `RootNode`

@@ -23,7 +23,7 @@ public sealed class Electron2D.ViewportTexture
 
 ### Remarks
 
-Viewport.GetTexture supplies a direct view. Authored ViewportPath resolves from GetLocalScene after scene reconstruction. The texture borrows its viewport; disposing either never owns the other. Native sampling uses completed render targets. GetImage is an explicit caller-owned readback.
+Viewport.GetTexture supplies a direct view. Authored ViewportPath resolves from GetLocalScene after scene reconstruction. The texture borrows its viewport; disposing either never owns the other. Native sampling uses completed render targets. GetImage is an explicit caller-owned readback. RenderingServer.TextureGetRDTexture exports the completed GPU image without copying. Its RID follows completed ping-pong buffers at command recording and expires on target replacement, viewport rebinding or disposal.
 
 **Inherits:** [Texture](Texture)
 
@@ -43,8 +43,8 @@ Viewport.GetTexture supplies a direct view. Authored ViewportPath resolves from 
 | [`public override System.Int32 GetWidth()`](#member-650e3ee4de2e) | method |  |
 | [`protected override System.Void OnSetupLocalToScene()`](#member-2433fafd6968) | method |  |
 | [`public System.Boolean HasAlpha { get;  }`](#member-b86e95327094) | property |  |
-| [`public System.Boolean HasMipmaps { get;  }`](#member-142e59e17f47) | property |  |
-| [`public System.Int32 MipmapCount { get;  }`](#member-70d92f3df009) | property |  |
+| [`public System.Boolean HasMIPMaps { get;  }`](#member-334e4bc73765) | property |  |
+| [`public System.Int32 MIPMapCount { get;  }`](#member-cbed377be4d0) | property |  |
 | [`public Electron2D.Image.Format PixelFormat { get;  }`](#member-13555f22f214) | property |  |
 | [`public System.String ViewportPath { get; set; }`](#member-d41e7d001442) | property | Gets or sets the viewport path relative to the resource's local scene root. |
 
@@ -118,7 +118,7 @@ This explicit cold readback synchronizes native execution and allocates. It is n
 
 #### Returns
 
-A caller-owned RGBA8 image; null when no active completed target exists.
+A caller-owned RGBA8 image, or linear RGBA half-float for a completed HDR target; null when no active completed target exists.
 
 #### Exceptions
 
@@ -161,22 +161,22 @@ Kind: `property`
 public System.Boolean HasAlpha { get;  }
 ```
 
-<a id="member-142e59e17f47"></a>
-### `HasMipmaps`
+<a id="member-334e4bc73765"></a>
+### `HasMIPMaps`
 
 Kind: `property`
 
 ```csharp
-public System.Boolean HasMipmaps { get;  }
+public System.Boolean HasMIPMaps { get;  }
 ```
 
-<a id="member-70d92f3df009"></a>
-### `MipmapCount`
+<a id="member-cbed377be4d0"></a>
+### `MIPMapCount`
 
 Kind: `property`
 
 ```csharp
-public System.Int32 MipmapCount { get;  }
+public System.Int32 MIPMapCount { get;  }
 ```
 
 <a id="member-13555f22f214"></a>

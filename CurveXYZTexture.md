@@ -23,7 +23,7 @@ public sealed class Electron2D.CurveXYZTexture
 
 ### Remarks
 
-X, Y and Z name the red, green and blue channels, not spatial coordinates. Texel i samples each curve at i / Width. Missing channels are zero; values are not clamped. A curve shared by multiple channels causes one rebake and Changed notification per source event. Threading and rendering follow CurveTexture.
+X, Y and Z name the red, green and blue channels, not spatial coordinates. Texel i samples each curve at i / Width. Missing channels are zero; values are not clamped. A curve shared by multiple channels causes one rebake and Changed notification per source event. Threading and rendering follow CurveTexture. Typed archives preserve authored curves and initialization state.
 
 **Inherits:** [Texture](Texture)
 

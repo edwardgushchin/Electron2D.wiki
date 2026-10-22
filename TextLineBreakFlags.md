@@ -31,7 +31,6 @@ public enum Electron2D.TextLineBreakFlags
 | [`public const Electron2D.TextLineBreakFlags GraphemeBound = 4`](#member-f61741cd5819) | enumValue | Allows breaks at grapheme boundaries. |
 | [`public const Electron2D.TextLineBreakFlags Mandatory = 1`](#member-1bc17211f26e) | enumValue | Breaks at mandatory Unicode separators. |
 | [`public const Electron2D.TextLineBreakFlags None = 0`](#member-63ce3a66607a) | enumValue | Does not break the text. |
-| [`public const Electron2D.TextLineBreakFlags TrimEdgeSpaces = 16`](#member-e0ad008d88e4) | enumValue | Trims both start and end spaces. |
 | [`public const Electron2D.TextLineBreakFlags TrimEndEdgeSpaces = 128`](#member-eca29100b284) | enumValue | Trims spaces at line ends. |
 | [`public const Electron2D.TextLineBreakFlags TrimIndent = 32`](#member-4855c718dca8) | enumValue | Trims indentation after the initial line. |
 | [`public const Electron2D.TextLineBreakFlags TrimStartEdgeSpaces = 64`](#member-87d031747c00) | enumValue | Trims spaces at line starts. |
@@ -90,19 +89,6 @@ public const Electron2D.TextLineBreakFlags None = 0
 #### Summary
 
 Does not break the text.
-
-<a id="member-e0ad008d88e4"></a>
-### `TrimEdgeSpaces`
-
-Kind: `enumValue`
-
-```csharp
-public const Electron2D.TextLineBreakFlags TrimEdgeSpaces = 16
-```
-
-#### Summary
-
-Trims both start and end spaces.
 
 <a id="member-eca29100b284"></a>
 ### `TrimEndEdgeSpaces`

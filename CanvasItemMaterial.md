@@ -38,6 +38,11 @@ Nodes borrow this resource. The active mode is read each frame without re-record
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-be14e1b898e4) | method |  |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-da1cfd500d09) | method |  |
 | [`public Electron2D.BlendMode BlendMode { get; set; }`](#member-66548da22718) | property | Gets or sets the canvas blend mode. |
+| [`public Electron2D.LightMode LightMode { get; set; }`](#member-765e456a0c5c) | property | Gets or sets ambient and light-pass participation. |
+| [`public System.Int32 ParticlesAnimHFrames { get; set; }`](#member-4f9f8fa6e442) | property | Gets or sets the horizontal sprite-sheet frame count. |
+| [`public System.Boolean ParticlesAnimLoop { get; set; }`](#member-606378ab1cd6) | property | Gets or sets wrapping of normalized particle animation phase. |
+| [`public System.Int32 ParticlesAnimVFrames { get; set; }`](#member-ece2c7ad9885) | property | Gets or sets the vertical sprite-sheet frame count. |
+| [`public System.Boolean ParticlesAnimation { get; set; }`](#member-07818ee60214) | property | Gets or sets sprite-sheet sampling for particle commands. |
 
 ## Member Details
 
@@ -106,3 +111,104 @@ Electron2D.BlendMode.Mix by default.
 
 - `T:System.ArgumentOutOfRangeException`: The value is not a defined blend mode.
 - `T:System.ObjectDisposedException`: The material is disposed.
+
+<a id="member-765e456a0c5c"></a>
+### `LightMode`
+
+Kind: `property`
+
+```csharp
+public Electron2D.LightMode LightMode { get; set; }
+```
+
+#### Summary
+
+Gets or sets ambient and light-pass participation.
+
+#### Value
+
+Normal initially; existing commands read the mode each frame.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The value is undefined.
+
+<a id="member-4f9f8fa6e442"></a>
+### `ParticlesAnimHFrames`
+
+Kind: `property`
+
+```csharp
+public System.Int32 ParticlesAnimHFrames { get; set; }
+```
+
+#### Summary
+
+Gets or sets the horizontal sprite-sheet frame count.
+
+#### Value
+
+One initially; valid range 1..1024.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The count is outside the bounded range.
+
+<a id="member-606378ab1cd6"></a>
+### `ParticlesAnimLoop`
+
+Kind: `property`
+
+```csharp
+public System.Boolean ParticlesAnimLoop { get; set; }
+```
+
+#### Summary
+
+Gets or sets wrapping of normalized particle animation phase.
+
+#### Value
+
+False initially; disabled wrapping clamps the first and last frames.
+
+<a id="member-ece2c7ad9885"></a>
+### `ParticlesAnimVFrames`
+
+Kind: `property`
+
+```csharp
+public System.Int32 ParticlesAnimVFrames { get; set; }
+```
+
+#### Summary
+
+Gets or sets the vertical sprite-sheet frame count.
+
+#### Value
+
+One initially; valid range 1..1024.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The count is outside the bounded range.
+
+<a id="member-07818ee60214"></a>
+### `ParticlesAnimation`
+
+Kind: `property`
+
+```csharp
+public System.Boolean ParticlesAnimation { get; set; }
+```
+
+#### Summary
+
+Gets or sets sprite-sheet sampling for particle commands.
+
+#### Remarks
+
+Prepared particle drawing reads this setting at replay, including while simulation is paused.
+
+#### Value
+
+False initially; ordinary nonparticle canvas commands are unaffected.

@@ -39,6 +39,7 @@ Data/metadata are synchronized independently of scene ownership. Changes affect 
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-e439dc064eff) | method |  |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-1ae8f8e7f5ec) | method |  |
 | [`public override Electron2D.AudioSample GenerateSample()`](#member-bc491a5913e2) | method |  |
+| [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-c0b8d381a6a6) | method |  |
 | [`public static Electron2D.AudioStreamWAV LoadFromBuffer(System.ReadOnlySpan<System.Byte> streamData, Electron2D.AudioWAVImportOptions options = null)`](#member-046fd817a64a) | method | Loads validated PCM/IEEE-float RIFF WAVE data with typed import options. |
 | [`public static Electron2D.AudioStreamWAV LoadFromFile(System.String path, Electron2D.AudioWAVImportOptions options = null)`](#member-84591f83504a) | method | Loads PCM/IEEE-float WAVE data through the engine file-access policy. |
 | [`protected override System.Double OnGetLength()`](#member-6a4748f16f73) | method |  |
@@ -113,6 +114,15 @@ Kind: `method`
 
 ```csharp
 public override Electron2D.AudioSample GenerateSample()
+```
+
+<a id="member-c0b8d381a6a6"></a>
+### `GetPropertyDescriptors()`
+
+Kind: `method`
+
+```csharp
+protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()
 ```
 
 <a id="member-046fd817a64a"></a>

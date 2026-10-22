@@ -50,8 +50,8 @@ Playback advances on rendered frames using monotonic, unscaled time. Frame textu
 | [`public System.Int32 CurrentFrame { get; set; }`](#member-06250bac2f26) | property | Gets or selects the visible frame, restarting its full duration on every assignment. |
 | [`public System.Int32 Frames { get; set; }`](#member-50c1ea9ab354) | property | Gets or sets how many of the 256 frame slots participate in playback. |
 | [`public System.Boolean HasAlpha { get;  }`](#member-a6f687d99a4d) | property |  |
-| [`public System.Boolean HasMipmaps { get;  }`](#member-5c552c974b0c) | property |  |
-| [`public System.Int32 MipmapCount { get;  }`](#member-2a2477599ac9) | property |  |
+| [`public System.Boolean HasMIPMaps { get;  }`](#member-8deb04ab50c3) | property |  |
+| [`public System.Int32 MIPMapCount { get;  }`](#member-7daabc231051) | property |  |
 | [`public System.Boolean OneShot { get; set; }`](#member-3ee6237fce5f) | property | Gets or sets whether playback stops at its first or last frame instead of wrapping. |
 | [`public System.Boolean Pause { get; set; }`](#member-7fbea8c14000) | property | Gets or sets whether playback holds its current frame and remaining duration. |
 | [`public Electron2D.Image.Format PixelFormat { get;  }`](#member-65c70264769a) | property |  |
@@ -304,22 +304,22 @@ Kind: `property`
 public System.Boolean HasAlpha { get;  }
 ```
 
-<a id="member-5c552c974b0c"></a>
-### `HasMipmaps`
+<a id="member-8deb04ab50c3"></a>
+### `HasMIPMaps`
 
 Kind: `property`
 
 ```csharp
-public System.Boolean HasMipmaps { get;  }
+public System.Boolean HasMIPMaps { get;  }
 ```
 
-<a id="member-2a2477599ac9"></a>
-### `MipmapCount`
+<a id="member-7daabc231051"></a>
+### `MIPMapCount`
 
 Kind: `property`
 
 ```csharp
-public System.Int32 MipmapCount { get;  }
+public System.Int32 MIPMapCount { get;  }
 ```
 
 <a id="member-3ee6237fce5f"></a>

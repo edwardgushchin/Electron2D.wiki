@@ -44,18 +44,20 @@ Children may be any Node subtype. Spatial and drawing behavior belongs to Canvas
 | [`public const System.Int32 NotificationDisabled = 28`](#member-111f8f3c3039) | constant | Identifies the notification sent when the effective process mode becomes disabled. |
 | [`public const System.Int32 NotificationDragBegin = 21`](#member-75afa6f0e243) | constant | Identifies the notification after a GUI drag payload becomes active. |
 | [`public const System.Int32 NotificationDragEnd = 22`](#member-2e65790392fc) | constant | Identifies the notification after a GUI drag ends and its result commits. |
+| [`public const System.Int32 NotificationEditorPostSave = 9002`](#member-2882cb24419f) | constant | Identifies cleanup notification after an attempted live-scene authoring save. |
+| [`public const System.Int32 NotificationEditorPreSave = 9001`](#member-f55f676640a4) | constant | Identifies the notification before an explicit live-scene authoring save captures this subtree. |
 | [`public const System.Int32 NotificationEnabled = 29`](#member-a3b6361466b1) | constant | Identifies the notification sent when the effective process mode stops being disabled. |
 | [`public const System.Int32 NotificationEnterTree = 10`](#member-a2af5bdcd1a6) | constant | Identifies the notification sent when a node enters an active Electron2D.SceneTree. |
 | [`public const System.Int32 NotificationExitTree = 11`](#member-7ff294953e86) | constant | Identifies the notification sent after descendants exit and before this node leaves its tree. |
-| [`public const System.Int32 NotificationInternalPhysicsProcess = 26`](#member-2e1b76c56ad4) | constant | Identifies an engine-internal physics-process callback notification. |
-| [`public const System.Int32 NotificationInternalProcess = 25`](#member-4dd1be1a23ee) | constant | Identifies an engine-internal process callback notification. |
+| [`public const System.Int32 NotificationInternalPhysicsProcess = 26`](#member-2e1b76c56ad4) | constant | Identifies the internal fixed-frame notification. |
+| [`public const System.Int32 NotificationInternalProcess = 25`](#member-4dd1be1a23ee) | constant | Identifies the internal idle-frame notification. |
 | [`public const System.Int32 NotificationOsImeUpdate = 2013`](#member-38a27eccfc42) | constant | Identifies an input-method composition update supplied by the operating system. |
 | [`public const System.Int32 NotificationOsMemoryWarning = 2009`](#member-2f190370e01d) | constant | Identifies an operating-system low-memory warning propagated by the active scene tree. |
 | [`public const System.Int32 NotificationParented = 18`](#member-e77360759a57) | constant | Identifies the notification sent after a parent reference is assigned. |
-| [`public const System.Int32 NotificationPathRenamed = 23`](#member-2cb4fe9032b6) | constant | Identifies the notification propagated when this node's path changes. |
+| [`public const System.Int32 NotificationPathRenamed = 23`](#member-2cb4fe9032b6) | constant | Identifies the notification propagated after an accepted name assignment, including an unchanged name. |
 | [`public const System.Int32 NotificationPaused = 14`](#member-f185831ae130) | constant | Identifies the notification sent when the owning tree becomes paused. |
 | [`public const System.Int32 NotificationPhysicsProcess = 16`](#member-6af6de8f822d) | constant | Identifies a physics-process callback notification. |
-| [`public const System.Int32 NotificationPostEnterTree = 27`](#member-c48d4ecdebc0) | constant | Identifies the notification sent after this node and its descendants finish entering a tree. |
+| [`public const System.Int32 NotificationPostEnterTree = 27`](#member-c48d4ecdebc0) | constant | Identifies the child-first notification sent on every attachment after descendant ready delivery and before this node's optional ready notification. |
 | [`public const System.Int32 NotificationProcess = 17`](#member-6f6c56b482ea) | constant | Identifies a process callback notification. |
 | [`public const System.Int32 NotificationReady = 13`](#member-44a7354eac49) | constant | Identifies the child-first notification sent when a node becomes ready. |
 | [`public const System.Int32 NotificationResetPhysicsInterpolation = 2001`](#member-edc625b8e2ee) | constant | Identifies a recursive request to reset the displayed physics transform to the current logical transform. |
@@ -67,34 +69,50 @@ Children may be any Node subtype. Spatial and drawing behavior belongs to Canvas
 | [`public const System.Int32 NotificationVPMouseEnter = 1010`](#member-8df3365d1c51) | constant | Identifies pointer entry into an embedded viewport. |
 | [`public const System.Int32 NotificationVPMouseExit = 1011`](#member-25e717c6e08a) | constant | Identifies pointer exit from an embedded viewport. |
 | [`public const System.Int32 NotificationWmAbout = 2011`](#member-ee42992c3653) | constant | Identifies an operating-system request to show application information. |
+| [`public const System.Int32 NotificationWmCloseRequest = 1006`](#member-74f2a8c8111a) | constant | Identifies the notification sent when closure of the containing window is requested. |
+| [`public const System.Int32 NotificationWmDpiChange = 1009`](#member-0c0956ebb446) | constant | Identifies the notification sent when the containing window reports a display content-scale change. |
+| [`public const System.Int32 NotificationWmGoBackRequest = 1007`](#member-b2229a154c9a) | constant | Identifies the containing-window notification for an Android system back request. |
+| [`public const System.Int32 NotificationWmMouseEnter = 1002`](#member-ac4975d12067) | constant | Identifies the notification sent when the pointer enters the containing window. |
+| [`public const System.Int32 NotificationWmMouseExit = 1003`](#member-fa93d5807344) | constant | Identifies the notification sent when the pointer exits the containing window. |
+| [`public const System.Int32 NotificationWmPositionChanged = 1012`](#member-df9885a2c273) | constant | Identifies the notification sent when the containing window changes client position. |
+| [`public const System.Int32 NotificationWmSizeChanged = 1008`](#member-0b373f73cf3c) | constant | Identifies the notification sent when this window updates its content size. |
+| [`public const System.Int32 NotificationWmWindowFocusIn = 1004`](#member-24cb338946d1) | constant | Identifies the notification sent when the containing window gains keyboard focus. |
+| [`public const System.Int32 NotificationWmWindowFocusOut = 1005`](#member-3c4697cfea2d) | constant | Identifies the notification sent when the containing window loses keyboard focus. |
 | [`public Node()`](#member-fef6cd6c6311) | constructor | Initializes a detached node with its runtime class name and no parent. |
 | [`public event System.Action<Electron2D.Node, Electron2D.Node> ChildAdded`](#member-83800f4c8bf8) | event | Occurs on the parent after a direct child is structurally attached and child order is reported. |
 | [`public event System.Action<Electron2D.Node, Electron2D.Node> ChildEnteredTree`](#member-a90f278dff4b) | event | Occurs on the direct parent when a child enters the active tree. |
 | [`public event System.Action<Electron2D.Node, Electron2D.Node> ChildExitingTree`](#member-6aeafc2f2878) | event | Occurs on the direct parent while a child is exiting the active tree. |
 | [`public event System.Action<Electron2D.Node> ChildOrderChanged`](#member-87b5fa96ac79) | event | Occurs after the order or membership of direct children changes. |
 | [`public event System.Action<Electron2D.Node, Electron2D.Node> ChildRemoved`](#member-337bbc019b81) | event | Occurs on the former parent after a direct child is detached and child order is reported. |
+| [`public event System.Action<Electron2D.Node> EditorDescriptionChanged`](#member-ab8681d0effb) | event | Occurs after a different EditorDescription value has been committed. |
+| [`public event System.Action<Electron2D.Node> EditorStateChanged`](#member-01c92c363cd4) | event | Occurs after an authoring-relevant state change in the selected edited-scene subtree. |
 | [`public event System.Action<Electron2D.Node> Ready`](#member-5e2421a4f946) | event | Occurs after child-first ready notification delivery. |
-| [`public event System.Action<Electron2D.Node> Renamed`](#member-314b2c1666f8) | event | Occurs after an active node's own name changes and path notifications propagate. |
+| [`public event System.Action<Electron2D.Node> Renamed`](#member-314b2c1666f8) | event | Occurs after an active node accepts a name assignment and path notifications propagate. |
 | [`public event System.Action<Electron2D.Node> ReplacingBy`](#member-8f5b3d0e223b) | event | Occurs after a replacement enters the former parent and before this node's children move to it. |
 | [`public event System.Action<Electron2D.Node> TreeEntered`](#member-dd17e4946d82) | event | Occurs when this node enters an active scene tree. |
 | [`public event System.Action<Electron2D.Node> TreeExited`](#member-ee3471566dca) | event | Occurs after this node has left its scene tree. |
 | [`public event System.Action<Electron2D.Node> TreeExiting`](#member-ef555910a169) | event | Occurs while this node is exiting its active scene tree. |
 | [`public System.Void AddChild(Electron2D.Node child, Electron2D.Node.InternalMode internalMode = Disabled)`](#member-47177ec076bd) | method | Appends a detached node as the last direct child. |
+| [`public System.Void AddChild(Electron2D.Node child, System.Boolean forceReadableName, Electron2D.Node.InternalMode internalMode = Disabled)`](#member-56b00e6ec363) | method | Appends a detached child, choosing readable collision names when requested. |
 | [`public System.Void AddSibling(Electron2D.Node sibling)`](#member-57ae0fac42ab) | method | Inserts a detached node immediately after this node in its parent's child order. |
+| [`public System.Void AddSibling(Electron2D.Node sibling, System.Boolean forceReadableName)`](#member-a1ea4bb47f80) | method | Inserts a detached sibling after this node, resolving name collisions with the selected policy. |
 | [`public System.Void AddToGroup(System.String group, System.Boolean persistent = false)`](#member-7aa2cbfce52c) | method | Adds this node to a case-sensitive group. |
 | [`public System.String Atr(System.String message, System.String context = null)`](#member-83bea4d06736) | method | Translates a message only when automatic translation is enabled for this node. |
 | [`public System.String AtrN(System.String singular, System.String plural, System.Int64 count, System.String context = null)`](#member-36be09bd6c4a) | method | Translates singular or plural text only when automatic translation is enabled for this node. |
+| [`public System.Void CallDeferredThreadGroup<TNode>(Action<TNode> operation)`](#member-ef4205e3002c) | method | Queues a typed operation before or after processing of this node's owning group. |
+| [`public System.Void CallThreadSafe<TNode>(Action<TNode> operation)`](#member-cb29474c52af) | method | Invokes a typed operation immediately when accessible, otherwise queues it to this node's owner. |
 | [`public System.Boolean CanAutoTranslate()`](#member-87508d0df826) | method | Gets whether this node's inherited automatic translation policy is enabled. |
 | [`public System.Boolean CanProcess()`](#member-53efa402eb8a) | method | Determines whether the resolved process mode allows callbacks in the current tree pause state. |
 | [`public System.Boolean CancelFree()`](#member-db55e4fadb3a) | method | Atomically cancels a pending deletion request. |
-| [`protected virtual System.Func<Electron2D.Node> CreateSceneInstanceFactory()`](#member-01d5f058bda7) | method | Creates a reusable factory for packed-scene instances of this exact runtime node type. |
-| [`public Electron2D.Tween CreateTween()`](#member-5e2c52db06a9) | method | Creates a tween in this node's scene tree and binds it to this node. |
+| [`protected virtual System.Func<Electron2D.Node> CreateSceneInstanceFactory()`](#member-01d5f058bda7) | method | Creates a reusable factory for packed scenes and duplicates of this exact runtime node type. |
+| [`public Electron2D.Tween CreateTween()`](#member-5e2c52db06a9) | method | Creates a bound tween in this node's tree or the current application scene tree. |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-2682c14989a3) | method |  |
+| [`public Electron2D.Node Duplicate(Electron2D.Node.DuplicateFlags flags = Default)`](#member-6c6d35f65604) | method | Creates an independent detached copy of this node and its ordinary descendants. |
 | [`protected System.Void EnsureMutable()`](#member-d9daec3de5a5) | method | Validates that this node may be mutated at the current lifecycle point. |
-| [`public Electron2D.Node FindChild(System.String pattern, System.Boolean recursive = true)`](#member-af733cc3a4a4) | method | Finds the first descendant whose name matches a wildcard pattern. |
-| [`public TNode FindChild<TNode>(System.String pattern = "*", System.Boolean recursive = true)`](#member-7e25dc332f04) | method | Finds the first descendant of a requested type whose name matches a wildcard pattern. |
-| [`public System.Collections.Generic.IReadOnlyList<Electron2D.Node> FindChildren(System.String pattern, System.Boolean recursive = true)`](#member-59d4996a5b5e) | method | Finds all descendants whose names match a wildcard pattern. |
-| [`public IReadOnlyList<TNode> FindChildren<TNode>(System.String pattern = "*", System.Boolean recursive = true)`](#member-664cd7a8b418) | method | Finds all descendants of a requested type whose names match a wildcard pattern. |
+| [`public Electron2D.Node FindChild(System.String pattern, System.Boolean recursive = true, System.Boolean owned = true)`](#member-7402ba8ae01f) | method | Finds the first descendant whose name matches a wildcard pattern. |
+| [`public TNode FindChild<TNode>(System.String pattern = "*", System.Boolean recursive = true, System.Boolean owned = true)`](#member-be30b0b99216) | method | Finds the first descendant of a requested type whose name matches a wildcard pattern. |
+| [`public System.Collections.Generic.IReadOnlyList<Electron2D.Node> FindChildren(System.String pattern, System.Boolean recursive = true, System.Boolean owned = true)`](#member-edfc7b699153) | method | Finds all descendants whose names match a wildcard pattern. |
+| [`public IReadOnlyList<TNode> FindChildren<TNode>(System.String pattern = "*", System.Boolean recursive = true, System.Boolean owned = true)`](#member-0eb16f8c3de4) | method | Finds all descendants of a requested type whose names match a wildcard pattern. |
 | [`public Electron2D.Node FindParent(System.String pattern)`](#member-f6cba2111af1) | method | Finds the nearest ancestor whose name matches a wildcard pattern. |
 | [`public Electron2D.Node GetChild(System.Int32 index, System.Boolean includeInternal = false)`](#member-c7010cd8e0dd) | method | Gets a direct child by index. |
 | [`public System.Int32 GetChildCount(System.Boolean includeInternal = false)`](#member-aa614277e4b8) | method | Gets the number of direct children in the selected view. |
@@ -102,26 +120,34 @@ Children may be any Node subtype. Spatial and drawing behavior belongs to Canvas
 | [`public virtual System.String[] GetConfigurationWarnings()`](#member-50b69ec0baa8) | method | Returns this node's current configuration warnings for tooling. |
 | [`public System.Collections.Generic.IReadOnlyList<System.String> GetGroups()`](#member-ed6185a1a43c) | method | Returns this node's group memberships. |
 | [`public System.Int32 GetIndex(System.Boolean includeInternal = false)`](#member-1b4572288bba) | method | Gets this node's index in its parent's ordered child list. |
+| [`public Electron2D.Window GetLastExclusiveWindow()`](#member-bfa38f8ec709) | method | Finds the last active exclusive window starting at this node's containing window. |
 | [`public System.Int32 GetMultiplayerAuthority()`](#member-9a171ae4c306) | method | Gets the local node's configured multiplayer authority. |
 | [`public Electron2D.Node GetNode(System.String path)`](#member-0473df766f06) | method | Resolves a required relative or absolute node path. |
 | [`public TNode GetNode<TNode>(System.String path)`](#member-abb3383a93af) | method | Resolves a required relative or absolute path to a requested node type. |
+| [`public System.ValueTuple<Electron2D.Node, Electron2D.Resource, System.String> GetNodeAndResource(System.String path)`](#member-c26baa1c8a9d) | method | Resolves a node path and its successive resource-valued tooling properties. |
 | [`public Electron2D.Node GetNodeOrNull(System.String path)`](#member-f6ad3947b18a) | method | Attempts to resolve a relative or absolute node path. |
-| [`public Electron2D.RPCRegistration[] GetNodeRPCConfig()`](#member-6c34da278ad1) | method | Returns caller-owned typed RPC configuration snapshots. |
-| [`public System.String GetPath()`](#member-636551b6a73a) | method | Builds this node's absolute path from the root of its current hierarchy. |
+| [`public Electron2D.RPCRegistration[] GetNodeRPCConfig()`](#member-6c34da278ad1) | method | Returns the effective compiled class declarations and instance RPC overrides. |
+| [`public static System.UInt64[] GetOrphanNodeIDs()`](#member-fd2df9e67a7c) | method | Returns the instance identifiers of live nodes outside an active scene tree. |
+| [`public System.String GetPath()`](#member-636551b6a73a) | method | Gets this node's absolute path in its active scene tree. |
 | [`public System.String GetPathTo(Electron2D.Node node, System.Boolean useUniquePath = false)`](#member-2d490051864a) | method | Builds a relative path from this node to another node in the same hierarchy. |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDescriptor> GetPropertyDescriptors()`](#member-055c0a172e58) | method |  |
+| [`public System.Boolean GetSceneInstanceLoadPlaceholder()`](#member-793c812bb27a) | method | Gets whether scene capture stores this instance as a deferred scene path. |
 | [`public System.String GetTreeString()`](#member-cbd3bfba08c2) | method | Returns this node and its descendants as relative paths in depth-first order. |
 | [`public System.String GetTreeStringPretty()`](#member-f72eada194bc) | method | Returns this node and its descendants as an indented Unicode tree. |
-| [`public Electron2D.Viewport GetViewport()`](#member-412653cf5b5e) | method | Finds this node's nearest viewport, including itself. |
-| [`public Electron2D.Window GetWindow()`](#member-ead483f71dde) | method | Finds this node's containing window, including itself. |
+| [`public Electron2D.Viewport GetViewport()`](#member-412653cf5b5e) | method | Returns this node's cached active viewport, including itself when it is a viewport. |
+| [`public Electron2D.Window GetWindow()`](#member-ead483f71dde) | method | Finds this node's active containing window, including itself when it is a window. |
 | [`public System.Boolean HasNode(System.String path)`](#member-a2da17102ca1) | method | Reports whether a relative or absolute node path resolves from this node. |
+| [`public System.Boolean HasNodeAndResource(System.String path)`](#member-503da9b6e999) | method | Reports whether node and resource-property traversal succeeds. |
 | [`public System.Boolean IsAncestorOf(Electron2D.Node node)`](#member-58af6c59aa93) | method | Determines whether this node is a strict ancestor of another node. |
+| [`public System.Boolean IsEditableInstance(Electron2D.Node node)`](#member-6f68fc8eb605) | method | Determines whether a strict descendant has its editable-instance flag enabled. |
 | [`public System.Boolean IsGreaterThan(Electron2D.Node node)`](#member-da7e33b03a5e) | method | Tests whether this node follows another node in the same active tree's depth-first order. |
 | [`public System.Boolean IsInGroup(System.String group)`](#member-c2977f93f2bd) | method | Determines whether this node belongs to a case-sensitive group. |
 | [`public System.Boolean IsMultiplayerAuthority()`](#member-01e4daf317d2) | method | Reports whether this node's authority matches its assigned interface identity. |
 | [`public System.Boolean IsPhysicsInterpolated()`](#member-1dc6cf46f8bb) | method | Reports the inherited node policy independently of scene-wide enablement. |
 | [`public System.Boolean IsPhysicsInterpolatedAndEnabled()`](#member-f4952107143d) | method | Reports whether physics interpolation currently affects this active node. |
 | [`public System.Void MoveChild(Electron2D.Node child, System.Int32 index)`](#member-07af456041bd) | method | Moves a direct child to another sibling index. |
+| [`public System.Void NotifyDeferredThreadGroup(System.Int32 what)`](#member-d9cb600174f5) | method | Queues a numeric notification in this node's owning processing group. |
+| [`public System.Void NotifyThreadSafe(System.Int32 what)`](#member-863234fe9dc6) | method | Delivers a numeric notification immediately when accessible, otherwise queues it to this node's owner. |
 | [`protected virtual System.Void OnEnterTree()`](#member-7bfb81e7ce49) | method | Called synchronously when this node enters an active scene tree. |
 | [`protected virtual System.Void OnExitTree()`](#member-6dcbdbcdf88c) | method | Called synchronously when this node exits an active scene tree. |
 | [`protected virtual System.Void OnInput(Electron2D.InputEvent event)`](#member-2650110e5641) | method | Receives an input event during the first scene-input propagation stage. |
@@ -132,8 +158,12 @@ Children may be any Node subtype. Spatial and drawing behavior belongs to Canvas
 | [`protected virtual System.Void OnShortcutInput(Electron2D.InputEvent event)`](#member-76e1ce25ab4f) | method | Receives a keyboard, gamepad-button or shortcut event left unhandled by GUI controls. |
 | [`protected virtual System.Void OnUnhandledInput(Electron2D.InputEvent event)`](#member-f0ca20e67820) | method | Receives an event that remains unhandled after earlier scene-input stages. |
 | [`protected virtual System.Void OnUnhandledKeyInput(Electron2D.InputEventKey event)`](#member-f3740890b465) | method | Receives a keyboard event that remains unhandled after GUI and shortcut processing. |
+| [`public static System.Void PrintOrphanNodes()`](#member-8cc8071b8df1) | method | Writes live detached nodes to the normal runtime diagnostic output. |
 | [`public System.Void PrintTree()`](#member-15f0a3fa312f) | method | Writes the relative tree string to standard output. |
 | [`public System.Void PrintTreePretty()`](#member-abfa031d799a) | method | Writes the indented tree string to standard output. |
+| [`public System.Void PropagateCall(System.Action<Electron2D.Node> operation, System.Boolean parentFirst = false)`](#member-29b09704294b) | method | Invokes a typed operation on this node and all descendants, including internal children. |
+| [`public System.Void PropagateCall<TNode>(Action<TNode> operation, System.Boolean parentFirst = false)`](#member-62928a0cea53) | method | Invokes a typed operation on matching nodes throughout this subtree. |
+| [`public System.Void PropagateCall<TNode, TArgument>(Action<TNode, TArgument> operation, TArgument argument, System.Boolean parentFirst = false)`](#member-810c23eda168) | method | Invokes a typed operation and argument value on matching nodes throughout this subtree. |
 | [`public System.Void PropagateNotification(System.Int32 what)`](#member-2f8477075432) | method | Delivers a notification to this node and then every descendant in parent-first order. |
 | [`public System.Void QueueFree()`](#member-10e2cc36dbba) | method | Atomically requests this node's deferred disposal at a future scene-tree safe point. |
 | [`public System.Void RPC<TNode, T>(RPCMethod<TNode, T> method, T arguments)`](#member-e2a3f0bff655) | method |  |
@@ -145,7 +175,11 @@ Children may be any Node subtype. Spatial and drawing behavior belongs to Canvas
 | [`public System.Void ReplaceBy(Electron2D.Node node, System.Boolean keepGroups = false)`](#member-7e8c5c04c20b) | method | Replaces this node in its parent while moving its children to a detached replacement. |
 | [`public System.Void RequestReady()`](#member-0ec97b28ea69) | method | Requests ready delivery the next time SceneTree attachment reaches the ready phase. |
 | [`public System.Void ResetPhysicsInterpolation()`](#member-cf88b3336c0a) | method | Resets this node and descendants to their current logical transforms before rendering. |
+| [`public System.Void SetDeferredThreadGroup<TNode, TValue>(Action<TNode, TValue> setter, TValue value)`](#member-f262a9ce7ac3) | method | Queues a typed property assignment in this node's owning processing group. |
+| [`public System.Void SetEditableInstance(Electron2D.Node node, System.Boolean isEditable)`](#member-9d7254c2ce5b) | method | Changes whether a strict descendant's owned children are available to scene-authoring tools. |
 | [`public virtual System.Void SetMultiplayerAuthority(System.Int32 id, System.Boolean recursive = true)`](#member-06979d4dfd98) | method | Sets a positive authority identity, optionally recursively for current descendants. |
+| [`public System.Void SetSceneInstanceLoadPlaceholder(System.Boolean loadPlaceholder)`](#member-1833bc56af8d) | method | Changes the deferred loading policy used when packing a scene instance. |
+| [`public System.Void SetThreadSafe<TNode, TValue>(Action<TNode, TValue> setter, TValue value)`](#member-15c28931e97a) | method | Assigns a typed property immediately when accessible, otherwise queues it to this node's owner. |
 | [`public System.Void SetTranslationDomainInherited()`](#member-19b9404f3c61) | method | Restores inheritance of the parent's translation domain, or the main domain without a parent. |
 | [`public System.Void UpdateConfigurationWarnings()`](#member-50d286eed940) | method | Requests a configuration-warning refresh for this node in the selected edited scene. |
 | [`protected override System.Void ValidateDisposal()`](#member-05cacb2d32f4) | method |  |
@@ -153,23 +187,30 @@ Children may be any Node subtype. Spatial and drawing behavior belongs to Canvas
 | [`public Electron2D.NodeAutoTranslateMode AutoTranslateMode { get; set; }`](#member-cc71eac0e990) | property | Gets or sets whether automatic translation is inherited, enabled, or disabled for this subtree. |
 | [`public System.Int32 ChildCount { get;  }`](#member-91ced3b2ed57) | property | Gets the number of direct children. |
 | [`public System.Collections.Generic.IReadOnlyList<Electron2D.Node> Children { get;  }`](#member-65a26ff32a29) | property | Gets a live read-only view of the ordered ordinary direct children. |
+| [`public System.Boolean DisplayFolded { get; set; }`](#member-3a59aa19d62f) | property | Gets or sets whether authoring tools display this node's children as folded. |
+| [`public System.String EditorDescription { get; set; }`](#member-cf161330325a) | property | Gets or sets the description used by scene-authoring tools. |
 | [`public System.Boolean InputEnabled { get; set; }`](#member-8f21432d4657) | property | Gets or sets whether this node receives the first input-propagation stage. |
+| [`public System.Boolean InternalPhysicsProcessEnabled { get; set; }`](#member-531afea67441) | property | Gets or sets whether this node receives internal fixed-frame notifications. |
+| [`public System.Boolean InternalProcessEnabled { get; set; }`](#member-722cc51f4c1f) | property | Gets or sets whether this node receives internal idle-frame notifications. |
 | [`public System.Boolean IsInsideTree { get;  }`](#member-61f4f8aa8e8c) | property | Gets whether this node currently belongs to a scene tree. |
 | [`public System.Boolean IsNodeReady { get;  }`](#member-c937918a0926) | property | Gets whether SceneTree-managed ready delivery has occurred since construction or the last ready reset. |
-| [`public System.Boolean IsQueuedForDeletion { get;  }`](#member-ee8113a1676a) | property | Gets whether deletion has been requested through Electron2D.Node.QueueFree. |
+| [`public System.Boolean IsPartOfEditedScene { get;  }`](#member-d9d359bbe6b5) | property | Gets whether this node belongs to the tree's selected edited-scene subtree. |
 | [`public Electron2D.MultiplayerAPI Multiplayer { get;  }`](#member-5bdf4007b028) | property | Gets the interface assigned to the nearest containing scene branch. |
 | [`public System.String Name { get; set; }`](#member-6d0d5b170a03) | property | Gets or sets the node name used in sibling lookup and paths. |
-| [`public Electron2D.Node Owner { get; set; }`](#member-81cc2050e729) | property | Gets or sets the ancestor that owns this node for packed-scene storage. |
-| [`public Electron2D.Node Parent { get;  }`](#member-5a515b47c6fb) | property | Gets the direct parent. |
+| [`public Electron2D.Node Owner { get; set; }`](#member-81cc2050e729) | property | Gets or sets the borrowed authoring owner used for packed-scene storage. |
+| [`public Electron2D.Node Parent { get;  }`](#member-5a515b47c6fb) | property | Gets the direct structural parent. |
 | [`public Electron2D.PhysicsInterpolationMode PhysicsInterpolationMode { get; set; }`](#member-0b1f80c66499) | property | Gets or sets the inherited physics interpolation policy. |
-| [`public System.Double PhysicsProcessDeltaTime { get;  }`](#member-6c8837426c28) | property | Gets the delta from the most recent SceneTree-managed physics-process frame delivered to this node. |
+| [`public System.Double PhysicsProcessDeltaTime { get;  }`](#member-6c8837426c28) | property | Gets the current or most recent physics-frame duration of the attached scene tree. |
 | [`public System.Boolean PhysicsProcessEnabled { get; set; }`](#member-feebdbce2139) | property | Gets or sets whether this node participates in host-driven physics-process frames. |
 | [`public System.Int32 PhysicsProcessPriority { get; set; }`](#member-68ae99e190fe) | property | Gets or sets this node's ascending physics-process order key. |
-| [`public System.Double ProcessDeltaTime { get;  }`](#member-d9966fb88479) | property | Gets the delta from the most recent SceneTree-managed process frame delivered to this node. |
+| [`public System.Double ProcessDeltaTime { get;  }`](#member-d9966fb88479) | property | Gets the current or most recent process-frame duration of the attached scene tree. |
 | [`public System.Boolean ProcessEnabled { get; set; }`](#member-bcbc7fdb44e5) | property | Gets or sets whether this node participates in host-driven process frames. |
 | [`public Electron2D.ProcessMode ProcessMode { get; set; }`](#member-a022e2df2445) | property | Gets or sets the pause policy used by both process callback lanes. |
 | [`public System.Int32 ProcessPriority { get; set; }`](#member-8c6e2096dfa0) | property | Gets or sets this node's ascending process-frame order key. |
-| [`public System.String SceneFilePath { get;  }`](#member-7d19ce2cd8ce) | property | Gets the external resource path from which this scene root was instantiated. |
+| [`public Electron2D.Node.ProcessThreadGroupMode ProcessThreadGroup { get; set; }`](#member-0e313baeffd4) | property | Gets or sets this node's explicit processing group role. |
+| [`public System.Int32 ProcessThreadGroupOrder { get; set; }`](#member-4454eabc3e5e) | property | Gets or sets the ascending order of this node's explicit processing group. |
+| [`public Electron2D.Node.ProcessThreadMessageFlags ProcessThreadMessages { get; set; }`](#member-bf35a931879d) | property | Gets or sets lanes permitted to process this explicit group's messages without active callbacks. |
+| [`public System.String SceneFilePath { get; set; }`](#member-7d19ce2cd8ce) | property | Gets or sets this node's scene source path metadata. |
 | [`public System.Boolean ShortcutInputEnabled { get; set; }`](#member-ea3452e5f967) | property | Gets or sets whether this node receives keyboard, gamepad-button and shortcut events after GUI handling. |
 | [`public System.String TranslationDomain { get; set; }`](#member-318cb0d5ddc4) | property | Gets or sets this node's translation domain, inherited from its parent until explicitly assigned. |
 | [`public Electron2D.SceneTree Tree { get;  }`](#member-dec55797e68a) | property | Gets the active scene tree containing this node. |
@@ -322,6 +363,40 @@ public const System.Int32 NotificationDragEnd = 22
 
 Identifies the notification after a GUI drag ends and its result commits.
 
+<a id="member-2882cb24419f"></a>
+### `NotificationEditorPostSave`
+
+Kind: `constant`
+
+```csharp
+public const System.Int32 NotificationEditorPostSave = 9002
+```
+
+#### Summary
+
+Identifies cleanup notification after an attempted live-scene authoring save.
+
+#### Remarks
+
+Published after pre-save delivery begins, including failed saves, so temporary authoring changes can be restored.
+
+<a id="member-f55f676640a4"></a>
+### `NotificationEditorPreSave`
+
+Kind: `constant`
+
+```csharp
+public const System.Int32 NotificationEditorPreSave = 9001
+```
+
+#### Summary
+
+Identifies the notification before an explicit live-scene authoring save captures this subtree.
+
+#### Remarks
+
+Published by ResourceSaver.SaveScene; ordinary packing and resource saving do not publish it.
+
 <a id="member-a3b6361466b1"></a>
 ### `NotificationEnabled`
 
@@ -372,11 +447,11 @@ public const System.Int32 NotificationInternalPhysicsProcess = 26
 
 #### Summary
 
-Identifies an engine-internal physics-process callback notification.
+Identifies the internal fixed-frame notification.
 
 #### Remarks
 
-Built-in node logic uses this lane independently of Electron2D.Node.PhysicsProcessEnabled.
+The InternalPhysicsProcessEnabled lane precedes ordinary PhysicsProcessEnabled callbacks.
 
 <a id="member-4dd1be1a23ee"></a>
 ### `NotificationInternalProcess`
@@ -389,11 +464,11 @@ public const System.Int32 NotificationInternalProcess = 25
 
 #### Summary
 
-Identifies an engine-internal process callback notification.
+Identifies the internal idle-frame notification.
 
 #### Remarks
 
-Built-in node logic uses this lane independently of Electron2D.Node.ProcessEnabled.
+The InternalProcessEnabled lane precedes ordinary ProcessEnabled callbacks.
 
 <a id="member-38a27eccfc42"></a>
 ### `NotificationOsImeUpdate`
@@ -445,7 +520,7 @@ public const System.Int32 NotificationPathRenamed = 23
 
 #### Summary
 
-Identifies the notification propagated when this node's path changes.
+Identifies the notification propagated after an accepted name assignment, including an unchanged name.
 
 <a id="member-f185831ae130"></a>
 ### `NotificationPaused`
@@ -484,7 +559,7 @@ public const System.Int32 NotificationPostEnterTree = 27
 
 #### Summary
 
-Identifies the notification sent after this node and its descendants finish entering a tree.
+Identifies the child-first notification sent on every attachment after descendant ready delivery and before this node's optional ready notification.
 
 <a id="member-6f6c56b482ea"></a>
 ### `NotificationProcess`
@@ -629,6 +704,123 @@ public const System.Int32 NotificationWmAbout = 2011
 
 Identifies an operating-system request to show application information.
 
+<a id="member-74f2a8c8111a"></a>
+### `NotificationWmCloseRequest`
+
+Kind: `constant`
+
+```csharp
+public const System.Int32 NotificationWmCloseRequest = 1006
+```
+
+#### Summary
+
+Identifies the notification sent when closure of the containing window is requested.
+
+<a id="member-0c0956ebb446"></a>
+### `NotificationWmDpiChange`
+
+Kind: `constant`
+
+```csharp
+public const System.Int32 NotificationWmDpiChange = 1009
+```
+
+#### Summary
+
+Identifies the notification sent when the containing window reports a display content-scale change.
+
+<a id="member-b2229a154c9a"></a>
+### `NotificationWmGoBackRequest`
+
+Kind: `constant`
+
+```csharp
+public const System.Int32 NotificationWmGoBackRequest = 1007
+```
+
+#### Summary
+
+Identifies the containing-window notification for an Android system back request.
+
+<a id="member-ac4975d12067"></a>
+### `NotificationWmMouseEnter`
+
+Kind: `constant`
+
+```csharp
+public const System.Int32 NotificationWmMouseEnter = 1002
+```
+
+#### Summary
+
+Identifies the notification sent when the pointer enters the containing window.
+
+<a id="member-fa93d5807344"></a>
+### `NotificationWmMouseExit`
+
+Kind: `constant`
+
+```csharp
+public const System.Int32 NotificationWmMouseExit = 1003
+```
+
+#### Summary
+
+Identifies the notification sent when the pointer exits the containing window.
+
+<a id="member-df9885a2c273"></a>
+### `NotificationWmPositionChanged`
+
+Kind: `constant`
+
+```csharp
+public const System.Int32 NotificationWmPositionChanged = 1012
+```
+
+#### Summary
+
+Identifies the notification sent when the containing window changes client position.
+
+<a id="member-0b373f73cf3c"></a>
+### `NotificationWmSizeChanged`
+
+Kind: `constant`
+
+```csharp
+public const System.Int32 NotificationWmSizeChanged = 1008
+```
+
+#### Summary
+
+Identifies the notification sent when this window updates its content size.
+
+<a id="member-24cb338946d1"></a>
+### `NotificationWmWindowFocusIn`
+
+Kind: `constant`
+
+```csharp
+public const System.Int32 NotificationWmWindowFocusIn = 1004
+```
+
+#### Summary
+
+Identifies the notification sent when the containing window gains keyboard focus.
+
+<a id="member-3c4697cfea2d"></a>
+### `NotificationWmWindowFocusOut`
+
+Kind: `constant`
+
+```csharp
+public const System.Int32 NotificationWmWindowFocusOut = 1005
+```
+
+#### Summary
+
+Identifies the notification sent when the containing window loses keyboard focus.
+
 <a id="member-fef6cd6c6311"></a>
 ### `Node()`
 
@@ -674,7 +866,7 @@ Occurs on the direct parent when a child enters the active tree.
 
 #### Remarks
 
-The first argument is the publishing parent and the second is the entering child. Delivery follows that child's enter notification and event.
+The first argument is the publishing parent and the second is the entering child. Delivery follows that child's enter notification, callback, event and SceneTree node-added event.
 
 <a id="member-6aeafc2f2878"></a>
 ### `ChildExitingTree`
@@ -691,7 +883,7 @@ Occurs on the direct parent while a child is exiting the active tree.
 
 #### Remarks
 
-The first argument is the publishing parent and the second is the exiting child. Descendants have already exited, and the child's Electron2D.Node.Tree is still set.
+The first argument is the publishing parent and the second is the exiting child. Descendants have already exited, and the child's Electron2D.Node.Tree is still set. Delivery follows its exit notification, physical release and SceneTree node-removed event.
 
 <a id="member-87b5fa96ac79"></a>
 ### `ChildOrderChanged`
@@ -708,7 +900,7 @@ Occurs after the order or membership of direct children changes.
 
 #### Remarks
 
-The argument is this parent node. Delivery is synchronous after Electron2D.Node.NotificationChildOrderChanged.
+The argument is this parent node. Delivery follows complete NotificationChildOrderChanged dispatch. Drawing-order publication, notification and signal are each attempted after earlier failures; errors aggregate after the committed mutation. Unchanged moves and absent removals are silent. Normal C# subscriber ordering applies.
 
 <a id="member-337bbc019b81"></a>
 ### `ChildRemoved`
@@ -726,6 +918,40 @@ Occurs on the former parent after a direct child is detached and child order is 
 #### Remarks
 
 The first argument is the publishing former parent and the second is the removed child. Delivery is synchronous, and structural changes are not rolled back if a handler throws.
+
+<a id="member-ab8681d0effb"></a>
+### `EditorDescriptionChanged`
+
+Kind: `event`
+
+```csharp
+public event System.Action<Electron2D.Node> EditorDescriptionChanged
+```
+
+#### Summary
+
+Occurs after a different EditorDescription value has been committed.
+
+#### Remarks
+
+The argument is this node. Signal blocking suppresses ordinary delivery; the description still changes.
+
+<a id="member-01c92c363cd4"></a>
+### `EditorStateChanged`
+
+Kind: `event`
+
+```csharp
+public event System.Action<Electron2D.Node> EditorStateChanged
+```
+
+#### Summary
+
+Occurs after an authoring-relevant state change in the selected edited-scene subtree.
+
+#### Remarks
+
+The argument is this node. Relevant changes include process mode, owner, unique name, persistent groups, source path, editable-instance policy and authored connections. Selection changes, folding and ordinary CLR subscriptions do not emit this event. Delivery is synchronous on the mutating thread and respects signal blocking. A callback may observe already committed state.
 
 <a id="member-5e2421a4f946"></a>
 ### `Ready`
@@ -755,11 +981,11 @@ public event System.Action<Electron2D.Node> Renamed
 
 #### Summary
 
-Occurs after an active node's own name changes and path notifications propagate.
+Occurs after an active node accepts a name assignment and path notifications propagate.
 
 #### Remarks
 
-The argument is this node. Detached-node renames do not raise the event.
+The argument is this node. Unchanged names also raise the event; detached assignments only propagate path notifications.
 
 <a id="member-8f5b3d0e223b"></a>
 ### `ReplacingBy`
@@ -793,7 +1019,7 @@ Occurs when this node enters an active scene tree.
 
 #### Remarks
 
-Delivery follows Electron2D.Node.NotificationEnterTree and precedes descendant entry.
+Delivery follows Electron2D.Node.NotificationEnterTree and Electron2D.Node.OnEnterTree, and precedes descendant entry.
 
 <a id="member-ee3471566dca"></a>
 ### `TreeExited`
@@ -810,7 +1036,7 @@ Occurs after this node has left its scene tree.
 
 #### Remarks
 
-Electron2D.Node.Tree is already null when handlers run.
+The complete departing subtree has no Electron2D.Node.Tree association. Structural removal has cleared its root parent and invalid owners. Delivery visits siblings in reverse order, children before parents; lifecycle reentry remains rejected.
 
 <a id="member-ef555910a169"></a>
 ### `TreeExiting`
@@ -827,7 +1053,7 @@ Occurs while this node is exiting its active scene tree.
 
 #### Remarks
 
-Descendants have exited, Electron2D.Node.NotificationExitTree has run, and Electron2D.Node.Tree remains available.
+Descendants have exited and Electron2D.Node.OnExitTree has run. Delivery precedes Electron2D.Node.NotificationExitTree and engine membership release; Electron2D.Node.Tree remains available.
 
 <a id="member-47177ec076bd"></a>
 ### `AddChild(Electron2D.Node, Electron2D.Node.InternalMode)`
@@ -844,7 +1070,7 @@ Appends a detached node as the last direct child.
 
 #### Remarks
 
-If this node is active, the child's subtree enters immediately and receives ready where eligible.
+Name collisions receive a generated class name. If this node is active, the child's subtree enters immediately and receives ready where eligible. Use the bool overload for readable numeric suffixes.
 
 #### Parameters
 
@@ -855,10 +1081,33 @@ If this node is active, the child's subtree enters immediately and receives read
 
 - `T:System.ArgumentNullException`: child is null.
 - `T:System.ArgumentException`: child is this node.
-- `T:System.InvalidOperationException`: The operation would create a cycle, the child already has a parent or tree, a sibling name conflicts, or mutation occurs off the owner thread, or child order is blocked during notification propagation.
+- `T:System.InvalidOperationException`: The operation would create a cycle, the child already has a parent or tree, or mutation occurs off the owner thread, or child order is blocked during notification propagation.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing, or disposal of child has started.
 - `T:System.AggregateException`: One or more structural, lifecycle, notification, or event callbacks fail after insertion begins.
 - `T:System.ArgumentOutOfRangeException`: The internal mode is not defined.
+
+<a id="member-56b00e6ec363"></a>
+### `AddChild(Electron2D.Node, System.Boolean, Electron2D.Node.InternalMode)`
+
+Kind: `method`
+
+```csharp
+public System.Void AddChild(Electron2D.Node child, System.Boolean forceReadableName, Electron2D.Node.InternalMode internalMode = Disabled)
+```
+
+#### Summary
+
+Appends a detached child, choosing readable collision names when requested.
+
+#### Remarks
+
+Existing unique names are preserved. Naming commits before parenting callbacks. The ordinary overload uses false. All insertion, lifetime, thread and failure rules of that overload apply.
+
+#### Parameters
+
+- `child`: The live node to adopt.
+- `forceReadableName`: Whether name collisions use a numeric suffix rather than a generated class name.
+- `internalMode`: The front, ordinary or back child partition.
 
 <a id="member-57ae0fac42ab"></a>
 ### `AddSibling(Electron2D.Node)`
@@ -881,9 +1130,31 @@ Inserts a detached node immediately after this node in its parent's child order.
 
 - `T:System.ArgumentNullException`: sibling is null.
 - `T:System.ArgumentException`: sibling is the destination parent.
-- `T:System.InvalidOperationException`: This node has no parent, insertion would create a cycle, the sibling is already attached, a name conflicts, or mutation occurs off the owner thread, or child order is blocked during notification propagation.
+- `T:System.InvalidOperationException`: This node has no parent, insertion would create a cycle, the sibling is already attached, or mutation occurs off the owner thread, or child order is blocked during notification propagation.
 - `T:System.ObjectDisposedException`: This node or its parent is disposing on another thread or has finished disposing, or disposal of sibling has started.
 - `T:System.AggregateException`: One or more structural, lifecycle, notification, or event callbacks fail after insertion begins.
+
+<a id="member-a1ea4bb47f80"></a>
+### `AddSibling(Electron2D.Node, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public System.Void AddSibling(Electron2D.Node sibling, System.Boolean forceReadableName)
+```
+
+#### Summary
+
+Inserts a detached sibling after this node, resolving name collisions with the selected policy.
+
+#### Remarks
+
+The sibling inherits this node's internal partition. Existing unique names are preserved; the ordinary overload uses false. Its hierarchy, lifetime, thread and failure rules apply.
+
+#### Parameters
+
+- `sibling`: The live node to insert.
+- `forceReadableName`: Whether a collision uses a readable numeric suffix.
 
 <a id="member-7aa2cbfce52c"></a>
 ### `AddToGroup(System.String, System.Boolean)`
@@ -900,18 +1171,18 @@ Adds this node to a case-sensitive group.
 
 #### Remarks
 
-Adding an existing membership keeps it persistent once persistence has been requested.
+The first addition chooses persistence. Adding an existing group does not change that choice; remove the membership before adding it with another persistence policy.
 
 #### Parameters
 
-- `group`: The nonblank group name.
+- `group`: The nonempty group identifier; whitespace and Unicode are preserved.
 - `persistent`: Whether packed scenes containing this node should retain the membership.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: group is empty or whitespace.
+- `T:System.ArgumentException`: group is empty.
 - `T:System.ArgumentNullException`: group is null.
-- `T:System.InvalidOperationException`: An attached node is mutated off the owner thread.
+- `T:System.InvalidOperationException`: Attached access is outside the owner/current processing group or scene capture is active.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-83bea4d06736"></a>
@@ -934,7 +1205,7 @@ The resolved translation or the source message.
 #### Parameters
 
 - `message`: The source message.
-- `context`: An optional disambiguation context.
+- `context`: An optional disambiguation context; null or empty uses the local default on a Control.
 
 #### Exceptions
 
@@ -964,13 +1235,69 @@ The resolved form or the source form for the quantity.
 - `singular`: The source singular form.
 - `plural`: The source plural form.
 - `count`: The message quantity.
-- `context`: An optional disambiguation context.
+- `context`: An optional disambiguation context; null or empty uses the local default on a Control.
 
 #### Exceptions
 
 - `T:System.ArgumentNullException`: Either source form is null.
 - `T:System.InvalidOperationException`: An attached node is queried off the owner thread.
 - `T:System.ObjectDisposedException`: The node is disposed.
+
+<a id="member-ef4205e3002c"></a>
+### `CallDeferredThreadGroup(Action<TNode>)`
+
+Kind: `method`
+
+```csharp
+public System.Void CallDeferredThreadGroup<TNode>(Action<TNode> operation)
+```
+
+#### Summary
+
+Queues a typed operation before or after processing of this node's owning group.
+
+#### Remarks
+
+The destination group drains FIFO in each active callback lane; its message mask additionally permits empty-group delivery. The receiver is borrowed weakly; disposed or collected receivers are skipped. A transferred receiver follows its current tree owner. Captured delegates and values retain their ordinary caller-owned references. Messages queued during delivery join the same drain; avoid unbounded self-enqueue.
+
+#### Parameters
+
+- `operation`: The operation receiving this live node.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The operation is null.
+- `T:System.ArgumentException`: This node does not match the receiver type.
+- `T:System.InvalidOperationException`: This node is detached.
+- `T:System.ObjectDisposedException`: This node or its owning tree is closed.
+
+<a id="member-cb29474c52af"></a>
+### `CallThreadSafe(Action<TNode>)`
+
+Kind: `method`
+
+```csharp
+public System.Void CallThreadSafe<TNode>(Action<TNode> operation)
+```
+
+#### Summary
+
+Invokes a typed operation immediately when accessible, otherwise queues it to this node's owner.
+
+#### Remarks
+
+Attached nodes execute immediately on their tree owner or current processing-group worker. Detached nodes execute on the caller under their ordinary access policy. Otherwise delivery follows the deferred group rules; this method does not wait for completion or return an operation result. Immediate failures propagate, queued failures join frame errors.
+
+#### Parameters
+
+- `operation`: The operation receiving this live node.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The operation is null.
+- `T:System.ArgumentException`: This node does not match the receiver type.
+- `T:System.ObjectDisposedException`: This node or its owning tree is closed.
+- `T:System.Exception`: An immediate operation fails.
 
 <a id="member-87508d0df826"></a>
 ### `CanAutoTranslate()`
@@ -1013,7 +1340,7 @@ false while detached or disabled; otherwise the result of the resolved pause pol
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: An invalid inherited process mode cannot be resolved.
+- `T:System.InvalidOperationException`: Access is outside the scene owner or current processing group.
 - `T:System.ObjectDisposedException`: This node or its tree is disposing on another thread, or has finished disposing.
 
 <a id="member-db55e4fadb3a"></a>
@@ -1031,7 +1358,7 @@ Atomically cancels a pending deletion request.
 
 #### Remarks
 
-A stale queue entry may remain, but the tree ignores it when flushing.
+A stale entry may remain, but it cannot consume a later reissued request. Returns false once the current request has been claimed for destruction. This cancels queued node work, not an executing Dispose or an independent SceneTree.QueueDelete request. Use inherited CancelDisposal only from automatic pre-delete notification to veto that disposal attempt.
 
 #### Returns
 
@@ -1052,11 +1379,11 @@ protected virtual System.Func<Electron2D.Node> CreateSceneInstanceFactory()
 
 #### Summary
 
-Creates a reusable factory for packed-scene instances of this exact runtime node type.
+Creates a reusable factory for packed scenes and duplicates of this exact runtime node type.
 
 #### Remarks
 
-The base implementation supports only an exact Electron2D.Node. Derived node types that can be packed must return a static, non-capturing factory that remains valid after the source node is disposed and creates a live, detached, parentless, childless, unowned, and non-queued instance. Stored writable property descriptors restore the instance state.
+The base implementation supports only an exact Electron2D.Node. Derived node types that support packing or duplication must return a static, non-capturing factory that remains valid after the source node is disposed and creates a live, detached, parentless, childless, unowned, and non-queued instance. Stored writable property descriptors restore the instance state.
 
 #### Returns
 
@@ -1077,11 +1404,11 @@ public Electron2D.Tween CreateTween()
 
 #### Summary
 
-Creates a tween in this node's scene tree and binds it to this node.
+Creates a bound tween in this node's tree or the current application scene tree.
 
 #### Remarks
 
-The caller must append at least one tweener before the next matching frame, including a zero-delta frame.
+An attached node selects its own tree. A detached node selects Electron2D.Engine.MainLoop when it is a Electron2D.SceneTree and waits until it joins that tree. The caller must append at least one tweener before the next eligible matching frame, including a zero-delta frame.
 
 #### Returns
 
@@ -1089,7 +1416,7 @@ A running empty tween that halts while this node is detached and is killed when 
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: The node is detached or the call is made off the tree owner thread.
+- `T:System.InvalidOperationException`: No scene tree is available or the call is made off its owner thread.
 - `T:System.ObjectDisposedException`: The node or its tree is disposing or disposed.
 
 <a id="member-2682c14989a3"></a>
@@ -1103,7 +1430,40 @@ protected override System.Void Dispose(System.Boolean disposing)
 
 #### Remarks
 
-Cancels queued deletion, detaches this node, recursively disposes every owned child, clears groups and event subscribers, and then calls the base implementation. Every teardown stage is attempted before failures are reported together.
+Closes queued deletion, detaches this node, attempts disposal of every owned child, clears groups and event subscribers, and then calls the base implementation. A surviving or failed child is structurally detached with a guarded unparent transition. Every teardown stage is attempted before failures are reported together.
+
+<a id="member-6c6d35f65604"></a>
+### `Duplicate(Electron2D.Node.DuplicateFlags)`
+
+Kind: `method`
+
+```csharp
+public Electron2D.Node Duplicate(Electron2D.Node.DuplicateFlags flags = Default)
+```
+
+#### Summary
+
+Creates an independent detached copy of this node and its ordinary descendants.
+
+#### Remarks
+
+Copies writable stored typed properties by default; InternalState includes nonstored properties. Internal children come from constructors/templates. Arrays are copied, internal node references remap, external references and ordinary resources stay borrowed. Owned resource/file leases remain valid after source disposal. Always-duplicate resource properties receive independent shallow copies. Signals copies registered authored subscriptions, preserving external receivers; ordinary CLR subscriptions remain local. Without Scripts, freshly constructed nodes use their nearest constructible engine base. A linked template retains its own compiled types unless Scripts replaces them with the source types. Derived classes require static CreateSceneInstanceFactory hooks. Source mutation/reentry is rejected while copying.
+
+#### Returns
+
+A caller-owned detached root, with fresh node identities and no Ready delivery.
+
+#### Parameters
+
+- `flags`: Authored state and linked-template construction policy.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: Flags contain an unknown bit.
+- `T:System.ObjectDisposedException`: A source or required resource is disposed.
+- `T:System.InvalidOperationException`: The factory, schema, hierarchy or scene-owner access is invalid.
+- `T:System.NotSupportedException`: A required construction factory or typed property value is unavailable.
+- `T:System.Exception`: A constructor, property, subscription or cleanup callback fails.
 
 <a id="member-d9daec3de5a5"></a>
 ### `EnsureMutable()`
@@ -1120,20 +1480,20 @@ Validates that this node may be mutated at the current lifecycle point.
 
 #### Remarks
 
-Derived node property setters should call this before changing state that can be stored in a packed scene. Existing disposal/capture/thread guards run before the virtual ValidateMutation hook.
+Derived node property setters should call this before changing state that can be stored in a packed scene. Existing disposal/capture/thread guards run before the virtual ValidateMutation hook. Successful validation conservatively invalidates active rendering, including custom setters whose resulting value is equal. The inherited hook also guards affected scene colliders against owner-thread and numerical-borrow violations, including detached attachments.
 
 #### Exceptions
 
 - `T:System.InvalidOperationException`: Scene capture is active or an attached node is accessed off the tree owner thread.
 - `T:System.ObjectDisposedException`: Disposal has started.
 
-<a id="member-af733cc3a4a4"></a>
-### `FindChild(System.String, System.Boolean)`
+<a id="member-7402ba8ae01f"></a>
+### `FindChild(System.String, System.Boolean, System.Boolean)`
 
 Kind: `method`
 
 ```csharp
-public Electron2D.Node FindChild(System.String pattern, System.Boolean recursive = true)
+public Electron2D.Node FindChild(System.String pattern, System.Boolean recursive = true, System.Boolean owned = true)
 ```
 
 #### Summary
@@ -1146,22 +1506,24 @@ The first matching node in depth-first pre-order, or null.
 
 #### Parameters
 
-- `pattern`: A nonblank simple expression using `*` and `?`; matching is case-insensitive.
-- `recursive`: Whether descendants below direct children are searched.
+- `pattern`: A case-sensitive name pattern: `*` matches any sequence and `?` one Unicode character except a period.
+- `recursive`: Whether descendants below direct children are searched, including internal children.
+- `owned`: Whether branches without an owner are skipped; true by default.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: pattern is empty or whitespace.
+- `T:System.ArgumentException`: pattern is empty.
 - `T:System.ArgumentNullException`: pattern is null.
+- `T:System.InvalidOperationException`: An attached search runs outside its scene owner or current processing group.
 - `T:System.ObjectDisposedException`: This node or a recursively searched node is disposing on another thread, or has finished disposing.
 
-<a id="member-7e25dc332f04"></a>
-### `FindChild(System.String, System.Boolean)`
+<a id="member-be30b0b99216"></a>
+### `FindChild(System.String, System.Boolean, System.Boolean)`
 
 Kind: `method`
 
 ```csharp
-public TNode FindChild<TNode>(System.String pattern = "*", System.Boolean recursive = true)
+public TNode FindChild<TNode>(System.String pattern = "*", System.Boolean recursive = true, System.Boolean owned = true)
 ```
 
 #### Summary
@@ -1174,22 +1536,24 @@ The first typed match in depth-first pre-order, or null.
 
 #### Parameters
 
-- `pattern`: A nonblank simple expression using `*` and `?`; matching is case-insensitive.
-- `recursive`: Whether descendants below direct children are searched.
+- `pattern`: A case-sensitive name pattern: `*` matches any sequence and `?` one Unicode character except a period.
+- `recursive`: Whether descendants below direct children are searched, including internal children.
+- `owned`: Whether branches without an owner are skipped; true by default.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: pattern is empty or whitespace.
+- `T:System.ArgumentException`: pattern is empty.
 - `T:System.ArgumentNullException`: pattern is null.
+- `T:System.InvalidOperationException`: An attached search runs outside its scene owner or current processing group.
 - `T:System.ObjectDisposedException`: This node or a recursively searched node is disposing on another thread, or has finished disposing.
 
-<a id="member-59d4996a5b5e"></a>
-### `FindChildren(System.String, System.Boolean)`
+<a id="member-edfc7b699153"></a>
+### `FindChildren(System.String, System.Boolean, System.Boolean)`
 
 Kind: `method`
 
 ```csharp
-public System.Collections.Generic.IReadOnlyList<Electron2D.Node> FindChildren(System.String pattern, System.Boolean recursive = true)
+public System.Collections.Generic.IReadOnlyList<Electron2D.Node> FindChildren(System.String pattern, System.Boolean recursive = true, System.Boolean owned = true)
 ```
 
 #### Summary
@@ -1202,22 +1566,24 @@ A read-only snapshot in depth-first pre-order.
 
 #### Parameters
 
-- `pattern`: A nonblank simple expression using `*` and `?`; matching is case-insensitive.
-- `recursive`: Whether descendants below direct children are searched.
+- `pattern`: A case-sensitive name pattern: `*` matches any sequence and `?` one Unicode character except a period.
+- `recursive`: Whether descendants below direct children are searched, including internal children.
+- `owned`: Whether branches without an owner are skipped; true by default.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: pattern is empty or whitespace.
+- `T:System.ArgumentException`: pattern is empty.
 - `T:System.ArgumentNullException`: pattern is null.
+- `T:System.InvalidOperationException`: An attached search runs outside its scene owner or current processing group.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
-<a id="member-664cd7a8b418"></a>
-### `FindChildren(System.String, System.Boolean)`
+<a id="member-0eb16f8c3de4"></a>
+### `FindChildren(System.String, System.Boolean, System.Boolean)`
 
 Kind: `method`
 
 ```csharp
-public IReadOnlyList<TNode> FindChildren<TNode>(System.String pattern = "*", System.Boolean recursive = true)
+public IReadOnlyList<TNode> FindChildren<TNode>(System.String pattern = "*", System.Boolean recursive = true, System.Boolean owned = true)
 ```
 
 #### Summary
@@ -1230,13 +1596,14 @@ A read-only typed snapshot in depth-first pre-order.
 
 #### Parameters
 
-- `pattern`: A nonblank simple expression using `*` and `?`; matching is case-insensitive.
-- `recursive`: Whether descendants below direct children are searched.
+- `pattern`: A case-sensitive name pattern: `*` matches any sequence and `?` one Unicode character except a period. An empty pattern selects every name.
+- `recursive`: Whether descendants below direct children are searched, including internal children.
+- `owned`: Whether branches without an owner are skipped; true by default.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: pattern is empty or whitespace.
 - `T:System.ArgumentNullException`: pattern is null.
+- `T:System.InvalidOperationException`: An attached search runs outside its scene owner or current processing group.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-f6cba2111af1"></a>
@@ -1258,12 +1625,12 @@ The nearest matching ancestor, or null.
 
 #### Parameters
 
-- `pattern`: A nonblank simple expression using `*` and `?`; matching is case-insensitive.
+- `pattern`: A case-sensitive name pattern: `*` matches any sequence and `?` one Unicode character except a period.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: pattern is empty or whitespace.
 - `T:System.ArgumentNullException`: pattern is null.
+- `T:System.InvalidOperationException`: An attached search runs outside its scene owner or current processing group.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-c7010cd8e0dd"></a>
@@ -1388,6 +1755,7 @@ A read-only snapshot sorted using ordinal string order.
 
 #### Exceptions
 
+- `T:System.InvalidOperationException`: Attached access is outside the scene owner or current processing group.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-1b4572288bba"></a>
@@ -1415,6 +1783,32 @@ The zero-based sibling index, or `-1` when this node has no parent.
 
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 - `T:System.InvalidOperationException`: An internal node is queried without including internal children.
+
+<a id="member-bfa38f8ec709"></a>
+### `GetLastExclusiveWindow()`
+
+Kind: `method`
+
+```csharp
+public Electron2D.Window GetLastExclusiveWindow()
+```
+
+#### Summary
+
+Finds the last active exclusive window starting at this node's containing window.
+
+#### Remarks
+
+Follows active transient parent links rather than display order. A window without an active exclusive child is returned itself.
+
+#### Returns
+
+The containing window or its last exclusive transient descendant; null while detached or without a containing window.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: This node is disposed.
+- `T:System.InvalidOperationException`: This node is accessed outside its permitted scene processing scope.
 
 <a id="member-9a171ae4c306"></a>
 ### `GetMultiplayerAuthority()`
@@ -1448,7 +1842,7 @@ Resolves a required relative or absolute node path.
 
 #### Remarks
 
-Absolute paths require active scene membership and start with the scene root's name.
+Absolute paths require active scene membership and start with the scene root's name. Colon-separated property subnames are validated for empty components but do not participate in node traversal; a property-only path addresses this node. Empty paths and a lone colon do not resolve; whitespace is matched literally.
 
 #### Returns
 
@@ -1456,13 +1850,13 @@ The resolved node.
 
 #### Parameters
 
-- `path`: A nonblank slash-separated path supporting `.`, `..`, owner-scoped `%Name`, and an optional absolute root-name segment.
+- `path`: A slash-separated path supporting `.`, `..`, owner-scoped `%Name`, and an optional absolute root-name segment.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: path is empty or whitespace.
+- `T:System.ArgumentException`: path contains an empty intermediate property subname.
 - `T:System.ArgumentNullException`: path is null.
-- `T:System.InvalidOperationException`: An attached lookup runs off the scene owner thread.
+- `T:System.InvalidOperationException`: An attached lookup runs outside the owner thread or current processing group.
 - `T:System.Collections.Generic.KeyNotFoundException`: No node exists at the requested path.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
@@ -1485,16 +1879,49 @@ The resolved node cast to TNode.
 
 #### Parameters
 
-- `path`: A nonblank slash-separated node path.
+- `path`: A slash-separated node path.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: path is empty or whitespace.
+- `T:System.ArgumentException`: path contains an empty intermediate property subname.
 - `T:System.ArgumentNullException`: path is null.
 - `T:System.InvalidCastException`: The resolved node is not a TNode.
-- `T:System.InvalidOperationException`: An attached lookup runs off the scene owner thread.
+- `T:System.InvalidOperationException`: An attached lookup runs outside the owner thread or current processing group.
 - `T:System.Collections.Generic.KeyNotFoundException`: No node exists at the requested path.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
+
+<a id="member-c26baa1c8a9d"></a>
+### `GetNodeAndResource(System.String)`
+
+Kind: `method`
+
+```csharp
+public System.ValueTuple<Electron2D.Node, Electron2D.Resource, System.String> GetNodeAndResource(System.String path)
+```
+
+#### Summary
+
+Resolves a node path and its successive resource-valued tooling properties.
+
+#### Remarks
+
+Resolution stops at the first existing non-resource or null property. Remaining components are returned without validation. Property names use the exposed typed descriptor schema, including custom derived nodes and resources; no reflection or universal value container is used.
+
+#### Returns
+
+The borrowed node, last borrowed resource, and remaining colon-prefixed property subpath. A missing node/property returns a null node; a previously resolved resource is retained in the result.
+
+#### Parameters
+
+- `path`: A node path followed by optional colon-separated property names; an omitted node path addresses this node.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The path is blank or contains an empty property component.
+- `T:System.ArgumentNullException`: The path is null.
+- `T:System.ObjectDisposedException`: This node or a resolved resource is disposed.
+- `T:System.InvalidOperationException`: An attached query runs off-owner or exposes an invalid property schema.
+- `T:System.Exception`: A property getter or schema callback fails.
 
 <a id="member-f6ad3947b18a"></a>
 ### `GetNodeOrNull(System.String)`
@@ -1511,21 +1938,21 @@ Attempts to resolve a relative or absolute node path.
 
 #### Remarks
 
-Absolute paths require active scene membership and start with the scene root's name.
+Absolute paths require active scene membership and start with the scene root's name. Colon-separated property subnames are validated for empty components but do not participate in node traversal; a property-only path addresses this node. Empty paths and a lone colon do not resolve; whitespace is matched literally.
 
 #### Returns
 
-The resolved node, or null when traversal cannot continue.
+The resolved node, or null for an empty path or when traversal cannot continue.
 
 #### Parameters
 
-- `path`: A nonblank slash-separated path supporting `.`, `..`, owner-scoped `%Name`, and an optional absolute root-name segment.
+- `path`: A slash-separated path supporting `.`, `..`, owner-scoped `%Name`, and an optional absolute root-name segment.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: path is empty or whitespace.
+- `T:System.ArgumentException`: path contains an empty intermediate property subname.
 - `T:System.ArgumentNullException`: path is null.
-- `T:System.InvalidOperationException`: An attached lookup runs off the scene owner thread.
+- `T:System.InvalidOperationException`: An attached lookup runs outside the owner thread or current processing group.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-6c34da278ad1"></a>
@@ -1539,11 +1966,32 @@ public Electron2D.RPCRegistration[] GetNodeRPCConfig()
 
 #### Summary
 
-Returns caller-owned typed RPC configuration snapshots.
+Returns the effective compiled class declarations and instance RPC overrides.
 
 #### Returns
 
-Configured immutable tokens and copied policies.
+A caller-owned snapshot of configured immutable tokens and copied policies, excluding locally removed IDs.
+
+<a id="member-fd2df9e67a7c"></a>
+### `GetOrphanNodeIDs()`
+
+Kind: `method`
+
+```csharp
+public static System.UInt64[] GetOrphanNodeIDs()
+```
+
+#### Summary
+
+Returns the instance identifiers of live nodes outside an active scene tree.
+
+#### Remarks
+
+Debug builds include detached roots and descendants, including internal children, independently of ownership and physics attachment. Disposing and collected nodes are omitted. The diagnostic registry does not keep nodes alive. Concurrent construction, tree transitions and disposal may occur between observations; this cold diagnostic is not an atomic scene snapshot and does not inspect numerical state.
+
+#### Returns
+
+A caller-owned array sorted by instance identifier; an empty array in Release builds.
 
 <a id="member-636551b6a73a"></a>
 ### `GetPath()`
@@ -1556,18 +2004,19 @@ public System.String GetPath()
 
 #### Summary
 
-Builds this node's absolute path from the root of its current hierarchy.
+Gets this node's absolute path in its active scene tree.
 
 #### Remarks
 
-The path is available for both attached and detached hierarchies.
+The immutable result is cached until this node's ancestry, tree membership or an ancestor name changes.
 
 #### Returns
 
-A slash-prefixed path that includes the hierarchy root name.
+A slash-prefixed path including the root name, or an empty string outside an active tree.
 
 #### Exceptions
 
+- `T:System.InvalidOperationException`: An attached read runs outside the owner thread or current processing group.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-2d490051864a"></a>
@@ -1599,7 +2048,7 @@ With useUniquePath, the first eligible unique node on the target side replaces t
 #### Exceptions
 
 - `T:System.ArgumentNullException`: node is null.
-- `T:System.InvalidOperationException`: The nodes do not share a hierarchy root.
+- `T:System.InvalidOperationException`: The nodes do not share a hierarchy root, or an attached read runs outside the owner thread or current processing group.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing, or disposal of node has started.
 
 <a id="member-055c0a172e58"></a>
@@ -1614,6 +2063,28 @@ protected override System.Collections.Generic.IEnumerable<Electron2D.PropertyDes
 #### Remarks
 
 Appends this class's typed hierarchy, ownership, processing, and automatic translation descriptors to the inherited descriptors.
+
+<a id="member-793c812bb27a"></a>
+### `GetSceneInstanceLoadPlaceholder()`
+
+Kind: `method`
+
+```csharp
+public System.Boolean GetSceneInstanceLoadPlaceholder()
+```
+
+#### Summary
+
+Gets whether scene capture stores this instance as a deferred scene path.
+
+#### Returns
+
+False initially; true when runtime loading should create an InstancePlaceholder.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The node is disposed.
+- `T:System.InvalidOperationException`: Attached access is outside the owner or current processing group.
 
 <a id="member-cbd3bfba08c2"></a>
 ### `GetTreeString()`
@@ -1678,11 +2149,15 @@ public Electron2D.Viewport GetViewport()
 
 #### Summary
 
-Finds this node's nearest viewport, including itself.
+Returns this node's cached active viewport, including itself when it is a viewport.
+
+#### Remarks
+
+The association is published before enter callbacks and cleared before TreeExited. Reading this borrowed reference does not traverse the hierarchy or grant access to the returned viewport's operations.
 
 #### Returns
 
-The nearest viewport ancestor, or null in a hierarchy without a viewport.
+The nearest active viewport, or null while detached or in an active hierarchy without a viewport.
 
 #### Exceptions
 
@@ -1699,15 +2174,20 @@ public Electron2D.Window GetWindow()
 
 #### Summary
 
-Finds this node's containing window, including itself.
+Finds this node's active containing window, including itself when it is a window.
+
+#### Remarks
+
+Available during enter/exit callbacks, with detachment committed before TreeExited. The scene owner or this node's current processing group may query its window.
 
 #### Returns
 
-The nearest window ancestor, or null in a hierarchy without a window.
+The containing window reached through active viewport parents, or null while detached or without a window.
 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The node is disposed.
+- `T:System.InvalidOperationException`: The node is accessed outside its permitted scene processing scope.
 
 <a id="member-a2da17102ca1"></a>
 ### `HasNode(System.String)`
@@ -1728,14 +2208,43 @@ True when the target node exists; false when traversal cannot continue.
 
 #### Parameters
 
-- `path`: A nonblank node path.
+- `path`: A node path.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: The path is blank.
+- `T:System.ArgumentException`: The path contains an empty intermediate property subname.
 - `T:System.ArgumentNullException`: The path is null.
-- `T:System.InvalidOperationException`: An attached query runs off-owner.
+- `T:System.InvalidOperationException`: An attached query runs outside the owner thread or current processing group.
 - `T:System.ObjectDisposedException`: This node is disposed.
+
+<a id="member-503da9b6e999"></a>
+### `HasNodeAndResource(System.String)`
+
+Kind: `method`
+
+```csharp
+public System.Boolean HasNodeAndResource(System.String path)
+```
+
+#### Summary
+
+Reports whether node and resource-property traversal succeeds.
+
+#### Returns
+
+True when the node exists and every traversed property exists. The first non-resource or null property and its remaining components count as a successful remainder.
+
+#### Parameters
+
+- `path`: A node path with optional colon-separated property components.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: The path is invalid.
+- `T:System.ArgumentNullException`: The path is null.
+- `T:System.ObjectDisposedException`: This node or a resolved resource is disposed.
+- `T:System.InvalidOperationException`: An attached query runs off-owner or exposes an invalid schema.
+- `T:System.Exception`: A property getter or schema callback fails.
 
 <a id="member-58af6c59aa93"></a>
 ### `IsAncestorOf(Electron2D.Node)`
@@ -1750,9 +2259,13 @@ public System.Boolean IsAncestorOf(Electron2D.Node node)
 
 Determines whether this node is a strict ancestor of another node.
 
+#### Remarks
+
+Uses structural parents independently of active tree membership. Coordinate reads with topology changes; this query does not grant mutation access or require the current processing group.
+
 #### Returns
 
-true when this node appears in the parent chain; otherwise false.
+true when this node appears in the parent chain; otherwise false, including a self query.
 
 #### Parameters
 
@@ -1762,6 +2275,37 @@ true when this node appears in the parent chain; otherwise false.
 
 - `T:System.ArgumentNullException`: node is null.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
+
+<a id="member-6f68fc8eb605"></a>
+### `IsEditableInstance(Electron2D.Node)`
+
+Kind: `method`
+
+```csharp
+public System.Boolean IsEditableInstance(Electron2D.Node node)
+```
+
+#### Summary
+
+Determines whether a strict descendant has its editable-instance flag enabled.
+
+#### Remarks
+
+The query does not change ownership or require the receiver to be the capture root.
+
+#### Returns
+
+False for null; otherwise the descendant's current flag.
+
+#### Parameters
+
+- `node`: The target node, or null.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: A nonnull target is this node or is not its descendant.
+- `T:System.InvalidOperationException`: Attached access is outside the owner/current processing group.
+- `T:System.ObjectDisposedException`: Either nonnull node is disposing on another thread or disposed.
 
 <a id="member-da7e33b03a5e"></a>
 ### `IsGreaterThan(Electron2D.Node)`
@@ -1775,6 +2319,10 @@ public System.Boolean IsGreaterThan(Electron2D.Node node)
 #### Summary
 
 Tests whether this node follows another node in the same active tree's depth-first order.
+
+#### Remarks
+
+Includes internal children and reuses ancestry links without allocating a temporary path.
 
 #### Returns
 
@@ -1809,11 +2357,11 @@ true when this node is a member; otherwise false.
 
 #### Parameters
 
-- `group`: The nonblank group name.
+- `group`: The literal group identifier; an empty identifier has no membership.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: group is empty or whitespace.
+- `T:System.InvalidOperationException`: Attached access is outside the scene owner or current processing group.
 - `T:System.ArgumentNullException`: group is null.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
@@ -1853,7 +2401,7 @@ True when this node selects On or inherits an enabled ancestor; a root inherits 
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: An attached query is off the scene owner thread.
+- `T:System.InvalidOperationException`: An attached query is outside the scene owner or active processing groups.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-f4952107143d"></a>
@@ -1875,7 +2423,7 @@ False while detached or when the scene-wide setting or inherited policy is off.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: An attached query is off the scene owner thread.
+- `T:System.InvalidOperationException`: An attached query is outside the scene owner or active processing groups.
 - `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-07af456041bd"></a>
@@ -1905,6 +2453,58 @@ Moves a direct child to another sibling index.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 - `T:System.AggregateException`: One or more child-order or tree-change callbacks fail after the order changes.
 
+<a id="member-d9cb600174f5"></a>
+### `NotifyDeferredThreadGroup(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Void NotifyDeferredThreadGroup(System.Int32 what)
+```
+
+#### Summary
+
+Queues a numeric notification in this node's owning processing group.
+
+#### Remarks
+
+Uses ordinary virtual notification dispatch at the same FIFO boundaries as deferred group calls.
+
+#### Parameters
+
+- `what`: The notification identifier.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: This node is detached.
+- `T:System.ObjectDisposedException`: This node or its owning tree is closed.
+
+<a id="member-863234fe9dc6"></a>
+### `NotifyThreadSafe(System.Int32)`
+
+Kind: `method`
+
+```csharp
+public System.Void NotifyThreadSafe(System.Int32 what)
+```
+
+#### Summary
+
+Delivers a numeric notification immediately when accessible, otherwise queues it to this node's owner.
+
+#### Remarks
+
+Uses ordinary virtual notification dispatch and the thread-safe call access and failure rules.
+
+#### Parameters
+
+- `what`: The notification identifier.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: This node or its owning tree is closed.
+- `T:System.Exception`: An immediate notification callback fails.
+
 <a id="member-7bfb81e7ce49"></a>
 ### `OnEnterTree()`
 
@@ -1920,7 +2520,7 @@ Called synchronously when this node enters an active scene tree.
 
 #### Remarks
 
-Electron2D.Node.Tree is already assigned. The callback runs parent-first, before Electron2D.Node.TreeEntered, before descendants enter, and on the tree owner thread during SceneTree-managed lifecycle.
+Electron2D.Node.Tree is already assigned. The callback runs parent-first, before Electron2D.Node.TreeEntered, before descendants enter, and on the tree owner thread during SceneTree-managed lifecycle. Enter notification dispatch has completed before this callback. Manual tree notifications do not invoke it.
 
 <a id="member-6dcbdbcdf88c"></a>
 ### `OnExitTree()`
@@ -1937,7 +2537,7 @@ Called synchronously when this node exits an active scene tree.
 
 #### Remarks
 
-Descendants have already exited and Electron2D.Node.Tree remains assigned. The callback precedes Electron2D.Node.TreeExiting and runs on the tree owner thread during SceneTree-managed lifecycle.
+Descendants have already exited and Electron2D.Node.Tree remains assigned. The callback precedes Electron2D.Node.TreeExiting, the exit notification and engine membership release, and runs on the tree owner thread. Manual tree notifications do not invoke this callback.
 
 <a id="member-2650110e5641"></a>
 ### `OnInput(Electron2D.InputEvent)`
@@ -1971,7 +2571,7 @@ protected override System.Void OnNotification(System.Int32 what)
 
 #### Remarks
 
-Calls the base implementation, then maps enter, exit, ready, process, and physics-process notification IDs to the corresponding typed virtual callbacks. Pause and application-suspend notifications reset eligible physics presentation history. Manual Electron2D.ElectronObject.Notify(System.Int32) calls invoke callbacks but do not mutate tree membership, ready state, or delta values.
+Calls the base implementation, then maps ready, process and physics-process notifications to typed callbacks. Pause and application-suspend notifications reset eligible physics presentation history. Enter/exit callbacks belong to SceneTree-managed transitions. Manual notification does not mutate membership, ready state or deltas.
 
 <a id="member-c212a7ebeb61"></a>
 ### `OnPhysicsProcess(System.Double)`
@@ -1988,7 +2588,7 @@ Called during an eligible host-driven physics-process frame.
 
 #### Remarks
 
-The callback is not auto-enabled by overriding it; Electron2D.Node.PhysicsProcessEnabled must be true. It executes on the tree owner thread after Electron2D.Node.PhysicsProcessDeltaTime is updated and does not perform simulation.
+Ready enables an actual override before OnReady; later callback-switch writes control delivery. Runs on the selected processing group before the tree-owned numerical step, independently of that solver thread. PhysicsProcessDeltaTime is updated before delivery; the callback itself does not integrate the world. Callback failures aggregate after remaining eligible deliveries and frame work. Input, rendering and physical authoring retain their own access guards.
 
 #### Parameters
 
@@ -2009,7 +2609,7 @@ Called during an eligible host-driven process frame.
 
 #### Remarks
 
-The callback is not auto-enabled by overriding it; Electron2D.Node.ProcessEnabled must be true. It executes on the tree owner thread after Electron2D.Node.ProcessDeltaTime is updated.
+Ready enables an actual override before OnReady; later callback-switch writes control delivery. Runs on the selected processing group: the scene owner for a main group or a joined worker for a subthread group. ProcessDeltaTime is updated before delivery. Callback failures aggregate after remaining eligible deliveries and frame work. Input, rendering and physical authoring retain their own access guards.
 
 #### Parameters
 
@@ -2095,6 +2695,23 @@ The callback runs synchronously on the scene-tree owner thread when Electron2D.N
 
 - `event`: The live caller-owned keyboard event being dispatched.
 
+<a id="member-8cc8071b8df1"></a>
+### `PrintOrphanNodes()`
+
+Kind: `method`
+
+```csharp
+public static System.Void PrintOrphanNodes()
+```
+
+#### Summary
+
+Writes live detached nodes to the normal runtime diagnostic output.
+
+#### Remarks
+
+Debug builds report each instance identifier, root-relative hierarchy name and compiled class name. Rows are captured before logging callbacks run and are ordered by instance identifier. Release builds emit nothing. Like Electron2D.Node.GetOrphanNodeIDs, this is a cold nearby observation, not an atomic snapshot.
+
 <a id="member-15f0a3fa312f"></a>
 ### `PrintTree()`
 
@@ -2129,6 +2746,94 @@ Writes the indented tree string to standard output.
 
 The tree string already ends in a newline; printing adds another.
 
+<a id="member-29b09704294b"></a>
+### `PropagateCall(System.Action<Electron2D.Node>, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public System.Void PropagateCall(System.Action<Electron2D.Node> operation, System.Boolean parentFirst = false)
+```
+
+#### Summary
+
+Invokes a typed operation on this node and all descendants, including internal children.
+
+#### Remarks
+
+Direct child insertion/removal/reordering and node disposal are blocked while that node is traversed. Properties may change. Callback failures do not skip remaining nodes and are combined afterward.
+
+#### Parameters
+
+- `operation`: The synchronous operation.
+- `parentFirst`: Whether each parent executes before its descendants; false visits children first.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The operation is null.
+- `T:System.InvalidOperationException`: An attached call runs off-owner.
+- `T:System.ObjectDisposedException`: This node is disposed.
+- `T:System.AggregateException`: Callbacks fail after traversal continues.
+
+<a id="member-62928a0cea53"></a>
+### `PropagateCall(Action<TNode>, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public System.Void PropagateCall<TNode>(Action<TNode> operation, System.Boolean parentFirst = false)
+```
+
+#### Summary
+
+Invokes a typed operation on matching nodes throughout this subtree.
+
+#### Remarks
+
+Includes internal children, blocks traversed child-list mutation, and combines failures after visiting remaining nodes.
+
+#### Parameters
+
+- `operation`: The synchronous typed operation.
+- `parentFirst`: Whether parents precede descendants.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The operation is null.
+- `T:System.InvalidOperationException`: The attached call is off-owner.
+- `T:System.ObjectDisposedException`: This node is disposed.
+- `T:System.AggregateException`: One or more callbacks fail.
+
+<a id="member-810c23eda168"></a>
+### `PropagateCall(Action<TNode, TArgument>, TArgument, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public System.Void PropagateCall<TNode, TArgument>(Action<TNode, TArgument> operation, TArgument argument, System.Boolean parentFirst = false)
+```
+
+#### Summary
+
+Invokes a typed operation and argument value on matching nodes throughout this subtree.
+
+#### Remarks
+
+The argument is borrowed, and each invocation receives its ordinary C# value/reference semantics. Includes internal children and combines callback failures after traversal.
+
+#### Parameters
+
+- `operation`: The synchronous typed operation.
+- `argument`: The argument passed to every matching node.
+- `parentFirst`: Whether parents precede descendants.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The operation is null.
+- `T:System.InvalidOperationException`: The attached call is off-owner.
+- `T:System.ObjectDisposedException`: This node is disposed.
+- `T:System.AggregateException`: One or more callbacks fail.
+
 <a id="member-2f8477075432"></a>
 ### `PropagateNotification(System.Int32)`
 
@@ -2144,7 +2849,7 @@ Delivers a notification to this node and then every descendant in parent-first o
 
 #### Remarks
 
-Direct child insertion, removal and reordering are rejected while this node is being traversed. Remaining descendants receive the notification after a callback failure; errors are combined afterward.
+Direct child insertion, removal and reordering are rejected while this node is being traversed. The owner or current processing group delivers callbacks immediately. Inaccessible explicit-group branches reject without visiting their descendants; later siblings continue. Callback failures are combined afterward. Individual notification handlers retain their own capture, renderer and physics access requirements.
 
 #### Parameters
 
@@ -2152,7 +2857,7 @@ Direct child insertion, removal and reordering are rejected while this node is b
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: An attached call runs off-owner.
+- `T:System.InvalidOperationException`: An attached receiver is outside the owner/current processing group.
 - `T:System.ObjectDisposedException`: This node is disposed.
 - `T:System.AggregateException`: One or more callbacks fail after traversal continues.
 
@@ -2171,12 +2876,12 @@ Atomically requests this node's deferred disposal at a future scene-tree safe po
 
 #### Remarks
 
-A request made while already detached is queued if the node later enters a tree. Removing the node before its current tree flushes does not cancel deletion: that tree disposes the detached node at its safe point. If the node has entered another tree first, the old entry leaves the request intact for the new tree. Repeated calls are idempotent. The method may be called from a non-owner thread.
+A request made while already detached is queued if the node later enters a tree. Removing the node before its current tree flushes does not cancel deletion: that tree disposes the detached node at its safe point. If the node has entered another tree first, the old entry leaves the request intact for the new tree. Repeated calls are idempotent. Cancellation invalidates that exact request: a later request receives a new FIFO position, including when it is created during a captured deletion batch. The method may be called from a non-owner thread.
 
 #### Exceptions
 
 - `T:System.InvalidOperationException`: This node is the active scene-tree root.
-- `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
+- `T:System.ObjectDisposedException`: Deletion publication has closed, or this node is disposing on another thread or has finished disposing.
 
 <a id="member-e2a3f0bff655"></a>
 ### `RPC(RPCMethod<TNode, T>, T)`
@@ -2202,12 +2907,12 @@ Configures a typed callable and its invocation policy.
 
 #### Remarks
 
-Tokens/closures are borrowed configuration. Configure derived nodes in their typed scene factory/constructor for scene reconstruction.
+Instance policies override compiled Script declarations. Tokens/closures are borrowed configuration. Configure runtime-only overrides in the typed factory/constructor when they must survive scene reconstruction.
 
 #### Parameters
 
 - `method`: Immutable receiver/codec token, unique per node by ID.
-- `options`: Policy; null removes the configuration.
+- `options`: Policy; null removes the configuration and suppresses a declared class default.
 
 <a id="member-f6a5c8552a83"></a>
 ### `RPCID(System.Int32, RPCMethod<TNode, T>, T)`
@@ -2233,7 +2938,7 @@ Removes a direct child without disposing it.
 
 #### Remarks
 
-An active subtree exits its tree child-first before the parent reference is cleared.
+An active subtree exits in reverse sibling order, children before parents. Parent is cleared before structural callbacks; unreachable owners clear afterward, before TreeExited. Detached removal retains borrowed authoring owners. Neither form disposes the receiver or its children. An absent direct child returns false.
 
 #### Returns
 
@@ -2269,13 +2974,12 @@ true when membership existed and was removed; otherwise false.
 
 #### Parameters
 
-- `group`: The nonblank group name.
+- `group`: The literal group identifier; an empty identifier has no membership.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: group is empty or whitespace.
 - `T:System.ArgumentNullException`: group is null.
-- `T:System.InvalidOperationException`: An attached node is mutated off the owner thread.
+- `T:System.InvalidOperationException`: Attached access is outside the owner/current processing group or scene capture is active.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-f9e0c8499b87"></a>
@@ -2293,7 +2997,7 @@ Moves this non-root node under a new parent.
 
 #### Remarks
 
-The operation detaches first and then appends to newParent; callback failures are not rolled back.
+Validate the destination and its child-order barrier before removing the old parent. Append as an ordinary child. After removal callback failures, still attempt insertion and restoration of the reachable outside owner on ordinary descendants sharing it; aggregate original errors after all possible stages. Local subtree owners remain valid. Same-parent calls are silent but retain lifetime, capture, thread and lifecycle guards. A callback-retired destination is not resurrected and may leave a live detached receiver with an explicit error. Full structural changes and snapshots are cold; derived placement restoration follows attachment.
 
 #### Parameters
 
@@ -2304,7 +3008,7 @@ The operation detaches first and then appends to newParent; callback failures ar
 
 - `T:System.ArgumentNullException`: newParent is null.
 - `T:System.ArgumentException`: The destination validation rejects this node as its own child.
-- `T:System.InvalidOperationException`: This node has no parent, the move creates a cycle, a destination child name conflicts, either attached hierarchy is accessed off its owner thread, this node or its current parent is in protected tree lifecycle delivery, or a derived placement model rejects its destination.
+- `T:System.InvalidOperationException`: This node has no parent, the move creates a cycle, either attached hierarchy is accessed off its owner thread, this node or a parent is in protected lifecycle/notification delivery, or a derived placement model rejects its destination.
 - `T:System.ObjectDisposedException`: This node or newParent is disposing on another thread or has finished disposing.
 - `T:System.AggregateException`: One or more structural, lifecycle, notification, or event callbacks fail after reparenting begins.
 
@@ -2323,7 +3027,7 @@ Replaces this node in its parent while moving its children to a detached replace
 
 #### Remarks
 
-This node remains alive and detached. The replacement keeps its existing children, then receives this node's children in order. Owner references to this node become references to the replacement. An active SceneTree root cannot be replaced because its identity is stable. An active CurrentScene or EditedSceneRoot selection clears when this node exits; callers may select the replacement afterward. Existing typed event subscriptions remain with the node they target. Callback failures are collected after structural progress.
+This node remains alive and detached. The replacement keeps its existing children, then receives this node's children in order. Owner references to this node become references to the replacement. An active SceneTree root cannot be replaced because its identity is stable. An active CurrentScene or EditedSceneRoot selection clears when this node exits; callers may select the replacement afterward. Existing typed event subscriptions remain with the node they target. Callback and ownership-assignment failures are collected after structural progress; every retained owner restoration is attempted.
 
 #### Parameters
 
@@ -2334,7 +3038,7 @@ This node remains alive and detached. The replacement keeps its existing childre
 
 - `T:System.ArgumentNullException`: node is null.
 - `T:System.ArgumentException`: node is this node.
-- `T:System.InvalidOperationException`: The replacement is attached, names conflict, the active root is selected, a protected lifecycle is running, or the caller is off the scene owner thread.
+- `T:System.InvalidOperationException`: The replacement is attached or an ancestor, the active root is selected, a protected lifecycle is running, or the caller is off the scene owner thread.
 - `T:System.ObjectDisposedException`: Either node is disposed.
 - `T:System.AggregateException`: One or more structural or lifecycle callbacks failed after mutation began.
 
@@ -2353,11 +3057,11 @@ Requests ready delivery the next time SceneTree attachment reaches the ready pha
 
 #### Remarks
 
-The method only resets stored ready state; it never delivers ready immediately.
+The method only resets this node's stored ready state; it never delivers ready immediately or changes descendants. A request during ready takes effect on the next attachment. The owner or current processing group may update it, including on physical nodes, without waking the body.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: An attached node is mutated off the owner thread.
+- `T:System.InvalidOperationException`: Attached access is outside the owner/current processing group or scene capture is active.
 - `T:System.ObjectDisposedException`: This node is disposing on another thread or has finished disposing.
 
 <a id="member-cf88b3336c0a"></a>
@@ -2375,12 +3079,71 @@ Resets this node and descendants to their current logical transforms before rend
 
 #### Remarks
 
-While interpolation is enabled, delivers Electron2D.Node.NotificationResetPhysicsInterpolation in parent-first order. Detached or scene-wide disabled calls have no effect.
+While interpolation is enabled, delivers Electron2D.Node.NotificationResetPhysicsInterpolation in parent-first order immediately on the owner/current processing group. Inaccessible group branches reject while later siblings continue. Camera history operations publish on the owner after a joined worker stage. Detached or scene-wide disabled calls have no effect.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: An attached call is off the scene owner thread.
+- `T:System.InvalidOperationException`: An attached call is outside the owner/current processing group or capture is active.
+- `T:System.ObjectDisposedException`: The node is disposed.
 - `T:System.AggregateException`: A notification callback failed after later descendants were attempted.
+
+<a id="member-f262a9ce7ac3"></a>
+### `SetDeferredThreadGroup(Action<TNode, TValue>, TValue)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetDeferredThreadGroup<TNode, TValue>(Action<TNode, TValue> setter, TValue value)
+```
+
+#### Summary
+
+Queues a typed property assignment in this node's owning processing group.
+
+#### Remarks
+
+Uses the same weak receiver, FIFO, transfer and frame-phase rules as deferred group calls. Reference values remain borrowed from the caller; delivery invokes the ordinary setter and its guards.
+
+#### Parameters
+
+- `setter`: The setter receiving this node and the captured value.
+- `value`: The value copied into the pending invocation.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The setter is null.
+- `T:System.ArgumentException`: This node does not match the receiver type.
+- `T:System.InvalidOperationException`: This node is detached.
+- `T:System.ObjectDisposedException`: This node or its owning tree is closed.
+
+<a id="member-9d7254c2ce5b"></a>
+### `SetEditableInstance(Electron2D.Node, System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetEditableInstance(Electron2D.Node node, System.Boolean isEditable)
+```
+
+#### Summary
+
+Changes whether a strict descendant's owned children are available to scene-authoring tools.
+
+#### Remarks
+
+The flag belongs to the target and is observable through every current strict ancestor. Disabling also unfolds this receiver. Every accepted call, including an unchanged flag, requests EditorStateChanged on the target when it belongs to the selected edited scene. The flag follows reparenting. Both nodes must permit authoring before either field changes; callback errors propagate after commitment. Scene packing includes children owned by an enabled descendant instance.
+
+#### Parameters
+
+- `node`: A live strict descendant whose instance flag is changed.
+- `isEditable`: The new target flag.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The target is null.
+- `T:System.ArgumentException`: The target is this node or is not its descendant.
+- `T:System.InvalidOperationException`: Either node rejects authoring, including capture or physical borrowing.
+- `T:System.ObjectDisposedException`: Either node is disposing or disposed.
 
 <a id="member-06979d4dfd98"></a>
 ### `SetMultiplayerAuthority(System.Int32, System.Boolean)`
@@ -2403,6 +3166,61 @@ This local configuration does not replicate itself; participants must agree sepa
 
 - `id`: Positive peer identity.
 - `recursive`: True applies to current descendants; later children retain their own default/configuration.
+
+<a id="member-1833bc56af8d"></a>
+### `SetSceneInstanceLoadPlaceholder(System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetSceneInstanceLoadPlaceholder(System.Boolean loadPlaceholder)
+```
+
+#### Summary
+
+Changes the deferred loading policy used when packing a scene instance.
+
+#### Remarks
+
+The flag changes future capture, not the live node's type. A deferred instance needs a nonempty scene file path. Setting it on an ordinary node does not manufacture a scene identity.
+
+#### Parameters
+
+- `loadPlaceholder`: Whether to retain only its scene path and pending values.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The node is disposed.
+- `T:System.InvalidOperationException`: Authoring is unavailable.
+
+<a id="member-15c28931e97a"></a>
+### `SetThreadSafe(Action<TNode, TValue>, TValue)`
+
+Kind: `method`
+
+```csharp
+public System.Void SetThreadSafe<TNode, TValue>(Action<TNode, TValue> setter, TValue value)
+```
+
+#### Summary
+
+Assigns a typed property immediately when accessible, otherwise queues it to this node's owner.
+
+#### Remarks
+
+Uses the same access, transfer and failure rules as thread-safe calls. The ordinary setter owns validation and notifications; queueing grants no direct off-owner access to scene or backend state.
+
+#### Parameters
+
+- `setter`: The setter receiving this node and the value.
+- `value`: The assigned or captured value.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The setter is null.
+- `T:System.ArgumentException`: This node does not match the receiver type.
+- `T:System.ObjectDisposedException`: This node or its owning tree is closed.
+- `T:System.Exception`: An immediate setter fails.
 
 <a id="member-19b9404f3c61"></a>
 ### `SetTranslationDomainInherited()`
@@ -2532,6 +3350,59 @@ Gets a live read-only view of the ordered ordinary direct children.
 
 A view excluding internal children; later hierarchy changes are visible through it.
 
+<a id="member-3a59aa19d62f"></a>
+### `DisplayFolded`
+
+Kind: `property`
+
+```csharp
+public System.Boolean DisplayFolded { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether authoring tools display this node's children as folded.
+
+#### Remarks
+
+Folding changes neither runtime visibility nor processing, hierarchy or physical participation. Assignments do not emit EditorStateChanged. Attached writes require the scene owner.
+
+#### Value
+
+False initially. This transient presentation state is not packed with a scene.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Mutation is unavailable or attached access is not authorized.
+- `T:System.ObjectDisposedException`: The node is disposing or disposed.
+
+<a id="member-cf161330325a"></a>
+### `EditorDescription`
+
+Kind: `property`
+
+```csharp
+public System.String EditorDescription { get; set; }
+```
+
+#### Summary
+
+Gets or sets the description used by scene-authoring tools.
+
+#### Remarks
+
+A different ordinal value commits before EditorDescriptionChanged is delivered. An equal value emits nothing. The event is independent of the current edited-scene selection. Callback errors propagate after commitment. Attached writes require the scene owner; capture and physical borrowing reject writes.
+
+#### Value
+
+An empty string initially; arbitrary nonnull text is stored with the node.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The assigned value is null.
+- `T:System.InvalidOperationException`: Mutation is unavailable or attached access is not authorized.
+- `T:System.ObjectDisposedException`: The node is disposing or disposed.
+
 <a id="member-8f21432d4657"></a>
 ### `InputEnabled`
 
@@ -2547,16 +3418,68 @@ Gets or sets whether this node receives the first input-propagation stage.
 
 #### Remarks
 
-Eligible nodes are visited in reverse depth-first order before unhandled-input stages.
+Eligible nodes are visited in reverse depth-first order before unhandled-input stages. Reads require a live receiver and caller coordination with metadata changes; they are not an atomic snapshot. Writes require the scene owner or current processing group, including on physical nodes, and reject scene capture even for unchanged values. These local switches do not authorize physical, rendering or hierarchy mutation. Packed scenes store this configuration before ready applies automatic callback preparation.
 
 #### Value
 
-false by default.
+False initially; ready notification enables an overridden callback before OnReady.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: An attached node is mutated off the owner thread.
+- `T:System.InvalidOperationException`: Mutation is outside the scene owner/current processing group, scene capture is active, or a derived validation hook rejects it.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
+
+<a id="member-531afea67441"></a>
+### `InternalPhysicsProcessEnabled`
+
+Kind: `property`
+
+```csharp
+public System.Boolean InternalPhysicsProcessEnabled { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether this node receives internal fixed-frame notifications.
+
+#### Remarks
+
+This lane is independent of PhysicsProcessEnabled and runs before ordinary physics processing. The resolved ProcessMode and tree pause state still apply. This runtime switch is not stored in scenes. Disabling built-in internal physics can suspend casts, timers or other implementation logic. Participation is captured together with ordinary physics processing. A newly enabled node waits for the next physics snapshot; a node already included through its ordinary callback can enable internal delivery in this frame. Reads require a live receiver and caller coordination with metadata changes; they are not an atomic snapshot. Writes require the scene owner or current processing group, including on physical nodes, and reject scene capture even for unchanged values. These local switches do not authorize physical, rendering or hierarchy mutation.
+
+#### Value
+
+False for a plain Node. Built-in subclasses may enable their own internal work.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Mutation is outside the scene owner/current processing group, scene capture is active, or a derived validation hook rejects it.
+- `T:System.ObjectDisposedException`: The node is disposed.
+
+<a id="member-722cc51f4c1f"></a>
+### `InternalProcessEnabled`
+
+Kind: `property`
+
+```csharp
+public System.Boolean InternalProcessEnabled { get; set; }
+```
+
+#### Summary
+
+Gets or sets whether this node receives internal idle-frame notifications.
+
+#### Remarks
+
+This lane is independent of ProcessEnabled and runs before ordinary processing. The resolved ProcessMode and tree pause state still gate both lanes. Changes are runtime state, not stored scene data. Disabling a built-in node's internal work can suspend animation, timers or other implementation logic. Participation is captured together with ordinary idle processing. A newly enabled node waits for the next idle snapshot; a node already included through its ordinary callback can enable internal delivery in this frame. Reads require a live receiver and caller coordination with metadata changes; they are not an atomic snapshot. Writes require the scene owner or current processing group, including on physical nodes, and reject scene capture even for unchanged values. These local switches do not authorize physical, rendering or hierarchy mutation.
+
+#### Value
+
+False for a plain Node. Built-in subclasses may enable their own internal work.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Mutation is outside the scene owner/current processing group, scene capture is active, or a derived validation hook rejects it.
+- `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-61f4f8aa8e8c"></a>
 ### `IsInsideTree`
@@ -2570,6 +3493,10 @@ public System.Boolean IsInsideTree { get;  }
 #### Summary
 
 Gets whether this node currently belongs to a scene tree.
+
+#### Remarks
+
+Structural parentage alone does not imply active membership. This stored observation remains available after disposal; coordinate reads with tree transitions.
 
 #### Value
 
@@ -2590,28 +3517,41 @@ Gets whether SceneTree-managed ready delivery has occurred since construction or
 
 #### Remarks
 
-Manual Electron2D.ElectronObject.Notify(System.Int32) delivery of Electron2D.Node.NotificationReady does not change this value.
+Manual Electron2D.ElectronObject.Notify(System.Int32) delivery of Electron2D.Node.NotificationReady does not change this value. Attached reads require the owner or current processing group. Detached and disposed nodes retain this stored observation.
 
 #### Value
 
 The stored ready state. It remains true after detachment until Electron2D.Node.RequestReady is called.
 
-<a id="member-ee8113a1676a"></a>
-### `IsQueuedForDeletion`
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Attached access is outside the owner or current processing group.
+
+<a id="member-d9d359bbe6b5"></a>
+### `IsPartOfEditedScene`
 
 Kind: `property`
 
 ```csharp
-public System.Boolean IsQueuedForDeletion { get;  }
+public System.Boolean IsPartOfEditedScene { get;  }
 ```
 
 #### Summary
 
-Gets whether deletion has been requested through Electron2D.Node.QueueFree.
+Gets whether this node belongs to the tree's selected edited-scene subtree.
+
+#### Remarks
+
+Selection is explicit per tree. Detached nodes have no edited-scene membership. This query creates no editor, enables no tool scripts and changes no simulation policy.
 
 #### Value
 
-An atomic snapshot of the deletion-request flag.
+True for the current EditedSceneRoot and its descendants; false without that live selection.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Attached access is outside the owner/current processing group.
+- `T:System.ObjectDisposedException`: The node is disposing on another thread or disposed.
 
 <a id="member-5bdf4007b028"></a>
 ### `Multiplayer`
@@ -2645,7 +3585,7 @@ Gets or sets the node name used in sibling lookup and paths.
 
 #### Remarks
 
-Names use ordinal equality among siblings and cannot be `.`, `..`, or contain `/`. Renaming may revoke Electron2D.Node.UniqueNameInOwner when the new name is already claimed by another node with the same owner. Renaming an active node propagates Electron2D.Node.NotificationPathRenamed through its subtree and then raises Electron2D.Node.Renamed on this node.
+Assignment replaces each `.`, `:`, `@`, `/`, `"` and `%` with `_` before readable sibling collision resolution. Every accepted assignment, including an unchanged name, propagates Electron2D.Node.NotificationPathRenamed through its subtree. Only an active node then raises Electron2D.Node.Renamed and tree events. Names and path caches commit before delivery; remaining notifications are attempted after errors. Renaming may revoke Electron2D.Node.UniqueNameInOwner when another node with the same owner claims the resolved name.
 
 #### Value
 
@@ -2653,10 +3593,10 @@ The nonblank name, initialized to Electron2D.ElectronObject.ClassName.
 
 #### Exceptions
 
-- `T:System.ArgumentException`: The assigned name is invalid.
-- `T:System.InvalidOperationException`: A sibling already has the assigned name, or an attached node is mutated off the owner thread.
+- `T:System.ArgumentException`: The assigned name is null, empty or whitespace-only.
+- `T:System.InvalidOperationException`: An attached node is mutated off the owner thread.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
-- `T:System.AggregateException`: One or more path, node-renamed, or tree-renamed callbacks fail after the name changes.
+- `T:System.AggregateException`: One or more path, node-renamed, or tree-renamed callbacks fail after the assignment commits.
 
 <a id="member-81cc2050e729"></a>
 ### `Owner`
@@ -2669,15 +3609,15 @@ public Electron2D.Node Owner { get; set; }
 
 #### Summary
 
-Gets or sets the ancestor that owns this node for packed-scene storage.
+Gets or sets the borrowed authoring owner used for packed-scene storage.
 
 #### Remarks
 
-A scene root does not own itself. Removing or reparenting a subtree automatically clears owner references that no longer point to an ancestor. Assigning a new owner may revoke Electron2D.Node.UniqueNameInOwner when the name is already claimed in that owner's scope.
+Owner does not select a physical world or own node lifetime. Detached topology changes retain the previous owner and its unique-name registration, even when it is no longer an ancestor. Active removal clears unreachable owners after structural callbacks, before TreeExited. Owner disposal releases metadata without disposing separately parented nodes. Reparent restores its reachable outside owner only on ordinary descendants sharing it. Reads require a live receiver and coordination with topology/owner mutation. Attached writes require the scene owner thread; capture rejects writes, including unchanged values. Invalid assignments preserve the prior owner. Assigning a new owner may revoke UniqueNameInOwner when that owner already has a live claim.
 
 #### Value
 
-An ancestor node, or null when this node is not stored by an ancestor scene root.
+The live owner, or null when unassigned, disposed or collected. Assignment requires an ancestor.
 
 #### Exceptions
 
@@ -2696,11 +3636,15 @@ public Electron2D.Node Parent { get;  }
 
 #### Summary
 
-Gets the direct parent.
+Gets the direct structural parent.
+
+#### Remarks
+
+This stored observation remains available after disposal. Coordinate reads with topology mutation; it is not an atomic hierarchy snapshot or permission to mutate another scene.
 
 #### Value
 
-The owning parent, or null while detached.
+The parent, or null for a parentless node. A descendant may retain a parent while outside every tree.
 
 <a id="member-0b1f80c66499"></a>
 ### `PhysicsInterpolationMode`
@@ -2717,17 +3661,18 @@ Gets or sets the inherited physics interpolation policy.
 
 #### Remarks
 
-The effective policy applies only while the scene tree enables interpolation. A changed active policy resets affected canvas snapshots before subsequent presentation.
+The effective policy applies only while the scene tree enables interpolation. A changed active policy republishes affected scene-item renderer policies and resets canvas snapshots before subsequent presentation. The owner or current processing group may mutate this metadata independently of numerical authoring. Reset callbacks run immediately, parent first; an inaccessible group branch rejects while later branches continue. Worker renderer policies and camera history operations publish in order on the owner after the joined stage.
 
 #### Value
 
-Inherit for ordinary nodes; Control starts Off.
+Inherit for ordinary nodes, Off for Control and On for Viewport, including Window and SubViewport.
 
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The value is not a defined mode.
-- `T:System.InvalidOperationException`: An attached mutation is off-owner or scene capture is active.
+- `T:System.InvalidOperationException`: An attached read is outside the owner/active processing groups, or a mutation is outside the owner/current group or occurs during capture.
 - `T:System.ObjectDisposedException`: The node is disposed.
+- `T:System.AggregateException`: A retained transform getter or reset callback failed after later policy publications were attempted.
 
 <a id="member-6c8837426c28"></a>
 ### `PhysicsProcessDeltaTime`
@@ -2740,15 +3685,20 @@ public System.Double PhysicsProcessDeltaTime { get;  }
 
 #### Summary
 
-Gets the delta from the most recent SceneTree-managed physics-process frame delivered to this node.
+Gets the current or most recent physics-frame duration of the attached scene tree.
 
 #### Remarks
 
-Electron2D.Engine applies Electron2D.Engine.TimeScale before an Engine-driven delivery.
+All attached nodes observe the same lane duration, including disabled or paused nodes. It is committed before frame-start callbacks. Manual notification does not advance it.
 
 #### Value
 
-The last delivered physics-process delta in seconds, or zero before the first managed delivery.
+The tree's scaled physics duration in seconds, or zero while detached or before its first physics frame.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: An attached node is read outside its scene owner or current processing group.
+- `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-feebdbce2139"></a>
 ### `PhysicsProcessEnabled`
@@ -2763,13 +3713,17 @@ public System.Boolean PhysicsProcessEnabled { get; set; }
 
 Gets or sets whether this node participates in host-driven physics-process frames.
 
+#### Remarks
+
+A node absent from the captured physics schedule starts on the next physics frame. Disabling a captured node suppresses later delivery immediately. An existing internal participant may enable its public callback in that frame. Reads require a live receiver and caller coordination with metadata changes; they are not an atomic snapshot. Writes require the scene owner or current processing group, including on physical nodes, and reject scene capture even for unchanged values. These local switches do not authorize physical, rendering or hierarchy mutation. Packed scenes store this configuration before ready applies automatic callback preparation.
+
 #### Value
 
-false by default.
+False initially; ready notification enables an overridden callback before OnReady.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: An attached node is mutated off the owner thread.
+- `T:System.InvalidOperationException`: Mutation is outside the scene owner/current processing group, scene capture is active, or a derived validation hook rejects it.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 
 <a id="member-68ae99e190fe"></a>
@@ -2785,13 +3739,17 @@ public System.Int32 PhysicsProcessPriority { get; set; }
 
 Gets or sets this node's ascending physics-process order key.
 
+#### Remarks
+
+Reads require a live receiver and caller coordination with metadata changes; they are not an atomic snapshot. Writes require the scene owner or current processing group, including on physical nodes, and reject scene capture even for unchanged values. These local switches do not authorize physical, rendering or hierarchy mutation.
+
 #### Value
 
-Any integer; the default is zero. Equal priorities retain captured tree order.
+Any integer; the default is zero. Equal priorities retain captured tree order within the group.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: An attached node is mutated off the owner thread.
+- `T:System.InvalidOperationException`: Mutation is outside the scene owner/current processing group, scene capture is active, or a derived validation hook rejects it.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 
 <a id="member-d9966fb88479"></a>
@@ -2805,15 +3763,20 @@ public System.Double ProcessDeltaTime { get;  }
 
 #### Summary
 
-Gets the delta from the most recent SceneTree-managed process frame delivered to this node.
+Gets the current or most recent process-frame duration of the attached scene tree.
 
 #### Remarks
 
-Electron2D.Engine applies Electron2D.Engine.TimeScale before an Engine-driven delivery.
+All attached nodes observe the same lane duration, including disabled or paused nodes. It is committed before frame-start callbacks. Manual notification does not advance it.
 
 #### Value
 
-The last delivered process delta in seconds, or zero before the first managed delivery.
+The tree's scaled process duration in seconds, or zero while detached or before its first process frame.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: An attached node is read outside its scene owner or current processing group.
+- `T:System.ObjectDisposedException`: The node is disposed.
 
 <a id="member-bcbc7fdb44e5"></a>
 ### `ProcessEnabled`
@@ -2828,13 +3791,17 @@ public System.Boolean ProcessEnabled { get; set; }
 
 Gets or sets whether this node participates in host-driven process frames.
 
+#### Remarks
+
+A node absent from the captured idle schedule starts on the next idle frame. Disabling a captured node suppresses later delivery immediately. An existing internal participant may enable its public callback in that frame. Reads require a live receiver and caller coordination with metadata changes; they are not an atomic snapshot. Writes require the scene owner or current processing group, including on physical nodes, and reject scene capture even for unchanged values. These local switches do not authorize physical, rendering or hierarchy mutation. Packed scenes store this configuration before ready applies automatic callback preparation.
+
 #### Value
 
-false by default.
+False initially; ready notification enables an overridden callback before OnReady.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: An attached node is mutated off the owner thread.
+- `T:System.InvalidOperationException`: Mutation is outside the scene owner/current processing group, scene capture is active, or a derived validation hook rejects it.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 
 <a id="member-a022e2df2445"></a>
@@ -2852,18 +3819,18 @@ Gets or sets the pause policy used by both process callback lanes.
 
 #### Remarks
 
-Crossing the effective disabled boundary synchronously notifies this node and affected inheriting descendants. Callback failures are collected after all remaining descendants are notified. Preorder snapshots are cached separately for nested callback edits; prepare used subtree capacity and reentrancy depth before a measured hot interval.
+Detached changes are silent. An attached root cannot select Inherit. Attached changes notify this node and inheriting descendants parent-first: Paused/Unpaused when callback eligibility changes, then Disabled/Enabled when the effective disabled state changes. Explicit descendant modes stop propagation. Failures are collected after remaining notifications. Nested changes supersede stale outer delivery; moved or retired attachments skip. Prepare subtree capacity and reentrancy depth before a measured hot interval.
 
 #### Value
 
-Electron2D.ProcessMode.Inherit by default.
+Electron2D.ProcessMode.Inherit initially; an entering root becomes Pausable.
 
 #### Exceptions
 
 - `T:System.ArgumentOutOfRangeException`: The assigned enum value is undefined.
-- `T:System.InvalidOperationException`: An attached node is mutated off the owner thread.
+- `T:System.InvalidOperationException`: Access is outside the scene owner/current processing group, mutation is off the owner thread, an attached root selects Inherit, or physical participation is borrowed.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
-- `T:System.AggregateException`: Enabled or disabled notification callbacks throw after all affected nodes are notified.
+- `T:System.AggregateException`: Transition callbacks throw after all remaining affected notifications are attempted.
 
 <a id="member-8c6e2096dfa0"></a>
 ### `ProcessPriority`
@@ -2878,14 +3845,98 @@ public System.Int32 ProcessPriority { get; set; }
 
 Gets or sets this node's ascending process-frame order key.
 
+#### Remarks
+
+Reads require a live receiver and caller coordination with metadata changes; they are not an atomic snapshot. Writes require the scene owner or current processing group, including on physical nodes, and reject scene capture even for unchanged values. These local switches do not authorize physical, rendering or hierarchy mutation.
+
 #### Value
 
-Any integer; the default is zero. Equal priorities retain captured tree order.
+Any integer; the default is zero. Equal priorities retain captured tree order within the group.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: An attached node is mutated off the owner thread.
+- `T:System.InvalidOperationException`: Mutation is outside the scene owner/current processing group, scene capture is active, or a derived validation hook rejects it.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
+
+<a id="member-0e313baeffd4"></a>
+### `ProcessThreadGroup`
+
+Kind: `property`
+
+```csharp
+public Electron2D.Node.ProcessThreadGroupMode ProcessThreadGroup { get; set; }
+```
+
+#### Summary
+
+Gets or sets this node's explicit processing group role.
+
+#### Remarks
+
+Configuration requires the scene owner. New group membership starts at a later captured frame. Worker callbacks retain ordinary backend/render/hierarchy guards; publish those changes to a main group.
+
+#### Value
+
+Inherit initially; an explicit MainThread or SubThread establishes a boundary for inherited descendants.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The mode is not defined.
+- `T:System.InvalidOperationException`: Mutation is off the owner thread or scene capture is active.
+- `T:System.ObjectDisposedException`: This node is disposed.
+
+<a id="member-4454eabc3e5e"></a>
+### `ProcessThreadGroupOrder`
+
+Kind: `property`
+
+```csharp
+public System.Int32 ProcessThreadGroupOrder { get; set; }
+```
+
+#### Summary
+
+Gets or sets the ascending order of this node's explicit processing group.
+
+#### Remarks
+
+Subthread stages complete before main groups at equal order. The scene owner or current group may write this value, including on inherited descendants. Writes apply to the next frame capture. Reads require caller coordination.
+
+#### Value
+
+Any integer, initially zero; inherited nodes retain the value without defining a group order.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Mutation is outside the owner/current processing group or scene capture is active.
+- `T:System.ObjectDisposedException`: This node is disposed.
+
+<a id="member-bf35a931879d"></a>
+### `ProcessThreadMessages`
+
+Kind: `property`
+
+```csharp
+public Electron2D.Node.ProcessThreadMessageFlags ProcessThreadMessages { get; set; }
+```
+
+#### Summary
+
+Gets or sets lanes permitted to process this explicit group's messages without active callbacks.
+
+#### Remarks
+
+A group with enabled callbacks already services messages in that lane. The implicit main group always permits both lanes. Inherited nodes retain this stored value without overriding their owner. The scene owner or current group may write this value. Changes affect later stage eligibility without interrupting an active drain. Reads require caller coordination.
+
+#### Value
+
+Zero initially; Process, Physics or All permit the corresponding empty-group lane.
+
+#### Exceptions
+
+- `T:System.ArgumentOutOfRangeException`: The flags contain unknown bits.
+- `T:System.InvalidOperationException`: Mutation is outside the owner/current processing group or scene capture is active.
+- `T:System.ObjectDisposedException`: This node is disposed.
 
 <a id="member-7d19ce2cd8ce"></a>
 ### `SceneFilePath`
@@ -2893,20 +3944,26 @@ Any integer; the default is zero. Equal priorities retain captured tree order.
 Kind: `property`
 
 ```csharp
-public System.String SceneFilePath { get;  }
+public System.String SceneFilePath { get; set; }
 ```
 
 #### Summary
 
-Gets the external resource path from which this scene root was instantiated.
+Gets or sets this node's scene source path metadata.
 
 #### Remarks
 
-The value is assigned by packed-scene instantiation and is not inherited by descendants.
+The value is not inherited and assignment neither loads a file nor changes the linked scene template. Every valid assignment emits EditorStateChanged in the selected edited subtree, including an equal value. Observer errors propagate after commitment. The ordinary tooling descriptor is not stored; packed-scene capture retains nonroot origin metadata separately, while a reconstructed root takes its template's path. Reads require a live receiver and coordination with writes. Attached writes require the scene owner and reject capture and physical borrowing. Derived validation runs before commitment and its resulting lifetime is rechecked.
 
 #### Value
 
-The packed-scene path for an instantiated external scene root; otherwise an empty string.
+Non-null text, initially empty. External packed-scene instantiation assigns its resource path to the root.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The assigned value is null.
+- `T:System.InvalidOperationException`: Mutation is unavailable or attached access is off the scene owner.
+- `T:System.ObjectDisposedException`: The node is disposing or disposed.
 
 <a id="member-ea3452e5f967"></a>
 ### `ShortcutInputEnabled`
@@ -2923,15 +3980,15 @@ Gets or sets whether this node receives keyboard, gamepad-button and shortcut ev
 
 #### Remarks
 
-The stage precedes unhandled-key and general unhandled input and obeys the node's process policy.
+The stage precedes unhandled-key and general unhandled input and obeys the node's process policy. Reads require a live receiver and caller coordination with metadata changes; they are not an atomic snapshot. Writes require the scene owner or current processing group, including on physical nodes, and reject scene capture even for unchanged values. These local switches do not authorize physical, rendering or hierarchy mutation. Packed scenes store this configuration before ready applies automatic callback preparation.
 
 #### Value
 
-False initially; overriding the callback does not enable it automatically.
+False initially; ready notification enables an overridden callback before OnReady.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: An attached node is mutated off the owner thread.
+- `T:System.InvalidOperationException`: Mutation is outside the scene owner/current processing group, scene capture is active, or a derived validation hook rejects it.
 - `T:System.ObjectDisposedException`: The node has finished disposing.
 
 <a id="member-318cb0d5ddc4"></a>
@@ -2974,9 +4031,13 @@ public Electron2D.SceneTree Tree { get;  }
 
 Gets the active scene tree containing this node.
 
+#### Remarks
+
+Entry assigns this association before callbacks. Departure retains it through NodeRemoved and ChildExitingTree, then clears the whole departing subtree before TreeExited. Stored observation remains available after disposal; coordinate it with topology mutation.
+
 #### Value
 
-The owning tree, or null while detached.
+The associated tree, or null outside a tree.
 
 <a id="member-1a382d735587"></a>
 ### `UnhandledInputEnabled`
@@ -2993,15 +4054,15 @@ Gets or sets whether this node receives input left unhandled by earlier stages.
 
 #### Remarks
 
-This final stage runs for every event that remains unhandled.
+This final stage runs for every event that remains unhandled. Reads require a live receiver and caller coordination with metadata changes; they are not an atomic snapshot. Writes require the scene owner or current processing group, including on physical nodes, and reject scene capture even for unchanged values. These local switches do not authorize physical, rendering or hierarchy mutation. Packed scenes store this configuration before ready applies automatic callback preparation.
 
 #### Value
 
-false by default.
+False initially; ready notification enables an overridden callback before OnReady.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: An attached node is mutated off the owner thread.
+- `T:System.InvalidOperationException`: Mutation is outside the scene owner/current processing group, scene capture is active, or a derived validation hook rejects it.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 
 <a id="member-3cb90e6b23dc"></a>
@@ -3019,15 +4080,15 @@ Gets or sets whether this node receives unhandled keyboard events before general
 
 #### Remarks
 
-The stage is skipped for non-keyboard events and after Electron2D.SceneTree.SetInputAsHandled.
+The stage is skipped for non-keyboard events and after Electron2D.SceneTree.SetInputAsHandled. Reads require a live receiver and caller coordination with metadata changes; they are not an atomic snapshot. Writes require the scene owner or current processing group, including on physical nodes, and reject scene capture even for unchanged values. These local switches do not authorize physical, rendering or hierarchy mutation. Packed scenes store this configuration before ready applies automatic callback preparation.
 
 #### Value
 
-false by default.
+False initially; ready notification enables an overridden callback before OnReady.
 
 #### Exceptions
 
-- `T:System.InvalidOperationException`: An attached node is mutated off the owner thread.
+- `T:System.InvalidOperationException`: Mutation is outside the scene owner/current processing group, scene capture is active, or a derived validation hook rejects it.
 - `T:System.ObjectDisposedException`: The node is disposing on another thread or has finished disposing.
 
 <a id="member-4dd46924827d"></a>

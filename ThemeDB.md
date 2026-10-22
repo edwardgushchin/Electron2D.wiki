@@ -23,7 +23,7 @@ public sealed class Electron2D.ThemeDB
 
 ### Remarks
 
-Public static operations delegate to the retained service object; state, identity and ownership remain object-scoped. The singleton and its built-in resources are borrowed. Project theme-file loading and skins for unimplemented controls remain separate integrations. Resource changes notify attached theme owners through their scene queues. Universal fallback assignments are synchronous and suppress equal values. Initial service construction decodes the built-in slider, button, text-field and scroll-hint icons through the SVG image codec at scale one.
+Public static operations delegate to the retained service object; state, identity and ownership remain object-scoped. Built-in resources and the startup-selected project theme are borrowed. Skins for unimplemented controls remain separate integrations. Resource changes notify attached theme owners through their scene queues. Universal fallback assignments are synchronous and suppress equal values. Built-in slider, button, text-field and scroll-hint icons retain SVG sources and rasterize lazily for the active viewport scale. Native type-name queries use compiled names and inheritance chains without initializing the native theme service.
 
 **Inherits:** [ElectronObject](ElectronObject)
 
@@ -36,6 +36,7 @@ Public static operations delegate to the retained service object; state, identit
 | [`public static event System.Action FallbackChanged`](#member-cc7e4fcd692d) | event | Occurs after a universal fallback assignment changes its value. |
 | [`protected override System.Void Dispose(System.Boolean disposing)`](#member-9e9ecdd97399) | method |  |
 | [`public static Electron2D.Theme GetDefaultTheme()`](#member-0d879c81807c) | method | Gets the built-in theme resource for the currently implemented control families. |
+| [`public static Electron2D.Theme GetProjectTheme()`](#member-da320a033223) | method | Returns the project theme selected by the most recent completed theme preparation at engine startup. |
 | [`public static System.Single FallbackBaseScale { get; set; }`](#member-21346ac2323a) | property | Gets or sets the final base-scale fallback when no theme defines a positive default. |
 | [`public static Electron2D.Font FallbackFont { get; set; }`](#member-cf81af681a7c) | property | Gets or sets the borrowed font used when no theme provides a font. |
 | [`public static System.Int32 FallbackFontSize { get; set; }`](#member-36acd2c7030a) | property | Gets or sets the final integer font-size fallback for typed size lookups. |
@@ -86,6 +87,31 @@ The borrowed mutable theme, with the embedded font, Label/panel/tooltip styles, 
 #### Exceptions
 
 - `T:System.ObjectDisposedException`: The service or its theme is disposed.
+
+<a id="member-da320a033223"></a>
+### `GetProjectTheme()`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Theme GetProjectTheme()
+```
+
+#### Summary
+
+Returns the project theme selected by the most recent completed theme preparation at engine startup.
+
+#### Remarks
+
+Engine.Start and windowed runs load and validate configured resources before activating the main loop. A completed later theme preparation replaces the owned snapshot; borrowed project resources are valid until that replacement. Failed preparation preserves the previous snapshot. This getter does not perform file I/O.
+
+#### Returns
+
+A borrowed loaded Theme, or null when gui/theme/custom is empty.
+
+#### Exceptions
+
+- `T:System.ObjectDisposedException`: The retained service or its selected theme is disposed.
 
 <a id="member-21346ac2323a"></a>
 ### `FallbackBaseScale`

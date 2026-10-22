@@ -70,7 +70,7 @@ Samples an L8 image from two-dimensional noise.
 
 #### Remarks
 
-Without normalization, noise values are mapped from the expected range [-1, 1]. Constant normalized noise maps to zero before inversion.
+Without normalization, noise values are mapped from the expected range [-1, 1]. Constant normalized noise maps to zero before inversion. Ordinary spans use float quantization; overflowing finite spans widen to preserve their range.
 
 #### Returns
 
@@ -162,7 +162,7 @@ Blends overlapping strips of a larger noise image into a seamless two-dimensiona
 
 #### Remarks
 
-The default algorithm accepts L8 and RGBA8 source images. Derived generators may override it with a native seamless algorithm.
+The default algorithm accepts L8 and RGBA8 source images. Copied RGBA quadrants keep source alpha; blended seams are opaque. Large overlap strips are clipped to destination bounds. Derived generators may override the algorithm.
 
 #### Returns
 

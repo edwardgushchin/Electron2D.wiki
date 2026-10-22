@@ -32,7 +32,6 @@ public sealed class Electron2D.AnimationNodeOutput
 | [`public AnimationNodeOutput()`](#member-6b961976ea26) | constructor | Creates one output input named output. |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-77e92e7ba7bf) | method |  |
 | [`protected override System.String OnGetCaption()`](#member-c66e9c36db7e) | method |  |
-| [`protected override System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)`](#member-0757e99bb726) | method |  |
 
 ## Member Details
 
@@ -65,13 +64,4 @@ Kind: `method`
 
 ```csharp
 protected override System.String OnGetCaption()
-```
-
-<a id="member-0757e99bb726"></a>
-### `OnProcess(System.Double, System.Boolean, System.Boolean, System.Boolean)`
-
-Kind: `method`
-
-```csharp
-protected override System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)
 ```

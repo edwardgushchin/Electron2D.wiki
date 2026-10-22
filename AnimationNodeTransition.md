@@ -49,7 +49,6 @@ Current state changes when a fade starts. Input policies and curves are resource
 | [`public System.Boolean IsInputSetAsAutoAdvance(System.Int32 input)`](#member-fed0f4f91c23) | method | Tests the automatic-advance policy. |
 | [`protected override System.String OnGetCaption()`](#member-54245ae49bfc) | method |  |
 | [`protected override System.Collections.Generic.IEnumerable<Electron2D.AnimationParameter> OnGetParameterList()`](#member-2dbbeacc4a26) | method |  |
-| [`protected override System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)`](#member-650902455136) | method |  |
 | [`public override System.Void RemoveInput(System.Int32 index)`](#member-6ca66289eddd) | method |  |
 | [`public System.Void SetInputAsAutoAdvance(System.Int32 input, System.Boolean enable)`](#member-fa5c999cb4d7) | method | Sets whether a completed input requests the following input, wrapping at the end. |
 | [`public System.Void SetInputBreakLoopAtEnd(System.Int32 input, System.Boolean enable)`](#member-bcc3efd7ec0e) | method | Sets whether automatic advancement uses the predicted end of a looping cycle. |
@@ -299,15 +298,6 @@ Kind: `method`
 
 ```csharp
 protected override System.Collections.Generic.IEnumerable<Electron2D.AnimationParameter> OnGetParameterList()
-```
-
-<a id="member-650902455136"></a>
-### `OnProcess(System.Double, System.Boolean, System.Boolean, System.Boolean)`
-
-Kind: `method`
-
-```csharp
-protected override System.Double OnProcess(System.Double time, System.Boolean seek, System.Boolean isExternalSeeking, System.Boolean testOnly)
 ```
 
 <a id="member-6ca66289eddd"></a>

@@ -23,7 +23,7 @@ public sealed class Electron2D.PackedScene
 
 ### Remarks
 
-Runtime packing is typed and uses storage-enabled Electron2D.PropertyDescriptor instances. Electron2D.ResourceSaver persists registered factories/properties as typed scene archives; loaded instances retain their owned file graphs. Editor metadata, inheritance authoring, placeholders and persistent event endpoints belong to later domains. An inherited node translation domain is omitted from storage so it continues to track its parent after instantiation.
+Runtime packing is typed and uses storage-enabled Electron2D.PropertyDescriptor instances. Electron2D.ResourceSaver persists registered factories/properties as typed scene archives; loaded instances retain their owned file graphs. Authored typed event endpoints use their registered binding schemas. Linked templates reconstruct nested scenes and apply captured typed overrides to original node identities. Root inheritance and editor instantiation modes belong to later domains. An inherited node translation domain is omitted from storage so it continues to track its parent after instantiation.
 
 **Inherits:** [Resource](Resource)
 
@@ -37,11 +37,14 @@ Runtime packing is typed and uses storage-enabled Electron2D.PropertyDescriptor 
 | [`public System.Boolean CanInstantiate()`](#member-bf5a1a0ce47a) | method | Gets whether this resource contains a scene that can be instantiated. |
 | [`protected override System.Void CopyCustomStateTo(Electron2D.Resource target, System.Boolean deep, Electron2D.DeepDuplicateMode subresourceMode, System.Func<Electron2D.Resource, Electron2D.Resource> duplicateSubresource, System.Func<Electron2D.Resource, Electron2D.Resource> forceDuplicateSubresource)`](#member-f0f9b19a757e) | method |  |
 | [`protected override Electron2D.Resource CreateDuplicateInstance()`](#member-94c022ebd743) | method |  |
+| [`protected override System.Void Dispose(System.Boolean disposing)`](#member-a1f53f5c8327) | method |  |
 | [`public Electron2D.SceneState GetState()`](#member-98ee43deef8e) | method | Gets the live read-only metadata object for this resource. |
 | [`public Electron2D.Node Instantiate(Electron2D.PackedSceneEditState editState = Disabled)`](#member-5b5e9ebbb1d6) | method | Creates an independent detached node hierarchy from the stored scene. |
 | [`protected override System.Void OnResetState()`](#member-be6efc9bbb37) | method |  |
 | [`protected override System.Void OnResourcePathChanged(System.String path)`](#member-d7ee0ac3adc0) | method |  |
 | [`public System.Void Pack(Electron2D.Node root)`](#member-3be7cb3cf99c) | method | Replaces this resource's contents with a typed snapshot of a node hierarchy. |
+| [`public System.Void PackForSave(Electron2D.Node root)`](#member-b90f7fb383b0) | method | Captures a save-ready scene with enabled mixers' RESET property poses. |
+| [`protected override System.Void RemapResourceReferences(System.Func<Electron2D.Resource, Electron2D.Resource> remap)`](#member-4922d8bfbe14) | method | Remaps prepared references in the stored node model before owner publication. |
 
 ## Member Details
 
@@ -97,6 +100,15 @@ Kind: `method`
 protected override Electron2D.Resource CreateDuplicateInstance()
 ```
 
+<a id="member-a1f53f5c8327"></a>
+### `Dispose(System.Boolean)`
+
+Kind: `method`
+
+```csharp
+protected override System.Void Dispose(System.Boolean disposing)
+```
+
 <a id="member-98ee43deef8e"></a>
 ### `GetState()`
 
@@ -137,7 +149,7 @@ Creates an independent detached node hierarchy from the stored scene.
 
 #### Remarks
 
-Nodes are constructed parent-first. Stored properties and persistent groups are restored before parenting; owners and typed node references are resolved after the hierarchy is complete, followed by scene-local resources. Only the root receives Electron2D.Node.NotificationSceneInstantiated.
+Nodes are constructed parent-first. Validated stored names retain internal generated identities without authoring normalization or rename delivery. Stored properties and persistent groups are restored before parenting; owners and typed node references are resolved after the hierarchy is complete, followed by scene-local resources. Only the root receives Electron2D.Node.NotificationSceneInstantiated for this template. Each linked child finishes its own notification before outer overrides; its construction barrier remains active until the enclosing instance completes.
 
 #### Returns
 
@@ -188,7 +200,7 @@ Replaces this resource's contents with a typed snapshot of a node hierarchy.
 
 #### Remarks
 
-The root is always captured. A descendant branch is captured only when its first node is owned by root; rejected branches are pruned. After capture starts, any failure leaves this resource empty.
+The root is always captured. A descendant branch is captured only when its first node is owned by root or an editable strict descendant owner; rejected branches are pruned. Descriptions are stored, folding is transient, and nonroot instance origins/editable flags round-trip with the typed graph. Actual subscene roots retain borrowed PackedScene links; selected inherited nodes reuse their original relative identities, while unselected contents come from the current linked template. Selected properties retain complete snapshot capture, including deferred instance values. Root inheritance remains unsupported. Consumer descriptors cannot use reserved __SceneInstanceOrigin or __EditableInstance names. After capture starts, any failure leaves this resource empty. Unrequested Window.Position is omitted to preserve automatic native placement; explicit zero remains stored. Authored owned FoldableContainer title controls are captured with their typed relative membership references.
 
 #### Parameters
 
@@ -201,3 +213,46 @@ The root is always captured. A descendant branch is captured only when its first
 - `T:System.NotSupportedException`: A stored property uses an unsupported typed representation.
 - `T:System.ObjectDisposedException`: This resource, a captured node, or a captured resource is disposing or disposed.
 - `T:System.Exception`: Property discovery, capture, change notification, or cleanup fails.
+
+<a id="member-b90f7fb383b0"></a>
+### `PackForSave(Electron2D.Node)`
+
+Kind: `method`
+
+```csharp
+public System.Void PackForSave(Electron2D.Node root)
+```
+
+#### Summary
+
+Captures a save-ready scene with enabled mixers' RESET property poses.
+
+#### Remarks
+
+Allocating authoring operation on the owner thread. Ordinary Pack captures the current pose. A temporary detached instance receives RESET value and Bézier tracks at zero in hierarchy order, including coupled setter effects. Factories and stored setters execute; scene lifecycle, local-resource setup and method/audio/nested event tracks do not. Custom authoring state must be stored in descriptors. Preview values, controller clocks and queues are unchanged. A failure preserves the previous packed data; application callback effects outside the temporary hierarchy remain application-owned.
+
+#### Parameters
+
+- `root`: The live scene root whose owned hierarchy is saved.
+
+#### Exceptions
+
+- `T:System.InvalidOperationException`: Capture reenters, a target root is absent or evaluation is invalidated.
+- `T:System.Exception`: A factory, descriptor, RESET callback or cleanup operation fails.
+
+<a id="member-4922d8bfbe14"></a>
+### `RemapResourceReferences(System.Func<Electron2D.Resource, Electron2D.Resource>)`
+
+Kind: `method`
+
+```csharp
+protected override System.Void RemapResourceReferences(System.Func<Electron2D.Resource, Electron2D.Resource> remap)
+```
+
+#### Summary
+
+Remaps prepared references in the stored node model before owner publication.
+
+#### Parameters
+
+- `remap`: Maps each resource reference to its final cache identity.

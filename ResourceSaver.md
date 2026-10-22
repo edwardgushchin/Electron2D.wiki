@@ -38,6 +38,7 @@ Static operations use permanent retained state. Format registration borrows call
 | [`public static System.Int64 GetResourceIDForPath(System.String path, System.Boolean generate = false)`](#member-e8fa4138202b) | method | Reads a persisted UID or prepares a path UID when requested. |
 | [`public static System.Void RemoveResourceFormatSaver(Electron2D.ResourceFormatSaver formatSaver)`](#member-4e75aa8f0327) | method | Removes borrowed registration without disposing the saver. |
 | [`public static System.Void Save(Electron2D.Resource resource, System.String path = "", Electron2D.SaverFlags flags = None)`](#member-92d1e9a616e6) | method | Saves a resource using the first successful recognized saver. |
+| [`public static System.Void SaveScene(Electron2D.Node root, System.String path = "", Electron2D.SaverFlags flags = None)`](#member-9280e3bf6a16) | method | Captures and saves a live scene through the shared authoring lifecycle. |
 | [`public static System.Void SetUID(System.String resource, System.Int64 uid)`](#member-91112cda2cbc) | method | Changes a recognized persisted file UID. |
 | [`protected override System.Void ValidateDisposal()`](#member-405ae4361a3d) | method |  |
 
@@ -143,6 +144,39 @@ ChangePath is temporary and restored even after failure. A built-in archive enco
 - `resource`: Caller-owned live resource.
 - `path`: Explicit destination, or empty selects ResourcePath.
 - `flags`: Known persistence flags.
+
+<a id="member-9280e3bf6a16"></a>
+### `SaveScene(Electron2D.Node, System.String, Electron2D.SaverFlags)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SaveScene(Electron2D.Node root, System.String path = "", Electron2D.SaverFlags flags = None)
+```
+
+#### Summary
+
+Captures and saves a live scene through the shared authoring lifecycle.
+
+#### Remarks
+
+Allocating authoring operation. Parent-first pre-save delivery precedes RESET-aware packing and file saving. Once pre-save begins, post-save cleanup is attempted even after failure. Temporary packed data retires before cleanup delivery. A successful write updates SceneFilePath before post-save; later observer failure does not undo that write. Callback changes are application-owned. Ordinary Save/Pack do not publish these notifications. Saving the same root cannot reenter or execute concurrently.
+
+#### Parameters
+
+- `root`: Live scene root; attached authoring requires its scene owner thread.
+- `path`: Destination, or empty to use the root's current SceneFilePath.
+- `flags`: Known resource persistence flags, forwarded to the registered saver.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: Root or path is null.
+- `T:System.ArgumentException`: No destination is supplied.
+- `T:System.ArgumentOutOfRangeException`: Flags contain unknown bits.
+- `T:System.ObjectDisposedException`: The root is disposed.
+- `T:System.InvalidOperationException`: Owner, capture or concurrent-save access is unavailable.
+- `T:System.Exception`: A callback, capture, saver or cleanup operation fails.
+- `T:System.AggregateException`: Independent operation or cleanup failures are combined in order.
 
 <a id="member-91112cda2cbc"></a>
 ### `SetUID(System.String, System.Int64)`

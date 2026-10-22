@@ -23,7 +23,7 @@ public sealed class Electron2D.ResourceLoader
 
 ### Remarks
 
-Supported resources include registered typed archives/format extensions, image textures, dynamic fonts, WAV/MP3/Ogg audio and certificate/private-key files. Static operations use a permanent retained service. The returned resource belongs to the caller and is cached weakly while it remains live. Synchronous load operations serialize cache decisions. File roots own newly decoded dependency graphs; the weak cache owns no resources.
+Supported resources include registered typed archives/format extensions, image textures, dynamic fonts, WAV/MP3/Ogg audio, compiled C# source assets and certificate/private-key files. Static operations use a permanent retained service. The returned resource belongs to the caller and is cached weakly while it remains live. Synchronous load operations serialize cache decisions. Explicit threaded requests prepare independent graphs on workers and publish cache identities/callbacks on their scene owner or consuming standalone caller. File roots retain newly decoded dependency graph leases; the weak cache owns no resources. LocaleResourceRemaps choose backing files while preserving logical cache paths. Culture changes and pseudolocalization refreshes reload associated live resources before scene translation notifications; those configured reloads perform cold file I/O.
 
 **Inherits:** [ElectronObject](ElectronObject)
 
@@ -37,13 +37,20 @@ Supported resources include registered typed archives/format extensions, image t
 | [`public static System.Boolean Exists<TResource>(System.String path)`](#member-2250e1b0dad0) | method | Reports whether a supported resource file exists or is already cached. |
 | [`public static TResource GetCachedRef<TResource>(System.String path)`](#member-884bec15ba40) | method | Gets a live cached resource of the requested type, or null when absent. |
 | [`public static System.Type[] GetClassesUsed(System.String path)`](#member-b317089970c5) | method | Returns compiled types used by a recognized resource file. |
-| [`public static System.String[] GetDependencies(System.String path, System.Boolean addTypes = false)`](#member-a75cda62f9d1) | method | Returns external dependency tokens from a recognized format. |
+| [`public static System.String[] GetDependencies(System.String path, System.Boolean addTypes = false)`](#member-a75cda62f9d1) | method | Returns external dependency tokens from the currently selected resource file. |
 | [`public static System.String[] GetRecognizedExtensionsForType<TResource>()`](#member-bb8993f82127) | method | Gets caller-owned lowercase filename extensions supported for a resource type. |
 | [`public static System.Int64 GetResourceUID(System.String path)`](#member-5bb87d60e949) | method | Reports the UID stored by a recognized file format. |
 | [`public static System.Boolean HasCached(System.String path)`](#member-cbe43c14b72e) | method | Reports whether any live registered resource occupies an exact cache path. |
+| [`public static System.String[] ListDirectory(System.String directoryPath)`](#member-db90cbb74e0b) | method | Lists recognized resource filenames and immediate subdirectories. |
 | [`public static TResource Load<TResource>(System.String path, Electron2D.ResourceLoader.CacheMode cacheMode = Reuse)`](#member-b8dbcdb9271d) | method | Loads a supported typed resource from an operating-system, res:// or user:// path. |
+| [`public static Electron2D.Resource LoadThreadedGet(System.String path)`](#member-878e4b3f6655) | method | Waits for a requested resource, releases one matching request and returns its published result. |
+| [`public static TResource LoadThreadedGet<TResource>(System.String path)`](#member-b15580a987a9) | method | Waits for and collects one matching result with a concrete type check. |
+| [`public static Electron2D.ResourceLoader.ThreadLoadStatus LoadThreadedGetStatus(System.String path)`](#member-566047d40cff) | method | Returns a pending request's status without returning or releasing its result. |
+| [`public static Electron2D.ResourceLoader.ThreadLoadStatus LoadThreadedGetStatus(System.String path, out System.Single progress)`](#member-89ee3b88bbc0) | method | Returns request status and monotonic progress from zero through one. |
+| [`public static System.Void LoadThreadedRequest<TResource>(System.String path, System.Boolean useSubThreads = false, Electron2D.ResourceLoader.CacheMode cacheMode = Reuse, System.Threading.CancellationToken cancellationToken = default, Electron2D.SceneTree publicationTree = null)`](#member-7bc838526b93) | method | Requests a typed resource graph on background workers, retaining its result until collected. |
 | [`public static System.Void RemoveResourceFormatLoader(Electron2D.ResourceFormatLoader formatLoader)`](#member-bfd4bf710af5) | method | Removes loader registration without disposing its object. |
 | [`public static System.Void RenameDependencies(System.String path, System.Collections.Generic.IReadOnlyDictionary<System.String, System.String> renames)`](#member-6531d0f124e7) | method | Rewrites recognized external dependency paths without instantiating resource objects. |
+| [`public static System.Void SetAbortOnMissingResources(System.Boolean abort)`](#member-29ef08b93328) | method | Selects whether newly loaded archive graphs reject absent resource factories/dependencies. |
 | [`protected override System.Void ValidateDisposal()`](#member-119f8d90a0d8) | method |  |
 
 ## Member Details
@@ -156,15 +163,15 @@ public static System.String[] GetDependencies(System.String path, System.Boolean
 
 #### Summary
 
-Returns external dependency tokens from a recognized format.
+Returns external dependency tokens from the currently selected resource file.
 
 #### Returns
 
-Copied ordered dependencies.
+Copied ordered dependencies; archive relative fallback paths resolve beside the selected physical file.
 
 #### Parameters
 
-- `path`: Source file.
+- `path`: Logical source file, including a configured locale source.
 - `addTypes`: Whether to append stable type IDs.
 
 <a id="member-bb8993f82127"></a>
@@ -230,6 +237,40 @@ True for a live registered resource, including a resource registered outside thi
 
 - `T:System.ArgumentException`: The path is null or empty.
 
+<a id="member-db90cbb74e0b"></a>
+### `ListDirectory(System.String)`
+
+Kind: `method`
+
+```csharp
+public static System.String[] ListDirectory(System.String directoryPath)
+```
+
+#### Summary
+
+Lists recognized resource filenames and immediate subdirectories.
+
+#### Remarks
+
+Uses current live format loaders and built-in resource extensions without decoding files or consulting the weak cache. Hidden and navigational entries are omitted. Listing allocates and may block. Recognition describes format support, not file validity. Imported/exported sidecar remapping requires the resource import resolver; sidecars alone do not invent a loadable resource.
+
+#### Returns
+
+A caller-owned ordinally sorted snapshot; subdirectory names end in a slash.
+
+#### Parameters
+
+- `directoryPath`: A native, res:// or user:// directory path.
+
+#### Exceptions
+
+- `T:System.ArgumentNullException`: The directory path is null.
+- `T:System.ArgumentException`: The directory path is invalid.
+- `T:System.IO.DirectoryNotFoundException`: The directory does not exist.
+- `T:System.IO.IOException`: Enumeration fails.
+- `T:System.UnauthorizedAccessException`: Directory access is denied or the path escapes its virtual root.
+- `T:System.NotSupportedException`: The path scheme is unsupported.
+
 <a id="member-b8dbcdb9271d"></a>
 ### `Load(System.String, Electron2D.ResourceLoader.CacheMode)`
 
@@ -249,18 +290,153 @@ A caller-owned live resource. Reuse and Replace can return the same cached insta
 
 #### Parameters
 
-- `path`: File path; the exact path string is the cache key.
+- `path`: Logical file path; after UID resolution its exact string remains the cache key even when locale selection chooses another file.
 - `cacheMode`: Whether to reuse, ignore or refresh an existing live instance.
 
 #### Exceptions
 
 - `T:System.ArgumentException`: The path or cache mode is invalid.
 - `T:System.NotSupportedException`: The resource type or file extension is unsupported.
-- `T:System.InvalidOperationException`: Reuse finds a different resource type at the path.
+- `T:System.InvalidOperationException`: Reuse finds a different resource type, or locale/remap configuration changes during mapped graph preparation.
 - `T:System.IO.IOException`: The file cannot be read.
 - `T:System.FormatException`: Encoded audio is malformed or outside its verified channel profile.
 - `T:System.IO.InvalidDataException`: The encoded resource is malformed or exceeds supported limits.
 - `T:System.Security.Cryptography.CryptographicException`: Certificate/key input is malformed or does not match the requested key role.
+
+<a id="member-878e4b3f6655"></a>
+### `LoadThreadedGet(System.String)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.Resource LoadThreadedGet(System.String path)
+```
+
+#### Summary
+
+Waits for a requested resource, releases one matching request and returns its published result.
+
+#### Remarks
+
+Throws the captured load/cancellation failure after cleanup. An unpublished scene result requires its owner.
+
+#### Returns
+
+A caller-owned live resource, possibly the existing cache identity.
+
+#### Parameters
+
+- `path`: Pending request path.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: No request remains.
+- `T:System.InvalidOperationException`: The current load or scene-owner requirements make waiting unsafe.
+
+<a id="member-b15580a987a9"></a>
+### `LoadThreadedGet(System.String)`
+
+Kind: `method`
+
+```csharp
+public static TResource LoadThreadedGet<TResource>(System.String path)
+```
+
+#### Summary
+
+Waits for and collects one matching result with a concrete type check.
+
+#### Returns
+
+The caller-owned resource.
+
+#### Parameters
+
+- `path`: Pending request path.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: No request remains or the requested type is incompatible.
+- `T:System.InvalidOperationException`: A pending load callback or scene owner makes waiting unsafe.
+
+<a id="member-566047d40cff"></a>
+### `LoadThreadedGetStatus(System.String)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.ResourceLoader.ThreadLoadStatus LoadThreadedGetStatus(System.String path)
+```
+
+#### Summary
+
+Returns a pending request's status without returning or releasing its result.
+
+#### Remarks
+
+The publication owner may perform ready cache publication; other threads only inspect status.
+
+#### Returns
+
+InvalidResource when no request remains.
+
+#### Parameters
+
+- `path`: The request's exact path or registered UID path.
+
+<a id="member-89ee3b88bbc0"></a>
+### `LoadThreadedGetStatus(System.String, ref System.Single)`
+
+Kind: `method`
+
+```csharp
+public static Electron2D.ResourceLoader.ThreadLoadStatus LoadThreadedGetStatus(System.String path, out System.Single progress)
+```
+
+#### Summary
+
+Returns request status and monotonic progress from zero through one.
+
+#### Returns
+
+The request lifetime status.
+
+#### Parameters
+
+- `path`: Request path.
+- `progress`: Completed-stage ratio; zero for an absent request, one for terminal status.
+
+<a id="member-7bc838526b93"></a>
+### `LoadThreadedRequest(System.String, System.Boolean, Electron2D.ResourceLoader.CacheMode, System.Threading.CancellationToken, Electron2D.SceneTree)`
+
+Kind: `method`
+
+```csharp
+public static System.Void LoadThreadedRequest<TResource>(System.String path, System.Boolean useSubThreads = false, Electron2D.ResourceLoader.CacheMode cacheMode = Reuse, System.Threading.CancellationToken cancellationToken = default, Electron2D.SceneTree publicationTree = null)
+```
+
+#### Summary
+
+Requests a typed resource graph on background workers, retaining its result until collected.
+
+#### Remarks
+
+Every accepted request requires a matching get, including failures. Duplicate identical requests share preparation; conflicting options reject. Format hooks/factories must be thread-safe and prepare independent data. Existing cache objects and change callbacks are updated on the publication owner. Requests capture the effective locale and remap definition. A graph using a remap rejects an obsolete snapshot before publication; collect its failure and request it again. Published resources remain live and follow later translation refreshes. A duplicate request cannot change a pending mapped cohort.
+
+#### Parameters
+
+- `path`: Ordinary, res://, user:// or registered UID path.
+- `useSubThreads`: Allows independent external dependency preparation on multiple workers.
+- `cacheMode`: Root and external dependency cache policy.
+- `cancellationToken`: Cooperative cancellation between file stages and before publication.
+- `publicationTree`: Optional owner tree; defaults to the active engine scene tree.
+
+#### Exceptions
+
+- `T:System.ArgumentException`: Path or cache mode is invalid.
+- `T:System.InvalidOperationException`: Options conflict with a pending request, or request capacity is exhausted.
+- `T:System.OperationCanceledException`: Cancellation was requested before submission.
+- `T:System.PlatformNotSupportedException`: The runtime cannot start background workers.
 
 <a id="member-bfd4bf710af5"></a>
 ### `RemoveResourceFormatLoader(Electron2D.ResourceFormatLoader)`
@@ -294,8 +470,29 @@ Rewrites recognized external dependency paths without instantiating resource obj
 
 #### Parameters
 
-- `path`: Source archive or plugin file.
-- `renames`: Old-to-new path map.
+- `path`: Logical archive or plugin file; locale selection chooses the physical file to edit.
+- `renames`: Old-to-new file paths. Archives accept resolved paths and stored relative tokens, resolve replacements beside the physical archive and retain relative storage.
+
+<a id="member-29ef08b93328"></a>
+### `SetAbortOnMissingResources(System.Boolean)`
+
+Kind: `method`
+
+```csharp
+public static System.Void SetAbortOnMissingResources(System.Boolean abort)
+```
+
+#### Summary
+
+Selects whether newly loaded archive graphs reject absent resource factories/dependencies.
+
+#### Remarks
+
+Captured once for each load graph/request. Version 4 preserves missing-payload provenance across saves; an available factory cannot replace absent data with an empty concrete resource. Corruption, incompatible typed references and factory/codec failures always reject.
+
+#### Parameters
+
+- `abort`: True for strict failure, the default; false enables bounded generic, mesh and ordinary texture placeholders.
 
 <a id="member-119f8d90a0d8"></a>
 ### `ValidateDisposal()`
