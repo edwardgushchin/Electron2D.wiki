@@ -399,6 +399,10 @@ public System.Void ComputeListDispatch(System.Int64 computeList, System.UInt32 x
 
 Records a compute dispatch with barriers against previous dispatches.
 
+#### Remarks
+
+Runtime storage-buffer lengths reflect each resource bound for this dispatch, including rebinding within one submission.
+
 #### Parameters
 
 - `computeList`: The active list.
@@ -421,7 +425,7 @@ Records a compute dispatch whose group counts are supplied by a storage buffer.
 
 #### Remarks
 
-Prior GPU writes to the counts complete before this dispatch. A zero count skips work. The producer must keep counts within device limits (at most 65535 per axis); counts stay on the GPU and are not validated by a synchronous readback. Every dispatch closes its native pass.
+Prior GPU writes to the counts complete before this dispatch. A zero count skips work. The producer must keep counts within device limits (at most 65535 per axis); counts stay on the GPU and are not validated by a synchronous readback. Runtime storage-buffer lengths reflect the resources bound for this dispatch. Every dispatch closes its native pass.
 
 #### Parameters
 
